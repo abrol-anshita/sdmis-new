@@ -1,0 +1,16 @@
+<?php
+
+namespace frontend\modules\admin\controllers;
+
+/**
+ * Description of HomeController
+ *
+ * @author Pawan Kumar
+ */
+class HomeController extends AdminController
+{
+    public function actionIndex()
+    {
+        echo 'Backend Module'; die;
+    }
+}
