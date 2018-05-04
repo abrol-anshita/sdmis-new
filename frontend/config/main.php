@@ -11,14 +11,20 @@ return [
     'basePath' => dirname(__DIR__),
     'bootstrap' => ['log'],
     'controllerNamespace' => 'frontend\controllers',
+    'aliases' => [
+        '@bower' => '@vendor/bower-asset',
+        '@npm'   => '@vendor/npm-asset',
+    ],
     'components' => [
-        'request' => [
-            'csrfParam' => '_csrf-frontend',
-        ],
         'user' => [
             'identityClass' => 'common\models\User',
-            'enableAutoLogin' => true,
-            'identityCookie' => ['name' => '_identity-frontend', 'httpOnly' => true],
+            'enableAutoLogin' => FALSE,
+            'enableSession' => TRUE,
+            'loginUrl' => ['/admin/auth/login'],
+            'identityCookie' => [
+                'name' => 'PHPSESSID',
+                'secure' =>  FALSE
+            ],
         ],
         'log' => [
             'traceLevel' => YII_DEBUG ? 3 : 0,

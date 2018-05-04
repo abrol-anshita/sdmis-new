@@ -1,0 +1,21 @@
+/* Filters section
+================================ */
+.filters-wrapper {
+    margin: 25px 15px 15px;
+    display: none;
+    > ul {
+        @include flexbox();
+        flex-wrap: wrap;
+        margin-left: -5px;
+        margin-right: -5px;
+        > li {
+            flex: 1 0 20%;
+            margin-left: 5px;
+            margin-right: 5px;
+            margin-bottom: 10px;
+            &.action-button {
+                flex: 0;
+            }
+        }
+    }
+}

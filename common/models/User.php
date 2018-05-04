@@ -23,9 +23,15 @@ use yii\web\IdentityInterface;
  */
 class User extends ActiveRecord implements IdentityInterface
 {
-    const STATUS_DELETED = 0;
+    const STATUS_INACTIVE = 0;
     const STATUS_ACTIVE = 10;
 
+    const IS_DELETED_NO = 0;
+    const IS_DELETED_YES = 1;
+    
+    const SEARCH_BY_USERNAME = 'username';
+    const SEARCH_BY_EMAIL = 'email';
+    const USERNAME_REGEX = '^a-zA-Z0-9_-';
 
     /**
      * {@inheritdoc}
@@ -78,7 +84,7 @@ class User extends ActiveRecord implements IdentityInterface
      * @param string $username
      * @return static|null
      */
-    public static function findByUsername($username)
+    public static function findByUsername($username, $cols = '')
     {
         return static::findOne(['username' => $username, 'status' => self::STATUS_ACTIVE]);
     }
@@ -186,4 +192,50 @@ class User extends ActiveRecord implements IdentityInterface
     {
         $this->password_reset_token = null;
     }
+    
+    public static function getUserByEmailOrUsername($usernameOrEmail, $field = self::SEARCH_BY_USERNAME)
+    {
+        $params['resultFormat'] = caching\ModelCache::RETURN_TYPE_OBJECT;
+        $params['email'] = $usernameOrEmail;
+        if ($field == self::SEARCH_BY_USERNAME) {
+            $params['username'] = $usernameOrEmail;
+        }
+
+        return self::findByParams($params);
+    }
+
+    private static function findByParams($params = [])
+    {
+        $modelAQ = User::find();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select('user.*');
+        }
+
+        if (isset($params['id'])) {
+            $modelAQ->andWhere('user.id =:id', [':id' => $params['id']]);
+        }
+
+        if (isset($params['guid'])) {
+            $modelAQ->andWhere('user.guid =:guid', [':guid' => $params['guid']]);
+        }
+
+        if (isset($params['roleId'])) {
+            $modelAQ->andWhere('user.role_id =:roleId', [':roleId' => $params['roleId']]);
+        }
+
+        if (isset($params['status'])) {
+            $modelAQ->andWhere('user.status = :status', [':status' => $params['status']]);
+        }
+
+        if (isset($params['isDeleted'])) {
+            $modelAQ->andWhere('user.is_deleted = :isDeleted', [':isDeleted' => $params['isDeleted']]);
+        }
+
+        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+    }
+
 }

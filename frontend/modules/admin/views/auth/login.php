@@ -1,0 +1,60 @@
+<?php
+/* @var $this yii\web\View */
+/* @var $form yii\bootstrap\ActiveForm */
+/* @var $model \common\models\LoginForm */
+
+use yii\helpers\Html;
+use yii\bootstrap\ActiveForm;
+
+$this->title = 'Login';
+$this->params['breadcrumbs'][] = $this->title;
+?>
+
+<!-- Begin Login container -->
+<div class="login__content">
+    <?php
+    $form = ActiveForm::begin(['id' => 'admin-login-form',
+                'options' => [
+                    'class' => 'login__content-form',
+                    'autocomplete' => 'off'
+                ],
+    ]);
+    ?>
+    <h3 class="login__content-form-title">Login to your account</h3>                        
+    <?=
+        $form->field($model, 'username', [
+            'template' => "{label}\n<div class='input-icon'><i class='fa fa-user'></i>\n{input}\n{hint}\n{error}</div>"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'form-control placeholder-no-fix',
+            'autocomplete' => 'off',
+            'placeholder' => 'Username / Email'
+        ])->label('Username / Email');
+        ?>
+    <?=
+        $form->field($model, 'password', [
+            'template' => "{label}\n<div class='input-icon'><i class='fa fa-lock'></i>\n{input}\n{hint}\n{error}</div>"
+        ])->passwordInput([
+            'class' => 'form-control placeholder-no-fix',
+            'autocomplete' => 'off',
+            'placeholder' => 'Password'
+        ]);
+        ?>
+    <div class="row">
+        <div class="col-md-6 col-sm-6 col-xs-6 mob-fullwidth-599">
+            <?=
+            $form->field($model, 'rememberMe', [
+                'options' => ['tag' => 'div', 'class' => 'custom-checkbox pull-left'],
+                'template' => "<label>\n{input}\n<span for='RememberMe'>Remember Me</span></label>\n{hint}\n{error}"
+            ])->checkbox(['id' => 'RememberMe', 'hidefocus' => true], false)
+            ?>   
+        </div>
+      
+    </div>
+    <div class="form-actions">
+        <?= Html::submitButton('<i class="fa fa-check"></i>Login', ['class' => 'button peach  button-block  button-medium', 'name' => 'login-button']) ?>
+    </div>
+    <?php ActiveForm::end(); ?>
+</div>
+<!-- //End Login container -->
+

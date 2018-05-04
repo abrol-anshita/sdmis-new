@@ -11,6 +11,6 @@ class HomeController extends AdminController
 {
     public function actionIndex()
     {
-        echo 'Backend Module'; die;
+       return $this->render('index.php');
     }
 }
