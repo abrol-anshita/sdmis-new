@@ -1,8 +1,281 @@
-<?php
+<div class="page__bar">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="section">
+                    <h2 class="section__heading">Tutorials Manager</h2>
+                    <a href="javascript:;" class="section__sub-link">Sub Nav<span class="icon fa fa-angle-down"></span></a>
+                </div>
+                <div class="sub-linking navigation-toggled">
+                    <ul class="sub-linking__navs">
+                        <li class="sub-linking__navs--items">
+                            <a href="javascript:;">
+                                <span class="sub-linking__navs--items--image">
+                                    <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/icons/portal/calculator.svg" alt="image" class="img-responsive" />
+                                </span>
+                                <span class="sub-linking__navs--items--label">Registration</span>
+                            </a>
+                        </li>
+                        <li class="sub-linking__navs--items">
+                            <a href="javascript:;">
+                                <span class="sub-linking__navs--items--image">
+                                    <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/icons/portal/calculator.svg" alt="image" class="img-responsive" />
+                                </span>
+                                <span class="sub-linking__navs--items--label">Registration</span>
+                            </a>
+                        </li>
+                        <li class="sub-linking__navs--items">
+                            <a href="javascript:;">
+                                <span class="sub-linking__navs--items--image">
+                                    <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/icons/portal/calculator.svg" alt="image" class="img-responsive" />
+                                </span>
+                                <span class="sub-linking__navs--items--label">Registration</span>
+                            </a>
+                        </li>
+                        <li class="sub-linking__navs--items">
+                            <a href="javascript:;">
+                                <span class="sub-linking__navs--items--image">
+                                    <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/icons/portal/calculator.svg" alt="image" class="img-responsive" />
+                                </span>
+                                <span class="sub-linking__navs--items--label">Registration</span>
+                            </a>
+                        </li>
+                        <li class="sub-linking__navs--items">
+                            <a href="javascript:;">
+                                <span class="sub-linking__navs--items--image">
+                                    <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/icons/portal/calculator.svg" alt="image" class="img-responsive" />
+                                </span>
+                                <span class="sub-linking__navs--items--label">Registration</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
-/* 
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 
+<div class="page-main-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 col-xs-12">
+                <div class="clearfix"></div>
+                <!-- Begin tabbing section -->
+                <div class="tabbable__custom">
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a data-toggle="tab" href="#sectionA">Section A</a></li>
+                        <li><a data-toggle="tab" href="#sectionB">Section B</a></li>
+                        <li class="hide"><a data-toggle="tab" href="#sectionB">Section B</a></li>
+                        <li><a data-toggle="tab" href="#sectionB">Section c</a></li>
+                    </ul>
+                    <div class="tab-content">
+                        <div id="sectionA" class="tab-pane fade in active">
+                            <h3>Section A</h3>
+                            <p>Aliquip placeat salvia cillum iphone. Seitan aliquip quis cardigan american apparel, butcher voluptate nisi qui. Raw denim you probably haven't heard of them jean shorts Austin. Nesciunt tofu stumptown aliqua, retro synth master cleanse. Mustache cliche tempor, williamsburg carles vegan helvetica. Reprehenderit butcher retro keffiyeh dreamcatcher synth.</p>
+                        </div>
+                        <div id="sectionB" class="tab-pane fade">
+                            <h3>Section B</h3>
+                            <p>Vestibulum nec erat eu nulla rhoncus fringilla ut non neque. Vivamus nibh urna, ornare id gravida ut, mollis a magna. Aliquam porttitor condimentum nisi, eu viverra ipsum porta ut. Nam hendrerit bibendum turpis, sed molestie mi fermentum id. Aenean volutpat velit sem. Sed consequat ante in rutrum convallis. Nunc facilisis leo at faucibus adipiscing.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- End tabbing section -->
+                
+                <!-- Begin table section -->
+                <div class="table__structure">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Title</th>
+                                    <th>Date</th>
+                                    <th><i class="fa fa-thumb-tack"></i></th>
+                                    <th>Posted Date</th>
+                                    <th>Status</th>
+                                    <th>Posted By</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>John</td>
+                                    <td>28-Jan-2018</td>
+                                    <td>johncarter@mail.com</td>
+                                    <td>28-Jan-2018</td>
+                                    <td>Active</td>
+                                    <td>Admin</td>
+                                    <td>Admin</td>
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td>John</td>
+                                    <td>28-Jan-2018</td>
+                                    <td>johncarter@mail.com</td>
+                                    <td>28-Jan-2018</td>
+                                    <td>Active</td>
+                                    <td>Admin</td>
+                                    <td>Admin</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <h3>Table with checkbox option</h3>
+                <div class="table__structure table__structure-scrollable">
+                    <div class="table__structure__head">
+                        <div class="section-head">
+                            <div class="section-head--title">Title of the table</div>
+                            <div class="section-head__optionSets">
+                                <div class="section-head__optionSets--filter">Filters <i class="icon fa fa-angle-down"></i></div>
+                                <div class="section-head__optionSets--addButton">
+                                    <a class="" href="javascript:;"><i class="fa fa-plus"></i> New</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="filters-wrapper">
+                            <ul>
+                                <li>
+                                    <input type="text" placeholder="Enter your name" />
+                                </li>
+                                <li>
+                                    <input type="email" placeholder="Enter your name" />
+                                </li>
+                                <li>
+                                    <div class="cog-select">
+                                        <select class="chzn-select">
+                                            <option>Select Option</option>
+                                            <option class="">Option 1</option>
+                                            <option class="">Option 2</option>
+                                            <option class="">Option 3</option>
+                                            <option class="">Option 4</option>
+                                        </select>
+                                    </div>
+                                </li>
+                                <li>
+                                    <input type="text" placeholder="Enter your name" />
+                                </li>
+                                <li>
+                                    <input type="text" placeholder="Enter your name" />
+                                </li>
+                                <li class="action-button">
+                                    <a href="javscript:;" class="button small blue">Submit</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="table-responsive scrolling">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th><label class="custom-checkbox"><input type="checkbox" class="select-on-check-all" name="id_all" value="1"> <span></span></label></th>
+                                    <th>
+                                        <a href="javascript:;" class="sort">Title</a></th>
+                                    <th>Date</th>
+                                    <th><i class="fa fa-thumb-tack"></i></th>
+                                    <th>Posted Date</th>
+                                    <th>Status</th>
+                                    <th>Posted By</th>
+                                    <th class="scrolling__element head">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><label class="custom-checkbox"><input type="checkbox" class="select-on-check-all" name="id_all" value="1"> <span></span></label></td>
+                                    <td>Test Practical Schedule for Final Exam 2017-18</td>
+                                    <td>28-Jan-2018</td>
+                                    <td>Birla Vidya Niketan School</td>
+                                    <td>Birla Vidya Niketan School</td>
+                                    <td>
+                                        <div class="check-status">
+                                            <i class="fa fa-spin fa-spinner "></i>
+                                            <span class="badge badge-success hide">Active</span>
+                                        </div>
+                                    </td>
+                                    <td>Birla Vidya Niketan School</td>
+                                    <td class="scrolling__element">
+                                        <a href="javascript:;"><i class="fa fa-external-link"></i></a>
+                                        <a href="javascript:;"><i class="fa fa-eye"></i></a>
+                                        <a href="javascript:;"><i class="fa fa-pencil"></i></a>
+                                        <a href="javascript:;"><i class="fa fa-trash"></i></a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td>John</td>
+                                    <td>28-Jan-2018</td>
+                                    <td>johncarter@mail.com</td>
+                                    <td>28-Jan-2018</td>
+                                    <td>
+                                        <div class="check-status">
+                                            <i class="fa fa-close red__color"></i>
+                                        </div>
+                                    </td>
+                                    <td>Admin</td>
+                                    <td class="scrolling__element">Admin</td>
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td>John</td>
+                                    <td>28-Jan-2018</td>
+                                    <td>johncarter@mail.com</td>
+                                    <td>28-Jan-2018</td>
+                                    <td>
+                                        <div class="check-status">
+                                            <i class="fa fa-check green__color"></i>
+                                        </div>
+                                    </td>
+                                    <td>Admin</td>
+                                    <td class="scrolling__element">Admin</td>
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td>John</td>
+                                    <td>28-Jan-2018</td>
+                                    <td>johncarter@mail.com</td>
+                                    <td>28-Jan-2018</td>
+                                    <td>
+                                        <div class="check-status">
+                                            <span class="badge badge-success">Active</span>
+                                        </div>
+                                    </td>
+                                    <td>Admin</td>
+                                    <td class="scrolling__element">Admin</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- End table section -->
+                
+                <!-- Begin modal section -->
+                <a href="#myModal" class="btn btn-lg btn-primary" data-toggle="modal">Launch Demo Modal</a>
+                <div id="myModal" class="modal modal__wrapper fade">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                                <h4 class="modal-title">Confirmation</h4>
+                            </div>
+                            <div class="modal-body">
+                                <p>Do you want to save changes you made to document before closing?</p>
+                                <p class="text-warning"><small>If you don't save, your changes will be lost.</small></p>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                <button type="button" class="btn btn-primary">Save changes</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End modal section -->
+                
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,303 @@
+<?php
+
+namespace components;
+
+use Yii;
+
+/**
+ * Description of Helper
+ *
+ * @author Pawan Kumar
+ */
+class Helper
+{
+
+    /**
+     * Download file from remote server and save on local server
+     * @param type $downloadFilePath
+     * @param type $saveFilePath
+     * @return boolean
+     * @throws \Exception
+     */
+    public static function DownloadRemoteFile($downloadFilePath, $saveFilePath)
+    {
+        try {
+
+            $ch = curl_init($downloadFilePath);
+            if (!$ch) {
+                return false;
+            }
+            $fp = fopen($saveFilePath, 'wb');
+            curl_setopt($ch, CURLOPT_FILE, $fp);
+            curl_setopt($ch, CURLOPT_HEADER, 0);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($ch, CURLOPT_FOLLOWLOCATION, 1);
+            curl_exec($ch);
+            curl_close($ch);
+            fclose($fp);
+
+            return $saveFilePath;
+        }
+        catch (\Exception $ex) {
+            throw $ex;
+        }
+    }
+    /**
+     * shorten string but not cut words
+     * 
+     * */
+    public static function shortStr($str, $len, $cut = false, $ellipsis = false)
+    {
+        if (strlen($str) <= $len) {
+            return $str;
+        }
+        $string = ( $cut ? (($ellipsis) ? substr($str, 0, $len - 2) : substr($str, 0, $len) ) : substr($str, 0, strrpos(substr($str, 0, $len), ' ')) );
+        if ($ellipsis) {
+            $string .= "...";
+        }
+        return $string;
+    }
+
+    public static function GUIDv4($trim = true)
+    {
+        // Windows
+        if (function_exists('com_create_guid') === true) {
+            if ($trim === true)
+                return trim(com_create_guid(), '{}');
+            else
+                return com_create_guid();
+        }
+
+        // OSX/Linux
+        if (function_exists('openssl_random_pseudo_bytes') === true) {
+            $data = openssl_random_pseudo_bytes(16);
+            $data[6] = chr(ord($data[6]) & 0x0f | 0x40);    // set version to 0100
+            $data[8] = chr(ord($data[8]) & 0x3f | 0x80);    // set bits 6-7 to 10
+            return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($data), 4));
+        }
+
+        // Fallback (PHP 4.2+)
+        mt_srand((double) microtime() * 10000);
+        $charid = strtolower(md5(uniqid(rand(), true)));
+        $hyphen = chr(45);                  // "-"
+        $lbrace = $trim ? "" : chr(123);    // "{"
+        $rbrace = $trim ? "" : chr(125);    // "}"
+        $guidv4 = $lbrace .
+                substr($charid, 0, 8) . $hyphen .
+                substr($charid, 8, 4) . $hyphen .
+                substr($charid, 12, 4) . $hyphen .
+                substr($charid, 16, 4) . $hyphen .
+                substr($charid, 20, 12) .
+                $rbrace;
+        return $guidv4;
+    }
+
+    public static function randomStringToken($length = 16)
+    {
+        $characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $charactersLength = strlen($characters);
+        $randomString = '';
+        for ($i = 0; $i < $length; $i++) {
+            $randomString .= $characters[rand(0, $charactersLength - 1)];
+        }
+        return $randomString;
+    }
+
+    public static function getTimeElapsed($time)
+    {
+        $elapsedTime = time() - $time;
+
+        if ($elapsedTime < 1) {
+            return '0 seconds';
+        }
+
+        $timeCalArr = array(365 * 24 * 60 * 60 => 'year',
+            30 * 24 * 60 * 60 => 'month',
+            24 * 60 * 60 => 'day',
+            60 * 60 => 'hour',
+            60 => 'minute',
+            1 => 'second'
+        );
+
+        $timeElapsedPluralArr = array('year' => 'years',
+            'month' => 'months',
+            'day' => 'days',
+            'hour' => 'hr',
+            'minute' => 'min',
+            'second' => 'sec'
+        );
+
+        foreach ($timeCalArr as $secs => $str) {
+            $days = $elapsedTime / $secs;
+            if ($days >= 1) {
+                $roundFigureDays = round($days);
+                return $roundFigureDays . ' ' . ($roundFigureDays > 1 ? $timeElapsedPluralArr[$str] : $str) . ' ago';
+            }
+        }
+    }
+
+   
+    public static function outputJsonResponse($returnArr = [])
+    {
+        Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+
+        return $returnArr;
+    }
+    
+    public static function convertModelErrorsToString($errors)
+    {
+        $errorStr = '';
+        foreach ($errors as $attribute => $attributeErrors) {
+            $errorStr .= implode(", ", $attributeErrors) . ". ";
+        }
+
+        $errorStr = str_replace(".,", ",", $errorStr);
+        $errorStr = str_replace("..", ".", $errorStr);
+
+        return rtrim($errorStr, ", ");
+    }
+
+
+    public static function extractZip($zip_file, $dir_extract)
+    {
+        $filesArr = [];
+
+        $zip = new \ZipArchive();
+        $res = $zip->open($zip_file);
+
+        if ($res === TRUE) {
+            for ($i = 0; $i < $zip->numFiles; $i++) {
+                $filesArr[] = $dir_extract . "/" . $zip->getNameIndex($i);
+            }
+
+            // extract the files
+            $zip->extractTo($dir_extract);
+            $zip->close();
+
+            return $filesArr;
+        }
+        else {
+            return FALSE;
+        }
+    }
+
+    /**
+     * Function to convert time to different timezone
+     * 
+     * @param type $dateTime
+     * @param type $convertToTimezone
+     * @param type $dateType
+     * @param type $dateFromTimezone
+     * @param type $disableStrToTime
+     * @return type
+     */
+    public static function getTimezoneDateTime($dateTime, $convertToTimezone = 'UTC', $dateType = 'SHORT', $dateFromTimezone = 'UTC', $disableStrToTime = false)
+    {
+        try {
+            $dateTimeString = ctype_digit($dateTime) ? '@' . $dateTime : (!$disableStrToTime ? '@' . strtotime($dateTime) : $dateTime);
+            $dateObj = new \DateTime($dateTimeString, new \DateTimeZone($dateFromTimezone));
+            $dateObj->setTimezone(new \DateTimeZone($convertToTimezone));
+
+            if (is_array($dateType)) {
+                $returnArray = [];
+                foreach ($dateType as $key => $format) {
+                    $returnArray[$key] = $dateObj->format($format);
+                }
+
+                return $returnArray;
+            }
+            else {
+                switch ($dateType) {
+                    CASE 'SHORT':
+                        return $dateObj->format('M d Y');
+                    CASE 'LONG':
+                        return $dateObj->format('F d Y');
+                    CASE 'META':
+                        return $dateObj->format('Y-m-d');
+                    default:
+                        return $dateObj->format($dateType);
+                }
+            }
+        }
+        catch (\Exception $ex) {
+            return $dateTime;
+        }
+    }
+
+    /**
+     * Convert a timestamp from $fromTimezone to $toTimezone
+     * 
+     * @param type $timestamp
+     * @param type $format
+     * @param type $toTimezone
+     * @param type $fromTimezone
+     * @return type
+     */
+    public static function convertNetworkTimeZone($timestamp, $format = 'd-m-Y H:i', $toTimezone = 'UTC', $fromTimezone = 'UTC')
+    {
+        try {
+            return self::getTimezoneDateTime($timestamp, $toTimezone, $format, $fromTimezone);
+        }
+        catch (\Exception $ex) {
+            return $timestamp;
+        }
+    }
+
+    public static function getCurrentTimestamp($networkTimeZone = 'UTC', $returnFormat = 'U', $timestamp = null)
+    {
+        $dateObj = new \DateTime();
+        $dateObj->setTimezone(new \DateTimeZone($networkTimeZone));
+        if (!empty($timestamp)) {
+            $dateObj->setTimestamp($timestamp);
+        }
+        return $dateObj->format($returnFormat);
+    }
+
+    public static function secondsToHHMMSS($seconds, $hideZeroHH = true)
+    {
+        $H = floor($seconds / 3600);
+        $M = ($seconds / 60) % 60;
+        $S = $seconds % 60;
+
+        return ($hideZeroHH && $H) == 0 ? sprintf("%02d:%02d", $M, $S) : sprintf("%02d:%02d:%02d", $H, $M, $S);
+        # 02:22:05
+    }
+
+    
+   
+    public static function cleanGuid($guid, $validation = FALSE)
+    {
+        if ($guid === NULL)
+            return $guid;
+
+        $guid = str_replace(' ', '', $guid); // Replaces all spaces with no spaces.
+        $guid = preg_replace('/[^A-Za-z0-9\-]/', '', $guid); // Removes special chars.
+
+        if ($validation) {
+            // match Guid Format 00000000(8char)-0000 (4char) - 0000 (4char) - 0000 (4char)-000000000000 (12char)
+            if (preg_match('/^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$/', $guid)) {
+                return $guid;
+            }
+            return false;
+        }
+
+        return $guid;
+    }
+
+    public static function calculateDateDiff($startTimestamp, $endTimestamp)
+    {
+        $diff = abs($endTimestamp - $startTimestamp);
+        $years = floor($diff / (365 * 60 * 60 * 24));
+        $months = floor(($diff - $years * 365 * 60 * 60 * 24) / (30 * 60 * 60 * 24));
+        $days = floor(($diff - $years * 365 * 60 * 60 * 24 - $months * 30 * 60 * 60 * 24) / (60 * 60 * 24));
+
+        return [
+            'years' => $years,
+            'months' => $months,
+            'days' => $days
+        ];
+    }
+
+    
+
+}
