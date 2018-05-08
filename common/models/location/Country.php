@@ -1,0 +1,84 @@
+<?php
+
+namespace common\models\location;
+
+use Yii;
+use common\models\base\Country AS BaseCountry;
+
+/**
+ * Description of Country
+ *
+ * @author Ravi Sikarwar
+ */
+class Country extends BaseCountry
+{
+
+    const STATUS_ACTIVE = 1;
+    const STATUS_INACTIVE = 0;
+    
+    const RECORD_DELETED_YES = 1;
+    const RECORD_DELETED_NO = 0;
+    
+    public static function primaryKey()
+    {
+        return ['id', 'unqid'];
+    }
+    
+    /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on', 'modified_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ],
+            \components\behaviors\GuidBehavior::className()
+        ];
+    }
+    
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select('country.*');
+        }
+
+        if (isset($params['id'])) {
+            $modelAQ->andWhere('country.id =:id', [':id' => $params['id']]);
+        }
+
+        if (isset($params['guid'])) {
+            $modelAQ->andWhere('country.guid =:guid', [':guid' => $params['guid']]);
+        }
+
+        if (isset($params['status'])) {
+            $modelAQ->andWhere('country.is_active = :status', [':status' => $params['status']]);
+        }
+
+        if (isset($params['isDeleted'])) {
+            $modelAQ->andWhere('country.is_deleted = :isDeleted', [':isDeleted' => $params['isDeleted']]);
+        }
+
+        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+    }
+
+    public static function findById($id, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+
+    public static function findByGuid($guid, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
+    }
+
+}
