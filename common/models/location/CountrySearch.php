@@ -43,30 +43,17 @@ class CountrySearch extends Country
      */
     public function search($params)
     {
-        $query = ClassSection::find()->joinWith('class')->joinWith('section');
+        $query = Country::find();
 
-        // add conditions that should always apply here\
-
-        $options['query'] = $query;
-        if (!$this->pagination) {
-            $options['pagination'] = $this->pagination;
-        }
-        else {
-            $options['pagination']['pageSize'] = Yii::$app->params['paginationLimit'];
-        }
-       
-        $dataProvider = new ActiveDataProvider($options);
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+        ]);
 
         $this->load($params);
 
-        if (!$this->validate()) {
-            // uncomment the following line if you do not want to return any records when validation fails
-            // $query->where('0=1');
-            return $dataProvider;
-        }
- 
-        
-        $query->orderBy(['country.id' => SORT_ASC]);
+        $query->andWhere(['is_deleted' => Country::RECORD_DELETED_NO]);
+        $query->andFilterWhere(['like', 'name', $this->name]);
+
         return $dataProvider;
     }
 

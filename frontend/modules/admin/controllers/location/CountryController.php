@@ -4,6 +4,7 @@ namespace frontend\modules\admin\controllers\location;
 
 use Yii;
 use frontend\modules\admin\controllers\AdminController;
+use common\models\location\CountrySearch;
 
 /**
  * Description of CountryController
@@ -19,11 +20,12 @@ class CountryController extends AdminController
      */
     public function actionIndex()
     {
-        $searchModel = new \common\models\Country;
-        $searchModel->schoolId = $this->schoolId;
+        $model = new \common\models\location\Country;
+        $searchModel = new CountrySearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('index', [
+                    'model' => $model,
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider,
         ]);
