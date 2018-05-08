@@ -5,7 +5,7 @@ namespace common\models\base;
 use Yii;
 
 /**
- * This is the model class for table "cms".
+ * This is the model class for table "list_type".
  *
  * @property int $id
  * @property string $guid
@@ -22,14 +22,14 @@ use Yii;
  * @property User $createdBy
  * @property User $modifiedBy
  */
-class Cms extends \yii\db\ActiveRecord
+class ListType extends \yii\db\ActiveRecord
 {
     /**
      * @inheritdoc
      */
     public static function tableName()
     {
-        return 'cms';
+        return 'list_type';
     }
 
     /**
