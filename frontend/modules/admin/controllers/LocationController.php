@@ -4,16 +4,14 @@ namespace frontend\modules\admin\controllers\location;
 
 use Yii;
 use frontend\modules\admin\controllers\AdminController;
-use common\models\location\CountrySearch;
 
 /**
- * Description of StateController
+ * Description of LocationController
  *
  * @author Ravi Sikarwar
  */
-class StateController extends AdminController
+class LocationController extends AdminController
 {
-
     /**
      * List country 
      * @return type
@@ -22,6 +20,32 @@ class StateController extends AdminController
     {
         $model = new \common\models\location\Country;
         $searchModel = new CountrySearch;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+
+        return $this->render('index', [
+                    'model' => $model,
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider,
+        ]);
+    }
+    
+     public function actionCountry()
+    {
+        $model = new \common\models\location\Country;
+        $searchModel = new CountrySearch;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+
+        return $this->render('index', [
+                    'model' => $model,
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider,
+        ]);
+    }
+
+    public function actionState()
+    {
+        $model = new \common\models\location\State;
+        $searchModel = new \common\models\location\StateSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('index', [
