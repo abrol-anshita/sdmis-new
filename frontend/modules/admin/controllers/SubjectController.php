@@ -1,0 +1,80 @@
+<?php
+
+namespace frontend\modules\admin\controllers;
+
+use Yii;
+use common\models\Subject;
+use common\models\caching\ModelCache;
+
+/**
+ * Description of SubjectController
+ *
+ * @author Azam
+ */
+class SubjectController extends AdminController
+{
+
+    public function actionIndex()
+    {
+        $searchModel = new \common\models\SubjectSearch;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionSave($guid = NULL)
+    {
+        if($guid !== NULL) {
+            $model = Subject::findByGuid($guid, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if ($model === NULL) {
+                throw new \yii\web\HttpException("Invalid course!");
+            }
+            $model->modified_by = Yii::$app->user->id;
+        }
+        else {
+            $model = new Subject;
+            $model->created_by = Yii::$app->user->id;
+            $model->modified_by = Yii::$app->user->id;
+        }        
+        
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('Subject saved successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['subject/index']));
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        
+        return $this->render('save', ['model' => $model]);
+    }
+
+    public function actionDelete($guid)
+    {
+        $model = Subject::findByGuid($guid, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if ($model === NULL) {
+            throw new \yii\web\HttpException("Invalid Subject!");
+        }
+            
+        try {
+            $model->is_deleted = ModelCache::IS_DELETED_YES;
+            $model->modified_by = Yii::$app->user->id;
+            $model->save(TRUE, ['is_deleted', 'modified_by']);
+
+            $this->setSuccessMessage('Subject deleted successfully.');
+            return $this->redirect(\yii\helpers\Url::toRoute(['subject/index']));
+        }
+        catch (\Exception $ex) {
+            throw new \yii\web\HttpException($ex->getMessage());
+        }
+    }
+
+}

@@ -41,11 +41,10 @@ class Course extends \yii\db\ActiveRecord
     {
         return [
             [['guid', 'name'], 'required'],
-            [['maximum_subjects', 'part_admission_maximum_subjects', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['is_active', 'is_deleted', 'maximum_subjects', 'part_admission_maximum_subjects', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['guid'], 'string', 'max' => 40],
             [['name'], 'string', 'max' => 100],
             [['code'], 'string', 'max' => 20],
-            [['is_active', 'is_deleted'], 'string', 'max' => 1],
             [['guid'], 'unique'],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
