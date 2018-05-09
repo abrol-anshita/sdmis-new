@@ -4,6 +4,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 
 $this->title = 'List Type Manager';
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -18,26 +19,23 @@ $this->title = 'List Type Manager';
                                 <div class="section-head">
                                     <div class="section-head--title">LIST TYPE MANAGER</div>
                                     <div class="section-head__optionSets">
+                                        <div class="section-head__optionSets--filter">Advance Search <i class="icon fa fa-angle-down"></i></div>
                                         <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['list-type/create']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
                                     </div>
                                 </div>
-
+                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
                             </div>
                             <?php
                             $gridView = GridView::begin([
-                                        'options' => [
-                                            'class' => 'table-responsive scrolling'
-                                        ],
                                         'tableOptions' => [
                                             'class' => 'table'
                                         ],
-                                        'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                        'layout' => "{items}\n{summary}\n<div class='pull-right'>{pager}</div>",
                                         'dataProvider' => $dataProvider,
-                                        //'filterModel' => $searchModel,
-                                        'filterSelector' => "input[name='ClassSearch[search]']",
+                                        'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
+                                        'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n{summary}\n{pager}",
+                                        'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [
                                             'prevPageLabel' => 'Previous',

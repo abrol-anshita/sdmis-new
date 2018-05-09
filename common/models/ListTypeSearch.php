@@ -14,7 +14,7 @@ use common\models\ListType;
  */
 class ListTypeSearch extends ListType
 {
-    public $search;
+    public $name;
     public $type;
     
     /**
@@ -30,7 +30,7 @@ class ListTypeSearch extends ListType
     {
         $baseRules = parent::rules();
         $myRules = [
-            [['search', 'type'], 'string'],
+            [['name', 'type'], 'string'],
         ];
 
         return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
@@ -52,10 +52,12 @@ class ListTypeSearch extends ListType
         ]);
 
         $this->load($params);
-        
-        $query->andFilterWhere(['like', 'list_type.name', $this->search]);;
+
+        $query->andFilterWhere(['like', 'list_type.name', $this->name]);
+        $query->andFilterWhere(['list_type.type' => $this->type]);
         $query->orderBy(['created_on' => SORT_DESC]);
 
         return $dataProvider;
     }
+
 }
