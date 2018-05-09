@@ -25,22 +25,43 @@ var LocationController = (function ($) {
                 success: function (data, textStatus, jqXHR) {
                     if (data.success == "1") {
                         elem.data('status', data.status);
-                        var html = (data.status == "1") ? "<a href='javascript:;' title='Active'><span class='badge badge-success'>Active</span><i class='fa fa-spin fa-spinner hide'></i></a>" : "<a href='javascript:;' title='Inactive'><span class='badge badge-danger'>Inactive</span><i class='fa fa-spin fa-spinner hide'></i></a>";
-                        elem.html(html);
+                        if (params.module == 'status') {
+                            var html = (data.status == "1") ? "<a href='javascript:;' title='Active'><span class='badge badge-success'>Active</span><i class='fa fa-spin fa-spinner hide'></i></a>" : "<a href='javascript:;' title='Inactive'><span class='badge badge-danger'>Inactive</span><i class='fa fa-spin fa-spinner hide'></i></a>";
+                            elem.html(html);
+                        }
+                        if (params.module == 'delete') {
+                            toastr.success("Record deleted successfully.");
+                            $.pjax.reload({container: '#countryDataList', timeout: false});
+                        }
                     }
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
-                    elem.find('.badge').removeClass('hide');
-                    elem.find('.fa').addClass('hide');
+                    if (params.module == 'status') {
+                        elem.find('.badge').removeClass('hide');
+                        elem.find('.fa').addClass('hide');
+                    }
+                    if (params.module == 'delete') {
+                        elem.find('.fa').removeClass('fa-spin fa-spinner').addClass('fa-trash'); // delete 
+                    }
                     $().General_ShowErrorMessage({message: jqXHR.responseText});
                 },
                 beforeSend: function (jqXHR, settings) {
-                    elem.find('.badge').addClass('hide');
-                    elem.find('.fa').removeClass('hide');
+                    if (params.module == 'status') {
+                        elem.find('.badge').addClass('hide');
+                        elem.find('.fa').removeClass('hide');
+                    }
+                    if (params.module == 'delete') {
+                        elem.find('.fa').removeClass('fa-trash').addClass('fa-spin fa-spinner');
+                    }
                 },
                 complete: function (jqXHR, textStatus) {
-                    elem.find('.badge').removeClass('hide');
-                    elem.find('.fa').addClass('hide');
+                    if (params.module == 'status') {
+                        elem.find('.badge').removeClass('hide');
+                        elem.find('.fa').addClass('hide');
+                    }
+                    if (params.module == 'delete') {
+                        elem.find('.fa').removeClass('fa-spin fa-spinner').addClass('fa-trash');
+                    }
                 }
             });
         }
@@ -85,7 +106,7 @@ LocationController.CreateUpdate = (function ($) {
                 },
                 callback: function (result) {
                     if (result === true) {
-                        var params = {url: url, type: 'get'};
+                        var params = {url: url, type: 'post', module: 'delete'};
                         LocationController.sendAjaxRequest(elem, params);
                     }
                 }
@@ -100,7 +121,7 @@ LocationController.CreateUpdate = (function ($) {
             if (typeof url === 'undefined' || url === '') {
                 return;
             }
-            var params = {url: url, type: 'post'};
+            var params = {url: url, type: 'post', module: 'status'};
             LocationController.sendAjaxRequest(elem, params);
         });
     };
