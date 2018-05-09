@@ -19,6 +19,7 @@ use Yii;
  *
  * @property User $createdBy
  * @property User $modifiedBy
+ * @property State[] $states
  */
 class Country extends \yii\db\ActiveRecord
 {
@@ -79,5 +80,13 @@ class Country extends \yii\db\ActiveRecord
     public function getModifiedBy()
     {
         return $this->hasOne(User::className(), ['id' => 'modified_by']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStates()
+    {
+        return $this->hasMany(State::className(), ['country_id' => 'id']);
     }
 }
