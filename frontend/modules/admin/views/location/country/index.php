@@ -34,7 +34,7 @@ $this->registerJs('LocationController.createUpdate();');
                                     <div class="section-head--title">COUNTRY MANAGER</div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--addButton">
-                                            <a class="" href="<?= yii\helpers\Url::toRoute(['location/country/create']) ?>"><i class="fa fa-plus"></i>New</a>
+                                            <a class="" href="<?= yii\helpers\Url::toRoute(['location/add-country']) ?>"><i class="fa fa-plus"></i>New</a>
                                         </div>
                                     </div>
                                 </div>
@@ -78,13 +78,14 @@ $this->registerJs('LocationController.createUpdate();');
                                                     'width' => '10%'
                                                 ),
                                                 'contentOptions' => function ($model) {
-                                                    return array(
-                                                    'align' => 'center',
-                                                    'class' => 'updateStatus',
-                                                    'data-url' => Url::toRoute(['location/country/status', 'guid' => $model->guid])
-                                                );
-                                                }
-                                                 ,
+                                            return array(
+                                                'align' => 'center',
+                                                'class' => 'updateStatus',
+                                                'data-type' => 'country',
+                                                'data-url' => Url::toRoute(['location/status', 'guid' => $model->guid,'type'=>'country'])
+                                            );
+                                        }
+                                                ,
                                                 'filter' => array('1' => 'Active', '0' => 'Inactive'),
                                             ],
                                             [
@@ -93,18 +94,19 @@ $this->registerJs('LocationController.createUpdate();');
                                                 'template' => '{update} {delete}',
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['location/country/update', 'guid' => $model->guid]), [
+                                                        return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['location/update-country', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),
                                                                     'data-pjax' => '0',
                                                         ]);
                                                     },
                                                             'delete' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-trash"></i>','javascript:;', [
+                                                        return Html::a('<i class="fa fa-trash"></i>', 'javascript:;', [
                                                                     'title' => Yii::t('yii', 'Delete'),
-                                                                    'data-url' => Url::toRoute(['location/country/delete', 'guid' => $model->guid]),
+                                                                    'data-url' => Url::toRoute(['location/delete', 'guid' => $model->guid]),
                                                                     'class' => 'deleteRecord',
                                                                     //'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
                                                                     'data-method' => 'post',
+                                                                    'data-type' => 'country',
                                                                     'data-pjax' => '0',
                                                         ]);
                                                     },
@@ -122,11 +124,11 @@ $this->registerJs('LocationController.createUpdate();');
 
                                     $gridView->end();
                                     ?>
-                                            <?php Pjax::end() ?>
-                                        </div>
-                                    </section>
-                                </div> 
-                            </div>
+                                    <?php Pjax::end() ?>
                         </div>
                     </section>
-                </div>
+                </div> 
+            </div>
+        </div>
+    </section>
+</div>

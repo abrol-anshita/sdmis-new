@@ -45,7 +45,7 @@ $form = ActiveForm::begin([
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
                 <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'button peach small', 'name' => 'button']) ?>
-                <a href="<?= Url::toRoute(['location/country/index']) ?>" class="button grey small">Cancel</a>            
+                <a href="<?= Url::toRoute(['location/country']) ?>" class="button grey small">Cancel</a>            
             </div>
         </div>
     </div>
