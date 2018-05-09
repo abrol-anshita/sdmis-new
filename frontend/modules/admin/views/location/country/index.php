@@ -7,6 +7,8 @@ use yii\widgets\Pjax;
 
 $this->title = 'Country Manager';
 $this->params['breadcrumbs'][] = ['label' => 'Country'];
+
+$this->registerJs('LocationController.createUpdate();');
 ?>
 <div class="page__bar">
 <div class="container">
@@ -26,117 +28,103 @@ $this->params['breadcrumbs'][] = ['label' => 'Country'];
                 <div class="col-md-12 col-sm-12 col-xs-12">
                     <?= $this->render('/layouts/partials/flash-message.php') ?>
                     <section class="widget__wrapper">
-                        <div class="table__structure ">
-                            
+                        <div class="table__structure table__structure-scrollable">
+                            <div class="table__structure__head">
+                                <div class="section-head">
+                                    <div class="section-head--title">COUNTRY MANAGER</div>
+                                    <div class="section-head__optionSets">
+                                        <div class="section-head__optionSets--addButton">
+                                            <a class="" href="<?= yii\helpers\Url::toRoute(['location/country/create']) ?>"><i class="fa fa-plus"></i>New</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <?php Pjax::begin(['id' => 'countryDataList']); ?>
                             <?php
-                            $delAllUrl = Yii::$app->urlManager->createUrl(['beanstalkd/delete-all', 'returl' => urlencode(Url::current())]);
-                            $reqAllUrl = Yii::$app->urlManager->createUrl(['beanstalkd/requeue-all', 'returl' => urlencode(Url::current())]);
-                            $btns = <<<HTML
-                                            <button class="button red small pull-right  has-margin-left-10 deleteAllBtn" name="deleteAllBtn" data-url="{$delAllUrl}"><i class="fa fa-remove"></i> Delete All</button>
-                                            <button class="button  blue small pull-right requeueAllBtn" name="requeueAllBtn" data-url="{$reqAllUrl}"><i class="fa fa-refresh"></i> Requeue All</button>
-HTML;
-                            ?>
-                            <?php Pjax::begin(['id' => 'countryDataList']);?>
-                            <?=GridView::widget([
-                                'options' => [
-                                    'class' => 'table-responsive'
-                                ],
-                                'tableOptions' => [
-                                    'class' => 'table'
-                                ],
-                                'dataProvider' => $dataProvider,
-                                'filterModel' => $searchModel,
-                                'layout' => "{items}\n <table class='table'><tr><td>{summary}\n{pager}</td> <td>{$btns}</td></tr>",
-                                'columns' => [
-                                    [
-                                        'attribute' => 'id',
-                                        'filter' => true,
-                                        'enableSorting' => true,
-                                        'headerOptions' => array(
-                                            'width' => '10%'
-                                        ),
-                                        'contentOptions' => array(
-                                            'align' => 'center'
-                                        ),
-                                    ],
-                                    [
-                                        'attribute' => 'name',
-                                        'filter' => true,
-                                        'enableSorting' => true,
-                                        'headerOptions' => array(
-                                            'width' => '10%'
-                                        )
-                                    ],
-                                    
-                                    [
-                                        'class' => 'yii\grid\ActionColumn',
-                                        'header' => 'Data',
-                                        'template' => '{data}',
-                                        'buttons' => [
-                                            'data' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-database" style="font-size:18px"></i>', '#', [
-                                                            'title' => Yii::t('yii', 'View Data'),
-                                                            'data-pjax' => '0',
-                                                            'class' => 'btn loadDataBtn',
-                                                            'data-id' => $model->id
-                                                ]);
-                                            },
+                            $gridView = GridView::begin([
+                                        'options' => [
+                                            'class' => 'table-responsive scrolling'
                                         ],
-                                        'headerOptions' => array(
-                                            'width' => '5%',
-                                        ),
-                                        'contentOptions' => array(
-                                            'align' => 'center'
-                                        ),
-                                    ],
-                                    
-                                    [
-                                        'class' => 'yii\grid\ActionColumn',
-                                        'header' => 'Delete',
-                                        'template' => '{delete}',
-                                        'buttons' => [
-                                            'delete' => function ($url, $model, $key) {
-                                                $url = '/beanstalkd/delete?id=' . $model->id . '&returl=' . urlencode(Url::current());
-                                                return Html::a('<i class="fa fa-remove text-red" style="font-size:18px"></i>', $url, [
-                                                            'title' => Yii::t('yii', 'Delete Job'),
-                                                            'data-pjax' => '0',
-                                                            'class' => "btn deleteBtn"
-                                                ]);
-                                            }
+                                        'tableOptions' => [
+                                            'class' => 'table'
                                         ],
-                                        'headerOptions' => array(
-                                            'width' => '5%',
-                                        ),
-                                        'contentOptions' => array(
-                                            'align' => 'center'
-                                        ),
-                                    ],
-                                    [
-                                        'class' => 'yii\grid\CheckboxColumn',
-                                        'name' => 'id',
-                                        'headerOptions' => array(
-                                            'width' => '5%',
-                                        ),
-                                    ],
-                                ],
-                            ]);
-                            
-                            ?>
-                            <?php Pjax::end() ?>
- 
+                                        'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
+                                        'layout' => "{items}\n{summary}\n<div class='pull-right'>{pager}</div>",
+                                        'dataProvider' => $dataProvider,
+                                        'filterSelector' => "input[name='CountrySearch[search]']",
+                                        'emptyTextOptions' => ['class' => 'empty text-center'],
+                                        'pager' => [
+                                            'prevPageLabel' => 'Previous',
+                                            'nextPageLabel' => 'Next',
+                                        ],
+                                        'columns' => [
+                                            [
+                                                'attribute' => 'id',
+                                            ],
+                                            [
+                                                'attribute' => 'name',
+                                                'value' => function ($model) {
+                                                    return strtoupper($model->name);
+                                                },
+                                            ],
+                                            [
+                                                'attribute' => 'status',
+                                                'header' => 'STATUS',
+                                                'format' => 'html',
+                                                'value' => function ($data) {
+                                                    return (($data->is_active) == 1) ? "<div class='check-status'><span class='badge badge-success'>Active</span><i class='fa fa-spin fa-spinner hide'></i></div>" : "<div class='check-status'><span class='badge badge-danger'>Inactive</span><i class='fa fa-spin fa-spinner hide'></i></div>";
+                                                },
+                                                'headerOptions' => array(
+                                                    'width' => '10%'
+                                                ),
+                                                'contentOptions' => function ($model) {
+                                                    return array(
+                                                    'align' => 'center',
+                                                    'class' => 'updateStatus',
+                                                    'data-url' => Url::toRoute(['location/country/status', 'guid' => $model->guid])
+                                                );
+                                                }
+                                                 ,
+                                                'filter' => array('1' => 'Active', '0' => 'Inactive'),
+                                            ],
+                                            [
+                                                'header' => 'ACTION',
+                                                'class' => 'yii\grid\ActionColumn',
+                                                'template' => '{update} {delete}',
+                                                'buttons' => [
+                                                    'update' => function ($url, $model, $key) {
+                                                        return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['location/country/update', 'guid' => $model->guid]), [
+                                                                    'title' => Yii::t('yii', 'Update'),
+                                                                    'data-pjax' => '0',
+                                                        ]);
+                                                    },
+                                                            'delete' => function ($url, $model, $key) {
+                                                        return Html::a('<i class="fa fa-trash"></i>', $url, [
+                                                                    'title' => Yii::t('yii', 'Delete'),
+                                                                    'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
+                                                                    'data-method' => 'post',
+                                                                    'data-pjax' => '0',
+                                                        ]);
+                                                    },
+                                                        ],
+                                                        'headerOptions' => [
+                                                            'width' => '15%',
+                                                            'class' => 'scrolling__element head'
+                                                        ],
+                                                        'contentOptions' => [
+                                                            'class' => 'scrolling__element'
+                                                        ]
+                                                    ],
+                                                ],
+                                    ]);
+
+                                    $gridView->end();
+                                    ?>
+                                            <?php Pjax::end() ?>
+                                        </div>
+                                    </section>
+                                </div> 
+                            </div>
                         </div>
-
                     </section>
-                </div> 
-            </div>
-        </div>
-    </section>
-</div>
-
-<!-- New class Modal -->
-<div id="newCountryModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="newCountryModal">
-    <?php //$this->render('partials/_country-form.php', ['model' => $model, 'url' => Url::toRoute(['location/add-country'])]) ?>
-</div>
-
-<!-- Update class Modal -->
-<div id="editCountryModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="editCountryModal"></div>
+                </div>

@@ -21,7 +21,7 @@ class Country extends BaseCountry
     
     public static function primaryKey()
     {
-        return ['id', 'unqid'];
+        return ['id', 'guid'];
     }
     
     /**
@@ -68,7 +68,7 @@ class Country extends BaseCountry
             $modelAQ->andWhere('country.is_deleted = :isDeleted', [':isDeleted' => $params['isDeleted']]);
         }
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new \common\models\caching\ModelCache())->getOrSetByParams($modelAQ, $params);
     }
 
     public static function findById($id, $params = [])
