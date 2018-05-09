@@ -49,8 +49,10 @@ var LocationController = (function ($) {
 LocationController.CreateUpdate = (function ($) {
     var attachEvents = function () {
         updateStatus();
+        deleteRecord();
         $(document).on('pjax:complete', function (event, xhr, textStatus, options) {
             updateStatus();
+            deleteRecord();
         });
 
         $(document).on('pjax:beforeSend', function (event, xhr, textStatus, options) {
@@ -59,18 +61,17 @@ LocationController.CreateUpdate = (function ($) {
     };
   
 
-    var deleteTerm = function () {
-        $('.deleteTerm').on('click', function (e) {
+    var deleteRecord = function () {
+        $('.deleteRecord').on('click', function (e) {
             e.preventDefault();
             var elem = $(this);
             var url = elem.data('url');
             if (typeof url === 'undefined' || url === '') {
                 return;
             }
-
             bootbox.confirm({
                 title: "Confirm",
-                message: "Do you really want to delete this class?",
+                message: "Do you really want to delete this record?",
                 className: "modal__wrapper",
                 buttons: {
                     confirm: {
@@ -84,27 +85,8 @@ LocationController.CreateUpdate = (function ($) {
                 },
                 callback: function (result) {
                     if (result === true) {
-                        $.ajax({
-                            type: 'post',
-                            url: url,
-                            dataType: 'json',
-                            success: function (data, textStatus, jqXHR) {
-                                if (data.success == "1") {
-                                    toastr.success("Record deleted successfully.");
-                                    $.pjax.reload({container: '#classDataList', timeout: false});
-                                }
-                            },
-                            error: function (jqXHR, textStatus, errorThrown) {
-                                elem.find('.fa').removeClass('fa-spin fa-spinner').addClass('fa-trash');
-                                $().General_ShowErrorMessage({message: jqXHR.responseText});
-                            },
-                            beforeSend: function (jqXHR, settings) {
-                                elem.find('.fa').removeClass('fa-trash').addClass('fa-spin fa-spinner');
-                            },
-                            complete: function (jqXHR, textStatus) {
-                                elem.find('.fa').removeClass('fa-spin fa-spinner').addClass('fa-trash');
-                            }
-                        });
+                        var params = {url: url, type: 'get'};
+                        LocationController.sendAjaxRequest(elem, params);
                     }
                 }
             });

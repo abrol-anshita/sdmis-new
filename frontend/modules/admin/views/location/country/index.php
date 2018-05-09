@@ -99,9 +99,11 @@ $this->registerJs('LocationController.createUpdate();');
                                                         ]);
                                                     },
                                                             'delete' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-trash"></i>', $url, [
+                                                        return Html::a('<i class="fa fa-trash"></i>','javascript:;', [
                                                                     'title' => Yii::t('yii', 'Delete'),
-                                                                    'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
+                                                                    'data-url' => Url::toRoute(['location/country/delete', 'guid' => $model->guid]),
+                                                                    'class' => 'deleteRecord',
+                                                                    //'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
                                                                     'data-method' => 'post',
                                                                     'data-pjax' => '0',
                                                         ]);

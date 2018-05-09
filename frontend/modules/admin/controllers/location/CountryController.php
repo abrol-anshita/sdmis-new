@@ -15,7 +15,7 @@ class CountryController extends AdminController
 {
 
     /**
-     * 
+     * List country 
      * @return type
      */
     public function actionIndex()
@@ -38,6 +38,7 @@ class CountryController extends AdminController
     public function actionCreate()
     {
         $model = new \common\models\location\Country;
+        $model->created_by = \Yii::$app->user->id;
         if (\Yii::$app->request->isPost) {
             if ($model->load(\Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 \Yii::$app->session->setFlash('success', 'Country has been created successfully.');
@@ -52,21 +53,49 @@ class CountryController extends AdminController
     }
 
     /**
-     * 
+     * Update country based on guid
      * @param type $guid
+     * @return type
+     * @throws \components\exceptions\AppException
      */
     public function actionUpdate($guid)
     {
-        
+
+        $params['isDeleted'] = \common\models\location\Country::RECORD_DELETED_NO;
+        $params['resultFormat'] = 'object';
+        $model = $this->findCountryModel($guid, $params);
+        $model->modified_by = \Yii::$app->user->id;
+        if (\Yii::$app->request->isPost) {
+            if ($model->load(\Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                \Yii::$app->session->setFlash('success', 'Country has been updated successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['location/country/index']));
+            }
+            else {
+                $error = \yii\helpers\Html::errorSummary($model, ['header' => '']);
+                \Yii::$app->session->setFlash('error', $error);
+            }
+        }
+        return $this->render('create', ['model' => $model]);
     }
 
     /**
-     * 
+     * Delete country based on its guid
      * @param type $guid
+     * @return type
+     * @throws \components\exceptions\AppException
      */
-    public function actionDelete($guid)
+    function actionDelete($guid)
     {
-        
+        try {
+            $params['resultFormat'] = 'object';
+            $model = $this->findCountryModel($guid, $params);
+            $model->is_deleted = \common\models\location\Country::RECORD_DELETED_YES;
+            $model->save(['is_deleted']);
+            return \components\Helper::outputJsonResponse(['success' => 1]);
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
     }
 
     /**
@@ -80,17 +109,14 @@ class CountryController extends AdminController
         try {
             $params['isDeleted'] = \common\models\location\Country::RECORD_DELETED_NO;
             $params['resultFormat'] = 'object';
-            $model = $this->findCountryModel($guid,$params);
+            $model = $this->findCountryModel($guid, $params);
             $status = ($model->is_active == \common\models\location\Country::STATUS_ACTIVE) ? \common\models\location\Country::STATUS_INACTIVE : \common\models\location\Country::STATUS_ACTIVE;
             $model->is_active = $status;
             $model->save(['is_active']);
             return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
         }
         catch (\Exception $ex) {
-            echo '<pre>';
-            print_r($ex->getMessage());
-            die;
-            //throw new \components\exceptions\AppException($ex->getMessage());
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
 
