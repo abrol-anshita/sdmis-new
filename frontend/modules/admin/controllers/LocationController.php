@@ -12,47 +12,55 @@ use frontend\modules\admin\controllers\AdminController;
  */
 class LocationController extends AdminController
 {
+    
+    public function actionIndex()
+    {
+        $this->render('index');
+    }
+
     /**
      * List country 
      * @return type
      */
-    public function actionIndex()
+    public function actionCountry()
     {
         $model = new \common\models\location\Country;
         $searchModel = new CountrySearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
-        return $this->render('index', [
+        return $this->render('country', [
                     'model' => $model,
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider,
         ]);
     }
+
+    /**
+     * List States
+     * @return type
+     */
     
-     public function actionCountry()
-    {
-        $model = new \common\models\location\Country;
-        $searchModel = new CountrySearch;
-        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-
-        return $this->render('index', [
-                    'model' => $model,
-                    'searchModel' => $searchModel,
-                    'dataProvider' => $dataProvider,
-        ]);
-    }
-
     public function actionState()
     {
         $model = new \common\models\location\State;
         $searchModel = new \common\models\location\StateSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
-        return $this->render('index', [
+        return $this->render('state', [
                     'model' => $model,
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider,
         ]);
+    }
+    
+     /**
+     * List Distrcits
+     * @return type
+     */
+    
+    public function actionDistrict()
+    {
+        $this->render('district');
     }
 
     /**
