@@ -19,6 +19,7 @@
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/vendors/jquery.nicescroll/js/jquery.nicescroll.min.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/vendors/chosen-bootstrap/js/chosen.jquery.min.js"></script>
 
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/common/app.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/common/yii.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/common/yii.gridView.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/common/jquery.pjax.js"></script>

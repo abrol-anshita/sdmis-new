@@ -29,4 +29,15 @@ class AdminController extends \yii\web\Controller
             ],
         ];
     }
+    
+    public function setSuccessMessage($message)
+    {
+        Yii::$app->session->setFlash('success', $message);
+    }
+
+    public function setErrorMessage($message)
+    {
+        Yii::$app->session->setFlash('error', $message);
+    }
+
 }

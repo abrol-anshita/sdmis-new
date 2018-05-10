@@ -25,7 +25,7 @@ use Yii;
 class ListType extends \yii\db\ActiveRecord
 {
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public static function tableName()
     {
@@ -33,18 +33,16 @@ class ListType extends \yii\db\ActiveRecord
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function rules()
     {
         return [
             [['type'], 'required'],
-            [['modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
+            [['display_order', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
             [['guid'], 'string', 'max' => 36],
             [['type'], 'string', 'max' => 20],
             [['name'], 'string', 'max' => 255],
-            [['display_order'], 'string', 'max' => 4],
-            [['is_active', 'is_deleted'], 'string', 'max' => 2],
             [['guid'], 'unique'],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
@@ -52,7 +50,7 @@ class ListType extends \yii\db\ActiveRecord
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function attributeLabels()
     {
