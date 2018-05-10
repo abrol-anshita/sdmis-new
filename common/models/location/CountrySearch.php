@@ -51,7 +51,7 @@ class CountrySearch extends Country
 
         $this->load($params);
 
-        $query->andWhere(['is_deleted' => Country::RECORD_DELETED_NO]);
+        $query->andWhere(['is_deleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
         $query->andFilterWhere(['like', 'name', $this->name]);
 
         return $dataProvider;

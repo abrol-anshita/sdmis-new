@@ -13,11 +13,6 @@ use common\models\base\State AS BaseState;
 class State extends BaseState
 {
 
-    const STATUS_ACTIVE = 1;
-    const STATUS_INACTIVE = 0;
-    const RECORD_DELETED_YES = 1;
-    const RECORD_DELETED_NO = 0;
-
     public static function primaryKey()
     {
         return ['id', 'guid'];

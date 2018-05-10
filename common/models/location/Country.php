@@ -13,17 +13,11 @@ use common\models\base\Country AS BaseCountry;
 class Country extends BaseCountry
 {
 
-    const STATUS_ACTIVE = 1;
-    const STATUS_INACTIVE = 0;
-    
-    const RECORD_DELETED_YES = 1;
-    const RECORD_DELETED_NO = 0;
-    
     public static function primaryKey()
     {
         return ['id', 'guid'];
     }
-    
+
     /**
      * @inheritdoc
      */
@@ -40,7 +34,7 @@ class Country extends BaseCountry
             \components\behaviors\GuidBehavior::className()
         ];
     }
-    
+
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -80,7 +74,7 @@ class Country extends BaseCountry
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
-    
+
     public static function getCountryDropdown($params = [])
     {
         $queryParams = [

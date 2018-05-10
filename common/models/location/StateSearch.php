@@ -51,7 +51,7 @@ class StateSearch extends State
 
         $this->load($params);
 
-        $query->andWhere(['is_deleted' => State::RECORD_DELETED_NO]);
+        $query->andWhere(['is_deleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
         $query->andFilterWhere(['like', 'name', $this->name]);
 
         return $dataProvider;

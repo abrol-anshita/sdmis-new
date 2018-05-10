@@ -118,7 +118,7 @@ class LocationController extends AdminController
     }
 
     /**
-     * Update country based on guid
+     * Update state based on guid
      * @param type $guid
      * @return type
      * @throws \components\exceptions\AppException
@@ -147,7 +147,59 @@ class LocationController extends AdminController
      */
     public function actionDistrict()
     {
-        $this->render('district');
+        $model = new \common\models\location\State;
+        $searchModel = new \common\models\location\StateSearch();
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+
+        return $this->render('state/index', [
+                    'model' => $model,
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider,
+        ]);
+    }
+
+    /**
+     * Create District
+     * @return type
+     */
+    public function actionAddDistrict()
+    {
+        $model = new \common\models\location\State;
+        $model->created_by = \Yii::$app->user->id;
+        if (\Yii::$app->request->isPost) {
+            if ($model->load(\Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('State has been created successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['location/state']));
+            }
+            else {
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+        }
+        return $this->render('state/create', ['model' => $model]);
+    }
+
+    /**
+     * Update district based on guid
+     * @param type $guid
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionUpdateDistrict($guid)
+    {
+        $params['isDeleted'] = \common\models\caching\ModelCache::IS_DELETED_NO;
+        $params['resultFormat'] = 'object';
+        $model = $this->findStateModel($guid, $params);
+        $model->modified_by = \Yii::$app->user->id;
+        if (\Yii::$app->request->isPost) {
+            if ($model->load(\Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('State has been updated successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['location/state']));
+            }
+            else {
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+        }
+        return $this->render('state/create', ['model' => $model]);
     }
 
     /**
