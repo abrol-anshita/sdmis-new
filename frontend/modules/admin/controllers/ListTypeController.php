@@ -3,6 +3,8 @@
 namespace frontend\modules\admin\controllers;
 
 use Yii;
+use common\models\ListType;
+use common\models\caching\ModelCache;
 
 /**
  * Description of ListTypeController
@@ -39,7 +41,7 @@ class ListTypeController extends AdminController
 
     public function actionEdit($guid)
     {
-        $listTypeModel = \common\models\ListType::findByGuid($guid);
+        $listTypeModel = ListType::findByGuid($guid);
         if ($listTypeModel === NULL) {
             throw new \yii\web\HttpException("Sorry, Invalid list type.");
         }
@@ -57,12 +59,12 @@ class ListTypeController extends AdminController
 
     public function actionDelete($guid)
     {
-        $model = \common\models\ListType::findByGuid($guid, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+        $model = ListType::findByGuid($guid, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
         if ($model === NULL) {
             throw new \yii\web\HttpException("Sorry, Invalid list type.");
         }
         try {
-            $model->is_deleted = \common\models\ListType::IS_DELETED_YES;
+            $model->is_deleted = ListType::IS_DELETED_YES;
             $model->modified_by = Yii::$app->user->id;
             $model->save(TRUE, ['is_deleted', 'modified_by']);
 
@@ -73,5 +75,19 @@ class ListTypeController extends AdminController
             throw new \yii\web\HttpException($ex->getMessage());
         }
     }
+    
+    public function actionStatus($guid)
+    {
+        try {
+            $model = ListType::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+            $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
+            $model->is_active = $status;
+            $model->save(TRUE, ['is_active']);
 
+            return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException("Oops! You are trying to access list type doesn't exist or deleted.");
+        }
+    }
 }

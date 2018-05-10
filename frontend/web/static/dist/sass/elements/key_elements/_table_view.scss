@@ -5,8 +5,10 @@
     &__structure {
         margin-bottom: 40px;
         width: $viewportSize;
-        background: darken($defaultbg,5%) none repeat scroll 0 0;
-        @include padding(15px);
+        &.grey-bg {
+            background: darken($defaultbg,5%) none repeat scroll 0 0;
+            @include padding(15px);
+        }
         &__head {
             .section-head {
                 background: $white none repeat scroll 0 0;
@@ -49,7 +51,7 @@
                 }
                 .scrolling__element {
                     position: absolute;
-                    right: 15px;
+                    right: 0px; 
                     top: auto;
                     background: $white none repeat scroll 0 0; 
                     width: 150px;
@@ -58,6 +60,14 @@
                     }
                     &.head {
                         @include padding(8.5px 12px);
+                    }
+                }
+                &.no-data, &.noFix { 
+                    width: $viewportSize !important;
+                    white-space: normal;
+                    .scrolling__element {
+                        position: relative;
+                        width: auto !important;
                     }
                 }
             }
@@ -127,9 +137,9 @@
                 }
                 .check-status {
                     min-width: 55px;
-                    text-align: center;
+                    text-align: left;  
                     span {
-                        display: block;
+                        display: inline-block;
                     }
                 }
             }
@@ -140,8 +150,45 @@
             tbody>tr:last-child td.scrolling__element {
                 @include padding(8.5px 12px);
             }
+            tbody > tr > td {
+                &.scrolling__element {
+                    a {
+                        @include padding(0 8px);
+                        &.update {
+                            color: $blue;
+                        }
+                        &.delete {
+                            color: $red;
+                        }
+                        &.external {
+                            color: $green;
+                        }
+                        &.view {
+                            color: $themePeach2;
+                        }
+                    }
+                }
+            }
         }
-        
+        .table__bottom-section {
+            @include flexbox();
+            @include justify-content(space-between);
+            @include align-items(center);
+            @include padding(10px);
+            &--pagination {
+                .pagination {
+                    margin: 0px;
+                    @media #{$media-tablet} {
+                        margin: 10px 0;
+                    }
+                }
+            }
+            @media #{$media-tablet} {
+                @include flex-direction(column,vertical);
+                @include justify-content(flex-start);
+                @include align-items(flex-start);
+            }
+        }
         
         
         
