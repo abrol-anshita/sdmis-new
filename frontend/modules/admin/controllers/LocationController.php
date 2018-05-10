@@ -65,10 +65,11 @@ class LocationController extends AdminController
     {
 
         $params['isDeleted'] = \common\models\caching\ModelCache::IS_DELETED_NO;
-        $params['resultFormat'] = 'object';
+        $params['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
         $model = $this->findCountryModel($guid, $params);
-        $model->modified_by = \Yii::$app->user->id;
+      
         if (\Yii::$app->request->isPost) {
+              $model->modified_by = \Yii::$app->user->id;
             if ($model->load(\Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Country has been updated successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['location/country']));
@@ -126,7 +127,7 @@ class LocationController extends AdminController
     public function actionUpdateState($guid)
     {
         $params['isDeleted'] = \common\models\caching\ModelCache::IS_DELETED_NO;
-        $params['resultFormat'] = 'object';
+        $params['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
         $model = $this->findStateModel($guid, $params);
         $model->modified_by = \Yii::$app->user->id;
         if (\Yii::$app->request->isPost) {
@@ -147,11 +148,11 @@ class LocationController extends AdminController
      */
     public function actionDistrict()
     {
-        $model = new \common\models\location\State;
-        $searchModel = new \common\models\location\StateSearch();
+        $model = new \common\models\location\District;
+        $searchModel = new \common\models\location\DistrictSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
-        return $this->render('state/index', [
+        return $this->render('district/index', [
                     'model' => $model,
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider,
@@ -164,18 +165,18 @@ class LocationController extends AdminController
      */
     public function actionAddDistrict()
     {
-        $model = new \common\models\location\State;
+        $model = new \common\models\location\District;
         $model->created_by = \Yii::$app->user->id;
         if (\Yii::$app->request->isPost) {
             if ($model->load(\Yii::$app->request->post()) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage('State has been created successfully.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['location/state']));
+                $this->setSuccessMessage('District has been created successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['location/district']));
             }
             else {
                 $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
         }
-        return $this->render('state/create', ['model' => $model]);
+        return $this->render('district/create', ['model' => $model]);
     }
 
     /**
@@ -187,19 +188,19 @@ class LocationController extends AdminController
     public function actionUpdateDistrict($guid)
     {
         $params['isDeleted'] = \common\models\caching\ModelCache::IS_DELETED_NO;
-        $params['resultFormat'] = 'object';
-        $model = $this->findStateModel($guid, $params);
+        $params['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
+        $model = $this->findDistrictModel($guid, $params);
         $model->modified_by = \Yii::$app->user->id;
         if (\Yii::$app->request->isPost) {
             if ($model->load(\Yii::$app->request->post()) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage('State has been updated successfully.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['location/state']));
+                $this->setSuccessMessage('District has been updated successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['location/district']));
             }
             else {
                 $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
         }
-        return $this->render('state/create', ['model' => $model]);
+        return $this->render('district/create', ['model' => $model]);
     }
 
     /**
@@ -275,10 +276,26 @@ class LocationController extends AdminController
         }
     }
 
+      /**
+     * Finds the state model based on guid.
+     * @param string $guid
+     * @return object
+     * @throws \components\exceptions\AppException
+     */
+    protected function findDistrictModel($guid, $params = [])
+    {
+        if (($model = \common\models\location\District::findByGuid($guid, $params)) !== NULL) {
+            return $model;
+        }
+        else {
+            throw new \components\exceptions\AppException('Oops! Look like you trying to access model doesn\'t exist.');
+        }
+    }
+
     protected function _findModelByType($guid, $type)
     {
-        $params['isDeleted'] = \common\models\location\Country::RECORD_DELETED_NO;
-        $params['resultFormat'] = 'object';
+        $params['isDeleted'] = \common\models\caching\ModelCache::IS_DELETED_NO;
+        $params['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
         switch ($type) {
             case 'country':
                 $model = $this->findCountryModel($guid, $params);

@@ -74,5 +74,25 @@ class State extends BaseState
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
+    
+    public static function getStateDropdown($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'state.id', 'state.name'
+            ],
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => 'all',
+        ];
+        $stateModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if ($stateModel !== NULL) {
+            foreach ($stateModel as $state) {
+                $list[$state['id']] = $state['name'];
+            }
+        }
+        return $list;
+    }
 
 }
