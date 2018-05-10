@@ -1,15 +1,16 @@
 <?php
-namespace common\models;
+namespace common\models\search;
 
 use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
+use common\models\CourseGroup;
 /**
- * Description of SubjectSearch
+ * Description of CourseGroupSearch
  *
  * @author Azam
  */
-class SubjectSearch extends Subject
+class CourseGroupSearch extends CourseGroup
 {
     public $search;
     
@@ -41,8 +42,8 @@ class SubjectSearch extends Subject
      */
     public function search($params)
     {
-        $query = Subject::find()
-                ->where('subject.is_deleted = :isDeleted', [':isDeleted' => caching\ModelCache::IS_DELETED_NO]);
+        $query = CourseGroup::find()
+                ->where('course_group.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -50,8 +51,8 @@ class SubjectSearch extends Subject
 
         $this->load($params);
         
-        $query->andFilterWhere(['like', 'subject.name', $this->search]);
-        $query->orderBy(['subject.created_on' => SORT_DESC]);
+        $query->andFilterWhere(['like', 'course_group.name', $this->search]);
+        $query->orderBy(['course_group.created_on' => SORT_DESC]);
 
         return $dataProvider;
     }

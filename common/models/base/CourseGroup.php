@@ -22,6 +22,8 @@ use Yii;
  *
  * @property User $createdBy
  * @property User $modifiedBy
+ * @property CourseGroup $parent
+ * @property CourseGroup[] $courseGroups
  * @property CourseGroupSubject[] $courseGroupSubjects
  */
 class CourseGroup extends \yii\db\ActiveRecord
@@ -47,6 +49,7 @@ class CourseGroup extends \yii\db\ActiveRecord
             [['guid'], 'unique'],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
+            [['parent_id'], 'exist', 'skipOnError' => true, 'targetClass' => CourseGroup::className(), 'targetAttribute' => ['parent_id' => 'id']],
         ];
     }
 
@@ -85,6 +88,22 @@ class CourseGroup extends \yii\db\ActiveRecord
     public function getModifiedBy()
     {
         return $this->hasOne(User::className(), ['id' => 'modified_by']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getParent()
+    {
+        return $this->hasOne(CourseGroup::className(), ['id' => 'parent_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCourseGroups()
+    {
+        return $this->hasMany(CourseGroup::className(), ['parent_id' => 'id']);
     }
 
     /**

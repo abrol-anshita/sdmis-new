@@ -16,7 +16,7 @@ class CourseController extends AdminController
 
     public function actionIndex()
     {
-        $searchModel = new \common\models\CourseSearch;
+        $searchModel = new \common\models\search\CourseSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('index', [

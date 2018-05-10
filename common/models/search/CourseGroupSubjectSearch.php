@@ -1,17 +1,20 @@
 <?php
-namespace common\models;
+namespace common\models\search;
 
 use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
+use common\models\CourseGroupSubject;
 /**
- * Description of CourseSearch
+ * Description of CourseGroupSubjectSearch
  *
  * @author Azam
  */
-class CourseSearch extends Course
+class CourseGroupSubjectSearch extends CourseGroupSubject
 {
-    public $search;
+    public $course_group_id;
+    public $course_id;
+    public $subject_id;
     
     /**
      * @inheritdoc
@@ -26,7 +29,7 @@ class CourseSearch extends Course
     {
         $baseRules = parent::rules();
         $myRules = [
-            [['search'], 'string'],
+            [['course_group_id', 'course_id', 'subject_id'], 'integer'],
         ];
 
         return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
@@ -41,17 +44,15 @@ class CourseSearch extends Course
      */
     public function search($params)
     {
-        $query = Course::find()
-                ->where('course.is_deleted = :isDeleted', [':isDeleted' => caching\ModelCache::IS_DELETED_NO]);
-
+        $query = CourseGroupSubject::find();
+        
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
         ]);
 
         $this->load($params);
         
-        $query->andFilterWhere(['like', 'course.name', $this->search]);
-        $query->orderBy(['course.created_on' => SORT_DESC]);
+        $query->orderBy(['course_group_subject.created_on' => SORT_DESC]);
 
         return $dataProvider;
     }
