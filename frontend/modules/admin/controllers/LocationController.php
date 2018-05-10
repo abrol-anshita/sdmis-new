@@ -42,8 +42,8 @@ class LocationController extends AdminController
     public function actionAddCountry()
     {
         $model = new \common\models\location\Country;
-        $model->created_by = \Yii::$app->user->id;
         if (\Yii::$app->request->isPost) {
+            $model->created_by = \Yii::$app->user->id;
             if ($model->load(\Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Country has been created successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['location/country']));
@@ -105,8 +105,8 @@ class LocationController extends AdminController
     public function actionAddState()
     {
         $model = new \common\models\location\State;
-        $model->created_by = \Yii::$app->user->id;
         if (\Yii::$app->request->isPost) {
+            $model->created_by = \Yii::$app->user->id;
             if ($model->load(\Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('State has been created successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['location/state']));
@@ -129,8 +129,8 @@ class LocationController extends AdminController
         $params['isDeleted'] = \common\models\caching\ModelCache::IS_DELETED_NO;
         $params['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
         $model = $this->findStateModel($guid, $params);
-        $model->modified_by = \Yii::$app->user->id;
         if (\Yii::$app->request->isPost) {
+            $model->modified_by = \Yii::$app->user->id;
             if ($model->load(\Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('State has been updated successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['location/state']));
@@ -166,8 +166,8 @@ class LocationController extends AdminController
     public function actionAddDistrict()
     {
         $model = new \common\models\location\District;
-        $model->created_by = \Yii::$app->user->id;
         if (\Yii::$app->request->isPost) {
+            $model->created_by = \Yii::$app->user->id;
             if ($model->load(\Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('District has been created successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['location/district']));
@@ -190,8 +190,8 @@ class LocationController extends AdminController
         $params['isDeleted'] = \common\models\caching\ModelCache::IS_DELETED_NO;
         $params['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
         $model = $this->findDistrictModel($guid, $params);
-        $model->modified_by = \Yii::$app->user->id;
         if (\Yii::$app->request->isPost) {
+            $model->modified_by = \Yii::$app->user->id;
             if ($model->load(\Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('District has been updated successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['location/district']));

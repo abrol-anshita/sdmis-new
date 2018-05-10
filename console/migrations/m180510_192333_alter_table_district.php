@@ -15,6 +15,9 @@ class m180510_192333_alter_table_district extends Migration
         $this->db->createCommand("ALTER TABLE `district`   
   DROP COLUMN `is_required`;
 ")->execute();
+        $this->db->createCommand("ALTER TABLE  `district`   
+  CHANGE `is_deleted` `is_deleted` TINYINT(1) DEFAULT 0  NULL;
+")->execute();
 
     }
 
