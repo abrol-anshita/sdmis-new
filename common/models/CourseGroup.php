@@ -62,4 +62,19 @@ class CourseGroup extends BaseCourseGroup
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
 
+    public static function getParentCourseListDropdown()
+    {
+        $parentList = self::findByParams([
+            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+            'status' => caching\ModelCache::IS_ACTIVE_YES,
+            'returnAll' => TRUE
+        ]);
+                
+        $courseGroup = [];
+        foreach($parentList as $list) {
+            $courseGroup[$list['id']] = $list['name'];
+        }
+        
+        return $courseGroup;
+    }
 }

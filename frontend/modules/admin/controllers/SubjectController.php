@@ -16,7 +16,7 @@ class SubjectController extends AdminController
 
     public function actionIndex()
     {
-        $searchModel = new \common\models\SubjectSearch;
+        $searchModel = new \common\models\search\SubjectSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('index', [
