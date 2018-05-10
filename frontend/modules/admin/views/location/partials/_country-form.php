@@ -23,7 +23,7 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'c9n-ippt',
             'placeholder' => 'Name'
-        ])->label(\Yii::t('admin', 'name'))
+        ])->label('Name')
         ?>
 
     </div>
@@ -36,7 +36,7 @@ $form = ActiveForm::begin([
                 ])
                 ->dropDownList(
                         ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
-                )->label(\Yii::t('admin', 'status'))
+                )->label('Status')
         ?>
     </div>
 </div>
