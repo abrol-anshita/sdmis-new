@@ -39,7 +39,7 @@ $this->registerJs('LocationController.createUpdate();');
                                     </div>
                                 </div>
                             </div>
-                            <?php Pjax::begin(['id' => 'countryDataList']); ?>
+                            <?php Pjax::begin(['id' => 'DataList']); ?>
                             <?php
                             $gridView = GridView::begin([
                                         'options' => [

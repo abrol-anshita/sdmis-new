@@ -44,11 +44,12 @@ class State extends \yii\db\ActiveRecord
     {
         return [
             [['country_id', 'is_aadhaar_state', 'is_study_center_state', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
-            [['name'], 'required'],
+            [['name', 'shortcode'], 'required'],
             [['guid'], 'string', 'max' => 36],
             [['name', 'pincode'], 'string', 'max' => 100],
             [['shortcode', 'code'], 'string', 'max' => 2],
             [['name'], 'unique'],
+            [['shortcode'], 'unique'],
             [['guid'], 'unique'],
             [['country_id'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['country_id' => 'id']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],

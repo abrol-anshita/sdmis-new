@@ -31,7 +31,7 @@ var LocationController = (function ($) {
                         }
                         if (params.module == 'delete') {
                             toastr.success("Record deleted successfully.");
-                            $.pjax.reload({container: '#countryDataList', timeout: false});
+                            $.pjax.reload({container: '#DataList', timeout: false});
                         }
                     }
                 },

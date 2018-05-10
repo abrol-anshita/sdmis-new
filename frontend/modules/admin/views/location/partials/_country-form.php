@@ -9,7 +9,7 @@ $hide = (isset($model->id) && ($model->id) > 0 ) ? 'hide' : '';
 ?>
 <?php
 $form = ActiveForm::begin([
-            'id' => 'create-partner-form',
+            'id' => 'countryForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'
@@ -23,7 +23,7 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'c9n-ippt',
             'placeholder' => 'Name'
-        ])
+        ])->label(\Yii::t('admin', 'name'))
         ?>
 
     </div>
@@ -36,7 +36,7 @@ $form = ActiveForm::begin([
                 ])
                 ->dropDownList(
                         ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
-                )
+                )->label(\Yii::t('admin', 'status'))
         ?>
     </div>
 </div>

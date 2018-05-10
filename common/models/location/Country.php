@@ -80,5 +80,25 @@ class Country extends BaseCountry
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
+    
+    public static function getCountryDropdown($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'country.id', 'country.name'
+            ],
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => 'all',
+        ];
+        $countryModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if ($countryModel !== NULL) {
+            foreach ($countryModel as $country) {
+                $list[$country['id']] = $country['name'];
+            }
+        }
+        return $list;
+    }
 
 }

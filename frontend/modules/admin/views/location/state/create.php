@@ -2,7 +2,7 @@
 
 use \yii\helpers\Url;
 
-$title = (isset($model->id) && $model->id > 0) ? 'Edit Country' : 'Create Country';
+$title = (isset($model->id) && $model->id > 0) ? 'Edit State' : 'Create State';
 $this->title = $title;
 ?>
 <div class="page__bar">
@@ -22,7 +22,7 @@ $this->title = $title;
             <div class="col-md-12 col-xs-12">
                 <?= $this->render('/layouts/partials/flash-message.php') ?>
                 <section class="widget__wrapper">
-                    <?= $this->render('/location/partials/_country-form.php', ['model' => $model]) ?>
+                    <?= $this->render('/location/partials/_state-form.php', ['model' => $model]) ?>
                 </section>
             </div>
         </div>

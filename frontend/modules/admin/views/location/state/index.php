@@ -34,12 +34,12 @@ $this->registerJs('LocationController.createUpdate();');
                                     <div class="section-head--title">STATE MANAGER</div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--addButton">
-                                            <a class="" href="<?= yii\helpers\Url::toRoute(['location/state/create']) ?>"><i class="fa fa-plus"></i>New</a>
+                                            <a class="" href="<?= yii\helpers\Url::toRoute(['location/add-state']) ?>"><i class="fa fa-plus"></i>New</a>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <?php Pjax::begin(['id' => 'stateDataList']); ?>
+                            <?php Pjax::begin(['id' => 'DataList']); ?>
                             <?php
                             $gridView = GridView::begin([
                                         'options' => [
@@ -81,7 +81,7 @@ $this->registerJs('LocationController.createUpdate();');
                                                     return array(
                                                     'align' => 'center',
                                                     'class' => 'updateStatus',
-                                                    'data-url' => Url::toRoute(['location/state/status', 'guid' => $model->guid])
+                                                    'data-url' => Url::toRoute(['location/status', 'guid' => $model->guid,'type'=>'state'])
                                                 );
                                                 }
                                                  ,
@@ -93,7 +93,7 @@ $this->registerJs('LocationController.createUpdate();');
                                                 'template' => '{update} {delete}',
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['location/state/update', 'guid' => $model->guid]), [
+                                                        return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['location/update-state', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),
                                                                     'data-pjax' => '0',
                                                         ]);
@@ -101,7 +101,7 @@ $this->registerJs('LocationController.createUpdate();');
                                                             'delete' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-trash"></i>','javascript:;', [
                                                                     'title' => Yii::t('yii', 'Delete'),
-                                                                    'data-url' => Url::toRoute(['location/state/delete', 'guid' => $model->guid]),
+                                                                    'data-url' => Url::toRoute(['location/delete', 'guid' => $model->guid ,'type'=>'state']),
                                                                     'class' => 'deleteRecord',
                                                                     //'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
                                                                     'data-method' => 'post',

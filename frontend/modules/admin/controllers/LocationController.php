@@ -45,12 +45,11 @@ class LocationController extends AdminController
         $model->created_by = \Yii::$app->user->id;
         if (\Yii::$app->request->isPost) {
             if ($model->load(\Yii::$app->request->post()) && $model->validate() && $model->save()) {
-                \Yii::$app->session->setFlash('success', 'Country has been created successfully.');
+                $this->setSuccessMessage('Country has been created successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['location/country']));
             }
             else {
-                $error = \yii\helpers\Html::errorSummary($model, ['header' => '']);
-                \Yii::$app->session->setFlash('error', $error);
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
         }
         return $this->render('country/create', ['model' => $model]);
@@ -65,18 +64,17 @@ class LocationController extends AdminController
     public function actionUpdateCountry($guid)
     {
 
-        $params['isDeleted'] = \common\models\location\Country::RECORD_DELETED_NO;
+        $params['isDeleted'] = \common\models\caching\ModelCache::IS_DELETED_NO;
         $params['resultFormat'] = 'object';
         $model = $this->findCountryModel($guid, $params);
         $model->modified_by = \Yii::$app->user->id;
         if (\Yii::$app->request->isPost) {
             if ($model->load(\Yii::$app->request->post()) && $model->validate() && $model->save()) {
-                \Yii::$app->session->setFlash('success', 'Country has been updated successfully.');
+                $this->setSuccessMessage('Country has been updated successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['location/country']));
             }
             else {
-                $error = \yii\helpers\Html::errorSummary($model, ['header' => '']);
-                \Yii::$app->session->setFlash('error', $error);
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
         }
         return $this->render('country/create', ['model' => $model]);
@@ -92,7 +90,7 @@ class LocationController extends AdminController
         $searchModel = new \common\models\location\StateSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
-        return $this->render('state/index ', [
+        return $this->render('state/index', [
                     'model' => $model,
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider,
@@ -109,12 +107,11 @@ class LocationController extends AdminController
         $model->created_by = \Yii::$app->user->id;
         if (\Yii::$app->request->isPost) {
             if ($model->load(\Yii::$app->request->post()) && $model->validate() && $model->save()) {
-                \Yii::$app->session->setFlash('success', 'State has been created successfully.');
+                $this->setSuccessMessage('State has been created successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['location/state']));
             }
             else {
-                $error = \yii\helpers\Html::errorSummary($model, ['header' => '']);
-                \Yii::$app->session->setFlash('error', $error);
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
         }
         return $this->render('state/create', ['model' => $model]);
@@ -128,19 +125,17 @@ class LocationController extends AdminController
      */
     public function actionUpdateState($guid)
     {
-
-        $params['isDeleted'] = \common\models\location\State::RECORD_DELETED_NO;
+        $params['isDeleted'] = \common\models\caching\ModelCache::IS_DELETED_NO;
         $params['resultFormat'] = 'object';
-        $model = $this->findCountryModel($guid, $params);
+        $model = $this->findStateModel($guid, $params);
         $model->modified_by = \Yii::$app->user->id;
         if (\Yii::$app->request->isPost) {
             if ($model->load(\Yii::$app->request->post()) && $model->validate() && $model->save()) {
-                \Yii::$app->session->setFlash('success', 'State has been updated successfully.');
+                $this->setSuccessMessage('State has been updated successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['location/state']));
             }
             else {
-                $error = \yii\helpers\Html::errorSummary($model, ['header' => '']);
-                \Yii::$app->session->setFlash('error', $error);
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
         }
         return $this->render('state/create', ['model' => $model]);
@@ -165,7 +160,9 @@ class LocationController extends AdminController
     {
         try {
             $model = $this->_findModelByType($guid, $type);
-            $model->save(['is_deleted']);
+            $model->is_deleted = \common\models\caching\ModelCache::IS_DELETED_YES;
+            $model->modified_by = \Yii::$app->user->id;
+            $model->save(TRUE, ['is_deleted', 'modified_by']);
             return \components\Helper::outputJsonResponse(['success' => 1]);
         }
         catch (\Exception $ex) {
@@ -183,9 +180,10 @@ class LocationController extends AdminController
     {
         try {
             $model = $this->_findModelByType($guid, $type);
-            $status = ($model->is_active == \common\models\location\Country::STATUS_ACTIVE) ? \common\models\location\Country::STATUS_INACTIVE : \common\models\location\Country::STATUS_ACTIVE;
+            $status = ($model->is_active == \common\models\caching\ModelCache::IS_ACTIVE_YES) ? \common\models\caching\ModelCache::IS_ACTIVE_NO : \common\models\caching\ModelCache::IS_ACTIVE_YES;
             $model->is_active = $status;
-            $model->save(['is_active']);
+            $model->modified_by = \Yii::$app->user->id;
+            $model->save(TRUE, ['is_active', 'modified_by']);
             return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
         }
         catch (\Exception $ex) {
