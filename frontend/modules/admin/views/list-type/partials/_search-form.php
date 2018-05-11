@@ -1,7 +1,4 @@
 <?php
-$listTypeArr = \common\models\ListType::getTypeList();
-?>
-<?php
 $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'listTypeSearchForm',
             'action' => \yii\helpers\Url::toRoute(['list-type/index']),
@@ -24,7 +21,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                         $form->field($model, 'type', [
                             'template' => "{input}",
                         ])
-                        ->dropDownList($listTypeArr, ['class' => 'chzn-select'])->label(FALSE)
+                        ->dropDownList($listTypeArr, ['class' => 'chzn-select', 'prompt' => 'Select Type'])->label(FALSE)
                 ?>
             </div>
         </li>

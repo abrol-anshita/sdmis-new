@@ -45,10 +45,14 @@ class ListTypeSearch extends ListType
      */
     public function search($params)
     {
-        $query = ListType::find();
+        $query = ListType::find()
+                ->where('list_type.is_deleted = :isDeleted', [':isDeleted' => caching\ModelCache::IS_DELETED_NO]);
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'pagination' => [
+                'pageSize' => 1
+            ]
         ]);
 
         $this->load($params);
