@@ -60,6 +60,7 @@ $form = ActiveForm::begin([
 <div class="row">
     <div class="col-md-12 col-xs-12">
         <div class="form-group">
+            <a href="javascript:;" class="uploadFileBtn button blue">Upload</a>
             <div class="grouping equal-button grouping__leftAligned">
                 <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'button peach small', 'name' => 'button']) ?>
                 <a href="<?= Url::toRoute(['list-type/index']) ?>" class="button grey small">Cancel</a>            
