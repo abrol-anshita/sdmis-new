@@ -20,6 +20,7 @@ use Yii;
  * @property int $modified_on
  * @property int $modified_by
  *
+ * @property Course $course
  * @property User $createdBy
  * @property User $modifiedBy
  * @property CourseGroup $parent
@@ -47,6 +48,7 @@ class CourseGroup extends \yii\db\ActiveRecord
             [['guid'], 'string', 'max' => 40],
             [['name'], 'string', 'max' => 100],
             [['guid'], 'unique'],
+            [['course_id'], 'exist', 'skipOnError' => true, 'targetClass' => Course::className(), 'targetAttribute' => ['course_id' => 'id']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
             [['parent_id'], 'exist', 'skipOnError' => true, 'targetClass' => CourseGroup::className(), 'targetAttribute' => ['parent_id' => 'id']],
@@ -72,6 +74,14 @@ class CourseGroup extends \yii\db\ActiveRecord
             'modified_on' => Yii::t('app', 'Modified On'),
             'modified_by' => Yii::t('app', 'Modified By'),
         ];
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCourse()
+    {
+        return $this->hasOne(Course::className(), ['id' => 'course_id']);
     }
 
     /**

@@ -4,6 +4,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 
 $this->title = 'Subject Manager';
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -18,26 +19,23 @@ $this->title = 'Subject Manager';
                                 <div class="section-head">
                                     <div class="section-head--title"><?= $this->title?></div>
                                     <div class="section-head__optionSets">
+                                        <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                         <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['subject/save']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
                                     </div>
                                 </div>
-
+                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
                             </div>
                             <?php
                             $gridView = GridView::begin([
-                                'options' => [
-                                    'class' => 'table-responsive scrolling'
-                                ],
                                 'tableOptions' => [
                                     'class' => 'table'
                                 ],
-                                'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                'layout' => "{items}\n{summary}\n<div class='pull-right'>{pager}</div>",
                                 'dataProvider' => $dataProvider,
-                                //'filterModel' => $searchModel,
-                                'filterSelector' => "input[name='CourseSearch[search]']",
+                                'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
+                                'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                'filterSelector' => "input[name='SubjectSearch[name]'],input[name='SubjectSearch[type]']",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
                                 'pager' => [
                                     'prevPageLabel' => 'Previous',
@@ -49,6 +47,44 @@ $this->title = 'Subject Manager';
                                     ],
                                     [
                                         'attribute' => 'name',
+                                    ],
+                                    [
+                                        'attribute' => 'code',
+                                    ],
+                                    [
+                                        'attribute' => 'is_practical',
+                                        'header' => 'Practical',
+                                        'format' => 'raw',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return ($model->is_practical) ? 'Yes' : 'No';
+                                        },
+                                    ],
+                                    [
+                                        'attribute' => 'on_demand',
+                                        'header' => 'On Demand',
+                                        'format' => 'raw',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return ($model->on_demand) ? 'Yes' : 'No';
+                                        },
+                                    ],
+                                    [
+                                        'attribute' => 'is_active',
+                                        'header' => 'Status',
+                                        'format' => 'raw',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            if ($model->is_active) {
+                                                return Html::a("<span class='badge badge-success'>Active</span><i class='fa fa-spin fa-spinner hide'></i>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['list-type/status', 'guid' => $model->guid])]);
+                                            }
+                                            else {
+                                                return Html::a("<span class='badge badge-danger'>Inactive</span><i class='fa fa-spin fa-spinner hide'></i>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['list-type/status', 'guid' => $model->guid])]);
+                                            }
+                                        },
                                     ],
                                     [
                                         'header' => 'ACTION',

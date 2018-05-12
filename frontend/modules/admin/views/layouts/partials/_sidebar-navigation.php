@@ -28,7 +28,7 @@ $menu = [
     <div class="page__sidebar-wrapper navbar-collapse ">
         <div class="page__sidebar--logo">
             <figure>
-                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/redox_logo.png" alt="Redox Logo" />
+                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/images/nios-logo.png" alt="Redox Logo" />
             </figure>
         </div>
         <div class="page__sidebar-profile text-center image-covered" style="background-image: url('<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/profile_Bg.png');">

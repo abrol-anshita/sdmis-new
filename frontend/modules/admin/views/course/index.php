@@ -4,6 +4,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 
 $this->title = 'Course Manager';
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -28,17 +29,13 @@ $this->title = 'Course Manager';
                             </div>
                             <?php
                             $gridView = GridView::begin([
-                                'options' => [
-                                    'class' => 'table-responsive scrolling'
-                                ],
                                 'tableOptions' => [
                                     'class' => 'table'
                                 ],
-                                'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                'layout' => "{items}\n{summary}\n<div class='pull-right'>{pager}</div>",
                                 'dataProvider' => $dataProvider,
-                                //'filterModel' => $searchModel,
-                                'filterSelector' => "input[name='CourseSearch[search]']",
+                                'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
+                                'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
                                 'pager' => [
                                     'prevPageLabel' => 'Previous',
@@ -50,6 +47,27 @@ $this->title = 'Course Manager';
                                     ],
                                     [
                                         'attribute' => 'name',
+                                    ],
+                                    [
+                                        'attribute' => 'maximum_subjects',
+                                    ],
+                                    [
+                                        'attribute' => 'part_admission_maximum_subjects',
+                                    ],
+                                    [
+                                        'attribute' => 'is_active',
+                                        'header' => 'Status',
+                                        'format' => 'raw',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            if ($model->is_active) {
+                                                return Html::a("<span class='badge badge-success'>Active</span><i class='fa fa-spin fa-spinner hide'></i>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['course/status', 'guid' => $model->guid])]);
+                                            }
+                                            else {
+                                                return Html::a("<span class='badge badge-danger'>Inactive</span><i class='fa fa-spin fa-spinner hide'></i>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['course/status', 'guid' => $model->guid])]);
+                                            }
+                                        },
                                     ],
                                     [
                                         'header' => 'ACTION',
