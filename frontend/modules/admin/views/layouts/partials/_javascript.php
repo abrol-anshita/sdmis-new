@@ -2,9 +2,9 @@
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/deploy/app.min.js?rel=1525227481470"></script>
 <?php else: ?>
     <!-- Begin Core Plugins -->
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/js/jquery.min.js"></script>
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/js/moment.js"></script>
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/js/prettify.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/js/jquery.min.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/js/moment.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/js/prettify.js"></script>
 
     <!-- End Page Level Plugins -->
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/bootstrap/js/bootstrap.min.js"></script>
@@ -18,8 +18,8 @@
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/multiselect-bootstrap/dist/js/bootstrap-select.min.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/jquery.nicescroll/js/jquery.nicescroll.min.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/chosen-bootstrap/js/chosen.jquery.min.js"></script>
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/jquery-cropper/dist/cropper.js"></script><!-- Cropper.js is required -->
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/jquery-cropper/dist/jquery-cropper.js"></script>
+<!--    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/jquery-cropper/dist/cropper.js"></script> Cropper.js is required 
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/jquery-cropper/dist/jquery-cropper.js"></script>-->
  
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/common/status.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/common/app.js"></script>
