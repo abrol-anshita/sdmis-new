@@ -3,20 +3,20 @@
 namespace frontend\modules\admin\controllers;
 
 use Yii;
-use common\models\RegistrationSession;
+use common\models\StudyMedium;
 use common\models\caching\ModelCache;
 
 /**
- * Description of RegistrationSessionController
+ * Description of StudyMediumController
  *
  * @author Azam
  */
-class RegistrationSessionController extends AdminController
+class StudyMediumController extends AdminController
 {
 
     public function actionIndex()
     {
-        $searchModel = new \common\models\search\RegistrationSessionSearch();
+        $searchModel = new \common\models\search\StudyMediumSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('index', [
@@ -28,25 +28,25 @@ class RegistrationSessionController extends AdminController
     public function actionSave($guid = NULL)
     {
         if($guid !== NULL) {
-            $model = RegistrationSession::findByGuid($guid, [
+            $model = StudyMedium::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             
             if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid Registration Session!");
+                throw new \yii\web\HttpException("Invalid Study Medium!");
             }
             $model->modified_by = Yii::$app->user->id;
         }
         else {
-            $model = new RegistrationSession;
+            $model = new StudyMedium;
             $model->created_by = Yii::$app->user->id;
             $model->modified_by = Yii::$app->user->id;
         }        
         
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage('Registration Session saved successfully.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['registration-session/index']));
+                $this->setSuccessMessage('Study Medium saved successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['study-medium/index']));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
@@ -56,12 +56,12 @@ class RegistrationSessionController extends AdminController
 
     public function actionDelete($guid)
     {
-        $model = RegistrationSession::findByGuid($guid, [
+        $model = StudyMedium::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
 
         if ($model === NULL) {
-            throw new \yii\web\HttpException("Invalid Registration Session!");
+            throw new \yii\web\HttpException("Invalid Study Medium!");
         }
             
         try {
@@ -69,8 +69,8 @@ class RegistrationSessionController extends AdminController
             $model->modified_by = Yii::$app->user->id;
             $model->save(TRUE, ['is_deleted', 'modified_by']);
 
-            $this->setSuccessMessage('Registration Session deleted successfully.');
-            return $this->redirect(\yii\helpers\Url::toRoute(['registration-session/index']));
+            $this->setSuccessMessage('Study Medium deleted successfully.');
+            return $this->redirect(\yii\helpers\Url::toRoute(['study-medium/index']));
         }
         catch (\Exception $ex) {
             throw new \yii\web\HttpException($ex->getMessage());
@@ -80,12 +80,12 @@ class RegistrationSessionController extends AdminController
     public function actionStatus($guid)
     {
         try {
-            $model = RegistrationSession::findByGuid($guid, [
+            $model = StudyMedium::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             
             if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid Registration Session!");
+                throw new \yii\web\HttpException("Invalid Study Medium!");
             }
             
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;

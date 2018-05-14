@@ -23,8 +23,7 @@ $form = ActiveForm::begin([
             ]);
         ?>
     </div>
-    
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    <div class="col-md-6 col-xs-6">
         <?=
             $form->field($model, 'is_active', [
                 'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -40,7 +39,7 @@ $form = ActiveForm::begin([
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
                 <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'button peach small', 'name' => 'button']) ?>
-                <a href="<?= Url::toRoute(['registration-session/index']) ?>" class="button grey small">Cancel</a>            
+                <a href="<?= Url::toRoute(['stream/index']) ?>" class="button grey small">Cancel</a>            
             </div>
         </div>
     </div>

@@ -1,5 +1,5 @@
 <?php
-$this->title = (isset($model->id) && $model->id > 0) ? "Update Session" : "Create Session";
+$this->title = (isset($model->id) && $model->id > 0) ? "Update Study Medium" : "Create Study Medium";
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">

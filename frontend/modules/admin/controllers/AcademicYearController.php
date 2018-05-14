@@ -1,0 +1,101 @@
+<?php
+
+namespace frontend\modules\admin\controllers;
+
+use Yii;
+use common\models\AcademicYear;
+use common\models\caching\ModelCache;
+
+/**
+ * Description of AcademicYearController
+ *
+ * @author Azam
+ */
+class AcademicYearController extends AdminController
+{
+
+    public function actionIndex()
+    {
+        $searchModel = new \common\models\search\AcademicYearSearch();
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionSave($guid = NULL)
+    {
+        if($guid !== NULL) {
+            $model = AcademicYear::findByGuid($guid, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if ($model === NULL) {
+                throw new \yii\web\HttpException("Invalid Academic Year!");
+            }
+            $model->modified_by = Yii::$app->user->id;
+        }
+        else {
+            $model = new AcademicYear;
+            $model->created_by = Yii::$app->user->id;
+            $model->modified_by = Yii::$app->user->id;
+        }        
+        
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('Academic Year saved successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['academic-year/index']));
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        
+        return $this->render('save', ['model' => $model]);
+    }
+
+    public function actionDelete($guid)
+    {
+        $model = AcademicYear::findByGuid($guid, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if ($model === NULL) {
+            throw new \yii\web\HttpException("Invalid Academic Year!");
+        }
+            
+        try {
+            $model->is_deleted = ModelCache::IS_DELETED_YES;
+            $model->modified_by = Yii::$app->user->id;
+            $model->save(TRUE, ['is_deleted', 'modified_by']);
+
+            $this->setSuccessMessage('Academic Year deleted successfully.');
+            return $this->redirect(\yii\helpers\Url::toRoute(['academic-year/index']));
+        }
+        catch (\Exception $ex) {
+            throw new \yii\web\HttpException($ex->getMessage());
+        }
+    }
+
+    public function actionStatus($guid)
+    {
+        try {
+            $model = AcademicYear::findByGuid($guid, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if ($model === NULL) {
+                throw new \yii\web\HttpException("Invalid Academic Year!");
+            }
+            
+            $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
+            $model->is_active = $status;
+            $model->save(TRUE, ['is_active']);
+
+            return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
+        }
+        catch (\Exception $ex) {
+            throw new \yii\web\HttpException("Invalid request.");
+        }
+    }
+}

@@ -3,14 +3,14 @@
 namespace common\models;
 
 use Yii;
-use common\models\base\RegistrationSession as BaseRegistrationSession;
+use common\models\base\AcademicYear as BaseAcademicYear;
 
 /**
- * Description of RegistrationSession
+ * Description of AcademicYear
  *
  * @author Azam
  */
-class RegistrationSession extends BaseRegistrationSession
+class AcademicYear extends BaseAcademicYear
 {
 
     /**
