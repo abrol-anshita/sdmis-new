@@ -10,7 +10,7 @@ use frontend\modules\admin\controllers\AdminController;
  *
  * @author Ravi Sikarwar
  */
-class RegionalCenterController extends AdminController
+class StudyCenterController extends AdminController
 {
 
     public function actionIndex()
@@ -25,8 +25,8 @@ class RegionalCenterController extends AdminController
         $model = new \app\modules\admin\models\ImportForm;
         if (Yii::$app->request->isPost) {
             if ($model->upload()) {
-                $regionalCenterWorker = new \common\components\workers\RegionalCenterWorker($model->file); // new \common\components\workers\StudentWorker($model->response['cdnPath']);
-                $results = $regionalCenterWorker->import();
+                $studyCenterWorker = new \common\components\workers\StudyCenterWorker($model->file);
+                $results = $studyCenterWorker->import();
             }
         }
         return $this->render('import', [
