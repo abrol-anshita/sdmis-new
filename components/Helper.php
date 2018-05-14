@@ -298,6 +298,11 @@ class Helper
         ];
     }
 
-    
+    public static function htmlEncode($content)
+    {
+        $txt = \yii\helpers\Html::encode($content);
+        
+        return $txt;
+    }
 
 }

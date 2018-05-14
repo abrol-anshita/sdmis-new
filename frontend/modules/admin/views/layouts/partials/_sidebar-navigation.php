@@ -1,28 +1,7 @@
 <?php
 use yii\helpers\Url;
 
-$menu = [
-    [
-        'url' => Url::toRoute(['school/index']), 
-        'icon' => 'fa fa-home', 
-        'name' => 'Study Center'
-    ],
-    [
-        'url' => Url::toRoute(['upgrade/index']), 
-        'icon' => 'fa fa-dropbox',  
-        'name' => 'Regional Center'
-    ],
-    [
-        'url' => Url::toRoute(['log/migration']), 
-        'icon' => 'fa fa-cog',  
-        'name' => 'Registration'
-    ],
-    [
-        'url' => Url::toRoute(['beanstalkd/index']), 
-        'icon' => 'fa fa-compass',  
-        'name' => 'Publisher'
-    ],
-]
+$menu = Yii::$app->params['adminSidebar'];
 ?>
 <aside class="page__sidebar hidden-print">
     <div class="page__sidebar-wrapper navbar-collapse ">

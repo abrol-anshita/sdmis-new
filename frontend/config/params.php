@@ -4,5 +4,57 @@ $domain =  (isset($_SERVER) && isset($_SERVER['HTTP_HOST']))  ? $_SERVER['HTTP_H
 return [
     'staticHttpPath' => 'http://'.$domain.'/static',
     'bodyClass' => '',
-    'brand' => 'National Institute of Open Schooling'
+    'brand' => 'National Institute of Open Schooling',
+    'adminSidebar' => [
+        'home' => [
+            'icon' => 'fa fa-angle-double-right',
+            'url' => '/admin/home/index',
+            'name' => 'Home'
+        ],
+        'academic_year' => [
+            'icon' => 'fa fa-angle-double-right',
+            'url' => '/admin/academic-year',
+            'name' => 'Academic Year'
+        ],
+        'board' => [
+            'icon' => 'fa fa-angle-double-right',
+            'url' => '/admin/board',
+            'name' => 'Board'
+        ],
+        'stream' => [
+            'icon' => 'fa fa-angle-double-right',
+            'url' => '/admin/stream',
+            'name' => 'Stream'
+        ],  
+        'study_medium' => [
+            'icon' => 'fa fa-angle-double-right',
+            'url' => '/admin/study-medium',
+            'name' => 'Study Medium'
+        ],
+        'subject' => [
+            'icon' => 'fa fa-angle-double-right',
+            'url' => '/admin/subject',
+            'name' => 'Subject'
+        ],
+        'course' => [
+            'icon' => 'fa fa-angle-double-right',
+            'url' => '/admin/course',
+            'name' => 'Course'
+        ],
+        'course_group' => [
+            'icon' => 'fa fa-angle-double-right',
+            'url' => '/admin/course-group',
+            'name' => 'Course Group'
+        ],
+        'course_group_subject' => [
+            'icon' => 'fa fa-angle-double-right',
+            'url' => '/admin/course-group-subject',
+            'name' => 'Course Group Subject'
+        ],
+        'course' => [
+            'icon' => 'fa fa-angle-double-right',
+            'url' => '/admin/course',
+            'name' => 'Course'
+        ],
+    ],
 ];
