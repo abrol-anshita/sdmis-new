@@ -2,7 +2,7 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
-
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $this->title = 'Course Group Manager';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
@@ -28,17 +28,13 @@ $this->title = 'Course Group Manager';
                             </div>
                             <?php
                             $gridView = GridView::begin([
-                                'options' => [
-                                    'class' => 'table-responsive scrolling'
-                                ],
                                 'tableOptions' => [
                                     'class' => 'table'
                                 ],
-                                'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                'layout' => "{items}\n{summary}\n<div class='pull-right'>{pager}</div>",
                                 'dataProvider' => $dataProvider,
-                                //'filterModel' => $searchModel,
-                                'filterSelector' => "input[name='CourseSearch[search]']",
+                                'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
+                                'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                'filterSelector' => "input[name='SubjectSearch[name]'],input[name='SubjectSearch[type]']",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
                                 'pager' => [
                                     'prevPageLabel' => 'Previous',
@@ -50,6 +46,35 @@ $this->title = 'Course Group Manager';
                                     ],
                                     [
                                         'attribute' => 'name',
+                                    ],
+                                    [
+                                        'attribute' => 'parent_id',
+                                        'label' => 'Course Group',
+                                        'value' => function ($data) {
+                                            return (isset($data->parent->name)) ? $data->parent->name : '';
+                                        }
+                                    ],
+                                    [
+                                        'attribute' => 'course_id',
+                                        'label' => 'Course',
+                                        'value' => function ($data) {
+                                            return (isset($data->course->name)) ? $data->course->name : '';
+                                        }
+                                    ],
+                                    [
+                                        'attribute' => 'is_active',
+                                        'header' => 'Status',
+                                        'format' => 'raw',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            if ($model->is_active) {
+                                                return Html::a("<span class='badge badge-success'>Active</span><i class='fa fa-spin fa-spinner hide'></i>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['course-group/status', 'guid' => $model->guid])]);
+                                            }
+                                            else {
+                                                return Html::a("<span class='badge badge-danger'>Inactive</span><i class='fa fa-spin fa-spinner hide'></i>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['course-group/status', 'guid' => $model->guid])]);
+                                            }
+                                        },
                                     ],
                                     [
                                         'header' => 'ACTION',

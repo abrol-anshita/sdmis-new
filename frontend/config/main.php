@@ -68,6 +68,9 @@ return [
             'viewPath' => '@frontend/modules/admin/views',
             'layoutPath' => '@frontend/modules/admin/views/layouts',
             'layout' => 'main',
+            'controllerMap' => [
+                'upload-file' => 'frontend\modules\admin\controllers\common\UploadFileController',
+            ],
         ],
     ],
     'params' => $params,

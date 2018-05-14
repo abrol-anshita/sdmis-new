@@ -12,7 +12,7 @@ use common\models\Course;
  */
 class CourseSearch extends Course
 {
-    public $search;
+    public $name;
     
     /**
      * @inheritdoc
@@ -27,7 +27,7 @@ class CourseSearch extends Course
     {
         $baseRules = parent::rules();
         $myRules = [
-            [['search'], 'string'],
+            [['name'], 'string'],
         ];
 
         return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
@@ -51,7 +51,7 @@ class CourseSearch extends Course
 
         $this->load($params);
         
-        $query->andFilterWhere(['like', 'course.name', $this->search]);
+        $query->andFilterWhere(['like', 'course.name', $this->name]);
         $query->orderBy(['course.created_on' => SORT_DESC]);
 
         return $dataProvider;

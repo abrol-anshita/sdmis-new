@@ -11,9 +11,7 @@ use common\models\Subject;
  * @author Azam
  */
 class SubjectSearch extends Subject
-{
-    public $search;
-    
+{    
     /**
      * @inheritdoc
      */
@@ -21,16 +19,6 @@ class SubjectSearch extends Subject
     {
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
-    }
-    
-    public function rules()
-    {
-        $baseRules = parent::rules();
-        $myRules = [
-            [['search'], 'string'],
-        ];
-
-        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
     }
 
     /**
@@ -51,7 +39,7 @@ class SubjectSearch extends Subject
 
         $this->load($params);
         
-        $query->andFilterWhere(['like', 'subject.name', $this->search]);
+        $query->andFilterWhere(['like', 'subject.name', $this->name]);
         $query->orderBy(['subject.created_on' => SORT_DESC]);
 
         return $dataProvider;

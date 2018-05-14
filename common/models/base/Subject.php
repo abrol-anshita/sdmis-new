@@ -12,6 +12,7 @@ use Yii;
  * @property string $name
  * @property string $code
  * @property int $is_practical
+ * @property int $on_demand
  * @property int $is_active
  * @property int $is_deleted
  * @property int $created_on
@@ -40,7 +41,7 @@ class Subject extends \yii\db\ActiveRecord
     {
         return [
             [['guid', 'name'], 'required'],
-            [['is_practical', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['is_practical', 'is_active', 'is_deleted', 'on_demand', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['guid'], 'string', 'max' => 40],
             [['name'], 'string', 'max' => 100],
             [['code'], 'string', 'max' => 20],
@@ -61,6 +62,7 @@ class Subject extends \yii\db\ActiveRecord
             'name' => Yii::t('app', 'Name'),
             'code' => Yii::t('app', 'Code'),
             'is_practical' => Yii::t('app', 'Is Practical'),
+            'on_demand' => Yii::t('app', 'On Demand'),
             'is_active' => Yii::t('app', 'Is Active'),
             'is_deleted' => Yii::t('app', 'Is Deleted'),
             'created_on' => Yii::t('app', 'Created On'),

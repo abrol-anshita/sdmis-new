@@ -76,4 +76,25 @@ class CourseGroupController extends AdminController
         }
     }
 
+    public function actionStatus($guid)
+    {
+        try {
+            $model = CourseGroup::findByGuid($guid, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if ($model === NULL) {
+                throw new \yii\web\HttpException("Invalid course group!");
+            }
+            
+            $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
+            $model->is_active = $status;
+            $model->save(TRUE, ['is_active']);
+
+            return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
+        }
+        catch (\Exception $ex) {
+            throw new \yii\web\HttpException("Invalid request.");
+        }
+    }
 }

@@ -1,7 +1,7 @@
 <?php
 $form = \yii\bootstrap\ActiveForm::begin([
-    'id' => 'CourseSearchForm',
-    'action' => \yii\helpers\Url::toRoute(['course/index']),
+    'id' => 'CourseGroupSearchForm',
+    'action' => \yii\helpers\Url::toRoute(['course-group/index']),
     'method' => 'GET',
 ]);
 ?>
@@ -13,16 +13,6 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     'placeholder' => 'Search'
                 ])->label(FALSE)
             ?>
-        </li>
-        <li>
-            <div class="cog-select">
-                <?=
-                    $form->field($model, 'is_active', [
-                        'template' => "{input}",
-                    ])
-                    ->dropDownList(['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select'])->label(FALSE)
-                ?>
-            </div>
         </li>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>

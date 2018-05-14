@@ -12,7 +12,6 @@ use common\models\CourseGroup;
  */
 class CourseGroupSearch extends CourseGroup
 {
-    public $search;
     
     /**
      * @inheritdoc
@@ -21,16 +20,6 @@ class CourseGroupSearch extends CourseGroup
     {
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
-    }
-    
-    public function rules()
-    {
-        $baseRules = parent::rules();
-        $myRules = [
-            [['search'], 'string'],
-        ];
-
-        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
     }
 
     /**
@@ -51,7 +40,7 @@ class CourseGroupSearch extends CourseGroup
 
         $this->load($params);
         
-        $query->andFilterWhere(['like', 'course_group.name', $this->search]);
+        $query->andFilterWhere(['like', 'course_group.name', $this->name]);
         $query->orderBy(['course_group.created_on' => SORT_DESC]);
 
         return $dataProvider;
