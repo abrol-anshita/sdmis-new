@@ -105,7 +105,6 @@ $this->registerJs('LocationController.createUpdate();');
                                                                     'title' => Yii::t('yii', 'Delete'),
                                                                     'data-url' => Url::toRoute(['location/delete', 'guid' => $model->guid ,'type'=>'country']),
                                                                     'class' => 'deleteRecord',
-                                                                    //'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
                                                                     'data-method' => 'post',
                                                                     'data-type' => 'country',
                                                                     'data-pjax' => '0',
