@@ -18,6 +18,10 @@ class StudyCenterController extends AdminController
         $this->render('index');
     }
 
+    /**
+     * Import proccess
+     * @return type
+     */
     public function actionImport()
     {
         set_time_limit(-1);
