@@ -31,10 +31,10 @@ $this->registerJs('LocationController.createUpdate();');
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                                 <div class="section-head">
-                                    <div class="section-head--title">STATE MANAGER</div>
+                                    <div class="section-head--title"><?= $this->title ?></div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--addButton">
-                                            <a class="" href="<?= yii\helpers\Url::toRoute(['location/add-state']) ?>"><i class="fa fa-plus"></i>New</a>
+                                            <a class="" href="<?= yii\helpers\Url::toRoute(['location/add-state']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
                                     </div>
                                 </div>

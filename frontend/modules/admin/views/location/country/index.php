@@ -7,7 +7,7 @@ use yii\widgets\Pjax;
 
 $this->title = 'Country Manager';
 $this->params['breadcrumbs'][] = ['label' => 'Country'];
-
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $this->registerJs('LocationController.createUpdate();');
 ?>
 <div class="page__bar">
@@ -31,10 +31,11 @@ $this->registerJs('LocationController.createUpdate();');
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                                 <div class="section-head">
-                                    <div class="section-head--title">COUNTRY MANAGER</div>
+                                    <div class="section-head--title"><?=$this->title;?></div>
                                     <div class="section-head__optionSets">
+                                        <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                         <div class="section-head__optionSets--addButton">
-                                            <a class="" href="<?= yii\helpers\Url::toRoute(['location/add-country']) ?>"><i class="fa fa-plus"></i>New</a>
+                                            <a class="" href="<?= yii\helpers\Url::toRoute(['location/add-country']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
                                     </div>
                                 </div>
@@ -49,7 +50,7 @@ $this->registerJs('LocationController.createUpdate();');
                                             'class' => 'table'
                                         ],
                                         'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                        'layout' => "{items}\n{summary}\n<div class='pull-right'>{pager}</div>",
+                                        'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                                         'dataProvider' => $dataProvider,
                                         'filterSelector' => "input[name='CountrySearch[search]']",
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
@@ -74,9 +75,9 @@ $this->registerJs('LocationController.createUpdate();');
                                                 'value' => function ($data) {
                                                     return (($data->is_active) == 1) ? "<div class='check-status'><span class='badge badge-success'>Active</span><i class='fa fa-spin fa-spinner hide'></i></div>" : "<div class='check-status'><span class='badge badge-danger'>Inactive</span><i class='fa fa-spin fa-spinner hide'></i></div>";
                                                 },
-                                                'headerOptions' => array(
-                                                    'width' => '10%'
-                                                ),
+                                                //'headerOptions' => array(
+                                                //    'width' => '10%'
+                                                //),
                                                 'contentOptions' => function ($model) {
                                             return array(
                                                 'align' => 'center',
