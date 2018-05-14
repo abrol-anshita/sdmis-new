@@ -25,13 +25,15 @@ class User extends BaseUser implements IdentityInterface
 {
     const STATUS_INACTIVE = 0;
     const STATUS_ACTIVE = 10;
-
-    const IS_DELETED_NO = 0;
-    const IS_DELETED_YES = 1;
     
     const SEARCH_BY_USERNAME = 'username';
     const SEARCH_BY_EMAIL = 'email';
     const USERNAME_REGEX = '^a-zA-Z0-9_-';
+    
+    public $reservedUsernames = ['admin'];
+    
+    public $password;
+    public $verifypassword;
 
     /**
      * {@inheritdoc}
@@ -57,15 +59,102 @@ class User extends BaseUser implements IdentityInterface
             \components\behaviors\GuidBehavior::className()
         ];
     }
+    
     /**
      * {@inheritdoc}
      */
     public function rules()
     {
-        return [
+        $baseRules = parent::rules();
+
+        $myRules = [
             ['status', 'default', 'value' => self::STATUS_ACTIVE],
-            ['status', 'in', 'range' => [self::STATUS_ACTIVE, self::STATUS_DELETED]],
+            ['status', 'in', 'range' => [self::STATUS_ACTIVE, self::STATUS_INACTIVE]],
+            ['username', 'string', 'min' => 5, 'max' => 50],
+            [['username'], 'match', 'pattern' => '/[' . self::USERNAME_REGEX . ']/', 'not' => true, 'message' => 'Username contains invalid characters. Only alphanumeric - _ are allowed.'],
+            ['username', 'filter', 'filter' => function($value) {
+                    return preg_replace("/[" . self::USERNAME_REGEX . "]/", '', $value);
+                }],
+            ['email', 'email'],
+            [['password'], 'required', 'when' => function ($model, $attribute) {
+                    return ((int) $model->id <= 0 ) ? TRUE : FALSE;
+                }],
+            ['password', 'string', 'min' => 6],
+            [['verifypassword'], 'compare', 'compareAttribute' => 'password', 'message' => 'Verify Password should exactly match Password'],
         ];
+        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
+    }
+
+    public function beforeValidate()
+    {
+        
+        $username = $this->username;
+        $checkUsername = FALSE;
+        
+        //if no username, then lets create one
+        if (empty($username)) {
+            $username = str_replace(' ', '', strtolower($this->firstname . $this->lastname));
+            $checkUsername = TRUE;
+        }
+        
+        if(\yii\helpers\ArrayHelper::isIn($username, $this->reservedUsernames)) {
+            $username .= \Yii::$app->security->generateRandomString(4);
+            $checkUsername = TRUE;
+        }
+                
+        if ($checkUsername) {
+            $usernameTruncated = strlen($username) > 45 ? substr($username, 0, 45) : $username;        
+            while(true) {
+                $username = $usernameTruncated . rand(1000, 9999);
+                $username = self::cleanUsername($username);
+
+                $userModel = User::find()->where('username = :username', [':username' => $username]);
+                if ($this->id > 0) {
+                    $userModel->andWhere('id != :userId', [':userId' => $this->id]);
+                }
+                $exists = $userModel->exists();
+                if (!$exists) {
+                    $this->username = $username;
+                    break;
+                }
+            }
+        }
+        
+        return parent::beforeValidate();
+    }
+    
+    public function afterValidate()
+    {
+        //for new record only
+        if ($this->id <= 0) {
+            //Username & email should be unique across the whole system
+            if (!empty($this->username)) {
+                $existsAlready = User::find()
+                        ->where('username=:username', [':username' => $this->username])
+                        ->exists();
+
+                if ($existsAlready) {
+                    $this->addError('username', 'This username has already been taken.');
+                    return FALSE;
+                }
+            }
+            if (!empty($this->email)) {
+                $emailExistsAlready = User::find()
+                        ->where('email=:email', [':email' => $this->email])
+                        ->exists();
+                if ($emailExistsAlready) {
+                    $this->addError('email', 'Email already exists. Please provide another email.');
+                    return FALSE;
+                }
+            }
+        }
+
+        return parent::afterValidate();
+    }
+    
+    public static function cleanUsername($username)
+    {
+        return preg_replace("/[". self::USERNAME_REGEX ."]/", '', strtolower($username));
     }
 
     /**
@@ -209,6 +298,21 @@ class User extends BaseUser implements IdentityInterface
 
         return self::findByParams($params);
     }
+    
+    public static function findByRoleId($roleId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['roleId' => $roleId], $params));
+    }
+    
+    public static function findById($id, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+    
+    public static function findByGuid($guid, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
+    }
 
     private static function findByParams($params = [])
     {
@@ -232,16 +336,62 @@ class User extends BaseUser implements IdentityInterface
         if (isset($params['roleId'])) {
             $modelAQ->andWhere('user.role_id =:roleId', [':roleId' => $params['roleId']]);
         }
-
-        if (isset($params['status'])) {
-            $modelAQ->andWhere('user.status = :status', [':status' => $params['status']]);
-        }
-
-        if (isset($params['isDeleted'])) {
-            $modelAQ->andWhere('user.is_deleted = :isDeleted', [':isDeleted' => $params['isDeleted']]);
+        
+        if(isset($params['joinRole'])) {
+             $modelAQ->innerJoin('innerJoin','role.id =user.role_id');
         }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+    }
+    
+    /**
+     * Assign passed attributes & save user record
+     * @param array $attributes
+     * @return boolean
+     */
+    public function saveUser($attributes)
+    {
+        if(empty($attributes)) {
+            return FALSE;
+        }
+
+        //new user
+        if(!isset($attributes['id']) || (int)$attributes['id'] <= 0) {
+            $this->loadDefaultValues(TRUE);
+            $this->generateAuthKey();
+            $this->attributes = $attributes;
+            $this->setAttribute('status', User::STATUS_ACTIVE);  
+            $this->setPassword($attributes['password']);
+        }
+        //existing user
+        else if((int)$attributes['id'] > 0){
+            
+            $this->setAttribute('firstname', $attributes['firstname']);
+            $this->setAttribute('lastname', $attributes['lastname']);
+            if(isset($attributes['username']) && !empty($attributes['username'])) {
+                 $this->setAttribute('username', $attributes['username']);
+            }
+            if(isset($attributes['email']) && !empty($attributes['email'])) {
+                $this->setAttribute('email', $attributes['email']);
+            }
+            if(isset($attributes['status']) && in_array($attributes['status'], [self::STATUS_INACTIVE, self::STATUS_ACTIVE]) ) {
+                $this->setAttribute('status', (int)$attributes['status']);
+            }
+            
+            if(isset($attributes['role_id'])) {
+                $this->setAttribute('role_id', (int)$attributes['role_id']);
+            }
+            
+            if(isset($attributes['password']) && !empty($attributes['password'])) {
+                $this->setPassword($attributes['password']);
+            }
+        }
+       
+        if($this->validate() && $this->save()) {
+            return $this;
+        }
+        
+        return FALSE;
     }
 
 }

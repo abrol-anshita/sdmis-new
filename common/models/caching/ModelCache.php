@@ -76,11 +76,11 @@ class ModelCache
             $returnAllOrOne = (isset($params['resultCount']) && $params['resultCount'] == self::RETURN_ALL) ? self::RETURN_ALL : self::RETURN_ONE;
         }
 
-        if ((isset($params['checkExists']) && $params['checkExists']) || (isset($params['existOnly']) && $params['existOnly']) || (isset($params['exists']) && $params['exists'])) {
+        if (isset($params['existOnly']) && $params['existOnly']) {
             $returnAllOrOne = 'exists';
         }
 
-        if ((isset($params['countOnly']) && $params['countOnly']) || (isset($params['count']) && $params['count'])) {
+        if (isset($params['countOnly']) && $params['countOnly']) {
             $returnAllOrOne = 'count';
         }
 

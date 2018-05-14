@@ -70,14 +70,6 @@ class ListType extends BaseListType
             $modelAQ->andWhere('list_type.type =:type', [':type' => $params['type']]);
         }
 
-        if (isset($params['status'])) {
-            $modelAQ->andWhere('list_type.is_active = :status', [':status' => $params['status']]);
-        }
-
-        if (isset($params['isDeleted'])) {
-            $modelAQ->andWhere('list_type.is_deleted = :isDeleted', [':isDeleted' => $params['isDeleted']]);
-        }
-
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
     

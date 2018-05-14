@@ -1,0 +1,106 @@
+<?php
+
+use yii\helpers\Url;
+use yii\helpers\Html;
+use yii\bootstrap\ActiveForm;
+?>
+<?php
+$form = ActiveForm::begin([
+            'id' => 'userForm',
+            'options' => [
+                'class' => 'widget__wrapper-searchFilter',
+                'autocomplete' => 'off'
+            ],
+        ]);
+?>
+<?= Html::activeHiddenInput($model, 'id') ?>
+<?= Html::activeHiddenInput($model, 'guid') ?>
+<div class="row">
+    <div class="col-md-12 col-xs-12">
+        <?=
+        $form->field($model, 'username')->textInput([
+            'autofocus' => true,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Username'
+        ])
+        ?>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6 col-sm-6 col-xs-6">
+        <?=
+        $form->field($model, 'firstname')->textInput([
+            'autofocus' => true,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Firstname'
+        ])
+        ?>
+    </div>
+     <div class="col-md-6 col-sm-6 col-xs-6">
+        <?=
+        $form->field($model, 'lastname')->textInput([
+            'autofocus' => true,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Firstname'
+        ])
+        ?>
+    </div>
+     <div class="col-md-6 col-sm-6 col-xs-6">
+        <?=
+        $form->field($model, 'email')->textInput([
+            'autofocus' => true,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Email'
+        ])
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'status', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList([10 => 'Active', 0 => 'Inactive'], ['class' => 'chzn-select']
+                )->label('Status');
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-6">
+        <?=
+        $form->field($model, 'password')->passwordInput([
+            'autofocus' => true,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Password'
+        ])
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-6">
+        <?=
+        $form->field($model, 'verifypassword')->passwordInput([
+            'autofocus' => true,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Verify Password'
+        ])
+        ?>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12 col-sm-12 col-xs-12">
+        <?=
+                $form->field($model, 'role_id', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(common\models\Role::getRoles(), ['class' => 'chzn-select']
+                )->label('Role');
+        ?>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12 col-xs-12">
+        <div class="form-group">
+            <div class="grouping equal-button grouping__leftAligned">
+                <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'button peach small', 'name' => 'button']) ?>
+                <a href="<?= Url::toRoute(['user/index']) ?>" class="button grey small">Cancel</a>            
+            </div>
+        </div>
+    </div>
+</div>
+<?php ActiveForm::end(); ?>

@@ -1,0 +1,104 @@
+<?php
+namespace frontend\modules\admin\controllers;
+
+use Yii;
+use common\models\User;
+use common\models\caching\ModelCache;
+/**
+ * Description of UserController
+ *
+ * @author Pawan Kumar
+ */
+class UserController extends AdminController
+{
+
+    public function actionIndex()
+    {
+        $searchModel = new \common\models\search\UserSearch;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        return $this->render('index', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionCreate()
+    {
+        $model = new \frontend\modules\admin\models\UserForm;
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('User has been added successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        return $this->render('create', ['model' => $model]);
+    }
+
+    public function actionEdit($guid)
+    {
+        $userModel = $this->findByModel($guid);
+
+        $model = new \frontend\modules\admin\models\UserForm;
+        $model->attributes = $userModel->attributes;
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('User has been updated successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
+            }
+        }
+        return $this->render('create', ['model' => $model]);
+    }
+
+    public function actionDelete($guid)
+    {
+        try {
+
+            $model = $this->findByModel($guid);
+            if ($model->id === Yii::$app->user->id) {
+                throw new \yii\web\HttpException("Sorry, you can not delete self account.");
+            }
+            
+            $model->is_deleted = ModelCache::IS_DELETED_YES;
+            $model->modified_by = Yii::$app->user->id;
+            $model->save(TRUE, ['is_deleted', 'modified_by']);
+
+            $this->setSuccessMessage('User has been deleted successfully.');
+            return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
+        }
+        catch (\Exception $ex) {
+            throw new \yii\web\HttpException($ex->getMessage());
+        }
+    }
+
+    public function actionStatus($guid)
+    {
+        $model = $this->findByModel($guid);
+
+        if ($model->id === Yii::$app->user->id) {
+            throw new \yii\web\HttpException("Sorry, you can not deactive self account.");
+        }
+        try {
+
+            $status = ($model->status == User::STATUS_ACTIVE) ? User::STATUS_INACTIVE : User::STATUS_ACTIVE;
+            $model->status = $status;
+            $model->modified_by = Yii::$app->user->id;
+            $model->save(TRUE, ['status', 'modified_by']);
+
+            return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
+        }
+        catch (\Exception $ex) {
+            throw new \yii\web\HttpException($ex->getMessage());
+        }
+    }
+
+    public function findByModel($guid)
+    {
+        $model = User::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if ($model === NULL) {
+            throw new \yii\web\HttpException("Sorry, You are trying to access user doesn't exists or deleted.");
+        }
+        return $model;
+    }
+
+}

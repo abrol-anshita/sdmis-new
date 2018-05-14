@@ -16,7 +16,7 @@ class ListTypeController extends AdminController
 
     public function actionIndex()
     {
-        $searchModel = new \common\models\ListTypeSearch;
+        $searchModel = new \common\models\search\ListTypeSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
 

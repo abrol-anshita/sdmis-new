@@ -1,22 +1,22 @@
 <?php
 
-
-namespace common\models;
+namespace common\models\search;
 
 use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use common\models\ListType;
+use common\models\RegionalCenter;
+
 /**
- * Description of ListTypeSearch
+ * Description of RegionalCenterSearch
  *
  * @author Pawan Kumar
  */
-class ListTypeSearch extends ListType
+class RegionalCenterSearch extends RegionalCenter
 {
+
     public $name;
-    public $type;
-    
+
     /**
      * @inheritdoc
      */
@@ -25,12 +25,12 @@ class ListTypeSearch extends ListType
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    
+
     public function rules()
     {
         $baseRules = parent::rules();
         $myRules = [
-            [['name', 'type'], 'string'],
+            [['name'], 'string'],
         ];
 
         return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
@@ -45,20 +45,15 @@ class ListTypeSearch extends ListType
      */
     public function search($params)
     {
-        $query = ListType::find()
-                ->where('list_type.is_deleted = :isDeleted', [':isDeleted' => caching\ModelCache::IS_DELETED_NO]);
+        $query = RegionalCenter::find();
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
-            'pagination' => [
-                'pageSize' => 1
-            ]
         ]);
 
         $this->load($params);
 
-        $query->andFilterWhere(['like', 'list_type.name', $this->name]);
-        $query->andFilterWhere(['list_type.type' => $this->type]);
+        $query->andFilterWhere(['like', 'regional_center.name', $this->name]);
         $query->orderBy(['created_on' => SORT_DESC]);
 
         return $dataProvider;
