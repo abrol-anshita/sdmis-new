@@ -21,13 +21,12 @@ class RegionalCenterController extends AdminController
     public function actionImport()
     {
         set_time_limit(-1);
-
         $results = [];
         $model = new \app\modules\admin\models\ImportForm;
         if (Yii::$app->request->isPost) {
             if ($model->upload()) {
-                $studentWorker = new \common\components\workers\StudentWorker($model->response['cdnPath']);
-                $results = $studentWorker->import();
+                $regionalCenterWorker = new \common\components\workers\RegionalCenterWorker($model->file); // new \common\components\workers\StudentWorker($model->response['cdnPath']);
+                $results = $regionalCenterWorker->import();
             }
         }
         return $this->render('import', [

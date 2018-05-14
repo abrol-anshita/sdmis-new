@@ -26,21 +26,11 @@ class ImportForm extends Model
     {
         $this->file = \yii\web\UploadedFile::getInstance($this, 'file');
         if ($this->validate()) {
+            $time = time();
 
-            $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
-            $fileName = time() . '_' . $this->file->name;
-            $filePath = $uploadDir . '/' . $fileName;
-
-            if ($this->file->saveAs($filePath)) {
-                $options = [
-                    'ProcessLocalFile' => true,
-                    'RenameFile' => true,
-                ];
-                $filePath = \Yii::getAlias('@webroot') . \Yii::$app->params['upload.baseHttpPath.relative'] . '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . $fileName;
-
-                $mediaModel = new \common\models\Media;
-                $this->response = $mediaModel->processLocalFileAndCreateNewMedia($filePath, $options);
-
+            $uploadPath = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'] . $time . '.' . $this->file->extension;
+            if ($this->file->saveAs($uploadPath)) {
+                $this->file = $uploadPath;
                 return TRUE;
             }
         }
