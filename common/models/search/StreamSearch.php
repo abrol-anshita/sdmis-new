@@ -1,0 +1,47 @@
+<?php
+namespace common\models\search;
+
+use Yii;
+use yii\base\Model;
+use yii\data\ActiveDataProvider;
+use common\models\Stream;
+/**
+ * Description of StreamSearch
+ *
+ * @author Azam
+ */
+class StreamSearch extends Stream
+{    
+    /**
+     * @inheritdoc
+     */
+    public function scenarios()
+    {
+        // bypass scenarios() implementation in the parent class
+        return Model::scenarios();
+    }
+
+    /**
+     * Creates data provider instance with search query applied
+     *
+     * @param array $params
+     *
+     * @return ActiveDataProvider
+     */
+    public function search($params)
+    {
+        $query = Stream::find()
+                ->where('stream.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+        ]);
+
+        $this->load($params);
+        
+        $query->andFilterWhere(['like', 'stream.name', $this->name]);
+        $query->orderBy(['stream.created_on' => SORT_DESC]);
+
+        return $dataProvider;
+    }
+}
