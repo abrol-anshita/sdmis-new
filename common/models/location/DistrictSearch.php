@@ -15,15 +15,18 @@ use common\models\location\District;
 class DistrictSearch extends District
 {
 
-    /**
-     * @inheritdoc
-     */
+    public $status;
+    public $state;
+
     public function rules()
     {
+        $baseRules = parent::rules();
         return [
-            [['id', 'status'], 'integer'],
-            [['name', 'guid'], 'string'],
+            [['id'], 'integer'],
+            [['name', 'guid', 'search'], 'string'],
+            [['status', 'state'], 'safe'],
         ];
+        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
     }
 
     /**
@@ -50,7 +53,12 @@ class DistrictSearch extends District
         ]);
 
         $this->load($params);
-
+        if (isset($this->status) && $this->status !== '') {
+            $query->andWhere('district.is_active=:status', [':status' => $this->status]);
+        }
+        if (isset($this->state) && !empty($this->state)) {
+            $query->andWhere(['IN', 'district.state_id', $this->state]);
+        }
         $query->andWhere(['is_deleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
         $query->andFilterWhere(['like', 'name', $this->name]);
 

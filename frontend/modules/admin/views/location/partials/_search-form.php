@@ -13,7 +13,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             <li>
                 <div class="cog-select">
                     <?=
-                            $form->field($model, 'id', [
+                            $form->field($model, 'country', [
                                 'template' => "{label}\n{input}\n{hint}\n{error}",
                             ])
                             ->dropDownList($countryDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Country']
@@ -26,7 +26,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             <li>
                 <div class="cog-select">
                     <?=
-                            $form->field($model, 'id', [
+                            $form->field($model, 'state', [
                                 'template' => "{label}\n{input}\n{hint}\n{error}",
                             ])
                             ->dropDownList($stateDropDownList, ['class' => 'chzn-select']

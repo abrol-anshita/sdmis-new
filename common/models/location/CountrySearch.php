@@ -18,12 +18,17 @@ class CountrySearch extends Country
     /**
      * @inheritdoc
      */
+    public $status;
+    
     public function rules()
     {
+        $baseRules = parent::rules();
         return [
-            [['id', 'status'], 'integer'],
-            [['name', 'guid'], 'string'],
+            [['id'], 'integer'],
+            [['name', 'guid','search'], 'string'],
+            [['status'], 'safe'],
         ];
+        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
     }
 
     /**
@@ -51,6 +56,9 @@ class CountrySearch extends Country
 
         $this->load($params);
 
+        if (isset($this->status) && $this->status !== '') {
+            $query->andWhere('country.is_active=:status', [':status' => $this->status]);
+        }
         $query->andWhere(['is_deleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
         $query->andFilterWhere(['like', 'name', $this->name]);
 

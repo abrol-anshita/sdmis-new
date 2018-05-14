@@ -15,15 +15,18 @@ use common\models\location\State;
 class StateSearch extends State
 {
 
-    /**
-     * @inheritdoc
-     */
+    public $status;
+    public $country;
+
     public function rules()
     {
+        $baseRules = parent::rules();
         return [
-            [['id', 'status'], 'integer'],
-            [['name', 'guid'], 'string'],
+            [['id'], 'integer'],
+            [['name', 'guid', 'search'], 'string'],
+            [['status','country'], 'safe'],
         ];
+        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
     }
 
     /**
@@ -50,7 +53,12 @@ class StateSearch extends State
         ]);
 
         $this->load($params);
-
+        if (isset($this->status) && $this->status !== '') {
+            $query->andWhere('state.is_active=:status', [':status' => $this->status]);
+        }
+        if (isset($this->country) && !empty($this->country)) {
+            $query->andWhere(['IN', 'state.country_id', $this->country]);
+        }
         $query->andWhere(['is_deleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
         $query->andFilterWhere(['like', 'name', $this->name]);
 
