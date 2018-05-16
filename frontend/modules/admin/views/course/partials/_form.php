@@ -14,22 +14,34 @@ $form = ActiveForm::begin([
 ]);
 ?>
 <div class="row">
-    <div class="col-md-6 col-xs-6">
+    <div class="col-md-12 col-sm-12 col-xs-12">
         <?=
-            $form->field($model, 'name')->textInput([
-                'autofocus' => true,
-                'class' => 'c9n-ippt',
-                'placeholder' => 'Name'
-            ]);
+        $form->field($model, 'name')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Name'
+        ]);
         ?>
     </div>
-    <div class="col-md-6 col-xs-6">
+</div>
+<div class="row">
+    <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
-            $form->field($model, 'code')->textInput([
-                'autofocus' => true,
-                'class' => 'c9n-ippt',
-                'placeholder' => 'Course Code'
-            ]);
+        $form->field($model, 'code')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Course Code'
+        ]);
+        ?>
+    </div>
+      <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+            $form->field($model, 'is_active', [
+                'template' => "{label}\n{input}\n{hint}\n{error}",
+            ])
+            ->dropDownList(
+                ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
+            )->label('Status');
         ?>
     </div>
 </div>
@@ -56,22 +68,10 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-            $form->field($model, 'is_active', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
-            ])
-            ->dropDownList(
-                ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
-            )->label('Status');
-        ?>
-    </div>
-</div>
-<div class="row">
     <div class="col-md-12 col-xs-12">
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
-                <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'button peach small', 'name' => 'button']) ?>
+                <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'button blue small', 'name' => 'button']) ?>
                 <a href="<?= Url::toRoute(['course/index']) ?>" class="button grey small">Cancel</a>            
             </div>
         </div>

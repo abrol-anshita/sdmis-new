@@ -6,74 +6,70 @@ use yii\bootstrap\ActiveForm;
 ?>
 <?php
 $form = ActiveForm::begin([
-    'id' => 'courseForm',
-    'options' => [
-        'class' => 'widget__wrapper-searchFilter',
-        'autocomplete' => 'off'
-    ],
-]);
+            'id' => 'courseForm',
+            'options' => [
+                'class' => 'widget__wrapper-searchFilter',
+                'autocomplete' => 'off'
+            ],
+        ]);
 ?>
 <div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    <div class="col-md-12 col-sm-12 col-xs-12">
         <?=
-            $form->field($model, 'parent_id', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
-            ])
-            ->dropDownList(
-                ['' => 'Select Parent Group']+common\models\CourseGroup::getParentCourseListDropdown(), ['class' => 'chzn-select']
-            )->label('Parent Group');
+        $form->field($model, 'name')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Name'
+        ]);
         ?>
     </div>
+</div>
+<div class="row">
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'parent_id', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(common\models\CourseGroup::getParentCourseListDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Parent Group']
+                )->label('Parent Group');
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'course_id', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
+                )->label('Course');
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+        $form->field($model, 'max_limit')->textInput([
+            'type' => 'number',
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Maximum Limit'
+        ]);
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'is_active', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
+                )->label('Status');
+        ?>
+    </div>
+</div>
     
-    <div class="col-md-6 col-xs-6">
-        <?=
-            $form->field($model, 'name')->textInput([
-                'autofocus' => true,
-                'class' => 'c9n-ippt',
-                'placeholder' => 'Name'
-            ]);
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-            $form->field($model, 'course_id', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
-            ])
-            ->dropDownList(
-                ['' => 'Select Course'] + common\models\Course::getCourseDropdown(), ['class' => 'chzn-select']
-            )->label('Course');
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-            $form->field($model, 'max_limit')->textInput([
-                'type' => 'number',
-                'autofocus' => true,
-                'class' => 'c9n-ippt',
-                'placeholder' => 'Maximum Limit'
-            ]);
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-            $form->field($model, 'is_active', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
-            ])
-            ->dropDownList(
-                ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
-            )->label('Status');
-        ?>
-    </div>
-</div>
 <div class="row">
     <div class="col-md-12 col-xs-12">
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
-                <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'button peach small', 'name' => 'button']) ?>
+                <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'button blue small', 'name' => 'button']) ?>
                 <a href="<?= Url::toRoute(['course-group/index']) ?>" class="button grey small">Cancel</a>            
             </div>
         </div>
