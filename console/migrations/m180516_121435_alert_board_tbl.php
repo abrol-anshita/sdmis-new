@@ -12,12 +12,12 @@ class m180516_121435_alert_board_tbl extends Migration
      */
     public function safeUp()
     {
-        $this->db->createCommand("ALTER TABLE `nios`.`board` DROP FOREIGN KEY `board_created_by`;")->execute();
-        $this->db->createCommand("ALTER TABLE `nios`.`board` ADD CONSTRAINT `board_created_by` FOREIGN KEY (`created_by`) REFERENCES `nios`.`user`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT;")->execute();
-        $this->db->createCommand("ALTER TABLE `nios`.`board` DROP FOREIGN KEY `board_modified_by`;")->execute();
-        $this->db->createCommand("ALTER TABLE `nios`.`board` ADD CONSTRAINT `board_modified_by` FOREIGN KEY (`modified_by`) REFERENCES `nios`.`user`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT;")->execute();
+        $this->db->createCommand("ALTER TABLE `board` DROP FOREIGN KEY `board_created_by`;")->execute();
+        $this->db->createCommand("ALTER TABLE `board` ADD CONSTRAINT `board_created_by` FOREIGN KEY (`created_by`) REFERENCES `user`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT;")->execute();
+        $this->db->createCommand("ALTER TABLE `board` DROP FOREIGN KEY `board_modified_by`;")->execute();
+        $this->db->createCommand("ALTER TABLE `board` ADD CONSTRAINT `board_modified_by` FOREIGN KEY (`modified_by`) REFERENCES `user`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT;")->execute();
         
-        $this->db->createCommand("ALTER TABLE `nios`.`board`   
+        $this->db->createCommand("ALTER TABLE `board`   
             ADD COLUMN `code` VARCHAR(10) NULL AFTER `name`;
           ")->execute();
     }
