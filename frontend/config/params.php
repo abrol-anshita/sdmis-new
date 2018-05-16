@@ -56,5 +56,20 @@ return [
             'url' => '/admin/course',
             'name' => 'Course'
         ],
+        'user' => [
+            'icon' => 'fa fa-angle-double-right',
+            'url' => '/admin/user',
+            'name' => 'Users'
+        ],
+        'role' => [
+            'icon' => 'fa fa-angle-double-right',
+            'url' => '/admin/role',
+            'name' => 'User Groups'
+        ],
+//        'permission' => [
+//            'icon' => 'fa fa-angle-double-right',
+//            'url' => '/admin/permission',
+//            'name' => 'Module Permission'
+//        ],
     ],
 ];
