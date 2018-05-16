@@ -57,7 +57,7 @@ class DistrictSearch extends District
             $query->andWhere('district.is_active=:status', [':status' => $this->status]);
         }
         if (isset($this->state) && !empty($this->state)) {
-            $query->andWhere(['IN', 'district.state_id', $this->state]);
+            $query->andWhere(['IN', 'district.state_code', $this->state]);
         }
         $query->andWhere(['is_deleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
         $query->andFilterWhere(['like', 'name', $this->name]);

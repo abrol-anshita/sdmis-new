@@ -79,7 +79,7 @@ class State extends BaseState
     {
         $queryParams = [
             'selectCols' => [
-                'state.id', 'state.name'
+                'state.code', 'state.name'
             ],
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
@@ -89,9 +89,10 @@ class State extends BaseState
         $list = [];
         if ($stateModel !== NULL) {
             foreach ($stateModel as $state) {
-                $list[$state['id']] = $state['name'];
+                $list[$state['code']] = $state['name'];
             }
         }
+       
         return $list;
     }
 

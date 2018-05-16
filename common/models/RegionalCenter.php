@@ -60,5 +60,29 @@ class RegionalCenter extends BaseRegionalCenter
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
+    
+    /**
+     * Get regional center dropdown
+     * @param type $params
+     * @return type
+     */
+    public static function getRegionalCenterDropdown($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'regional_center.id', 'regional_center.name'
+            ],
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'resultCount' => 'all',
+        ];
+        $regionalCenterModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if ($regionalCenterModel !== NULL) {
+            foreach ($regionalCenterModel as $regionalCenter) {
+                $list[$regionalCenter['id']] = $regionalCenter['name'];
+            }
+        }
+        return $list;
+    }
 
 }

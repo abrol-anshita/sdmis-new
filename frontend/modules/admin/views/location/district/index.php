@@ -39,7 +39,7 @@ $this->registerJs('LocationController.createUpdate();');
                                         </div>
                                     </div>
                                 </div>
-                                <?= $this->render('/location/partials/_search-form.php', ['model' => $searchModel,'url'=>  Url::toRoute(['location/district'])]) ?>
+                                <?= $this->render('/location/partials/_search-form.php', ['model' => $searchModel,'url'=>  Url::toRoute(['location/district']),'showState' => TRUE]) ?>
                             </div>
                             <?php Pjax::begin(['id' => 'DataList']); ?>
                             <?php

@@ -20,7 +20,7 @@ $form = ActiveForm::begin([
 <div class="row">
     <div class="col-md-6 col-xs-12">
         <?=
-                $form->field($model, 'country_id', [
+                $form->field($model, 'country_code', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList($countryDropDownList, ['class' => 'chzn-select']
@@ -40,10 +40,10 @@ $form = ActiveForm::begin([
 <div class="row">
     <div class="col-md-6 col-xs-12">
         <?=
-        $form->field($model, 'shortcode')->textInput([
+        $form->field($model, 'code')->textInput([
             'autofocus' => true,
             'class' => 'c9n-ippt',
-            'placeholder' => 'Short Code'
+            'placeholder' => 'Code'
         ])->label('Shortcode')
         ?>
     </div>

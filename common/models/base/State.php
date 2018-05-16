@@ -9,9 +9,8 @@ use Yii;
  *
  * @property int $id
  * @property string $guid
- * @property int $country_id
+ * @property string $country_code
  * @property string $name
- * @property string $shortcode
  * @property string $code
  * @property int $is_aadhaar_state
  * @property int $is_study_center_state
@@ -23,7 +22,8 @@ use Yii;
  * @property int $created_on
  * @property int $modified_on
  *
- * @property Country $country
+ * @property District $district
+ * @property Country $countryCode
  * @property User $createdBy
  * @property User $modifiedBy
  */
@@ -43,15 +43,15 @@ class State extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['country_id', 'is_aadhaar_state', 'is_study_center_state', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
-            [['name', 'shortcode'], 'required'],
+            [['country_code', 'name', 'code'], 'required'],
+            [['is_aadhaar_state', 'is_study_center_state', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['guid'], 'string', 'max' => 36],
+            [['country_code', 'code'], 'string', 'max' => 2],
             [['name', 'pincode'], 'string', 'max' => 100],
-            [['shortcode', 'code'], 'string', 'max' => 2],
             [['name'], 'unique'],
-            [['shortcode'], 'unique'],
             [['guid'], 'unique'],
-            [['country_id'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['country_id' => 'id']],
+            [['code'], 'unique'],
+            [['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['country_code' => 'code']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
         ];
@@ -65,9 +65,8 @@ class State extends \yii\db\ActiveRecord
         return [
             'id' => Yii::t('app', 'ID'),
             'guid' => Yii::t('app', 'Guid'),
-            'country_id' => Yii::t('app', 'Country ID'),
+            'country_code' => Yii::t('app', 'Country Code'),
             'name' => Yii::t('app', 'Name'),
-            'shortcode' => Yii::t('app', 'Shortcode'),
             'code' => Yii::t('app', 'Code'),
             'is_aadhaar_state' => Yii::t('app', 'Is Aadhaar State'),
             'is_study_center_state' => Yii::t('app', 'Is Study Center State'),
@@ -84,9 +83,17 @@ class State extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getCountry()
+    public function getDistrict()
     {
-        return $this->hasOne(Country::className(), ['id' => 'country_id']);
+        return $this->hasOne(District::className(), ['state_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCountryCode()
+    {
+        return $this->hasOne(Country::className(), ['code' => 'country_code']);
     }
 
     /**

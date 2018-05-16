@@ -57,7 +57,7 @@ class StateSearch extends State
             $query->andWhere('state.is_active=:status', [':status' => $this->status]);
         }
         if (isset($this->country) && !empty($this->country)) {
-            $query->andWhere(['IN', 'state.country_id', $this->country]);
+            $query->andWhere(['IN', 'state.country_code', $this->country]);
         }
         $query->andWhere(['is_deleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
         $query->andFilterWhere(['like', 'name', $this->name]);

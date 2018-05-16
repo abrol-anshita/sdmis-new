@@ -79,7 +79,7 @@ class Country extends BaseCountry
     {
         $queryParams = [
             'selectCols' => [
-                'country.id', 'country.name'
+                'country.code', 'country.name'
             ],
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
@@ -89,7 +89,7 @@ class Country extends BaseCountry
         $list = [];
         if ($countryModel !== NULL) {
             foreach ($countryModel as $country) {
-                $list[$country['id']] = $country['name'];
+                $list[$country['code']] = $country['name'];
             }
         }
         return $list;

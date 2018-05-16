@@ -7,6 +7,7 @@ use yii\helpers\ArrayHelper;
 
 $hide = (isset($model->id) && ($model->id) > 0 ) ? 'hide' : '';
 $stateDropDownList = common\models\location\State::getStateDropdown();
+$regionalCenterDropDownList = common\models\RegionalCenter::getRegionalCenterDropdown();
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -20,7 +21,7 @@ $form = ActiveForm::begin([
 <div class="row">
     <div class="col-md-6 col-xs-12">
         <?=
-                $form->field($model, 'state_id', [
+                $form->field($model, 'state_code', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList($stateDropDownList, ['class' => 'chzn-select']
@@ -64,7 +65,7 @@ $form = ActiveForm::begin([
 
     <div class="col-md-6 col-xs-12">
         <?=
-                $form->field($model, 'regional_center_id', [
+                $form->field($model, 'regional_center_code', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList([], ['class' => 'chzn-select']
