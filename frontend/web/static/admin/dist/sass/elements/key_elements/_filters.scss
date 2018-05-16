@@ -1,8 +1,9 @@
 /* Filters section
 ================================ */
 .filters-wrapper {
-    margin: 25px 15px 15px;
+    padding: 25px 15px 15px;
     display: none;
+    background: darken($white, 5%) none repeat scroll 0 0;
     > ul {
         @include flexbox();
         flex-wrap: wrap;

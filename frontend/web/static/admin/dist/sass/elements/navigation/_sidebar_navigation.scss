@@ -86,7 +86,6 @@
             max-height: none !important;
             padding: 0;
             box-shadow: none;
-            overflow-y: auto;
         }
         @media #{$media-ipadPortrait} {
             display: none;
@@ -101,7 +100,8 @@
         width: $viewportSize;
         @include padding(20px 20px 10px);
         position: relative;
-        border-bottom: 2px solid lighten($themePeach, 7%); 
+        border-bottom: 2px solid lighten($themePeach, 7%);
+        background: #3c9cc9 none repeat scroll 0 0;
         .caption {
             width: $viewportSize;
             text-align: center;
@@ -185,11 +185,11 @@
         } */
     }
     &--logo {
-        @include padding(10px 0);
+        @include padding(5px 0);
         border-right: 1px solid $borderlight;
         background: $white none repeat scroll 0 0;
         figure {    
-            height: 60px;
+            height: 70px;
             text-align: center;
             img {
                 object-fit: cover;
@@ -209,12 +209,15 @@
     &-standaloneNav {
         width: 100%;
         overflow: hidden;
+        max-height: calc(100vh - 120px);
+        position: relative;
         &-listing {
             overflow: hidden;
             > li {
                 float: left;
                 width: $viewportSize;
                 border-bottom: 1px solid lighten($themePeach, 7%);
+                position: relative;
                 a {
                     width: $viewportSize;
                     display: block;
@@ -244,7 +247,7 @@
                 .arrow {
                     color: #ffffff;
                     position: absolute;
-                    @include size(42px);
+                    @include size(44px);
                     z-index: 100;
                     background: rgba($zblack, 0.1) none repeat scroll 0 0;
                     right: 0;
@@ -259,7 +262,7 @@
                 &:hover, &:focus, &.active {
                     >  a {
                         color: $white !important;
-                        background: $themePurple none repeat scroll 0 0;
+                        background: #5e5e6b none repeat scroll 0 0;
                         i {
                             color: $white !important;
                         }
@@ -280,7 +283,7 @@
                             }
                         }
                         &:hover, &:active, &:focus, &.active {
-                            background: $themePurple none repeat scroll 0 0;
+                            background: #5e5e6b none repeat scroll 0 0;
                         }
                     }
                     > li {

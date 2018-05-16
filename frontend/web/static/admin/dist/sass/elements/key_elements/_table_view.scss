@@ -35,13 +35,18 @@
                     &--addButton {
                         border-left: 2px solid $defaultbg;
                         @include padding(10px 15px);
-                        color: $themePeach2;
+                        color: #3c9cc9;
+                        font-family: $rubikmedium;
+                        i {
+                            margin-right: 2px;
+                        }
                     }
                 }
             }
         }
         &-scrollable {
             position: relative;
+            overflow: hidden; 
             .table-responsive {
                 width: calc(#{$viewportSize} - 150px); 
                 white-space: nowrap;
@@ -59,7 +64,7 @@
                         width: 115px;
                     }
                     &.head {
-                        @include padding(8.5px 12px);
+                        @include padding(8px 12px);
                     }
                 }
                 &.no-data, &.noFix { 

@@ -100,8 +100,9 @@
                        }
                        &-name {
                            float: left;
-                           @include text-md($color: $white, $line-height: 22px);
+                           @include text-md($color: $black, $line-height: 22px); 
                            margin-right: 8px;
+                           cursor: pointer;
                            @media #{$media-phone} {
                                display: none;
                            }
@@ -109,7 +110,7 @@
                        .dropdown-menu {
                            right: 0;
                            left: auto;
-                           top: 47px;
+                           top: 30px; 
                            @include border-radius(0px);
                            li {
                                width: $viewportSize;

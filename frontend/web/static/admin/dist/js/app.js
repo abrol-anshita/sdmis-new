@@ -140,8 +140,24 @@ function generate(layout) {
         }
     });
 }
-
-
+$(".page__sidebar-standaloneNav").niceScroll({
+    cursorwidth: '6px',
+    zindex: 999,
+    cursorcolor: "#666",
+    cursoropacitymin: 0.4,
+    cursorborder:'none',
+    autohidemode: 'leave'
+});
+if ($(window).width() > 992) {
+    $(".table__structure-scrollable .scrolling, .scrollingEvent, .category__list ul").niceScroll({
+        cursorwidth: '6px',
+        zindex: 999,
+        cursorcolor: "#999",
+        cursoropacitymin:0.4,
+        preventmultitouchscrolling: false,
+        autohidemode:'leave'
+    });
+};
 /***********************************/
 /* Tabbing responsive function */
 /**********************************/   
@@ -159,26 +175,29 @@ $('body').on('click', function (e) {
 });
 
 /* Sidebar Navigation */
-var subMenu = $('.responsive-standalone .page__sidebar-standaloneNav-listing li.sub-children');
+var subMenu = $('.page__sidebar-standaloneNav-listing li.sub-children');
 if(subMenu) {
     subMenu.append("<span class='arrow'><i class='fa fa-angle-down'></i></span>");
 };
 
-var accordianMenu = $('.responsive-standalone .page__sidebar-standaloneNav-listing > li.sub-children > .arrow');
+var accordianMenu = $('.page__sidebar-standaloneNav-listing > li.sub-children > .arrow');
 $(accordianMenu).removeClass('active').prev('.sub-nav').slideUp();
 $(accordianMenu).on('click', function (e) {
     e.preventDefault();
     e.stopPropagation();
     if ($(this).hasClass('active')) {
         $(this).removeClass('active').prev('.sub-nav').slideUp();
+        $(this).parent('.sub-children').removeClass('active');
     }
     else {
         accordianMenu.removeClass('active').prev('.sub-nav').slideUp();
+        accordianMenu.parent('.sub-children').removeClass('active');
         $(this).addClass('active').prev('.sub-nav').slideToggle();
+        $(this).parent('.sub-children').addClass('active');
     };
 });
 
-var accordianSubMenu = $('.responsive-standalone .page__sidebar-standaloneNav-listing .sub-nav > li.sub-children .arrow');
+var accordianSubMenu = $('.page__sidebar-standaloneNav-listing .sub-nav > li.sub-children .arrow');
 $(accordianSubMenu).removeClass('active').prev('.sub-sub-nav').slideUp();
 $(accordianSubMenu).on('click', function (e) {
     e.preventDefault();
