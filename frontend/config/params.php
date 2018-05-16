@@ -66,6 +66,11 @@ return [
             'url' => '/admin/role',
             'name' => 'User Groups'
         ],
+        'list-type' => [
+            'icon' => 'fa fa-angle-double-right',
+            'url' => '/admin/list-type',
+            'name' => 'List Type'
+        ],
 //        'permission' => [
 //            'icon' => 'fa fa-angle-double-right',
 //            'url' => '/admin/permission',

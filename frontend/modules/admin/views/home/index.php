@@ -2,6 +2,7 @@
     <div class="container">
         <div class="row">
             <div class="col-md-12 col-sm-12 col-xs-12">
+                  <a href="javascript:;" class="uploadFileBtn button blue">Upload</a>
                 <div class="section">
                     <h2 class="section__heading">Tutorials Manager</h2>
                     <a href="javascript:;" class="section__sub-link">Sub Nav<span class="icon fa fa-angle-down"></span></a>
