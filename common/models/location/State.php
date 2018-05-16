@@ -1,0 +1,98 @@
+<?php
+
+namespace common\models\location;
+
+use Yii;
+use common\models\base\State AS BaseState;
+
+/**
+ * Description of State
+ *
+ * @author Ravi Sikarwar
+ */
+class State extends BaseState
+{
+
+    public static function primaryKey()
+    {
+        return ['id', 'guid'];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on', 'modified_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ],
+            \components\behaviors\GuidBehavior::className()
+        ];
+    }
+
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select('state.*');
+        }
+
+        if (isset($params['id'])) {
+            $modelAQ->andWhere('state.id =:id', [':id' => $params['id']]);
+        }
+
+        if (isset($params['guid'])) {
+            $modelAQ->andWhere('state.guid =:guid', [':guid' => $params['guid']]);
+        }
+
+        if (isset($params['status'])) {
+            $modelAQ->andWhere('state.is_active = :status', [':status' => $params['status']]);
+        }
+
+        if (isset($params['isDeleted'])) {
+            $modelAQ->andWhere('state.is_deleted = :isDeleted', [':isDeleted' => $params['isDeleted']]);
+        }
+
+        return (new \common\models\caching\ModelCache())->getOrSetByParams($modelAQ, $params);
+    }
+
+    public static function findById($id, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+
+    public static function findByGuid($guid, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
+    }
+    
+    public static function getStateDropdown($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'state.id', 'state.name'
+            ],
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => 'all',
+        ];
+        $stateModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if ($stateModel !== NULL) {
+            foreach ($stateModel as $state) {
+                $list[$state['id']] = $state['name'];
+            }
+        }
+        return $list;
+    }
+
+}

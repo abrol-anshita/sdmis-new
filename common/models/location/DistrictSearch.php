@@ -1,0 +1,68 @@
+<?php
+
+namespace common\models\location;
+
+use Yii;
+use yii\base\Model;
+use yii\data\ActiveDataProvider;
+use common\models\location\District;
+
+/**
+ * Description of DistrictSearch
+ *
+ * @author Ravi Sikarwar
+ */
+class DistrictSearch extends District
+{
+
+    public $status;
+    public $state;
+
+    public function rules()
+    {
+        $baseRules = parent::rules();
+        return [
+            [['id'], 'integer'],
+            [['name', 'guid', 'search'], 'string'],
+            [['status', 'state'], 'safe'],
+        ];
+        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function scenarios()
+    {
+        return Model::scenarios();
+    }
+
+    /**
+     * Creates data provider instance with search query applied
+     *
+     * @param array $params
+     *
+     * @return ActiveDataProvider
+     */
+    public function search($params)
+    {
+        $query = District::find();
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+        ]);
+
+        $this->load($params);
+        if (isset($this->status) && $this->status !== '') {
+            $query->andWhere('district.is_active=:status', [':status' => $this->status]);
+        }
+        if (isset($this->state) && !empty($this->state)) {
+            $query->andWhere(['IN', 'district.state_id', $this->state]);
+        }
+        $query->andWhere(['is_deleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
+        $query->andFilterWhere(['like', 'name', $this->name]);
+
+        return $dataProvider;
+    }
+
+}

@@ -1,0 +1,68 @@
+<?php
+
+namespace common\models\location;
+
+use Yii;
+use yii\base\Model;
+use yii\data\ActiveDataProvider;
+use common\models\location\State;
+
+/**
+ * Description of StateSearch
+ *
+ * @author Ravi Sikarwar
+ */
+class StateSearch extends State
+{
+
+    public $status;
+    public $country;
+
+    public function rules()
+    {
+        $baseRules = parent::rules();
+        return [
+            [['id'], 'integer'],
+            [['name', 'guid', 'search'], 'string'],
+            [['status','country'], 'safe'],
+        ];
+        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function scenarios()
+    {
+        return Model::scenarios();
+    }
+
+    /**
+     * Creates data provider instance with search query applied
+     *
+     * @param array $params
+     *
+     * @return ActiveDataProvider
+     */
+    public function search($params)
+    {
+        $query = State::find();
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+        ]);
+
+        $this->load($params);
+        if (isset($this->status) && $this->status !== '') {
+            $query->andWhere('state.is_active=:status', [':status' => $this->status]);
+        }
+        if (isset($this->country) && !empty($this->country)) {
+            $query->andWhere(['IN', 'state.country_id', $this->country]);
+        }
+        $query->andWhere(['is_deleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
+        $query->andFilterWhere(['like', 'name', $this->name]);
+
+        return $dataProvider;
+    }
+
+}

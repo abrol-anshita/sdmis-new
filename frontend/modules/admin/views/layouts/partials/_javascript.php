@@ -33,6 +33,10 @@
     
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/js/app.js"></script>
     
+
+    <!------------------------location js---------->
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/location/location.js"></script>
+    
      
 <?php endif; ?>
     
