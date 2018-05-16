@@ -39,9 +39,10 @@ class Board extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['guid', 'name', 'toc_min_year_limit', 'toc_max_year_limit', 'toc_subjects_limit'], 'required'],
+            [['guid', 'name', 'toc_min_year_limit', 'toc_max_year_limit', 'toc_subjects_limit', 'code'], 'required'],
             [['is_active', 'is_deleted', 'toc_min_year_limit', 'toc_max_year_limit', 'toc_subjects_limit', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['guid'], 'string', 'max' => 40],
+            [['code'], 'string', 'max' => 10],
             [['name'], 'string', 'max' => 255],
             [['guid'], 'unique'],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],

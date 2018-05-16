@@ -17,12 +17,22 @@ $form = ActiveForm::begin([
 ?>
 <div class="row">
     <div class="row">
-        <div class="col-md-6 col-xs-6">
+        <div class="col-md-3 col-xs-6">
             <?=
             $form->field($model, 'name')->textInput([
                 'autofocus' => true,
                 'class' => 'c9n-ippt',
                 'placeholder' => 'Name'
+            ]);
+            ?>
+        </div>
+        <div class="col-md-3 col-xs-6">
+            <?=
+            $form->field($model, 'code')->textInput([
+                'autofocus' => true,
+                'readonly' => !$model->isNewRecord,
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Code'
             ]);
             ?>
         </div>

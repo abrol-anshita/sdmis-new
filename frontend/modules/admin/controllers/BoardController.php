@@ -36,6 +36,7 @@ class BoardController extends AdminController
                 throw new \yii\web\HttpException("Invalid Board!");
             }
             $model->modified_by = Yii::$app->user->id;
+            $code = $model->code;
         }
         else {
             $model = new Board;
@@ -43,8 +44,11 @@ class BoardController extends AdminController
             $model->modified_by = Yii::$app->user->id;
         }        
         
-        if (Yii::$app->request->isPost) {
-            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) ) {
+            if(!$model->isNewRecord){
+                $model->code = $code;
+            }
+            if ($model->validate() && $model->save()) {
                 $this->setSuccessMessage('Board saved successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['board/index']));
             }

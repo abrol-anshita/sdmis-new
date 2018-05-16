@@ -25,6 +25,18 @@ $form = ActiveForm::begin([
     </div>
     <div class="col-md-6 col-xs-6">
         <?=
+            $form->field($model, 'code')->textInput([
+                'autofocus' => true,
+                'readonly' => !$model->isNewRecord,
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Code'
+            ]);
+        ?>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6 col-xs-6">
+        <?=
             $form->field($model, 'toc_min_year_limit')->textInput([
 				'type' => 'number',
                 'autofocus' => true,
@@ -33,8 +45,6 @@ $form = ActiveForm::begin([
             ]);
         ?>
     </div>
-</div>
-<div class="row">
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
             $form->field($model, 'toc_max_year_limit')->textInput([
@@ -45,6 +55,8 @@ $form = ActiveForm::begin([
             ]);
         ?>
     </div>
+</div>
+<div class="row">
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
             $form->field($model, 'toc_subjects_limit')->textInput([
@@ -55,8 +67,6 @@ $form = ActiveForm::begin([
             ]);
         ?>
     </div>
-</div>
-<div class="row">
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
             $form->field($model, 'is_active', [
