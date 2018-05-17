@@ -39,9 +39,8 @@ class AcademicYear extends \yii\db\ActiveRecord
     {
         return [
             [['guid', 'name', 'code'], 'required'],
-            [['is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by', 'code'], 'integer'],
             [['guid'], 'string', 'max' => 40],
-            [['code'], 'string', 'max' => 10],
             [['name'], 'string', 'max' => 100],
             [['from_date', 'to_date'], 'string', 'max' => 20],
             [['guid', 'code'], 'unique'],
