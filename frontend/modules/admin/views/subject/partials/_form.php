@@ -30,6 +30,7 @@ $form = ActiveForm::begin([
         $form->field($model, 'code')->textInput([
             'autofocus' => true,
             'class' => 'c9n-ippt',
+            'readonly' => !$model->isNewRecord,
             'placeholder' => 'Subject Code'
         ]);
         ?>
@@ -72,7 +73,7 @@ $form = ActiveForm::begin([
     <div class="col-md-12 col-xs-12">
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
-                <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'button blue small', 'name' => 'button']) ?>
+                <?= Html::submitButton((!$model->isNewRecord) ? 'Update' : 'Create', ['class' => 'button blue small', 'name' => 'button']) ?>
                 <a href="<?= Url::toRoute(['subject/index']) ?>" class="button grey small">Cancel</a>            
             </div>
         </div>

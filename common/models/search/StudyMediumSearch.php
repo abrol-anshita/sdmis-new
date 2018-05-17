@@ -11,7 +11,17 @@ use common\models\StudyMedium;
  * @author Azam
  */
 class StudyMediumSearch extends StudyMedium
-{    
+{
+    /** 
+     * @inheritdoc
+    */
+    public function rules()
+    {
+        return [
+            [['code'], 'integer'],
+            [['name'], 'safe'],
+        ];
+    }
     /**
      * @inheritdoc
      */
@@ -39,6 +49,9 @@ class StudyMediumSearch extends StudyMedium
 
         $this->load($params);
         
+        $query->andFilterWhere([
+            'code' => $this->code
+        ]);
         $query->andFilterWhere(['like', 'study_medium.name', $this->name]);
         $query->orderBy(['study_medium.created_on' => SORT_DESC]);
 
