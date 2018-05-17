@@ -36,6 +36,7 @@ class StudyMediumController extends AdminController
                 throw new \yii\web\HttpException("Invalid Study Medium!");
             }
             $model->modified_by = Yii::$app->user->id;
+            $code = $model->code;
         }
         else {
             $model = new StudyMedium;
@@ -44,7 +45,11 @@ class StudyMediumController extends AdminController
         }        
         
         if (Yii::$app->request->isPost) {
-            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+            $postParms = Yii::$app->request->post();
+            if($guid !== NULL) {
+                $postParms['StudyMedium']['code'] = $code;
+            }
+            if ($model->load($postParms) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Study Medium saved successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['study-medium/index']));
             }

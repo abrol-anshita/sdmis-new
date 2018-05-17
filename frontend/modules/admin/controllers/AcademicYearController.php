@@ -44,11 +44,12 @@ class AcademicYearController extends AdminController
             $model->modified_by = Yii::$app->user->id;
         }        
         
-        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post())) {
-            if(!$model->isNewRecord){
-                $model->code = $code;
+        if (Yii::$app->request->isPost) {
+            $postParms = Yii::$app->request->post();
+            if($guid !== NULL) {
+                $postParms['AcademicYear']['code'] = $code;
             }
-            if ($model->validate() && $model->save()) {
+            if ($model->load($postParms) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Academic Year saved successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['academic-year/index']));
             }

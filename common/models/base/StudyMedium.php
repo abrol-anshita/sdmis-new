@@ -36,11 +36,11 @@ class StudyMedium extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['guid', 'name'], 'required'],
-            [['is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['guid', 'name', 'code'], 'required'],
+            [['is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by', 'code'], 'integer'],
             [['guid'], 'string', 'max' => 40],
             [['name'], 'string', 'max' => 100],
-            [['guid'], 'unique'],
+            [['guid', 'code'], 'unique'],
             [['name'], 'unique'],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
