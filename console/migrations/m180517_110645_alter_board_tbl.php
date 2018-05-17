@@ -12,7 +12,7 @@ class m180517_110645_alter_board_tbl extends Migration
      */
     public function safeUp()
     {
-        $this->db->createCommand("ALTER TABLE `nios`.`board` CHANGE `id` `id` INT(11) NULL, CHANGE `code` `code` SMALLINT NOT NULL, DROP PRIMARY KEY, ADD PRIMARY KEY (`code`);")->execute();
+        $this->db->createCommand("ALTER TABLE `board` CHANGE `id` `id` INT(11) NULL, CHANGE `code` `code` SMALLINT NOT NULL, DROP PRIMARY KEY, ADD PRIMARY KEY (`code`);")->execute();
     }
 
     /**

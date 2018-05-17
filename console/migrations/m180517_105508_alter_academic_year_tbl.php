@@ -12,7 +12,7 @@ class m180517_105508_alter_academic_year_tbl extends Migration
      */
     public function safeUp()
     {
-        $this->db->createCommand("ALTER TABLE `nios`.`academic_year` CHANGE `id` `id` INT(11) NULL, CHANGE `code` `code` SMALLINT NOT NULL, DROP PRIMARY KEY, ADD PRIMARY KEY (`code`);")->execute();
+        $this->db->createCommand("ALTER TABLE `academic_year` CHANGE `id` `id` INT(11) NULL, CHANGE `code` `code` SMALLINT NOT NULL, DROP PRIMARY KEY, ADD PRIMARY KEY (`code`);")->execute();
     }
 
     /**

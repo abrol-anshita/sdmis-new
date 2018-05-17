@@ -12,11 +12,16 @@ class m180517_114112_alter_table_stream extends Migration
      */
     public function safeUp()
     {
-        $this->db->createCommand("ALTER TABLE `nios`.`stream`   
+        $this->db->createCommand("ALTER TABLE `stream`   
             CHANGE `id` `id` INT(11) NULL,
             ADD COLUMN `code` SMALLINT(10) NOT NULL AFTER `name`, 
             DROP PRIMARY KEY,
             ADD PRIMARY KEY (`code`);")->execute();
+        
+        $this->db->createCommand("ALTER TABLE `stream` DROP FOREIGN KEY `stream_created_by`;")->execute();
+        $this->db->createCommand("ALTER TABLE `stream` ADD CONSTRAINT `stream_created_by` FOREIGN KEY (`created_by`) REFERENCES `user`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT;")->execute();
+        $this->db->createCommand("ALTER TABLE `stream` DROP FOREIGN KEY `stream_modified_by`;")->execute();
+        $this->db->createCommand("ALTER TABLE `stream` ADD CONSTRAINT `stream_modified_by` FOREIGN KEY (`modified_by`) REFERENCES `user`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT;")->execute();
     }
 
     /**
