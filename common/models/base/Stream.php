@@ -36,8 +36,8 @@ class Stream extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['guid', 'name'], 'required'],
-            [['is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['guid', 'name', 'code'], 'required'],
+            [['is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by', 'code'], 'integer'],
             [['guid'], 'string', 'max' => 40],
             [['name'], 'string', 'max' => 100],
             [['guid'], 'unique'],

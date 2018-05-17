@@ -36,6 +36,7 @@ class StreamController extends AdminController
                 throw new \yii\web\HttpException("Invalid Stream!");
             }
             $model->modified_by = Yii::$app->user->id;
+            $code = $model->code;
         }
         else {
             $model = new Stream;
@@ -44,7 +45,12 @@ class StreamController extends AdminController
         }        
         
         if (Yii::$app->request->isPost) {
-            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+            $postParms = Yii::$app->request->post();
+            if($guid !== NULL) {
+                $postParms['Stream']['code'] = $code;
+            }
+            
+            if ($model->load($postParms) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Stream saved successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['stream/index']));
             }

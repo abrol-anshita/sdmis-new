@@ -1,7 +1,7 @@
 <?php
 $form = \yii\bootstrap\ActiveForm::begin([
     'id' => 'CourseSearchForm',
-    'action' => \yii\helpers\Url::toRoute(['course/index']),
+    'action' => \yii\helpers\Url::toRoute(['stream/index']),
     'method' => 'GET',
 ]);
 ?>
@@ -10,7 +10,14 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <li>
             <?=
                 $form->field($model, 'name')->textInput([
-                    'placeholder' => 'Search'
+                    'placeholder' => 'Name'
+                ])->label(FALSE)
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'code')->textInput([
+                    'placeholder' => 'Code'
                 ])->label(FALSE)
             ?>
         </li>

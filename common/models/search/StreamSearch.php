@@ -11,7 +11,17 @@ use common\models\Stream;
  * @author Azam
  */
 class StreamSearch extends Stream
-{    
+{
+    
+    /** @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [['code'], 'integer'],
+            [['name'], 'safe'],
+        ];
+    }
     /**
      * @inheritdoc
      */
@@ -39,6 +49,9 @@ class StreamSearch extends Stream
 
         $this->load($params);
         
+        $query->andFilterWhere([
+            'code' => $this->code
+        ]);
         $query->andFilterWhere(['like', 'stream.name', $this->name]);
         $query->orderBy(['stream.created_on' => SORT_DESC]);
 
