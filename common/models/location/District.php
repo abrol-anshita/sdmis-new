@@ -41,8 +41,8 @@ class District extends BaseDistrict
         $myArrs = [
             'state_code' => 'State',
             'regional_center_code' => 'Regional Center',
-            'name' => 'State Name',
-            'code' => 'State Code',
+            'name' => 'District Name',
+            'code' => 'District Code',
         ];
         return \yii\helpers\ArrayHelper::merge($baseAttr, $myArrs);
     }

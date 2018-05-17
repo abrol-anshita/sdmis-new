@@ -44,7 +44,6 @@ class LocationController extends AdminController
         $model = new \common\models\location\Country;
         if (\Yii::$app->request->isPost) {
             $model->created_by = \Yii::$app->user->id;
-            $model->code = 'AC';
             if ($model->load(\Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Country has been created successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['location/country']));
@@ -169,7 +168,6 @@ class LocationController extends AdminController
         $model = new \common\models\location\District;
         if (\Yii::$app->request->isPost) {
             $model->created_by = \Yii::$app->user->id;
-            $model->code = '0102';
             if ($model->load(\Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('District has been created successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['location/district']));
