@@ -44,7 +44,7 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'c9n-ippt',
             'placeholder' => 'Code'
-        ])->label('Shortcode')
+        ])->label('State Code')
         ?>
     </div>
     <div class="col-md-6 col-xs-12">

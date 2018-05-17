@@ -15,7 +15,7 @@ class District extends BaseDistrict
 
     public static function primaryKey()
     {
-        return ['id', 'guid'];
+        return ['code', 'guid'];
     }
 
     /**
@@ -33,6 +33,18 @@ class District extends BaseDistrict
             ],
             \components\behaviors\GuidBehavior::className()
         ];
+    }
+    
+    public function attributeLabels()
+    {
+        $baseAttr = parent::attributeLabels();
+        $myArrs = [
+            'state_code' => 'State',
+            'regional_center_code' => 'Regional Center',
+            'name' => 'State Name',
+            'code' => 'State Code',
+        ];
+        return \yii\helpers\ArrayHelper::merge($baseAttr, $myArrs);
     }
 
     private static function findByParams($params = [])

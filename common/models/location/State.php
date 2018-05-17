@@ -15,7 +15,7 @@ class State extends BaseState
 
     public static function primaryKey()
     {
-        return ['id', 'guid'];
+        return ['code', 'guid'];
     }
 
     /**
@@ -33,6 +33,17 @@ class State extends BaseState
             ],
             \components\behaviors\GuidBehavior::className()
         ];
+    }
+    
+    public function attributeLabels()
+    {
+        $baseAttr = parent::attributeLabels();
+        $myArrs = [
+            'country_code' => 'Country',
+            'name' => 'State Name',
+            'code' => 'State Code',
+        ];
+        return \yii\helpers\ArrayHelper::merge($baseAttr, $myArrs);
     }
 
     private static function findByParams($params = [])

@@ -17,7 +17,7 @@ $form = ActiveForm::begin([
         ]);
 ?>
 <div class="row">
-    <div class="col-md-12 col-xs-12">
+    <div class="col-md-6 col-xs-12">
         <?=
         $form->field($model, 'name')->textInput([
             'autofocus' => true,
@@ -26,6 +26,15 @@ $form = ActiveForm::begin([
         ])->label('Name')
         ?>
 
+    </div>
+    <div class="col-md-6 col-xs-12">
+        <?=
+        $form->field($model, 'code')->textInput([
+            'autofocus' => true,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Code'
+        ])->label('Country Code')
+        ?>
     </div>
 </div>
 <div class="row">

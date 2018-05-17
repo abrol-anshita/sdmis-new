@@ -15,7 +15,7 @@ class Country extends BaseCountry
 
     public static function primaryKey()
     {
-        return ['id', 'guid'];
+        return ['code', 'guid'];
     }
 
     /**
@@ -33,6 +33,16 @@ class Country extends BaseCountry
             ],
             \components\behaviors\GuidBehavior::className()
         ];
+    }
+    
+    public function attributeLabels()
+    {
+        $baseAttr = parent::attributeLabels();
+        $myArrs = [
+            'code' => 'Country Code',
+            'name' => 'Country Name'
+        ];
+        return \yii\helpers\ArrayHelper::merge($baseAttr, $myArrs);
     }
 
     private static function findByParams($params = [])

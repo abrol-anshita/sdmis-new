@@ -19,7 +19,7 @@ $form = ActiveForm::begin([
         ]);
 ?>
 <div class="row">
-    <div class="col-md-6 col-xs-12">
+    <div class="col-md-12 col-xs-12">
         <?=
                 $form->field($model, 'state_code', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -28,6 +28,10 @@ $form = ActiveForm::begin([
                 )->label('State')
         ?>
     </div>
+
+
+</div>
+<div class="row">
     <div class="col-md-6 col-xs-12">
         <?=
         $form->field($model, 'name')->textInput([
@@ -37,7 +41,15 @@ $form = ActiveForm::begin([
         ])->label('Name')
         ?>
     </div>
-
+    <div class="col-md-6 col-xs-12">
+        <?=
+        $form->field($model, 'code')->textInput([
+            'autofocus' => true,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Code'
+        ])->label('Code')
+        ?>
+    </div>
 </div>
 <div class="row">
     <div class="col-md-6 col-xs-12">

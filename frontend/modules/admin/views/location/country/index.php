@@ -51,7 +51,7 @@ $this->registerJs('LocationController.createUpdate();');
                                             'class' => 'table'
                                         ],
                                         'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                        'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                        'layout' => "{items}\n{summary}\n<div class='pull-right'>{pager}</div>",
                                         'dataProvider' => $dataProvider,
                                         'filterSelector' => "input[name='CountrySearch[search]']",
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
@@ -62,6 +62,9 @@ $this->registerJs('LocationController.createUpdate();');
                                         'columns' => [
                                             [
                                                 'attribute' => 'id',
+                                            ],
+                                            [
+                                                'attribute' => 'code',
                                             ],
                                             [
                                                 'attribute' => 'name',
@@ -76,9 +79,9 @@ $this->registerJs('LocationController.createUpdate();');
                                                 'value' => function ($data) {
                                                     return (($data->is_active) == 1) ? "<div class='check-status'><span class='badge badge-success'>Active</span><i class='fa fa-spin fa-spinner hide'></i></div>" : "<div class='check-status'><span class='badge badge-danger'>Inactive</span><i class='fa fa-spin fa-spinner hide'></i></div>";
                                                 },
-                                                //'headerOptions' => array(
-                                                //    'width' => '10%'
-                                                //),
+                                                'headerOptions' => array(
+                                                    'width' => '10%'
+                                                ),
                                                 'contentOptions' => function ($model) {
                                             return array(
                                                 'align' => 'center',
