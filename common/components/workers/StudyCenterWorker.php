@@ -32,8 +32,6 @@ class StudyCenterWorker
                         $row++;
                         continue;
                     }
-
-                    //echo '<pre>';print_r($data);
                 }
                 die;
             }
