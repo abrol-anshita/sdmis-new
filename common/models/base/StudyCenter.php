@@ -34,6 +34,11 @@ use Yii;
  * @property int $modified_by
  * @property int $created_on
  * @property int $modified_on
+ *
+ * @property Country $countryCode
+ * @property District $districtCode
+ * @property State $stateCode
+ * @property StudyCenterSeat[] $studyCenterSeats
  */
 class StudyCenter extends \yii\db\ActiveRecord
 {
@@ -64,7 +69,12 @@ class StudyCenter extends \yii\db\ActiveRecord
             [['phone_no'], 'string', 'max' => 15],
             [['email'], 'string', 'max' => 50],
             [['course_code', 'study_medium_code'], 'string', 'max' => 4],
+            [['name'], 'unique'],
             [['code'], 'unique'],
+            [['guid'], 'unique'],
+            [['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['country_code' => 'code']],
+            [['district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['district_code' => 'code']],
+            [['state_code'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['state_code' => 'code']],
         ];
     }
 
@@ -102,5 +112,37 @@ class StudyCenter extends \yii\db\ActiveRecord
             'created_on' => Yii::t('app', 'Created On'),
             'modified_on' => Yii::t('app', 'Modified On'),
         ];
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCountryCode()
+    {
+        return $this->hasOne(Country::className(), ['code' => 'country_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getDistrictCode()
+    {
+        return $this->hasOne(District::className(), ['code' => 'district_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStateCode()
+    {
+        return $this->hasOne(State::className(), ['code' => 'state_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyCenterSeats()
+    {
+        return $this->hasMany(StudyCenterSeat::className(), ['study_center_id' => 'id']);
     }
 }
