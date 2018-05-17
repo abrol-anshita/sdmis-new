@@ -20,6 +20,10 @@ class m180516_121435_alert_board_tbl extends Migration
         $this->db->createCommand("ALTER TABLE `board`   
             ADD COLUMN `code` VARCHAR(10) NULL AFTER `name`;
           ")->execute();
+        
+        $this->db->createCommand("ALTER TABLE `nios`.`board`   
+            ADD  UNIQUE INDEX `board_code` (`code`);
+          ")->execute();
     }
 
     /**

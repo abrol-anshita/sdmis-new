@@ -44,7 +44,7 @@ class AcademicYear extends \yii\db\ActiveRecord
             [['code'], 'string', 'max' => 10],
             [['name'], 'string', 'max' => 100],
             [['from_date', 'to_date'], 'string', 'max' => 20],
-            [['guid'], 'unique'],
+            [['guid', 'code'], 'unique'],
             [['name'], 'unique'],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],

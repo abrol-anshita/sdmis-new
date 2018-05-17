@@ -19,6 +19,9 @@ class m180516_120251_alter_academic_year_tbl extends Migration
         
         $this->db->createCommand("ALTER TABLE `academic_year`
                 ADD COLUMN `code` VARCHAR(10) NULL AFTER `name`;")->execute();
+        $this->db->createCommand("ALTER TABLE `nios`.`academic_year`   
+                ADD  UNIQUE INDEX `academic_year_code` (`code`);
+              ")->execute();
         
     }
 

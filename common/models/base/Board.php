@@ -44,7 +44,7 @@ class Board extends \yii\db\ActiveRecord
             [['guid'], 'string', 'max' => 40],
             [['code'], 'string', 'max' => 10],
             [['name'], 'string', 'max' => 255],
-            [['guid'], 'unique'],
+            [['guid', 'code'], 'unique'],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
         ];
