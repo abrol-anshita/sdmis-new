@@ -11,7 +11,17 @@ use common\models\Board;
  * @author Azam
  */
 class BoardSearch extends Board
-{    
+{
+    /**
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [['code'], 'integer'],
+            [['name'], 'safe'],
+        ];
+    }
     /**
      * @inheritdoc
      */
@@ -39,6 +49,9 @@ class BoardSearch extends Board
 
         $this->load($params);
         
+        $query->andFilterWhere([
+            'code' => $this->code
+        ]);
         $query->andFilterWhere(['like', 'board.name', $this->name]);
         $query->orderBy(['board.created_on' => SORT_DESC]);
 

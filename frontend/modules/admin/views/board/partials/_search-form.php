@@ -10,7 +10,14 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <li>
             <?=
                 $form->field($model, 'name')->textInput([
-                    'placeholder' => 'Search'
+                    'placeholder' => 'Board Name'
+                ])->label(FALSE)
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'code')->textInput([
+                    'placeholder' => 'Search Code'
                 ])->label(FALSE)
             ?>
         </li>

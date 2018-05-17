@@ -11,7 +11,17 @@ use common\models\AcademicYear;
  * @author Azam
  */
 class AcademicYearSearch extends AcademicYear
-{    
+{
+/**
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [['code'], 'integer'],
+            [['name'], 'safe'],
+        ];
+    }    
     /**
      * @inheritdoc
      */
@@ -39,6 +49,9 @@ class AcademicYearSearch extends AcademicYear
 
         $this->load($params);
         
+        $query->andFilterWhere([
+            'code' => $this->code
+        ]);
         $query->andFilterWhere(['like', 'academic_year.name', $this->name]);
         $query->orderBy(['academic_year.created_on' => SORT_DESC]);
 
