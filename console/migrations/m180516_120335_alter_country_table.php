@@ -13,7 +13,7 @@ class m180516_120335_alter_country_table extends Migration
     public function safeUp()
     {
         $this->db->createCommand("ALTER TABLE `country`   
-  DROP INDEX `unqie_id`,
+  DROP INDEX `unique_id`,
   ADD  INDEX `country_id` (`id`);
 ")->execute();
     }

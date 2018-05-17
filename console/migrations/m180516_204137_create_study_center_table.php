@@ -12,7 +12,7 @@ class m180516_204137_create_study_center_table extends Migration
      */
     public function safeUp()
     {
-        $this->db->createCommand("CREATE TABLE `nios-v1`.`study_center`(  
+        $this->db->createCommand("CREATE TABLE `study_center`(  
   `id` INT NOT NULL AUTO_INCREMENT,
   `guid` VARCHAR(36),
   `regional_center_code` VARCHAR(6),
