@@ -1,0 +1,77 @@
+<?php
+
+namespace common\models;
+
+use Yii;
+use common\models\base\Block as BaseBlock;
+
+/**
+ * This is the model class for table "block".
+ *
+ * @property string $Name
+ * @property int $stream_id
+ * @property int $code
+ * @property int $created_on
+ * @property int $created_by
+ * @property int $modified_on
+ * @property int $modified_by
+ *
+ * @property User $createdBy
+ * @property User $modifiedBy
+ * @property Stream $stream
+ */
+class Block extends BaseBlock
+{
+    /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ]
+        ];
+    }
+    
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName.'.*');
+        }
+
+        if (isset($params['code'])) {
+            $modelAQ->andWhere($tableName.'.code =:code', [':code' => $params['code']]);
+        }
+
+        if (isset($params['name'])) {
+            $modelAQ->andWhere($tableName.'.name =:name', [':name' => $params['name']]);
+        }
+        
+        if (isset($params['streamId'])) {
+            $modelAQ->andWhere($tableName.'.stream_id =:streamId', [':streamId' => $params['streamId']]);
+        }
+
+        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+    }
+    
+    public static function findByCode($code, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
+    }
+
+    public static function findByName($name, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['name' => $name], $params));
+    }
+}

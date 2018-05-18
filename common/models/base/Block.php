@@ -1,0 +1,88 @@
+<?php
+
+namespace common\models\base;
+
+use Yii;
+
+/**
+ * This is the model class for table "block".
+ *
+ * @property string $Name
+ * @property int $stream_id
+ * @property int $code
+ * @property int $created_on
+ * @property int $created_by
+ * @property int $modified_on
+ * @property int $modified_by
+ *
+ * @property User $createdBy
+ * @property User $modifiedBy
+ * @property Stream $stream
+ */
+class Block extends \yii\db\ActiveRecord
+{
+    /**
+     * @inheritdoc
+     */
+    public static function tableName()
+    {
+        return 'block';
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [['name', 'stream_id', 'code'], 'required'],
+            [['code', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['name'], 'string', 'max' => 100],
+            [['stream_id'], 'string', 'max' => 4],
+            [['code'], 'unique'],
+            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
+            [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
+            [['stream_id'], 'exist', 'skipOnError' => true, 'targetClass' => Stream::className(), 'targetAttribute' => ['stream_id' => 'code']],
+        ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function attributeLabels()
+    {
+        return [
+            'name' => 'Name',
+            'stream_id' => 'Stream ID',
+            'code' => 'Code',
+            'created_on' => 'Created On',
+            'created_by' => 'Created By',
+            'modified_on' => 'Modified On',
+            'modified_by' => 'Modified By',
+        ];
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCreatedBy()
+    {
+        return $this->hasOne(User::className(), ['id' => 'created_by']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getModifiedBy()
+    {
+        return $this->hasOne(User::className(), ['id' => 'modified_by']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStream()
+    {
+        return $this->hasOne(Stream::className(), ['code' => 'stream_id']);
+    }
+}
