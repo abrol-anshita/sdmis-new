@@ -51,7 +51,7 @@ $this->registerJs('LocationController.createUpdate();');
                                             'class' => 'table'
                                         ],
                                         'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                        'layout' => "{items}\n{summary}\n<div class='pull-right'>{pager}</div>",
+                                        'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                                         'dataProvider' => $dataProvider,
                                         'filterSelector' => "input[name='CountrySearch[search]']",
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
@@ -82,7 +82,7 @@ $this->registerJs('LocationController.createUpdate();');
                                                 'contentOptions' => function ($model) {
                                             return array(
                                                 'align' => 'center',
-                                                'class' => 'updateStatus',
+                                                'class' => 'updateLocationStatus',
                                                 'data-type' => 'country',
                                                 'data-url' => Url::toRoute(['location/status', 'guid' => $model->guid,'type'=>'country'])
                                             );

@@ -64,6 +64,7 @@ var LocationController = (function ($) {
                     }
                 }
             });
+                  
         }
     };
 }(jQuery));
@@ -114,7 +115,7 @@ LocationController.CreateUpdate = (function ($) {
         });
     };
     var updateStatus = function (e) {
-        $('.updateStatus').on('click', function (e) {
+        $('.updateLocationStatus').on('click', function (e) {
             e.preventDefault();
             var elem = $(this);
             var url = elem.data('url');

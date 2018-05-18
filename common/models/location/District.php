@@ -46,6 +46,16 @@ class District extends BaseDistrict
         ];
         return \yii\helpers\ArrayHelper::merge($baseAttr, $myArrs);
     }
+    
+    public function beforeSave($insert)
+    {
+        if ($insert) {
+            if (isset($this->state_code)) {
+                $this->code = $this->state_code . '' . $this->code;
+            }
+        }
+        return parent::beforeSave($insert);
+    }
 
     private static function findByParams($params = [])
     {
