@@ -44,9 +44,6 @@ $this->registerJs('LocationController.createUpdate();');
                             <?php Pjax::begin(['id' => 'DataList']); ?>
                             <?php
                             $gridView = GridView::begin([
-                                        'options' => [
-                                            'class' => 'table-responsive scrolling'
-                                        ],
                                         'tableOptions' => [
                                             'class' => 'table'
                                         ],
