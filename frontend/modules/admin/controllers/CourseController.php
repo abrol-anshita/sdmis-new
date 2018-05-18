@@ -36,6 +36,7 @@ class CourseController extends AdminController
                 throw new \yii\web\HttpException("Invalid course!");
             }
             $model->modified_by = Yii::$app->user->id;
+            $code = $model->code;
         }
         else {
             $model = new Course;
@@ -44,7 +45,11 @@ class CourseController extends AdminController
         }        
         
         if (Yii::$app->request->isPost) {
-            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+            $postParms = Yii::$app->request->post();
+            if($guid !== NULL) {
+                $postParms['Course']['code'] = $code;
+            }
+            if ($model->load($postParms) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Course saved successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['course/index']));
             }
