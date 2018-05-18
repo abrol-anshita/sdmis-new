@@ -7,10 +7,9 @@ use Yii;
 /**
  * This is the model class for table "country".
  *
- * @property int $id
+ * @property int $code
  * @property string $guid
  * @property string $name
- * @property string $code
  * @property int $is_active
  * @property int $is_deleted
  * @property int $created_by
@@ -38,11 +37,10 @@ class Country extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['name', 'code'], 'required'],
-            [['is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
+            [['code', 'name'], 'required'],
+            [['code', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['guid'], 'string', 'max' => 36],
             [['name'], 'string', 'max' => 100],
-            [['code'], 'string', 'max' => 2],
             [['name'], 'unique'],
             [['guid'], 'unique'],
             [['code'], 'unique'],
@@ -57,10 +55,9 @@ class Country extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => Yii::t('app', 'ID'),
+            'code' => Yii::t('app', 'Code'),
             'guid' => Yii::t('app', 'Guid'),
             'name' => Yii::t('app', 'Name'),
-            'code' => Yii::t('app', 'Code'),
             'is_active' => Yii::t('app', 'Is Active'),
             'is_deleted' => Yii::t('app', 'Is Deleted'),
             'created_by' => Yii::t('app', 'Created By'),
@@ -91,6 +88,6 @@ class Country extends \yii\db\ActiveRecord
      */
     public function getStates()
     {
-        return $this->hasMany(State::className(), ['country_id' => 'id']);
+        return $this->hasMany(State::className(), ['country_code' => 'code']);
     }
 }

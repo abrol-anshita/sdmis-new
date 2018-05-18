@@ -7,13 +7,12 @@ use Yii;
 /**
  * This is the model class for table "district".
  *
- * @property int $id
  * @property string $guid
- * @property string $state_code
  * @property string $regional_center_code
+ * @property int $state_code
  * @property string $name
  * @property string $region_code
- * @property string $code
+ * @property int $code
  * @property int $is_study_center_district
  * @property int $is_active
  * @property int $is_deleted
@@ -42,13 +41,11 @@ class District extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
+            [['state_code', 'code', 'is_study_center_district', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['name', 'code'], 'required'],
-            [['is_study_center_district', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['guid'], 'string', 'max' => 36],
-            [['state_code'], 'string', 'max' => 2],
             [['regional_center_code', 'region_code'], 'string', 'max' => 10],
             [['name'], 'string', 'max' => 100],
-            [['code'], 'string', 'max' => 4],
             [['guid'], 'unique'],
             [['code'], 'unique'],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
@@ -63,10 +60,9 @@ class District extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => Yii::t('app', 'ID'),
             'guid' => Yii::t('app', 'Guid'),
-            'state_code' => Yii::t('app', 'State Code'),
             'regional_center_code' => Yii::t('app', 'Regional Center Code'),
+            'state_code' => Yii::t('app', 'State Code'),
             'name' => Yii::t('app', 'Name'),
             'region_code' => Yii::t('app', 'Region Code'),
             'code' => Yii::t('app', 'Code'),

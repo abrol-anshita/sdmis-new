@@ -7,11 +7,10 @@ use Yii;
 /**
  * This is the model class for table "state".
  *
- * @property int $id
  * @property string $guid
- * @property string $country_code
+ * @property int $country_code
  * @property string $name
- * @property string $code
+ * @property int $code
  * @property int $is_aadhaar_state
  * @property int $is_study_center_state
  * @property string $pincode
@@ -22,7 +21,7 @@ use Yii;
  * @property int $created_on
  * @property int $modified_on
  *
- * @property District $district
+ * @property District[] $districts
  * @property Country $countryCode
  * @property User $createdBy
  * @property User $modifiedBy
@@ -43,10 +42,9 @@ class State extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['country_code', 'name', 'code'], 'required'],
-            [['is_aadhaar_state', 'is_study_center_state', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
+            [['country_code', 'code', 'is_aadhaar_state', 'is_study_center_state', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
+            [['name', 'code'], 'required'],
             [['guid'], 'string', 'max' => 36],
-            [['country_code', 'code'], 'string', 'max' => 2],
             [['name', 'pincode'], 'string', 'max' => 100],
             [['name'], 'unique'],
             [['guid'], 'unique'],
@@ -63,7 +61,6 @@ class State extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => Yii::t('app', 'ID'),
             'guid' => Yii::t('app', 'Guid'),
             'country_code' => Yii::t('app', 'Country Code'),
             'name' => Yii::t('app', 'Name'),
@@ -83,9 +80,9 @@ class State extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getDistrict()
+    public function getDistricts()
     {
-        return $this->hasOne(District::className(), ['state_id' => 'id']);
+        return $this->hasMany(District::className(), ['state_code' => 'code']);
     }
 
     /**
