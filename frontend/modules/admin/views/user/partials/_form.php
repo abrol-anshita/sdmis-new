@@ -88,7 +88,7 @@ $form = ActiveForm::begin([
                 $form->field($model, 'role_id', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList(common\models\Role::getRoles(), ['class' => 'chzn-select']
+                ->dropDownList(common\models\AuthItem::getRoles(), ['class' => 'chzn-select']
                 )->label('Role');
         ?>
     </div>

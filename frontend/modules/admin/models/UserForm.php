@@ -34,10 +34,10 @@ class UserForm extends \yii\base\Model
     public function rules()
     {
         return [
-            [['firstname', 'lastname', 'username', 'email', 'status'], 'required'],
+            [['firstname', 'lastname', 'username', 'email', 'status', 'role_id'], 'required'],
             [['password', 'verifypassword', ], 'required', 'on' => self::SCENARIO_USER_INSERT],
-            [['id', 'role_id'], 'integer'],
-            [['firstname', 'lastname'], 'string', 'max' => 255],
+            [['id'], 'integer'],
+            [['firstname', 'lastname', 'role_id'], 'string', 'max' => 255],
             ['username', 'string', 'min' => 5, 'max' => 15],
             ['username', 'match', 'pattern' => '/^[a-zA-Z0-9]+$/', 'message' => 'Username can only contain alphabets and numbers.'],
             ['email', 'email'],
@@ -67,6 +67,13 @@ class UserForm extends \yii\base\Model
                 return FALSE;
             }
             
+            // Assgin Role for new user
+            if ($userId <= 0 && !empty($this->role_id)) {
+                $authmanager = \Yii::$app->authManager;
+                $userRole = $authmanager->getRole($this->role_id);
+                $authmanager->assign($userRole, $model->id);
+            }
+
             $transaction->commit();
             return TRUE;
         }

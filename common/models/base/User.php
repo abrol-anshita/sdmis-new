@@ -10,7 +10,6 @@ use Yii;
  * @property int $id
  * @property string $guid
  * @property string $username
- * @property int $role_id
  * @property string $auth_key
  * @property string $password_hash
  * @property string $password_reset_token
@@ -25,6 +24,10 @@ use Yii;
  * @property int $modified_on
  * @property int $created_on
  *
+ * @property AcademicYear[] $academicYears
+ * @property AcademicYear[] $academicYears0
+ * @property Board[] $boards
+ * @property Board[] $boards0
  * @property Country[] $countries
  * @property Country[] $countries0
  * @property Course[] $courses
@@ -33,13 +36,16 @@ use Yii;
  * @property CourseGroup[] $courseGroups0
  * @property ListType[] $listTypes
  * @property ListType[] $listTypes0
- * @property RegionalCenter[] $regionalCenters
- * @property RegionalCenter[] $regionalCenters0
+ * @property Regional[] $regionals
+ * @property Regional[] $regionals0
  * @property State[] $states
  * @property State[] $states0
+ * @property Stream[] $streams
+ * @property Stream[] $streams0
+ * @property StudyMedium[] $studyMedia
+ * @property StudyMedium[] $studyMedia0
  * @property Subject[] $subjects
  * @property Subject[] $subjects0
- * @property Role $role
  */
 class User extends \yii\db\ActiveRecord
 {
@@ -57,8 +63,8 @@ class User extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['username', 'auth_key', 'password_hash', 'firstname', 'email', 'modified_on', 'created_on'], 'required'],
-            [['role_id', 'status', 'is_deleted', 'last_login', 'created_by', 'modified_by', 'modified_on', 'created_on'], 'integer'],
+            [['username', 'auth_key', 'password_hash', 'firstname', 'email'], 'required'],
+            [['status', 'is_deleted', 'last_login', 'created_by', 'modified_by', 'modified_on', 'created_on'], 'integer'],
             [['guid'], 'string', 'max' => 36],
             [['username', 'password_hash', 'password_reset_token', 'firstname', 'lastname', 'email'], 'string', 'max' => 255],
             [['auth_key'], 'string', 'max' => 32],
@@ -66,7 +72,6 @@ class User extends \yii\db\ActiveRecord
             [['email'], 'unique'],
             [['password_reset_token'], 'unique'],
             [['guid'], 'unique'],
-            [['role_id'], 'exist', 'skipOnError' => true, 'targetClass' => Role::className(), 'targetAttribute' => ['role_id' => 'id']],
         ];
     }
 
@@ -79,7 +84,6 @@ class User extends \yii\db\ActiveRecord
             'id' => Yii::t('app', 'ID'),
             'guid' => Yii::t('app', 'Guid'),
             'username' => Yii::t('app', 'Username'),
-            'role_id' => Yii::t('app', 'Role ID'),
             'auth_key' => Yii::t('app', 'Auth Key'),
             'password_hash' => Yii::t('app', 'Password Hash'),
             'password_reset_token' => Yii::t('app', 'Password Reset Token'),
@@ -94,6 +98,38 @@ class User extends \yii\db\ActiveRecord
             'modified_on' => Yii::t('app', 'Modified On'),
             'created_on' => Yii::t('app', 'Created On'),
         ];
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAcademicYears()
+    {
+        return $this->hasMany(AcademicYear::className(), ['created_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAcademicYears0()
+    {
+        return $this->hasMany(AcademicYear::className(), ['modified_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getBoards()
+    {
+        return $this->hasMany(Board::className(), ['created_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getBoards0()
+    {
+        return $this->hasMany(Board::className(), ['modified_by' => 'id']);
     }
 
     /**
@@ -163,17 +199,17 @@ class User extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getRegionalCenters()
+    public function getRegionals()
     {
-        return $this->hasMany(RegionalCenter::className(), ['created_by' => 'id']);
+        return $this->hasMany(Regional::className(), ['created_by' => 'id']);
     }
 
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getRegionalCenters0()
+    public function getRegionals0()
     {
-        return $this->hasMany(RegionalCenter::className(), ['modified_by' => 'id']);
+        return $this->hasMany(Regional::className(), ['modified_by' => 'id']);
     }
 
     /**
@@ -195,6 +231,38 @@ class User extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
+    public function getStreams()
+    {
+        return $this->hasMany(Stream::className(), ['created_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStreams0()
+    {
+        return $this->hasMany(Stream::className(), ['modified_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyMedia()
+    {
+        return $this->hasMany(StudyMedium::className(), ['created_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyMedia0()
+    {
+        return $this->hasMany(StudyMedium::className(), ['modified_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
     public function getSubjects()
     {
         return $this->hasMany(Subject::className(), ['created_by' => 'id']);
@@ -206,13 +274,5 @@ class User extends \yii\db\ActiveRecord
     public function getSubjects0()
     {
         return $this->hasMany(Subject::className(), ['modified_by' => 'id']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getRole()
-    {
-        return $this->hasOne(Role::className(), ['id' => 'role_id']);
     }
 }

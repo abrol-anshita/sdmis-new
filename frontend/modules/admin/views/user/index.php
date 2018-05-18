@@ -58,7 +58,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'attribute' => 'role_id',
                                                 'header' => 'Role',
                                                 'value' => function ($model) {
-                                                   return $model->role->name;
+                                                   return $model->role;
                                                 },
                                             ],
                                             [
@@ -84,6 +84,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                     'update' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['user/edit', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),
+                                                                    'class' => 'update'
                                                         ]);
                                                     },
                                                     'delete' => function ($url, $model, $key) {
@@ -92,6 +93,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                                     'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
                                                                     'data-method' => 'post',
                                                                     'data-pjax' => '0',
+                                                                    'class' => 'delete'
                                                         ]);
                                                     },
                                                 ],

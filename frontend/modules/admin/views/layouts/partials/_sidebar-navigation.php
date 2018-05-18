@@ -33,11 +33,25 @@ $menu = Yii::$app->params['adminSidebar'];
                         $active = 'active';
                     }
                     ?>
-                    <li class=" <?= $active ?>">
+                    <li class=" <?= $active ?> <?= (isset($item['children']))?'sub-children' : '' ?>">
                         <a href="<?= $item['url'] ?>">
                             <i class="<?= $item['icon'] ?>"></i>
                             <span class="title"><?= $item['name'] ?></span>
                         </a>
+                            <?php if (isset($item['children'])): ?>
+                                <ul class="sub-nav">
+                                    <?php foreach ($item['children'] as $child): ?>
+
+                                        <li>
+                                            <a href="<?= $child['url'] ?>">
+                                                <i class="<?= $child['icon'] ?>"></i>
+                                                <span class="title"><?= $child['name'] ?></span>
+                                            </a>
+                                        </li>
+
+                                    <?php endforeach; ?>
+                                </ul>
+                            <?php endif; ?>
                     </li>
                 <?php endforeach; ?>
             </ul>

@@ -3,8 +3,6 @@
 namespace frontend\modules\admin\controllers;
 
 use Yii;
-use common\models\Role;
-use common\models\caching\ModelCache;
 
 /**
  * Description of RoleController
@@ -13,55 +11,38 @@ use common\models\caching\ModelCache;
  */
 class RoleController extends AdminController
 {
-
-    public function actionIndex($guid = NULL)
+    public function actionIndex()
     {
-        $isNewRecord = TRUE;
-        $model = new \common\models\Role;
-        if(isset($guid) && !empty($guid)) {
-            $isNewRecord = FALSE;
-            $model = $this->findModel($guid);
-        }
+        $model = new \common\models\AuthItem;
         if (Yii::$app->request->isPost) {
-             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage(($isNewRecord) ? 'New role added successfully.' : 'Role updated successfully.');
+            $model->type = \common\models\AuthItem::TYPE_ROLE;
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->saveRole()) {
+                $this->setSuccessMessage('New role added successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['role/index']));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        $searchModel = new \common\models\search\RoleSearch;
-        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-        
+
+        $roleList = Yii::$app->authManager->getRoles();
         return $this->render('index', [
                     'model' => $model,
-                    'searchModel' => $searchModel,
-                    'dataProvider' => $dataProvider
+                    'roleList' => $roleList,
         ]);
     }
 
-    public function actionDelete($guid)
+    public function actionDelete($name)
     {
         try {
-            $model = $this->findModel($guid);
-            if (\common\models\User::findByRoleId($model->id, ['existOnly' => TRUE])) {
-                throw new \yii\web\HttpException("Sorry, You are trying to delete this role already assigned to user.");
+            $authRole = Yii::$app->authManager->getRole($name);
+            if (empty($authRole) || \yii\helpers\ArrayHelper::isIn($name, \common\models\AuthItem::RESERVED_ROLE)) {
+                throw new \components\exceptions\AppException("Sorry, Its seems role doesn't exist or deleted.");
             }
-            $model->delete();
+            Yii::$app->authManager->remove($authRole);
             $this->setSuccessMessage('Role deleted successfully.');
-            return $this->redirect(\yii\helpers\Url::toRoute(['role/index']));
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException($ex->getMessage());
+            $this->setErrorMessage($ex->getMessage());
         }
+        return $this->redirect(\yii\helpers\Url::toRoute(['role/index']));
     }
-
-    public function findModel($guid)
-    {
-        $roleModel = Role::findByGuid($guid, ['prefixRole' => TRUE, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-        if ($roleModel === NULL) {
-            throw new \yii\web\HttpException("Sorry, You are trying to access invalid role model.");
-        }
-        return $roleModel;
-    }
-
 }

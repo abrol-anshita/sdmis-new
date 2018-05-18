@@ -56,7 +56,7 @@ class UserController extends AdminController
 
             $model = $this->findByModel($guid);
             if ($model->id === Yii::$app->user->id) {
-                throw new \yii\web\HttpException("Sorry, you can not delete self account.");
+                throw new \components\exceptions\AppException("Sorry, you can not delete self account.");
             }
             
             $model->is_deleted = ModelCache::IS_DELETED_YES;

@@ -199,10 +199,10 @@
                                     </td>
                                     <td>Birla Vidya Niketan School</td>
                                     <td class="scrolling__element">
-                                        <a href="javascript:;"><i class="fa fa-external-link"></i></a>
-                                        <a href="javascript:;"><i class="fa fa-eye"></i></a>
-                                        <a href="javascript:;"><i class="fa fa-pencil"></i></a>
-                                        <a href="javascript:;"><i class="fa fa-trash"></i></a>
+                                        <a href="javascript:;" class="external"><i class="fa fa-external-link"></i></a>
+                                        <a href="javascript:;" class="view"><i class="fa fa-eye"></i></a>
+                                        <a href="javascript:;" class="update"><i class="fa fa-pencil"></i></a>
+                                        <a href="javascript:;" class="delete"><i class="fa fa-trash"></i></a>
                                     </td>
                                 </tr>
                                 <tr>
@@ -241,7 +241,7 @@
                                     <td>28-Jan-2018</td>
                                     <td>
                                         <div class="check-status">
-                                            <span class="badge badge-success">Active</span>
+                                            <span class="badge badge-success">Active <i class="fa fa-spin fa-spinner"></i></span>
                                         </div>
                                     </td>
                                     <td>Admin</td>

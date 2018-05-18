@@ -95,6 +95,7 @@ $this->registerJs('LocationController.createUpdate();');
                                                         return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['location/update-district', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),
                                                                     'data-pjax' => '0',
+                                                                    'class' => 'update'
                                                         ]);
                                                     },
                                                             'delete' => function ($url, $model, $key) {
@@ -104,6 +105,7 @@ $this->registerJs('LocationController.createUpdate();');
                                                                     'class' => 'deleteRecord',
                                                                     'data-method' => 'post',
                                                                     'data-pjax' => '0',
+                                                                    'class' => 'delete'
                                                         ]);
                                                     },
                                                         ],

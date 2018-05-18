@@ -3,6 +3,7 @@
 namespace frontend\modules\admin\controllers;
 
 use Yii;
+use common\models\Permission;
 use common\models\AcademicYear;
 use common\models\caching\ModelCache;
 
@@ -13,6 +14,14 @@ use common\models\caching\ModelCache;
  */
 class AcademicYearController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->can(Permission::ACADEMIC_YEAR)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        return parent::beforeAction($action);
+    }
 
     public function actionIndex()
     {
@@ -33,7 +42,7 @@ class AcademicYearController extends AdminController
             ]);
             
             if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid Academic Year!");
+                throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
             }
             $model->modified_by = Yii::$app->user->id;
             $code = $model->code;

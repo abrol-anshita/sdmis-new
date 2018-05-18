@@ -77,6 +77,7 @@ $listTypeArr = \common\models\ListType::getTypeList();
                                                     'update' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['list-type/edit', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),
+                                                                    'class' => 'update'
                                                         ]);
                                                     },
                                                     'delete' => function ($url, $model, $key) {
@@ -85,6 +86,7 @@ $listTypeArr = \common\models\ListType::getTypeList();
                                                                     'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
                                                                     'data-method' => 'post',
                                                                     'data-pjax' => '0',
+                                                                    'class' => 'delete'
                                                         ]);
                                                     },
                                                 ],

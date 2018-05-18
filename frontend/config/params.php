@@ -59,7 +59,14 @@ return [
         'user' => [
             'icon' => 'fa fa-angle-double-right',
             'url' => '/admin/user',
-            'name' => 'Users'
+            'name' => 'Users',
+            'children' => [
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => '/admin/role',
+                    'name' => 'Role',
+                ]
+            ]
         ],
         'role' => [
             'icon' => 'fa fa-angle-double-right',

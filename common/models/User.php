@@ -32,6 +32,7 @@ class User extends BaseUser implements IdentityInterface
     
     public $reservedUsernames = ['admin'];
     
+    public $role;
     public $password;
     public $verifypassword;
 
@@ -299,11 +300,6 @@ class User extends BaseUser implements IdentityInterface
         return self::findByParams($params);
     }
     
-    public static function findByRoleId($roleId, $params = [])
-    {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['roleId' => $roleId], $params));
-    }
-    
     public static function findById($id, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
@@ -331,14 +327,6 @@ class User extends BaseUser implements IdentityInterface
 
         if (isset($params['guid'])) {
             $modelAQ->andWhere('user.guid =:guid', [':guid' => $params['guid']]);
-        }
-
-        if (isset($params['roleId'])) {
-            $modelAQ->andWhere('user.role_id =:roleId', [':roleId' => $params['roleId']]);
-        }
-        
-        if(isset($params['joinRole'])) {
-             $modelAQ->innerJoin('innerJoin','role.id =user.role_id');
         }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
