@@ -12,10 +12,10 @@ class m180517_185326_alter_country_tbl extends Migration
      */
     public function safeUp()
     {
-        $this->db->createCommand("ALTER TABLE `state`   
+        $this->db->createCommand("ALTER TABLE `nios-v3`.`state`   
   DROP COLUMN `country_code`, 
-  CHANGE `code` `code` VARCHAR(2) NOT NULL, 
-  DROP INDEX `fk_state_country_code_country_code1`;
+  DROP INDEX `fk_state_country_code_country_code1`,
+  DROP FOREIGN KEY `fk_state_country_code_country_code1`;
 ")->execute();
         
         $this->db->createCommand("ALTER TABLE  `study_center`   
