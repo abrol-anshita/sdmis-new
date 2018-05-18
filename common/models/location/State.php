@@ -57,10 +57,7 @@ class State extends BaseState
             $modelAQ->select('state.*');
         }
 
-        if (isset($params['id'])) {
-            $modelAQ->andWhere('state.id =:id', [':id' => $params['id']]);
-        }
-
+        
         if (isset($params['guid'])) {
             $modelAQ->andWhere('state.guid =:guid', [':guid' => $params['guid']]);
         }
@@ -76,11 +73,7 @@ class State extends BaseState
         return (new \common\models\caching\ModelCache())->getOrSetByParams($modelAQ, $params);
     }
 
-    public static function findById($id, $params = [])
-    {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
-    }
-
+   
     public static function findByGuid($guid, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));

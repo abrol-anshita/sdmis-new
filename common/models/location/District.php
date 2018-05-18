@@ -58,10 +58,6 @@ class District extends BaseDistrict
             $modelAQ->select('district.*');
         }
 
-        if (isset($params['id'])) {
-            $modelAQ->andWhere('district.id =:id', [':id' => $params['id']]);
-        }
-
         if (isset($params['guid'])) {
             $modelAQ->andWhere('district.guid =:guid', [':guid' => $params['guid']]);
         }
@@ -77,10 +73,7 @@ class District extends BaseDistrict
         return (new \common\models\caching\ModelCache())->getOrSetByParams($modelAQ, $params);
     }
 
-    public static function findById($id, $params = [])
-    {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
-    }
+   
 
     public static function findByGuid($guid, $params = [])
     {

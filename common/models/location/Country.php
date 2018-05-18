@@ -55,11 +55,7 @@ class Country extends BaseCountry
         else {
             $modelAQ->select('country.*');
         }
-
-        if (isset($params['id'])) {
-            $modelAQ->andWhere('country.id =:id', [':id' => $params['id']]);
-        }
-
+ 
         if (isset($params['guid'])) {
             $modelAQ->andWhere('country.guid =:guid', [':guid' => $params['guid']]);
         }
@@ -73,11 +69,6 @@ class Country extends BaseCountry
         }
 
         return (new \common\models\caching\ModelCache())->getOrSetByParams($modelAQ, $params);
-    }
-
-    public static function findById($id, $params = [])
-    {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
 
     public static function findByGuid($guid, $params = [])

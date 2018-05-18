@@ -61,9 +61,6 @@ $this->registerJs('LocationController.createUpdate();');
                                         ],
                                         'columns' => [
                                             [
-                                                'attribute' => 'id',
-                                            ],
-                                            [
                                                 'attribute' => 'code',
                                             ],
                                             [
