@@ -38,7 +38,7 @@ class AcademicYear extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['guid', 'name', 'code'], 'required'],
+            [['guid', 'name', 'code', 'from_date', 'to_date'], 'required'],
             [['is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by', 'code'], 'integer'],
             [['guid'], 'string', 'max' => 40],
             [['name'], 'string', 'max' => 100],
@@ -47,7 +47,17 @@ class AcademicYear extends \yii\db\ActiveRecord
             [['name'], 'unique'],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
+            ['from_date','validateDates'],
         ];
+    }
+    
+    public function validateDates(){
+        $fromData = new \DateTime($this->from_date);
+        $toData = new \DateTime($this->to_date);
+        if($fromData > $toData){
+            $this->addError('from_date','Please give correct From and To dates');
+            $this->addError('to_date','Please give correct From and To dates');
+        }
     }
 
     /**

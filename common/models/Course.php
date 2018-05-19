@@ -73,7 +73,7 @@ class Course extends BaseCourse
         
         $course = [];
         foreach($courses as $list) {
-            $course[$list['id']] = $list['name'];
+            $course[$list['code']] = $list['name'];
         }
         
         return $course;

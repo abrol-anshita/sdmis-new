@@ -40,8 +40,8 @@ class Subject extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['guid', 'name', 'code'], 'required'],
-            [['is_practical', 'is_active', 'is_deleted', 'on_demand', 'created_on', 'created_by', 'modified_on', 'modified_by', 'code'], 'integer'],
+            [['guid', 'name', 'code', 'course_code'], 'required'],
+            [['is_practical', 'is_active', 'is_deleted', 'on_demand', 'created_on', 'created_by', 'modified_on', 'modified_by', 'code', 'course_code'], 'integer'],
             [['guid'], 'string', 'max' => 40],
             [['name'], 'string', 'max' => 100],
             [['guid', 'code'], 'unique'],
@@ -93,5 +93,13 @@ class Subject extends \yii\db\ActiveRecord
     public function getModifiedBy()
     {
         return $this->hasOne(User::className(), ['id' => 'modified_by']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCourse()
+    {
+        return $this->hasOne(\common\models\Course::className(), ['code' => 'course_code']);
     }
 }

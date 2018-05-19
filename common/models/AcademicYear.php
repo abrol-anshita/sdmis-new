@@ -30,6 +30,17 @@ class AcademicYear extends BaseAcademicYear
         ];
     }
     
+    public function beforeSave($insert) 
+    {
+        $fromData = new \DateTime($this->from_date);
+        $toData = new \DateTime($this->to_date);
+        if($fromData > $toData){
+            throw new \components\exceptions\AppException('from date can not be greater than to date');
+        }
+        
+        return parent::beforeSave($insert);
+    }
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();

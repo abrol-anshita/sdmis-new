@@ -62,7 +62,7 @@ $form = ActiveForm::begin([
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
                 <?= Html::submitButton(!$model->isNewRecord ? 'Update' : 'Create', ['class' => 'button blue small', 'name' => 'button']) ?>
-                <a href="<?= Url::toRoute(['board/index']) ?>" class="button grey small">Cancel</a>            
+                <a href="<?= Url::toRoute(['block/index']) ?>" class="button grey small">Cancel</a>            
             </div>
         </div>
     </div>
