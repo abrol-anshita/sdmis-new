@@ -45,10 +45,10 @@ class BlockController extends AdminController
         ]);
     }
     
-    public function actionSave($code = NULL)
+    public function actionSave($guid = NULL)
     {
-        if($code !== NULL) {
-            $model = Block::findByCode($code, [
+        if($guid !== NULL) {
+            $model = Block::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             
@@ -66,7 +66,7 @@ class BlockController extends AdminController
         
         if (Yii::$app->request->isPost) {
             $postParms = Yii::$app->request->post();
-            if($code !== NULL) {
+            if($guid !== NULL) {
                 $postParms['Block']['code'] = $code;
             }
             if ($model->load($postParms) && $model->validate() && $model->save()) {

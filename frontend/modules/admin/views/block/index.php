@@ -74,16 +74,18 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                     [
                                         'header' => 'ACTION',
                                         'class' => 'yii\grid\ActionColumn',
-                                        'template' => '{update}',
+                                        'template' => '{update}{delete}',
                                         'buttons' => [
                                             'update' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['block/save', 'code' => $model->code]), [
+                                                return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['block/save', 'guid' => $model->guid]), [
                                                     'title' => Yii::t('yii', 'Update'),
+                                                    'class' => 'update'
                                                 ]);
                                             },
                                             'delete' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['block/delete', 'code' => $model->code]), [
+                                                return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['block/delete', 'guid' => $model->guid]), [
                                                     'title' => Yii::t('yii', 'Delete'),
+                                                    'class' => 'delete',
                                                     'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
                                                     'data-method' => 'post',
                                                     'data-pjax' => '0',

@@ -41,7 +41,8 @@ class BlockSearch extends Block
      */
     public function search($params)
     {
-        $query = Block::find();
+        $query = Block::find()
+                ->where('block.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
         // add conditions that should always apply here
 
