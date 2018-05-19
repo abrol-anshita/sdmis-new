@@ -9,6 +9,12 @@
 # netbeans project files
 nbproject
 
+# node modules files
+node_modules
+
+#scss cache files
+.sass-cache
+
 # zend studio for eclipse project files
 .buildpath
 .project

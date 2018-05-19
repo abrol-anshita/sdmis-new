@@ -241,7 +241,10 @@
                                     <td>28-Jan-2018</td>
                                     <td>
                                         <div class="check-status">
-                                            <span class="badge badge-success">Active <i class="fa fa-spin fa-spinner"></i></span>
+                                            <span class="badge badge--spins badge-success">
+                                                <span class="title">Active</span> 
+                                                <i class="fa fa-spin fa-spinner spinner"></i>
+                                            </span>
                                         </div>
                                     </td>
                                     <td>Admin</td>

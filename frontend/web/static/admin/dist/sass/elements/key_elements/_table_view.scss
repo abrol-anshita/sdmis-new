@@ -139,6 +139,21 @@
                     @include padding(4px 9px);
                     font-weight: normal;
                     cursor: pointer;
+                    min-width: 70px;
+                    .title {
+                        display: block;
+                    }
+                    .spinner {
+                        display: none;
+                    }
+                    &.badge--spins {
+                        .spinner {
+                            display: inline-block; 
+                        }
+                        .title {
+                            display: none;
+                        }
+                    }
                 }
                 .check-status {
                     min-width: 55px;
@@ -159,6 +174,7 @@
                 &.scrolling__element {
                     a {
                         @include padding(0 8px);
+                        font-size: ($baseFontSize * 1) + 1;
                         &.update {
                             color: $blue;
                         }
