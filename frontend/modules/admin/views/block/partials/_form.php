@@ -10,7 +10,7 @@ use yii\helpers\Url;
 ?>
 <?php
 $form = ActiveForm::begin([
-            'id' => 'courseForm',
+            'id' => 'blockForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'
@@ -37,13 +37,23 @@ $form = ActiveForm::begin([
         ]);
         ?>
     </div>
-    <div class="col-md-12 col-sm-12 col-xs-12">
+    <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
-        $form->field($model, 'stream_id')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Code'
-        ]);
+            $form->field($model, 'stream_id', [
+                'template' => "{label}\n{input}\n{hint}\n{error}",
+            ])
+            ->dropDownList(common\models\Stream::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
+            )->label('Stream');
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'is_active', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
+                )->label('Status');
         ?>
     </div>
 </div>

@@ -78,84 +78,49 @@ class BlockController extends AdminController
         
         return $this->render('save', ['model' => $model]);
     }
-    /**
-     * Displays a single Block model.
-     * @param integer $id
-     * @return mixed
-     * @throws NotFoundHttpException if the model cannot be found
-     */
-    public function actionView($id)
+
+    public function actionDelete($guid)
     {
-        return $this->render('view', [
-            'model' => $this->findModel($id),
+        $model = Block::findByGuid($guid, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-    }
 
-    /**
-     * Creates a new Block model.
-     * If creation is successful, the browser will be redirected to the 'view' page.
-     * @return mixed
-     */
-    public function actionCreate()
-    {
-        $model = new Block();
-
-        if ($model->load(Yii::$app->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->code]);
+        if ($model === NULL) {
+            throw new \yii\web\HttpException("Invalid board!");
         }
+            
+        try {
+            $model->is_deleted = ModelCache::IS_DELETED_YES;
+            $model->modified_by = Yii::$app->user->id;
+            $model->save(TRUE, ['is_deleted', 'modified_by']);
 
-        return $this->render('create', [
-            'model' => $model,
-        ]);
-    }
-
-    /**
-     * Updates an existing Block model.
-     * If update is successful, the browser will be redirected to the 'view' page.
-     * @param integer $id
-     * @return mixed
-     * @throws NotFoundHttpException if the model cannot be found
-     */
-    public function actionUpdate($id)
-    {
-        $model = $this->findModel($id);
-
-        if ($model->load(Yii::$app->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->code]);
+            $this->setSuccessMessage('Block deleted successfully.');
+            return $this->redirect(\yii\helpers\Url::toRoute(['block/index']));
         }
-
-        return $this->render('update', [
-            'model' => $model,
-        ]);
-    }
-
-    /**
-     * Deletes an existing Block model.
-     * If deletion is successful, the browser will be redirected to the 'index' page.
-     * @param integer $id
-     * @return mixed
-     * @throws NotFoundHttpException if the model cannot be found
-     */
-    public function actionDelete($id)
-    {
-        $this->findModel($id)->delete();
-
-        return $this->redirect(['index']);
-    }
-
-    /**
-     * Finds the Block model based on its primary key value.
-     * If the model is not found, a 404 HTTP exception will be thrown.
-     * @param integer $id
-     * @return Block the loaded model
-     * @throws NotFoundHttpException if the model cannot be found
-     */
-    protected function findModel($id)
-    {
-        if (($model = Block::findOne($id)) !== null) {
-            return $model;
+        catch (\Exception $ex) {
+            throw new \yii\web\HttpException($ex->getMessage());
         }
+    }
 
-        throw new NotFoundHttpException('The requested page does not exist.');
+    public function actionStatus($guid)
+    {
+        try {
+            $model = Block::findByGuid($guid, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if ($model === NULL) {
+                throw new \yii\web\HttpException("Invalid Board!");
+            }
+            
+            $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
+            $model->is_active = $status;
+            $model->save(TRUE, ['is_active']);
+
+            return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
+        }
+        catch (\Exception $ex) {
+            throw new \yii\web\HttpException("Invalid request.");
+        }
     }
 }

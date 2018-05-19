@@ -25,7 +25,12 @@ return [
             'icon' => 'fa fa-angle-double-right',
             'url' => '/admin/stream',
             'name' => 'Stream'
-        ],  
+        ],
+        'block' => [
+            'icon' => 'fa fa-angle-double-right',
+            'url' => '/admin/block',
+            'name' => 'Block'
+        ],
         'study_medium' => [
             'icon' => 'fa fa-angle-double-right',
             'url' => '/admin/study-medium',

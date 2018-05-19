@@ -34,7 +34,8 @@ class Block extends BaseBlock
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
-            ]
+            ],
+            \components\behaviors\GuidBehavior::className()
         ];
     }
     
@@ -53,6 +54,10 @@ class Block extends BaseBlock
         if (isset($params['code'])) {
             $modelAQ->andWhere($tableName.'.code =:code', [':code' => $params['code']]);
         }
+        
+        if (isset($params['guid'])) {
+            $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
+        }
 
         if (isset($params['name'])) {
             $modelAQ->andWhere($tableName.'.name =:name', [':name' => $params['name']]);
@@ -68,6 +73,11 @@ class Block extends BaseBlock
     public static function findByCode($code, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
+    }
+    
+    public static function findByGuid($guid, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
 
     public static function findByName($name, $params = [])

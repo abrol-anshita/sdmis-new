@@ -51,6 +51,25 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                     ],
                                     [
                                         'attribute' => 'stream_id',
+                                        'label' => 'Stream',
+                                        'value' => function ($data) {
+                                            return (isset($data->stream->name)) ? $data->stream->name : '';
+                                        }
+                                    ],
+                                    [
+                                        'attribute' => 'is_active',
+                                        'header' => 'Status',
+                                        'format' => 'raw',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            if ($model->is_active) {
+                                                return Html::a("<span class='badge badge-success'>Active</span><i class='fa fa-spin fa-spinner hide'></i>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['block/status', 'guid' => $model->guid])]);
+                                            }
+                                            else {
+                                                return Html::a("<span class='badge badge-danger'>Inactive</span><i class='fa fa-spin fa-spinner hide'></i>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['block/status', 'guid' => $model->guid])]);
+                                            }
+                                        },
                                     ],
                                     [
                                         'header' => 'ACTION',

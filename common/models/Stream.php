@@ -62,4 +62,20 @@ class Stream extends BaseStream
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
+    
+    public static function getStreamDropdown()
+    {
+        $streams = self::findByParams([
+            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+            'status' => caching\ModelCache::IS_ACTIVE_YES,
+            'returnAll' => TRUE
+        ]);
+        
+        $stream = [];
+        foreach($streams as $list) {
+            $stream[$list['code']] = $list['name'];
+        }
+        
+        return $stream;
+    }
 }
