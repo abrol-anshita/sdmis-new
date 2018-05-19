@@ -69,6 +69,7 @@ class BlockSearch extends Block
 
         $query->andFilterWhere(['like', 'name', $this->name])
             ->andFilterWhere(['like', 'stream_id', $this->stream_id]);
+        $query->orderBy(['block.created_on' => SORT_DESC]);
 
         return $dataProvider;
     }

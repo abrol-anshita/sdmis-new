@@ -1,39 +1,29 @@
 <?php
-
-use yii\helpers\Html;
-use yii\widgets\ActiveForm;
-
-/* @var $this yii\web\View */
-/* @var $model common\models\search\BlockSearch */
-/* @var $form yii\widgets\ActiveForm */
+$form = \yii\bootstrap\ActiveForm::begin([
+    'id' => 'BlockForm',
+    'action' => \yii\helpers\Url::toRoute(['block/index']),
+    'method' => 'GET',
+]);
 ?>
-
-<div class="block-search">
-
-    <?php $form = ActiveForm::begin([
-        'action' => ['index'],
-        'method' => 'get',
-    ]); ?>
-
-    <?= $form->field($model, 'Name') ?>
-
-    <?= $form->field($model, 'stream_id') ?>
-
-    <?= $form->field($model, 'code') ?>
-
-    <?= $form->field($model, 'created_on') ?>
-
-    <?= $form->field($model, 'created_by') ?>
-
-    <?php // echo $form->field($model, 'modified_on') ?>
-
-    <?php // echo $form->field($model, 'modified_by') ?>
-
-    <div class="form-group">
-        <?= Html::submitButton('Search', ['class' => 'btn btn-primary']) ?>
-        <?= Html::resetButton('Reset', ['class' => 'btn btn-default']) ?>
-    </div>
-
-    <?php ActiveForm::end(); ?>
-
+<div class="filters-wrapper">
+    <ul>
+        <li>
+            <?=
+                $form->field($model, 'name')->textInput([
+                    'placeholder' => 'Name'
+                ])->label(FALSE)
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'code')->textInput([
+                    'placeholder' => 'Code'
+                ])->label(FALSE)
+            ?>
+        </li>
+        <li class="action-button">
+            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
+        </li>
+    </ul>
 </div>
+<?php \yii\bootstrap\ActiveForm::end(); ?>
