@@ -6,7 +6,7 @@ use yii\bootstrap\ActiveForm;
 ?>
 <?php
 $form = ActiveForm::begin([
-            'id' => 'studyMediumForm',
+            'id' => 'MediumForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'
@@ -35,7 +35,16 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <div class="row">
-    <div class="col-md-12 col-sm-12 col-xs-12">
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'course_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
+                )->label('Course');
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'is_active', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",

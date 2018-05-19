@@ -4,13 +4,13 @@ namespace common\models\search;
 use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use common\models\StudyMedium;
+use common\models\Medium;
 /**
- * Description of StudyMediumSearch
+ * Description of MediumSearch
  *
  * @author Azam
  */
-class StudyMediumSearch extends StudyMedium
+class MediumSearch extends Medium
 {
     /** 
      * @inheritdoc
@@ -40,8 +40,8 @@ class StudyMediumSearch extends StudyMedium
      */
     public function search($params)
     {
-        $query = StudyMedium::find()
-                ->where('study_medium.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
+        $query = Medium::find()
+                ->where('medium.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -52,8 +52,8 @@ class StudyMediumSearch extends StudyMedium
         $query->andFilterWhere([
             'code' => $this->code
         ]);
-        $query->andFilterWhere(['like', 'study_medium.name', $this->name]);
-        $query->orderBy(['study_medium.created_on' => SORT_DESC]);
+        $query->andFilterWhere(['like', 'medium.name', $this->name]);
+        $query->orderBy(['medium.created_on' => SORT_DESC]);
 
         return $dataProvider;
     }

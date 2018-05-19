@@ -31,10 +31,10 @@ return [
             'url' => '/admin/block',
             'name' => 'Block'
         ],
-        'study_medium' => [
+        'medium' => [
             'icon' => 'fa fa-angle-double-right',
-            'url' => '/admin/study-medium',
-            'name' => 'Study Medium'
+            'url' => '/admin/medium',
+            'name' => 'Medium'
         ],
         'subject' => [
             'icon' => 'fa fa-angle-double-right',

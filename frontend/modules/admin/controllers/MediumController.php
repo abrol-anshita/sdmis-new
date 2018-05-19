@@ -3,20 +3,20 @@
 namespace frontend\modules\admin\controllers;
 
 use Yii;
-use common\models\StudyMedium;
+use common\models\Medium;
 use common\models\caching\ModelCache;
 
 /**
- * Description of StudyMediumController
+ * Description of MediumController
  *
  * @author Azam
  */
-class StudyMediumController extends AdminController
+class MediumController extends AdminController
 {
 
     public function actionIndex()
     {
-        $searchModel = new \common\models\search\StudyMediumSearch();
+        $searchModel = new \common\models\search\MediumSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('index', [
@@ -28,18 +28,18 @@ class StudyMediumController extends AdminController
     public function actionSave($guid = NULL)
     {
         if($guid !== NULL) {
-            $model = StudyMedium::findByGuid($guid, [
+            $model = Medium::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             
             if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid Study Medium!");
+                throw new \yii\web\HttpException("Invalid Medium!");
             }
             $model->modified_by = Yii::$app->user->id;
             $code = $model->code;
         }
         else {
-            $model = new StudyMedium;
+            $model = new Medium;
             $model->created_by = Yii::$app->user->id;
             $model->modified_by = Yii::$app->user->id;
         }        
@@ -47,11 +47,11 @@ class StudyMediumController extends AdminController
         if (Yii::$app->request->isPost) {
             $postParms = Yii::$app->request->post();
             if($guid !== NULL) {
-                $postParms['StudyMedium']['code'] = $code;
+                $postParms['Medium']['code'] = $code;
             }
             if ($model->load($postParms) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage('Study Medium saved successfully.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['study-medium/index']));
+                $this->setSuccessMessage('Medium saved successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['medium/index']));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
@@ -61,12 +61,12 @@ class StudyMediumController extends AdminController
 
     public function actionDelete($guid)
     {
-        $model = StudyMedium::findByGuid($guid, [
+        $model = Medium::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
 
         if ($model === NULL) {
-            throw new \yii\web\HttpException("Invalid Study Medium!");
+            throw new \yii\web\HttpException("Invalid Medium!");
         }
             
         try {
@@ -74,8 +74,8 @@ class StudyMediumController extends AdminController
             $model->modified_by = Yii::$app->user->id;
             $model->save(TRUE, ['is_deleted', 'modified_by']);
 
-            $this->setSuccessMessage('Study Medium deleted successfully.');
-            return $this->redirect(\yii\helpers\Url::toRoute(['study-medium/index']));
+            $this->setSuccessMessage('Medium deleted successfully.');
+            return $this->redirect(\yii\helpers\Url::toRoute(['medium/index']));
         }
         catch (\Exception $ex) {
             throw new \yii\web\HttpException($ex->getMessage());
@@ -85,12 +85,12 @@ class StudyMediumController extends AdminController
     public function actionStatus($guid)
     {
         try {
-            $model = StudyMedium::findByGuid($guid, [
+            $model = Medium::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             
             if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid Study Medium!");
+                throw new \yii\web\HttpException("Invalid Medium!");
             }
             
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;

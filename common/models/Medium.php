@@ -3,14 +3,14 @@
 namespace common\models;
 
 use Yii;
-use common\models\base\StudyMedium as BaseStudyMedium;
+use common\models\base\Medium as BaseMedium;
 
 /**
- * Description of StudyMedium
+ * Description of Medium
  *
  * @author Azam
  */
-class StudyMedium extends BaseStudyMedium
+class Medium extends BaseMedium
 {
 
     /**

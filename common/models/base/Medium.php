@@ -5,7 +5,7 @@ namespace common\models\base;
 use Yii;
 
 /**
- * This is the model class for table "study_medium".
+ * This is the model class for table "medium".
  *
  * @property int $id
  * @property string $guid
@@ -20,14 +20,14 @@ use Yii;
  * @property User $createdBy
  * @property User $modifiedBy
  */
-class StudyMedium extends \yii\db\ActiveRecord
+class Medium extends \yii\db\ActiveRecord
 {
     /**
      * @inheritdoc
      */
     public static function tableName()
     {
-        return 'study_medium';
+        return 'medium';
     }
 
     /**
@@ -36,8 +36,8 @@ class StudyMedium extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['guid', 'name', 'code'], 'required'],
-            [['is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by', 'code'], 'integer'],
+            [['guid', 'name', 'code', 'course_code'], 'required'],
+            [['is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by', 'code', 'course_code'], 'integer'],
             [['guid'], 'string', 'max' => 40],
             [['name'], 'string', 'max' => 100],
             [['guid', 'code'], 'unique'],
@@ -79,5 +79,13 @@ class StudyMedium extends \yii\db\ActiveRecord
     public function getModifiedBy()
     {
         return $this->hasOne(User::className(), ['id' => 'modified_by']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCourse()
+    {
+        return $this->hasOne(\common\models\Course::className(), ['code' => 'course_code']);
     }
 }
