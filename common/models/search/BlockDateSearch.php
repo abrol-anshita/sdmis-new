@@ -1,0 +1,51 @@
+<?php
+namespace common\models\search;
+
+use Yii;
+use yii\base\Model;
+use yii\data\ActiveDataProvider;
+use common\models\BlockDate;
+/**
+ * Description of BlockDateSearch
+ *
+ * @author Nitish
+ */
+class BlockDateSearch extends BlockDate
+{
+/**
+        
+    /**
+     * @inheritdoc
+     */
+    public function scenarios()
+    {
+        // bypass scenarios() implementation in the parent class
+        return Model::scenarios();
+    }
+
+    /**
+     * Creates data provider instance with search query applied
+     *
+     * @param array $params
+     *
+     * @return ActiveDataProvider
+     */
+    public function search($params)
+    {
+        $query = BlockDate::find()
+                ->where('block_date.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+        ]);
+
+        $this->load($params);
+        
+        $query->andFilterWhere([
+            'stream_code' => $this->stream_code
+        ]);
+        $query->orderBy(['block_date.created_on' => SORT_DESC]);
+
+        return $dataProvider;
+    }
+}
