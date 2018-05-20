@@ -7,14 +7,14 @@ use Yii;
 /**
  * This is the model class for table "study_center_seat".
  *
- * @property int $study_center_id
+ * @property int $study_center_code
  * @property string $stream_code
  * @property string $block_code
  * @property string $seats_available
  * @property string $seats_consumed
  * @property string $academic_year_code
  *
- * @property StudyCenter $studyCenter
+ * @property StudyCenter $studyCenterCode
  */
 class StudyCenterSeat extends \yii\db\ActiveRecord
 {
@@ -32,11 +32,11 @@ class StudyCenterSeat extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['study_center_id'], 'integer'],
+            [['study_center_code'], 'integer'],
             [['stream_code', 'block_code'], 'string', 'max' => 6],
             [['seats_available', 'seats_consumed'], 'string', 'max' => 20],
             [['academic_year_code'], 'string', 'max' => 4],
-            [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
+            [['study_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_code' => 'code']],
         ];
     }
 
@@ -46,7 +46,7 @@ class StudyCenterSeat extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'study_center_id' => Yii::t('app', 'Study Center ID'),
+            'study_center_code' => Yii::t('app', 'Study Center Code'),
             'stream_code' => Yii::t('app', 'Stream Code'),
             'block_code' => Yii::t('app', 'Block Code'),
             'seats_available' => Yii::t('app', 'Seats Available'),
@@ -58,8 +58,8 @@ class StudyCenterSeat extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getStudyCenter()
+    public function getStudyCenterCode()
     {
-        return $this->hasOne(StudyCenter::className(), ['id' => 'study_center_id']);
+        return $this->hasOne(StudyCenter::className(), ['code' => 'study_center_code']);
     }
 }

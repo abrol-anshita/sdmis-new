@@ -7,10 +7,10 @@ use Yii;
 /**
  * This is the model class for table "study_center_course".
  *
+ * @property int $study_center_code
  * @property int $course_code
- * @property int $study_center_id
  *
- * @property StudyCenter $studyCenter
+ * @property StudyCenter $studyCenterCode
  */
 class StudyCenterCourse extends \yii\db\ActiveRecord
 {
@@ -28,8 +28,8 @@ class StudyCenterCourse extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['course_code', 'study_center_id'], 'integer'],
-            [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
+            [['study_center_code', 'course_code'], 'integer'],
+            [['study_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_code' => 'code']],
         ];
     }
 
@@ -39,16 +39,16 @@ class StudyCenterCourse extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
+            'study_center_code' => Yii::t('app', 'Study Center Code'),
             'course_code' => Yii::t('app', 'Course Code'),
-            'study_center_id' => Yii::t('app', 'Study Center ID'),
         ];
     }
 
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getStudyCenter()
+    public function getStudyCenterCode()
     {
-        return $this->hasOne(StudyCenter::className(), ['id' => 'study_center_id']);
+        return $this->hasOne(StudyCenter::className(), ['code' => 'study_center_code']);
     }
 }
