@@ -16,8 +16,9 @@ class StudyCenterMedium extends BaseStudyCenterMedium
     public function saveStudyCenterMedium($studyCenterCode, $studyMediumArr)
     {
         try {
-            StudyCenterCourse::deleteAll('study_center_code =:studyCenterCode', [':studyCenterCode' => $studyCenterCode]);
+            StudyCenterMedium::deleteAll('study_center_code =:studyCenterCode', [':studyCenterCode' => $studyCenterCode]);
             foreach ($studyMediumArr as $medium) {
+                $model = new StudyCenterMedium;
                 $model->isNewRecord = TRUE;
                 $model->study_center_code = $studyCenterCode;
                 $model->study_medium_code = $medium;

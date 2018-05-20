@@ -32,7 +32,7 @@ class StudyCenterWorker
             'resultCount' => 'all',
         ];
         // get all district code list
-        $districtModel = \common\models\location\District::getDitsrictList($findParams);
+        $districtModel = [991112]; //\common\models\location\District::getDitsrictList($findParams);
         if ($districtModel == NULL) {
             return [
                 'errors' => ['District List not found.'],
@@ -42,7 +42,7 @@ class StudyCenterWorker
         }
 
         // get all Regional center code list
-        $regionalCenterModel = \common\models\RegionalCenter::getRegionalCenterList($findParams);
+        $regionalCenterModel = [16]; //\common\models\RegionalCenter::getRegionalCenterList($findParams);
         if ($regionalCenterModel == NULL) {
             return [
                 'errors' => ['Regional Center List not found.'],
@@ -52,7 +52,7 @@ class StudyCenterWorker
         }
 
         // get all  center code list
-        $courseModel = \common\models\Course::getCoursesList($findParams);
+        $courseModel = [1001]; //\common\models\Course::getCoursesList($findParams);
         if ($courseModel == NULL) {
             return [
                 'errors' => ['Courses List not found.'],
@@ -62,7 +62,7 @@ class StudyCenterWorker
         }
 
         // study medium list
-        $mediumModel = \common\models\Medium::getMediumList($findParams);
+        $mediumModel = [2, 3]; //\common\models\Medium::getMediumList($findParams);
         if ($mediumModel == NULL) {
             return [
                 'errors' => ['Study Medium List not found.'],
@@ -82,7 +82,9 @@ class StudyCenterWorker
                         continue;
                     }
 
+                    $name = $data[5];
                     $regionalCenterCode = $data[2];
+                    $studyCenterName = $data[5];
                     $isScience = $data[9];
                     $jail = $data[12];
                     $type = $data[21];
@@ -99,10 +101,12 @@ class StudyCenterWorker
                     $phone = $data[49];
                     $stdCode = $data[55];
                     $email = $data[56];
-                    $courseCode = $data[59];
-                    $studyMediumCode = $data[60];
-                    $gender = $data[61];
-                    $townName = $data[90];
+                    $courseCode = $data[60];
+                    $studyMediumCode = $data[61];
+                    $gender = $data[62];
+                    $townName = $data[91];
+
+
 
                     if (empty($regionalCenterCode) && empty($districtCode) && empty($studyCenterCode) && empty($courseCode) && empty($studyMediumCode)) {
                         $errors[] = "Regional Center Code,District Code,Study Center Code , Course Code , Study Medium Code cannot be blank ";
@@ -145,8 +149,9 @@ class StudyCenterWorker
                     $params = [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
                     ];
-                    $studyCenterModel = \common\models\base\StudyCenter::findByCode($studyCenterCode, $params);
+                    $studyCenterModel = \common\models\StudyCenter::findByCode($studyCenterCode, $params);
                     if ($studyCenterModel === NULL) {
+                        $studyCenterModel = new \common\models\StudyCenter;
                         $studyCenterModel->isNewRecord = TRUE;
                         $studyCenterModel->code = $studyCenterCode;
                     }
@@ -155,9 +160,9 @@ class StudyCenterWorker
                     $stateCode = substr($countryCode, 0, 2);
 
                     $studyCenterModel->regional_center_code = $regionalCenterCode;
-                    $studyCenterModel->country_code = $countryCode;
-                    $studyCenterModel->state_code = $stateCode;
-                    $studyCenterModel->district_code = $districtCode;
+                    $studyCenterModel->country_code = 91; //$countryCode;
+                    $studyCenterModel->state_code = 9196; //$stateCode;
+                    $studyCenterModel->district_code = 9112501; //$districtCode;
                     $studyCenterModel->name = $name;
                     $studyCenterModel->is_science = $isScience;
                     $studyCenterModel->jail = $jail;
@@ -182,24 +187,27 @@ class StudyCenterWorker
                         }
 
                         // save into study medium table
+
                         $studyCenterMediumModel = new \common\models\StudyCenterMedium();
-                        if (!$studyCenterMediumModel->saveStudyCenterMedium($studyCenterCode, $mediumCode)) {
+                        if (!$studyCenterMediumModel->saveStudyCenterMedium($studyCenterCode, $studyMediumCode)) {
                             $transaction->rollBack();
                         }
 
                         // save into study center seat
                         $studyCenterSeatModel = new \common\models\StudyCenterSeat();
                         $seatArrtributes['studyCenterCode'] = $studyCenterCode;
-                        $seatArrtributes['streamCode'] = '';
+                        $seatArrtributes['streamCode'] = NULL;
                         $seatArrtributes['seatsAvailable'] = $seatAvailable;
                         $seatArrtributes['seatsConsumed'] = $seatConsumed;
-                        $seatArrtributes['academicYearCode'] = '';
+                        $seatArrtributes['academicYearCode'] = NULL;
+                        $seatArrtributes['blockCode'] = NULL;
                         if (!$studyCenterSeatModel->saveStudyCenterSeat($studyCenterCode, $seatArrtributes)) {
                             $transaction->rollBack();
                         }
                     }
 
                     $transaction->commit();
+                    $successRecords++;
                 }
                 catch (Exception $ex) {
                     $errors[] = "error raise during saving due to following reason : {$ex->getMessages()}.";

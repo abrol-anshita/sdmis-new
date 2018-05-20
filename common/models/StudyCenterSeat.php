@@ -22,11 +22,11 @@ class StudyCenterSeat extends BaseStudyCenterSeat
             $model = new StudyCenterSeat;
             $model->isNewRecord = TRUE;
             $model->study_center_code = $studyCenterCode;
-            $model->stream_code = $seats['streamCode'];
-            $model->block_code = $seats['blockCode'];
-            $model->seats_available = $seats['seatsAvailable'];
-            $model->seats_consumed = $seats['seatsConsumed'];
-            $model->academic_year_code = $seats['academicYearCode'];
+            $model->stream_code = $seatArr['streamCode'];
+            $model->block_code = $seatArr['blockCode'];
+            $model->seats_available = $seatArr['seatsAvailable'];
+            $model->seats_consumed = $seatArr['seatsConsumed'];
+            $model->academic_year_code = $seatArr['academicYearCode'];
             $model->save();
             return TRUE;
         }

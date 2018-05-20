@@ -11,7 +11,6 @@ use Yii;
  * @property int $study_medium_code
  *
  * @property StudyCenter $studyCenterCode
- * @property StudyMedium $studyMediumCode
  */
 class StudyCenterMedium extends \yii\db\ActiveRecord
 {
@@ -31,7 +30,6 @@ class StudyCenterMedium extends \yii\db\ActiveRecord
         return [
             [['study_center_code', 'study_medium_code'], 'integer'],
             [['study_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_code' => 'code']],
-            [['study_medium_code'], 'exist', 'skipOnError' => true, 'targetClass' => StudyMedium::className(), 'targetAttribute' => ['study_medium_code' => 'code']],
         ];
     }
 
@@ -52,13 +50,5 @@ class StudyCenterMedium extends \yii\db\ActiveRecord
     public function getStudyCenterCode()
     {
         return $this->hasOne(StudyCenter::className(), ['code' => 'study_center_code']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getStudyMediumCode()
-    {
-        return $this->hasOne(StudyMedium::className(), ['code' => 'study_medium_code']);
     }
 }
