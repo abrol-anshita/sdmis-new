@@ -43,6 +43,10 @@ class RegionalCenter extends BaseRegionalCenter
         if (isset($params['id'])) {
             $modelAQ->andWhere(self::tableName() . '.id =:id', [':id' => $params['id']]);
         }
+        
+        if (isset($params['code'])) {
+            $modelAQ->andWhere(self::tableName() . '.code =:code', [':code' => $params['code']]);
+        }
 
         if (isset($params['guid'])) {
             $modelAQ->andWhere(self::tableName() . '.guid =:guid', [':guid' => $params['guid']]);
@@ -61,6 +65,16 @@ class RegionalCenter extends BaseRegionalCenter
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
     
+    public static function findByCode($code, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
+    }
+    
+    public static function getRegionalCenterList($params = [])
+    {
+        return self::findByParams($params);
+    }
+
     /**
      * Get regional center dropdown
      * @param type $params

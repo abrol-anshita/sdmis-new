@@ -20,15 +20,63 @@ class StudyCenterWorker
     {
         $row = 1;
 
-        try {
-            $errors = [];
-            $successRecords = 0;
-            $failedRecords = 0;
+        $errors = [];
+        $successRecords = 0;
+        $failedRecords = 0;
 
-            if (($handle = fopen($this->filePath, "r")) !== FALSE) {
-                while (($data = fgetcsv($handle, 1000, ",")) !== false)
-                {
-                    $transaction = \Yii::$app->db->beginTransaction();
+        $findParams = [
+            'selectCols' => 'code',
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultFormat' => 'array',
+            'resultCount' => 'all',
+        ];
+        // get all district code list
+        $districtModel = \common\models\location\District::getDitsrictList($findParams);
+        if ($districtModel == NULL) {
+            return [
+                'errors' => ['District List not found.'],
+                'failedRecords' => 0,
+                'successRecords' => 0
+            ];
+        }
+
+        // get all Regional center code list
+        $regionalCenterModel = \common\models\RegionalCenter::getRegionalCenterList($findParams);
+        if ($regionalCenterModel == NULL) {
+            return [
+                'errors' => ['Regional Center List not found.'],
+                'failedRecords' => 0,
+                'successRecords' => 0
+            ];
+        }
+
+        // get all  center code list
+        $courseModel = \common\models\Course::getCoursesList($findParams);
+        if ($courseModel == NULL) {
+            return [
+                'errors' => ['Courses List not found.'],
+                'failedRecords' => 0,
+                'successRecords' => 0
+            ];
+        }
+
+        // study medium list
+        $mediumModel = \common\models\Medium::getMediumList($findParams);
+        if ($mediumModel == NULL) {
+            return [
+                'errors' => ['Study Medium List not found.'],
+                'failedRecords' => 0,
+                'successRecords' => 0
+            ];
+        }
+
+        if (($handle = fopen($this->filePath, "r")) !== FALSE) {
+            while (($data = fgetcsv($handle, 1000, ",")) !== false)
+            {
+                $transaction = \Yii::$app->db->beginTransaction();
+                try {
+
                     if ($row == 1) { // skip first column name row
                         $row++;
                         continue;
@@ -43,8 +91,8 @@ class StudyCenterWorker
                     $seatConsumed = $data[85];
                     $school = $data[42];
                     $address1 = $data[43];
-                    $address1 = $data[44];
-                    $address1 = $data[45];
+                    $address2 = $data[44];
+                    $address3 = $data[45];
                     $districtCode = $data[46];
                     $stateCode = $data[47];
                     $pinCode = $data[48];
@@ -56,17 +104,42 @@ class StudyCenterWorker
                     $gender = $data[61];
                     $townName = $data[90];
 
-                    if (empty($regionalCenterCode)) {
-                        $errors[] = "Regional center code cannot be blank ";
+                    if (empty($regionalCenterCode) && empty($districtCode) && empty($studyCenterCode) && empty($courseCode) && empty($studyMediumCode)) {
+                        $errors[] = "Regional Center Code,District Code,Study Center Code , Course Code , Study Medium Code cannot be blank ";
                         $failedRecords++;
                         continue;
                     }
-                    if (empty($studyCenterCode)) {
-                        $errors[] = "Study center code cannot be blank ";
+                    // check  if district exist or not in districtModel List
+                    if (!in_array($districtCode, $districtModel)) {
+                        $errors[] = "District code : {$districtCode} doesn\'t exist.";
+                        $failedRecords++;
+                        continue;
+                    }
+                    // check  if regional center code exist or not in regional center model List
+                    if (!in_array($regionalCenterCode, $regionalCenterModel)) {
+                        $errors[] = "Regional Center code : {$regionalCenterCode} doesn\'t exist.";
                         $failedRecords++;
                         continue;
                     }
 
+                    // check  if regional center code exist or not in regional center model List
+                    $studyMediumCode = explode(',', $studyMediumCode);
+                    foreach ($studyMediumCode as $mediumCode) {
+                        if (!in_array($mediumCode, $mediumModel)) {
+                            $errors[] = "Study Medium  code : {$mediumCode} doesn\'t exist.";
+                            $failedRecords++;
+                            continue;
+                        }
+                    }
+                    // check if course center code exist or not in courses model
+                    $courseCode = explode(',', $courseCode);
+                    foreach ($courseCode as $course) {
+                        if (!in_array($course, $courseModel)) {
+                            $errors[] = "Study Medium  code : {$course} doesn\'t exist.";
+                            $failedRecords++;
+                            continue;
+                        }
+                    }
 
                     // find if study center code exist
                     $params = [
@@ -78,17 +151,6 @@ class StudyCenterWorker
                         $studyCenterModel->code = $studyCenterCode;
                     }
 
-                    // find if district exist or not
-                    $districtModel = \common\models\location\District::findByCode($districtCode, ['existOnly' => TRUE]);
-
-                    if (!$districtModel) {
-                        $errors[] = "District code : {$districtCode} doesnot find into system..";
-                        $failedRecords++;
-                        continue;
-                    }
-                    
-                    $regionalCenterModel = \common\models\RegionalCenter::find();
-                     
                     $countryCode = substr($districtCode, 0, 3);
                     $stateCode = substr($countryCode, 0, 2);
 
@@ -96,66 +158,58 @@ class StudyCenterWorker
                     $studyCenterModel->country_code = $countryCode;
                     $studyCenterModel->state_code = $stateCode;
                     $studyCenterModel->district_code = $districtCode;
-                    $studyCenterModel->course_code = $courseCode;
-                    $studyCenterModel->study_medium_code = $studyMediumCode;
                     $studyCenterModel->name = $name;
-                    $studyCenterModel->is_science = $regionalCenterCode;
-                    $studyCenterModel->jail = $regionalCenterCode;
-                    $studyCenterModel->type = $regionalCenterCode;
-                    $studyCenterModel->school = $regionalCenterCode;
-                    $studyCenterModel->address1 = $regionalCenterCode;
-                    $studyCenterModel->address2 = $regionalCenterCode;
-                    $studyCenterModel->address3 = $regionalCenterCode;
-                    $studyCenterModel->pincode = $regionalCenterCode;
-                    $studyCenterModel->pincode = $regionalCenterCode;
-                    $studyCenterModel->phone_no = $regionalCenterCode;
-                    $studyCenterModel->std_code = $regionalCenterCode;
-                    $studyCenterModel->email = $regionalCenterCode;
-                    $studyCenterModel->gender_for = $regionalCenterCode;
-                    $studyCenterModel->town_name = $regionalCenterCode;
+                    $studyCenterModel->is_science = $isScience;
+                    $studyCenterModel->jail = $jail;
+                    $studyCenterModel->type = $type;
+                    $studyCenterModel->school = $school;
+                    $studyCenterModel->address1 = $address1;
+                    $studyCenterModel->address2 = $address2;
+                    $studyCenterModel->address3 = $address3;
+                    $studyCenterModel->pincode = $pinCode;
+                    $studyCenterModel->phone_no = $phone;
+                    $studyCenterModel->std_code = $stdCode;
+                    $studyCenterModel->email = $email;
+                    $studyCenterModel->gender_for = $gender;
+                    $studyCenterModel->town_name = $townName;
 
                     if ($studyCenterModel->save()) {
 
-                        $studyCenterCourse = new \common\models\StudyCenterCourse();
-                        $studyCenterCourse->isNewRecord = TRUE;
-                        $studyCenterCourse->course_code = TRUE;
-                        $studyCenterCourse->study_center_code = $studyCenterModel->code;
+                        // save into study center course table
+                        $studyCenterCourseModel = new \common\models\StudyCenterCourse;
+                        if (!$studyCenterCourseModel->saveStudyCenterCode($studyCenterCode, $courseCode)) {
+                            $transaction->rollBack();
+                        }
 
-                        if ($studyCenterCourse->save()) {
+                        // save into study medium table
+                        $studyCenterMediumModel = new \common\models\StudyCenterMedium();
+                        if (!$studyCenterMediumModel->saveStudyCenterMedium($studyCenterCode, $mediumCode)) {
+                            $transaction->rollBack();
+                        }
 
-                            $studyCenterMedium = new \common\models\StudyCenterMedium();
-                            $studyCenterMedium->isNewRecord = TRUE;
-                            $studyCenterMedium->study_medium_code = TRUE;
-                            $studyCenterMedium->study_center_code = $studyCenterModel->code;
-                            if ($studyCenterMedium->save()) {
-
-                                $studyCenterSeat = new \common\models\StudyCenterSeat;
-                                $studyCenterSeat->isNewRecord = TRUE;
-                                $studyCenterSeat->study_center_code = $studyCenterModel->code;
-                                $studyCenterSeat->stream_code = TRUE;
-                                $studyCenterSeat->block_code = TRUE;
-                                $studyCenterSeat->seats_available = TRUE;
-                                $studyCenterSeat->seats_consumed = TRUE;
-                                $studyCenterSeat->academic_year_code = TRUE;
-
-                                if ($studyCenterSeat->save()) {
-                                    $transaction->commit();
-                                }
-                            }
+                        // save into study center seat
+                        $studyCenterSeatModel = new \common\models\StudyCenterSeat();
+                        $seatArrtributes['studyCenterCode'] = $studyCenterCode;
+                        $seatArrtributes['streamCode'] = '';
+                        $seatArrtributes['seatsAvailable'] = $seatAvailable;
+                        $seatArrtributes['seatsConsumed'] = $seatConsumed;
+                        $seatArrtributes['academicYearCode'] = '';
+                        if (!$studyCenterSeatModel->saveStudyCenterSeat($studyCenterCode, $seatArrtributes)) {
+                            $transaction->rollBack();
                         }
                     }
-                    else {
 
-                        $errors[] = "Student Entollment : '$student[enrollment_no]' while saving data raise error.";
-                        $failedRecords++;
-                        continue;
-                    }
+                    $transaction->commit();
+                }
+                catch (Exception $ex) {
+                    $errors[] = "error raise during saving due to following reason : {$ex->getMessages()}.";
+                    $failedRecords++;
+                    $transaction->rollback();
                 }
             }
         }
-        catch (Exception $ex) {
-            // continue
-        }
+
+
         return [
             'errors' => $errors,
             'failedRecords' => $failedRecords,

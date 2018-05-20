@@ -94,5 +94,10 @@ class District extends BaseDistrict
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
     }
+    
+    public static function getDitsrictList($params = [])
+    {
+        return self::findByParams($params);
+    }
 
 }

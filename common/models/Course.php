@@ -63,6 +63,11 @@ class Course extends BaseCourse
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
 
+    public static function findByCode($code, $params)
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
+    }
+
     public static function getCourseDropdown()
     {
         $courses = self::findByParams([
@@ -77,5 +82,10 @@ class Course extends BaseCourse
         }
         
         return $course;
+    }
+    
+     public static function getCoursesList($params = [])
+    {
+        return self::findByParams($params);
     }
 }

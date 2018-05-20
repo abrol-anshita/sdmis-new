@@ -62,4 +62,10 @@ class Medium extends BaseMedium
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
+    
+    public static function getMediumList($params = [])
+    {
+        return self::findByParams($params);
+    }
+
 }
