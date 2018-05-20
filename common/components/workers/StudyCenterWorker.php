@@ -28,6 +28,7 @@ class StudyCenterWorker
             if (($handle = fopen($this->filePath, "r")) !== FALSE) {
                 while (($data = fgetcsv($handle, 1000, ",")) !== false)
                 {
+                    $transaction = \Yii::$app->db->beginTransaction();
                     if ($row == 1) { // skip first column name row
                         $row++;
                         continue;
@@ -54,7 +55,7 @@ class StudyCenterWorker
                     $studyMediumCode = $data[60];
                     $gender = $data[61];
                     $townName = $data[90];
-                    
+
                     if (empty($regionalCenterCode)) {
                         $errors[] = "Regional center code cannot be blank ";
                         $failedRecords++;
@@ -65,20 +66,34 @@ class StudyCenterWorker
                         $failedRecords++;
                         continue;
                     }
-                    
-                    
+
+
                     // find if study center code exist
                     $params = [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
                     ];
-                    $studyCenterModel =  \common\models\base\StudyCenter::findByCode($studyCenterCode,$params);
+                    $studyCenterModel = \common\models\base\StudyCenter::findByCode($studyCenterCode, $params);
                     if ($studyCenterModel === NULL) {
                         $studyCenterModel->isNewRecord = TRUE;
                         $studyCenterModel->code = $studyCenterCode;
                     }
+
+                    // find if district exist or not
+                    $districtModel = \common\models\location\District::findByCode($districtCode, ['existOnly' => TRUE]);
+
+                    if (!$districtModel) {
+                        $errors[] = "District code : {$districtCode} doesnot find into system..";
+                        $failedRecords++;
+                        continue;
+                    }
                     
+                    $regionalCenterModel = \common\models\RegionalCenter::find();
+                     
+                    $countryCode = substr($districtCode, 0, 3);
+                    $stateCode = substr($countryCode, 0, 2);
+
                     $studyCenterModel->regional_center_code = $regionalCenterCode;
-                    //$studyCenterModel->country_code = $countryCode;
+                    $studyCenterModel->country_code = $countryCode;
                     $studyCenterModel->state_code = $stateCode;
                     $studyCenterModel->district_code = $districtCode;
                     $studyCenterModel->course_code = $courseCode;
@@ -98,9 +113,44 @@ class StudyCenterWorker
                     $studyCenterModel->email = $regionalCenterCode;
                     $studyCenterModel->gender_for = $regionalCenterCode;
                     $studyCenterModel->town_name = $regionalCenterCode;
-            
+
+                    if ($studyCenterModel->save()) {
+
+                        $studyCenterCourse = new \common\models\StudyCenterCourse();
+                        $studyCenterCourse->isNewRecord = TRUE;
+                        $studyCenterCourse->course_code = TRUE;
+                        $studyCenterCourse->study_center_code = $studyCenterModel->code;
+
+                        if ($studyCenterCourse->save()) {
+
+                            $studyCenterMedium = new \common\models\StudyCenterMedium();
+                            $studyCenterMedium->isNewRecord = TRUE;
+                            $studyCenterMedium->study_medium_code = TRUE;
+                            $studyCenterMedium->study_center_code = $studyCenterModel->code;
+                            if ($studyCenterMedium->save()) {
+
+                                $studyCenterSeat = new \common\models\StudyCenterSeat;
+                                $studyCenterSeat->isNewRecord = TRUE;
+                                $studyCenterSeat->study_center_code = $studyCenterModel->code;
+                                $studyCenterSeat->stream_code = TRUE;
+                                $studyCenterSeat->block_code = TRUE;
+                                $studyCenterSeat->seats_available = TRUE;
+                                $studyCenterSeat->seats_consumed = TRUE;
+                                $studyCenterSeat->academic_year_code = TRUE;
+
+                                if ($studyCenterSeat->save()) {
+                                    $transaction->commit();
+                                }
+                            }
+                        }
+                    }
+                    else {
+
+                        $errors[] = "Student Entollment : '$student[enrollment_no]' while saving data raise error.";
+                        $failedRecords++;
+                        continue;
+                    }
                 }
-            
             }
         }
         catch (Exception $ex) {
