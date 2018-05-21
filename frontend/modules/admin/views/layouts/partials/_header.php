@@ -13,7 +13,11 @@
             <span class="item-3"></span>
         </div>
         <div class="pageHeader__inner-logo">
-            <a href="/"><?= strtoupper(Yii::$app->params['brand'])?></a>
+            <a href="/">
+                <span class="desktop"><?= strtoupper(Yii::$app->params['brand'])?></span>
+                <span class="responsive">NIOS</span>
+                <span class="logo"><img src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/nios-logo.png" alt="NIOS logo" class="img-responsive" /></span>
+            </a>
         </div>
         <?php if (!\Yii::$app->user->isGuest): ?>
         <div class="pageHeader__inner-top-menu">

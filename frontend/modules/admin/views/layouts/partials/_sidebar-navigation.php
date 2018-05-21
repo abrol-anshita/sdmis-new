@@ -10,7 +10,7 @@ $menu = Yii::$app->params['adminSidebar'];
                 <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/images/nios-logo.png" alt="Redox Logo" />
             </figure>
         </div>-->
-        <div class="page__sidebar-profile text-center image-covered" style="background-image: url('<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/profile_Bg.png');">
+        <div class="page__sidebar-profile text-center image-covered" style="background-image: url('<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/profile_Bg.png');">
             <div class="caption">
                 <a href="javascript:void(0);">
                     <div class="caption__avatar">

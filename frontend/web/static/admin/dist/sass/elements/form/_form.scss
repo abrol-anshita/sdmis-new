@@ -355,7 +355,7 @@ textarea {
 .custom-radio {
     &.leave {
         input[type=radio]:checked + span:before {
-            content:url('../images/icons/radio-orange.svg');
+            content:url('../images/icons/radio-green.svg');
         }
     }
 }
@@ -370,7 +370,7 @@ textarea {
     font-size:0px;
     line-height:16px;
     font-weight:normal;
-    content:url('../images/icons/check-orange.svg');
+    content:url('../images/icons/check-green.svg');
 }
 .custom-radio.error label:before {
     color:#d93241;
@@ -670,7 +670,7 @@ textarea {
             width: $viewportSize;
             + .button {
                 margin-top: 20px;
-                margin-left: 0px; 
+                margin-left: 0px;  
             }
         }
     }

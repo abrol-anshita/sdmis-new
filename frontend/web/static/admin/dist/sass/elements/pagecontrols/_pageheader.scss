@@ -70,6 +70,17 @@
                     visibility: visible;
                 }
             }
+            .desktop {
+                @media #{$media-ipadSmall} {
+                    display: none;
+                }
+            }
+            .responsive {
+                display: none;
+                @media #{$media-ipadSmall} {
+                    display: block;
+                }
+            }
         }
         &-top-menu {
            float: right;

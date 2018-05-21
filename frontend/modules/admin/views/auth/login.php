@@ -52,7 +52,7 @@ $this->params['breadcrumbs'][] = $this->title;
       
     </div>
     <div class="form-actions">
-        <?= Html::submitButton('<i class="fa fa-check"></i>Login', ['class' => 'button peach  button-block  button-medium', 'name' => 'login-button']) ?>
+        <?= Html::submitButton('<i class="fa fa-check"></i>Login', ['class' => 'button blue  button-block  button-medium', 'name' => 'login-button']) ?>
     </div>
     <?php ActiveForm::end(); ?>
 </div>
