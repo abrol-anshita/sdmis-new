@@ -12,7 +12,16 @@ use common\models\CourseGroup;
  */
 class CourseGroupSearch extends CourseGroup
 {
-    
+    /** 
+     ** @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [['parent_id', 'course_id'], 'integer'],
+            [['name'], 'safe'],
+        ];
+    }
     /**
      * @inheritdoc
      */
@@ -40,6 +49,10 @@ class CourseGroupSearch extends CourseGroup
 
         $this->load($params);
         
+        $query->andFilterWhere([
+            'parent_id' => $this->parent_id,
+            'course_id' => $this->course_id
+        ]);
         $query->andFilterWhere(['like', 'course_group.name', $this->name]);
         $query->orderBy(['course_group.created_on' => SORT_DESC]);
 

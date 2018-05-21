@@ -14,6 +14,14 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 ])->label(FALSE)
             ?>
         </li>
+        <li>
+            <?=
+                $form->field($model, 'code')->textInput([
+                    'class' => 'c9n-ippt',
+                    'placeholder' => 'Code'
+                ])->label(FALSE);;
+            ?>
+        </li>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>

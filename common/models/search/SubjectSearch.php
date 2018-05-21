@@ -11,7 +11,17 @@ use common\models\Subject;
  * @author Azam
  */
 class SubjectSearch extends Subject
-{    
+{   
+    /** 
+     ** @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [['code', 'course_code'], 'integer'],
+            [['name'], 'safe'],
+        ];
+    }
     /**
      * @inheritdoc
      */
@@ -39,6 +49,10 @@ class SubjectSearch extends Subject
 
         $this->load($params);
         
+        $query->andFilterWhere([
+            'code' => $this->code,
+            'course_code' => $this->course_code
+        ]);
         $query->andFilterWhere(['like', 'subject.name', $this->name]);
         $query->orderBy(['subject.created_on' => SORT_DESC]);
 

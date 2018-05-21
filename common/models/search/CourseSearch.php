@@ -12,7 +12,16 @@ use common\models\Course;
  */
 class CourseSearch extends Course
 {
-    public $name;
+    /** 
+     ** @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [['code'], 'integer'],
+            [['name'], 'safe'],
+        ];
+    }
     
     /**
      * @inheritdoc
@@ -21,16 +30,6 @@ class CourseSearch extends Course
     {
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
-    }
-    
-    public function rules()
-    {
-        $baseRules = parent::rules();
-        $myRules = [
-            [['name'], 'string'],
-        ];
-
-        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
     }
 
     /**
@@ -51,6 +50,9 @@ class CourseSearch extends Course
 
         $this->load($params);
         
+        $query->andFilterWhere([
+            'code' => $this->code
+        ]);
         $query->andFilterWhere(['like', 'course.name', $this->name]);
         $query->orderBy(['course.created_on' => SORT_DESC]);
 

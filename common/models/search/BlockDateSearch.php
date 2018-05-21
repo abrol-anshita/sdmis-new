@@ -12,7 +12,16 @@ use common\models\BlockDate;
  */
 class BlockDateSearch extends BlockDate
 {
-/**
+    /** 
+     ** @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [['stream_code', 'academic_year_code', 'block_code'], 'integer'],
+            [['stream_code', 'academic_year_code', 'block_code'], 'safe'],
+        ];
+    }
         
     /**
      * @inheritdoc
@@ -42,7 +51,9 @@ class BlockDateSearch extends BlockDate
         $this->load($params);
         
         $query->andFilterWhere([
-            'stream_code' => $this->stream_code
+            'stream_code' => $this->stream_code,
+            'academic_year_code' => $this->academic_year_code,
+            'block_code' => $this->block_code
         ]);
         $query->orderBy(['block_date.created_on' => SORT_DESC]);
 

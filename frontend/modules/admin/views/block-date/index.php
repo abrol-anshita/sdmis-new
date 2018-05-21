@@ -22,11 +22,13 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 <div class="section-head">
                                     <div class="section-head--title"><?= $this->title?></div>
                                     <div class="section-head__optionSets">
+                                        <div class="section-head__optionSets--filter">Advance Search <i class="icon fa fa-angle-down"></i></div>
                                         <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['block-date/save']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
                                     </div>
                                 </div>
+                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
                             </div>
                             <?php
                             $gridView = GridView::begin([

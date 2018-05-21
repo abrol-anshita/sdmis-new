@@ -1,19 +1,38 @@
 <?php
 $form = \yii\bootstrap\ActiveForm::begin([
-    'id' => 'BlockDateForm',
-    'action' => \yii\helpers\Url::toRoute(['block-date/index']),
-    'method' => 'GET',
-]);
+            'id' => 'BlockDateForm',
+            'action' => \yii\helpers\Url::toRoute(['block-date/index']),
+            'method' => 'GET',
+        ]);
 ?>
 <div class="filters-wrapper">
     <ul>
         <li>
             <?=
-                $form->field($model, 'stream_code')->textInput([
-                    'placeholder' => 'Stream'
-                ])->label(FALSE)
+                $form->field($model, 'stream_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(common\models\Stream::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
+                )->label(FALSE);
             ?>
         </li>
+        <li>
+            <?=
+                $form->field($model, 'block_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(common\models\Block::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Block']
+                )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'academic_year_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(common\models\AcademicYear::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                )->label(FALSE);
+            ?>
         </li>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>

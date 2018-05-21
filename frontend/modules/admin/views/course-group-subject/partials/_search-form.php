@@ -14,7 +14,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 ])
                 ->dropDownList(
                     ['' => 'Select Course Group']+common\models\CourseGroup::getParentCourseListDropdown(), ['class' => 'chzn-select']
-                )->label('Course Group');
+                )->label(FALSE);
             ?>
         </li>
         <li>
@@ -25,7 +25,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     ])
                     ->dropDownList(
                         ['' => 'Select Course']+common\models\Course::getCourseDropdown(), ['class' => 'chzn-select']
-                    )->label('Course');
+                    )->label(FALSE);
                 ?>
             </div>
         </li>
@@ -37,7 +37,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     ])
                     ->dropDownList(
                         ['' => 'Select Subject']+  common\models\Subject::getSubjectDropdown(), ['class' => 'chzn-select']
-                    )->label('Subject');
+                    )->label(FALSE);
                 ?>
             </div>
         </li>

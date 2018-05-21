@@ -10,8 +10,25 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <li>
             <?=
                 $form->field($model, 'name')->textInput([
-                    'placeholder' => 'Search'
+                    'placeholder' => 'Name'
                 ])->label(FALSE)
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'code')->textInput([
+                    'class' => 'c9n-ippt',
+                    'placeholder' => 'Code'
+                ])->label(FALSE);;
+            ?>
+        </li>
+        <li>
+            <?=
+               $form->field($model, 'course_code', [
+                   'template' => "{label}\n{input}\n{hint}\n{error}",
+               ])
+               ->dropDownList(common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
+               )->label(FALSE);
             ?>
         </li>
         <li class="action-button">
