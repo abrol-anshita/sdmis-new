@@ -73,4 +73,20 @@ class AcademicYear extends BaseAcademicYear
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
+    
+    public static function getStreamDropdown()
+    {
+        $academicYears = self::findByParams([
+            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+            'status' => caching\ModelCache::IS_ACTIVE_YES,
+            'returnAll' => TRUE
+        ]);
+        
+        $academicYear = [];
+        foreach($academicYears as $list) {
+            $academicYear[$list['code']] = $list['name'];
+        }
+        
+        return $academicYear;
+    }
 }

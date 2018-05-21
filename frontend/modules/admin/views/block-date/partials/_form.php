@@ -5,8 +5,9 @@ use yii\bootstrap\ActiveForm;
 use yii\helpers\Url;
 
 /* @var $this yii\web\View */
-/* @var $model common\models\Block */
+/* @var $model common\models\BlockDate */
 /* @var $form yii\widgets\ActiveForm */
+$this->registerJs('BlockDateController.createUpdate();');
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -18,7 +19,7 @@ $form = ActiveForm::begin([
         ]);
 ?>
 <div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    <div class="col-md-4 col-sm-4 col-xs-12">
         <?=
             $form->field($model, 'stream_code', [
                 'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -27,25 +28,56 @@ $form = ActiveForm::begin([
             )->label('Stream');
         ?>
     </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    <div class="col-md-4 col-sm-4 col-xs-12">
         <?=
-        $form->field($model, 'block_code')->textInput([
+            $form->field($model, 'block_code', [
+                'template' => "{label}\n{input}\n{hint}\n{error}",
+            ])
+            ->dropDownList(common\models\Block::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Block']
+            )->label('Block');
+        ?>
+    </div>
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+            $form->field($model, 'academic_year_code', [
+                'template' => "{label}\n{input}\n{hint}\n{error}",
+            ])
+            ->dropDownList(common\models\AcademicYear::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+            )->label('Block');
+        ?>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+        $form->field($model, 'start_date')->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Code'
+            'class' => 'c9n-ippt from__date',
+            'placeholder' => 'From Date'
         ]);
         ?>
     </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    <div class="col-md-4 col-sm-4 col-xs-12">
         <?=
-        $form->field($model, 'academic_year_code')->textInput([
+        $form->field($model, 'end_date')->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Code'
+            'class' => 'c9n-ippt to__date',
+            'placeholder' => 'From Date'
         ]);
         ?>
     </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+        $form->field($model, 'extension_date')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt extension__date',
+            'placeholder' => 'From Date'
+        ]);
+        ?>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12 col-sm-12 col-xs-12">
         <?=
                 $form->field($model, 'is_active', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -61,7 +93,7 @@ $form = ActiveForm::begin([
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
                 <?= Html::submitButton(!$model->isNewRecord ? 'Update' : 'Create', ['class' => 'button blue small', 'name' => 'button']) ?>
-                <a href="<?= Url::toRoute(['block/index']) ?>" class="button grey small">Cancel</a>            
+                <a href="<?= Url::toRoute(['block-date/index']) ?>" class="button grey small">Cancel</a>            
             </div>
         </div>
     </div>

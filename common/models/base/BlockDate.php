@@ -44,16 +44,34 @@ class BlockDate extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['stream_code', 'block_code', 'academic_year_code'], 'required'],
+            [['stream_code', 'block_code', 'academic_year_code', 'start_date', 'end_date'], 'required'],
             [['block_code', 'academic_year_code', 'created_on', 'created_by', 'modified_on', 'modified_by', 'is_active', 'is_deleted'], 'integer'],
             [['stream_code'], 'string', 'max' => 10],
             [['start_date', 'end_date', 'extension_date'], 'string', 'max' => 20],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['block_code' => 'code']],
             [['stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Stream::className(), 'targetAttribute' => ['stream_code' => 'code']],
+            ['start_date','validateDates'],
+            ['extension_date','validateExtensionDate'],
+            [['stream_code', 'block_code', 'academic_year_code'], 'unique', 'targetAttribute' => ['stream_code', 'block_code', 'academic_year_code'], 'comboNotUnique' => 'The combination of Stream Code, Block Code and Academic Year Code has already been taken.'],
         ];
     }
-
+    
+    public function validateDates(){
+        $startDate = new \DateTime($this->start_date);
+        $endDate = new \DateTime($this->end_date);
+        if($startDate > $endDate){
+            $this->addError('start_date','Please give correct Start and End dates');
+            $this->addError('end_date','Please give correct Start and End dates');
+        }
+    }
+    public function validateExtensionDate(){
+        $extensionDate = new \DateTime($this->extension_date);
+        $endDate = new \DateTime($this->end_date);
+        if($endDate > $extensionDate){
+            $this->addError('extension_date','Please give correct End and Extension dates');
+        }
+    }
     /**
      * @inheritdoc
      */

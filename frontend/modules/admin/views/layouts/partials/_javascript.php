@@ -37,6 +37,7 @@
     <!------------------------location js---------->
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/location/location.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/academic-year/academic-year.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/block-date/block-date.js"></script>
     
      
 <?php endif; ?>

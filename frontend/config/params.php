@@ -31,6 +31,11 @@ return [
             'url' => '/admin/block',
             'name' => 'Block'
         ],
+        'block-date' => [
+            'icon' => 'fa fa-angle-double-right',
+            'url' => '/admin/block-date',
+            'name' => 'Block Date'
+        ],
         'medium' => [
             'icon' => 'fa fa-angle-double-right',
             'url' => '/admin/medium',

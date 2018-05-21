@@ -54,7 +54,7 @@ class BlockDateController extends AdminController
         if (Yii::$app->request->isPost) {
             $postParms = Yii::$app->request->post();
             if ($model->load($postParms) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage('Academic Year saved successfully.');
+                $this->setSuccessMessage('BLock Date saved successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['block-date/index']));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -81,7 +81,7 @@ class BlockDateController extends AdminController
             $model->modified_by = Yii::$app->user->id;
             $model->save(TRUE, ['is_deleted', 'modified_by']);
 
-            $this->setSuccessMessage('Academic Year deleted successfully.');
+            $this->setSuccessMessage('Block Date deleted successfully.');
             return $this->redirect(\yii\helpers\Url::toRoute(['block-date/index']));
         }
         catch (\Exception $ex) {
