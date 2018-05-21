@@ -38,7 +38,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         </div>
                                     </div>
                                 </div>
-                                <?php //echo $this->render('/location/partials/_search-form.php', ['model' => $searchModel,'url'=>  Url::toRoute(['location/country'])]) ?>
+                                <?= $this->render('/study-center/partials/_search-form.php', ['model' => $searchModel]) ?>
                             </div>
                             <?php Pjax::begin(['id' => 'studyCenterList']); ?>
                             <?php
@@ -59,11 +59,47 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'attribute' => 'code',
                                             ],
                                             [
+                                                'attribute' => 'country_code',
+                                                'header'=>'Country',
+                                                'value'=>function($model){
+                                                 return ($model->countryCode->name);
+                                                }
+                                            ],
+                                            [
+                                                'attribute' => 'state_code',
+                                                'header'=>'State',
+                                                'value'=>function($model){
+                                                 return ($model->stateCode->name);
+                                                }
+                                            ],
+                                                     [
+                                                'attribute' => 'district_code',
+                                                'header'=>'District',
+                                                'value'=>function($model){
+                                                 return ($model->districtCode->name);
+                                                }
+                                            ],
+                                            [
                                                 'attribute' => 'name',
                                                 'value' => function ($model) {
                                                     return strtoupper($model->name);
                                                 },
                                             ],
+                                            [
+                                                'attribute' => 'jail',
+                                                'format'=>'html',
+                                                'value' => function ($model) {
+                                                    return ($model->jail=='Y') ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
+                                                },
+                                            ],
+                                            [
+                                                'attribute' => 'is_science',
+                                                'header' => 'Science',
+                                                'format'=>'html',
+                                                'value' => function ($model) {
+                                                    return ($model->jail=='Y') ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
+                                                },
+                                            ],            
                                             
                                             [
                                                 'header' => 'ACTION',

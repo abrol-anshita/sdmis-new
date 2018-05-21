@@ -5,7 +5,7 @@ namespace common\models;
 use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use common\models\location\Country;
+use common\models\StudyCenter;
 
 /**
  * Description of StudyCenterSearch
@@ -19,7 +19,16 @@ class StudyCenterSearch extends StudyCenter
      * @inheritdoc
      */
     public $status;
-    
+    public $country;
+    public $state;
+    public $district;
+    public $regionalCenter;
+    public $studyMedium;
+    public $gender;
+    public $isArmy;
+    public $physically_disabled;
+
+
     public function rules()
     {
         $baseRules = parent::rules();

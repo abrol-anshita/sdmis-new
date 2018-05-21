@@ -16,6 +16,29 @@ return [
             'url' => '/admin/academic-year',
             'name' => 'Academic Year'
         ],
+         'location' => [
+            'icon' => 'fa fa-angle-double-right',
+            'url' => 'javascript:void()',
+            'name' => 'Location',
+            'children' => [
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => '/admin/location/country',
+                    'name' => 'Country',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => '/admin/location/state',
+                    'name' => 'State',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => '/admin/location/district',
+                    'name' => 'District',
+                ],
+         
+            ]
+        ],
         'board' => [
             'icon' => 'fa fa-angle-double-right',
             'url' => '/admin/board',
