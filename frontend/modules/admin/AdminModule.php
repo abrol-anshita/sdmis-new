@@ -22,5 +22,7 @@ class AdminModule extends \yii\base\Module
         Yii::$app->errorHandler->errorAction = '/admin/error/error';
         Yii::$app->user->loginUrl = '/admin/auth/login';
         Yii::$app->defaultRoute = '/admin/home/index';
+        Yii::$app->homeUrl = '/admin/home/index';
+        
     }
 }

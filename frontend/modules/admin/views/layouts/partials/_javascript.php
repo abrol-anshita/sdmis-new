@@ -18,6 +18,7 @@
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/multiselect-bootstrap/dist/js/bootstrap-select.min.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/jquery.nicescroll/js/jquery.nicescroll.min.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/chosen-bootstrap/js/chosen.jquery.min.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/initial/initial.js"></script>
 <!--    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/jquery-cropper/dist/cropper.js"></script> Cropper.js is required 
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/jquery-cropper/dist/jquery-cropper.js"></script>-->
  

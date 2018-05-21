@@ -14,7 +14,7 @@ $menu = Yii::$app->params['adminSidebar'];
             <div class="caption">
                 <a href="javascript:void(0);">
                     <div class="caption__avatar">
-                        <div class="caption__avatar-picture image-covered" style="background-image: url()"></div>
+                        <img class="caption__avatar-picture image-covered profileIcon" data-name="<?= ucfirst(\Yii::$app->user->identity->username) ?>"/>
                     </div>
                     <div class="caption__username">
                         <span class="profile__wrapper-name"><?= ucfirst(\Yii::$app->user->identity->username) ?></span>

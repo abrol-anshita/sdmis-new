@@ -126,4 +126,6 @@
             $('.search__single-bar').show();
         }
     });
+   
+    $('.profileIcon').initial({charCount: 2, fontSize:40});
 }(jQuery));

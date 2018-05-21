@@ -21,4 +21,5 @@ return [
     'forbidden.request' => "Invalid request.",
     'forbidden.access' => "Access denied! You do not have access this page. Please login as a different user who has permission to access this page",
  
+    'self.account.delete' => "Access denied! You cannot delete own account."
 ];

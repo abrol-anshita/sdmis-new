@@ -56,14 +56,13 @@ class UserController extends AdminController
 
             $model = $this->findByModel($guid);
             if ($model->id === Yii::$app->user->id) {
-                throw new \components\exceptions\AppException("Sorry, you can not delete self account.");
+                throw new \components\exceptions\AppException(Yii::t('app', 'self.account.delete'));
             }
             
             $model->is_deleted = ModelCache::IS_DELETED_YES;
             $model->modified_by = Yii::$app->user->id;
             $model->save(TRUE, ['is_deleted', 'modified_by']);
-
-            $this->setSuccessMessage('User has been deleted successfully.');
+            $this->setSuccessMessage(Yii::t('app', 'success.delete', ['title' => 'User']));
             return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
         }
         catch (\Exception $ex) {
@@ -91,14 +90,26 @@ class UserController extends AdminController
             throw new \yii\web\HttpException($ex->getMessage());
         }
     }
+    
+    public function actionPermission()
+    {
+        $model = new \frontend\modules\admin\models\PermissionForm;
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage(Yii::t('app', 'success.update', ['title' => 'User permission']));
+                return $this->redirect(\yii\helpers\Url::toRoute(['user/edit', 'guid' => $model->guid, 'tab' => 'permission']));
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
+    }
 
     public function findByModel($guid)
     {
         $model = User::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
         if ($model === NULL) {
-            throw new \yii\web\HttpException("Sorry, You are trying to access user doesn't exists or deleted.");
+            throw new \components\exceptions\AppException("Sorry, You are trying to access user doesn't exists or deleted.");
         }
         return $model;
     }
-
 }

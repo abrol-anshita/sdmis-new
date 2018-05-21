@@ -295,6 +295,7 @@ class User extends BaseUser implements IdentityInterface
         $params['email'] = $usernameOrEmail;
         if ($field == self::SEARCH_BY_USERNAME) {
             $params['username'] = $usernameOrEmail;
+            $params['joinAuthAssignment'] = TRUE;
         }
 
         return self::findByParams($params);
@@ -327,6 +328,10 @@ class User extends BaseUser implements IdentityInterface
 
         if (isset($params['guid'])) {
             $modelAQ->andWhere('user.guid =:guid', [':guid' => $params['guid']]);
+        }
+        
+        if(isset($params['joinAuthAssignment'])) {
+          $modelAQ->innerJoin('auth_assignment', 'auth_assignment.user_id = user.id');
         }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);

@@ -33,7 +33,7 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'c9n-ippt',
             'placeholder' => 'Firstname'
-        ])
+        ])->label("First Name");
         ?>
     </div>
      <div class="col-md-6 col-sm-6 col-xs-6">
@@ -42,7 +42,7 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'c9n-ippt',
             'placeholder' => 'Firstname'
-        ])
+        ])->label("Last Name");
         ?>
     </div>
      <div class="col-md-6 col-sm-6 col-xs-6">
@@ -78,7 +78,7 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'c9n-ippt',
             'placeholder' => 'Verify Password'
-        ])
+        ])->label('Verify Password')
         ?>
     </div>
 </div>
@@ -88,7 +88,7 @@ $form = ActiveForm::begin([
                 $form->field($model, 'role_id', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList(common\models\AuthItem::getRoles(), ['class' => 'chzn-select']
+                ->dropDownList(common\models\AuthItem::getRoles(), ['class' => 'chzn-select', 'prompt' => 'Select Role']
                 )->label('Role');
         ?>
     </div>

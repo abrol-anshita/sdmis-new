@@ -1,0 +1,95 @@
+<?php
+
+$permissionList = [
+    [
+        'icon' => 'fa fa-folder-open-o',
+        'name' => 'Courses',
+        'value' => 'COURSE'
+    ],
+    [
+        'icon' => 'fa fa-caret-square-o-right',
+        'name' => 'Course Groups',
+        'value' => 'COURSE_GROUP'
+    ],
+    [
+        'icon' => 'fa fa-exchange',
+        'name' => 'Course Subjects',
+        'value' => 'COURSE_SUBJECT'
+    ],
+    [
+        'icon' => 'fa fa-clipboard',
+        'name' => 'Subjects',
+        'value' => 'SUBJECT'
+    ],
+    [
+        'icon' => 'fa fa-user-plus',
+        'name' => 'Users',
+        'value' => 'USER'
+    ],
+    [
+        'icon' => 'fa fa-calendar-o',
+        'name' => 'Mediums',
+        'value' => 'MEDIUM'
+    ],
+    [
+        'icon' => 'fa fa-window-restore',
+        'name' => 'Boards',
+        'value' => 'BOARD'
+    ],
+    [
+        'icon' => 'fa fa-id-card-o',
+        'name' => 'Streams',
+        'value' => 'STREAM'
+    ],
+    [
+        'icon' => 'fa fa-envelope-open-o',
+        'name' => 'Blocks',
+        'value' => 'BLOCK'
+    ],
+    [
+        'icon' => 'fa fa-cogs',
+        'name' => 'Permissions',
+        'value' => 'PERMISSION'
+    ],
+];
+$userPermissions = Yii::$app->authManager->getPermissionsByUser($model->id);
+$assignedPermission =yii\helpers\ArrayHelper::getColumn($userPermissions, 'name');
+?>
+
+<div class="permission-section__managers-list--category">
+    <form method="post" action="<?= yii\helpers\Url::toRoute(['user/permission']) ?>">
+        <input type="hidden" name="<?= Yii::$app->request->csrfParam; ?>" value="<?= Yii::$app->request->csrfToken; ?>" />
+        <input type="hidden" name="PermissionForm[guid]" value="<?= $model->guid ?>" />
+        <div class="table__structure">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Modules</th>
+                            <th>View</th>
+                            <th>Create</th>
+                            <th>Edit</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($permissionList as $permission): ?>
+                        <tr>
+                            <td><span><i class="icon <?= $permission['icon'] ?>"></i> <i class="text"><?= $permission['name'] ?></i></span></td>
+                            <td><input type="checkbox" name="PermissionForm[permission][]" value="<?= $permission['value'] ?>" <?= (yii\helpers\ArrayHelper::isIn($permission['value'], $assignedPermission)) ? 'checked="checked"' : '' ?>/></td>
+                            <td><input type="checkbox" name="PermissionForm[permission][]" value="ADD_<?= $permission['value'] ?>" <?= (yii\helpers\ArrayHelper::isIn('ADD_'.$permission['value'], $assignedPermission)) ? 'checked="checked"' : '' ?>/></td>
+                            <td><input type="checkbox" name="PermissionForm[permission][]" value="EDIT_<?= $permission['value'] ?>" <?= (yii\helpers\ArrayHelper::isIn('EDIT_'.$permission['value'], $assignedPermission)) ? 'checked="checked"' : '' ?>/></td>
+                            <td><input type="checkbox" name="PermissionForm[permission][]" value="DELETE_<?= $permission['value'] ?>" <?= (yii\helpers\ArrayHelper::isIn('DELETE_'.$permission['value'], $assignedPermission)) ? 'checked="checked"' : '' ?>/></td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="grouping equal-button grouping__leftAligned">
+                <button class="button blue small" type="submit">Save</button>
+             </div>
+        </div>
+    </form>
+</div>

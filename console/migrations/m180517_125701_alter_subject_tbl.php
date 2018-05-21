@@ -12,6 +12,8 @@ class m180517_125701_alter_subject_tbl extends Migration
      */
     public function safeUp()
     {
+        $this->db->createCommand("ALTER TABLE `course_group_subject` DROP FOREIGN KEY `course_group_subject_subject_id`; ")->execute();
+        
         $this->db->createCommand("ALTER TABLE `subject`   
             CHANGE `id` `id` INT(11) NULL,
             CHANGE `code` `code` SMALLINT(10) NOT NULL, 
