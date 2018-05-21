@@ -63,10 +63,10 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
                                             if ($model->is_active) {
-                                                return Html::a("<span class='badge badge-success'>Active</span><i class='fa fa-spin fa-spinner hide'></i>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['medium/status', 'guid' => $model->guid])]);
+                                                return Html::a("<span class='badge badge-success'><span class='title'>Active</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['medium/status', 'guid' => $model->guid])]);
                                             }
                                             else {
-                                                return Html::a("<span class='badge badge-danger'>Inactive</span><i class='fa fa-spin fa-spinner hide'></i>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['medium/status', 'guid' => $model->guid])]);
+                                                return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['medium/status', 'guid' => $model->guid])]);
                                             }
                                         },
                                     ],
