@@ -74,7 +74,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         },
                                     ],
                                     [
-                                        'header' => 'ACTION',
+                                        'header' => 'Action',
                                         'class' => 'yii\grid\ActionColumn',
                                         'template' => '{update}{delete}',
                                         'buttons' => [

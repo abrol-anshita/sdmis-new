@@ -64,9 +64,9 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         },
                                     ],
                                     [
-                                        'header' => 'ACTION',
+                                        'header' => 'Action',
                                         'class' => 'yii\grid\ActionColumn',
-                                        'template' => '{update}',
+                                        'template' => '{update} {delete}',
                                         'buttons' => [
                                             'update' => function ($url, $model, $key) {
                                                 return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['stream/save', 'guid' => $model->guid]), [

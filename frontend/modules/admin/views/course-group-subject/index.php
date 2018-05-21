@@ -68,13 +68,14 @@ $this->title = 'Course Group Subject Manager';
                                         }
                                     ],
                                     [
-                                        'header' => 'ACTION',
+                                        'header' => 'Action',
                                         'class' => 'yii\grid\ActionColumn',
                                         'template' => '{update} {delete}',
                                         'buttons' => [
                                             'update' => function ($url, $model, $key) {
                                                 return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['course-group-subject/save', 'id' => $model->id]), [
                                                     'title' => Yii::t('yii', 'Update'),
+                                                    'class' => 'update'
                                                 ]);
                                             },
                                             'delete' => function ($url, $model, $key) {
@@ -83,6 +84,7 @@ $this->title = 'Course Group Subject Manager';
                                                     'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
                                                     'data-method' => 'post',
                                                     'data-pjax' => '0',
+                                                    'class' => 'delete',
                                                 ]);
                                             },
                                         ],
