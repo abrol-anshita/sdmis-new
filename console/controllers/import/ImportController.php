@@ -39,10 +39,10 @@ class ImportController extends \yii\console\Controller
             $this->getCountryAndImport();
 
             // Import States
-            $this->getStateAndImport();
+            //$this->getStateAndImport();
 
             // Import District
-            $this->getDistrictAndImport();
+            //$this->getDistrictAndImport();
 
             echo "Import Successful";
             exit;
@@ -68,17 +68,79 @@ class ImportController extends \yii\console\Controller
 
         $countries = $this->getData("SELECT * FROM country");
         foreach ($countries as $country) {
-            $new_blog_id = $this->importCountry($country);
-
-            if ($new_blog_id) {
-                $this->execute("UPDATE sport set " . self::EXPORT_COLUMN_NAME . " = {$new_blog_id} where id = {$sport->id}");
+            $countryModel = $this->importCountry($country);
+            if ($countryModel!==NULL) {
+                $this->getStatesAndImport($countryModel);
+                //$this->execute("UPDATE sport set " . self::EXPORT_COLUMN_NAME . " = {$new_blog_id} where id = {$sport->id}");
             }
         }
     }
+    
+     private function importCountry($country)
+    {
+        print "Creating : " . $country->name . \PHP_EOL;
 
+        $countryModel = new \common\models\location\Country;
+        // Create new blog into new database
+        $data = [
 
+            "name" => $country->name,
+            "code" => $this->_checkCountryCode($country->name),
+            "is_active" => 1,
+            "is_deleted" => 0,
+        ];
 
+        // Set blog attributes
+        $countryModel->setAttributes($data);
 
+        // save the blog
+        if ($countryModel->save(false)) {
+            return $countryModel;
+        }
+        else {
+            print_r($countryModel->errors);
+            print "\n";
+            return false;
+        }
+    }
+    
+    private function _checkCountryCode($countryName)
+    {
+
+        $code = [
+
+            'India' => 991,
+            'Qatar' => 974,
+            'Saudi Arabia' => 966,
+            'U.A.E' => 971,
+            'Kingdom of Bahrain' => 973,
+            'Kuwait' => 965,
+            'Sultanate Of Oman' => 968,
+            'Nepal' => 977
+        ];
+        if (in_array($countryName, $code)) {
+            return $code[$countryName];
+        }
+    }
+    
+    private function getStatesAndImport($countryModel)
+    {
+        // get states based on country
+        $stateModel = $this->getData("SELECT * FROM study_center_states where `country_id`={$countryModel->id}");
+        foreach ($stateModel as $states) {
+            $countryModel = $this->ImportStates($states);
+            //if ($countryModel !== NULL) {
+            // $this->getStatesAndImport($countryModel);
+            //$this->execute("UPDATE sport set " . self::EXPORT_COLUMN_NAME . " = {$new_blog_id} where id = {$sport->id}");
+            //}
+        }
+    }
+
+    private function ImportStates()
+    {
+        
+        
+    }
 
     private function getSportsAndImport()
     {
@@ -229,37 +291,7 @@ class ImportController extends \yii\console\Controller
     /**
      * This function import sport into new database.
      */
-    private function importSport($sport)
-    {
-        print "Creating blog for sport: " . $sport->title . \PHP_EOL;
-        
-        $blogModel = new \common\models\Blog;
-
-        // Create new blog into new database
-        $data = [
-            "network_id" => self::NETWORK_ID,
-            "title" => $sport->title,
-            'url_prefix' => $sport->nick_name,
-            'type' => \common\models\Blog::TYPE_CHANNEL,
-            "is_default" => 0,
-            "status" => 1,
-            "created_at" => $sport->created_at,
-            "updated_at" => $sport->updated_at
-        ];
-        
-        // Set blog attributes
-        $blogModel->setAttributes($data);
-        
-        // save the blog
-        if($blogModel->save(false)) {
-            return $blogModel->id;
-        }
-        else {
-            print_r($blogModel->errors);
-            print "\n";
-            return false;
-        }
-    }
+   
     
     public function actionUpdatePostTime()
     {

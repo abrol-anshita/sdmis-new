@@ -12,8 +12,6 @@ use Yii;
  * @property int $country_code
  * @property int $state_code
  * @property int $district_code
- * @property string $course_code
- * @property string $study_medium_code
  * @property string $name
  * @property int $code
  * @property string $is_science
@@ -62,7 +60,6 @@ class StudyCenter extends \yii\db\ActiveRecord
             [['is_science', 'jail', 'gender_for'], 'string'],
             [['guid'], 'string', 'max' => 36],
             [['regional_center_code', 'pincode', 'std_code'], 'string', 'max' => 6],
-            [['course_code', 'study_medium_code'], 'string', 'max' => 4],
             [['name', 'town_name'], 'string', 'max' => 100],
             [['type'], 'string', 'max' => 20],
             [['school'], 'string', 'max' => 150],
@@ -89,8 +86,6 @@ class StudyCenter extends \yii\db\ActiveRecord
             'country_code' => Yii::t('app', 'Country Code'),
             'state_code' => Yii::t('app', 'State Code'),
             'district_code' => Yii::t('app', 'District Code'),
-            'course_code' => Yii::t('app', 'Course Code'),
-            'study_medium_code' => Yii::t('app', 'Study Medium Code'),
             'name' => Yii::t('app', 'Name'),
             'code' => Yii::t('app', 'Code'),
             'is_science' => Yii::t('app', 'Is Science'),
