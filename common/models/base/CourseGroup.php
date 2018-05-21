@@ -48,7 +48,7 @@ class CourseGroup extends \yii\db\ActiveRecord
             [['guid'], 'string', 'max' => 40],
             [['name'], 'string', 'max' => 100],
             [['guid'], 'unique'],
-            [['course_id'], 'exist', 'skipOnError' => true, 'targetClass' => Course::className(), 'targetAttribute' => ['course_id' => 'id']],
+            [['course_id'], 'exist', 'skipOnError' => true, 'targetClass' => Course::className(), 'targetAttribute' => ['course_id' => 'code']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
             [['parent_id'], 'exist', 'skipOnError' => true, 'targetClass' => CourseGroup::className(), 'targetAttribute' => ['parent_id' => 'id']],
@@ -81,7 +81,7 @@ class CourseGroup extends \yii\db\ActiveRecord
      */
     public function getCourse()
     {
-        return $this->hasOne(Course::className(), ['id' => 'course_id']);
+        return $this->hasOne(Course::className(), ['code' => 'course_id']);
     }
 
     /**

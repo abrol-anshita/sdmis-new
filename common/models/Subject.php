@@ -73,7 +73,7 @@ class Subject extends BaseSubject
         
         $subjectArr = [];
         foreach($subjects as $list) {
-            $subjectArr[$list['id']] = $list['name'];
+            $subjectArr[$list['code']] = $list['name'];
         }
         
         return $subjectArr;

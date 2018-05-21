@@ -42,9 +42,6 @@ $this->title = 'Course Group Manager';
                                 ],
                                 'columns' => [
                                     [
-                                        'attribute' => 'id',
-                                    ],
-                                    [
                                         'attribute' => 'name',
                                     ],
                                     [

@@ -37,8 +37,8 @@ class CourseGroupSubject extends \yii\db\ActiveRecord
             [['course_group_id', 'course_id', 'subject_id'], 'required'],
             [['course_group_id', 'course_id', 'subject_id', 'created_on', 'modified_on'], 'integer'],
             [['course_group_id'], 'exist', 'skipOnError' => true, 'targetClass' => CourseGroup::className(), 'targetAttribute' => ['course_group_id' => 'id']],
-            [['course_id'], 'exist', 'skipOnError' => true, 'targetClass' => Course::className(), 'targetAttribute' => ['course_id' => 'id']],
-            [['subject_id'], 'exist', 'skipOnError' => true, 'targetClass' => Subject::className(), 'targetAttribute' => ['subject_id' => 'id']],
+            [['course_id'], 'exist', 'skipOnError' => true, 'targetClass' => Course::className(), 'targetAttribute' => ['course_id' => 'code']],
+            [['subject_id'], 'exist', 'skipOnError' => true, 'targetClass' => Subject::className(), 'targetAttribute' => ['subject_id' => 'code']],
         ];
     }
 
@@ -49,9 +49,9 @@ class CourseGroupSubject extends \yii\db\ActiveRecord
     {
         return [
             'id' => Yii::t('app', 'ID'),
-            'course_group_id' => Yii::t('app', 'Course Group ID'),
-            'course_id' => Yii::t('app', 'Course ID'),
-            'subject_id' => Yii::t('app', 'Subject ID'),
+            'course_group_id' => Yii::t('app', 'Course Group'),
+            'course_id' => Yii::t('app', 'Course'),
+            'subject_id' => Yii::t('app', 'Subject'),
             'created_on' => Yii::t('app', 'Created On'),
             'modified_on' => Yii::t('app', 'Modified On'),
         ];
@@ -70,7 +70,7 @@ class CourseGroupSubject extends \yii\db\ActiveRecord
      */
     public function getCourse()
     {
-        return $this->hasOne(Course::className(), ['id' => 'course_id']);
+        return $this->hasOne(Course::className(), ['code' => 'course_id']);
     }
 
     /**
@@ -78,6 +78,6 @@ class CourseGroupSubject extends \yii\db\ActiveRecord
      */
     public function getSubject()
     {
-        return $this->hasOne(Subject::className(), ['id' => 'subject_id']);
+        return $this->hasOne(Subject::className(), ['code' => 'subject_id']);
     }
 }

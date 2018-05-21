@@ -1,7 +1,7 @@
 <?php
 $form = \yii\bootstrap\ActiveForm::begin([
     'id' => 'CourseSearchForm',
-    'action' => \yii\helpers\Url::toRoute(['course/index']),
+    'action' => \yii\helpers\Url::toRoute(['course-group-subject/index']),
     'method' => 'GET',
 ]);
 ?>

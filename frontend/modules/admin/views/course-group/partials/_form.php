@@ -6,7 +6,7 @@ use yii\bootstrap\ActiveForm;
 ?>
 <?php
 $form = ActiveForm::begin([
-            'id' => 'courseForm',
+            'id' => 'courseGroupForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'
