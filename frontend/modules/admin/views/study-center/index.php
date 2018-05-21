@@ -68,24 +68,13 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                             [
                                                 'header' => 'ACTION',
                                                 'class' => 'yii\grid\ActionColumn',
-                                                'template' => '{update} {delete}',
+                                                'template' => '{update}',
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['location/update-country', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),
                                                                     'data-pjax' => '0',
                                                                     'class' => 'update'
-                                                        ]);
-                                                    },
-                                                            'delete' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-trash"></i>', 'javascript:;', [
-                                                                    'title' => Yii::t('yii', 'Delete'),
-                                                                    'data-url' => Url::toRoute(['location/delete', 'guid' => $model->guid ,'type'=>'country']),
-                                                                    'class' => 'deleteRecord',
-                                                                    'data-method' => 'post',
-                                                                    'data-type' => 'country',
-                                                                    'data-pjax' => '0',
-                                                                    'class' => 'delete'
                                                         ]);
                                                     },
                                                         ],
