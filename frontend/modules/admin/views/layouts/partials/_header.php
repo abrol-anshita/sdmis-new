@@ -14,9 +14,11 @@
         </div>
         <div class="pageHeader__inner-logo">
             <a href="/">
-                <span class="desktop"><?= strtoupper(Yii::$app->params['brand'])?></span>
+                <span class="desktop"><?= strtoupper(Yii::$app->params['brand']) ?></span>
                 <span class="responsive">NIOS</span>
-                <span class="logo"><img src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/nios-logo.png" alt="NIOS logo" class="img-responsive" /></span>
+                <?php if (\Yii::$app->user->isGuest): ?>
+                    <span class="logo"><img src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/nios-logo.png" alt="National institute of open learning" class="img-responsive" /></span>
+                <?php endif; ?>
             </a>
         </div>
         <?php if (!\Yii::$app->user->isGuest): ?>
