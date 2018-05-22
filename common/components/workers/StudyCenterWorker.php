@@ -210,7 +210,7 @@ class StudyCenterWorker
                     $successRecords++;
                 }
                 catch (Exception $ex) {
-                    $errors[] = "error raise during saving due to following reason : {$ex->getMessages()}.";
+                    $errors[] = "error raise during saving due to following reason : {$ex->getMessage()}.";
                     $failedRecords++;
                     $transaction->rollback();
                 }
