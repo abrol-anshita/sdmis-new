@@ -66,11 +66,6 @@ return [
             'url' => '/admin/course',
             'name' => 'Course'
         ],
-        'registration-session' => [
-            'icon' => 'fa fa-angle-double-right',
-            'url' => '/admin/registration-session',
-            'name' => 'Registration Session'
-        ],
         'user' => [
             'icon' => 'fa fa-angle-double-right',
             'url' => '/admin/user',
