@@ -42,8 +42,8 @@ $form = ActiveForm::begin([
                 ->dropDownList(common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course',
                     'onchange'=>'
                             $.post( "'.Yii::$app->urlManager->createUrl('admin/course-group/get-subject?code=').'"+$(this).val(), function( data ) {
-                              $( "select#coursegroup-subject_code" ).html( data );                              
-                              $("#coursegroup-subject_code").trigger("chosen:updated");
+                            $( "select#coursegroup-subject_code" ).html( data );                              
+                            $("#coursegroup-subject_code").trigger("chosen:updated");
                             });
                     ']
                 )->label('Course');

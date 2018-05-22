@@ -39,7 +39,7 @@ $form = ActiveForm::begin([
     </div>
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
-            $form->field($model, 'stream_id', [
+            $form->field($model, 'stream_code', [
                 'template' => "{label}\n{input}\n{hint}\n{error}",
             ])
             ->dropDownList(common\models\Stream::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Stream']

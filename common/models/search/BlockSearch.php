@@ -18,7 +18,7 @@ class BlockSearch extends Block
     public function rules()
     {
         return [
-            [['name', 'stream_id'], 'safe'],
+            [['name', 'stream_code'], 'safe'],
             [['code', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
         ];
     }
@@ -61,14 +61,14 @@ class BlockSearch extends Block
         // grid filtering conditions
         $query->andFilterWhere([
             'code' => $this->code,
+            'stream_code' => $this->stream_code,
             'created_on' => $this->created_on,
             'created_by' => $this->created_by,
             'modified_on' => $this->modified_on,
             'modified_by' => $this->modified_by,
         ]);
 
-        $query->andFilterWhere(['like', 'name', $this->name])
-            ->andFilterWhere(['like', 'stream_id', $this->stream_id]);
+        $query->andFilterWhere(['like', 'name', $this->name]);
         $query->orderBy(['block.created_on' => SORT_DESC]);
 
         return $dataProvider;

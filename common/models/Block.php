@@ -9,7 +9,7 @@ use common\models\base\Block as BaseBlock;
  * This is the model class for table "block".
  *
  * @property string $Name
- * @property int $stream_id
+ * @property int $stream_code
  * @property int $code
  * @property int $created_on
  * @property int $created_by
@@ -63,8 +63,8 @@ class Block extends BaseBlock
             $modelAQ->andWhere($tableName.'.name =:name', [':name' => $params['name']]);
         }
         
-        if (isset($params['streamId'])) {
-            $modelAQ->andWhere($tableName.'.stream_id =:streamId', [':streamId' => $params['streamId']]);
+        if (isset($params['streamCode'])) {
+            $modelAQ->andWhere($tableName.'.stream_code =:streamCode', [':streamCode' => $params['streamCode']]);
         }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);

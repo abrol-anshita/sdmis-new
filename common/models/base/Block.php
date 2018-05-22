@@ -8,7 +8,7 @@ use Yii;
  * This is the model class for table "block".
  *
  * @property string $Name
- * @property int $stream_id
+ * @property int $stream_code
  * @property int $code
  * @property int $created_on
  * @property int $created_by
@@ -35,15 +35,15 @@ class Block extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['name', 'stream_id', 'code'], 'required'],
+            [['name', 'stream_code', 'code'], 'required'],
             [['code', 'created_on', 'created_by', 'modified_on', 'modified_by', 'is_active', 'is_deleted'], 'integer'],
             [['name'], 'string', 'max' => 100],
             [['guid'], 'string', 'max' => 40],
-            [['stream_id'], 'string', 'max' => 4],
+            [['stream_code'], 'integer'],
             [['code', 'guid'], 'unique'],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
-            [['stream_id'], 'exist', 'skipOnError' => true, 'targetClass' => Stream::className(), 'targetAttribute' => ['stream_id' => 'code']],
+            [['stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Stream::className(), 'targetAttribute' => ['stream_code' => 'code']],
         ];
     }
 
@@ -55,7 +55,7 @@ class Block extends \yii\db\ActiveRecord
         return [
             'guid' => 'guid',
             'name' => 'Name',
-            'stream_id' => 'Stream',
+            'stream_code' => 'Stream',
             'code' => 'Code',
             'created_on' => 'Created On',
             'created_by' => 'Created By',
@@ -85,6 +85,6 @@ class Block extends \yii\db\ActiveRecord
      */
     public function getStream()
     {
-        return $this->hasOne(Stream::className(), ['code' => 'stream_id']);
+        return $this->hasOne(Stream::className(), ['code' => 'stream_code']);
     }
 }

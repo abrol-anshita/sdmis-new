@@ -52,7 +52,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'attribute' => 'code',
                                     ],
                                     [
-                                        'attribute' => 'stream_id',
+                                        'attribute' => 'stream_code',
                                         'label' => 'Stream',
                                         'value' => function ($data) {
                                             return (isset($data->stream->name)) ? $data->stream->name : '';
