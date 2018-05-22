@@ -45,7 +45,7 @@ class CourseGroup extends BaseCourseGroup
         if(!empty($this->subject_code)){
             $courseGroupSubject = new \common\models\CourseGroupSubject;
             $courseGroupSubject->course_group_id = $this->id;
-            $courseGroupSubject->subject_id = $this->subject_code;
+            $courseGroupSubject->subject_code = $this->subject_code;
             $courseGroupSubject->save();
         }
         parent::afterSave($insert, $changedAttributes);

@@ -9,7 +9,7 @@ use Yii;
  *
  * @property int $id
  * @property int $course_group_id
- * @property int $subject_id
+ * @property int $subject_code
  * @property int $created_on
  * @property int $modified_on
  *
@@ -33,10 +33,10 @@ class CourseGroupSubject extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['course_group_id', 'subject_id'], 'required'],
-            [['course_group_id', 'subject_id', 'created_on', 'modified_on'], 'integer'],
+            [['course_group_id', 'subject_code'], 'required'],
+            [['course_group_id', 'subject_code', 'created_on', 'modified_on'], 'integer'],
             [['course_group_id'], 'exist', 'skipOnError' => true, 'targetClass' => CourseGroup::className(), 'targetAttribute' => ['course_group_id' => 'id']],
-            [['subject_id'], 'exist', 'skipOnError' => true, 'targetClass' => Subject::className(), 'targetAttribute' => ['subject_id' => 'code']],
+            [['subject_code'], 'exist', 'skipOnError' => true, 'targetClass' => Subject::className(), 'targetAttribute' => ['subject_code' => 'code']],
         ];
     }
 
@@ -48,7 +48,7 @@ class CourseGroupSubject extends \yii\db\ActiveRecord
         return [
             'id' => Yii::t('app', 'ID'),
             'course_group_id' => Yii::t('app', 'Course Group'),
-            'subject_id' => Yii::t('app', 'Subject'),
+            'subject_code' => Yii::t('app', 'Subject'),
             'created_on' => Yii::t('app', 'Created On'),
             'modified_on' => Yii::t('app', 'Modified On'),
         ];
@@ -69,6 +69,6 @@ class CourseGroupSubject extends \yii\db\ActiveRecord
      */
     public function getSubject()
     {
-        return $this->hasOne(Subject::className(), ['code' => 'subject_id']);
+        return $this->hasOne(Subject::className(), ['code' => 'subject_code']);
     }
 }

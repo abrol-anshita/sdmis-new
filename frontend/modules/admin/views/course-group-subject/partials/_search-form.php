@@ -20,7 +20,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <li>
             <div class="cog-select">
                <?=
-                    $form->field($model, 'subject_id', [
+                    $form->field($model, 'subject_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(

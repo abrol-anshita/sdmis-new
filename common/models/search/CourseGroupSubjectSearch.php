@@ -14,7 +14,7 @@ class CourseGroupSubjectSearch extends CourseGroupSubject
 {
     public $course_group_id;
     public $course_id;
-    public $subject_id;
+    public $subject_code;
     
     /**
      * @inheritdoc
@@ -29,7 +29,7 @@ class CourseGroupSubjectSearch extends CourseGroupSubject
     {
         $baseRules = parent::rules();
         $myRules = [
-            [['course_group_id', 'course_id', 'subject_id'], 'integer'],
+            [['course_group_id', 'course_id', 'subject_code'], 'integer'],
         ];
 
         return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);

@@ -53,7 +53,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'filter' => false,
                                     ],
                                     [
-                                        'attribute' => 'subject_id',
+                                        'attribute' => 'subject_code',
                                         'label' => 'Subject',
                                         'value' => function ($data) {
                                             return (isset($data->subject->name)) ? $data->subject->name : NULL;
