@@ -14,7 +14,7 @@ $form = ActiveForm::begin([
         ]);
 ?>
 <div class="row">
-    <div class="col-md-12 col-sm-12 col-xs-12">
+    <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
         $form->field($model, 'name')->textInput([
             'autofocus' => false,
@@ -23,8 +23,6 @@ $form = ActiveForm::begin([
         ]);
         ?>
     </div>
-</div>
-<div class="row">
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'parent_id', [
@@ -34,12 +32,20 @@ $form = ActiveForm::begin([
                 )->label('Parent Group');
         ?>
     </div>
+</div>
+<div class="row">
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'course_id', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList(common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
+                ->dropDownList(common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course',
+                    'onchange'=>'
+                            $.post( "'.Yii::$app->urlManager->createUrl('admin/course-group/get-subject?code=').'"+$(this).val(), function( data ) {
+                              $( "select#coursegroup-subject_code" ).html( data );                              
+                              $("#coursegroup-subject_code").trigger("chosen:updated");
+                            });
+                    ']
                 )->label('Course');
         ?>
     </div>
@@ -53,6 +59,8 @@ $form = ActiveForm::begin([
         ]);
         ?>
     </div>
+</div>
+<div class="row">
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'is_active', [
@@ -61,6 +69,15 @@ $form = ActiveForm::begin([
                 ->dropDownList(
                         ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
                 )->label('Status');
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'subject_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList([], ['class' => 'chzn-select', 'prompt' => 'Select Subject']
+                )->label('Subject');
         ?>
     </div>
 </div>

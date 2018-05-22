@@ -97,4 +97,21 @@ class CourseGroupController extends AdminController
             throw new \yii\web\HttpException("Invalid request.");
         }
     }
+    
+    public function actionGetSubject($code)
+    {	
+        $params = [
+            'resultCount' => 'all'
+        ];
+        $subjects = \common\models\Subject::findByCourseCode($code, $params);		
+        if (!empty($subjects)) {
+            echo "<option value=''>Select Subject</option>";
+            foreach($subjects as $subject) {
+                    echo "<option value='".$subject['code']."'>".$subject['name']."</option>";
+            }
+        } else {
+            echo "<option value=''>Select Subject</option>";
+        }
+		
+    }
 }

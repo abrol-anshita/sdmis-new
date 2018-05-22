@@ -43,7 +43,7 @@ class CourseGroup extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['guid', 'name'], 'required'],
+            [['guid', 'name', 'course_id'], 'required'],
             [['is_active', 'is_deleted', 'parent_id', 'course_id', 'max_limit', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['guid'], 'string', 'max' => 40],
             [['name'], 'string', 'max' => 100],

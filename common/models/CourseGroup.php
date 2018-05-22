@@ -12,6 +12,18 @@ use common\models\base\CourseGroup as BaseCourseGroup;
  */
 class CourseGroup extends BaseCourseGroup
 {
+    public $subject_code;
+    
+    public function rules()
+    {
+        $baseRules = parent::rules();
+        $myRules = [
+            [['subject_code'], 'integer'],
+        ];
+
+        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
+    }
+    
     /**
      * @inheritdoc
      */
@@ -29,6 +41,17 @@ class CourseGroup extends BaseCourseGroup
         ];
     }
     
+    public function afterSave($insert, $changedAttributes) {
+        if(!empty($this->subject_code)){
+            $courseGroupSubject = new \common\models\CourseGroupSubject;
+            $courseGroupSubject->course_group_id = $this->id;
+            $courseGroupSubject->subject_id = $this->subject_code;
+            $courseGroupSubject->save();
+        }
+        parent::afterSave($insert, $changedAttributes);
+    }
+
+
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
