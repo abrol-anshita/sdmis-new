@@ -11,7 +11,7 @@ use Yii;
  * @property string $guid
  * @property int $parent_id
  * @property string $name
- * @property int $course_id
+ * @property int $course_code
  * @property int $max_limit
  * @property int $is_active
  * @property int $is_deleted
@@ -43,12 +43,12 @@ class CourseGroup extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['guid', 'name', 'course_id'], 'required'],
-            [['is_active', 'is_deleted', 'parent_id', 'course_id', 'max_limit', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['guid', 'name', 'course_code'], 'required'],
+            [['is_active', 'is_deleted', 'parent_id', 'course_code', 'max_limit', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['guid'], 'string', 'max' => 40],
             [['name'], 'string', 'max' => 100],
             [['guid'], 'unique'],
-            [['course_id'], 'exist', 'skipOnError' => true, 'targetClass' => Course::className(), 'targetAttribute' => ['course_id' => 'code']],
+            [['course_code'], 'exist', 'skipOnError' => true, 'targetClass' => Course::className(), 'targetAttribute' => ['course_code' => 'code']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
             [['parent_id'], 'exist', 'skipOnError' => true, 'targetClass' => CourseGroup::className(), 'targetAttribute' => ['parent_id' => 'id']],
@@ -65,7 +65,7 @@ class CourseGroup extends \yii\db\ActiveRecord
             'guid' => Yii::t('app', 'Guid'),
             'parent_id' => Yii::t('app', 'Parent ID'),
             'name' => Yii::t('app', 'Name'),
-            'course_id' => Yii::t('app', 'Course ID'),
+            'course_code' => Yii::t('app', 'Course ID'),
             'max_limit' => Yii::t('app', 'Max Limit'),
             'is_active' => Yii::t('app', 'Is Active'),
             'is_deleted' => Yii::t('app', 'Is Deleted'),
@@ -81,7 +81,7 @@ class CourseGroup extends \yii\db\ActiveRecord
      */
     public function getCourse()
     {
-        return $this->hasOne(Course::className(), ['code' => 'course_id']);
+        return $this->hasOne(Course::className(), ['code' => 'course_code']);
     }
 
     /**

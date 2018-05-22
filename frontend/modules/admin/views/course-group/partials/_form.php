@@ -36,7 +36,7 @@ $form = ActiveForm::begin([
 <div class="row">
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
-                $form->field($model, 'course_id', [
+                $form->field($model, 'course_code', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course',

@@ -18,7 +18,7 @@ class CourseGroupSearch extends CourseGroup
     public function rules()
     {
         return [
-            [['parent_id', 'course_id'], 'integer'],
+            [['parent_id', 'course_code'], 'integer'],
             [['name'], 'safe'],
         ];
     }
@@ -51,7 +51,7 @@ class CourseGroupSearch extends CourseGroup
         
         $query->andFilterWhere([
             'parent_id' => $this->parent_id,
-            'course_id' => $this->course_id
+            'course_code' => $this->course_code
         ]);
         $query->andFilterWhere(['like', 'course_group.name', $this->name]);
         $query->orderBy(['course_group.created_on' => SORT_DESC]);

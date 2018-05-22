@@ -52,7 +52,7 @@ $this->title = 'Course Group Manager';
                                         }
                                     ],
                                     [
-                                        'attribute' => 'course_id',
+                                        'attribute' => 'course_code',
                                         'label' => 'Course',
                                         'value' => function ($data) {
                                             return (isset($data->course->name)) ? $data->course->name : '';
