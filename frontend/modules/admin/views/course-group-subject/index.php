@@ -4,6 +4,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 
 $this->title = 'Course Group Subject Manager';
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -28,14 +29,12 @@ $this->title = 'Course Group Subject Manager';
                             </div>
                             <?php
                             $gridView = GridView::begin([
-                                'options' => [
-                                    'class' => 'table-responsive scrolling'
-                                ],
+                                
                                 'tableOptions' => [
                                     'class' => 'table'
                                 ],
                                 'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                'layout' => "{items}\n{summary}\n<div class='pull-right'>{pager}</div>",
+                                'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                                 'dataProvider' => $dataProvider,
                                 //'filterModel' => $searchModel,
                                 'filterSelector' => "input[name='CourseSearch[search]']",
@@ -52,13 +51,6 @@ $this->title = 'Course Group Subject Manager';
                                             return (isset($data->courseGroup->name)) ? $data->courseGroup->name : NULL;
                                         },
                                         'filter' => false,
-                                    ],
-                                    [
-                                        'attribute' => 'course_id',
-                                        'label' => 'Course',
-                                        'value' => function ($data) {
-                                            return (isset($data->course->name)) ? $data->course->name : NULL;
-                                        }
                                     ],
                                     [
                                         'attribute' => 'subject_id',

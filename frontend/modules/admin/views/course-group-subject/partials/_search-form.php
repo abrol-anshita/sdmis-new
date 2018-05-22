@@ -19,18 +19,6 @@ $form = \yii\bootstrap\ActiveForm::begin([
         </li>
         <li>
             <div class="cog-select">
-                <?=
-                    $form->field($model, 'course_id', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(
-                        ['' => 'Select Course']+common\models\Course::getCourseDropdown(), ['class' => 'chzn-select']
-                    )->label(FALSE);
-                ?>
-            </div>
-        </li>
-        <li>
-            <div class="cog-select">
                <?=
                     $form->field($model, 'subject_id', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
