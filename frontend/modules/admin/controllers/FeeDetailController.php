@@ -78,6 +78,7 @@ class FeeDetailController extends AdminController
                 return $this->redirect(\yii\helpers\Url::toRoute(['fee-detail/index', 'feeId' => $model->fee_id]));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            return $this->render('save', ['model' => $model]);
         }
         
         return $this->render('save', ['model' => $model]);
