@@ -9,9 +9,10 @@ use yii\bootstrap\ActiveForm;
 /* @var $form yii\widgets\ActiveForm */
 ?>
 <?php
+$url = !empty($feeId) ? \yii\helpers\Url::toRoute(['fee-detail/save', 'feeId' => $feeId]): \yii\helpers\Url::toRoute(['fee-detail/update', 'id' => $model->id]);
 $form = ActiveForm::begin([
             'id' => 'FeeDetailForm',
-            'action' => \yii\helpers\Url::toRoute(['fee-detail/save', 'feeId' => $feeId]),
+            'action' => $url,
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'
@@ -28,12 +29,21 @@ $form = ActiveForm::begin([
             )->label('Fee Type');
         ?>
     </div>
-    <div class="col-md-4 col-sm-4 col-xs-12">
+    <div class="col-md-2 col-sm-2 col-xs-12">
         <?=
         $form->field($model, 'amount')->textInput([
             'autofocus' => false,
             'class' => 'c9n-ippt',
             'placeholder' => 'Amount'
+        ]);
+        ?>
+    </div>
+    <div class="col-md-2 col-sm-2 col-xs-12">
+        <?=
+        $form->field($model, 'no_of_days')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'No. of Days'
         ]);
         ?>
     </div>

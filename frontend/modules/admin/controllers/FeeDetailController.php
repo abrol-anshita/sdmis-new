@@ -52,6 +52,32 @@ class FeeDetailController extends AdminController
                 return $this->redirect(\yii\helpers\Url::toRoute(['fee-detail/index', 'feeId' => $feeId]));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            return $this->redirect(\yii\helpers\Url::toRoute(['fee-detail/index', 'feeId' => $feeId]));
+        }
+    }
+    
+    public function actionUpdate($id = NULL)
+    {
+        if($id == NULL) {
+            throw new \yii\web\HttpException("Invalid ID!");
+        }
+        
+        $model = FeeDetail::findById($id, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if ($model === NULL) {
+            throw new \yii\web\HttpException("Invalid Fee Detail!");
+        }
+        $model->modified_by = Yii::$app->user->id;
+        
+        if (Yii::$app->request->isPost) {
+            $postParms = Yii::$app->request->post();
+            if ($model->load($postParms) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('Fee Detail saved successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['fee-detail/index', 'feeId' => $model->fee_id]));
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
         
         return $this->render('save', ['model' => $model]);
@@ -73,7 +99,7 @@ class FeeDetailController extends AdminController
             $model->save(TRUE, ['is_deleted', 'modified_by']);
 
             $this->setSuccessMessage('Fee Detail deleted successfully.');
-            return $this->redirect(\yii\helpers\Url::toRoute(['fee-detail/index']));
+            return $this->redirect(\yii\helpers\Url::toRoute(['fee-detail/index', 'feeId' => $model->fee_id]));
         }
         catch (\Exception $ex) {
             throw new \yii\web\HttpException($ex->getMessage());

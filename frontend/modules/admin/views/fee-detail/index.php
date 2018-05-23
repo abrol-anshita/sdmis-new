@@ -23,14 +23,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 <?= $this->render('partials/_form.php', ['model' => $model, 'feeId' => $feeId]) ?>
                                 <div class="section-head">
                                     <div class="section-head--title"><?= $this->title?></div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter">Advance Search <i class="icon fa fa-angle-down"></i></div>
-                                        <div class="section-head__optionSets--addButton">
-                                            <a class="" href="<?= yii\helpers\Url::toRoute(['fee-detail/save', 'feeId' => $feeId]) ?>"><i class="fa fa-plus"></i> New</a>
-                                        </div>
-                                    </div>
                                 </div>
-                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
                             </div>
                             <?php
                             $gridView = GridView::begin([
@@ -49,9 +42,16 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 'columns' => [
                                     [
                                         'attribute' => 'fee_type_id',
+                                        'label' => 'Fee Type',
+                                        'value' => function ($data) {
+                                            return (isset($data->fee_type_id)) ? \common\models\FeeDetail::getFeeType()[$data->fee_type_id] : '';
+                                        }
                                     ],
                                     [
                                         'attribute' => 'amount'
+                                    ],
+                                    [
+                                        'attribute' => 'no_of_days'
                                     ],
                                     [
                                         'attribute' => 'is_active',
@@ -74,7 +74,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'template' => '{update} {delete}',
                                         'buttons' => [
                                             'update' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['fee-detail/save', 'id' => $model->id]), [
+                                                return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['fee-detail/update', 'id' => $model->id]), [
                                                     'title' => Yii::t('yii', 'Update'),
                                                     'class' => 'update'
                                                 ]);

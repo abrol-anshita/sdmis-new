@@ -38,12 +38,44 @@ class FeeDetail extends \yii\db\ActiveRecord
             [['fee_id', 'fee_type_id', 'amount'], 'required'],
             [['fee_id', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['is_active', 'is_deleted'], 'integer'],
-            [['amount'], 'number'],
+            [['amount', 'no_of_days'], 'number'],
             [['fee_type_id'], 'string'],
             [['fee_id'], 'exist', 'skipOnError' => true, 'targetClass' => Fees::className(), 'targetAttribute' => ['fee_id' => 'id']],
+            
+            ['no_of_days', 'required', 'when' => function ($model) {
+                return $model->fee_type_id == 'late_fee';
+            }, 'whenClient' => "function (attribute, value) {
+                return $('#feedetail-fee_type_id').val() == 'late_fee';
+                }"],
+            
+            ['amount', 'validateAmount', 'when' => function ($model) {
+                return $model->fee_type_id == 'late_fee';
+            }, 'whenClient' => "function (attribute, value) {
+                return $('#feedetail-fee_type_id').val() == 'late_fee';
+                }"],
         ];
     }
-
+    
+    public function validateAmount(){
+        $feeDetails = self::find()
+                ->where('fee_id =:feeId',[':feeId' => $this->fee_id])
+                ->andWhere('fee_type_id =:feeTypeId',[':feeTypeId' => $this->fee_type_id])
+                ->all();
+        foreach ($feeDetails as $key => $value) {
+            if($this->no_of_days > $value->no_of_days){
+                if($this->amount <=  $value->amount){
+                    $this->addError('amount','Please enter correct amount');
+                }
+            }
+            if($this->no_of_days < $value->no_of_days){
+                if($this->amount >=  $value->amount){
+                    $this->addError('amount','Please enter correct amount');
+                }
+            }
+        }
+        
+    }
+    
     /**
      * @inheritdoc
      */
@@ -59,6 +91,7 @@ class FeeDetail extends \yii\db\ActiveRecord
             'created_by' => 'Created By',
             'modified_on' => 'Modified On',
             'modified_by' => 'Modified By',
+            'no_of_days' => 'No. of Days'
         ];
     }
 
