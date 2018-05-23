@@ -49,6 +49,12 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'attribute' => 'code',
                                     ],
                                     [
+                                        'attribute' => 'from_date',
+                                    ],
+                                    [
+                                        'attribute' => 'to_date',
+                                    ],
+                                    [
                                         'attribute' => 'is_active',
                                         'header' => 'Status',
                                         'format' => 'raw',
