@@ -89,6 +89,11 @@ return [
             'url' => '/admin/course',
             'name' => 'Course'
         ],
+        'fees' => [
+            'icon' => 'fa fa-angle-double-right',
+            'url' => '/admin/fees',
+            'name' => 'Fees'
+        ],
         'user' => [
             'icon' => 'fa fa-angle-double-right',
             'url' => '/admin/user',

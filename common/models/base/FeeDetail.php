@@ -1,0 +1,72 @@
+<?php
+
+namespace common\models\base;
+
+use Yii;
+
+/**
+ * This is the model class for table "fee_detail".
+ *
+ * @property int $id
+ * @property int $fee_id
+ * @property string $fee_type_id
+ * @property double $amount
+ * @property int $is_active
+ * @property int $created_on
+ * @property int $created_by
+ * @property int $modified_on
+ * @property int $modified_by
+ *
+ * @property Fees $fee
+ */
+class FeeDetail extends \yii\db\ActiveRecord
+{
+    /**
+     * @inheritdoc
+     */
+    public static function tableName()
+    {
+        return 'fee_detail';
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [['fee_id', 'fee_type_id', 'amount'], 'required'],
+            [['fee_id', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['is_active', 'is_deleted'], 'integer'],
+            [['amount'], 'number'],
+            [['fee_type_id'], 'string'],
+            [['fee_id'], 'exist', 'skipOnError' => true, 'targetClass' => Fees::className(), 'targetAttribute' => ['fee_id' => 'id']],
+        ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => 'ID',
+            'fee_id' => 'Fee',
+            'fee_type_id' => 'Fee Type',
+            'amount' => 'Amount',
+            'is_active' => 'Is Active',
+            'created_on' => 'Created On',
+            'created_by' => 'Created By',
+            'modified_on' => 'Modified On',
+            'modified_by' => 'Modified By',
+        ];
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getFee()
+    {
+        return $this->hasOne(Fees::className(), ['id' => 'fee_id']);
+    }
+}

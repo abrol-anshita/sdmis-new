@@ -1,0 +1,104 @@
+<?php
+
+namespace frontend\modules\admin\controllers;
+
+use Yii;
+use common\models\FeeDetail;
+use common\models\search\FeeDetailSearch;
+use yii\web\Controller;
+use yii\web\NotFoundHttpException;
+use yii\filters\VerbFilter;
+use common\models\caching\ModelCache;
+
+/**
+ * FeeDetailController implements the CRUD actions for FeeDetail model.
+ */
+class FeeDetailController extends AdminController
+{
+
+    /**
+     * Lists all FeeDetail models.
+     * @return mixed
+     */
+    public function actionIndex($feeId)
+    {
+        $searchModel = new FeeDetailSearch();
+        $searchModel->fee_id = $feeId;
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        
+        $model = new FeeDetail;
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'feeId' => $feeId,
+            'model' => $model
+        ]);
+    }
+    
+    public function actionSave($feeId = NULL)
+    {
+        if($feeId == NULL) {
+            throw new \yii\web\HttpException("Invalid Fee ID!");
+        }        
+        $model = new FeeDetail;
+        $model->created_by = Yii::$app->user->id;
+        $model->modified_by = Yii::$app->user->id;
+        $model->fee_id = $feeId;
+        
+        if (Yii::$app->request->isPost) {
+            $postParms = Yii::$app->request->post();
+            if ($model->load($postParms) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('Fee Detail saved successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['fee-detail/index', 'feeId' => $feeId]));
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        
+        return $this->render('save', ['model' => $model]);
+    }
+
+    public function actionDelete($id)
+    {
+        $model = FeeDetail::findById($id, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if ($model === NULL) {
+            throw new \yii\web\HttpException("Invalid Fee Detail!");
+        }
+            
+        try {
+            $model->is_deleted = ModelCache::IS_DELETED_YES;
+            $model->modified_by = Yii::$app->user->id;
+            $model->save(TRUE, ['is_deleted', 'modified_by']);
+
+            $this->setSuccessMessage('Fee Detail deleted successfully.');
+            return $this->redirect(\yii\helpers\Url::toRoute(['fee-detail/index']));
+        }
+        catch (\Exception $ex) {
+            throw new \yii\web\HttpException($ex->getMessage());
+        }
+    }
+
+    public function actionStatus($id)
+    {
+        try {
+            $model = FeeDetail::findById($id, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if ($model === NULL) {
+                throw new \yii\web\HttpException("Invalid Fee Detail!");
+            }
+            
+            $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
+            $model->is_active = $status;
+            $model->save(TRUE, ['is_active']);
+
+            return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
+        }
+        catch (\Exception $ex) {
+            throw new \yii\web\HttpException("Invalid request.");
+        }
+    }
+}
