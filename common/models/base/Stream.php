@@ -43,7 +43,7 @@ class Stream extends \yii\db\ActiveRecord
             [['reference_code'], 'string', 'max' => 1],
             [['enrolment_code'], 'string', 'max' => 2],
             [['description'], 'string', 'max' => 255],
-            [['guid', 'code', 'reference_code'], 'unique'],
+            [['guid', 'code', 'reference_code', 'enrolment_code'], 'unique'],
             [['name'], 'unique'],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
