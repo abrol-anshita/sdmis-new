@@ -74,12 +74,12 @@ class FeeDetail extends \yii\db\ActiveRecord
                 ->andWhere('fee_type_id =:feeTypeId',[':feeTypeId' => $this->fee_type_id])
                 ->all();
         foreach ($feeDetails as $key => $value) {
-            if($this->no_of_days > $value->no_of_days){
+            if($this->no_of_days >= $value->no_of_days){
                 if($this->amount <=  $value->amount){
                     $this->addError('amount','Please enter correct amount');
                 }
             }
-            if($this->no_of_days < $value->no_of_days){
+            if($this->no_of_days <= $value->no_of_days){
                 if($this->amount >=  $value->amount){
                     $this->addError('amount','Please enter correct amount');
                 }

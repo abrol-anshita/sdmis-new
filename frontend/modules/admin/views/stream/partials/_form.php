@@ -16,15 +16,6 @@ $form = ActiveForm::begin([
 <div class="row">
     <div class="col-md-6 col-sm-6 col-xs-6">
         <?=
-        $form->field($model, 'name')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Name'
-        ]);
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-6">
-        <?=
         $form->field($model, 'code')->textInput([
             'autofocus' => false,
             'readonly' => !$model->isNewRecord,
@@ -33,18 +24,17 @@ $form = ActiveForm::begin([
         ]);
         ?>
     </div>
-</div>
-<div class="row">
-    <div class="col-md-4 col-sm-4 col-xs-12">
+    <div class="col-md-6 col-sm-6 col-xs-6">
         <?=
-                $form->field($model, 'is_active', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(
-                        ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
-                )->label('Status');
+        $form->field($model, 'name')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Name'
+        ]);
         ?>
     </div>
+</div>
+<div class="row">
     <div class="col-md-4 col-sm-4 col-xs-12">
         <?=
         $form->field($model, 'reference_code')->textInput([
@@ -61,6 +51,16 @@ $form = ActiveForm::begin([
             'class' => 'c9n-ippt',
             'placeholder' => 'Enrolment Code'
         ]);
+        ?>
+    </div>
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+                $form->field($model, 'is_active', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
+                )->label('Status');
         ?>
     </div>
     <div class="col-md-12 col-sm-12 col-xs-12">

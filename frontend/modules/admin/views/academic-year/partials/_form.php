@@ -19,10 +19,11 @@ $form = ActiveForm::begin([
 <div class="row">
     <div class="col-md-12 col-sm-12 col-xs-12">
         <?=
-        $form->field($model, 'name')->textInput([
+        $form->field($model, 'code')->textInput([
             'autofocus' => false,
+            'readonly' => !$model->isNewRecord,
             'class' => 'c9n-ippt',
-            'placeholder' => 'Name'
+            'placeholder' => 'Code'
         ]);
         ?>
     </div>
@@ -30,11 +31,10 @@ $form = ActiveForm::begin([
 <div class="row">
     <div class="col-md-6 col-sm-6 col-xs-6">
         <?=
-        $form->field($model, 'code')->textInput([
+        $form->field($model, 'name')->textInput([
             'autofocus' => false,
-            'readonly' => !$model->isNewRecord,
             'class' => 'c9n-ippt',
-            'placeholder' => 'Code'
+            'placeholder' => 'Name'
         ]);
         ?>
     </div>

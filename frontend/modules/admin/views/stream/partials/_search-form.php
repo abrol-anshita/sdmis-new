@@ -9,15 +9,15 @@ $form = \yii\bootstrap\ActiveForm::begin([
     <ul>
         <li>
             <?=
-                $form->field($model, 'name')->textInput([
-                    'placeholder' => 'Name'
+                $form->field($model, 'code')->textInput([
+                    'placeholder' => 'Code'
                 ])->label(FALSE)
             ?>
         </li>
         <li>
             <?=
-                $form->field($model, 'code')->textInput([
-                    'placeholder' => 'Code'
+                $form->field($model, 'name')->textInput([
+                    'placeholder' => 'Name'
                 ])->label(FALSE)
             ?>
         </li>
