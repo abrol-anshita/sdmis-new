@@ -20,11 +20,11 @@ $form = ActiveForm::begin([
 <div class="row">
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
-            $form->field($model, 'session_code', [
+            $form->field($model, 'academic_year_code', [
                 'template' => "{label}\n{input}\n{hint}\n{error}",
             ])
-            ->dropDownList(common\models\AcademicYear::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Session']
-            )->label('Session');
+            ->dropDownList(common\models\AcademicYear::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+            )->label('Academic Year');
         ?>
     </div>
     <div class="col-md-6 col-sm-6 col-xs-12">

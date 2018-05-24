@@ -10,7 +10,7 @@ use common\models\base\Fees as BaseFees;
  *
  * @property int $id
  * @property string $guid
- * @property int $session_code
+ * @property int $academic_year_code
  * @property int $stream_code
  * @property int $course_code
  * @property int $is_active

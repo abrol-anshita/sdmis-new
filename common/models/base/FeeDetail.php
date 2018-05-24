@@ -46,13 +46,25 @@ class FeeDetail extends \yii\db\ActiveRecord
                 return $model->fee_type_id == 'late_fee';
             }, 'whenClient' => "function (attribute, value) {
                 return $('#feedetail-fee_type_id').val() == 'late_fee';
-                }"],
+                }"
+            ],
             
             ['amount', 'validateAmount', 'when' => function ($model) {
                 return $model->fee_type_id == 'late_fee';
             }, 'whenClient' => "function (attribute, value) {
                 return $('#feedetail-fee_type_id').val() == 'late_fee';
-                }"],
+                }"
+            ],
+            
+            [['fee_type_id', 'fee_id'], 'unique', 
+                'targetAttribute' => ['fee_type_id', 'fee_id'], 
+                'comboNotUnique' => 'You have already entered this fee type',
+                'when' => function($model){
+                    return $model->fee_type_id !== 'late_fee';
+                }, 'whenClient' => "function (attribute, value) {
+                    return $('#feedetail-fee_type_id').val() != 'late_fee';
+                }"
+            ],
         ];
     }
     

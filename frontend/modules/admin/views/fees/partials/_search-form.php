@@ -9,7 +9,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
     <ul>
         <li>
             <?=
-                $form->field($model, 'session_code', [
+                $form->field($model, 'academic_year_code', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(common\models\AcademicYear::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Session']

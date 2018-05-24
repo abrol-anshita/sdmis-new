@@ -18,7 +18,7 @@ class FeesSearch extends Fees
     public function rules()
     {
         return [
-            [['id', 'session_code', 'course_code', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['id', 'academic_year_code', 'course_code', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['guid', 'stream_code', 'is_active', 'is_deleted'], 'safe'],
         ];
     }
@@ -55,7 +55,7 @@ class FeesSearch extends Fees
         // grid filtering conditions
         $query->andFilterWhere([
             'id' => $this->id,
-            'session_code' => $this->session_code,
+            'academic_year_code' => $this->academic_year_code,
             'course_code' => $this->course_code,
             'created_on' => $this->created_on,
             'created_by' => $this->created_by,

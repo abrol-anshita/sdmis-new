@@ -34,7 +34,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                     'class' => 'table'
                                 ],
                                 'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                'layout' => "<div class='table-responsive scrolling noFix $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                                 'dataProvider' => $dataProvider,
                                 //'filterModel' => $searchModel,
                                 'filterSelector' => "input[name='CourseSearch[search]']",
@@ -59,35 +59,35 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                             return (isset($data->subject->name)) ? $data->subject->name : NULL;
                                         }
                                     ],
-                                    [
-                                        'header' => 'Action',
-                                        'class' => 'yii\grid\ActionColumn',
-                                        'template' => '{update} {delete}',
-                                        'buttons' => [
-                                            'update' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['course-group-subject/save', 'id' => $model->id]), [
-                                                    'title' => Yii::t('yii', 'Update'),
-                                                    'class' => 'update'
-                                                ]);
-                                            },
-                                            'delete' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['course-group-subject/delete', 'id' => $model->id]), [
-                                                    'title' => Yii::t('yii', 'Delete'),
-                                                    'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
-                                                    'data-method' => 'post',
-                                                    'data-pjax' => '0',
-                                                    'class' => 'delete',
-                                                ]);
-                                            },
-                                        ],
-                                        'headerOptions' => [
-                                            'width' => '15%',
-                                            'class' => 'scrolling__element head'
-                                        ],
-                                        'contentOptions' => [
-                                            'class' => 'scrolling__element'
-                                        ]
-                                    ],
+//                                    [
+//                                        'header' => 'Action',
+//                                        'class' => 'yii\grid\ActionColumn',
+//                                        'template' => '{update} {delete}',
+//                                        'buttons' => [
+//                                            'update' => function ($url, $model, $key) {
+//                                                return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['course-group-subject/save', 'courseGroupId' => $model->course_group_id, 'subjectCode' => $model->subject_code]), [
+//                                                    'title' => Yii::t('yii', 'Update'),
+//                                                    'class' => 'update'
+//                                                ]);
+//                                            },
+//                                            'delete' => function ($url, $model, $key) {
+//                                                return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['course-group-subject/delete', 'courseGroupId' => $model->course_group_id, 'subjectCode' => $model->subject_code]), [
+//                                                    'title' => Yii::t('yii', 'Delete'),
+//                                                    'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
+//                                                    'data-method' => 'post',
+//                                                    'data-pjax' => '0',
+//                                                    'class' => 'delete',
+//                                                ]);
+//                                            },
+//                                        ],
+//                                        'headerOptions' => [
+//                                            'width' => '15%',
+//                                            'class' => 'scrolling__element head'
+//                                        ],
+//                                        'contentOptions' => [
+//                                            'class' => 'scrolling__element'
+//                                        ]
+//                                    ],
                                 ],
                             ]);
 

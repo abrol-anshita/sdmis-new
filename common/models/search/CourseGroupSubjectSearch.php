@@ -12,9 +12,6 @@ use common\models\CourseGroupSubject;
  */
 class CourseGroupSubjectSearch extends CourseGroupSubject
 {
-    public $course_group_id;
-    public $course_id;
-    public $subject_code;
     
     /**
      * @inheritdoc
@@ -27,12 +24,10 @@ class CourseGroupSubjectSearch extends CourseGroupSubject
     
     public function rules()
     {
-        $baseRules = parent::rules();
-        $myRules = [
-            [['course_group_id', 'course_id', 'subject_code'], 'integer'],
+        return [
+            [['course_group_id', 'subject_code'], 'integer']
         ];
-
-        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
+            
     }
 
     /**
@@ -52,6 +47,10 @@ class CourseGroupSubjectSearch extends CourseGroupSubject
 
         $this->load($params);
         
+        $query->andFilterWhere([
+            'course_group_id' => $this->course_group_id,
+            'subject_code' => $this->subject_code
+        ]);
         $query->orderBy(['course_group_subject.created_on' => SORT_DESC]);
 
         return $dataProvider;

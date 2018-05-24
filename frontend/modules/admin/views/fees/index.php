@@ -47,8 +47,8 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 ],
                                 'columns' => [
                                     [
-                                        'attribute' => 'session_code',
-                                        'label' => 'Session',
+                                        'attribute' => 'academic_year_code',
+                                        'label' => 'Academic Year',
                                         'value' => function ($data) {
                                             return (isset($data->sessionCode->name)) ? $data->sessionCode->name : '';
                                         }

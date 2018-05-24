@@ -19,6 +19,10 @@ use Yii;
  */
 class CourseGroupSubject extends \yii\db\ActiveRecord
 {
+    public static function primaryKey()
+    {
+        return ['course_group_id', 'subject_code'];
+    }
     /**
      * @inheritdoc
      */

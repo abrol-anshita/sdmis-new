@@ -46,7 +46,7 @@ $this->title = 'Course Group Manager';
                                     ],
                                     [
                                         'attribute' => 'parent_id',
-                                        'label' => 'Course Group',
+                                        'label' => 'Parent Course Group ',
                                         'value' => function ($data) {
                                             return (isset($data->parent->name)) ? $data->parent->name : '';
                                         }

@@ -9,7 +9,7 @@ use Yii;
  *
  * @property int $id
  * @property string $guid
- * @property int $session_code
+ * @property int $academic_year_code
  * @property int $stream_code
  * @property int $course_code
  * @property int $is_active
@@ -40,14 +40,14 @@ class Fees extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['guid', 'session_code', 'stream_code', 'course_code'], 'required'],
-            [['session_code', 'course_code', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['guid', 'academic_year_code', 'stream_code', 'course_code'], 'required'],
+            [['academic_year_code', 'course_code', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['guid'], 'string', 'max' => 40],
             [['stream_code', 'is_active', 'is_deleted'], 'integer'],
             [['guid'], 'unique'],
-            [['session_code', 'stream_code', 'course_code'], 'unique', 'targetAttribute' => ['session_code', 'stream_code', 'course_code']],
+            [['academic_year_code', 'stream_code', 'course_code'], 'unique', 'targetAttribute' => ['academic_year_code', 'stream_code', 'course_code'], 'comboNotUnique' => 'The combination of Academic Year Code, Stream Code and Course Code has already been taken.'],
             [['course_code'], 'exist', 'skipOnError' => true, 'targetClass' => Course::className(), 'targetAttribute' => ['course_code' => 'code']],
-            [['session_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['session_code' => 'code']],
+            [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Stream::className(), 'targetAttribute' => ['stream_code' => 'code']],
         ];
     }
@@ -60,7 +60,7 @@ class Fees extends \yii\db\ActiveRecord
         return [
             'id' => 'ID',
             'guid' => 'Guid',
-            'session_code' => 'Session Code',
+            'academic_year_code' => 'Academic Year Code',
             'stream_code' => 'Stream Code',
             'course_code' => 'Course Code',
             'is_active' => 'Is Active',
@@ -93,7 +93,7 @@ class Fees extends \yii\db\ActiveRecord
      */
     public function getSessionCode()
     {
-        return $this->hasOne(AcademicYear::className(), ['code' => 'session_code']);
+        return $this->hasOne(AcademicYear::className(), ['code' => 'academic_year_code']);
     }
 
     /**
