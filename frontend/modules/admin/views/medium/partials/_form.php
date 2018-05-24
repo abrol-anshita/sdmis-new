@@ -16,15 +16,6 @@ $form = ActiveForm::begin([
 <div class="row">
     <div class="col-md-6 col-sm-6 col-xs-6">
         <?=
-        $form->field($model, 'name')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Name'
-        ]);
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-6">
-        <?=
         $form->field($model, 'code')->textInput([
             'autofocus' => false,
             'class' => 'c9n-ippt',
@@ -33,15 +24,24 @@ $form = ActiveForm::begin([
         ]);
         ?>
     </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    <div class="col-md-6 col-sm-6 col-xs-6">
         <?=
                 $form->field($model, 'course_code', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
                 )->label('Course');
+        ?>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+        $form->field($model, 'name')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Name'
+        ]);
         ?>
     </div>
     <div class="col-md-6 col-sm-6 col-xs-12">
@@ -60,7 +60,7 @@ $form = ActiveForm::begin([
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
                 <?= Html::submitButton((!$model->isNewRecord) ? 'Update' : 'Create', ['class' => 'button blue small', 'name' => 'button']) ?>
-                <a href="<?= Url::toRoute(['stream/index']) ?>" class="button grey small">Cancel</a>            
+                <a href="<?= Url::toRoute(['medium/index']) ?>" class="button grey small">Cancel</a>            
             </div>
         </div>
     </div>

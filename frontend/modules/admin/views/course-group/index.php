@@ -42,7 +42,11 @@ $this->title = 'Course Group Manager';
                                 ],
                                 'columns' => [
                                     [
-                                        'attribute' => 'name',
+                                        'attribute' => 'course_code',
+                                        'label' => 'Course',
+                                        'value' => function ($data) {
+                                            return (isset($data->course->name)) ? $data->course->name : '';
+                                        }
                                     ],
                                     [
                                         'attribute' => 'parent_id',
@@ -52,12 +56,10 @@ $this->title = 'Course Group Manager';
                                         }
                                     ],
                                     [
-                                        'attribute' => 'course_code',
-                                        'label' => 'Course',
-                                        'value' => function ($data) {
-                                            return (isset($data->course->name)) ? $data->course->name : '';
-                                        }
+                                        'attribute' => 'name',
                                     ],
+                                    
+                                    
                                     [
                                         'attribute' => 'is_active',
                                         'header' => 'Status',

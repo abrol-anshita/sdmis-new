@@ -9,17 +9,17 @@ $form = \yii\bootstrap\ActiveForm::begin([
     <ul>
         <li>
             <?=
-                $form->field($model, 'name')->textInput([
-                    'placeholder' => 'Name'
-                ])->label(FALSE)
-            ?>
-        </li>
-        <li>
-            <?=
                 $form->field($model, 'code')->textInput([
                     'class' => 'c9n-ippt',
                     'placeholder' => 'Code'
                 ])->label(FALSE);;
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'name')->textInput([
+                    'placeholder' => 'Name'
+                ])->label(FALSE)
             ?>
         </li>
         <li class="action-button">

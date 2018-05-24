@@ -9,13 +9,6 @@ $form = \yii\bootstrap\ActiveForm::begin([
     <ul>
         <li>
             <?=
-                $form->field($model, 'name')->textInput([
-                    'placeholder' => 'Name'
-                ])->label(FALSE)
-            ?>
-        </li>
-        <li>
-            <?=
                 $form->field($model, 'code')->textInput([
                     'placeholder' => 'Code'
                 ])->label(FALSE)
@@ -28,6 +21,13 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 ])
                 ->dropDownList(common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
                 )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'name')->textInput([
+                    'placeholder' => 'Name'
+                ])->label(FALSE)
             ?>
         </li>
         <li class="action-button">

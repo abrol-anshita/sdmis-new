@@ -43,7 +43,7 @@ $form = ActiveForm::begin([
                 'template' => "{label}\n{input}\n{hint}\n{error}",
             ])
             ->dropDownList(common\models\AcademicYear::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
-            )->label('Block');
+            )->label('Academic Year');
         ?>
     </div>
 </div>

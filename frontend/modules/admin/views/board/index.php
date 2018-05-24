@@ -43,10 +43,10 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 ],
                                 'columns' => [
                                     [
-                                        'attribute' => 'name',
+                                        'attribute' => 'code',
                                     ],
                                     [
-                                        'attribute' => 'code',
+                                        'attribute' => 'name',
                                     ],
                                     [
                                         'attribute' => 'is_active',

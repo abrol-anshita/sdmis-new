@@ -12,7 +12,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 $form->field($model, 'academic_year_code', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList(common\models\AcademicYear::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Session']
+                ->dropDownList(common\models\AcademicYear::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
                 )->label(FALSE)
             ?>
         </li>

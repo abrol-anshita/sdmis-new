@@ -20,15 +20,6 @@ $form = ActiveForm::begin([
 <div class="row">
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
-        $form->field($model, 'name')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Name'
-        ]);
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
         $form->field($model, 'code')->textInput([
             'autofocus' => false,
             'readonly' => !$model->isNewRecord,
@@ -36,6 +27,7 @@ $form = ActiveForm::begin([
             'placeholder' => 'Code'
         ]);
         ?>
+        
     </div>
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
@@ -44,6 +36,17 @@ $form = ActiveForm::begin([
             ])
             ->dropDownList(common\models\Stream::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
             )->label('Stream');
+        ?>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+        $form->field($model, 'name')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Name'
+        ]);
         ?>
     </div>
     <div class="col-md-6 col-sm-6 col-xs-12">

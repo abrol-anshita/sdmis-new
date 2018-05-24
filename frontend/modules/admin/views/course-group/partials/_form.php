@@ -16,37 +16,37 @@ $form = ActiveForm::begin([
 <div class="row">
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
-        $form->field($model, 'name')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Name'
-        ]);
+            $form->field($model, 'course_code', [
+                'template' => "{label}\n{input}\n{hint}\n{error}",
+            ])
+            ->dropDownList(common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course',
+                'onchange' => '
+                        $.post( "' . Yii::$app->urlManager->createUrl('admin/course-group/get-subject?code=') . '"+$(this).val(), function( data ) {
+                        $( "select#coursegroup-subject_code" ).html( data );                              
+                        $("#coursegroup-subject_code").trigger("chosen:updated");
+                        });
+                ']
+            )->label('Course');
         ?>
     </div>
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
-                $form->field($model, 'parent_id', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(common\models\CourseGroup::getParentCourseListDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Parent Group']
-                )->label('Parent Group');
+            $form->field($model, 'parent_id', [
+                'template' => "{label}\n{input}\n{hint}\n{error}",
+            ])
+            ->dropDownList(common\models\CourseGroup::getParentCourseListDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Parent Group']
+            )->label('Parent Group');
         ?>
     </div>
 </div>
 <div class="row">
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
-                $form->field($model, 'course_code', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course',
-                    'onchange'=>'
-                            $.post( "'.Yii::$app->urlManager->createUrl('admin/course-group/get-subject?code=').'"+$(this).val(), function( data ) {
-                            $( "select#coursegroup-subject_code" ).html( data );                              
-                            $("#coursegroup-subject_code").trigger("chosen:updated");
-                            });
-                    ']
-                )->label('Course');
+        $form->field($model, 'name')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Name'
+        ]);
         ?>
     </div>
     <div class="col-md-6 col-sm-6 col-xs-12">
@@ -81,7 +81,7 @@ $form = ActiveForm::begin([
         ?>
     </div>
 </div>
-    
+
 <div class="row">
     <div class="col-md-12 col-xs-12">
         <div class="form-group">

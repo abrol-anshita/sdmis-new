@@ -43,9 +43,6 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 ],
                                 'columns' => [
                                     [
-                                        'attribute' => 'name',
-                                    ],
-                                    [
                                         'attribute' => 'code',
                                     ],
                                     [
@@ -54,6 +51,9 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'value' => function ($data) {
                                             return (isset($data->course->name)) ? $data->course->name : '';
                                         }
+                                    ],
+                                    [
+                                        'attribute' => 'name',
                                     ],
                                     [
                                         'attribute' => 'is_active',
