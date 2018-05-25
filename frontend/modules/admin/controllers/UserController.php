@@ -4,6 +4,7 @@ namespace frontend\modules\admin\controllers;
 use Yii;
 use common\models\User;
 use common\models\caching\ModelCache;
+use common\models\Permission;
 /**
  * Description of UserController
  *
@@ -11,6 +12,14 @@ use common\models\caching\ModelCache;
  */
 class UserController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->can(Permission::USER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        return parent::beforeAction($action);
+    }
 
     public function actionIndex()
     {
@@ -24,6 +33,9 @@ class UserController extends AdminController
 
     public function actionCreate()
     {
+        if (!Yii::$app->user->can(Permission::ADD_USER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \frontend\modules\admin\models\UserForm;
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
@@ -37,6 +49,9 @@ class UserController extends AdminController
 
     public function actionEdit($guid)
     {
+        if (!Yii::$app->user->can(Permission::EDIT_USER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $userModel = $this->findByModel($guid);
 
         $model = new \frontend\modules\admin\models\UserForm;
@@ -52,6 +67,9 @@ class UserController extends AdminController
 
     public function actionDelete($guid)
     {
+        if (!Yii::$app->user->can(Permission::DELETE_USER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
 
             $model = $this->findByModel($guid);
@@ -72,6 +90,9 @@ class UserController extends AdminController
 
     public function actionStatus($guid)
     {
+        if (!Yii::$app->user->can(Permission::EDIT_USER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findByModel($guid);
 
         if ($model->id === Yii::$app->user->id) {
@@ -93,6 +114,9 @@ class UserController extends AdminController
     
     public function actionPermission()
     {
+        if (!Yii::$app->user->can(Permission::EDIT_USER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \frontend\modules\admin\models\PermissionForm;
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
