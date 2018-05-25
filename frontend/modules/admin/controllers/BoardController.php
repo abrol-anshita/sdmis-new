@@ -13,6 +13,13 @@ use common\models\caching\ModelCache;
  */
 class BoardController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if(!Yii::$app->user->can(\common\models\Permission::BOARD)) {
+            throw new \components\exceptions\AppException("Forbidden Access.");
+        }
+        return parent::beforeAction($action);
+    }
 
     public function actionIndex()
     {

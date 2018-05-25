@@ -74,12 +74,12 @@ $assignedPermission =yii\helpers\ArrayHelper::getColumn($userPermissions, 'name'
                     </thead>
                     <tbody>
                         <?php foreach ($permissionList as $permission): ?>
-                        <tr>
+                        <tr class="permission__block">
                             <td><span><i class="icon <?= $permission['icon'] ?>"></i> <i class="text"><?= $permission['name'] ?></i></span></td>
-                            <td><input type="checkbox" name="PermissionForm[permission][]" value="<?= $permission['value'] ?>" <?= (yii\helpers\ArrayHelper::isIn($permission['value'], $assignedPermission)) ? 'checked="checked"' : '' ?>/></td>
-                            <td><input type="checkbox" name="PermissionForm[permission][]" value="ADD_<?= $permission['value'] ?>" <?= (yii\helpers\ArrayHelper::isIn('ADD_'.$permission['value'], $assignedPermission)) ? 'checked="checked"' : '' ?>/></td>
-                            <td><input type="checkbox" name="PermissionForm[permission][]" value="EDIT_<?= $permission['value'] ?>" <?= (yii\helpers\ArrayHelper::isIn('EDIT_'.$permission['value'], $assignedPermission)) ? 'checked="checked"' : '' ?>/></td>
-                            <td><input type="checkbox" name="PermissionForm[permission][]" value="DELETE_<?= $permission['value'] ?>" <?= (yii\helpers\ArrayHelper::isIn('DELETE_'.$permission['value'], $assignedPermission)) ? 'checked="checked"' : '' ?>/></td>
+                            <td><input type="checkbox" class="permission view" name="PermissionForm[permission][]" value="<?= $permission['value'] ?>" <?= (yii\helpers\ArrayHelper::isIn($permission['value'], $assignedPermission)) ? 'checked="checked"' : '' ?>/></td>
+                            <td><input type="checkbox" class="permission" name="PermissionForm[permission][]" value="ADD_<?= $permission['value'] ?>" <?= (yii\helpers\ArrayHelper::isIn('ADD_'.$permission['value'], $assignedPermission)) ? 'checked="checked"' : '' ?>/></td>
+                            <td><input type="checkbox" class="permission" name="PermissionForm[permission][]" value="EDIT_<?= $permission['value'] ?>" <?= (yii\helpers\ArrayHelper::isIn('EDIT_'.$permission['value'], $assignedPermission)) ? 'checked="checked"' : '' ?>/></td>
+                            <td><input type="checkbox" class="permission" name="PermissionForm[permission][]" value="DELETE_<?= $permission['value'] ?>" <?= (yii\helpers\ArrayHelper::isIn('DELETE_'.$permission['value'], $assignedPermission)) ? 'checked="checked"' : '' ?>/></td>
                         </tr>
                         <?php endforeach; ?>
                     </tbody>

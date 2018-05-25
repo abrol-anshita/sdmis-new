@@ -18,6 +18,8 @@ class m180521_124943_alter_fees_tbl extends Migration
             CHANGE `modified_on` `modified_on` INT(11) NULL,
             CHANGE `modified_by` `modified_by` INT(11) NULL;
             ")->execute();
+        
+        $this->db->createCommand("DROP TABLE `regional`; ")->execute();
     }
 
     /**

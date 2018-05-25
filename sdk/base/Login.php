@@ -4,9 +4,9 @@
  *
  * @author Pawan
  */
-trait Login
+Class Login
 {
-    public function actionLogin()
+    public function authentation()
     {
         $model = new \frontend\modules\admin\models\LoginForm;
         if (Yii::$app->request->isPost) {
@@ -19,6 +19,11 @@ trait Login
         }
 
         return components\Helper::outputJsonResponse(['success' => 0, 'errors' => ['Oops! invalid authentication.']]);
+    }
+
+    public function forgetPassword()
+    {
+        
     }
 
 }
