@@ -5,6 +5,7 @@ namespace frontend\modules\admin\controllers;
 use Yii;
 use common\models\Stream;
 use common\models\caching\ModelCache;
+use common\models\Permission;
 
 /**
  * Description of StreamController
@@ -13,7 +14,15 @@ use common\models\caching\ModelCache;
  */
 class StreamController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->can(Permission::STREAM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
 
+        return parent::beforeAction($action);
+    }
+    
     public function actionIndex()
     {
         $searchModel = new \common\models\search\StreamSearch();
@@ -27,6 +36,9 @@ class StreamController extends AdminController
 
     public function actionSave($guid = NULL)
     {
+        if (!Yii::$app->user->can(Permission::ADD_STREAM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if($guid !== NULL) {
             $model = Stream::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -62,6 +74,9 @@ class StreamController extends AdminController
 
     public function actionDelete($guid)
     {
+        if (!Yii::$app->user->can(Permission::DELETE_STREAM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = Stream::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -85,6 +100,9 @@ class StreamController extends AdminController
 
     public function actionStatus($guid)
     {
+        if (!Yii::$app->user->can(Permission::EDIT_STREAM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = Stream::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT

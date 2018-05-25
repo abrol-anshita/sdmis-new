@@ -9,12 +9,20 @@ use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 use common\models\caching\ModelCache;
+use common\models\Permission;
 
 /**
  * FeesController implements the CRUD actions for Fees model.
  */
 class FeesController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->can(Permission::FEES)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return parent::beforeAction($action);
+    }
 
     /**
      * Lists all Fees models.
@@ -33,6 +41,9 @@ class FeesController extends AdminController
     
     public function actionSave($guid = NULL)
     {
+        if (!Yii::$app->user->can(Permission::ADD_FEES)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if($guid !== NULL) {
             $model = Fees::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -63,6 +74,9 @@ class FeesController extends AdminController
 
     public function actionDelete($guid)
     {
+        if (!Yii::$app->user->can(Permission::DELETE_FEES)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = Fees::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -86,6 +100,9 @@ class FeesController extends AdminController
 
     public function actionStatus($guid)
     {
+        if (!Yii::$app->user->can(Permission::EDIT_FEES)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = Fees::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT

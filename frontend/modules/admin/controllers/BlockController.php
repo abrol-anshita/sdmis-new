@@ -9,25 +9,20 @@ use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 use common\models\caching\ModelCache;
+use common\models\Permission;
 
 /**
  * BlockController implements the CRUD actions for Block model.
  */
 class BlockController extends AdminController
 {
-    /**
-     * @inheritdoc
-     */
-    public function behaviors()
+    public function beforeAction($action)
     {
-        return [
-            'verbs' => [
-                'class' => VerbFilter::className(),
-                'actions' => [
-                    'delete' => ['POST'],
-                ],
-            ],
-        ];
+        if (!Yii::$app->user->can(Permission::BLOCK)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        return parent::beforeAction($action);
     }
 
     /**
@@ -47,6 +42,9 @@ class BlockController extends AdminController
     
     public function actionSave($guid = NULL)
     {
+        if (!Yii::$app->user->can(Permission::ADD_BLOCK)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if($guid !== NULL) {
             $model = Block::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -81,6 +79,9 @@ class BlockController extends AdminController
 
     public function actionDelete($guid)
     {
+        if (!Yii::$app->user->can(Permission::DELETE_BLOCK)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = Block::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -104,6 +105,9 @@ class BlockController extends AdminController
 
     public function actionStatus($guid)
     {
+        if (!Yii::$app->user->can(Permission::EDIT_BLOCK)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = Block::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT

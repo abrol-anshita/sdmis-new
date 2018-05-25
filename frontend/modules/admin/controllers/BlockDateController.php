@@ -5,6 +5,7 @@ namespace frontend\modules\admin\controllers;
 use Yii;
 use common\models\BlockDate;
 use common\models\caching\ModelCache;
+use common\models\Permission;
 
 /**
  * Description of BlockDateController
@@ -15,7 +16,9 @@ class BlockDateController extends AdminController
 {
     public function beforeAction($action)
     {
-
+        if (!Yii::$app->user->can(Permission::BLOCK_DATE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         return parent::beforeAction($action);
     }
 
@@ -32,6 +35,9 @@ class BlockDateController extends AdminController
 
     public function actionSave($streamCode = NULL, $blockCode = NULL, $academicYearCode = NULL)
     {
+        if (!Yii::$app->user->can(Permission::ADD_BLOCK_DATE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if($streamCode !== NULL && $blockCode !== NULL && $academicYearCode !== NULL) {
             $model = BlockDate::findByKeys([
                 'streamCode' => $streamCode,
@@ -65,6 +71,9 @@ class BlockDateController extends AdminController
 
     public function actionDelete($streamCode = NULL, $blockCode = NULL, $academicYearCode = NULL)
     {
+        if (!Yii::$app->user->can(Permission::DELETE_BLOCK_DATE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = BlockDate::findByKeys([
                 'streamCode' => $streamCode,
                 'blockCode' => $blockCode,
@@ -91,6 +100,9 @@ class BlockDateController extends AdminController
 
     public function actionStatus($streamCode = NULL, $blockCode = NULL, $academicYearCode = NULL)
     {
+        if (!Yii::$app->user->can(Permission::EDIT_BLOCK_DATE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = BlockDate::findByKeys([
                 'streamCode' => $streamCode,

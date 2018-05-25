@@ -5,6 +5,7 @@ namespace frontend\modules\admin\controllers;
 use Yii;
 use common\models\Medium;
 use common\models\caching\ModelCache;
+use common\models\Permission;
 
 /**
  * Description of MediumController
@@ -13,6 +14,13 @@ use common\models\caching\ModelCache;
  */
 class MediumController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->can(Permission::MEDIUM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return parent::beforeAction($action);
+    }
 
     public function actionIndex()
     {
@@ -27,6 +35,9 @@ class MediumController extends AdminController
 
     public function actionSave($guid = NULL)
     {
+        if (!Yii::$app->user->can(Permission::ADD_MEDIUM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if($guid !== NULL) {
             $model = Medium::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -61,6 +72,9 @@ class MediumController extends AdminController
 
     public function actionDelete($guid)
     {
+        if (!Yii::$app->user->can(Permission::DELETE_MEDIUM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = Medium::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -84,6 +98,9 @@ class MediumController extends AdminController
 
     public function actionStatus($guid)
     {
+        if (!Yii::$app->user->can(Permission::EDIT_MEDIUM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = Medium::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT

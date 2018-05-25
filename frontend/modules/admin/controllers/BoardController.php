@@ -34,6 +34,9 @@ class BoardController extends AdminController
 
     public function actionSave($guid = NULL)
     {
+        if(!Yii::$app->user->can(\common\models\Permission::ADD_BOARD)) {
+            throw new \components\exceptions\AppException("Forbidden Access.");
+        }
         if($guid !== NULL) {
             $model = Board::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -68,6 +71,9 @@ class BoardController extends AdminController
 
     public function actionDelete($guid)
     {
+        if(!Yii::$app->user->can(\common\models\Permission::DELETE_BOARD)) {
+            throw new \components\exceptions\AppException("Forbidden Access.");
+        }
         $model = Board::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -91,6 +97,9 @@ class BoardController extends AdminController
 
     public function actionStatus($guid)
     {
+        if(!Yii::$app->user->can(\common\models\Permission::EDIT_BOARD)) {
+            throw new \components\exceptions\AppException("Forbidden Access.");
+        }
         try {
             $model = Board::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT

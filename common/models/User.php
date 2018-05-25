@@ -371,10 +371,7 @@ class User extends BaseUser implements IdentityInterface
                 $this->setAttribute('status', (int)$attributes['status']);
             }
             
-            if(isset($attributes['role_id'])) {
-                $this->setAttribute('role_id', (int)$attributes['role_id']);
-            }
-            
+
             if(isset($attributes['password']) && !empty($attributes['password'])) {
                 $this->setPassword($attributes['password']);
             }

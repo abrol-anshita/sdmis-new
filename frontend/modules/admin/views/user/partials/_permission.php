@@ -13,8 +13,8 @@ $permissionList = [
     ],
     [
         'icon' => 'fa fa-exchange',
-        'name' => 'Course Subjects',
-        'value' => 'COURSE_SUBJECT'
+        'name' => 'Course Group Subjects',
+        'value' => 'COURSE_GROUP_SUBJECT'
     ],
     [
         'icon' => 'fa fa-clipboard',
@@ -32,6 +32,16 @@ $permissionList = [
         'value' => 'MEDIUM'
     ],
     [
+        'icon' => 'fa fa-money',
+        'name' => 'Fees',
+        'value' => 'FEES'
+    ],
+    [
+        'icon' => 'fa fa-money',
+        'name' => 'Fee Details',
+        'value' => 'FEE_DETAIL'
+    ],
+    [
         'icon' => 'fa fa-window-restore',
         'name' => 'Boards',
         'value' => 'BOARD'
@@ -47,9 +57,19 @@ $permissionList = [
         'value' => 'BLOCK'
     ],
     [
+        'icon' => 'fa fa-envelope-open-o',
+        'name' => 'Block Dates',
+        'value' => 'BLOCK_DATE'
+    ],
+    [
         'icon' => 'fa fa-cogs',
         'name' => 'Permissions',
         'value' => 'PERMISSION'
+    ],
+    [
+        'icon' => 'fa fa-cogs',
+        'name' => 'Academic Year',
+        'value' => 'ACADEMIC_YEAR'
     ],
 ];
 $userPermissions = Yii::$app->authManager->getPermissionsByUser($model->id);

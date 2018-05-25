@@ -9,12 +9,20 @@ use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 use common\models\caching\ModelCache;
+use common\models\Permission;
 
 /**
  * FeeDetailController implements the CRUD actions for FeeDetail model.
  */
 class FeeDetailController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->can(Permission::FEE_DETAIL)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return parent::beforeAction($action);
+    }
 
     /**
      * Lists all FeeDetail models.
@@ -37,6 +45,9 @@ class FeeDetailController extends AdminController
     
     public function actionSave($feeId = NULL)
     {
+        if (!Yii::$app->user->can(Permission::ADD_FEE_DETAIL)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if($feeId == NULL) {
             throw new \yii\web\HttpException("Invalid Fee ID!");
         }        
@@ -58,6 +69,9 @@ class FeeDetailController extends AdminController
     
     public function actionUpdate($id = NULL)
     {
+        if (!Yii::$app->user->can(Permission::EDIT_FEE_DETAIL)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if($id == NULL) {
             throw new \yii\web\HttpException("Invalid ID!");
         }
@@ -86,6 +100,9 @@ class FeeDetailController extends AdminController
 
     public function actionDelete($id)
     {
+        if (!Yii::$app->user->can(Permission::DELETE_FEE_DETAIL)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = FeeDetail::findById($id, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -109,6 +126,9 @@ class FeeDetailController extends AdminController
 
     public function actionStatus($id)
     {
+        if (!Yii::$app->user->can(Permission::EDIT_FEE_DETAIL)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = FeeDetail::findById($id, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT

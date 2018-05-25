@@ -5,6 +5,7 @@ namespace frontend\modules\admin\controllers;
 use Yii;
 use common\models\Subject;
 use common\models\caching\ModelCache;
+use common\models\Permission;
 
 /**
  * Description of SubjectController
@@ -13,6 +14,13 @@ use common\models\caching\ModelCache;
  */
 class SubjectController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->can(Permission::SUBJECT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return parent::beforeAction($action);
+    }
 
     public function actionIndex()
     {
@@ -27,6 +35,9 @@ class SubjectController extends AdminController
 
     public function actionSave($guid = NULL)
     {
+        if (!Yii::$app->user->can(Permission::ADD_SUBJECT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if($guid !== NULL) {
             $model = Subject::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -61,6 +72,9 @@ class SubjectController extends AdminController
 
     public function actionDelete($guid)
     {
+        if (!Yii::$app->user->can(Permission::DELETE_SUBJECT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = Subject::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -84,6 +98,9 @@ class SubjectController extends AdminController
     
     public function actionStatus($guid)
     {
+        if (!Yii::$app->user->can(Permission::EDIT_SUBJECT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = Subject::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT

@@ -5,6 +5,7 @@ namespace frontend\modules\admin\controllers;
 use Yii;
 use common\models\CourseGroupSubject;
 use common\models\caching\ModelCache;
+use common\models\Permission;
 
 /**
  * Description of CourseGroupSubjectController
@@ -13,6 +14,14 @@ use common\models\caching\ModelCache;
  */
 class CourseGroupSubjectController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->can(Permission::COURSE_GROUP_SUBJECT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return parent::beforeAction($action);
+    }
+    
     public function actionIndex()
     {
         $searchModel = new \common\models\search\CourseGroupSubjectSearch;
@@ -26,6 +35,9 @@ class CourseGroupSubjectController extends AdminController
 
     public function actionSave($id = NULL)
     {
+        if (!Yii::$app->user->can(Permission::ADD_COURSE_GROUP_SUBJECT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if($id !== NULL) {
             $model = CourseGroupSubject::findById($id, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -52,6 +64,9 @@ class CourseGroupSubjectController extends AdminController
 
     public function actionDelete($id)
     {
+        if (!Yii::$app->user->can(Permission::DELETE_COURSE_GROUP_SUBJECT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = CourseGroupSubject::findById($id, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
