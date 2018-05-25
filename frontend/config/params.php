@@ -6,17 +6,29 @@ return [
     'bodyClass' => '',
     'brand' => 'National Institute of Open Schooling',
     'adminSidebar' => [
-        'home' => [
+        'dashboard' => [
             'icon' => 'fa fa-angle-double-right',
             'url' => '/admin/home/index',
-            'name' => 'Home'
+            'name' => 'Dashboard'
         ],
-        'academic_year' => [
+        'user' => [
             'icon' => 'fa fa-angle-double-right',
-            'url' => '/admin/academic-year',
-            'name' => 'Academic Year'
+            'url' => '/admin/user',
+            'name' => 'Users',
+            'children' => [
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => '/admin/role',
+                    'name' => 'Role',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => '/admin/role',
+                    'name' => 'User Groups'
+                ]
+            ]
         ],
-         'location' => [
+        'location' => [
             'icon' => 'fa fa-angle-double-right',
             'url' => 'javascript:void()',
             'name' => 'Location',
@@ -39,83 +51,82 @@ return [
          
             ]
         ],
-        'board' => [
+        'master' => [
             'icon' => 'fa fa-angle-double-right',
-            'url' => '/admin/board',
-            'name' => 'Board'
-        ],
-        'stream' => [
-            'icon' => 'fa fa-angle-double-right',
-            'url' => '/admin/stream',
-            'name' => 'Stream'
-        ],
-        'block' => [
-            'icon' => 'fa fa-angle-double-right',
-            'url' => '/admin/block',
-            'name' => 'Block'
-        ],
-        'block-date' => [
-            'icon' => 'fa fa-angle-double-right',
-            'url' => '/admin/block-date',
-            'name' => 'Block Date'
-        ],
-        'medium' => [
-            'icon' => 'fa fa-angle-double-right',
-            'url' => '/admin/medium',
-            'name' => 'Medium'
-        ],
-        'subject' => [
-            'icon' => 'fa fa-angle-double-right',
-            'url' => '/admin/subject',
-            'name' => 'Subject'
-        ],
-        'course' => [
-            'icon' => 'fa fa-angle-double-right',
-            'url' => '/admin/course',
-            'name' => 'Course'
-        ],
-        'course_group' => [
-            'icon' => 'fa fa-angle-double-right',
-            'url' => '/admin/course-group',
-            'name' => 'Course Group'
-        ],
-        'course_group_subject' => [
-            'icon' => 'fa fa-angle-double-right',
-            'url' => '/admin/course-group-subject',
-            'name' => 'Course Group Subject'
-        ],
-        'course' => [
-            'icon' => 'fa fa-angle-double-right',
-            'url' => '/admin/course',
-            'name' => 'Course'
-        ],
-        'fees' => [
-            'icon' => 'fa fa-angle-double-right',
-            'url' => '/admin/fees',
-            'name' => 'Fees'
-        ],
-        'user' => [
-            'icon' => 'fa fa-angle-double-right',
-            'url' => '/admin/user',
-            'name' => 'Users',
+            'url' => 'javascript:void()',
+            'name' => 'Masters',
             'children' => [
                 [
                     'icon' => 'fa fa-angle-double-right',
-                    'url' => '/admin/role',
-                    'name' => 'Role',
-                ]
+                    'url' => '/admin/course',
+                    'name' => 'Course'
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => '/admin/subject',
+                    'name' => 'Subject'
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => '/admin/course-group',
+                    'name' => 'Course Group'
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => '/admin/course-group-subject',
+                    'name' => 'Course Group Subject'
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => '/admin/board',
+                    'name' => 'Board'
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => '/admin/medium',
+                    'name' => 'Medium'
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => '/admin/fees',
+                    'name' => 'Fees'
+                ],
+                
             ]
         ],
-        'role' => [
+        'setup' => [
             'icon' => 'fa fa-angle-double-right',
-            'url' => '/admin/role',
-            'name' => 'User Groups'
+            'url' => 'javascript:void()',
+            'name' => 'Setup',
+            'children' => [
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => '/admin/academic-year',
+                    'name' => 'Academic Year'
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => '/admin/stream',
+                    'name' => 'Stream'
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => '/admin/block',
+                    'name' => 'Block'
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => '/admin/block-date',
+                    'name' => 'Block Date'
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => '/admin/list-type',
+                    'name' => 'List Type'
+                ],
+            ]
         ],
-        'list-type' => [
-            'icon' => 'fa fa-angle-double-right',
-            'url' => '/admin/list-type',
-            'name' => 'List Type'
-        ],
+        
 //        'permission' => [
 //            'icon' => 'fa fa-angle-double-right',
 //            'url' => '/admin/permission',
