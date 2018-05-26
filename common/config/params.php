@@ -1,22 +1,42 @@
 <?php
-$domain =  (isset($_SERVER) && isset($_SERVER['HTTP_HOST']))  ? $_SERVER['HTTP_HOST'] : '';
+
+$domain = (isset($_SERVER) && isset($_SERVER['HTTP_HOST'])) ? $_SERVER['HTTP_HOST'] : '';
 return [
     'adminEmail' => ' cm@nios.ac.in',
     'supportEmail' => 'support@example.com',
     'user.passwordResetTokenExpire' => 3600,
     'applicationEnv' => isset($_SERVER['APPLICATION_ENV']) ? $_SERVER['APPLICATION_ENV'] : 'PROD',
-    
     //Upload Settings
     'upload.dir' => dirname(__FILE__) . '/../../frontend/web/uploads',
     'upload.dir.tempFolderName' => 'temp',
     'upload.baseHttpPath' => 'http://' . $domain . '/uploads',
     'upload.baseHttpPath.relative' => '/uploads',
     'upload.deletelocalfile.afterUploadToS3' => true,
-    'upload.uploadToS3' => FALSE, 
+    'upload.uploadToS3' => FALSE,
     'paginationLimit' => 50,
-    
     'amazons3.key' => 'AKIAJZL7HJBJ7AD24HYDDQ',
     'amazons3.secret' => 'qG8MUZt9g3qbjNM0w0DDF5Jbc1gTQXeuryCHIqD5a2',
     'amazons3.bucket' => 'redox-uat',
-    'amazons3.region' => 'ap-south-1',   
+    'amazons3.region' => 'ap-south-1',
+    'payu' => [
+        'dev' => [
+            'url' => 'https://test.payu.in',
+            'merchantID' => 4991634,
+            'merchantKey' => 'gtKFFx',
+            'merchantSalt' => 'eCwWELxi'
+        ],
+        'prod' => [
+            'url' => 'https://secure.payu.in',
+            'merchantID' => 4991634,
+            'merchantKey' => 'ypR6oB',
+            'merchantSalt' => 'DcxYFfWe'
+        ]
+    ],
+    'icici' => [
+        'dev' => [
+        ],
+        'prod' => [
+        ]
+    ],
+    'enabled.payment.gateway' => 'dev',
 ];
