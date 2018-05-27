@@ -1,0 +1,126 @@
+/* form section
+================================ */
+
+.is__form { 
+    &__label {
+        @include margin-bottom(8);
+        &--info {
+            display: none;
+        }
+        &__required {
+            .is__form__label--title {
+                &:after {
+                    content: '*';
+                    @include margin-left(5);
+                    color: $error;
+                    
+                }
+            }
+        }
+        &__with-info {
+            @include flexbox();
+            @include justify-content(space-between);
+            @include align-items(flex-end);
+            .is__form__label {
+                &--title {
+                    width: calc(#{$viewportSize} - 20px);
+                }
+                &--info {
+                    color: $blue2;
+                    display: block;
+                }
+                &--iconMulti {
+                    @include flexbox();
+                    .is__form__label {
+                        &--view {
+                            color: $green2;
+                        }
+                        &--info {
+                            @include margin-left(12);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    &__field {
+        @include border-radius(0);
+        @include font-size(14);
+        color: $zblack;
+        &:focus {
+            border-color: $blue2;
+            color: $zblack;
+        }
+        &--smaller {
+            @include font-size(13); 
+            height: 32px;
+        }
+        + .aditional-text {
+            @include font-size(12);
+            color: $black;
+        }
+    }
+    .form-group {
+        .help-block {
+            display: none;
+        }
+        textarea {
+            height: 80px;
+            resize: none;
+        }
+        &.has-error {
+            .is__form__label {
+                &--title, &--info{
+                    color: $error;
+                }
+            }
+            .is__form__field {
+                border-color: $error;
+            }
+            .help-block {
+                @include font-size(13);
+                color: $error;
+                display: block;
+                @include margin-top(8); 
+            }
+            .aditional-text + .help-block {
+                @include margin-top(4);
+            }
+        }
+        .custom-upload {
+            border: 1px solid $border;
+            border-right: none;
+            height: 34px;
+            position: relative;
+            @include border-radius(0 4px 4px 0);
+            @include flexbox();
+            @include align-items(center);
+            &--title {
+                display: inline-block;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                word-wrap: normal;
+                overflow: hidden;
+                width: calc(#{$viewportSize} - 87px);
+                @include padding(0 12);
+            }
+            &--button {
+                background: $blue none repeat scroll 0 0;
+                border: none;
+                outline: none;
+                color: $white;
+                position: absolute;
+                right: 0;
+                height: $viewportSize;
+                @include border-radius(0 4px 4px 0);
+                @include font-size(14);
+                cursor: pointer;
+                top: 0;
+                i {
+                    @include margin-right(8);
+                }
+            }
+        }
+    }
+    
+}

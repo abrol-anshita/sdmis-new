@@ -7,34 +7,34 @@ return [
     'brand' => 'National Institute of Open Schooling',
     'adminSidebar' => [
         'dashboard' => [
-            'icon' => 'fa fa-angle-double-right',
+            'icon' => 'fa fa-tachometer',
             'url' => '/admin/home/index',
             'name' => 'Dashboard'
         ],
         'user' => [
-            'icon' => 'fa fa-angle-double-right',
-            'url' => '/admin/user',
+            'icon' => 'fa fa-users',
+            'url' => '',
             'name' => 'Users',
             'children' => [
                 [
-                    'icon' => 'fa fa-angle-double-right',
-                    'url' => '/admin/role',
-                    'name' => 'Role',
+                    'icon' => 'fa fa-recycle',
+                    'url' => '/admin/user/index',
+                    'name' => 'Summary',
                 ],
                 [
-                    'icon' => 'fa fa-angle-double-right',
+                    'icon' => 'fa fa fa-key',
                     'url' => '/admin/role',
                     'name' => 'User Groups'
                 ]
             ]
         ],
         'location' => [
-            'icon' => 'fa fa-angle-double-right',
+            'icon' => 'fa fa-location-arrow',
             'url' => 'javascript:void()',
             'name' => 'Location',
             'children' => [
                 [
-                    'icon' => 'fa fa-angle-double-right',
+                    'icon' => 'fa fa-map',
                     'url' => '/admin/location/country',
                     'name' => 'Country',
                 ],
@@ -52,7 +52,7 @@ return [
             ]
         ],
         'master' => [
-            'icon' => 'fa fa-angle-double-right',
+            'icon' => 'fa fa-server',
             'url' => 'javascript:void()',
             'name' => 'Masters',
             'children' => [
@@ -95,7 +95,7 @@ return [
             ]
         ],
         'setup' => [
-            'icon' => 'fa fa-angle-double-right',
+            'icon' => 'fa fa-cogs',
             'url' => 'javascript:void()',
             'name' => 'Setup',
             'children' => [

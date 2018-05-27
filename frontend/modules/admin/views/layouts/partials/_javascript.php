@@ -22,6 +22,8 @@
 <!--    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/jquery-cropper/dist/cropper.js"></script> Cropper.js is required 
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/jquery-cropper/dist/jquery-cropper.js"></script>-->
  
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/js/app.js"></script>
+    
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/common/status.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/common/app.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/common/yii.js"></script>
@@ -31,17 +33,10 @@
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/common/yii.activeForm.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/common/flash-message.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/common/uploadfile.js"></script>
-    
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/js/app.js"></script>
-    
-
-    <!------------------------location js---------->
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/location/location.js"></script>
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/academic-year/academic-year.js"></script>
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/block-date/block-date.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/location/location.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/academic-year/academic-year.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/block-date/block-date.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/user/user.js"></script>
-    
-     
 <?php endif; ?>
     
 <script type="text/javascript">

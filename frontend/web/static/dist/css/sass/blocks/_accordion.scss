@@ -1,0 +1,64 @@
+/* Accordian section
+================================ */
+.is__accordion {
+    &__header {
+        background: $blue none repeat scroll 0 0;
+        @include border-radius(0 !important);
+        @include padding(0);
+        h5 {
+            @extend .font-bold;
+            .btn-link {
+                color: $white;
+                @include font-size(18);
+                width: $viewportSize;
+                @include padding(12 15);
+                text-align: left;
+                @include flexbox();
+                @include justify-content(flex-start);
+                @include align-items(center);
+                cursor: pointer;
+                position: relative;
+                &:hover, &:focus {
+                    text-decoration: none;
+                }
+                &:after {
+                    content: '\f107';
+                    position: absolute;
+                    right: 15px;
+                    top: 50%;
+                    @include translate(0,-50%);
+                    font-family: $iconfont;
+                    @include font-size(26);
+                    font-weight: $weightLight;
+                }
+                &.collapsed {
+                    &:after {
+                        content: '\f106';
+                    }
+                }
+            }
+        }
+        &--icon {
+            @include margin-right(8);
+            @include font-size(22);
+        }
+    }
+    &__paging {
+        border: 1px solid rgba($zblack,0.125);
+        border-top: none;
+        @include flexbox();
+        @include justify-content(space-between);
+        @include align-items(center);
+        @include padding(10 20);
+        &--prev, &--next {
+            color: $grey2;
+            cursor: pointer;
+            &:hover, &:focus,&.active {
+                color: $blue;
+            }
+        }
+    }
+    .card {
+        @include border-radius(0);
+    }   
+}

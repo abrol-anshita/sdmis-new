@@ -1,0 +1,47 @@
+/* Page Header section
+================================ */
+.goog-te-menu2 { 
+    width: $viewportSize !important;
+    min-width: 130px !important;
+    max-width: 130px !important;
+}
+.header {
+    &__topbar {
+         @include linear-gradient($blue, $blue2);
+         &__lang {
+             &--selectLang {
+                 #google_translate_element {
+                     .goog-te-gadget-simple {
+                         height: 40px;
+                         border: 2px solid $blue !important;
+                         @include border-radius(2px);
+                         @include flexbox();
+                         @include align-items(center);
+                         max-width: 140px;
+                         img {
+                             display: none !important;
+                         }
+                         > span {
+                             width: $viewportSize !important;
+                         }
+                         .goog-te-menu-value {
+                             width: $viewportSize;
+                             @include flexbox();
+                             @include justify-content(space-between);
+                             margin: 0px;
+                             @include padding(0 5);
+                             img + span {
+                                 display: none;
+                             }
+                             span {
+                                 &:last-child {
+                                     display: inline-block !important;
+                                 }
+                             }
+                         }
+                     }
+                 }
+             }
+         }
+    }
+}

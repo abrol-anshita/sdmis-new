@@ -69,12 +69,7 @@ class ModelCache
             $modelAQ->asArray();
         }
 
-        if (isset($params['returnAll']) && $params['returnAll']) {
-            $returnAllOrOne = self::RETURN_ALL;
-        }
-        else {
-            $returnAllOrOne = (isset($params['resultCount']) && $params['resultCount'] == self::RETURN_ALL) ? self::RETURN_ALL : self::RETURN_ONE;
-        }
+        $returnAllOrOne = (isset($params['resultCount']) && $params['resultCount'] == self::RETURN_ALL) ? self::RETURN_ALL : self::RETURN_ONE;
 
         if (isset($params['existOnly']) && $params['existOnly']) {
             $returnAllOrOne = 'exists';

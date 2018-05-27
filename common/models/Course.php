@@ -73,7 +73,7 @@ class Course extends BaseCourse
         $courses = self::findByParams([
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
             'status' => caching\ModelCache::IS_ACTIVE_YES,
-            'returnAll' => TRUE
+            'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
         
         $course = [];
@@ -84,7 +84,7 @@ class Course extends BaseCourse
         return $course;
     }
     
-     public static function getCoursesList($params = [])
+    public static function getCoursesList($params = [])
     {
         return self::findByParams($params);
     }

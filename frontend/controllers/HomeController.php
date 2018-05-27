@@ -7,10 +7,10 @@ namespace frontend\controllers;
  *
  * @author Pawan Kumar
  */
-class HomeController extends \yii\web\Controller
+class HomeController extends AppController
 {
     public function actionIndex()
     {
-        echo 'Frontend Module'; die;
+        return $this->render('index');
     }
 }

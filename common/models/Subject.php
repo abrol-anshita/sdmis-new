@@ -12,7 +12,6 @@ use common\models\base\Subject as BaseSubject;
  */
 class Subject extends BaseSubject
 {
-
     /**
      * @inheritdoc
      */
@@ -77,7 +76,7 @@ class Subject extends BaseSubject
         $subjects = self::findByParams([
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
             'status' => caching\ModelCache::IS_ACTIVE_YES,
-            'returnAll' => TRUE
+            'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
         
         $subjectArr = [];
