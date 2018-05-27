@@ -24,6 +24,12 @@ class Transaction extends BaseTransaction
     const TYPE_STATUS_FOR_CREATED = 'CREATED';
     const MODULE_FEE = 'FEE';
     const MODULE_REGISTRATION = 'REGISTRATION';
+    const RECORD_IS_PROCESSED = 1;
+    const RECORD_IS_NOT_PROCESS = 0;
+    const RECORD_IS_READY_TO_PROCESS = 2;
+    const RECORD_IS_PROCESSED_FAILED = -1;
+
+    public $error;
 
     /**
      * @inheritdoc
@@ -100,6 +106,107 @@ class Transaction extends BaseTransaction
             return FALSE;
         }
         return $model->id;
+    }
+
+    public function createImportJob($limit = 500)
+    {
+        try {
+            $params = [
+                'selectCols' => 'id',
+                'isProcessed' => self::RECORD_IS_NOT_PROCESS,
+                'status' => self::TYPE_STATUS_FOR_CREATED,
+                'limit' => $limit
+            ];
+
+            $transactionModel = self::findByParams($params);
+            if ($transactionModel == NULL) {
+                return FALSE;
+            }
+
+            $transactionData = \yii\helpers\ArrayHelper::getColumn($transactionModel, 'id');
+
+            //Create a Job
+            $jobData = [
+                'transactionIds' => $transactionData
+            ];
+
+            $jobId = \common\models\BeanstalkJob::createSyncTransactionJob($jobData);
+            $updateArrs = [
+                'is_processed' => self::RECORD_IS_READY_TO_PROCESS,
+                'beanstalk_job_id' => $jobId,
+            ];
+
+            Transaction::updateAll($updateArrs);
+        }
+        catch (\Exception $ex) {
+            return FALSE;
+        }
+        return TRUE;
+    }
+
+    public function saveFailedMessage($ids, $message)
+    {
+        $condition = (is_array($ids)) ? "id IN (" . implode(',', $ids) . ")" : "id = $ids";
+        self::updateAll(['is_processed' => self::RECORD_IS_PROCESSED_FAILED, 'failed_msg' => $message], $condition);
+    }
+
+    public function retreiveTransactionDetails($transactionList)
+    {
+        if (empty($transactionList)) {
+            return FALSE;
+        }
+        
+        // intialize component for payu model
+         Yii::$app->set('payu', [
+            'class' => 'components\PayuMoney',
+            'environment' => $integrationModel['field1'],
+            'merchantKey' => $integrationModel['field2'],
+            'merchantSalt' => $integrationModel['field3'],
+        ]);
+
+        foreach ($transactionList as $transactionId) {
+            try {
+
+                $params = [
+                    'resultFormat' => 'array'
+                ];
+                $transactionModel = self::findById($transactionId, $params);
+                if ($transactionModel === NULL) {
+                    throw new \components\exceptions\AppException("Transaction Id not found.");
+                }
+
+                $status = self::TYPE_STATUS_FAILED;
+                $isProcessed = self::RECORD_IS_PROCESSED_FAILED;
+
+                if ($transactionModel['type'] === self::TYPE_PAYU) {
+
+
+                    \Yii::$app->payu->retrievesOrder($transactionModel['transaction_id']);
+                    if (\Yii::$app->response == '') { // success
+                        $status = self::TYPE_STATUS_PAID;
+                        $isProcessed = self::RECORD_IS_PROCESSED;
+
+                        $response = ''; // response from payu
+                    }
+                    else if (\Yii::$app->response == '') { // if blank
+                        continue;
+                    }
+                    else {
+                        $response = ''; // failed response
+                    }
+                }
+                else {
+
+                    //  icici bank
+                }
+
+                Transaction::updateAll(['response' => \yii\helpers\Json::encode($response), 'is_processed' => $isProcessed, 'status' => $status], 'id = :id', [':id' => $transactionModel['id']]);
+            }
+            catch (\Exception $ex) {
+                $this->processFailed($transactionModel['id'], $ex->getMessage());
+            }
+        }
+        return TRUE;
     }
 
 }

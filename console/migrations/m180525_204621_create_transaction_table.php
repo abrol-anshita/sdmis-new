@@ -12,7 +12,7 @@ class m180525_204621_create_transaction_table extends Migration
      */
     public function safeUp()
     {
-        $this->db->createCommand("CREATE TABLE `nios-v1`.`transaction`(  
+        $this->db->createCommand("CREATE TABLE  `transaction`(  
   `id` INT NOT NULL AUTO_INCREMENT,
   `transaction_id` VARCHAR(100),
   `registration_id` INT,

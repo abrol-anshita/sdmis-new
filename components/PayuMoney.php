@@ -21,6 +21,7 @@ class PayuMoney extends \yii\base\Component
     public $api;
     public $environment = 'dev'; //PROD
     public $retrieveUrl = 'https://secure.payu.com/api/v2_1/orders/';
+    public $response;
 
     public function __construct($config = [])
     {
@@ -74,7 +75,7 @@ class PayuMoney extends \yii\base\Component
         $response = curl_exec($ch);
         curl_close($ch);
 
-        return $response;
+        return $this->response = $response;
     }
 
 }
