@@ -182,17 +182,13 @@ class Transaction extends BaseTransaction
 
 
                     \Yii::$app->payu->retrievesOrder($transactionModel['transaction_id']);
-                    if (\Yii::$app->response == '') { // success
+                    $response = \yii\helpers\Json::encode(\Yii::$app->response); // response from payu
+                    if (\Yii::$app->response['status']['statusCode'] == 'SUCCESS') { // success
                         $status = self::TYPE_STATUS_PAID;
                         $isProcessed = self::RECORD_IS_PROCESSED;
-
-                        $response = ''; // response from payu
                     }
-                    else if (\Yii::$app->response == '') { // if blank
+                    else if (\Yii::$app->response['status']['statusCode'] == 'DATA_NOT_FOUND') { // if blank
                         continue;
-                    }
-                    else {
-                        $response = ''; // failed response
                     }
                 }
                 else {
@@ -200,7 +196,7 @@ class Transaction extends BaseTransaction
                     //  icici bank
                 }
 
-                Transaction::updateAll(['response' => \yii\helpers\Json::encode($response), 'is_processed' => $isProcessed, 'status' => $status], 'id = :id', [':id' => $transactionModel['id']]);
+                Transaction::updateAll(['response' => $response, 'is_processed' => $isProcessed, 'status' => $status], 'id = :id', [':id' => $transactionModel['id']]);
             }
             catch (\Exception $ex) {
                 $this->processFailed($transactionModel['id'], $ex->getMessage());

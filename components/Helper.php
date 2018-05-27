@@ -305,4 +305,23 @@ class Helper
         return $txt;
     }
 
+     public static function httpGet($url)
+    {
+        $headers = array();
+
+        $headers[] = 'Content-Type: text/plain';
+
+        $curl = curl_init($url);
+
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($curl, CURLOPT_CUSTOMREQUEST, "GET");
+        curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+        $response = curl_exec($curl);
+
+
+        curl_close($curl);
+
+        return $response;
+    }
+
 }

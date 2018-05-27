@@ -61,7 +61,7 @@ class PayuMoney extends \yii\base\Component
         return substr(hash('sha256', mt_rand() . microtime()), 0, 20);
     }
 
-    public function retrievesOrder($orderId)
+    public function retrieveTransactionDetail($orderId)
     {
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $this->retrieveUrl . $orderId);
@@ -74,8 +74,7 @@ class PayuMoney extends \yii\base\Component
 
         $response = curl_exec($ch);
         curl_close($ch);
-
-        return $this->response = $response;
+        $this->response = \yii\helpers\Json::decode($response);
     }
 
 }

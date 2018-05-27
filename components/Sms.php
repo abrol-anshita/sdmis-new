@@ -17,6 +17,7 @@ class Sms extends \yii\base\Component
     public $apiUrl;
     public $type;
     public $response = [];
+    public $deliveryApiUrl = 'http://sms.foxxglove.com/api/mt/GetDelivery';
 
     public function send($mobile, $message)
     {
@@ -52,6 +53,13 @@ class Sms extends \yii\base\Component
             $this->response['success'] = TRUE;
             $this->response['message'] = 'SENT';
         }
+    }
+
+    
+    public function reteriveSmsDetail($jobId, $params = [])
+    {
+        $response = \components\Helper::httpGet($this->deliveryApiUrl . "?APIKey=$this->apiKey&jobid={$jobId}");
+        $this->response = $response;
     }
 
 }

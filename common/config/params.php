@@ -39,4 +39,12 @@ return [
         ]
     ],
     'enabled.payment.gateway' => 'dev',
+    
+    'sms' => [
+        'otp' => [
+            'api' => 'foxglove',
+            '',
+            '',
+        ]
+    ]
 ];
