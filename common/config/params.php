@@ -39,12 +39,9 @@ return [
         ]
     ],
     'enabled.payment.gateway' => 'dev',
-    
-    'sms' => [
-        'otp' => [
-            'api' => 'foxglove',
-            '',
-            '',
+    'template' => [
+        'keywords' => [
+            '{{username}}', '{{date}}', '{{age}}', '{{password}}', '{{firstname}}', '{{lastname}}'
         ]
     ]
 ];
