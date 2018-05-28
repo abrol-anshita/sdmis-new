@@ -104,8 +104,8 @@ class UserController extends AdminController
             $model->status = $status;
             $model->modified_by = Yii::$app->user->id;
             $model->save(TRUE, ['status', 'modified_by']);
-
-            return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
+            $returnStatus = !empty($status) ? 1 : 0;
+            return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $returnStatus]);
         }
         catch (\Exception $ex) {
             throw new \yii\web\HttpException($ex->getMessage());
