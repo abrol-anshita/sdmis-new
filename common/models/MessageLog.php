@@ -12,12 +12,14 @@ class MessageLog extends BaseMessageLog
     const RECORD_IS_NOT_PROCESS = 0;
     const RECORD_IS_READY_TO_PROCESS = 2;
     const RECORD_IS_PROCESSED_FAILED = -1;
+    
+    const STATUS_CREATED = 'created';
 
     public $error;
 
     public static function primaryKey()
     {
-        return ['id', 'unqid'];
+        return ['id', 'guid'];
     }
 
     /**
@@ -90,6 +92,7 @@ class MessageLog extends BaseMessageLog
             return FALSE;
         }
 
+        // set sms component
         Yii::$app->set('sms', [
             'class' => 'components\Sms',
             'username' => '',
@@ -139,7 +142,94 @@ class MessageLog extends BaseMessageLog
                     $isProcessed = self::RECORD_IS_PROCESSED;
                 }
 
-                MessageLog::updateAll(['logs' => \Yii::$app->sms->response['message'], 'is_message_sent' => $isMsgSent, 'msg_sent_date' => date('Y-m-d'), 'is_processed' => $isProcessed], 'id = :id', [':id' => $messageData['id']]);
+                MessageLog::updateAll(['logs' => \Yii::$app->sms->response['response'], 'status' => self::STATUS_CREATED, 'is_message_sent' => $isMsgSent, 'msg_sent_date' => date('Y-m-d'), 'is_processed' => $isProcessed], 'id = :id', [':id' => $messageData['id']]);
+            }
+            catch (\Exception $ex) {
+                $this->processFailed($messageData['id'], $ex->getMessage());
+            }
+        }
+        return TRUE;
+    }
+    
+    public function createMessageSendJob()
+    {
+        try {
+            $params = [
+                'selectCols' => 'id',
+                'status' => self::STATUS_CREATED,
+                'limit' => 1000,
+                'resultFormat' => 'array',
+                'resultCount' => 'all'
+            ];
+
+            $messageModel = self::findByParams($params);
+            if ($messageModel == NULL) {
+                return FALSE;
+            }
+
+            $messageData = \yii\helpers\ArrayHelper::getColumn($messageModel, 'id');
+            $beanstalkJobId = BeanstalkJob::createSendMessageJob(['messageData' => $messageData]);
+        }
+        catch (\Exception $ex) {
+            return FALSE;
+        }
+        return TRUE;
+    }
+    
+    public function reteriveMessageLog()
+    {
+
+        if (empty($messageIds)) {
+            return FALSE;
+        }
+
+        // set sms component
+        Yii::$app->set('sms', [
+            'class' => 'components\Sms',
+            'username' => '',
+            'password' => '',
+            'apiKey' => '',
+            'senderId' => '',
+            'apiUrl' => '',
+            'type' => ''
+        ]);
+
+        //Get All Record From Message
+        $params = [
+            'selectCols' => [
+                'message_log.*',
+            ],
+            'isProcessed' => self::RECORD_IS_READY_TO_PROCESS,
+            'multipleIds' => $messageIds,
+            'resultFormat' => 'array',
+            'resultCount' => 'all'
+        ];
+        $messageModel = self::findByParams($params);
+
+        if ($messageModel === NULL) {
+            $this->error = "No message(s) record found.";
+            $this->processFailed($messageIds, $this->error);
+            return FALSE;
+        }
+
+        foreach ($messageModel as $messageData) {
+            try {
+
+                if (empty($messageData['logs'])) {
+                    throw new \components\exceptions\AppException("Unable to fetch message delivery report.");
+                }
+                $responseData = \yii\helpers\Json::decode($messageData['logs']);
+
+                // check if  message to students or not.
+                \Yii::$app->sms->reteriveSmsDetail($responseData['JobId']);
+
+                $response = \yii\helpers\Json::decode(\Yii::$app->sms->response);
+                $messageSent = FALSE;
+                if ($response['ErrorCode'] == '0') {
+
+                    $messageSent = TRUE;
+                }
+                MessageLog::updateAll(['logs' => \Yii::$app->sms->response['response'], 'status' => self::STATUS_CREATED, 'is_message_sent' => $isMsgSent, 'msg_sent_date' => date('Y-m-d'), 'is_processed' => $isProcessed], 'id = :id', [':id' => $messageData['id']]);
             }
             catch (\Exception $ex) {
                 $this->processFailed($messageData['id'], $ex->getMessage());

@@ -35,10 +35,10 @@ class Sms extends \yii\base\Component
         $decodeResponse = json_decode($response, TRUE);
 
         $this->response['success'] = FALSE;
-        $this->response['message'] = $decodeResponse['ErrorMessage'];
+        $this->response['response'] = $response;
+
         if ($decodeResponse['ErrorCode'] === '000') {
             $this->response['success'] = TRUE;
-            $this->response['message'] = 'SENT';
         }
     }
 
