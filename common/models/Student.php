@@ -27,7 +27,7 @@ class Student extends BaseStudent implements IdentityInterface
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
-            \components\behaviors\UnqidBehavior::className()
+            \components\behaviors\GuidBehavior::className()
         ];
     }
 
