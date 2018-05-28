@@ -1,0 +1,182 @@
+<?php
+
+namespace common\models;
+
+use Yii;
+use yii\web\IdentityInterface;
+use common\models\base\Student as BaseStudent;
+
+/**
+ * Description of Student
+ *
+ * @author Pawan Kumar
+ */
+class Student extends BaseStudent implements IdentityInterface
+{
+
+    /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on', 'modified_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ],
+            \components\behaviors\GuidBehavior::className()
+        ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public static function findIdentity($id)
+    {
+        return static::findOne(['id' => $id, 'status' => self::STATUS_ACTIVE]);
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function getId()
+    {
+        return $this->getPrimaryKey();
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function getAuthKey()
+    {
+        return $this->auth_key;
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function validateAuthKey($authKey)
+    {
+        return $this->getAuthKey() === $authKey;
+    }
+
+    /**
+     * Generates "remember me" authentication key
+     */
+    public function generateAuthKey()
+    {
+        $this->auth_key = Yii::$app->security->generateRandomString();
+    }
+    
+    /**
+     * @inheritdoc
+     */
+    public static function findIdentityByAccessToken($token, $type = null)
+    {
+        //throw new NotSupportedException('"findIdentityByAccessToken" is not implemented.');
+
+        return static::findOne(['api_auth_token' => $token]);
+    }
+
+
+    /**
+     * Removes password reset token
+     */
+    public function removePasswordResetToken()
+    {
+        $this->password_reset_token = null;
+    }
+
+    /**
+     * Generates password hash from password and sets it to the model
+     *
+     * @param string $password
+     */
+    public function setPassword($password)
+    {
+        $this->password_hash = Yii::$app->security->generatePasswordHash($password);
+    }
+    
+    /**
+     * Generates new password reset token
+     */
+    public function generatePasswordResetToken()
+    {
+        $this->password_reset_token = Yii::$app->security->generateRandomString() . '_' . time();
+    }
+    
+    /**
+     * Finds student by password reset token
+     *
+     * @param string $token password reset token
+     * @return static|null
+     */
+    public static function findByPasswordResetToken($token)
+    {
+        if (!static::isPasswordResetTokenValid($token)) {
+            return null;
+        }
+
+        return static::findOne(['password_reset_token' => $token, 'status' => self::STATUS_ACTIVE]);
+    }
+    
+     /**
+     * Validates password
+     *
+     * @param string $password password to validate
+     * @return bool if password provided is valid for current user
+     */
+    public function validatePassword($password)
+    {
+        return Yii::$app->security->validatePassword($password, $this->password_hash);
+    }
+    
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName . '.*');
+        }
+
+        if (isset($params['id'])) {
+            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        }
+
+        if (isset($params['guid'])) {
+            $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
+        }
+        
+        if (isset($params['emailId'])) {
+            $modelAQ->andWhere($tableName . '.email =:emailId', [':emailId' => $params['emailId']]);
+        }
+        
+        if (isset($params['enrollmentNumber'])) {
+            $modelAQ->andWhere($tableName . '.enrollment_no =:enrollmentNumber', [':enrollmentNumber' => $params['enrollmentNumber']]);
+        }
+
+        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+    }
+
+    public static function findById($id, $params = [])
+    {
+        return Student::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+    
+    public static function findByGuid($guid, $params = [])
+    {
+        return Student::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
+    }
+    
+    public static function findByEnrollmentNumber($enrollment, $params = [])
+    {
+        return Student::findByParams(\yii\helpers\ArrayHelper::merge(['enrollment_no' => $enrollment], $params));
+    }
+}

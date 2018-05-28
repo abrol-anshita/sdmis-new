@@ -90,7 +90,7 @@ class CourseGroup extends BaseCourseGroup
         $parentList = self::findByParams([
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
             'status' => caching\ModelCache::IS_ACTIVE_YES,
-            'returnAll' => TRUE
+            'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
                 
         $courseGroup = [];

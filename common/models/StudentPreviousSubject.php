@@ -1,0 +1,43 @@
+<?php
+
+namespace common\models;
+
+use Yii;
+use common\models\base\StudentPreviousSubject As BaseStudentPreviousSubject;
+/**
+ * Description of StudentPreviousSubject
+ *
+ * @author Pawan Kumar
+ */
+class StudentPreviousSubject extends BaseStudentPreviousSubject
+{
+
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName . '.*');
+        }
+
+        if (isset($params['studentId'])) {
+            $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
+        }
+
+        if (isset($params['subjectCode'])) {
+            $modelAQ->andWhere($tableName . '.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
+        }
+
+        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+    }
+
+    public static function findByStudentId($studentId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
+    }
+
+}
