@@ -53,7 +53,7 @@ class MessageTemplateController extends AdminController
      * Create Message Template
      * @return type
      */
-    public function actionUpdate()
+    public function actionUpdate($guid)
     {
         $params['isDeleted'] = \common\models\caching\ModelCache::IS_DELETED_NO;
         $params['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
@@ -80,7 +80,8 @@ class MessageTemplateController extends AdminController
     public function actionDelete($guid)
     {
         try {
-            $model = $this->findModel($guid);
+            $params['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
+            $model = $this->findModel($guid,$params);
             $model->is_deleted = \common\models\caching\ModelCache::IS_DELETED_YES;
             $model->modified_by = \Yii::$app->user->id;
             $model->save(TRUE, ['is_deleted', 'modified_by']);
@@ -100,7 +101,8 @@ class MessageTemplateController extends AdminController
     public function actionStatus($guid)
     {
         try {
-            $model = $this->findModel($guid);
+            $params['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
+            $model = $this->findModel($guid,$params);
             $status = ($model->is_active == \common\models\caching\ModelCache::IS_ACTIVE_YES) ? \common\models\caching\ModelCache::IS_ACTIVE_NO : \common\models\caching\ModelCache::IS_ACTIVE_YES;
             $model->is_active = $status;
             $model->modified_by = \Yii::$app->user->id;
