@@ -7,14 +7,13 @@ namespace frontend\models;
  *
  * @author Pawan Kumar
  */
-class RegistrationForm extends \yii\base\Model
-{
+class RegistrationForm extends \yii\base\Model {
+
     //Step 1
     public $state_code;
     public $identity_type;
     public $identity_no;
     public $course_id;
-    
     // Step 2
     public $name;
     public $father_name;
@@ -24,60 +23,114 @@ class RegistrationForm extends \yii\base\Model
     public $aadhaar_no;
     public $mobile_no;
     public $email;
-    
-    
+    public $permanent_house_no;
+    public $permanent_street;
+    public $permanent_village;
+    public $permanent_state;
+    public $permanent_district;
+    public $permanent_pin_code;
+    public $permanent_telephone_code;
+    public $permanent_telephone_no;
+    public $correspondence_house_no;
+    public $correspondence_street;
+    public $correspondence_village;
+    public $correspondence_state;
+    public $correspondence_district;
+    public $correspondence_pin_code;
+    public $correspondence_telephone_code;
+    public $correspondence_telephone_no;
+    public $category;
+    public $category_certificate;
+    public $disability;
+    public $disability_certificate;
+    public $ex_serviceman;
+    public $ex_serviceman_certificate;
+    public $orphan;
+    public $guardian_name;
+    public $study_medium;
+    public $previous_qualification;
+    public $part_admission;
+    public $photo;
+    public $identity_document;
+    public $signature;
+    public $birth_certificate;
+    public $previous_qualification_certificate;
+    public $correspondence_certificate;
+    public $other_certificate;
+
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
-    
-    public function rules()
+
+    public function rules() 
     {
         return [
-          [['state_code', 'course_id', 'identity_type'], 'required', 'on' => self::SCENARIO_FIRST_STEP],
-          ['identity_no', 'required', 'when' => function ($model) {
-                return $model->identity_type !== 'aadhar';
-            }, 'whenClient' => "function (attribute, value) {
+            [['state_code', 'course_id', 'identity_type'], 'required', 'on' => self::SCENARIO_FIRST_STEP],
+            ['identity_no', 'required', 'when' => function ($model) {
+                    return $model->identity_type !== 'aadhar';
+                }, 'whenClient' => "function (attribute, value) {
                 return $('#registrationform-identity_type').val() !== 'aadhar';
                 }"
             ],
 //          // Adhar enrollment validation  
-            [['identity_no'], 'match', 'pattern' => '/^[A-Za-z0-9]{4,32}$/', 'when'=>function($model) {
-                  return $model->identity_type == 'aadhar_enrollment';
-            }, 'whenClient' => "function (attribute, value) {
+            [['identity_no'], 'match', 'pattern' => '/^\d{4}\s\d{5}\s\d{5}$/', 'when' => function($model) {
+                    return $model->identity_type === 'aadhar_enrollment';
+                }, 'whenClient' => "function (attribute, value) {
                   return $('#registrationform-identity_type').val() === 'aadhar_enrollment';
               }"],
 //          
 //          //Passport validation
-            [['identity_no'], 'match', 'pattern' => '/^[A-Z]{1}-[0-9]{7}$/', 'when'=>function($model) {
-              return $model->identity_type == 'passport';
-            }, 'whenClient' => "function (attribute, value) {
+            [['identity_no'], 'match', 'pattern' => '/^[A-PR-WYa-pr-wy][0-9]\d\s?\d{4}[1-9]$/', 'when' => function($model) {
+                    return $model->identity_type == 'passport';
+                }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'passport';
                 }"],
-                  
-          // Second Step validation
-            [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender', 'aadhaar_no'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
+            // Second Step validation
+            [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender', 'aadhaar_no',
+            'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
+            'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
             [['email'], 'email'],
-            [['mobile_no'], 'string', 'max'=> 10],
-            [['aadhaar_no'], 'string', 'max'=> 12],
+            [['mobile_no'], 'string', 'max' => 10],
+            [['aadhaar_no'], 'string', 'max' => 12],
             [['date_of_birth'], 'date', 'format' => 'php:d-m-Y'],
             [['name'], 'compare', 'compareAttribute' => 'father_name', 'operator' => '!=', 'message' => 'Name should not exactly match with Father\'s Name.'],
             [['name'], 'compare', 'compareAttribute' => 'mother_name', 'operator' => '!=', 'message' => 'Name should not exactly match with Mother\'s Name.'],
             [['father_name'], 'compare', 'compareAttribute' => 'mother_name', 'operator' => '!=', 'message' => 'Father\'s name should not exactly match with Mother\'s Name.'],
-            [['mobile_no'], 'match', 'pattern' => '/^[6-9]\d{9}$/'],
+            [['mobile_no'], 'match', 'pattern' => '/[6789][0-9]{9}/'],
             [['aadhaar_no'], 'match', 'pattern' => '/^[1-9]\d{11}$/'],
-                  
-                  
+            [['name', 'father_name', 'mother_name'], 'match', 'pattern' => '/^[^-\s][a-zA-Z_\s-]+$/'],
+            [['permanent_house_no', 'permanent_street', 'permanent_village', 'correspondence_house_no', 'correspondence_street', 'correspondence_village'], 'string', 'max' => 255],
+            [['permanent_state', 'permanent_district', 'correspondence_state', 'correspondence_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no'], 'integer'],
+            [['permanent_telephone_code', 'correspondence_telephone_code'], 'match', 'pattern' => '/^\d{3,6}$/'],
+            [['permanent_telephone_no', 'correspondence_telephone_no'], 'match', 'pattern' => '/^\d{5,8}$/'],
+            
+            [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'guardian_name', 'photo', 'identity_document',
+            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
+            
+            [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission'], 'integer'],
+            
+            [['category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'guardian_name', 'photo', 'identity_document',
+            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate'], 'string', 'max' => 255],
+            
+//            [['category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'photo', 'identity_document',
+//            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate',
+//            'other_certificate'], 'file', 'extensions' => ['jpg', 'jepg', 'png', 'pdf', 'gif'],
+//                'maxSize' => 1024 * 1024],
         ];
     }
-    public function scenarios()
+
+    public function scenarios() 
     {
         $scenarios = parent::scenarios();
-        $scenarios[ self::SCENARIO_FIRST_STEP ] = ['state_code', 'course_id', 'identity_type', 'identity_no'];
-        $scenarios[ self::SCENARIO_SECOND_STEP ] = ['name', 'father_name', 'mother_name', 'date_of_birth', 'email',
-            'mobile_no', 'gender', 'aadhaar_no'];
+        $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_id', 'identity_type', 'identity_no'];
+        $scenarios[self::SCENARIO_SECOND_STEP] = ['name', 'father_name', 'mother_name', 'date_of_birth', 'email',
+            'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
+            'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
+            'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'guardian_name', 'photo', 'identity_document',
+            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate'];
         return $scenarios;
     }
-    
-    public static function getIdentityType()
+
+    public static function getIdentityType() 
     {
         return [
             'aadhar' => 'Aadhaar',
@@ -89,8 +142,8 @@ class RegistrationForm extends \yii\base\Model
             'other_govt_identity' => 'Other Valid Identity'
         ];
     }
-    
-    public static function getGender()
+
+    public static function getGender() 
     {
         return [
             'male' => 'Male',
@@ -98,5 +151,5 @@ class RegistrationForm extends \yii\base\Model
             'transgender' => 'Transgender'
         ];
     }
-    
+
 }

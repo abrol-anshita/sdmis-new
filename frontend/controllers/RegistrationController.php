@@ -44,6 +44,7 @@ class RegistrationController extends AppController
         }
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP;
+        $model->permanent_state = Yii::$app->session->get('state_code');
         if($model->load(Yii::$app->request->post())){
             if($model->validate()){
                 $StudentGuid = Yii::$app->session->get('guid');

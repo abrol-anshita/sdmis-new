@@ -106,4 +106,48 @@ class ListType extends BaseListType
             self::PASSING_YEAR => 'Passing Year'
         ];
     }
+    
+    public static function getCategoryDropdown($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'list_type.id', 'list_type.name'
+            ],
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'type' => self::CATEGORY,
+            'resultCount' => 'all',
+        ];
+        $listModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if ($listModel !== NULL) {
+            foreach ($listModel as $value) {
+                $list[$value['id']] = $value['name'];
+            }
+        }
+       
+        return $list;
+    }
+    
+    public static function getDisabilityDropdown($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'list_type.id', 'list_type.name'
+            ],
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'type' => self::DISABILITY,
+            'resultCount' => 'all',
+        ];
+        $listModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if ($listModel !== NULL) {
+            foreach ($listModel as $value) {
+                $list[$value['id']] = $value['name'];
+            }
+        }
+       
+        return $list;
+    }
 }

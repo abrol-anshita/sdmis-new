@@ -101,5 +101,26 @@ class District extends BaseDistrict
     {
         return self::findByParams($params);
     }
+    
+    public static function getDistrictDropdown($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'district.code', 'district.name'
+            ],
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => 'all',
+        ];
+        $districtModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if ($districtModel !== NULL) {
+            foreach ($districtModel as $district) {
+                $list[$district['code']] = $district['name'];
+            }
+        }
+       
+        return $list;
+    }
 
 }

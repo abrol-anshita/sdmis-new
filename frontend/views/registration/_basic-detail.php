@@ -100,13 +100,235 @@ $form = ActiveForm::begin([
                                 </div>
                                 <div class="row">
                                     <div class="col-12">
-                                        <?= Html::submitButton('Generate OTP', ['class' => 'button button--right-res-full button--small button--radius blue', 'name' => 'button']) ?>
+                                        <?= Html::button('Generate OTP', ['class' => 'button button--right-res-full button--small button--radius blue', 'name' => 'button']) ?>
                                         <div class="clearfix"></div> 
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>             
+                </div>
+                <div class="card">
+                    <div class="card-header is__accordion__header" id="headingTwo">
+                        <h5 class="mb-0">
+                            <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
+                                <span class="is__accordion__header--icon"><i class="fa fa-address-card-o"></i></span>
+                                <span class="is__accordion__header--title">Address</span>
+                            </button>
+                        </h5>
+                    </div>
+                    <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
+                        <div class="card-body">
+                            <div class="is__form white--bg">
+                                <div class="row">
+                                    <div class="col-12 col-md-6">
+                                        <div class="is__form__subhead">
+                                            <h4>Permanent Address</h4>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12 col-md-12">
+                                                <?= $form->field($model, 'permanent_house_no', [
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'House/Door/Flat No'])
+                                                    ->label('<span class="is__form__label--title">House/Door/Flat No</span>
+                                                        <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>'); 
+                                                ?>
+                                            </div>
+                                            <div class="col-12 col-md-12">
+                                                <?= $form->field($model, 'permanent_street', [
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Street'])
+                                                    ->label('<span class="is__form__label--title">Street</span>
+                                                        <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>'); 
+                                                ?>
+                                            </div>
+                                            <div class="col-12 col-md-12">
+                                                <?= $form->field($model, 'permanent_village', [
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Village/Ward No'])
+                                                    ->label('<span class="is__form__label--title">Village/Ward No</span>
+                                                        <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>'); 
+                                                ?>
+                                            </div>
+                                            <div class="col-12 col-md-12">
+                                                <?= $form->field($model, 'permanent_state', [
+                                                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                        ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-search disable', 'prompt' => 'Select State/UT'])
+                                                        ->label('<span class="is__form__label--title">State/UT</span>'); 
+                                                ?>
+                                            </div>
+                                            <div class="col-12 col-md-12">
+                                                <?= $form->field($model, 'permanent_district', [
+                                                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                        ->dropDownList(\common\models\location\District::getDistrictDropdown(), ['class' => 'chzn-search', 'prompt' => 'Select District'])
+                                                        ->label('<span class="is__form__label--title">District</span>'); 
+                                                ?>
+                                            </div>
+                                            <div class="col-12 col-md-12">
+                                                <?= $form->field($model, 'permanent_pin_code', [
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
+                                                    ->textInput(['maxlength' => 6, 'class' => 'form-control is__form__field', 'placeholder' => 'Pincode'])
+                                                    ->label('<span class="is__form__label--title">Pincode</span>
+                                                        <span class="is__form__label--info" data-toggle="tooltip" title="Enter a valid pincode of 6 digits as per State"><i class="fa fa-question-circle-o"></i></span>'); 
+                                                ?>
+                                            </div>
+                                            <div class="col-12 col-md-12">
+                                                <div class="form-group">
+                                                    <label class="is__form__label">
+                                                        <span class="is__form__label--title">Telephone</span> 
+                                                    </label>
+                                                    <div class="row">
+                                                        <div class="col-3 col-md-3">
+                                                            <?= $form->field($model, 'permanent_telephone_code')
+                                                                ->textInput(['maxlength' => TRUE, 'class' => 'form-control is__form__field', 'placeholder' => 'Std Code'])
+                                                                ->label(FALSE); 
+                                                            ?>
+                                                        </div>
+                                                        <div class="col-9 col-md-9">
+                                                            <?= $form->field($model, 'permanent_telephone_no')
+                                                                ->textInput(['maxlength' => TRUE, 'class' => 'form-control is__form__field', 'Telephone Number' => 'Std'])
+                                                                ->label(FALSE); 
+                                                            ?>
+                                                        </div>
+                                                    </div> 
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <div class="is__form__subhead">
+                                            <h4>Correspondence Address</h4> 
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12 col-md-12">
+                                                <?= $form->field($model, 'correspondence_house_no', [
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'House/Door/Flat No'])
+                                                    ->label('<span class="is__form__label--title">House/Door/Flat No</span>
+                                                        <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>'); 
+                                                ?>
+                                            </div>
+                                            <div class="col-12 col-md-12">
+                                                <?= $form->field($model, 'correspondence_street', [
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Street'])
+                                                    ->label('<span class="is__form__label--title">Street</span>
+                                                        <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>'); 
+                                                ?>
+                                            </div>
+                                            <div class="col-12 col-md-12">
+                                                <?= $form->field($model, 'correspondence_village', [
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Village/Ward No'])
+                                                    ->label('<span class="is__form__label--title">Village/Ward No</span>
+                                                        <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>'); 
+                                                ?>
+                                            </div>
+                                            <div class="col-12 col-md-12">
+                                                <?= $form->field($model, 'correspondence_state', [
+                                                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                        ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-search', 'prompt' => 'Select State/UT'])
+                                                        ->label('<span class="is__form__label--title">State/UT</span>'); 
+                                                ?>
+                                            </div>
+                                            <div class="col-12 col-md-12">
+                                                <?= $form->field($model, 'correspondence_district', [
+                                                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                        ->dropDownList(\common\models\location\District::getDistrictDropdown(), ['class' => 'chzn-search', 'prompt' => 'Select District'])
+                                                        ->label('<span class="is__form__label--title">District</span>'); 
+                                                ?>
+                                            </div>
+                                            <div class="col-12 col-md-12">
+                                                <?= $form->field($model, 'correspondence_pin_code', [
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
+                                                    ->textInput(['maxlength' => 6, 'class' => 'form-control is__form__field', 'placeholder' => 'Pincode'])
+                                                    ->label('<span class="is__form__label--title">Pincode</span>
+                                                        <span class="is__form__label--info" data-toggle="tooltip" title="Enter a valid pincode of 6 digits as per State"><i class="fa fa-question-circle-o"></i></span>'); 
+                                                ?>
+                                            </div>
+                                            <div class="col-12 col-md-12">
+                                                <div class="form-group">
+                                                    <label class="is__form__label">
+                                                        <span class="is__form__label--title">Telephone</span> 
+                                                    </label>
+                                                    <div class="row">
+                                                        <div class="col-3 col-md-3">
+                                                            <?= $form->field($model, 'correspondence_telephone_code')
+                                                                ->textInput(['maxlength' => TRUE, 'class' => 'form-control is__form__field', 'placeholder' => 'Std Code'])
+                                                                ->label(FALSE); 
+                                                            ?>
+                                                        </div>
+                                                        <div class="col-9 col-md-9">
+                                                            <?= $form->field($model, 'correspondence_telephone_no')
+                                                                ->textInput(['maxlength' => TRUE, 'class' => 'form-control is__form__field', 'Telephone Number' => 'Std'])
+                                                                ->label(FALSE); 
+                                                            ?>
+                                                        </div>
+                                                    </div> 
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header is__accordion__header" id="headingThree">
+                        <h5 class="mb-0">
+                            <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree">
+                                <span class="is__accordion__header--icon"><i class="fa fa-info-circle"></i></span>
+                                <span class="is__accordion__header--title">Other Information</span>
+                            </button>
+                        </h5>
+                    </div>
+                    <div id="collapseThree" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
+                        <div class="card-body">
+                            <div class="is__form white--bg">
+                                <div class="row">
+                                    <div class="col-12 col-md-6">
+                                        <?= $form->field($model, 'category', [
+                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                ->dropDownList(\common\models\ListType::getCategoryDropdown(), ['class' => 'chzn-search', 'prompt' => 'Select Category'])
+                                                ->label('<span class="is__form__label--title">Social Category/Caste</span>'); 
+                                        ?>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-group">
+                                            <label class="is__form__label is__form__label__required is__form__label__with-info">
+                                                <span class="is__form__label--title">Category/Caste Certificate</span> 
+                                            </label>
+                                            <div class="custom-upload">
+                                                <span class="custom-upload--title"></span>
+                                                <button class="custom-upload--button"><i class="fa fa-upload"></i> Browse</button>
+
+                                            </div>
+                                            <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
+                                            <?= $form->field($model, 'category_certificate')->hiddenInput()->label(FALSE); ?>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <?= $form->field($model, 'disability', [
+                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                ->dropDownList(\common\models\ListType::getDisabilityDropdown(), ['class' => 'chzn-search', 'prompt' => 'Select Category'])
+                                                ->label('<span class="is__form__label--title">Social Category/Caste</span>'); 
+                                        ?>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="is__accordion__paging white--bg">
+                    <?= Html::button('Previous', ['class' => 'is__accordion__paging--prev', 'name' => 'button']) ?>
+                    <?= Html::submitButton('Next', ['class' => 'is__accordion__paging--next active', 'name' => 'button']) ?>
                 </div>
             </div>
         </div>
