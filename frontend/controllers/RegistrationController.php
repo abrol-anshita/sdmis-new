@@ -22,6 +22,9 @@ class RegistrationController extends AppController
         $model->scenario = RegistrationForm::SCENARIO_FIRST_STEP;
         if($model->load(Yii::$app->request->post())){
             if($model->validate()){
+                Yii::$app->session->set('stream_code', 1);
+                Yii::$app->session->set('block_code', 1);
+                Yii::$app->session->set('state_code', $model->state_code);
                 Yii::$app->session->set('state_code', $model->state_code);
                 Yii::$app->session->set('identity_type', $model->identity_type);
                 Yii::$app->session->set('identity_no', $model->identity_no);
@@ -61,6 +64,8 @@ class RegistrationController extends AppController
                 $student->aadhaar_number = $model->aadhaar_no;
                 $student->mobile_no = $model->mobile_no;
                 $student->email = $model->email;
+                $student->stream_code = Yii::$app->session->get('stream_code');
+                $student->block_code = Yii::$app->session->get('block_code');
                 $student->state_code = Yii::$app->session->get('state_code');
                 $student->save();
                 Yii::$app->session->set('guid', $student->guid);

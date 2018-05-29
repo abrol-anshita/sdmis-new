@@ -8,3 +8,4 @@
 <!-- End Core Plugins -->
 
 <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath']?>/dist/js/app.js"></script>
+<script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath']?>/dist/dev/js/registration/registration.js"></script>

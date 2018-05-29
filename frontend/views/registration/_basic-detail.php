@@ -6,6 +6,7 @@ use yii\bootstrap\ActiveForm;
 
 $this->title = 'Online Admission-NIOS';
 echo $courseId;
+$this->registerJs('RegistrationController.createUpdate();');
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -36,7 +37,7 @@ $form = ActiveForm::begin([
                                 <div class="row">
                                     <div class="col-12 col-md-4">
                                         <?= $form->field($model, 'name', [
-                                            'template' => "{label}\n {input}\n <span class='aditional-text'>Display Name: First Name: <span></span> , Middle Name: <span></span>, Last Name: <span></span></span>{hint}\n{error}",
+                                            'template' => "{label}\n {input}\n <span class='aditional-text'>Display Name: First Name: <span id='first-name'></span> , Middle Name: <span id='middle-name'></span>, Last Name: <span id='last-name'></span></span>{hint}\n{error}",
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                             ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
                                             ->label('<span class="is__form__label--title">Name of Candidate</span>
@@ -45,7 +46,7 @@ $form = ActiveForm::begin([
                                     </div>
                                     <div class="col-12 col-md-4">
                                         <?= $form->field($model, 'father_name', [
-                                            'template' => "{label}\n {input}\n <span class='aditional-text'>Display Name: First Name: <span></span> , Middle Name: <span></span>, Last Name: <span></span></span>{hint}\n{error}",
+                                            'template' => "{label}\n {input}\n <span class='aditional-text'>Display Name: First Name: <span id='father-first-name'></span> , Middle Name: <span id='father-middle-name'></span>, Last Name: <span id='father-last-name'></span></span>{hint}\n{error}",
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
                                                 ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
                                                 ->label('<span class="is__form__label--title">Father\'s Name</span>
@@ -54,7 +55,7 @@ $form = ActiveForm::begin([
                                     </div>
                                     <div class="col-12 col-md-4">
                                         <?= $form->field($model, 'mother_name', [
-                                            'template' => "{label}\n {input}\n <span class='aditional-text'>Display Name: First Name: <span></span> , Middle Name: <span></span>, Last Name: <span></span></span>{hint}\n{error}",
+                                            'template' => "{label}\n {input}\n <span class='aditional-text'>Display Name: First Name: <span id='mother-first-name'></span> , Middle Name: <span id='mother-middle-name'></span>, Last Name: <span id='mother-last-name'></span></span>{hint}\n{error}",
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
                                                 ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
                                                 ->label('<span class="is__form__label--title">Mother\'s Name</span>
@@ -64,7 +65,7 @@ $form = ActiveForm::begin([
                                     <div class="col-12 col-md-6">
                                         <?= $form->field($model, 'date_of_birth', [
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                                                ->textInput(['maxlength' => true, 'class' => 'date_of_birth form-control'])
+                                                ->textInput(['maxlength' => true, 'class' => 'date_of_birth form-control is__form__field'])
                                                 ->label('<span class="is__form__label--title">Date of Birth</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title="For Secondary Course, You should be minimim 14 years of age. For Senior Seconday, You should be minimun 15 years of age"><i class="fa fa-question-circle-o"></i></span>'); 
                                         ?>
@@ -105,8 +106,7 @@ $form = ActiveForm::begin([
                                 </div>
                             </div>
                         </div>
-                    </div>
-                                    
+                    </div>             
                 </div>
             </div>
         </div>
