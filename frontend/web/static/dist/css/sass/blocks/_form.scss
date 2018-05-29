@@ -121,6 +121,15 @@
                 }
             }
         }
+        .upload-info {
+            font-size: 12px;
+            color: $grey2;
+        }
+        
     }
-    
+    &__subhead {
+        background: $grey none repeat scroll 0 0;
+        padding: 12px;
+        margin-bottom: 15px;
+    }
 }

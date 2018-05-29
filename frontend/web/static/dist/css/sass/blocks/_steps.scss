@@ -1,0 +1,116 @@
+/* steps section
+================================ */
+.is__steps {
+    &__step {
+        a {
+            color: $greyish;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.4;
+            margin-bottom: 15px;
+            position: relative;
+            
+            i {
+                display: block;
+                width: 55px;
+                height: 55px;
+                text-align: center;
+                line-height: 3; 
+                color: $white;
+                font-size: 18px;
+                margin: 12px auto;
+                background: $greyish none repeat scroll 0 0;
+                border-radius: 100%;
+            }
+            span {
+                position: absolute; 
+                top: 56%;
+                left: 0;
+                
+                &:before {
+                    color: $greyish;
+                    content: '\f058';   
+                    font-family: $iconfont;
+                    @include font-size(20);
+                    font-weight: $weightLight;
+                    display: inline-block;
+                }
+            } 
+        }
+        ul {
+            li {
+                text-align: center;
+                a {
+                    color: $greyish;
+                    font-size: 14px;
+                    font-weight: bold;
+                    text-transform: uppercase;
+                    letter-spacing: 0.4;
+                    margin-bottom: 15px;
+                    position: relative;
+                    i {
+                        display: block;
+                        width: 55px;
+                        height: 55px;
+                        text-align: center;
+                        line-height: 2; 
+                        color: $white;
+                        font-size: 24px;
+                        margin: 12px auto;
+                        background: $greyish none repeat scroll 0 0;
+                        border-radius: 100%; 
+                    }
+                    span {
+                        position: absolute; 
+                        top: 56%;
+                        left: 0;
+
+                        &:before {
+                            color: $greyish;
+                            content: '\f058';   
+                            font-family: $iconfont;
+                            @include font-size(20);
+                            font-weight: $weightLight;
+                            display: inline-block;
+                        }
+                    } 
+                }
+                
+                &:first-child {
+                    text-align: left !important;
+                }
+                &:last-child {
+                    text-align: right !important;
+                }
+                
+                &.submitted {
+                    a {
+                        color: $green;
+                        i {
+                            background: $green none repeat scroll 0 0;
+                        }
+                        span {
+                            &:before {
+                                color: $green ; 
+                            } 
+                        }
+                    }
+                }
+                &.active {
+                    a {
+                        color: $blue;
+                        i {
+                            background: $blue none repeat scroll 0 0;
+                        }
+                        span {
+                            &:before {
+                                color: $blue;
+                            }  
+                        }
+                    }
+                }
+            } 
+        }
+    } 
+}

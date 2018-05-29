@@ -87,38 +87,38 @@ table {
    ================================ */
 @media screen and (min-width: 200px) and (max-width: 480px) {
   .col-xxs-1 {
-    flex: 0 0 8.33333%;
-    max-width: 8.33333%; }
+    flex: 0 0 8.3333333333%;
+    max-width: 8.3333333333%; }
   .col-xxs-2 {
-    flex: 0 0 16.66667%;
-    max-width: 16.66667%; }
+    flex: 0 0 16.6666666667%;
+    max-width: 16.6666666667%; }
   .col-xxs-3 {
     flex: 0 0 25%;
     max-width: 25%; }
   .col-xxs-4 {
-    flex: 0 0 33.33333%;
-    max-width: 33.33333%; }
+    flex: 0 0 33.3333333333%;
+    max-width: 33.3333333333%; }
   .col-xxs-5 {
-    flex: 0 0 41.66667%;
-    max-width: 41.66667%; }
+    flex: 0 0 41.6666666667%;
+    max-width: 41.6666666667%; }
   .col-xxs-6 {
     flex: 0 0 50%;
     max-width: 50%; }
   .col-xxs-7 {
-    flex: 0 0 58.33333%;
-    max-width: 58.33333%; }
+    flex: 0 0 58.3333333333%;
+    max-width: 58.3333333333%; }
   .col-xxs-8 {
-    flex: 0 0 66.66667%;
-    max-width: 66.66667%; }
+    flex: 0 0 66.6666666667%;
+    max-width: 66.6666666667%; }
   .col-xxs-9 {
     flex: 0 0 75%;
     max-width: 75%; }
   .col-xxs-10 {
-    flex: 0 0 83.33333%;
-    max-width: 83.33333%; }
+    flex: 0 0 83.3333333333%;
+    max-width: 83.3333333333%; }
   .col-xxs-11 {
-    flex: 0 0 91.66667%;
-    max-width: 91.66667%; }
+    flex: 0 0 91.6666666667%;
+    max-width: 91.6666666667%; }
   .col-xxs-12 {
     flex: 0 0 100%;
     max-width: 100%; } }
@@ -616,7 +616,7 @@ ul li, ol li {
   cursor: pointer;
   padding: 1.0625rem 1.5625rem 0.8125rem;
   display: inline-block;
-  border: 1px solid transparent;
+  border: 1px solid rgba(0, 0, 0, 0);
   font-size: 0.875rem;
   line-height: 1.05rem;
   line-height: 1;
@@ -860,6 +860,13 @@ ul li, ol li {
     top: 0; }
     .is__form .form-group .custom-upload--button i {
       margin-right: 0.5rem; }
+.is__form .form-group .upload-info {
+  font-size: 12px;
+  color: #868e96; }
+.is__form__subhead {
+  background: #ebebeb none repeat scroll 0 0;
+  padding: 12px;
+  margin-bottom: 15px; }
 
 /* banner section
 ================================ */
@@ -1163,6 +1170,89 @@ ul li, ol li {
 .ellip-line {
   position: relative;
   overflow: hidden; }
+
+/* steps section
+================================ */
+.is__steps__step a {
+  color: #898989;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.4;
+  margin-bottom: 15px;
+  position: relative; }
+  .is__steps__step a i {
+    display: block;
+    width: 55px;
+    height: 55px;
+    text-align: center;
+    line-height: 3;
+    color: #ffffff;
+    font-size: 18px;
+    margin: 12px auto;
+    background: #898989 none repeat scroll 0 0;
+    border-radius: 100%; }
+  .is__steps__step a span {
+    position: absolute;
+    top: 56%;
+    left: 0; }
+    .is__steps__step a span:before {
+      color: #898989;
+      content: '\f058';
+      font-family: "FontAwesome";
+      font-size: 1.25rem;
+      line-height: 1.5rem;
+      font-weight: 300;
+      display: inline-block; }
+.is__steps__step ul li {
+  text-align: center; }
+  .is__steps__step ul li a {
+    color: #898989;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.4;
+    margin-bottom: 15px;
+    position: relative; }
+    .is__steps__step ul li a i {
+      display: block;
+      width: 55px;
+      height: 55px;
+      text-align: center;
+      line-height: 2;
+      color: #ffffff;
+      font-size: 24px;
+      margin: 12px auto;
+      background: #898989 none repeat scroll 0 0;
+      border-radius: 100%; }
+    .is__steps__step ul li a span {
+      position: absolute;
+      top: 56%;
+      left: 0; }
+      .is__steps__step ul li a span:before {
+        color: #898989;
+        content: '\f058';
+        font-family: "FontAwesome";
+        font-size: 1.25rem;
+        line-height: 1.5rem;
+        font-weight: 300;
+        display: inline-block; }
+  .is__steps__step ul li:first-child {
+    text-align: left !important; }
+  .is__steps__step ul li:last-child {
+    text-align: right !important; }
+  .is__steps__step ul li.submitted a {
+    color: #b2d135; }
+    .is__steps__step ul li.submitted a i {
+      background: #b2d135 none repeat scroll 0 0; }
+    .is__steps__step ul li.submitted a span:before {
+      color: #b2d135; }
+  .is__steps__step ul li.active a {
+    color: #56bdea; }
+    .is__steps__step ul li.active a i {
+      background: #56bdea none repeat scroll 0 0; }
+    .is__steps__step ul li.active a span:before {
+      color: #56bdea; }
 
 /* Pages Includes
    ================================ */
