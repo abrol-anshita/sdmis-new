@@ -59,6 +59,12 @@ $form = ActiveForm::begin([
 
 <div class="row">
     <div class="col-md-12 col-sm-12 col-xs-12">
+        <span>Tags : <?= print_r(array_values(\Yii::$app->params['template']['keywords'])); ?></span>   
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 col-sm-12 col-xs-12">
 
         <?=
         $form->field($model, 'template')->textarea([
