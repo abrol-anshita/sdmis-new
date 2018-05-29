@@ -9,7 +9,7 @@ use Yii;
  *
  * @author Ravi Sikarwar
  */
-class EmailComponent extends \yii\base\Component
+class TemplateComponent extends \yii\base\Component
 {
 
     public $templateContent;
