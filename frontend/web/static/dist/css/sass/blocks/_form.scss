@@ -73,15 +73,16 @@
                 &--title, &--info{
                     color: $error;
                 }
-            }
-            .is__form__field {
+            }  
+            .is__form__field, .chosen-container.chosen-container-single .chosen-single {
                 border-color: $error;
             }
             .help-block {
                 @include font-size(13);
                 color: $error;
                 display: block;
-                @include margin-top(8); 
+                @include margin-top(8);
+                letter-spacing: 0px;
             }
             .aditional-text + .help-block {
                 @include margin-top(4);
