@@ -14,26 +14,75 @@ $form = ActiveForm::begin([
             ],
         ]);
 ?>
-<h1>Please Choose Your State/UT</h1>
-<?=
-    $form->field($model, 'state_code')
-    ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select State']
-    )->label('STATE/UT');
-?>
-<?=
-    $form->field($model, 'identity_type')
-    ->dropDownList($model->getIdentityType(), ['class' => 'chzn-select', 'prompt' => 'Select Indetity Type']
-    )->label('IDENTITY TYPE');
-?>
-<?=
-    $form->field($model, 'identity_no')
-    ->textInput()->label('IDENTITY NO');
-?>
-<?=
-    $form->field($model, 'course_id')
-    ->dropDownList(\common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
-    )->label('COURSE APPLYING FOR');
-?>
-<?= Html::submitButton('Submit', ['class' => 'btn btn-primary', 'name' => 'button']) ?>
+<div class="row">
+    <div class="col-12">
+        <?= $this->render('partials/_tabs.php') ?>
+        <div class="is__accordion">
+            <div id="accordion">
+                <div class="card">
+                    <div class="card-header is__accordion__header" id="headingOne">
+                        <h5 class="mb-0">
+                            <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                <span class="is__accordion__header--icon"><i class="fa fa-map-marker"></i></span>
+                                <span class="is__accordion__header--title">Please Choose Your State/UT</span>
+                            </button>
+                        </h5>
+                    </div>
+                    <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
+                        <div class="card-body">
+                            <div class="is__form white--bg">
+                                <div class="row">
+                                    <div class="col-12 col-md-4">
+                                        <?=
+                                            $form->field($model, 'state_code', [
+                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                            ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-search', 'prompt' => 'Select State']
+                                            )->label('<span class="is__form__label--title">State/UT</span>');
+                                        ?>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <?=
+                                            $form->field($model, 'identity_type', [
+                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                            ->dropDownList($model->getIdentityType(), ['class' => 'chzn-search', 'prompt' => 'Select Indetity Type']
+                                            )->label('<span class="is__form__label--title">Identity Type</span>');
+                                        ?>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <?=
+                                            $form->field($model, 'identity_no', [
+                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
+                                            ->textInput(['class' => 'form-control is__form__field'])
+                                            ->label('<span class="is__form__label--title">Identity No</span>');
+                                        ?>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <?=
+                                            $form->field($model, 'course_id', [
+                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                            ->dropDownList(\common\models\Course::getCourseDropdown(), ['class' => 'chzn-search', 'prompt' => 'Select Course']
+                                            )->label('<span class="is__form__label--title">Course Applying For</span>');
+                                        ?>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12"> 
+                                        <div class="is__button__container is__button__container--right">
+                                            <?= Html::button('Reset', ['class' => 'button button--right-res-full button--small button--radius blue', 'name' => 'button']) ?>
+                                            <?= Html::submitButton('Submit', ['class' => 'button button--right-res-full button--small button--radius blue', 'name' => 'button']) ?>
+                                        </div>
 
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 <?php ActiveForm::end(); ?>
