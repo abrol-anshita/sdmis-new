@@ -10,7 +10,7 @@ $this->registerJs('RegistrationController.createUpdate();');
 ?>
 <?php
 $form = ActiveForm::begin([
-            'id' => 'BasicDetail',
+            'id' => 'BasicDetailForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'
@@ -295,7 +295,7 @@ $form = ActiveForm::begin([
                                         <?= $form->field($model, 'category', [
                                             'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                ->dropDownList(\common\models\ListType::getCategoryDropdown(), ['class' => 'chzn-search', 'prompt' => 'Select Category'])
+                                                ->dropDownList(\common\models\ListType::getCategoryDropdown(), ['class' => 'chzn-search'])
                                                 ->label('<span class="is__form__label--title">Social Category/Caste</span>'); 
                                         ?>
                                     </div>
@@ -306,8 +306,7 @@ $form = ActiveForm::begin([
                                             </label>
                                             <div class="custom-upload">
                                                 <span class="custom-upload--title"></span>
-                                                <button class="custom-upload--button"><i class="fa fa-upload"></i> Browse</button>
-
+                                                <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button']) ?>
                                             </div>
                                             <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
                                             <?= $form->field($model, 'category_certificate')->hiddenInput()->label(FALSE); ?>
@@ -317,9 +316,191 @@ $form = ActiveForm::begin([
                                         <?= $form->field($model, 'disability', [
                                             'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                ->dropDownList(\common\models\ListType::getDisabilityDropdown(), ['class' => 'chzn-search', 'prompt' => 'Select Category'])
-                                                ->label('<span class="is__form__label--title">Social Category/Caste</span>'); 
+                                                ->dropDownList(\common\models\ListType::getDisabilityDropdown(), ['class' => 'chzn-search'])
+                                                ->label('<span class="is__form__label--title">Type of Disability (If any)</span>'); 
                                         ?>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-group">
+                                            <label class="is__form__label is__form__label__required is__form__label__with-info">
+                                                <span class="is__form__label--title">Disability Certificate</span> 
+                                            </label>
+                                            <div class="custom-upload">
+                                                <span class="custom-upload--title"></span>
+                                                <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button']) ?>
+                                            </div>
+                                            <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
+                                            <?= $form->field($model, 'disability_certificate')->hiddenInput()->label(FALSE); ?>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <?= $form->field($model, 'ex_serviceman', [
+                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                ->dropDownList(\common\models\ListType::getDisabilityDropdown(), ['class' => 'chzn-search'])
+                                                ->label('<span class="is__form__label--title">Ex-Serviceman</span>'); 
+                                        ?>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-group">
+                                            <label class="is__form__label is__form__label__required is__form__label__with-info">
+                                                <span class="is__form__label--title">Ex-serviceman Certificate</span> 
+                                            </label>
+                                            <div class="custom-upload">
+                                                <span class="custom-upload--title"></span>
+                                                <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button']) ?>
+
+                                            </div>
+                                            <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
+                                            <?= $form->field($model, 'ex_serviceman_certificate')->hiddenInput()->label(FALSE); ?>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <?= $form->field($model, 'orphan', [
+                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                ->dropDownList(\common\models\ListType::getDisabilityDropdown(), ['class' => 'chzn-search'])
+                                                ->label('<span class="is__form__label--title">Orphan</span>'); 
+                                        ?>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <?= $form->field($model, 'guardian_name', [
+                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
+                                            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Guardian\'s/Institution\'s Name'])
+                                            ->label('<span class="is__form__label--title">Guardian\'s/Institution\'s Name</span>
+                                                <span class="is__form__label--info" data-toggle="tooltip" title="in CAPITAL Letters for Orphan"><i class="fa fa-question-circle-o"></i></span>'); 
+                                        ?>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <?= $form->field($model, 'study_medium', [
+                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                ->dropDownList(\common\models\Medium::getStudyMediumDropdown(Yii::$app->session->get('course_code')), ['class' => 'chzn-search'])
+                                                ->label('<span class="is__form__label--title">Medium of Study</span>'); 
+                                        ?>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <?= $form->field($model, 'previous_qualification', [
+                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                ->dropDownList([], ['class' => 'chzn-search'])
+                                                ->label('<span class="is__form__label--title">Your Previous Qualificationy</span>'); 
+                                        ?>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <?= $form->field($model, 'part_admission', [
+                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                ->dropDownList([], ['class' => 'chzn-search'])
+                                                ->label('<span class="is__form__label--title">Part Admission or Dual Enrollment</span>'); 
+                                        ?>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-group">
+                                            <label class="is__form__label is__form__label__required is__form__label__with-info">
+                                                <span class="is__form__label--title">Photo</span>
+                                                <span class="is__form__label--info" data-toggle="tooltip" title="
+                                                      1. Candidate should upload Passport size Photo only 
+                                                      2. Photos should be in one of these formats: JPG/JPEG, PNG, BMP. 
+                                                      3. If the image is scanned, upload it in portrait format (No landscape/rotated pictures) 
+                                                      4. Photo should have either white or lightly coloured background. 
+                                                      5. Eyes should be open and clearly visible. 
+                                                      6. Candidate face should be distinctly visible, straight and at the centre. Shoulder tops should be also clear on the photo.
+                                                      7. Nothing should be written over the photo.">
+                                                    <i class="fa fa-question-circle-o"></i></span>													
+                                            </label>
+                                            <div class="custom-upload">
+                                                <span class="custom-upload--title"></span>
+                                                <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button']) ?>
+
+                                            </div>
+                                            <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
+                                            <?= $form->field($model, 'photo')->hiddenInput()->label(FALSE); ?>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-group">
+                                            <label class="is__form__label is__form__label__with-info">
+                                                <span class="is__form__label--title">Identity Document</span> 
+                                            </label>
+                                            <div class="custom-upload">
+                                                <span class="custom-upload--title"></span>
+                                                <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button']) ?>
+
+                                            </div>
+                                            <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
+                                            <?= $form->field($model, 'identity_document')->hiddenInput()->label(FALSE); ?>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-group">
+                                            <label class="is__form__label is__form__label__with-info">
+                                                <span class="is__form__label--title">Signature Document</span> 
+                                            </label>
+                                            <div class="custom-upload">
+                                                <span class="custom-upload--title"></span>
+                                                <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button']) ?>
+
+                                            </div>
+                                            <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
+                                            <?= $form->field($model, 'signature')->hiddenInput()->label(FALSE); ?>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-group">
+                                            <label class="is__form__label is__form__label__with-info">
+                                                <span class="is__form__label--title">Birth Certificate</span> 
+                                            </label>
+                                            <div class="custom-upload">
+                                                <span class="custom-upload--title"></span>
+                                                <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button']) ?>
+
+                                            </div>
+                                            <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
+                                            <?= $form->field($model, 'birth_certificate')->hiddenInput()->label(FALSE); ?>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-group">
+                                            <label class="is__form__label is__form__label__with-info">
+                                                <span class="is__form__label--title">Previous Qualification Certificate</span> 
+                                            </label>
+                                            <div class="custom-upload">
+                                                <span class="custom-upload--title"></span>
+                                                <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button']) ?>
+
+                                            </div>
+                                            <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
+                                            <?= $form->field($model, 'previous_qualification_certificate')->hiddenInput()->label(FALSE); ?>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-group">
+                                            <label class="is__form__label is__form__label__with-info">
+                                                <span class="is__form__label--title">Correspondence Certificate</span> 
+                                            </label>
+                                            <div class="custom-upload">
+                                                <span class="custom-upload--title"></span>
+                                                <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button']) ?>
+
+                                            </div>
+                                            <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
+                                            <?= $form->field($model, 'correspondence_certificate')->hiddenInput()->label(FALSE); ?>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-group">
+                                            <label class="is__form__label is__form__label__with-info">
+                                                <span class="is__form__label--title">Any Other Certificate</span> 
+                                            </label>
+                                            <div class="custom-upload">
+                                                <span class="custom-upload--title"></span>
+                                                <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button']) ?>
+
+                                            </div>
+                                            <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
+                                            <?= $form->field($model, 'other_certificate')->hiddenInput()->label(FALSE); ?>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

@@ -28,7 +28,7 @@ class RegistrationController extends AppController
                 Yii::$app->session->set('state_code', $model->state_code);
                 Yii::$app->session->set('identity_type', $model->identity_type);
                 Yii::$app->session->set('identity_no', $model->identity_no);
-                Yii::$app->session->set('course_id', $model->course_id);
+                Yii::$app->session->set('course_code', $model->course_code);
                 return $this->redirect(['basic-detail']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -38,7 +38,7 @@ class RegistrationController extends AppController
     
     public function actionBasicDetail()
     {
-        $courseId = Yii::$app->session->get('course_id');
+        $courseId = Yii::$app->session->get('course_code');
         if(empty($courseId)){
             return $this->redirect(['index']);
         }

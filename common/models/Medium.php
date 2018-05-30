@@ -49,6 +49,10 @@ class Medium extends BaseMedium
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
         }
+        
+        if (isset($params['courseCode'])) {
+            $modelAQ->andWhere($tableName.'.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
+        }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
@@ -66,6 +70,30 @@ class Medium extends BaseMedium
     public static function getMediumList($params = [])
     {
         return self::findByParams($params);
+    }
+    
+    public static function getStudyMediumDropdown($courseCode = NULL)
+    {
+        $params = [
+            'courseCode' => $courseCode,
+        ];
+        $queryParams = [
+            'selectCols' => [
+                'medium.code', 'medium.name'
+            ],
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => 'all',
+        ];
+        $mediumModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if ($mediumModel !== NULL) {
+            foreach ($mediumModel as $value) {
+                $list[$value['code']] = $value['name'];
+            }
+        }
+       
+        return $list;
     }
 
 }

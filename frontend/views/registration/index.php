@@ -60,7 +60,7 @@ $form = ActiveForm::begin([
                                     </div>
                                     <div class="col-12 col-md-4">
                                         <?=
-                                            $form->field($model, 'course_id', [
+                                            $form->field($model, 'course_code', [
                                             'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                             ->dropDownList(\common\models\Course::getCourseDropdown(), ['class' => 'chzn-search', 'prompt' => 'Select Course']
