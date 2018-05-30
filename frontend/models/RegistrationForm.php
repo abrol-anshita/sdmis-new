@@ -31,6 +31,7 @@ class RegistrationForm extends \yii\base\Model {
     public $permanent_pin_code;
     public $permanent_telephone_code;
     public $permanent_telephone_no;
+    public $same_as_permanent_address;
     public $correspondence_house_no;
     public $correspondence_street;
     public $correspondence_village;
