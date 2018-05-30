@@ -31,10 +31,17 @@ RegistrationController.CreateUpdate = (function ($) {
             $('#mother-middle-name').html(motherName[1]);
             $('#mother-last-name').html(motherName.splice(2).join(' '));
         });
-        console.log('log this');
-        if ($('#BasicDetailForm').find('.has-error').length) {
-            alert('form Has Errors');
-        }
+
+        $('#BasicDetailForm').on('afterValidate', function (event, messages, errorAttributes) {
+            if ($('#BasicDetailForm').find('.has-error').length) {
+                $("#accordion .collapse").each(function (index, value) {
+                    if (!$(this).hasClass('show')) {
+                        $(this).addClass('show');
+                    }
+                });
+            }
+        });
+
     };
     return {
         init: function () {
