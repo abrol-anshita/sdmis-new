@@ -9,6 +9,8 @@ namespace components;
  */
 class Sms extends \yii\base\Component
 {
+    const API_FOXXGLOVE = 'foxglove';
+    const API_JUSTSMS = 'justsms';
 
     public $username;
     public $password;
@@ -17,14 +19,14 @@ class Sms extends \yii\base\Component
     public $apiUrl;
     public $type;
     public $response = [];
-    public $deliveryApiUrl = 'http://sms.foxxglove.com/api/mt/GetDelivery';
+    public $callbackUrl = 'http://sms.foxxglove.com/api/mt/GetDelivery';
 
     public function send($mobile, $message)
     {
-        if ($this->type === \common\models\Integration::API_FOXXGLOVE) {
+        if ($this->type === sel::API_FOXXGLOVE) {
             $this->foxxGlove($mobile, $message);
         }
-        else {
+        else if ($this->type == self::API_JUSTSMS) {
             $this->justSms($mobile, $message);
         }
     }
@@ -36,27 +38,20 @@ class Sms extends \yii\base\Component
 
         $this->response['success'] = FALSE;
         $this->response['response'] = $response;
+        $this->response['message'] = 'SEND';
 
         if ($decodeResponse['ErrorCode'] === '000') {
             $this->response['success'] = TRUE;
+            $this->response['message'] = 'FAILED';
         }
     }
 
     public function justSms($mobile, $message)
     {
-        $response = file_get_contents($this->apiUrl . "?username=$this->username&pass=$this->password&senderid=$this->senderId&dest_mobileno=$mobile&message=$message");
-
-        $this->response['success'] = FALSE;
-        $this->response['message'] = $response;
-
-        if (empty($response)) {
-            $this->response['success'] = TRUE;
-            $this->response['message'] = 'SENT';
-        }
+        // do it later if needed
     }
 
-    
-    public function reteriveSmsDetail($jobId, $params = [])
+    public function foxxgloveCallbackDetails($jobId, $params = [])
     {
         $response = \components\Helper::httpGet($this->deliveryApiUrl . "?APIKey=$this->apiKey&jobid={$jobId}");
         $this->response = $response;

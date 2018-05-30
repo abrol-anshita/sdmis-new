@@ -56,7 +56,6 @@ class PaymentController extends HomeController
         $transactionModel = new \common\models\Transaction;
         $orderId = $transactionModel->createTransactionId('PU');
 
-
         $requestedParams = [
             'key' => $this->payuObj->merchantKey,
             'txnid' => $orderId,
@@ -104,11 +103,11 @@ class PaymentController extends HomeController
     }
 
     /**
-     * Handles Payu Response
+     * Handles Payu Success Response
      * @return type
      * @throws \components\exceptions\AppException
      */
-    public function actionPayuResponse()
+    public function actionPayuSuccess()
     {
         if (!Yii::$app->request->isPost) {
             new \components\exceptions\AppException('Invalid Request.');
@@ -154,7 +153,56 @@ class PaymentController extends HomeController
             throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
         }
 
-        return $transactionId;
+        return $this->render('thank-you', ['transactionId' => $transactionId]);
+    }
+    
+    
+    /**
+     * Handles Payu Failed Response
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionPayuFailed()
+    {
+        if (!Yii::$app->request->isPost) {
+            new \components\exceptions\AppException('Invalid Request.');
+        }
+
+        $payuSessionKey = $params["txnid"];
+        if (!$session->has($payuSessionKey)) {
+            throw new \components\exceptions\AppException("Invalid Payu Response.");
+        }
+
+        $transactionId = 0;
+        $transaction = \Yii::$app->db->beginTransaction();
+
+        try {
+            $transactionId = $session->get($payuSessionKey);
+
+            $status = \common\models\Transaction::TYPE_STATUS_FAILED;
+            $message = [
+                'type' => 'error',
+                'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
+            ];
+
+            
+            $transactionModel = \common\models\Transaction::findById($transactionId);
+            $transactionModel->amount = $postParams['amount'];
+            $transactionModel->status = $status;
+            $transactionModel->response = \yii\helpers\Json::encode($postParams);
+            $transactionModel->save();
+
+            $transaction->commit();
+            Yii::$app->session->setFlash($message['type'], $message['message']);
+            $session->remove($payuSessionKey);
+        }
+        catch (Exception $ex) {
+            $transaction->rollBack();
+            $session->remove($payuSessionKey);
+            throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
+        }
+
+         return $this->render('thank-you', ['transactionId' => $transactionId]);
     }
 
     /**

@@ -112,7 +112,7 @@ class Transaction extends BaseTransaction
     {
         try {
             $params = [
-                'selectCols' => 'id',
+                'selectCols' => 'id,created_at',
                 'isProcessed' => self::RECORD_IS_NOT_PROCESS,
                 'status' => self::TYPE_STATUS_FOR_CREATED,
                 'limit' => $limit
@@ -122,8 +122,20 @@ class Transaction extends BaseTransaction
             if ($transactionModel == NULL) {
                 return FALSE;
             }
+            
+            $transactionList =[];
+            
+            foreach($transactionModel as $transaction){
 
-            $transactionData = \yii\helpers\ArrayHelper::getColumn($transactionModel, 'id');
+                $currentTime = time();
+                $transactionTime = $transaction['created_at'];
+                $fetchedTime = 1800 + $transactionTime;
+                if ($fetchedTime < $currentTime) {
+                    $transactionList[$i] = $transaction['id'];
+                }
+            }
+
+            $transactionData = $transactionList;//\yii\helpers\ArrayHelper::getColumn($transactionModel, 'id');
 
             //Create a Job
             $jobData = [
@@ -179,7 +191,6 @@ class Transaction extends BaseTransaction
                 $isProcessed = self::RECORD_IS_PROCESSED_FAILED;
 
                 if ($transactionModel['type'] === self::TYPE_PAYU) {
-
 
                     \Yii::$app->payu->retrievesOrder($transactionModel['transaction_id']);
                     $response = \yii\helpers\Json::encode(\Yii::$app->response); // response from payu
