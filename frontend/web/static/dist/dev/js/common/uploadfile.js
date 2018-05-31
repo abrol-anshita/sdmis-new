@@ -26,16 +26,6 @@
     };
     
     $.fn.upload = function ($modal, opts) {
-//        $.fn.modal.defaults.spinner = $.fn.modalmanager.defaults.spinner =
-//                '<div class="loading-spinner" style="width: 200px; margin-left: -100px;">' +
-//                '<div class="loader">' +
-//                '<span><img width="24" height="24" src="' + staticPath + '/dist/images/loading.svg"></span>' +
-//                '<span class="text">please wait...</span>' +
-//                '</div>' +
-//                '</div>';
-
-
-//        $('body').modalmanager('loading');
         setTimeout(function () {
             $.get(baseHttpPath + '/admin/upload-file/upload-modal', function (data) {
                 $modal.html(data).modal('show');
@@ -46,6 +36,7 @@
             new Dropzone("#upload-dropzone-file", {
                 maxFiles: opts.maxImage,
                 paramName: "file",
+                autoDiscover: false,
                 addRemoveLinks: opts.addRemoveLinks,
                 maxFilesize: opts.maxFilesize,
                 uploadMultiple: opts.uploadMultiple,
@@ -77,16 +68,4 @@
             });
         });
     };
-    
-     $('a.uploadFileBtn').uploadFile({
-            maxImage:1,
-            cloudUpload: true,
-            addRemoveLinks: false,
-            acceptedFiles: ".jpg,.png,.gif",
-            onSuccess: function (file, data) {
-
-               
-           }
-        });
-
 }(jQuery));

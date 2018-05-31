@@ -5,7 +5,7 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
 $this->title = 'Online Admission-NIOS';
-echo $courseId;
+echo $courseCode;
 $this->registerJs('RegistrationController.createUpdate();');
 ?>
 <?php
@@ -307,7 +307,7 @@ $form = ActiveForm::begin([
                                             </label>
                                             <div class="custom-upload">
                                                 <span class="custom-upload--title input__category"></span>
-                                                <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button uploadFileBtn']) ?>
+                                                <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button upload__category']) ?>
                                             </div>
                                             <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
                                             <?= $form->field($model, 'category_certificate')->hiddenInput()->label(FALSE); ?>
@@ -517,14 +517,3 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <?php ActiveForm::end(); ?>
-
-<?php
-$this->registerJs(<<<JS
-    $(".date_of_birth").datepicker({
-        format: 'dd-mm-yyyy',
-        autoclose: true,
-        endDate: new Date('07-01-2003')
-    });
-JS
-);
-?>

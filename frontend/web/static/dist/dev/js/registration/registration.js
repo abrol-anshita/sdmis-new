@@ -20,7 +20,11 @@ RegistrationController.CreateUpdate = (function ($) {
                 });
             }
         });
-        
+        $(".date_of_birth").datepicker({
+            format: 'dd-mm-yyyy',
+            autoclose: true,
+            endDate: new Date('07-01-2003')
+        });
     };
     
     function nameHint(){
@@ -84,16 +88,7 @@ RegistrationController.CreateUpdate = (function ($) {
     }
     
     function uploadFile(){
-        $('button.uploadFileBtn').uploadFile({
-            maxImage:1,
-            cloudUpload: false,
-            addRemoveLinks: false,
-            acceptedFiles: ".jpg,.png,.gif",
-            onSuccess: function (file, data) {
-                console.log(data);
-            }
-        });
-        
+        var file = 'http://res.cloudinary.com/cognitives/image/upload/c_limit,h_1900,w_1900/idp05avebelbxjeiprsn';
         $('.upload__category').on('click', function(){
             $('#registrationform-category_certificate').val(file);
             $('.input__category').html(file);

@@ -2,6 +2,7 @@
 
 namespace frontend\models;
 
+use Yii;
 /**
  * Description of RegistrationForm
  *
@@ -10,6 +11,8 @@ namespace frontend\models;
 class RegistrationForm extends \yii\base\Model {
 
     //Step 1
+    public $stream_code;
+    public $block_code;
     public $state_code;
     public $identity_type;
     public $identity_no;
@@ -65,7 +68,7 @@ class RegistrationForm extends \yii\base\Model {
     public function rules() 
     {
         return [
-            [['state_code', 'course_code', 'identity_type'], 'required', 'on' => self::SCENARIO_FIRST_STEP],
+            [['state_code', 'course_code', 'identity_type', 'stream_code', 'block_code'], 'required', 'on' => self::SCENARIO_FIRST_STEP],
             ['identity_no', 'required', 'when' => function ($model) {
                     return $model->identity_type !== 'aadhar';
                 }, 'whenClient' => "function (attribute, value) {
@@ -151,6 +154,60 @@ class RegistrationForm extends \yii\base\Model {
             'female' => 'Female',
             'transgender' => 'Transgender'
         ];
+    }
+    
+    public function loadBasicDetails($guid)
+    {
+        $studentModel = \common\models\Student::findByGuid($guid);
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('Invalid guid');
+        }
+        $this->state_code = $studentModel['state_code'];
+    }
+    
+    public function postBasicDetails()
+    {
+        $StudentGuid = Yii::$app->session->get('guid');
+        if(!empty($StudentGuid)){
+            $student = \common\models\Student::findByGuid($StudentGuid, [
+                'resultFormat' => 'object'
+            ]);
+        }else{
+            $student = new \common\models\Student;
+        }
+        $student->stream_code = $this->stream_code;
+        $student->block_code = $this->block_code;
+        $student->first_name = $this->name;
+        $student->father_name = $this->father_name;
+        $student->mother_name = $this->mother_name;
+        $student->date_of_birth = date('Y-m-d', strtotime($this->date_of_birth));
+        $student->gender = $this->gender;
+        $student->aadhaar_number = $this->aadhaar_no;
+        $student->mobile_no = $this->mobile_no;
+        $student->email = $this->email;
+        $student->house_number = $this->permanent_house_no;
+        $student->street = $this->permanent_street;
+        $student->village = $this->permanent_village;
+        $student->village = $this->permanent_village;
+        $student->state_code = $this->state_code;
+        $student->district_code = $this->permanent_district;
+        $student->std_code = $this->permanent_telephone_code;
+        $student->telephone = $this->permanent_telephone_no;
+        $student->pincode = $this->permanent_pin_code;
+        $student->cros_house_number = $this->correspondence_house_no;
+        $student->cros_street = $this->correspondence_street;
+        $student->cros_village = $this->correspondence_village;
+        $student->cros_state_code = $this->correspondence_state;
+        $student->cros_district_code = $this->correspondence_district;
+        $student->cros_std_code = $this->correspondence_telephone_code;
+        $student->cros_telephone = $this->correspondence_telephone_no;
+        $student->cros_pincode = $this->correspondence_pin_code;
+        $student->social_class_id = $this->category;
+        $student->is_exserviceman = $this->ex_serviceman;
+        $student->disability_id = $this->disability;
+        $student->orphan_id = $this->orphan;
+        $student->save();
+        Yii::$app->session->set('guid', $student->guid);
     }
 
 }

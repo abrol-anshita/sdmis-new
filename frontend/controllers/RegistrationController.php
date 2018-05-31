@@ -20,11 +20,11 @@ class RegistrationController extends AppController
 
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_FIRST_STEP;
-        if($model->load(Yii::$app->request->post())){
+        if(Yii::$app->request->isPost){
+            $model->load(Yii::$app->request->post());
             if($model->validate()){
                 Yii::$app->session->set('stream_code', 1);
                 Yii::$app->session->set('block_code', 1);
-                Yii::$app->session->set('state_code', $model->state_code);
                 Yii::$app->session->set('state_code', $model->state_code);
                 Yii::$app->session->set('identity_type', $model->identity_type);
                 Yii::$app->session->set('identity_no', $model->identity_no);
@@ -38,43 +38,41 @@ class RegistrationController extends AppController
     
     public function actionBasicDetail()
     {
-        $courseId = Yii::$app->session->get('course_code');
-        if(empty($courseId)){
+        if(empty(Yii::$app->session->get('stream_code')) || empty(Yii::$app->session->get('block_code'))){
+            return $this->redirect(['stream-selection']);
+        }
+        if(empty(Yii::$app->session->get('course_code')) || empty(Yii::$app->session->get('state_code'))){
             return $this->redirect(['index']);
         }
+        $StudentGuid = Yii::$app->session->get('guid');
         $model = new \frontend\models\RegistrationForm;
+        if(!empty($StudentGuid)){
+            $model->loadBasicDetails($StudentGuid);
+        }
         $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP;
         $model->permanent_state = Yii::$app->session->get('state_code');
-        if($model->load(Yii::$app->request->post())){
+        if(Yii::$app->request->isPost){
+            $model->load(Yii::$app->request->post());
+            if(empty($StudentGuid)){
+                $model->stream_code = Yii::$app->session->get('stream_code');
+                $model->block_code = Yii::$app->session->get('block_code');
+                $model->state_code = Yii::$app->session->get('state_code');
+                $model->identity_type = Yii::$app->session->get('identity_type');
+                $model->identity_no = Yii::$app->session->get('identity_no');
+                $model->course_code = Yii::$app->session->get('course_code');
+            }
+            
             if($model->validate()){
-                $StudentGuid = Yii::$app->session->get('guid');
-                if(!empty($StudentGuid)){
-                    $student = \common\models\Student::findByGuid($StudentGuid, [
-                        'resultFormat' => 'object'
-                    ]);
-                }else{
-                    $student = new \common\models\Student;
-                }
-                $nameArr = explode(" ",$model->name);
-                $student->first_name = $nameArr[0];
-                $student->last_name = $nameArr[1];
-                $student->father_name = $model->father_name;
-                $student->mother_name = $model->mother_name;
-                $student->date_of_birth = date('Y-m-d', strtotime($model->date_of_birth));
-                $student->gender = $model->gender;
-                $student->aadhaar_number = $model->aadhaar_no;
-                $student->mobile_no = $model->mobile_no;
-                $student->email = $model->email;
-                $student->stream_code = Yii::$app->session->get('stream_code');
-                $student->block_code = Yii::$app->session->get('block_code');
-                $student->state_code = Yii::$app->session->get('state_code');
-                $student->save();
-                Yii::$app->session->set('guid', $student->guid);
-                var_dump(Yii::$app->session->get('guid'));die;
+                $model->postBasicDetails();
+                return $this->redirect(['optional-details']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        return $this->render('_basic-detail', ['model' => $model, 'courseId' => $courseId]);
+        return $this->render('_basic-detail', ['model' => $model, 'courseCode' => Yii::$app->session->get('course_code')]);
+    }
+    
+    public function actionOptionalDetails(){
+        var_dump(Yii::$app->session->get('guid'));
     }
 
 }
