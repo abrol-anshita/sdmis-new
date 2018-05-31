@@ -67,52 +67,14 @@
             @include margin(8 0);
         }
     }
-    &.grey {
-        background: $black none repeat scroll 0 0;
-        color: $white !important;
-        border-color: $black;
-        &:hover, &:focus {
-        }
-    }
     &.blue { 
         background: $blue none repeat scroll 0 0;
         color: $white !important;
         border-color: $blue;
-        @include box-shadow(0 6px 0 0 darken($blue,8%));
-        &:hover {
-            @include box-shadow(0 4px 0 0 darken($blue,8%));
-            top: 2px;
-        }
+        @include box-shadow(0 6px 0 0 darken($blue,8%)); 
         &:active {
             @include box-shadow(0 0px 0 0 darken($blue,8%));
             top: 6px;
-        }
-    }
-    &.darkBlue {
-        background: $darkBlue none repeat scroll 0 0;
-        color: $white !important;
-        border-color: $darkBlue;
-        &:hover, &:focus {
-            background: lighten($darkBlue, 8%) none repeat scroll 0 0;
-            border-color: lighten($darkBlue, 8%);
-        }
-    }
-    &.red {
-        background: $red none repeat scroll 0 0;
-        color: $white !important;
-        border-color: $red;
-        &:hover, &:focus {
-            background: darken($red, 8%) none repeat scroll 0 0;
-            border-color: darken($red, 8%); 
-        }
-    }
-    &.green {
-        background: $green none repeat scroll 0 0;
-        color: $darkBlue !important;
-        border-color: $green;
-        &:hover, &:focus {
-            background: darken($green, 8%) none repeat scroll 0 0;
-            border-color: darken($green, 8%); 
         }
     }
     &.orange {
@@ -120,10 +82,6 @@
         color: $white !important;
         border-color: $orange2;
         @include box-shadow(0 6px 0 0 darken($orange2,8%));
-        &:hover {
-            @include box-shadow(0 4px 0 0 darken($orange2,8%));
-            top: 2px; 
-        }
         &:active {
             @include box-shadow(0 0px 0 0 darken($orange2,8%));
             top: 6px;
@@ -132,10 +90,6 @@
     &--small {
         &.blue {
             @include box-shadow(0 4px 0 0 darken($blue,8%));
-            &:hover {
-                @include box-shadow(0 2px 0 0 darken($blue,8%));
-                top: 2px;
-            }
             &:active {
                 @include box-shadow(0 0px 0 0 darken($blue,8%));
                 top: 4px;
@@ -143,10 +97,6 @@
         }
         &.orange {
             @include box-shadow(0 4px 0 0 darken($orange2,8%));
-            &:hover {
-                @include box-shadow(0 2px 0 0 darken($orange2,8%));
-                top: 2px;
-            }
             &:active {
                 @include box-shadow(0 0px 0 0 darken($orange2,8%));
                 top: 4px;
@@ -162,6 +112,6 @@
         }
     }
     &:focus {
-        outline: none;
+        outline: none !important;
     }
 }

@@ -53,8 +53,19 @@
         &--prev, &--next {
             color: $grey2;
             cursor: pointer;
+            outline: none !important;
+            border: none;
+            background: none repeat scroll 0 0;
             &:hover, &:focus,&.active {
                 color: $blue;
+            }
+            &.disabled {
+                cursor: not-allowed;
+                color: $grey2;
+                @include opacity(0.5);
+                &:hover, &:focus,&.active {
+                    color: $grey2;
+                }
             }
         }
     }
