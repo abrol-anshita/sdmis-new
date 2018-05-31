@@ -84,7 +84,15 @@ RegistrationController.CreateUpdate = (function ($) {
     }
     
     function uploadFile(){
-        var file = 'http://res.cloudinary.com/cognitives/image/upload/c_limit,h_1900,w_1900/idp05avebelbxjeiprsn';
+        $('button.uploadFileBtn').uploadFile({
+            maxImage:1,
+            cloudUpload: false,
+            addRemoveLinks: false,
+            acceptedFiles: ".jpg,.png,.gif",
+            onSuccess: function (file, data) {
+                console.log(data);
+            }
+        });
         
         $('.upload__category').on('click', function(){
             $('#registrationform-category_certificate').val(file);

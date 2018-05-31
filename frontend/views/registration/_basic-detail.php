@@ -307,7 +307,7 @@ $form = ActiveForm::begin([
                                             </label>
                                             <div class="custom-upload">
                                                 <span class="custom-upload--title input__category"></span>
-                                                <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button upload__category']) ?>
+                                                <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button uploadFileBtn']) ?>
                                             </div>
                                             <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
                                             <?= $form->field($model, 'category_certificate')->hiddenInput()->label(FALSE); ?>
@@ -384,7 +384,7 @@ $form = ActiveForm::begin([
                                         <?= $form->field($model, 'previous_qualification', [
                                             'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                ->dropDownList([], ['class' => 'chzn-search'])
+                                                ->dropDownList([1 => 'V', 2 => 'VI', 3 => 'VII', 4 => 'VIII', 5 => 'IX', 10 => 'No Schooling'], ['class' => 'chzn-search'])
                                                 ->label('<span class="is__form__label--title">Your Previous Qualificationy</span>'); 
                                         ?>
                                     </div>
@@ -392,7 +392,7 @@ $form = ActiveForm::begin([
                                         <?= $form->field($model, 'part_admission', [
                                             'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                ->dropDownList([], ['class' => 'chzn-search'])
+                                                ->dropDownList([ 0 => 'No', 1 => 'Yes'], ['class' => 'chzn-search'])
                                                 ->label('<span class="is__form__label--title">Part Admission or Dual Enrollment</span>'); 
                                         ?>
                                     </div>
