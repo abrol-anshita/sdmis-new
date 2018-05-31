@@ -122,8 +122,8 @@ $form = ActiveForm::begin([
                             <div class="is__form white--bg">
                                 <div class="row">
                                     <div class="col-12 col-md-6">
-                                        <div class="is__form__subhead">
-                                            <h4>Permanent Address</h4>
+                                        <div class="is__form__sub-head">
+                                            <div class="is__form__sub-head--title">Permanent Address</div>
                                         </div>
                                         <div class="row">
                                             <div class="col-12 col-md-12">
@@ -198,9 +198,17 @@ $form = ActiveForm::begin([
                                         </div>
                                     </div>
                                     <div class="col-12 col-md-6">
-                                        <div class="is__form__subhead">
-                                            <h4>Correspondence Address</h4>
-                                            <?= $form->field($model, 'same_as_permanent_address')->checkbox()->label('Same as Permanent Address'); ?>
+                                        <div class="is__form__sub-head">
+                                            <div class="is__form__sub-head--title">Correspondence Address</div>
+                                            <div class="is__form__sub-head--optionSet">
+                                                <div class="checkbox pull-left field-RememberMe">
+                                                    <label>
+                                                        <input id="RememberMe" name="LoginForm[rememberMe]" value="1" checked="" type="checkbox">
+                                                        <span for="RememberMe">Same as Permanent Address</span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <?php // echo $form->field($model, 'same_as_permanent_address')->checkbox()->label('Same as Permanent Address'); ?>
                                         </div>
                                         <div class="row">
                                             <div class="col-12 col-md-12">

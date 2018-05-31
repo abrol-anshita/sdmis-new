@@ -161,9 +161,129 @@
         }
         
     }
-    &__subhead {
+    &__sub-head {
         background: $grey none repeat scroll 0 0;
-        padding: 12px;
-        margin-bottom: 15px;
+        @include padding(12);
+        @include margin-bottom(15);
+        @include flexbox();
+        @include justify-content(space-between); 
+    }
+    .checkbox, .radio {
+        width:auto;
+        position:relative;
+    }
+    .checkbox.pull-left, .radio.pull-left,
+    .checkbox.pull-right, .radio.pull-right {
+        float:none!important;
+    }
+    .checkbox span,
+    .radio span {
+        color:$zblack;
+        cursor:pointer;
+        font-size:12px;
+        margin-right:0px;
+        line-height:18px;
+        position:relative;
+        font-weight:normal;
+        display:inline-block;
+    }
+    .checkbox span,
+    .radio span {
+        &.extreme-right {
+            float:right;
+        }
+    }
+    .checkbox.pull-left span,
+    .radio.pull-left span {
+        padding-left:26px;
+    }
+    .checkbox.pull-right span,
+    .radio.pull-right span {
+        padding-right:26px;
+    }
+    .radio input[type=radio],
+    .checkbox input[type=checkbox] {
+        display: none;
+    }
+    .radio span:before, .checkbox span:before {
+        content:"";
+        width:18px;
+        height:18px;
+        box-shadow:none;
+        position:absolute;
+        display:inline-block;
+        background-color:$white;
+        -webkit-box-shadow:none;
+    }
+    .radio.pull-left span:before, .checkbox.pull-left span:before {
+        left:0;
+        margin-right:10px;
+    }
+    .radio.pull-right span:before, .checkbox.pull-right span:before {
+        right:0;
+        margin-right:0px;
+    }
+    .radio span:before,
+        .checkbox span:before {
+        border:1px solid $border;
+    }
+    .radio span:before {
+        @include border-radius(50%);
+    }
+    .checkbox span:before {
+        @include border-radius(2px);
+    }
+    .checkbox span, .radio span {
+        margin-bottom:0px;
+    }
+    .checkbox span:empty, .radio span:empty {
+        margin-bottom:15px;
+    }
+    .radio input[type=radio]:checked + span:before,
+        .checkbox input[type=checkbox]:checked + span:before {
+        color:#ffffff;
+        text-align:center;
+        background-color:$white;
+    }
+    .radio input[type=radio]:checked + span:before,
+        .checkbox input[type=checkbox]:checked + span:before {
+        border:1px solid $border;
+    }
+    .radio.error input[type=radio]:checked + span:before,
+        .checkbox.error input[type=checkbox]:checked + span:before {
+        color:#ffffff;
+        text-align:center;
+        background-color:#e49291;
+    }
+    .radio.error input[type=radio]:checked + span:before,
+        .checkbox.error input[type=checkbox]:checked + span:before {
+        border:1px solid #bb5e5c;
+    }
+    .radio input[type=radio]:checked + span:before {
+        font-size:0px;
+        line-height:16px;
+        font-weight:normal;
+        content:url('../images/icons/radio-blue.svg');
+    }
+    .checkbox input[type=checkbox]:checked + span:before {
+        font-size:0px;
+        line-height:16px;
+        font-weight:normal;
+        content:url('../images/icons/check-blue.svg');
+    }
+    .radio.error label:before {
+        color:#d93241;
+        *color:#d93241;
+        box-shadow:none;
+        border:1px solid #d93240;
+        *border:1px solid #d93240;
+        background-color:#d93240;
+        *background-color:#d93240;
+    }
+    .checkbox.error input[type=checkbox]:checked + label:before, .radio.error input[type=radio]:checked + label:before {
+        color:white;
+        *color:#ffffff;
+        background-color:#d93240;
+        *background-color:#d93240;
     }
 }
