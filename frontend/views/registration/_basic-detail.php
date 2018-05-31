@@ -5,7 +5,6 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
 $this->title = 'Online Admission-NIOS';
-echo $courseCode;
 $this->registerJs('RegistrationController.createUpdate();');
 ?>
 <?php
@@ -20,6 +19,7 @@ $form = ActiveForm::begin([
 <div class="row">
     <div class="col-12">
         <?= $this->render('partials/_tabs.php') ?>
+        <div class="is__section-head">Online Registration Form For <?= \common\models\Course::getNameByCode(Yii::$app->session->get('course_code'))?></div>
         <div class="is__accordion">
             <div id="accordion">
                 <div class="card">

@@ -42,8 +42,8 @@ class Course extends BaseCourse
             $modelAQ->select($tableName.'.*');
         }
 
-        if (isset($params['id'])) {
-            $modelAQ->andWhere($tableName.'.id =:id', [':id' => $params['id']]);
+        if (isset($params['code'])) {
+            $modelAQ->andWhere($tableName.'.code =:code', [':code' => $params['code']]);
         }
 
         if (isset($params['guid'])) {
@@ -87,5 +87,14 @@ class Course extends BaseCourse
     public static function getCoursesList($params = [])
     {
         return self::findByParams($params);
+    }
+    
+    public static function getNameByCode($code)
+    {
+        $data = self::findByCode($code, []);
+        if(!empty($data)){
+            return $data['name'];
+        }
+        return '';
     }
 }

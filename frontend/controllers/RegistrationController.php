@@ -17,8 +17,10 @@ class RegistrationController extends AppController
         $states = \common\models\location\State::getStateDropdown();
         
         $courses = \common\models\Course::getCoursesList();
-
         $model = new \frontend\models\RegistrationForm;
+        if(!empty(Yii::$app->session->get('course_code')) || !empty(Yii::$app->session->get('state_code'))){
+            $model->loadStateData();
+        }
         $model->scenario = RegistrationForm::SCENARIO_FIRST_STEP;
         if(Yii::$app->request->isPost){
             $model->load(Yii::$app->request->post());
@@ -53,14 +55,12 @@ class RegistrationController extends AppController
         $model->permanent_state = Yii::$app->session->get('state_code');
         if(Yii::$app->request->isPost){
             $model->load(Yii::$app->request->post());
-            if(empty($StudentGuid)){
-                $model->stream_code = Yii::$app->session->get('stream_code');
-                $model->block_code = Yii::$app->session->get('block_code');
-                $model->state_code = Yii::$app->session->get('state_code');
-                $model->identity_type = Yii::$app->session->get('identity_type');
-                $model->identity_no = Yii::$app->session->get('identity_no');
-                $model->course_code = Yii::$app->session->get('course_code');
-            }
+            $model->stream_code = Yii::$app->session->get('stream_code');
+            $model->block_code = Yii::$app->session->get('block_code');
+            $model->state_code = Yii::$app->session->get('state_code');
+            $model->identity_type = Yii::$app->session->get('identity_type');
+            $model->identity_no = Yii::$app->session->get('identity_no');
+            $model->course_code = Yii::$app->session->get('course_code');
             
             if($model->validate()){
                 $model->postBasicDetails();

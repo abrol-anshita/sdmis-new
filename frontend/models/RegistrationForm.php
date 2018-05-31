@@ -156,6 +156,14 @@ class RegistrationForm extends \yii\base\Model {
         ];
     }
     
+    public function loadStateData()
+    {
+        $this->state_code = Yii::$app->session->get('state_code');
+        $this->identity_type = Yii::$app->session->get('identity_type');
+        $this->identity_no = Yii::$app->session->get('identity_no');
+        $this->course_code = Yii::$app->session->get('course_code');
+    }
+    
     public function loadBasicDetails($guid)
     {
         $studentModel = \common\models\Student::findByGuid($guid);
@@ -163,6 +171,37 @@ class RegistrationForm extends \yii\base\Model {
             throw new \components\exceptions\AppException('Invalid guid');
         }
         $this->state_code = $studentModel['state_code'];
+        $this->stream_code = $studentModel['stream_code'];
+        $this->block_code = $studentModel['block_code'];
+        $this->name = $studentModel['first_name'];
+        $this->father_name = $studentModel['father_name'];
+        $this->mother_name = $studentModel['mother_name'];
+        $this->date_of_birth = date('d-m-Y', strtotime($studentModel['date_of_birth']));
+        $this->gender = $studentModel['gender'];
+        $this->aadhaar_no = $studentModel['aadhaar_number'];
+        $this->mobile_no = $studentModel['mobile_no'];
+        $this->email = $studentModel['email'];
+        $this->permanent_house_no = $studentModel['house_number'];
+        $this->permanent_street = $studentModel['street'];
+        $this->permanent_village = $studentModel['village'];
+        $this->permanent_village = $studentModel['village'];
+        $this->state_code = $studentModel['state_code'];
+        $this->permanent_district = $studentModel['district_code'];
+        $this->permanent_telephone_code = $studentModel['std_code'];
+        $this->permanent_telephone_no = $studentModel['telephone'];
+        $this->permanent_pin_code = $studentModel['pincode'];
+        $this->correspondence_house_no = $studentModel['cros_house_number'];
+        $this->correspondence_street = $studentModel['cros_street'];
+        $this->correspondence_village = $studentModel['cros_village'];
+        $this->correspondence_state = $studentModel['cros_state_code'];
+        $this->correspondence_district = $studentModel['cros_district_code'];
+        $this->correspondence_telephone_code = $studentModel['cros_std_code'];
+        $this->correspondence_telephone_no = $studentModel['cros_telephone'];
+        $this->correspondence_pin_code = $studentModel['cros_pincode'];
+        $this->category = $studentModel['social_class_id'];
+        $this->ex_serviceman = $studentModel['is_exserviceman'];
+        $this->disability = $studentModel['disability_id'];
+        $this->orphan = $studentModel['orphan_id'];
     }
     
     public function postBasicDetails()
