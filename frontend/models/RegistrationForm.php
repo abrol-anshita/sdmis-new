@@ -76,11 +76,11 @@ class RegistrationForm extends \yii\base\Model {
                 }"
             ],
 //          // Adhar enrollment validation  
-            [['identity_no'], 'match', 'pattern' => '/^\d{4}\s\d{5}\s\d{5}$/', 'when' => function($model) {
-                    return $model->identity_type === 'aadhar_enrollment';
-                }, 'whenClient' => "function (attribute, value) {
-                  return $('#registrationform-identity_type').val() === 'aadhar_enrollment';
-              }"],
+//            [['identity_no'], 'match', 'pattern' => '/^\d{4}\s\d{5}\s\d{5}$/', 'when' => function($model) {
+//                    return $model->identity_type === 'aadhar_enrollment';
+//                }, 'whenClient' => "function (attribute, value) {
+//                  return $('#registrationform-identity_type').val() === 'aadhar_enrollment';
+//              }"],
 //          
 //          //Passport validation
             [['identity_no'], 'match', 'pattern' => '/^[A-PR-WYa-pr-wy][0-9]\d\s?\d{4}[1-9]$/', 'when' => function($model) {
@@ -100,7 +100,7 @@ class RegistrationForm extends \yii\base\Model {
             [['name'], 'compare', 'compareAttribute' => 'mother_name', 'operator' => '!=', 'message' => 'Name should not exactly match with Mother\'s Name.'],
             [['father_name'], 'compare', 'compareAttribute' => 'mother_name', 'operator' => '!=', 'message' => 'Father\'s name should not exactly match with Mother\'s Name.'],
             [['mobile_no'], 'match', 'pattern' => '/[6789][0-9]{9}/'],
-            [['aadhaar_no'], 'match', 'pattern' => '/^[1-9]\d{11}$/'],
+            [['aadhaar_no'], 'match', 'pattern' => '/^[2-9]\d{11}$/'],
             [['name', 'father_name', 'mother_name'], 'match', 'pattern' => '/^[^-\s][a-zA-Z_\s-]+$/'],
             [['permanent_house_no', 'permanent_street', 'permanent_village', 'correspondence_house_no', 'correspondence_street', 'correspondence_village'], 'string', 'max' => 255],
             [['permanent_state', 'permanent_district', 'correspondence_state', 'correspondence_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no'], 'integer'],

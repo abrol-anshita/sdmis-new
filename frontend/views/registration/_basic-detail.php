@@ -203,7 +203,7 @@ $form = ActiveForm::begin([
                                             <div class="is__form__sub-head--optionSet">
                                                 <div class="checkbox pull-left field-RememberMe">
                                                     <label>
-                                                        <input id="RememberMe" name="LoginForm[rememberMe]" value="1" checked="" type="checkbox">
+                                                        <input id="registrationform-same_as_permanent_address" name="LoginForm[rememberMe]" value="1" type="checkbox">
                                                         <span for="RememberMe">Same as Permanent Address</span>
                                                     </label>
                                                 </div>
