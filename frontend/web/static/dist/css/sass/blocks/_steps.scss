@@ -1,6 +1,7 @@
 /* steps section
 ================================ */
 .is__steps {
+    display: none;
     &__step {
         a {
             color: $greyish;

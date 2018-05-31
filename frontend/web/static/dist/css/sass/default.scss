@@ -38,7 +38,13 @@ ul li, ol li {
 .tooltip {
     @include font-size(12);
     line-height: 1.5;
-} 
+}
+.is__section-head {
+    background: $white none repeat scroll 0 0;
+    @include margin-bottom(15);
+    @include padding(12 20);
+    font-family: $primary-fonts-bold;
+}
 /* End Basic Coding
    ================================ */
 

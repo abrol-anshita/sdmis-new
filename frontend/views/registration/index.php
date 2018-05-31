@@ -17,6 +17,7 @@ $form = ActiveForm::begin([
 <div class="row">
     <div class="col-12">
         <?= $this->render('partials/_tabs.php') ?>
+        <div class="is__section-head">Online Registration Form For Secondary</div>
         <div class="is__accordion">
             <div id="accordion">
                 <div class="card">
