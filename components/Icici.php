@@ -9,11 +9,11 @@
 namespace components;
 
 /**
- * Description of PayuMoney
+ * Description of Icici
  *
  * @author Ravi
  */
-class PayuMoney extends \yii\base\Component
+class Icici extends \yii\base\Component
 {
 
     public $merchantKey;
@@ -36,45 +36,12 @@ class PayuMoney extends \yii\base\Component
         $this->api = ($this->environment == 'live') ? "https://secure.payu.in" : 'https://test.payu.in';
     }
 
-    public function hashSalt($params = [])
+    public function aes128Encrypt($str, $key)
     {
-        $hash = '';
-        $hashParams = "key|txnid|amount|productinfo|firstname|email|udf1|udf2|udf3|udf4|udf5|udf6|udf7|udf8|udf9|udf10";
-        if (empty($params['hash']) && sizeof($params) > 0) {
-            if (empty($params['key']) || empty($params['txnid']) || empty($params['amount']) || empty($params['firstname']) || empty($params['email']) || empty($params['phone']) || empty($params['productinfo']) || empty($params['surl']) || empty($params['furl']) || empty($params['service_provider'])) {
-                $hashStr = '';
-                $hashVarsSeq = explode('|', $hashParams);
-                foreach ($hashVarsSeq as $index) {
-                    $hashStr .= isset($params[$index]) ? $params[$index] : '';
-                    $hashStr .= '|';
-                }
-                $hashStr .= $this->merchantSalt;
-                $hash = strtolower(hash('sha512', $hashStr));
-            }
-        }
-        return $hash;
-    }
-
-    public function createTransactionId()
-    {
-        // Generate random transaction id
-        return substr(hash('sha256', mt_rand() . microtime()), 0, 20);
-    }
-
-    public function retrieveTransactionDetail($orderId)
-    {
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, $this->retrieveUrl . $orderId);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, TRUE);
-        curl_setopt($ch, CURLOPT_HEADER, FALSE);
-
-        curl_setopt($ch, CURLOPT_HTTPHEADER, array(
-            "Authorization: Bearer 3e5cac39-7e38-4139-8fd6-30adc06a61bd"
-        ));
-
-        $response = curl_exec($ch);
-        curl_close($ch);
-        $this->response = \yii\helpers\Json::decode($response);
+        $block = mcrypt_get_block_size('rijndael_128', 'ecb');
+        $pad = $block - (strlen($str) % $block);
+        $str .=str_repeat(chr($pad), $pad);
+        return base64_encode(mcrypt_encrypt(MCRYPT_RIJNDAEL_128, $key, $str, MCRYPT_MODE_ECB));
     }
 
 }
