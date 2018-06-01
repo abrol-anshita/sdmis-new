@@ -83,7 +83,8 @@ RegistrationController.CreateUpdate = (function ($) {
     }
     function copyAddress(){
         $("#registrationform-same_as_permanent_address").change(function() {
-            var value = $(this).prop("checked") ? true : false;                     
+            var value = $(this).prop("checked") ? true : false;
+            $(this).val(value);
             if(value){
                 $('#registrationform-correspondence_house_no').val($('#registrationform-permanent_house_no').val());
                 $('#registrationform-correspondence_house_no').parent('div.form-group').addClass('disabled');

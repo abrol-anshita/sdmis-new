@@ -44,7 +44,7 @@ class RegistrationController extends AppController
         if(Yii::$app->request->isPost){
             $model->load(Yii::$app->request->post());
             if($model->validate()){
-                if(Yii::$app->session->get('stream_code') !== 3){
+                if(Yii::$app->session->get('stream_code') != 3){
                     $model->existing_learner = 0;
                     $model->enrolment_no = '';
                 }
