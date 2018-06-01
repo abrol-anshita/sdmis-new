@@ -21,7 +21,9 @@ class AuthItem extends BaseAuthItem
 {
 
     CONST TYPE_ROLE = 1;
-    const RESERVED_ROLE = ['SuperAdmin', 'Admin'];
+    const RESERVED_ROLE = [
+        'SuperAdmin', 'Admin','RegionalCenter', 'OnDemand', 'ExamCenter','Examiner', 'Accountant', 'MPDD'
+    ];
 
     /**
      * @inheritdoc
@@ -62,6 +64,24 @@ class AuthItem extends BaseAuthItem
             }
         }
         return $roleList;
+    }
+    
+    public function createReservedRoles()
+    {
+        foreach (self::RESERVED_ROLE as $role) {
+            try {
+                $authRole = Yii::$app->authManager->getRole($role);
+                if (empty($authRole)) {
+                    $addedRole = Yii::$app->authManager->createRole($this->name);
+                    \Yii::$app->authManager->add($addedRole);
+                }
+            }
+            catch (\Exception $ex) {
+                throw $ex;
+            }
+        }
+
+        return TRUE;
     }
 
 }
