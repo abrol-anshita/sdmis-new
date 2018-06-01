@@ -46,13 +46,6 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'attribute' => 'code',
                                     ],
                                     [
-                                        'attribute' => 'course_code',
-                                        'label' => 'Course',
-                                        'value' => function ($data) {
-                                            return (isset($data->course->name)) ? $data->course->name : '';
-                                        }
-                                    ],
-                                    [
                                         'attribute' => 'name',
                                     ],
                                     [

@@ -13,4 +13,19 @@ class HomeController extends AppController
     {
         return $this->render('index');
     }
+    
+    public function actionFirst()
+    {
+        return $this->render('first');
+    }
+    
+    public function actionSecond()
+    {
+        return $this->render('second');
+    }
+    
+     public function actionThird()
+    {
+        return $this->render('third');
+    }
 }

@@ -77,6 +77,10 @@ class District extends BaseDistrict
         if (isset($params['status'])) {
             $modelAQ->andWhere('district.is_active = :status', [':status' => $params['status']]);
         }
+        
+        if (isset($params['stateCode'])) {
+            $modelAQ->andWhere('district.state_code = :stateCode', [':stateCode' => $params['stateCode']]);
+        }
 
         if (isset($params['isDeleted'])) {
             $modelAQ->andWhere('district.is_deleted = :isDeleted', [':isDeleted' => $params['isDeleted']]);
@@ -100,6 +104,27 @@ class District extends BaseDistrict
     public static function getDitsrictList($params = [])
     {
         return self::findByParams($params);
+    }
+    
+    public static function getDistrictDropdown($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'district.code', 'district.name'
+            ],
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => 'all',
+        ];
+        $districtModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if ($districtModel !== NULL) {
+            foreach ($districtModel as $district) {
+                $list[$district['code']] = $district['name'];
+            }
+        }
+       
+        return $list;
     }
 
 }

@@ -39,6 +39,12 @@ ul li, ol li {
     @include font-size(12);
     line-height: 1.5;
 }
+.is__section-head {
+    background: $white none repeat scroll 0 0;
+    @include margin-bottom(15);
+    @include padding(12 20);
+    font-family: $primary-fonts-bold;
+}
 /* End Basic Coding
    ================================ */
 
@@ -54,6 +60,7 @@ ul li, ol li {
 @import 'blocks/pagefooter';
 @import 'blocks/accordion';
 @import 'blocks/dependencies_Breakup'; 
+@import 'blocks/steps'; 
 
 /* Pages Includes
    ================================ */

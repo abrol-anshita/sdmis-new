@@ -18,7 +18,7 @@ class MediumSearch extends Medium
     public function rules()
     {
         return [
-            [['code', 'course_code'], 'integer'],
+            [['code'], 'integer'],
             [['name'], 'safe'],
         ];
     }
@@ -50,8 +50,7 @@ class MediumSearch extends Medium
         $this->load($params);
         
         $query->andFilterWhere([
-            'code' => $this->code,
-            'course_code' => $this->course_code
+            'code' => $this->code
         ]);
         $query->andFilterWhere(['like', 'medium.name', $this->name]);
         $query->orderBy(['medium.created_on' => SORT_DESC]);

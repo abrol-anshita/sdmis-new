@@ -24,7 +24,7 @@ use yii\helpers\Html;
         <div class="clearfix"></div>
 
         <div class="container"><?= $content ?></div>
-
+        <div id="uploadImageModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel"></div>
         <?= $this->render('partials/_javascript.php') ?>
         <?php $this->endBody() ?>
     </body>

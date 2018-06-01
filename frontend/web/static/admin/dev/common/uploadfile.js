@@ -77,16 +77,5 @@
             });
         });
     };
-    
-     $('a.uploadFileBtn').uploadFile({
-            maxImage:1,
-            cloudUpload: true,
-            addRemoveLinks: false,
-            acceptedFiles: ".jpg,.png,.gif",
-            onSuccess: function (file, data) {
-
-               
-           }
-        });
 
 }(jQuery));

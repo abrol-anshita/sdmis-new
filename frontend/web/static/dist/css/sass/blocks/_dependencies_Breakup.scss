@@ -160,3 +160,108 @@
   position: relative;
   overflow: hidden;
 }
+/* Begin Multi select breakup section */
+.custom-multiSelect {
+    .sol-container {
+        .sol-selection-container {
+            @include border-radius(0);
+            .sol-action-buttons {
+                .sol-select-all, .sol-deselect-all {
+                    position: relative;
+                    @include font-size(14);
+                    @include padding-left(20);
+                    &:hover, &:focus {
+                        border-bottom: none;
+                    }
+                    &:before {
+                        content: '';
+                        position: absolute;
+                        left: 0;
+                        top: 0;
+                        display: block;
+                    }
+                }
+                .sol-select-all {
+                    &:before {
+                        content: '\f046';
+                        font-family: $iconfont;
+                    }
+                }
+                .sol-deselect-all {
+                    &:before {
+                        @include size(13px);
+                        @include border-radius(4px);
+                        background: #dedede none repeat scroll 0 0;
+                        border: 1px solid $border;
+                    }
+                }
+            }
+            .sol-option {
+                .sol-label {
+                    @include padding(7 10);
+                    .sol-checkbox {
+                        @include margin-top(4);
+                    }
+                    .sol-label-text {
+                        @include font-size(14);
+                    }
+                }
+                &:hover, &:focus {
+                    background:#f5f5f5 none repeat scroll 0 0!important;
+                    color: $zblack;
+                }
+            }
+        }
+        .sol-inner-container {
+            border: 1px solid $border;
+            @include border-radius(0);
+            min-height: 34px;
+            @include box-shadow(0 0 0 rgba($zblack,0));
+            .sol-input-container {
+                @include font-size(14);
+                font-weight: $weightRegular;
+                input {
+                    color: $zblack;
+                    cursor: pointer;
+                    @include placeholder {
+                        color: $zblack;
+                        @extend .font-regular;
+                    }
+                }
+            }
+            .sol-caret-container {
+                width: 23px;
+                cursor: pointer;
+                &:after {
+                    content: '\f107';
+                    display: block;
+                    font-family: $iconfont;
+                    @include font-size(15);
+                    line-height: 32px;
+                }
+                .sol-caret {
+                    display: none;
+                }
+            }
+        }
+        .sol-current-selection {
+            @include margin-top(5);
+            .sol-selected-display-item {
+                position: relative;
+                .sol-quick-delete {
+                    position: absolute;
+                    right: 0;
+                    display: block;
+                    line-height: 1;
+                    @extend .font-semiBold;
+                }
+                &-text {
+                    @include font-size(12);
+                    @extend .font-semiBold;
+                    @include padding(3 18 3 5);
+                }
+            }
+        }
+    }
+}
+/* End Multi select breakup section */

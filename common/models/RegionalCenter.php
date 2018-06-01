@@ -84,7 +84,7 @@ class RegionalCenter extends BaseRegionalCenter
     {
         $queryParams = [
             'selectCols' => [
-                'regional_center.id', 'regional_center.name'
+                'regional.id', 'regional.name'
             ],
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'resultCount' => 'all',

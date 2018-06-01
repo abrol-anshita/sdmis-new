@@ -2,19 +2,23 @@
 
 namespace frontend\models;
 
+use Yii;
 /**
  * Description of RegistrationForm
  *
  * @author Pawan Kumar
  */
-class RegistrationForm extends \yii\base\Model
-{
+class RegistrationForm extends \yii\base\Model {
+
     //Step 1
+    public $stream_code;
+    public $block_code;
     public $state_code;
     public $identity_type;
     public $identity_no;
-    public $course_id;
-    
+    public $course_code;
+    public $existing_learner;
+    public $enrolment_no;
     // Step 2
     public $name;
     public $father_name;
@@ -24,60 +28,129 @@ class RegistrationForm extends \yii\base\Model
     public $aadhaar_no;
     public $mobile_no;
     public $email;
-    
-    
+    public $permanent_house_no;
+    public $permanent_street;
+    public $permanent_village;
+    public $permanent_state;
+    public $permanent_district;
+    public $permanent_pin_code;
+    public $permanent_telephone_code;
+    public $permanent_telephone_no;
+    public $same_as_permanent_address;
+    public $correspondence_house_no;
+    public $correspondence_street;
+    public $correspondence_village;
+    public $correspondence_state;
+    public $correspondence_district;
+    public $correspondence_pin_code;
+    public $correspondence_telephone_code;
+    public $correspondence_telephone_no;
+    public $category;
+    public $category_certificate;
+    public $disability;
+    public $disability_certificate;
+    public $ex_serviceman;
+    public $ex_serviceman_certificate;
+    public $orphan;
+    public $guardian_name;
+    public $study_medium;
+    public $previous_qualification;
+    public $part_admission;
+    public $photo;
+    public $identity_document;
+    public $signature;
+    public $birth_certificate;
+    public $previous_qualification_certificate;
+    public $correspondence_certificate;
+    public $other_certificate;
+
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
-    
-    public function rules()
+
+    public function rules() 
     {
         return [
-          [['state_code', 'course_id', 'identity_type'], 'required', 'on' => self::SCENARIO_FIRST_STEP],
-          ['identity_no', 'required', 'when' => function ($model) {
-                return $model->identity_type !== 'aadhar';
-            }, 'whenClient' => "function (attribute, value) {
+            [['state_code', 'course_code', 'identity_type', 'stream_code'], 'required', 'on' => self::SCENARIO_FIRST_STEP],
+            ['identity_no', 'required', 'when' => function ($model) {
+                    return $model->identity_type !== 'aadhar';
+                }, 'whenClient' => "function (attribute, value) {
                 return $('#registrationform-identity_type').val() !== 'aadhar';
+                }", 'on' => self::SCENARIO_FIRST_STEP
+            ],
+            ['existing_learner', 'required', 'when' => function ($model) {
+                    return $model->stream_code == '3';
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-stream_code').val() == '3';
                 }"
+                , 'on' => self::SCENARIO_FIRST_STEP
+            ],
+            ['enrolment_no', 'required', 'when' => function ($model) {
+                    return $model->existing_learner == '1';
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-existing_learner').val() == '1';
+                }"
+                , 'on' => self::SCENARIO_FIRST_STEP
             ],
 //          // Adhar enrollment validation  
-            [['identity_no'], 'match', 'pattern' => '/^[A-Za-z0-9]{4,32}$/', 'when'=>function($model) {
-                  return $model->identity_type == 'aadhar_enrollment';
-            }, 'whenClient' => "function (attribute, value) {
-                  return $('#registrationform-identity_type').val() === 'aadhar_enrollment';
-              }"],
+//            [['identity_no'], 'match', 'pattern' => '/^\d{4}\s\d{5}\s\d{5}$/', 'when' => function($model) {
+//                    return $model->identity_type === 'aadhar_enrollment';
+//                }, 'whenClient' => "function (attribute, value) {
+//                  return $('#registrationform-identity_type').val() === 'aadhar_enrollment';
+//              }"],
 //          
 //          //Passport validation
-            [['identity_no'], 'match', 'pattern' => '/^[A-Z]{1}-[0-9]{7}$/', 'when'=>function($model) {
-              return $model->identity_type == 'passport';
-            }, 'whenClient' => "function (attribute, value) {
+            [['identity_no'], 'match', 'pattern' => '/^[A-PR-WYa-pr-wy][0-9]\d\s?\d{4}[1-9]$/', 'when' => function($model) {
+                    return $model->identity_type == 'passport';
+                }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'passport';
                 }"],
-                  
-          // Second Step validation
-            [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender', 'aadhaar_no'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
+            // Second Step validation
+            [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender', 'aadhaar_no',
+            'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
+            'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
             [['email'], 'email'],
-            [['mobile_no'], 'string', 'max'=> 10],
-            [['aadhaar_no'], 'string', 'max'=> 12],
+            [['mobile_no'], 'string', 'max' => 10],
+            [['aadhaar_no'], 'string', 'max' => 12],
             [['date_of_birth'], 'date', 'format' => 'php:d-m-Y'],
             [['name'], 'compare', 'compareAttribute' => 'father_name', 'operator' => '!=', 'message' => 'Name should not exactly match with Father\'s Name.'],
             [['name'], 'compare', 'compareAttribute' => 'mother_name', 'operator' => '!=', 'message' => 'Name should not exactly match with Mother\'s Name.'],
             [['father_name'], 'compare', 'compareAttribute' => 'mother_name', 'operator' => '!=', 'message' => 'Father\'s name should not exactly match with Mother\'s Name.'],
-            [['mobile_no'], 'match', 'pattern' => '/^[6-9]\d{9}$/'],
-            [['aadhaar_no'], 'match', 'pattern' => '/^[1-9]\d{11}$/'],
-                  
-                  
+            [['mobile_no'], 'match', 'pattern' => '/[6789][0-9]{9}/'],
+            [['aadhaar_no'], 'match', 'pattern' => '/^[2-9]\d{11}$/'],
+            [['name', 'father_name', 'mother_name'], 'match', 'pattern' => '/^[^-\s][a-zA-Z_\s-]+$/'],
+            [['permanent_house_no', 'permanent_street', 'permanent_village', 'correspondence_house_no', 'correspondence_street', 'correspondence_village'], 'string', 'max' => 255],
+            [['permanent_state', 'permanent_district', 'correspondence_state', 'correspondence_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no'], 'integer'],
+            [['permanent_telephone_code', 'correspondence_telephone_code'], 'match', 'pattern' => '/^\d{3,6}$/'],
+            [['permanent_telephone_no', 'correspondence_telephone_no'], 'match', 'pattern' => '/^\d{5,8}$/'],
+            
+            [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'guardian_name', 'photo', 'identity_document',
+            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
+            
+            [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission'], 'integer'],
+            
+            [['category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'guardian_name', 'photo', 'identity_document',
+            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate'], 'string', 'max' => 255],
+            
+//            [['category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'photo', 'identity_document',
+//            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate',
+//            'other_certificate'], 'file', 'extensions' => ['jpg', 'jepg', 'png', 'pdf', 'gif'],
+//                'maxSize' => 1024 * 1024],
         ];
     }
-    public function scenarios()
+
+    public function scenarios() 
     {
         $scenarios = parent::scenarios();
-        $scenarios[ self::SCENARIO_FIRST_STEP ] = ['state_code', 'course_id', 'identity_type', 'identity_no'];
-        $scenarios[ self::SCENARIO_SECOND_STEP ] = ['name', 'father_name', 'mother_name', 'date_of_birth', 'email',
-            'mobile_no', 'gender', 'aadhaar_no'];
+        $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no'];
+        $scenarios[self::SCENARIO_SECOND_STEP] = ['name', 'father_name', 'mother_name', 'date_of_birth', 'email',
+            'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
+            'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
+            'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'guardian_name', 'photo', 'identity_document',
+            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate'];
         return $scenarios;
     }
-    
-    public static function getIdentityType()
+
+    public static function getIdentityType() 
     {
         return [
             'aadhar' => 'Aadhaar',
@@ -89,8 +162,8 @@ class RegistrationForm extends \yii\base\Model
             'other_govt_identity' => 'Other Valid Identity'
         ];
     }
-    
-    public static function getGender()
+
+    public static function getGender() 
     {
         return [
             'male' => 'Male',
@@ -99,4 +172,123 @@ class RegistrationForm extends \yii\base\Model
         ];
     }
     
+    public static function getYesNO() 
+    {
+        return [
+            0 => 'No',
+            1 => 'Yes'
+        ];
+    }
+    
+    public function loadStateData()
+    {
+        $this->state_code = Yii::$app->session->get('state_code');
+        $this->identity_type = Yii::$app->session->get('identity_type');
+        $this->identity_no = Yii::$app->session->get('identity_no');
+        $this->course_code = Yii::$app->session->get('course_code');
+        $this->existing_learner = Yii::$app->session->get('existing_learner');
+        $this->enrolment_no = Yii::$app->session->get('enrolment_no');
+    }
+    
+    public function loadBasicDetails($guid)
+    {
+        $studentModel = \common\models\Student::findByGuid($guid);
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('Invalid guid');
+        }
+        $this->state_code = $studentModel['state_code'];
+        $this->stream_code = $studentModel['stream_code'];
+        $this->block_code = $studentModel['block_code'];
+        $this->name = $studentModel['first_name'];
+        $this->father_name = $studentModel['father_name'];
+        $this->mother_name = $studentModel['mother_name'];
+        $this->date_of_birth = date('d-m-Y', strtotime($studentModel['date_of_birth']));
+        $this->gender = $studentModel['gender'];
+        $this->aadhaar_no = $studentModel['aadhaar_number'];
+        $this->mobile_no = $studentModel['mobile_no'];
+        $this->email = $studentModel['email'];
+        $this->permanent_house_no = $studentModel['house_number'];
+        $this->permanent_street = $studentModel['street'];
+        $this->permanent_village = $studentModel['village'];
+        $this->permanent_village = $studentModel['village'];
+        $this->state_code = $studentModel['state_code'];
+        $this->permanent_district = $studentModel['district_code'];
+        $this->permanent_telephone_code = $studentModel['std_code'];
+        $this->permanent_telephone_no = $studentModel['telephone'];
+        $this->permanent_pin_code = $studentModel['pincode'];
+        $this->correspondence_house_no = $studentModel['cros_house_number'];
+        $this->correspondence_street = $studentModel['cros_street'];
+        $this->correspondence_village = $studentModel['cros_village'];
+        $this->correspondence_state = $studentModel['cros_state_code'];
+        $this->correspondence_district = $studentModel['cros_district_code'];
+        $this->correspondence_telephone_code = $studentModel['cros_std_code'];
+        $this->correspondence_telephone_no = $studentModel['cros_telephone'];
+        $this->correspondence_pin_code = $studentModel['cros_pincode'];
+        $this->category = $studentModel['social_class_id'];
+        $this->ex_serviceman = $studentModel['is_exserviceman'];
+        $this->disability = $studentModel['disability_id'];
+        $this->orphan = $studentModel['orphan_id'];
+        $this->guardian_name = $studentModel['guardian_name'];
+        $this->identity_type = $studentModel['identity_type'];
+        $this->identity_no = $studentModel['identity_no'];
+        $this->existing_learner = $studentModel['existing_learner'];
+        $this->enrolment_no = $studentModel['enrollment_no'];
+        $this->study_medium = $studentModel['medium_code'];
+        $this->part_admission = $studentModel['part_admission'];
+        $this->same_as_permanent_address = $studentModel['same_as_permanent_address'];
+    }
+    
+    public function postBasicDetails()
+    {
+        $StudentGuid = Yii::$app->session->get('guid');
+        if(!empty($StudentGuid)){
+            $student = \common\models\Student::findByGuid($StudentGuid, [
+                'resultFormat' => 'object'
+            ]);
+        }else{
+            $student = new \common\models\Student;
+        }
+        $student->stream_code = $this->stream_code;
+        $student->block_code = $this->block_code;
+        $student->first_name = $this->name;
+        $student->father_name = $this->father_name;
+        $student->mother_name = $this->mother_name;
+        $student->date_of_birth = date('Y-m-d', strtotime($this->date_of_birth));
+        $student->gender = $this->gender;
+        $student->aadhaar_number = $this->aadhaar_no;
+        $student->mobile_no = $this->mobile_no;
+        $student->email = $this->email;
+        $student->house_number = $this->permanent_house_no;
+        $student->street = $this->permanent_street;
+        $student->village = $this->permanent_village;
+        $student->village = $this->permanent_village;
+        $student->state_code = $this->state_code;
+        $student->district_code = $this->permanent_district;
+        $student->std_code = $this->permanent_telephone_code;
+        $student->telephone = $this->permanent_telephone_no;
+        $student->pincode = $this->permanent_pin_code;
+        $student->cros_house_number = $this->correspondence_house_no;
+        $student->cros_street = $this->correspondence_street;
+        $student->cros_village = $this->correspondence_village;
+        $student->cros_state_code = $this->correspondence_state;
+        $student->cros_district_code = $this->correspondence_district;
+        $student->cros_std_code = $this->correspondence_telephone_code;
+        $student->cros_telephone = $this->correspondence_telephone_no;
+        $student->cros_pincode = $this->correspondence_pin_code;
+        $student->social_class_id = $this->category;
+        $student->is_exserviceman = $this->ex_serviceman;
+        $student->disability_id = $this->disability;
+        $student->orphan_id = $this->orphan;
+        $student->guardian_name = $this->guardian_name;
+        $student->identity_type = $this->identity_type;
+        $student->identity_no = $this->identity_no;
+        $student->existing_learner = $this->existing_learner;
+        $student->enrollment_no = $this->enrolment_no;
+        $student->medium_code = $this->study_medium;
+        $student->part_admission = $this->part_admission;
+        $student->same_as_permanent_address = $this->same_as_permanent_address;
+        $student->save();
+        Yii::$app->session->set('guid', $student->guid);
+    }
+
 }

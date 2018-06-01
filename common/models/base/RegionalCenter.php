@@ -31,7 +31,7 @@ class RegionalCenter extends \yii\db\ActiveRecord
      */
     public static function tableName()
     {
-        return 'regional_center';
+        return 'regional';
     }
 
     /**

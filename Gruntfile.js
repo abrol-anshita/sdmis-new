@@ -8,8 +8,10 @@ module.exports = function (grunt) {
                     style: 'compressed'
                 },
                 files: {// Dictionary of files
-                    'frontend/web/static/admin/dist/css/default.css': 'frontend/web/static/admin/dist/sass/default.scss',
                     'frontend/web/static/admin/dist/css/vendor.css': 'frontend/web/static/admin/dist/sass/vendors.scss',
+                    'frontend/web/static/admin/dist/css/default.css': 'frontend/web/static/admin/dist/sass/default.scss',
+                    'frontend/web/static/dist/css/vendors.css': 'frontend/web/static/dist/css/sass/vendors.scss',
+                    'frontend/web/static/dist/css/default.css': 'frontend/web/static/dist/css/sass/default.scss'
                 }
             }
         },
@@ -17,6 +19,7 @@ module.exports = function (grunt) {
             css: {
                 files: [
                     'frontend/web/static/admin/dist/sass/**/*.scss',
+                    'frontend/web/static/dist/css/sass/**/*.scss'
                 ],
                 tasks: ['sass'],
                 options: {

@@ -14,7 +14,7 @@ $form = ActiveForm::begin([
         ]);
 ?>
 <div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-6">
+    <div class="col-md-12 col-sm-12 col-xs-12">
         <?=
         $form->field($model, 'code')->textInput([
             'autofocus' => false,
@@ -22,15 +22,6 @@ $form = ActiveForm::begin([
             'readonly' => !$model->isNewRecord,
             'placeholder' => 'Code'
         ]);
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-6">
-        <?=
-                $form->field($model, 'course_code', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
-                )->label('Course');
         ?>
     </div>
 </div>
