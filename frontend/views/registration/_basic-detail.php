@@ -39,7 +39,7 @@ $form = ActiveForm::begin([
                                         <?= $form->field($model, 'name', [
                                             'template' => "{label}\n {input}\n <span class='aditional-text'>Display Name: First Name: <span id='first-name'></span> , Middle Name: <span id='middle-name'></span>, Last Name: <span id='last-name'></span></span>{hint}\n{error}",
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
+                                            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Candidate\'s Full Name'])
                                             ->label('<span class="is__form__label--title">Name of Candidate</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>'); 
                                         ?>
@@ -48,7 +48,7 @@ $form = ActiveForm::begin([
                                         <?= $form->field($model, 'father_name', [
                                             'template' => "{label}\n {input}\n <span class='aditional-text'>Display Name: First Name: <span id='father-first-name'></span> , Middle Name: <span id='father-middle-name'></span>, Last Name: <span id='father-last-name'></span></span>{hint}\n{error}",
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
+                                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Father\'s Name'])
                                                 ->label('<span class="is__form__label--title">Father\'s Name</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title="in CAPITAL Letters (In case you do not want Father\'s Name to be printed in the certificate, please enter XXXXXXXXXX here.)"><i class="fa fa-question-circle-o"></i></span>'); 
                                         ?>
@@ -57,7 +57,7 @@ $form = ActiveForm::begin([
                                         <?= $form->field($model, 'mother_name', [
                                             'template' => "{label}\n {input}\n <span class='aditional-text'>Display Name: First Name: <span id='mother-first-name'></span> , Middle Name: <span id='mother-middle-name'></span>, Last Name: <span id='mother-last-name'></span></span>{hint}\n{error}",
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
+                                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Mother\'s Name'])
                                                 ->label('<span class="is__form__label--title">Mother\'s Name</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title="in CAPITAL Letters (In case you do not want Mother\'s Name to be printed in the certificate, please enter XXXXXXXXXX here.)"><i class="fa fa-question-circle-o"></i></span>'); 
                                         ?>
@@ -65,7 +65,7 @@ $form = ActiveForm::begin([
                                     <div class="col-12 col-md-6">
                                         <?= $form->field($model, 'date_of_birth', [
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                                                ->textInput(['maxlength' => true, 'class' => 'date_of_birth form-control is__form__field'])
+                                                ->textInput(['maxlength' => true, 'class' => 'date_of_birth form-control is__form__field', 'placeholder' => 'dd-mm-yyyy'])
                                                 ->label('<span class="is__form__label--title">Date of Birth</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title="For Secondary Course, You should be minimim 14 years of age. For Senior Seconday, You should be minimun 15 years of age"><i class="fa fa-question-circle-o"></i></span>'); 
                                         ?>
@@ -80,20 +80,20 @@ $form = ActiveForm::begin([
                                     <div class="col-12 col-md-4">
                                         <?= $form->field($model, 'aadhaar_no', [
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
+                                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Aadhar Number'])
                                                 ->label('<span class="is__form__label--title">Aadhar Number</span>'); ?>
                                     </div>
                                     <div class="col-12 col-md-4">
                                         <?= $form->field($model, 'mobile_no', [
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
+                                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Mobile Number'])
                                                 ->label('<span class="is__form__label--title">Mobile Number</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title="You can register only three times with a single mobile no."><i class="fa fa-question-circle-o"></i></span>'); ?>
                                     </div>
                                     <div class="col-12 col-md-4">
                                         <?= $form->field($model, 'email', [
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
+                                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Email'])
                                                 ->label('<span class="is__form__label--title">Email id</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title="Email should be a valid email and unique. It would be used for further updates"><i class="fa fa-question-circle-o"></i></span>'); ?>
                                     </div>
@@ -189,7 +189,7 @@ $form = ActiveForm::begin([
                                                         </div>
                                                         <div class="col-9 col-md-9">
                                                             <?= $form->field($model, 'permanent_telephone_no')
-                                                                ->textInput(['maxlength' => TRUE, 'class' => 'form-control is__form__field', 'Telephone Number' => 'Std'])
+                                                                ->textInput(['maxlength' => TRUE, 'class' => 'form-control is__form__field', 'placeholder' => 'Telephone Number'])
                                                                 ->label(FALSE); 
                                                             ?>
                                                         </div>
@@ -274,7 +274,7 @@ $form = ActiveForm::begin([
                                                         </div>
                                                         <div class="col-9 col-md-9">
                                                             <?= $form->field($model, 'correspondence_telephone_no')
-                                                                ->textInput(['maxlength' => TRUE, 'class' => 'form-control is__form__field', 'Telephone Number' => 'Std'])
+                                                                ->textInput(['maxlength' => TRUE, 'class' => 'form-control is__form__field', 'placeholder' => 'Telephone Number'])
                                                                 ->label(FALSE); 
                                                             ?>
                                                         </div>
