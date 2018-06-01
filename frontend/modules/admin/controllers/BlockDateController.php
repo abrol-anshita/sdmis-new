@@ -125,4 +125,23 @@ class BlockDateController extends AdminController
             throw new \yii\web\HttpException("Invalid request.");
         }
     }
+    
+    public function actionGetBlock($streamCode = NULL)
+    {
+        if(empty($streamCode)){
+            throw new \components\exceptions\AppException('Stream Can\'t be null');
+        }
+        $params = [
+            'resultCount' => 'all'
+        ];
+        $blocks = \common\models\Block::findByStreamCode($streamCode, $params);		
+        if (!empty($blocks)) {
+            echo "<option value=''>Select Block</option>";
+            foreach($blocks as $block) {
+                    echo "<option value='".$block['code']."'>".$block['name']."</option>";
+            }
+        } else {
+            echo "<option value=''>Select Block</option>";
+        }
+    }
 }

@@ -24,7 +24,13 @@ $form = ActiveForm::begin([
             $form->field($model, 'stream_code', [
                 'template' => "{label}\n{input}\n{hint}\n{error}",
             ])
-            ->dropDownList(common\models\Stream::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
+            ->dropDownList(common\models\Stream::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Stream',
+                'onchange' => '
+                        $.post( "' . Yii::$app->urlManager->createUrl('admin/block-date/get-block?streamCode=') . '"+$(this).val(), function( data ) {
+                        $( "select#blockdate-block_code" ).html( data );                              
+                        $("#blockdate-block_code").trigger("chosen:updated");
+                        });
+                ']
             )->label('Stream');
         ?>
     </div>

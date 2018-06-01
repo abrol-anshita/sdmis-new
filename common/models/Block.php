@@ -66,6 +66,10 @@ class Block extends BaseBlock
         if (isset($params['streamCode'])) {
             $modelAQ->andWhere($tableName.'.stream_code =:streamCode', [':streamCode' => $params['streamCode']]);
         }
+        
+        if (isset($params['streamCode'])) {
+            $modelAQ->andWhere($tableName.'.stream_code =:streamCode', [':streamCode' => $params['streamCode']]);
+        }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
@@ -99,5 +103,10 @@ class Block extends BaseBlock
         }
         
         return $block;
+    }
+    
+    public static function findByStreamCode($streamCode, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['streamCode' => $streamCode], $params));
     }
 }
