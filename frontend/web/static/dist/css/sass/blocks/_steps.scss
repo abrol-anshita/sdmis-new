@@ -1,117 +1,185 @@
 /* steps section
 ================================ */
 .is__steps {
-    display: none;
-    &__step {
-        a {
-            color: $greyish;
-            font-size: 14px;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 0.4;
-            margin-bottom: 15px;
-            position: relative;
-            
-            i {
-                display: block;
-                width: 55px;
-                height: 55px;
-                text-align: center;
-                line-height: 3; 
-                color: $white;
-                font-size: 18px;
-                margin: 12px auto;
-                background: $greyish none repeat scroll 0 0;
-                border-radius: 100%;
+    @include margin(20 0);
+    @media #{$media-ipadSmall} {
+        @include margin(40 0 20);
+    }
+    &--icon {
+        @include border-radius(50%);
+        @include size(60px);
+        background: darken($grey,8%) none repeat scroll 0 0;
+        display: block;
+        margin: 0 auto;
+        @media #{$media-ipadPortrait} {
+            @include size(50px);
+        }
+        i {
+            @include font-size(25);
+            line-height: 60px;
+            color: darken($grey,40%);
+            @media #{$media-ipadPortrait} {
+                @include font-size(20);
+                line-height: 50px;
             }
-            span {
-                position: absolute; 
-                top: 56%;
+        }
+        @media #{$media-ipadSmall} {
+            display: none;
+        }
+    }
+    &--abbr {
+        display: none;
+        color: darken($grey,40%);
+        @extend .font-bold;
+        @media #{$media-ipadSmall} {
+            display: block;
+            @include padding(6 2);
+        }
+    }
+    &--title {
+        color: darken($grey,40%);
+        position: relative;
+        display: inline-block;
+        @include margin-top(12);
+        @extend .font-bold;
+        @media #{$media-ipadPortrait} {
+            @include font-size(14);
+        }
+        @media #{$media-ipadSmall} {
+            display: none;
+            position: absolute;
+            color: $white;
+            background: $zblack none repeat scroll 0 0;
+            @include border-radius(4px);
+            @include padding(6 10);
+            @include margin(0);
+            bottom: 45px;
+            &:after {
+                content: '\f0d7';
+                font-family: $iconfont;
+                bottom: -11px;
+                color: $zblack;
+                position: absolute;
+                left: 5px;
+                @include font-size(18);
+                line-height: 1;
+            }
+        }
+        &:before {
+            content: '\f058';
+            position: absolute;
+            left: -14px;
+            top: -5px;
+            font-family: $iconfont;
+            display: none;
+            color:$green;
+        }
+    }
+    ul {
+        @include flexbox();
+        li {
+            position: relative;
+            flex: 1 0 16.67%;
+            text-align:center;
+            a {
+                display: block;
+            }
+            &:before, &:after {
+                content: '';
+                position: absolute;
                 left: 0;
-                
+                width: calc(#{$viewportSize} / 2 - 29px);
+                height: 7px;
+                background: darken($grey,8%);
+                top: 30px;
+                @media #{$media-ipadPortrait} {
+                    height: 5px;
+                    top: 25px;
+                    width: calc(#{$viewportSize} / 2 - 22px);
+                }
+                @media #{$media-ipadSmall} {
+                    display: none;
+                }
+            }
+            &:after {
+                left: auto;
+                right: 0;
+            }
+            &:first-child {
                 &:before {
-                    color: $greyish;
-                    content: '\f058';   
-                    font-family: $iconfont;
-                    @include font-size(20);
-                    font-weight: $weightLight;
-                    display: inline-block;
+                    display: none;
                 }
-            } 
-        }
-        ul {
-            li {
-                text-align: center;
-                a {
-                    color: $greyish;
-                    font-size: 14px;
-                    font-weight: bold;
-                    text-transform: uppercase;
-                    letter-spacing: 0.4;
-                    margin-bottom: 15px;
-                    position: relative;
-                    i {
-                        display: block;
-                        width: 55px;
-                        height: 55px;
-                        text-align: center;
-                        line-height: 2; 
-                        color: $white;
-                        font-size: 24px;
-                        margin: 12px auto;
-                        background: $greyish none repeat scroll 0 0;
-                        border-radius: 100%; 
-                    }
-                    span {
-                        position: absolute; 
-                        top: 56%;
-                        left: 0;
-
-                        &:before {
-                            color: $greyish;
-                            content: '\f058';   
-                            font-family: $iconfont;
-                            @include font-size(20);
-                            font-weight: $weightLight;
-                            display: inline-block;
+            }
+            &:last-child {
+                &:after {
+                    display: none;
+                }
+                @media #{$media-ipadSmall} {
+                    .is__steps--title {
+                        right: 0;
+                        &:after {
+                            left: auto;
+                            right: 5px;
                         }
-                    } 
+                    }
                 }
+            }
+            @media #{$media-ipadSmall} {
+                border: 1px solid darken($grey,8%);
+                position: static;
                 
-                &:first-child {
-                    text-align: left !important;
+            }
+            &.selected {
+                &:before {
+                    background: $blue;
                 }
-                &:last-child {
-                    text-align: right !important;
+                &:after {
+                    background: $blue;
                 }
-                
-                &.submitted {
-                    a {
-                        color: $green;
+                .is__steps {
+                    &--icon {
+                        background: $blue none repeat scroll 0 0;
                         i {
-                            background: $green none repeat scroll 0 0;
-                        }
-                        span {
-                            &:before {
-                                color: $green ; 
-                            } 
+                            color: $white;
                         }
                     }
-                }
-                &.active {
-                    a {
+                    &--title {
                         color: $blue;
-                        i {
-                            background: $blue none repeat scroll 0 0;
-                        }
-                        span {
-                            &:before {
-                                color: $blue;
-                            }  
+                        @media #{$media-ipadSmall} {
+                            display: block;
+                            color: $white;
                         }
                     }
                 }
-            } 
+                &--abbr {
+                    color: $blue; 
+                }
+            }
+            &.completed {
+                &:before {
+                    background: $green;
+                }
+                &:after {
+                    background: $green;
+                }
+                .is__steps {
+                    &--icon {
+                        background: $green none repeat scroll 0 0;
+                        i {
+                            color: $white;
+                        }
+                    }
+                    &--title {
+                        color: $green;
+                        &:before {
+                            display: block;
+                        }
+                    }
+                    &--abbr {
+                        color: $green;
+                    }
+                }
+            }
         }
-    } 
+    }
 }

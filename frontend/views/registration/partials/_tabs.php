@@ -1,12 +1,46 @@
 <div class="is__steps">
-    <div class="is__steps__step">
-        <ul class="step list-inline row ">
-            <li class="list-inline-item col active"><a href="javascript:;"><i class="fa fa-map-marker" aria-hidden="true"></i><span></span>Choose State/UT</a></li>
-            <li class="list-inline-item col"><a href="javascript:;"><i class="fa fa-files-o" aria-hidden="true"></i><span></span>Basic Details</a></li>
-            <li class="list-inline-item col"><a href="javascript:;"><i class="fa fa-columns" aria-hidden="true"></i><span></span>Optional Details</a></li>
-            <li class="list-inline-item col"><a href="javascript:;"><i class="fa fa-book" aria-hidden="true"></i><span></span>Subjects</a></li>
-            <li class="list-inline-item col"><a href="javascript:;"><i class="fa fa-bank" aria-hidden="true"></i><span></span>Exam Centers</a></li>
-            <li class="list-inline-item col"><a href="javascript:;"><i class="fa fa-eye" aria-hidden="true"></i><span></span>Review</a></li>
-        </ul>
-    </div>
+    <ul>
+        <li class="completed">
+            <a href="javascript:;">
+                <span class="is__steps--icon"><i class="fa fa-map-marker"></i></span>
+                <span class="is__steps--title">Choose State/UT</span>
+                <span class="is__steps--abbr">CS</span>
+            </a>
+        </li>
+        <li class="selected">
+            <a href="javascript:;">
+                <span class="is__steps--icon"><i class="fa fa-files-o"></i></span>
+                <span class="is__steps--title">Basic Details</span>
+                <span class="is__steps--abbr">BD</span>
+            </a>
+        </li>
+        <li class="">
+            <a href="javascript:;">
+                <span class="is__steps--icon"><i class="fa fa-columns"></i></span>
+                <span class="is__steps--title">Optional Details</span>
+                <span class="is__steps--abbr">OD</span>
+            </a>
+        </li>
+        <li class="">
+            <a href="javascript:;">
+                <span class="is__steps--icon"><i class="fa fa-book"></i></span>
+                <span class="is__steps--title">Subjects</span>
+                <span class="is__steps--abbr">SUB</span>
+            </a>
+        </li>
+        <li class="">
+            <a href="javascript:;">
+                <span class="is__steps--icon"><i class="fa fa-bank"></i></span>
+                <span class="is__steps--title">Exam Centers</span>
+                <span class="is__steps--abbr">EC</span>
+            </a>
+        </li>
+        <li class="">
+            <a href="javascript:;">
+                <span class="is__steps--icon"><i class="fa fa-eye"></i></span>
+                <span class="is__steps--title">Review</span>
+                <span class="is__steps--abbr">RV</span>
+            </a>
+        </li>
+    </ul>
 </div>
