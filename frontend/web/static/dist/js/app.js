@@ -5,6 +5,15 @@ $(function () {
     $('.datePicker').datepicker({
         todayHighlight: true
     });
+    // multi select
+    $('.multiSelect').searchableOptionList({
+        showSelectionBelowList: true,
+        showSelectAll: true,
+        texts: {
+            selectNone: 'Deselect all' 
+        }
+    });
+    
     // Choosen select
     $(".chzn-search").chosen({width: '100%'});
 });
