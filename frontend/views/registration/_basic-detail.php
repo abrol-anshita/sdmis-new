@@ -204,7 +204,7 @@ $form = ActiveForm::begin([
                                             <div class="is__form__sub-head--optionSet">
                                                 <div class="checkbox pull-left field-RememberMe">
                                                     <label>
-                                                        <input id="registrationform-same_as_permanent_address" name="LoginForm[rememberMe]" value="1" type="checkbox">
+                                                        <input id="registrationform-same_as_permanent_address" name="RegistrationForm[same_as_permanent_address]" value="1" type="checkbox">
                                                         <span for="RememberMe">Same as Permanent Address</span>
                                                     </label>
                                                 </div>
@@ -385,7 +385,7 @@ $form = ActiveForm::begin([
                                         <?= $form->field($model, 'study_medium', [
                                             'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                ->dropDownList(\common\models\Medium::getStudyMediumDropdown(Yii::$app->session->get('course_code')), ['class' => 'chzn-search'])
+                                                ->dropDownList(\common\models\CourseMedium::getMediumDropdown(Yii::$app->session->get('course_code')), ['class' => 'chzn-search'])
                                                 ->label('<span class="is__form__label--title">Medium of Study</span>'); 
                                         ?>
                                     </div>

@@ -4,6 +4,7 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
 $this->title = 'Online Admission-NIOS';
+$this->registerJs('RegistrationController.createUpdate();');
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -14,6 +15,7 @@ $form = ActiveForm::begin([
             ],
         ]);
 ?>
+
 <div class="row">
     <div class="col-12">
         <?= $this->render('partials/_tabs.php') ?>
@@ -58,6 +60,23 @@ $form = ActiveForm::begin([
                                             ->label('<span class="is__form__label--title">Identity No</span>');
                                         ?>
                                     </div>
+                                    <div id="existing__learner" class="col-12 col-md-4">
+                                        <?=
+                                            $form->field($model, 'existing_learner', [
+                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                            ->dropDownList(\frontend\models\RegistrationForm::getYesNo(), ['class' => 'chzn-search', 'prompt' => 'Select Course']
+                                            )->label('<span class="is__form__label--title">Are You an Existing NIOS Learner</span>');
+                                        ?>
+                                    </div>
+                                    <div id="enrolment__no" class="col-12 col-md-4">
+                                        <?=
+                                            $form->field($model, 'enrolment_no', [
+                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
+                                            ->textInput(['class' => 'form-control is__form__field'])
+                                            ->label('<span class="is__form__label--title">Enrolment No</span>');
+                                        ?>
+                                    </div>
                                     <div class="col-12 col-md-4">
                                         <?=
                                             $form->field($model, 'course_code', [
@@ -67,6 +86,7 @@ $form = ActiveForm::begin([
                                             )->label('<span class="is__form__label--title">Course Applying For</span>');
                                         ?>
                                     </div>
+                                    <?= $form->field($model, 'stream_code')->hiddenInput()->label(false); ?>
                                 </div>
                                 <div class="row">
                                     <div class="col-12"> 

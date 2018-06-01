@@ -77,4 +77,25 @@ class CourseMedium extends BaseCourseMedium
     {
         return self::findByParams($params);
     }
+    
+    public static function getMediumDropdown($courseCode = NULL)
+    {
+        
+        $mediumModel =  self::find()
+                ->select('course_medium.*, medium.code, medium.name')
+                ->leftJoin('medium', 'medium.code = course_medium.medium_code')
+                ->where('course_medium.course_code=:courseCode', [':courseCode' => $courseCode])
+                ->orderBy(['medium.name' => SORT_ASC])
+                ->asArray()
+                ->all();
+        $list = [];
+        if ($mediumModel !== NULL) {
+            foreach ($mediumModel as $value) {
+                $list[$value['code']] = $value['name'];
+            }
+        }
+       
+        return $list;
+       
+    }
 }

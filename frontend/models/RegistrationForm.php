@@ -17,6 +17,8 @@ class RegistrationForm extends \yii\base\Model {
     public $identity_type;
     public $identity_no;
     public $course_code;
+    public $existing_learner;
+    public $enrolment_no;
     // Step 2
     public $name;
     public $father_name;
@@ -68,12 +70,26 @@ class RegistrationForm extends \yii\base\Model {
     public function rules() 
     {
         return [
-            [['state_code', 'course_code', 'identity_type', 'stream_code', 'block_code'], 'required', 'on' => self::SCENARIO_FIRST_STEP],
+            [['state_code', 'course_code', 'identity_type', 'stream_code'], 'required', 'on' => self::SCENARIO_FIRST_STEP],
             ['identity_no', 'required', 'when' => function ($model) {
                     return $model->identity_type !== 'aadhar';
                 }, 'whenClient' => "function (attribute, value) {
                 return $('#registrationform-identity_type').val() !== 'aadhar';
+                }", 'on' => self::SCENARIO_FIRST_STEP
+            ],
+            ['existing_learner', 'required', 'when' => function ($model) {
+                    return $model->stream_code == '3';
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-stream_code').val() == '3';
                 }"
+                , 'on' => self::SCENARIO_FIRST_STEP
+            ],
+            ['enrolment_no', 'required', 'when' => function ($model) {
+                    return $model->existing_learner == '1';
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-existing_learner').val() == '1';
+                }"
+                , 'on' => self::SCENARIO_FIRST_STEP
             ],
 //          // Adhar enrollment validation  
 //            [['identity_no'], 'match', 'pattern' => '/^\d{4}\s\d{5}\s\d{5}$/', 'when' => function($model) {
@@ -125,7 +141,7 @@ class RegistrationForm extends \yii\base\Model {
     public function scenarios() 
     {
         $scenarios = parent::scenarios();
-        $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no'];
+        $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no'];
         $scenarios[self::SCENARIO_SECOND_STEP] = ['name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
@@ -156,12 +172,22 @@ class RegistrationForm extends \yii\base\Model {
         ];
     }
     
+    public static function getYesNO() 
+    {
+        return [
+            0 => 'No',
+            1 => 'Yes'
+        ];
+    }
+    
     public function loadStateData()
     {
         $this->state_code = Yii::$app->session->get('state_code');
         $this->identity_type = Yii::$app->session->get('identity_type');
         $this->identity_no = Yii::$app->session->get('identity_no');
         $this->course_code = Yii::$app->session->get('course_code');
+        $this->existing_learner = Yii::$app->session->get('existing_learner');
+        $this->enrolment_no = Yii::$app->session->get('enrolment_no');
     }
     
     public function loadBasicDetails($guid)
@@ -202,6 +228,14 @@ class RegistrationForm extends \yii\base\Model {
         $this->ex_serviceman = $studentModel['is_exserviceman'];
         $this->disability = $studentModel['disability_id'];
         $this->orphan = $studentModel['orphan_id'];
+        $this->guardian_name = $studentModel['guardian_name'];
+        $this->identity_type = $studentModel['identity_type'];
+        $this->identity_no = $studentModel['identity_no'];
+        $this->existing_learner = $studentModel['existing_learner'];
+        $this->enrolment_no = $studentModel['enrollment_no'];
+        $this->study_medium = $studentModel['medium_code'];
+        $this->part_admission = $studentModel['part_admission'];
+        $this->same_as_permanent_address = $studentModel['same_as_permanent_address'];
     }
     
     public function postBasicDetails()
@@ -245,6 +279,14 @@ class RegistrationForm extends \yii\base\Model {
         $student->is_exserviceman = $this->ex_serviceman;
         $student->disability_id = $this->disability;
         $student->orphan_id = $this->orphan;
+        $student->guardian_name = $this->guardian_name;
+        $student->identity_type = $this->identity_type;
+        $student->identity_no = $this->identity_no;
+        $student->existing_learner = $this->existing_learner;
+        $student->enrollment_no = $this->enrolment_no;
+        $student->medium_code = $this->study_medium;
+        $student->part_admission = $this->part_admission;
+        $student->same_as_permanent_address = $this->same_as_permanent_address;
         $student->save();
         Yii::$app->session->set('guid', $student->guid);
     }

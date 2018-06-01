@@ -12,8 +12,25 @@ use frontend\models\RegistrationForm;
  */
 class RegistrationController extends AppController
 {
+    public function actionHome()
+    {
+        if(Yii::$app->request->post()){
+            $data = Yii::$app->request->post();
+            if(!empty($data['stream'])){
+               Yii::$app->session->set('stream_code', $data['stream']);
+            }
+            if(!empty($data['block'])){
+               Yii::$app->session->set('block_code', $data['block']);
+            }
+            return $this->redirect(['index']);
+        }
+        return $this->render('home');
+    }
     public function actionIndex()
     {
+        if(empty(Yii::$app->session->get('stream_code'))){
+            return $this->redirect(['home']);
+        }
         $states = \common\models\location\State::getStateDropdown();
         
         $courses = \common\models\Course::getCoursesList();
@@ -21,16 +38,22 @@ class RegistrationController extends AppController
         if(!empty(Yii::$app->session->get('course_code')) || !empty(Yii::$app->session->get('state_code'))){
             $model->loadStateData();
         }
+        $model->stream_code = Yii::$app->session->get('stream_code');
+        $model->block_code = Yii::$app->session->get('block_code');
         $model->scenario = RegistrationForm::SCENARIO_FIRST_STEP;
         if(Yii::$app->request->isPost){
             $model->load(Yii::$app->request->post());
             if($model->validate()){
-                Yii::$app->session->set('stream_code', 1);
-                Yii::$app->session->set('block_code', 1);
+                if(Yii::$app->session->get('stream_code') !== 3){
+                    $model->existing_learner = 0;
+                    $model->enrolment_no = '';
+                }
                 Yii::$app->session->set('state_code', $model->state_code);
                 Yii::$app->session->set('identity_type', $model->identity_type);
                 Yii::$app->session->set('identity_no', $model->identity_no);
                 Yii::$app->session->set('course_code', $model->course_code);
+                Yii::$app->session->set('existing_learner', $model->existing_learner);
+                Yii::$app->session->set('enrolment_no', $model->enrolment_no);
                 return $this->redirect(['basic-detail']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -40,8 +63,8 @@ class RegistrationController extends AppController
     
     public function actionBasicDetail()
     {
-        if(empty(Yii::$app->session->get('stream_code')) || empty(Yii::$app->session->get('block_code'))){
-            return $this->redirect(['stream-selection']);
+        if(empty(Yii::$app->session->get('stream_code'))){
+            return $this->redirect(['home']);
         }
         if(empty(Yii::$app->session->get('course_code')) || empty(Yii::$app->session->get('state_code'))){
             return $this->redirect(['index']);
@@ -61,6 +84,8 @@ class RegistrationController extends AppController
             $model->identity_type = Yii::$app->session->get('identity_type');
             $model->identity_no = Yii::$app->session->get('identity_no');
             $model->course_code = Yii::$app->session->get('course_code');
+            $model->existing_learner = Yii::$app->session->get('existing_learner');
+            $model->enrolment_no = Yii::$app->session->get('enrolment_no');
             
             if($model->validate()){
                 $model->postBasicDetails();
@@ -73,6 +98,30 @@ class RegistrationController extends AppController
     
     public function actionOptionalDetails(){
         var_dump(Yii::$app->session->get('guid'));
+    }
+    
+    public function actionGetDistrict()
+    {
+        if(Yii::$app->request->isAjax){
+            $state = Yii::$app->request->post()['state'];
+            if(empty($state)){
+                throw new \components\exceptions\AppException('state not found');
+            }
+            $params = [
+              'stateCode' => $state  
+            ];
+            $districts = \common\models\location\District::getDistrictDropdown($params);
+            $str = '';
+            if (!empty($districts)) {
+                $str .=  "<option value=''>Select District</option>";
+                foreach($districts as $key => $district) {
+                    $str .=  "<option value='".$key."'>".$district."</option>";
+                }
+            } else {
+                $str .=  "<option value=''>Select District</option>";
+            }
+        }
+            return $str;
     }
 
 }

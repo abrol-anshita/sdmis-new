@@ -86,10 +86,18 @@ class Student extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['stream_code', 'block_code', 'study_center_code', 'country_code', 'state_code', 'district_code', 'cros_country_code', 'cros_state_code', 'cros_district_code', 'cros_pincode', 'social_class_id', 'is_exserviceman', 'disability_id', 'disadvantage_group_id', 'orphan_id', 'mother_tongue_id', 'nationality_id', 'religion_id', 'previous_qualification_id', 'father_educational_qualification_id', 'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id', 'annual_family_income_id', 'economically_backward_class_id', 'is_enrolled_in_science', 'is_email_verified', 'is_mobile_verified', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
+            [['stream_code', 'block_code', 'study_center_code', 'country_code', 'state_code', 'district_code', 'cros_country_code', 'cros_state_code',
+                'cros_district_code', 'cros_pincode', 'social_class_id', 'is_exserviceman', 'disability_id', 'disadvantage_group_id', 'orphan_id', 
+                'mother_tongue_id', 'nationality_id', 'religion_id', 'previous_qualification_id', 'father_educational_qualification_id', 
+                'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id',
+                'annual_family_income_id', 'economically_backward_class_id', 'is_enrolled_in_science', 'is_email_verified', 
+                'is_mobile_verified', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on',
+                'existing_learner', 'same_as_permanent_address','medium_code','part_admission'], 'integer'],
             [['date_of_birth'], 'safe'],
             [['gender'], 'string'],
             [['guid'], 'string', 'max' => 40],
+            [['identity_type', 'identity_no'], 'string', 'max' => 50],
+            [['guardian_name'], 'string', 'max' => 255],
             [['enrollment_no', 'persuing_pilot_licence'], 'string', 'max' => 50],
             [['first_name', 'last_name', 'father_name', 'mother_name', 'house_number', 'street', 'village', 'pincode', 'cros_house_number', 'cros_street', 'cros_village'], 'string', 'max' => 255],
             [['aadhaar_number'], 'string', 'max' => 20],
