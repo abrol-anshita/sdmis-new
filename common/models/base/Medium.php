@@ -36,7 +36,7 @@ class Medium extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['guid', 'name', 'code', 'course_code'], 'required'],
+            [['guid', 'name', 'code'], 'required'],
             [['is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by', 'code', 'course_code'], 'integer'],
             [['guid'], 'string', 'max' => 40],
             [['name'], 'string', 'max' => 100],

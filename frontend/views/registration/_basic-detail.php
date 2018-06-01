@@ -153,8 +153,9 @@ $form = ActiveForm::begin([
                                             <div class="col-12 col-md-12">
                                                 <?= $form->field($model, 'permanent_state', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                    'options' => ['class' => 'form-group disabled'],
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-search disable', 'prompt' => 'Select State/UT'])
+                                                        ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-search', 'prompt' => 'Select State/UT'])
                                                         ->label('<span class="is__form__label--title">State/UT</span>'); 
                                                 ?>
                                             </div>

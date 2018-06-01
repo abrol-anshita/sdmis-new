@@ -16,15 +16,6 @@ $form = \yii\bootstrap\ActiveForm::begin([
         </li>
         <li>
             <?=
-                $form->field($model, 'course_code', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
-                )->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
                 $form->field($model, 'name')->textInput([
                     'placeholder' => 'Name'
                 ])->label(FALSE)
