@@ -123,18 +123,42 @@ class RegistrationForm extends \yii\base\Model {
             [['permanent_telephone_code', 'correspondence_telephone_code'], 'match', 'pattern' => '/^\d{3,6}$/'],
             [['permanent_telephone_no', 'correspondence_telephone_no'], 'match', 'pattern' => '/^\d{5,8}$/'],
             
-            [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'guardian_name', 'photo', 'identity_document',
-            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
+            [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'photo', 'identity_document',
+            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
             
             [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission'], 'integer'],
             
             [['category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'guardian_name', 'photo', 'identity_document',
             'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate'], 'string', 'max' => 255],
             
-//            [['category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'photo', 'identity_document',
-//            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate',
-//            'other_certificate'], 'file', 'extensions' => ['jpg', 'jepg', 'png', 'pdf', 'gif'],
-//                'maxSize' => 1024 * 1024],
+            ['category_certificate', 'required', 'when' => function ($model) {
+                    return $model->category != '1';
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-category').val() != '1';
+                }"
+                , 'on' => self::SCENARIO_SECOND_STEP
+            ],
+            ['disability_certificate', 'required', 'when' => function ($model) {
+                    return $model->disability != 5;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-disability').val() != '5';
+                }"
+                , 'on' => self::SCENARIO_SECOND_STEP
+            ],
+            ['ex_serviceman_certificate', 'required', 'when' => function ($model) {
+                    return $model->ex_serviceman == 20;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-ex_serviceman').val() == '20';
+                }"
+                , 'on' => self::SCENARIO_SECOND_STEP
+            ],
+            ['guardian_name', 'required', 'when' => function ($model) {
+                    return $model->orphan != 16;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-orphan').val() != '16';
+                }"
+                , 'on' => self::SCENARIO_SECOND_STEP
+            ],
         ];
     }
 

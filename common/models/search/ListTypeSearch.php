@@ -51,7 +51,7 @@ class ListTypeSearch extends ListType
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
-                'pageSize' => 1
+                'pageSize' => 100
             ]
         ]);
 
