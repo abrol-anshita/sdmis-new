@@ -96,8 +96,21 @@ class RegistrationController extends AppController
         return $this->render('_basic-detail', ['model' => $model, 'courseCode' => Yii::$app->session->get('course_code')]);
     }
     
-    public function actionOptionalDetails(){
-        var_dump(Yii::$app->session->get('guid'));
+    public function actionOptionalDetail(){
+        //var_dump(Yii::$app->session->get('guid'));
+        return $this->render('_optional-detail');
+    }
+    public function actionReview()
+    {
+        return $this->render('_review');
+    }
+    public function actionExamCenter()
+    {
+        return $this->render('_exam-center');
+    }
+    public function actionSubject()
+    {
+        return $this->render('_subject');
     }
     
     public function actionGetDistrict()
@@ -123,5 +136,4 @@ class RegistrationController extends AppController
         }
             return $str;
     }
-
 }

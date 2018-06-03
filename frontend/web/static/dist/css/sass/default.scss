@@ -44,6 +44,23 @@ ul li, ol li {
     @include margin-bottom(15);
     @include padding(12 20);
     font-family: $primary-fonts-bold;
+    &.d2 {
+        background: $blue none repeat scroll 0 0;
+        color: $white;
+        @include font-size(18);
+        @include flexbox();
+        @include align-items(center);
+        border-bottom: 1px solid $border;
+        @include margin-bottom(0); 
+        span {
+            @include margin-right(12);
+            @include font-size(22);
+        }
+    }
+}
+.is__list-section {
+    background: $white none repeat scroll 0 0;
+    border: 1px solid $border;
 }
 /* End Basic Coding
    ================================ */
@@ -61,6 +78,8 @@ ul li, ol li {
 @import 'blocks/accordion';
 @import 'blocks/dependencies_Breakup'; 
 @import 'blocks/steps'; 
+@import 'blocks/calendar'; 
+@import 'blocks/review-section'; 
 
 /* Pages Includes
    ================================ */

@@ -1,0 +1,62 @@
+/* Calendar section
+================================ */
+.is__calendar {
+    background: $white none repeat scroll 0 0;
+    @include padding(20);
+    &-view {
+        &--head {
+            background: $defaultbg none repeat scroll 0 0;
+            color: $zblack;
+            @include padding(10);
+            text-align: center;
+        }
+        &__list {
+            @include margin-top(10);
+            &--days, &--days-count {
+                ul {
+                    @include flexbox();
+                    flex-wrap: wrap;
+                    li {
+                        flex: 0 0 75px;
+                        text-align: center;
+                        @media #{$media-desktop} {
+                            flex: 0 0 60px;
+                        }
+                        @media #{$media-ipadPortrait} {
+                            flex: 0 0 45px;
+                        }
+                        @media #{$media-ipadSmall} {
+                            flex: 0 0 65px;
+                        }
+                        @media #{$media-tablet} {
+                            flex: 0 0 14.28%;
+                        }
+                        a {
+                            @include flexbox();
+                            @include align-items(center);
+                            @include justify-content(center);
+                            height: 75px;
+                            background: darken($white,2%) none repeat scroll 0 0;
+                            border-bottom: 1px solid $white;
+                            @media #{$media-desktop} {
+                                height: 60px;
+                            }
+                            @media #{$media-ipadPortrait} {
+                                height: 45px;
+                            }
+                            @media #{$media-ipadSmall} {
+                                height: 65px;
+                            }
+                            @media #{$media-tablet} {
+                                height: 45px;
+                            }
+                        }
+                        + li {
+                            border-left: 1px solid $white;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
