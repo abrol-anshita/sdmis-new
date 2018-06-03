@@ -43,5 +43,10 @@ return [
         'keywords' => [
             '{{username}}', '{{date}}', '{{age}}', '{{password}}', '{{firstname}}', '{{lastname}}'
         ]
-    ]
+    ],
+   
+    'sendGrid.apiKey1' => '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',
+    'sendGrid.apiKey2' => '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',
+   
+    'otp.enabled.api' => 'sendGrid.apiKey1',
 ];
