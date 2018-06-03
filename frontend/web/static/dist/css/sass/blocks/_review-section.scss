@@ -1,0 +1,66 @@
+/* List section
+================================ */
+
+.is__review {
+    &-container {
+        @include padding(20);
+    }
+    &-section {
+        &--title {
+            background: darken($white,5%) none repeat scroll 0 0;
+            @include padding(12 20);
+            @extend .font-bold;
+        }
+        &__list {
+            @include flexbox();
+            width: $viewportSize;
+            flex-wrap: wrap; 
+            li {
+                flex: 1 0 #{$viewportSize / 2};
+                @include padding(12);
+                border: 1px solid darken($white,5%);
+                border-top: none;
+                @include flexbox();
+                @include align-items(center);
+                &.single {
+                    flex: 1 0 $viewportSize;
+                }
+                &.third {
+                    flex: 1 0 #{$viewportSize / 3};
+                    @media #{$media-ipadLandscape}, #{$media-ipadPortrait} {
+                        flex: 1 0 #{$viewportSize / 2};
+                    }
+                    @media #{$media-ipadSmall} {
+                        flex: 1 0 $viewportSize;
+                    }
+                }
+                @media #{$media-ipadSmall} {
+                    flex: 1 0 $viewportSize;
+                }
+            }
+            &--field {
+                width: $viewportSize;
+                max-width: 180px;
+                @include padding(0 20);
+                text-align: right;
+                @media #{$media-tablet} {
+                    max-width: 150px;
+                }
+            }
+            &--detail {
+                position: relative;
+                @include padding(0 20);
+                &:before {
+                    content: '';
+                    background: url('../images/icons/dots-icon.svg') no-repeat;
+                    display: block;
+                    position: absolute;
+                    left: 0;
+                    top: 50%;
+                    @include translate(0,-50%);
+                    @include size(10px);
+                }
+            }
+        }
+    }
+}

@@ -26,6 +26,10 @@ class ListType extends BaseListType
     const RELIGION = 'RELIGION';
     const RESIDENCE_PLACE = 'RESIDENCE_PLACE';
     const PASSING_YEAR = 'PASSING_YEAR';
+    const ORPHAN = 'ORPHAN';
+    const EX_SERVICEMAN = 'EX_SERVICEMAN';
+    const PART_ADMISSION = 'PART_ADMISSION';
+    const PREVIOUS_QUAL = 'PREVIOUS_QUAL';
     
     const IS_DELETED_YES = 1;
     const IS_DELETED_NO = 0;
@@ -103,11 +107,15 @@ class ListType extends BaseListType
             self::NATIONALITY => 'Nationality',
             self::RELIGION => 'Religion',
             self::RESIDENCE_PLACE => 'Residence Place',
-            self::PASSING_YEAR => 'Passing Year'
+            self::PASSING_YEAR => 'Passing Year',
+            self::ORPHAN => 'Orphan',
+            self::EX_SERVICEMAN => 'Ex-Serviceman',
+            self::PART_ADMISSION => 'Part Admission',
+            self::PREVIOUS_QUAL => 'Previous Qualification',
         ];
     }
     
-    public static function getCategoryDropdown($params = [])
+    public static function getListTypeDropdown($type = NULL, $params = [])
     {
         $queryParams = [
             'selectCols' => [
@@ -115,7 +123,7 @@ class ListType extends BaseListType
             ],
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
-            'type' => self::CATEGORY,
+            'type' => $type,
             'resultCount' => 'all',
         ];
         $listModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));

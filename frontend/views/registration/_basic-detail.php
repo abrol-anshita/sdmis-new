@@ -305,7 +305,7 @@ $form = ActiveForm::begin([
                                         <?= $form->field($model, 'category', [
                                             'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                ->dropDownList(\common\models\ListType::getCategoryDropdown(), ['class' => 'chzn-search'])
+                                                ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::CATEGORY), ['class' => 'chzn-search'])
                                                 ->label('<span class="is__form__label--title">Social Category/Caste</span>'); 
                                         ?>
                                     </div>
@@ -326,7 +326,7 @@ $form = ActiveForm::begin([
                                         <?= $form->field($model, 'disability', [
                                             'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                ->dropDownList(\common\models\ListType::getDisabilityDropdown(), ['class' => 'chzn-search'])
+                                                ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::DISABILITY), ['class' => 'chzn-search'])
                                                 ->label('<span class="is__form__label--title">Type of Disability (If any)</span>'); 
                                         ?>
                                     </div>
@@ -347,7 +347,7 @@ $form = ActiveForm::begin([
                                         <?= $form->field($model, 'ex_serviceman', [
                                             'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                ->dropDownList(\common\models\ListType::getDisabilityDropdown(), ['class' => 'chzn-search'])
+                                                ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::EX_SERVICEMAN), ['class' => 'chzn-search'])
                                                 ->label('<span class="is__form__label--title">Ex-Serviceman</span>'); 
                                         ?>
                                     </div>
@@ -369,7 +369,7 @@ $form = ActiveForm::begin([
                                         <?= $form->field($model, 'orphan', [
                                             'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                ->dropDownList(\common\models\ListType::getDisabilityDropdown(), ['class' => 'chzn-search'])
+                                                ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::ORPHAN), ['class' => 'chzn-search'])
                                                 ->label('<span class="is__form__label--title">Orphan</span>'); 
                                         ?>
                                     </div>
@@ -393,7 +393,7 @@ $form = ActiveForm::begin([
                                         <?= $form->field($model, 'previous_qualification', [
                                             'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                ->dropDownList([1 => 'V', 2 => 'VI', 3 => 'VII', 4 => 'VIII', 5 => 'IX', 10 => 'No Schooling'], ['class' => 'chzn-search'])
+                                                ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::PREVIOUS_QUAL), ['class' => 'chzn-search'])
                                                 ->label('<span class="is__form__label--title">Your Previous Qualificationy</span>'); 
                                         ?>
                                     </div>
@@ -401,7 +401,7 @@ $form = ActiveForm::begin([
                                         <?= $form->field($model, 'part_admission', [
                                             'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                ->dropDownList([ 0 => 'No', 1 => 'Yes'], ['class' => 'chzn-search'])
+                                                ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::PART_ADMISSION), ['class' => 'chzn-search'])
                                                 ->label('<span class="is__form__label--title">Part Admission or Dual Enrollment</span>'); 
                                         ?>
                                     </div>
