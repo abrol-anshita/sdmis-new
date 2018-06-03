@@ -70,5 +70,8 @@ return [
         'sendgrid' => [
             'class' => 'components\SendGridComponent'
         ],
+        'template' => [
+            'class' => 'components\TemplateComponent'
+        ]
     ]
 ];
