@@ -72,6 +72,9 @@ return [
         ],
         'template' => [
             'class' => 'components\TemplateComponent'
-        ]
+        ],
+        'email' => [
+            'class' => 'components\EmailComponent',
+        ],
     ]
 ];
