@@ -5,7 +5,7 @@
     &-container {
         @include padding(20);
     }
-    &-section {
+    &-section { 
         &--title {
             background: darken($white,5%) none repeat scroll 0 0;
             @include padding(12 20);
