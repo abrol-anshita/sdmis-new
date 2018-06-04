@@ -51,7 +51,7 @@
                 width: $viewportSize;
                 max-width: 180px;
                 @include padding(0 20);
-                text-align: right;
+                text-align: left;
                 @media #{$media-tablet} {
                     max-width: 150px;
                 }

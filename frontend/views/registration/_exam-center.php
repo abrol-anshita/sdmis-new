@@ -237,6 +237,9 @@ $form = ActiveForm::begin([
                                                         <li><a href="javascript:;">26</a></li>
                                                         <li><a href="javascript:;">27</a></li>
                                                         <li><a href="javascript:;">28</a></li>
+                                                        <li class="disabled"><a href="javascript:;"></a></li>
+                                                        <li class="disabled"><a href="javascript:;"></a></li>
+                                                        <li class="disabled"><a href="javascript:;"></a></li>
                                                     </ul>
                                                 </div>
                                             </div>

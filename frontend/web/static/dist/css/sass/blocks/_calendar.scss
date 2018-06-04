@@ -12,47 +12,27 @@
         }
         &__list {
             @include margin-top(10);
+            min-width: 700px; 
             &--days, &--days-count {
                 ul {
                     @include flexbox();
                     flex-wrap: wrap;
                     li {
-                        flex: 0 0 75px;
+                        flex: 0 0 #{$viewportSize / 7};
                         text-align: center;
-                        @media #{$media-desktop} {
-                            flex: 0 0 60px;
-                        }
-                        @media #{$media-ipadPortrait} {
-                            flex: 0 0 45px;
-                        }
-                        @media #{$media-ipadSmall} {
-                            flex: 0 0 65px;
-                        }
-                        @media #{$media-tablet} {
-                            flex: 0 0 14.28%;
-                        }
+                        border: 1px solid darken($white,5%);
                         a {
                             @include flexbox();
-                            @include align-items(center);
-                            @include justify-content(center);
-                            height: 75px;
-                            background: darken($white,2%) none repeat scroll 0 0;
-                            border-bottom: 1px solid $white;
-                            @media #{$media-desktop} {
-                                height: 60px;
-                            }
-                            @media #{$media-ipadPortrait} {
-                                height: 45px;
-                            }
-                            @media #{$media-ipadSmall} {
-                                height: 65px;
-                            }
-                            @media #{$media-tablet} {
-                                height: 45px;
-                            }
+                            @include align-items(flex-start);
+                            @include justify-content(flex-end);
+                            height: 120px;
+                            @include padding(15 20 0 0);
+                            background: $white none repeat scroll 0 0;
+                            @include font-size(18);
                         }
-                        + li {
-                            border-left: 1px solid $white;
+                        &.disabled, &.disabled a {
+                            background: darken($white,8%) none repeat scroll 0 0;
+                            cursor: not-allowed;
                         }
                     }
                 }
