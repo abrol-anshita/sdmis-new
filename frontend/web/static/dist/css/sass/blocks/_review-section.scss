@@ -4,8 +4,17 @@
 .is__review {
     &-container {
         @include padding(20);
+        @include flexbox();
+        flex-wrap: wrap;
     }
-    &-section { 
+    &-section {
+        flex: 1 0 $viewportSize;
+        &.multi {
+            flex: 1 0 #{$viewportSize / 2};
+            @media #{$media-ipadLandscape},#{$media-ipadPortrait} {
+                flex: 1 0 $viewportSize;
+            }
+        }
         &--title {
             background: darken($white,5%) none repeat scroll 0 0;
             @include padding(12 20);

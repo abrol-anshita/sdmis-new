@@ -170,7 +170,7 @@ $form = ActiveForm::begin([
                                     </div> 
                                 </div> 
                             </div>
-                            <div class="is__calendar">
+                            <div class="is__calendar p-0">
                                 <div class="row">
                                     <div class="col-12 col-md-12">
                                         <div class="is__form__sub-head">
