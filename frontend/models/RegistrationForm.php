@@ -20,6 +20,7 @@ class RegistrationForm extends \yii\base\Model {
     public $course_code;
     public $existing_learner;
     public $enrolment_no;
+    
     // Step 2
     public $name;
     public $father_name;
@@ -64,6 +65,7 @@ class RegistrationForm extends \yii\base\Model {
     public $previous_qualification_certificate;
     public $correspondence_certificate;
     public $other_certificate;
+    
     //Step 3
     public $disadvanteged_group;
     public $mother_tongue;
@@ -77,10 +79,55 @@ class RegistrationForm extends \yii\base\Model {
     public $extra_curricular;
     public $family_income;
     public $economically_backward;
-
+    
+    // Step 4
+    public $previous_board;
+    public $previous_passing_year;
+    public $previous_roll_number;
+    public $previous_subject1;
+    public $previous_other_subject1;
+    public $previous_toc1;
+    public $previous_theory1;
+    public $previous_practical1;
+    public $previous_subject2;
+    public $previous_other_subject2;
+    public $previous_toc2;
+    public $previous_theory2;
+    public $previous_practical2;
+    public $previous_subject3;
+    public $previous_other_subject3;
+    public $previous_toc3;
+    public $previous_theory3;
+    public $previous_practical3;
+    public $previous_subject4;
+    public $previous_other_subject4;
+    public $previous_toc4;
+    public $previous_theory4;
+    public $previous_practical4;
+    public $previous_subject5;
+    public $previous_other_subject5;
+    public $previous_toc5;
+    public $previous_theory5;
+    public $previous_practical5;
+    public $previous_subject6;
+    public $previous_other_subject6;
+    public $previous_toc6;
+    public $previous_theory6;
+    public $previous_practical6;
+    public $previous_subject7;
+    public $previous_other_subject7;
+    public $previous_toc7;
+    public $previous_theory7;
+    public $previous_practical7;
+    public $previous_marksheet;
+    public $previous_group_aa;
+    public $previous_group_ab;
+    public $previous_group_b;
+    
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
     const SCENARIO_THIRD_STEP = 'thirdStep';
+    const SCENARIO_FOURTH_STEP = 'fourthStep';
 
     public function rules() {
         return [

@@ -118,7 +118,10 @@ class RegistrationController extends AppController {
         
         return $this->render('_optional-detail', ['model' => $model]);
     }
-
+    public function actionSubject() {
+        return $this->render('_subject');
+    }
+    
     public function actionReview() {
         return $this->render('_review');
     }
@@ -127,9 +130,7 @@ class RegistrationController extends AppController {
         return $this->render('_exam-center');
     }
 
-    public function actionSubject() {
-        return $this->render('_subject');
-    }
+    
 
     public function actionGetDistrict() {
         if (Yii::$app->request->isAjax) {

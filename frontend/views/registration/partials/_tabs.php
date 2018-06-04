@@ -21,7 +21,7 @@
                 <span class="is__steps--abbr">OD</span>
             </a>
         </li>
-        <li class="">
+        <li class="<?= !empty($filled_subject) ? 'completed' : 'selected' ?>">
             <a href="subject">
                 <span class="is__steps--icon"><i class="fa fa-book"></i></span>
                 <span class="is__steps--title">Subjects</span>
