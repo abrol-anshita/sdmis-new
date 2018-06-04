@@ -10,6 +10,7 @@ use Yii;
  * @property int $id
  * @property string $transaction_id
  * @property int $registration_id
+ * @property int $stream_code
  * @property string $type
  * @property string $module
  * @property string $amount
@@ -21,6 +22,9 @@ use Yii;
  * @property string $failed_msg
  * @property int $created_on
  * @property int $modified_on
+ *
+ * @property TransactionDetail[] $transactionDetails
+ * @property TransactionLog[] $transactionLogs
  */
 class Transaction extends \yii\db\ActiveRecord
 {
@@ -38,7 +42,7 @@ class Transaction extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['registration_id', 'is_processed', 'beanstalk_job_id', 'created_on', 'modified_on'], 'integer'],
+            [['registration_id', 'stream_code', 'is_processed', 'beanstalk_job_id', 'created_on', 'modified_on'], 'integer'],
             [['type', 'module', 'response', 'requested_data', 'failed_msg'], 'string'],
             [['amount'], 'number'],
             [['transaction_id'], 'string', 'max' => 100],
@@ -55,6 +59,7 @@ class Transaction extends \yii\db\ActiveRecord
             'id' => Yii::t('app', 'ID'),
             'transaction_id' => Yii::t('app', 'Transaction ID'),
             'registration_id' => Yii::t('app', 'Registration ID'),
+            'stream_code' => Yii::t('app', 'Stream Code'),
             'type' => Yii::t('app', 'Type'),
             'module' => Yii::t('app', 'Module'),
             'amount' => Yii::t('app', 'Amount'),
@@ -67,5 +72,21 @@ class Transaction extends \yii\db\ActiveRecord
             'created_on' => Yii::t('app', 'Created On'),
             'modified_on' => Yii::t('app', 'Modified On'),
         ];
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTransactionDetails()
+    {
+        return $this->hasMany(TransactionDetail::className(), ['transaction_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTransactionLogs()
+    {
+        return $this->hasMany(TransactionLog::className(), ['transaction_id' => 'id']);
     }
 }
