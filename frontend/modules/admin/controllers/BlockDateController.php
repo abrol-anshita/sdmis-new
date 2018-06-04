@@ -16,7 +16,7 @@ class BlockDateController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(Permission::BLOCK_DATE)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::BLOCK_DATE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -35,7 +35,7 @@ class BlockDateController extends AdminController
 
     public function actionSave($streamCode = NULL, $blockCode = NULL, $academicYearCode = NULL)
     {
-        if (!Yii::$app->user->can(Permission::ADD_BLOCK_DATE)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::ADD_BLOCK_DATE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($streamCode !== NULL && $blockCode !== NULL && $academicYearCode !== NULL) {
@@ -71,7 +71,7 @@ class BlockDateController extends AdminController
 
     public function actionDelete($streamCode = NULL, $blockCode = NULL, $academicYearCode = NULL)
     {
-        if (!Yii::$app->user->can(Permission::DELETE_BLOCK_DATE)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::DELETE_BLOCK_DATE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = BlockDate::findByKeys([
@@ -100,7 +100,7 @@ class BlockDateController extends AdminController
 
     public function actionStatus($streamCode = NULL, $blockCode = NULL, $academicYearCode = NULL)
     {
-        if (!Yii::$app->user->can(Permission::EDIT_BLOCK_DATE)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::EDIT_BLOCK_DATE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

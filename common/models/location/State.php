@@ -71,6 +71,9 @@ class State extends BaseState
         if (isset($params['guid'])) {
             $modelAQ->andWhere('state.guid =:guid', [':guid' => $params['guid']]);
         }
+        if (isset($params['countryCode'])) {
+            $modelAQ->andWhere('state.country_code =:countryCode', [':countryCode' => $params['countryCode']]);
+        }
 
         if (isset($params['status'])) {
             $modelAQ->andWhere('state.is_active = :status', [':status' => $params['status']]);

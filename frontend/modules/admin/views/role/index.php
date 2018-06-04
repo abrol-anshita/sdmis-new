@@ -1,8 +1,4 @@
 <?php
-
-use yii\helpers\Html;
-use yii\grid\GridView;
-
 $this->title = 'Role';
 
 ?>
@@ -36,14 +32,18 @@ $this->title = 'Role';
                                             <?php $i = 1; foreach ($roleList as $role): ?>
                                                 <tr>
                                                     <td><?= $i ?></td>
-                                                    <td><?= $role->name ?></td>
+                                                    <td><?= $role['name'] ?></td>
                                                     <td class="scrolling__element">
-                                                        <?php if (!\yii\helpers\ArrayHelper::isIn($role->name, \common\models\AuthItem::RESERVED_ROLE)): ?>
-                                                            <a href="<?= yii\helpers\Url::toRoute(['role/delete', 'name' => $role->name]) ?>" class="delete"><i class="fa fa-trash"></i></a>
+                                                        <?php if (!\yii\helpers\ArrayHelper::isIn($role['name'], \common\models\AuthItem::RESERVED_ROLE)): ?>
+                                                            <a href="<?= yii\helpers\Url::toRoute(['role/delete', 'guid' => $role['guid']]) ?>" class="delete"><i class="fa fa-trash"></i></a>
                                                         <?php endif; ?>
                                                     </td>
                                                 </tr>
                                             <?php $i++; endforeach; ?>
+                                        <?php else: ?>
+                                                <tr>
+                                                    <td class="text-center" colspan="3" >No Role(s) found.</td>
+                                                </tr>
                                         <?php endif; ?>
                                     </tbody>
                                 </table>

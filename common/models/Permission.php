@@ -3,13 +3,14 @@
 namespace common\models;
 
 use Yii;
+use common\models\base\Permission as BasePermission;
 
 /**
  * Description of Permission
  *
  * @author Pawan Kumar
  */
-class Permission extends \yii\base\Model
+class Permission extends BasePermission
 {
     const ACADEMIC_YEAR = 'ACADEMIC_YEAR';
     const BLOCK = 'BLOCK';
@@ -89,4 +90,61 @@ class Permission extends \yii\base\Model
     const ADD_USER = 'ADD_USER';
     const EDIT_USER = 'EDIT_USER';
     const DELETE_USER = 'DELETE_USER';
+    
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select(self::tableName() . '.*');
+        }
+
+        if (isset($params['name'])) {
+            $modelAQ->andWhere(self::tableName() . '.permission_name =:name', [':name' => $params['name']]);
+        }
+
+        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+    }
+    
+    public static function getPermissionName($name)
+    {
+        return self::findByParams(['name' => $name]);
+    }
+    
+    public static function reservedConstants()
+    {
+        return [
+            'afterDelete','afterFind','afterInsert','afterRefresh','afterUpdate','afterValidate','beforeDelete','beforeInsert','beforeUpdate','beforeValidate','EVENT', 'OP', 'init','default'
+        ];
+    }
+    
+    public static function savePermissions()
+    {
+        try {
+            $class = new \ReflectionClass('common\models\Permission');
+            $constantList = $class->getConstants();
+            foreach ($constantList as $constant) {
+                $words = explode('_', $constant);
+                if (isset($words[0]) && \yii\helpers\ArrayHelper::isIn($words[0], self::reservedConstants())) {
+                    continue;
+                }
+                
+                $permissionModel = self::getPermissionName($constant);
+                if($permissionModel == NULL) {
+                    $permissionModel = new Permission;
+                    $permissionModel->isNewRecord = TRUE;
+                    $permissionModel->permission_name = $constant;
+                    $permissionModel->save();
+                }  
+            }
+        }
+        catch (\Exception $ex) {
+            throw $ex;
+        }
+        return TRUE;
+    }
+
 }

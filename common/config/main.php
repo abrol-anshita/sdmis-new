@@ -10,6 +10,9 @@ return [
         'authManager' => [
             'class' => 'yii\rbac\DbManager',
         ],
+        'user' => [
+            'class' => 'common\components\User'
+        ],
         'cache' => [
             'class' => 'yii\caching\FileCache',
         ],

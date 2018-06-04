@@ -16,7 +16,7 @@ class CourseController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(Permission::COURSE)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::COURSE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -35,7 +35,7 @@ class CourseController extends AdminController
 
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->can(Permission::ADD_COURSE)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::ADD_COURSE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($guid !== NULL) {
@@ -72,7 +72,7 @@ class CourseController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->can(Permission::DELETE_COURSE)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::DELETE_COURSE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = Course::findByGuid($guid, [
@@ -98,7 +98,7 @@ class CourseController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->can(Permission::EDIT_COURSE)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::EDIT_COURSE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

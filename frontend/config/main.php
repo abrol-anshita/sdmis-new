@@ -70,6 +70,7 @@ return [
             'layout' => 'main',
             'controllerMap' => [
                 'upload-file' => 'frontend\modules\admin\controllers\common\UploadFileController',
+                'loc' => 'frontend\modules\admin\controllers\common\LocationController',
             ],
         ],
     ],

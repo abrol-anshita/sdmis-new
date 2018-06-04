@@ -5,9 +5,6 @@ namespace frontend\modules\admin\controllers;
 use Yii;
 use common\models\Fees;
 use common\models\search\FeesSearch;
-use yii\web\Controller;
-use yii\web\NotFoundHttpException;
-use yii\filters\VerbFilter;
 use common\models\caching\ModelCache;
 use common\models\Permission;
 
@@ -18,7 +15,7 @@ class FeesController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(Permission::FEES)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::FEES)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -41,7 +38,7 @@ class FeesController extends AdminController
     
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->can(Permission::ADD_FEES)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::ADD_FEES)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($guid !== NULL) {
@@ -74,7 +71,7 @@ class FeesController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->can(Permission::DELETE_FEES)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::DELETE_FEES)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = Fees::findByGuid($guid, [
@@ -100,7 +97,7 @@ class FeesController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->can(Permission::EDIT_FEES)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::EDIT_FEES)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

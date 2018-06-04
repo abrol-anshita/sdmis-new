@@ -20,5 +20,17 @@
             <span aria-hidden="true">×</span></button><p>' + opts.message + '</p></div>');
         }
     };
+    
+    $.fn.hideScreenLoader = function (options) {
+        var defaults = {};
+        var opts = $.extend({}, defaults, options);
+        $('#globalLoader').hide();
+    };
+    
+    $.fn.showScreenLoader = function (options) {
+        var defaults = {};
+        var opts = $.extend({}, defaults, options);
+        $('#globalLoader').show();
+    };
    
 }(jQuery));
