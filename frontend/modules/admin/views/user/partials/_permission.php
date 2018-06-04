@@ -72,8 +72,8 @@ $permissionList = [
         'value' => 'ACADEMIC_YEAR'
     ],
 ];
-$userPermissions = Yii::$app->authManager->getPermissionsByUser($model->id);
-$assignedPermission =yii\helpers\ArrayHelper::getColumn($userPermissions, 'name');
+$userPermissions = \common\models\UserPermission::findByUserId($model->id, ['resultCount' => common\models\caching\ModelCache::RETURN_ALL]);
+$assignedPermission =yii\helpers\ArrayHelper::getColumn($userPermissions, 'permission_name');
 ?>
 
 <div class="permission-section__managers-list--category">

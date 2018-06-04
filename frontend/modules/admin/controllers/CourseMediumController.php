@@ -5,9 +5,6 @@ namespace frontend\modules\admin\controllers;
 use Yii;
 use common\models\CourseMedium;
 use common\models\search\CourseMediumSearch;
-use yii\web\Controller;
-use yii\web\NotFoundHttpException;
-use yii\filters\VerbFilter;
 use common\models\caching\ModelCache;
 
 /**

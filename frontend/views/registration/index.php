@@ -1,10 +1,14 @@
 <?php
+
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
+$filled_basic = Yii::$app->session->get('filled_basic');
+$filled_state = Yii::$app->session->get('filled_state');
+$filled_optional = Yii::$app->session->get('filled_optional');
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -18,7 +22,13 @@ $form = ActiveForm::begin([
 
 <div class="row">
     <div class="col-12">
-        <?= $this->render('partials/_tabs.php') ?>
+        <?=
+        $this->render('partials/_tabs.php', [
+            'filled_optional' => $filled_optional,
+            'filled_basic' => $filled_basic,
+            'filled_state' => NULL
+        ])
+        ?>
         <div class="is__accordion">
             <div id="accordion">
                 <div class="card">
@@ -36,63 +46,63 @@ $form = ActiveForm::begin([
                                 <div class="row">
                                     <div class="col-12 col-md-4">
                                         <?=
-                                            $form->field($model, 'state_code', [
-                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                            ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-search', 'prompt' => 'Select State']
-                                            )->label('<span class="is__form__label--title">State/UT</span>');
+                                                $form->field($model, 'state_code', [
+                                                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-search', 'prompt' => 'Select State']
+                                                )->label('<span class="is__form__label--title">State/UT</span>');
                                         ?>
                                     </div>
                                     <div class="col-12 col-md-4">
                                         <?=
-                                            $form->field($model, 'identity_type', [
-                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                            ->dropDownList($model->getIdentityType(), ['class' => 'chzn-search', 'prompt' => 'Select Indetity Type']
-                                            )->label('<span class="is__form__label--title">Identity Type</span>');
+                                                $form->field($model, 'identity_type', [
+                                                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                ->dropDownList($model->getIdentityType(), ['class' => 'chzn-search', 'prompt' => 'Select Indetity Type']
+                                                )->label('<span class="is__form__label--title">Identity Type</span>');
                                         ?>
                                     </div>
                                     <div class="col-12 col-md-4">
                                         <?=
-                                            $form->field($model, 'identity_no', [
-                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                                            ->textInput(['class' => 'form-control is__form__field'])
-                                            ->label('<span class="is__form__label--title">Identity No</span>');
+                                                $form->field($model, 'identity_no', [
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
+                                                ->textInput(['class' => 'form-control is__form__field'])
+                                                ->label('<span class="is__form__label--title">Identity No</span>');
                                         ?>
                                     </div>
                                     <div id="existing__learner" class="col-12 col-md-4">
                                         <?=
-                                            $form->field($model, 'existing_learner', [
-                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                            ->dropDownList(\frontend\models\RegistrationForm::getYesNo(), ['class' => 'chzn-search', 'prompt' => 'Select Course']
-                                            )->label('<span class="is__form__label--title">Are You an Existing NIOS Learner</span>');
+                                                $form->field($model, 'existing_learner', [
+                                                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                ->dropDownList(\frontend\models\RegistrationForm::getYesNo(), ['class' => 'chzn-search', 'prompt' => 'Select']
+                                                )->label('<span class="is__form__label--title">Are You an Existing NIOS Learner</span>');
                                         ?>
                                     </div>
                                     <div id="enrolment__no" class="col-12 col-md-4">
                                         <?=
-                                            $form->field($model, 'enrolment_no', [
-                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                                            ->textInput(['class' => 'form-control is__form__field'])
-                                            ->label('<span class="is__form__label--title">Enrolment No</span>');
+                                                $form->field($model, 'enrolment_no', [
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
+                                                ->textInput(['class' => 'form-control is__form__field'])
+                                                ->label('<span class="is__form__label--title">Enrolment No</span>');
                                         ?>
                                     </div>
                                     <div class="col-12 col-md-4">
                                         <?=
-                                            $form->field($model, 'course_code', [
-                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                            ->dropDownList(\common\models\Course::getCourseDropdown(), ['class' => 'chzn-search', 'prompt' => 'Select Course']
-                                            )->label('<span class="is__form__label--title">Course Applying For</span>');
+                                                $form->field($model, 'course_code', [
+                                                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                ->dropDownList(\common\models\Course::getCourseDropdown(), ['class' => 'chzn-search', 'prompt' => 'Select Course']
+                                                )->label('<span class="is__form__label--title">Course Applying For</span>');
                                         ?>
                                     </div>
-                                    <?= $form->field($model, 'stream_code')->hiddenInput()->label(false); ?>
+<?= $form->field($model, 'stream_code')->hiddenInput()->label(false); ?>
                                 </div>
                                 <div class="row">
                                     <div class="col-12"> 
                                         <div class="is__button__container is__button__container--right">
-                                            <?= Html::button('Reset', ['class' => 'button button--right-res-full button--small button--radius blue', 'name' => 'button']) ?>
-                                            <?= Html::submitButton('Submit', ['class' => 'button button--right-res-full button--small button--radius blue', 'name' => 'button']) ?>
+<?= Html::button('Reset', ['class' => 'button button--right-res-full button--small button--radius blue', 'name' => 'button']) ?>
+<?= Html::submitButton('Submit', ['class' => 'button button--right-res-full button--small button--radius blue', 'name' => 'button']) ?>
                                         </div>
 
                                     </div>

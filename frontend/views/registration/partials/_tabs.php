@@ -1,27 +1,27 @@
 <div class="is__steps">
     <ul>
-        <li class="completed">
+        <li class="<?= !empty($filled_state) ? 'completed' : 'selected' ?>">
             <a href="index">
                 <span class="is__steps--icon"><i class="fa fa-map-marker"></i></span>
                 <span class="is__steps--title">Choose State/UT</span>
                 <span class="is__steps--abbr">CS</span>
             </a>
         </li>
-        <li class="selected">
+        <li class="<?= !empty($filled_basic) ? 'completed' : 'selected' ?>">
             <a href="basic-detail">
                 <span class="is__steps--icon"><i class="fa fa-files-o"></i></span>
                 <span class="is__steps--title">Basic Details</span>
                 <span class="is__steps--abbr">BD</span>
             </a>
         </li>
-        <li class="">
+        <li class="<?= !empty($filled_optional) ? 'completed' : 'selected' ?>">
             <a href="optional-detail">
                 <span class="is__steps--icon"><i class="fa fa-columns"></i></span>
                 <span class="is__steps--title">Optional Details</span>
                 <span class="is__steps--abbr">OD</span>
             </a>
         </li>
-        <li class="">
+        <li class="<?= !empty($filled_subject) ? 'completed' : 'selected' ?>">
             <a href="subject">
                 <span class="is__steps--icon"><i class="fa fa-book"></i></span>
                 <span class="is__steps--title">Subjects</span>

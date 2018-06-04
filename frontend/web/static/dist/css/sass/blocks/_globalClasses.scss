@@ -195,3 +195,23 @@
         color: $white;
     }
 }
+.border__btm {
+    border-bottom: 2px solid $border;
+    @include margin-bottom(18);
+    @include padding-bottom(7);
+    position: relative;
+    &:before, &:after {
+        content: '';
+        width: 10px;
+        bottom: -2px;
+        left: 0;
+        height: 2px;
+        position: absolute;
+        background: $white none repeat scroll 0 0;
+        
+    }
+    &:after {
+        left: auto;
+        right: 0;
+    }
+}

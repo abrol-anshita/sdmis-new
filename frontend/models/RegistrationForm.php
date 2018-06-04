@@ -3,6 +3,7 @@
 namespace frontend\models;
 
 use Yii;
+
 /**
  * Description of RegistrationForm
  *
@@ -19,6 +20,7 @@ class RegistrationForm extends \yii\base\Model {
     public $course_code;
     public $existing_learner;
     public $enrolment_no;
+    
     // Step 2
     public $name;
     public $father_name;
@@ -63,12 +65,71 @@ class RegistrationForm extends \yii\base\Model {
     public $previous_qualification_certificate;
     public $correspondence_certificate;
     public $other_certificate;
-
+    
+    //Step 3
+    public $disadvanteged_group;
+    public $mother_tongue;
+    public $nationality;
+    public $religion;
+    public $father_qualification;
+    public $mother_qualification;
+    public $residence_place;
+    public $geographical_area;
+    public $employment;
+    public $extra_curricular;
+    public $family_income;
+    public $economically_backward;
+    
+    // Step 4
+    public $previous_board;
+    public $previous_passing_year;
+    public $previous_roll_number;
+    public $previous_subject1;
+    public $previous_other_subject1;
+    public $previous_toc1;
+    public $previous_theory1;
+    public $previous_practical1;
+    public $previous_subject2;
+    public $previous_other_subject2;
+    public $previous_toc2;
+    public $previous_theory2;
+    public $previous_practical2;
+    public $previous_subject3;
+    public $previous_other_subject3;
+    public $previous_toc3;
+    public $previous_theory3;
+    public $previous_practical3;
+    public $previous_subject4;
+    public $previous_other_subject4;
+    public $previous_toc4;
+    public $previous_theory4;
+    public $previous_practical4;
+    public $previous_subject5;
+    public $previous_other_subject5;
+    public $previous_toc5;
+    public $previous_theory5;
+    public $previous_practical5;
+    public $previous_subject6;
+    public $previous_other_subject6;
+    public $previous_toc6;
+    public $previous_theory6;
+    public $previous_practical6;
+    public $previous_subject7;
+    public $previous_other_subject7;
+    public $previous_toc7;
+    public $previous_theory7;
+    public $previous_practical7;
+    public $previous_marksheet;
+    public $previous_group_aa;
+    public $previous_group_ab;
+    public $previous_group_b;
+    
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
+    const SCENARIO_THIRD_STEP = 'thirdStep';
+    const SCENARIO_FOURTH_STEP = 'fourthStep';
 
-    public function rules() 
-    {
+    public function rules() {
         return [
             [['state_code', 'course_code', 'identity_type', 'stream_code'], 'required', 'on' => self::SCENARIO_FIRST_STEP],
             ['identity_no', 'required', 'when' => function ($model) {
@@ -122,15 +183,11 @@ class RegistrationForm extends \yii\base\Model {
             [['permanent_state', 'permanent_district', 'correspondence_state', 'correspondence_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no'], 'integer'],
             [['permanent_telephone_code', 'correspondence_telephone_code'], 'match', 'pattern' => '/^\d{3,6}$/'],
             [['permanent_telephone_no', 'correspondence_telephone_no'], 'match', 'pattern' => '/^\d{5,8}$/'],
-            
             [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'photo', 'identity_document',
             'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
-            
             [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission'], 'integer'],
-            
             [['category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'guardian_name', 'photo', 'identity_document',
             'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate'], 'string', 'max' => 255],
-            
             ['category_certificate', 'required', 'when' => function ($model) {
                     return $model->category != '1';
                 }, 'whenClient' => "function (attribute, value) {
@@ -159,11 +216,24 @@ class RegistrationForm extends \yii\base\Model {
                 }"
                 , 'on' => self::SCENARIO_SECOND_STEP
             ],
+            [['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
+            , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
+            'family_income', 'economically_backward'], 'integer'],
+            [['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
+            , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
+            'family_income', 'economically_backward'], 'required', 'on' => self::SCENARIO_THIRD_STEP],
+                        
+            [['previous_board', 'previous_subject1', 'previous_subject2', 'previous_subject3', 'previous_subject4', 'previous_subject5', 
+                'previous_subject6', 'previous_subject7', 'previous_toc1', 'previous_toc2', 'previous_toc3', 'previous_toc4', 'previous_toc5',
+                'previous_toc6', 'previous_toc7', 'previous_group_aa', 'previous_group_ab', 'previous_group_b'], 'integer'],
+            [['previous_passing_year', 'previous_roll_number', 'previous_other_subject1', 'previous_other_subject2', 'previous_other_subject3', 
+                'previous_other_subject4', 'previous_other_subject5', 'previous_other_subject6', 'previous_other_subject7'
+                ,'previous_theory1','previous_theory2','previous_theory3','previous_theory4','previous_theory5','previous_theory6','previous_theory7',
+                'previous_practical1','previous_practical2','previous_practical3','previous_practical4','previous_practical5','previous_practical6','previous_practical7'], 'string'],
         ];
     }
 
-    public function scenarios() 
-    {
+    public function scenarios() {
         $scenarios = parent::scenarios();
         $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no'];
         $scenarios[self::SCENARIO_SECOND_STEP] = ['name', 'father_name', 'mother_name', 'date_of_birth', 'email',
@@ -171,11 +241,13 @@ class RegistrationForm extends \yii\base\Model {
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'guardian_name', 'photo', 'identity_document',
             'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate'];
+        $scenarios[self::SCENARIO_THIRD_STEP] = ['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
+            , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
+            'family_income', 'economically_backward'];
         return $scenarios;
     }
 
-    public static function getIdentityType() 
-    {
+    public static function getIdentityType() {
         return [
             'aadhar' => 'Aadhaar',
             'aadhar_enrollment' => 'Aadhaar Enrollment',
@@ -187,25 +259,22 @@ class RegistrationForm extends \yii\base\Model {
         ];
     }
 
-    public static function getGender() 
-    {
+    public static function getGender() {
         return [
             'male' => 'Male',
             'female' => 'Female',
             'transgender' => 'Transgender'
         ];
     }
-    
-    public static function getYesNO() 
-    {
+
+    public static function getYesNO() {
         return [
             0 => 'No',
             1 => 'Yes'
         ];
     }
-    
-    public function loadStateData()
-    {
+
+    public function loadStateData() {
         $this->state_code = Yii::$app->session->get('state_code');
         $this->identity_type = Yii::$app->session->get('identity_type');
         $this->identity_no = Yii::$app->session->get('identity_no');
@@ -213,11 +282,10 @@ class RegistrationForm extends \yii\base\Model {
         $this->existing_learner = Yii::$app->session->get('existing_learner');
         $this->enrolment_no = Yii::$app->session->get('enrolment_no');
     }
-    
-    public function loadBasicDetails($guid)
-    {
+
+    public function loadBasicDetails($guid = NULL) {
         $studentModel = \common\models\Student::findByGuid($guid);
-        if(empty($studentModel)){
+        if (empty($studentModel)) {
             throw new \components\exceptions\AppException('Invalid guid');
         }
         $this->state_code = $studentModel['state_code'];
@@ -261,15 +329,14 @@ class RegistrationForm extends \yii\base\Model {
         $this->part_admission = $studentModel['part_admission'];
         $this->same_as_permanent_address = $studentModel['same_as_permanent_address'];
     }
-    
-    public function postBasicDetails()
-    {
+
+    public function postBasicDetails() {
         $StudentGuid = Yii::$app->session->get('guid');
-        if(!empty($StudentGuid)){
+        if (!empty($StudentGuid)) {
             $student = \common\models\Student::findByGuid($StudentGuid, [
-                'resultFormat' => 'object'
+                        'resultFormat' => 'object'
             ]);
-        }else{
+        } else {
             $student = new \common\models\Student;
         }
         $student->stream_code = $this->stream_code;
@@ -313,6 +380,70 @@ class RegistrationForm extends \yii\base\Model {
         $student->same_as_permanent_address = $this->same_as_permanent_address;
         $student->save();
         Yii::$app->session->set('guid', $student->guid);
+    }
+
+    public function postOptionalDetail() {
+        $StudentGuid = Yii::$app->session->get('guid');
+        if (empty($StudentGuid)) {
+            throw new \components\exceptions\AppException('previous data not filled');
+        }
+
+        $student = \common\models\Student::findByGuid($StudentGuid, [
+                    'resultFormat' => 'object'
+        ]);
+        
+        $student->disadvantage_group_id = $this->disadvanteged_group;
+        $student->mother_tongue_id = $this->mother_tongue;
+        $student->nationality_id = $this->nationality;
+        $student->religion_id = $this->religion;
+        $student->father_educational_qualification_id = $this->father_qualification;
+        $student->mother_educational_qualification_id = $this->father_qualification;
+        $student->residence_place_id = $this->residence_place;
+        $student->geographical_area_id = $this->geographical_area;
+        $student->employment_id = $this->employment;
+        $student->extra_curricular_id = $this->extra_curricular;
+        $student->annual_family_income_id = $this->family_income;
+        $student->economically_backward_class_id = $this->economically_backward;
+        $student->save();
+    }
+
+    public function loadOptionalDetail($guid = NULL) {
+        $student = \common\models\Student::findByGuid($guid);
+        if (empty($student)) {
+            throw new \components\exceptions\AppException('Invalid guid');
+        }
+        
+        $this->disadvanteged_group = $student['disadvantage_group_id'];
+        $this->mother_tongue = $student['mother_tongue_id'];
+        $this->nationality = $student['nationality_id'];
+        $this->religion = $student['religion_id'];
+        $this->father_qualification = $student['father_educational_qualification_id'];
+        $this->mother_qualification = $student['mother_educational_qualification_id'];
+        $this->residence_place = $student['residence_place_id'];
+        $this->geographical_area = $student['geographical_area_id'];
+        $this->employment = $student['employment_id'];
+        $this->extra_curricular = $student['extra_curricular_id'];
+        $this->family_income = $student['annual_family_income_id'];
+        $this->economically_backward = $student['economically_backward_class_id'];
+    }
+    
+    public function loadSubjectDetail($guid = NULL)
+    {
+        return;
+    }
+    
+    public function postSubjectDetail()
+    {
+        $StudentGuid = Yii::$app->session->get('guid');
+        if (empty($StudentGuid)) {
+            throw new \components\exceptions\AppException('previous data not filled');
+        }
+
+        $student = \common\models\Student::findByGuid($StudentGuid, [
+                    'resultFormat' => 'object'
+        ]);
+        
+        
     }
 
 }

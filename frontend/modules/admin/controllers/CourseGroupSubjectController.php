@@ -16,7 +16,7 @@ class CourseGroupSubjectController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(Permission::COURSE_GROUP_SUBJECT)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::COURSE_GROUP_SUBJECT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -35,7 +35,7 @@ class CourseGroupSubjectController extends AdminController
 
     public function actionSave($id = NULL)
     {
-        if (!Yii::$app->user->can(Permission::ADD_COURSE_GROUP_SUBJECT)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::ADD_COURSE_GROUP_SUBJECT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($id !== NULL) {
@@ -64,7 +64,7 @@ class CourseGroupSubjectController extends AdminController
 
     public function actionDelete($id)
     {
-        if (!Yii::$app->user->can(Permission::DELETE_COURSE_GROUP_SUBJECT)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::DELETE_COURSE_GROUP_SUBJECT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = CourseGroupSubject::findById($id, [

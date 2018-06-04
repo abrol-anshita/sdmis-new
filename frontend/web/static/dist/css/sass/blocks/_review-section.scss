@@ -4,8 +4,17 @@
 .is__review {
     &-container {
         @include padding(20);
+        @include flexbox();
+        flex-wrap: wrap;
     }
     &-section {
+        flex: 1 0 $viewportSize;
+        &.multi {
+            flex: 1 0 #{$viewportSize / 2};
+            @media #{$media-ipadLandscape},#{$media-ipadPortrait} {
+                flex: 1 0 $viewportSize;
+            }
+        }
         &--title {
             background: darken($white,5%) none repeat scroll 0 0;
             @include padding(12 20);
@@ -42,7 +51,7 @@
                 width: $viewportSize;
                 max-width: 180px;
                 @include padding(0 20);
-                text-align: right;
+                text-align: left;
                 @media #{$media-tablet} {
                     max-width: 150px;
                 }

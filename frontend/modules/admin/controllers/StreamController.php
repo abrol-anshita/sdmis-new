@@ -16,7 +16,7 @@ class StreamController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(Permission::STREAM)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::STREAM)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -36,7 +36,7 @@ class StreamController extends AdminController
 
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->can(Permission::ADD_STREAM)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::ADD_STREAM)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($guid !== NULL) {
@@ -74,7 +74,7 @@ class StreamController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->can(Permission::DELETE_STREAM)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::DELETE_STREAM)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = Stream::findByGuid($guid, [
@@ -100,7 +100,7 @@ class StreamController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->can(Permission::EDIT_STREAM)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::EDIT_STREAM)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

@@ -16,8 +16,8 @@ class ListType extends BaseListType
     const CATEGORY = 'CATEGORY';
     const DISABILITY = 'DISABILITY';
     const DISADVANTAGED_GROUP = 'DISADVANTAGED_GROUP';
-    const ECONOMICALLY_BACKWORDS = 'ECONOMICALLY_BACKWORD';
-    const EDUCATIONAL_QUALIFICATION = 'EDUCATIONAL_QUALIFICATION';
+    const ECONOMICALLY_BACKWORDS = 'ECONOMICALLY_BACK';
+    const EDUCATIONAL_QUALIFICATION = 'EDUCATIONAL_QUAL';
     const EMPLOYMENT = 'EMPLOYMENT';
     const CURRICULAR = 'CURRICULAR';
     const GEOGRAPHICAL_AREA = 'GEOGRAPHICAL_AREA';
@@ -101,6 +101,7 @@ class ListType extends BaseListType
             self::DISADVANTAGED_GROUP => 'Disadvantaged Group',
             self::ECONOMICALLY_BACKWORDS => 'Economically Backwords',
             self::EDUCATIONAL_QUALIFICATION => 'Educational Qualification',
+            self::CURRICULAR => 'Extra Curricular',
             self::EMPLOYMENT => 'Employment',
             self::GEOGRAPHICAL_AREA => 'Geographical Area',
             self::MOTHER_TONUGE => 'Mother Tonuge',

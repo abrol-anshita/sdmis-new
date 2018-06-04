@@ -3,6 +3,7 @@
 namespace frontend\modules\admin\models;
 
 use Yii;
+
 /**
  * Description of PermissionForm
  *
@@ -30,35 +31,29 @@ class PermissionForm extends \yii\base\Model
             if ($model === NULL) {
                 throw new \components\exceptions\AppException("Invalid request.");
             }
-            
+
             $authModel = \common\models\AuthAssignment::findByUserId($model->id);
             if ($authModel === NULL) {
                 throw new \components\exceptions\AppException("Invalid request.");
             }
 
-            $userPermissions = Yii::$app->authManager->getPermissionsByUser($model->id);
+            $userParams = [
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+            ];
+            $userPermissions = \common\models\UserPermission::findByUserId($model->id, $userParams);
 
             // Remove All Permission of this user
-            if (!empty($userPermissions)) {
+            if ($userPermissions !== NULL && !empty($userPermissions)) {
                 foreach ($userPermissions as $userPermission) {
-                    Yii::$app->authManager->remove($userPermission);
+                    $userPermission->delete();
                 }
             }
 
             //Re assign all permission to user 
             if (!empty($this->permission)) {
-
-                // assign permission to user
                 foreach ($this->permission as $userPermission) {
-
-                    $permission = Yii::$app->authManager->getPermission($userPermission);
-                    if ($permission === NULL) {
-                        $permission = Yii::$app->authManager->createPermission($userPermission);
-                        Yii::$app->authManager->add($permission);
-                    }
-
-                    $getRole = Yii::$app->authManager->getRole($authModel['item_name']);
-                    Yii::$app->authManager->addChild($getRole, $permission);
+                    (new \common\models\UserPermission)->saveUserPermission($model->id, $userPermission);
                 }
             }
 

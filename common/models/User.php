@@ -3,7 +3,6 @@ namespace common\models;
 
 use Yii;
 use yii\base\NotSupportedException;
-use yii\behaviors\TimestampBehavior;
 use yii\web\IdentityInterface;
 use common\models\base\User as BaseUser;
 
@@ -153,7 +152,7 @@ class User extends BaseUser implements IdentityInterface
         return parent::afterValidate();
     }
     
-    public static function cleanUsername($username)
+        public static function cleanUsername($username)
     {
         return preg_replace("/[". self::USERNAME_REGEX ."]/", '', strtolower($username));
     }
@@ -383,5 +382,5 @@ class User extends BaseUser implements IdentityInterface
         
         return FALSE;
     }
-
+    
 }
