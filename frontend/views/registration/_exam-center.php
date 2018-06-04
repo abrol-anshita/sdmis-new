@@ -169,11 +169,84 @@ $form = ActiveForm::begin([
                                         </div> 
                                     </div> 
                                 </div> 
-                            </div>	 
+                            </div>
+                            <div class="is__calendar">
+                                <div class="row">
+                                    <div class="col-12 col-md-12">
+                                        <div class="is__form__sub-head">
+                                            <div class="is__form__sub-head--title">Select dates for subjects. Then click on the "Next" button at the bottom of the list</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="is__calendar-view p-0">
+                                            <div class="is__calendar-view__header">
+                                                <div class="is__calendar-view__header--ls">January, 2018</div>
+                                                <div class="is__calendar-view__header--rs">
+                                                    <div class="is__calendar-view__header--rs--current">Today</div>
+                                                    <div class="is__calendar-view__header--rs--arrows">
+                                                        <span class="arrow-prev"><i class="fa fa-angle-left"></i></span>
+                                                        <span class="arrow-next"><i class="fa fa-angle-right"></i></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="is__calendar-view__list">
+                                                <div class="is__calendar-view__list--days">
+                                                    <ul>
+                                                        <li>Mon</li>
+                                                        <li>Tue</li>
+                                                        <li>Wed</li>
+                                                        <li>Thur</li>
+                                                        <li>Fri</li>
+                                                        <li>Sat</li>
+                                                        <li>Sun</li>
+                                                    </ul>
+                                                </div>
+                                                <div class="is__calendar-view__list--days-count">
+                                                    <ul>
+                                                        <li class="disabled"><a href="javascript:;"></a></li>
+                                                        <li class="disabled"><a href="javascript:;"></a></li>
+                                                        <li class="disabled"><a href="javascript:;"></a></li>
+                                                        <li class="disabled"><a href="javascript:;"></a></li>
+                                                        <li><a href="javascript:;">1</a></li>
+                                                        <li><a href="javascript:;">2</a></li>
+                                                        <li><a href="javascript:;">3</a></li>
+                                                        <li><a href="javascript:;">4</a></li>
+                                                        <li><a href="javascript:;">5</a></li>
+                                                        <li><a href="javascript:;">6</a></li>
+                                                        <li><a href="javascript:;">7</a></li>
+                                                        <li><a href="javascript:;">8</a></li>
+                                                        <li><a href="javascript:;">9</a></li>
+                                                        <li><a href="javascript:;">10</a></li>
+                                                        <li><a href="javascript:;">11</a></li>
+                                                        <li><a href="javascript:;">12</a></li>
+                                                        <li><a href="javascript:;">13</a></li>
+                                                        <li><a href="javascript:;">14</a></li>
+                                                        <li><a href="javascript:;">15</a></li>
+                                                        <li><a href="javascript:;">16</a></li>
+                                                        <li><a href="javascript:;">17</a></li>
+                                                        <li><a href="javascript:;">18</a></li>
+                                                        <li><a href="javascript:;">19</a></li>
+                                                        <li><a href="javascript:;">20</a></li>
+                                                        <li><a href="javascript:;">21</a></li>
+                                                        <li><a href="javascript:;">22</a></li>
+                                                        <li><a href="javascript:;">23</a></li>
+                                                        <li><a href="javascript:;">24</a></li>
+                                                        <li><a href="javascript:;">25</a></li>
+                                                        <li><a href="javascript:;">26</a></li>
+                                                        <li><a href="javascript:;">27</a></li>
+                                                        <li><a href="javascript:;">28</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
-
                 <div class="is__accordion__paging white--bg">
                     <button type="button" class="is__accordion__paging--prev" name="button">Previous</button>
                     <button type="submit" class="is__accordion__paging--next active" name="button">Next</button>
