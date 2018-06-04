@@ -92,7 +92,7 @@ class Student extends \yii\db\ActiveRecord
                 'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id',
                 'annual_family_income_id', 'economically_backward_class_id', 'is_enrolled_in_science', 'is_email_verified', 
                 'is_mobile_verified', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on',
-                'existing_learner', 'same_as_permanent_address','medium_code','part_admission'], 'integer'],
+                'existing_learner', 'same_as_permanent_address','medium_code','part_admission', 'previous_board'], 'integer'],
             [['date_of_birth'], 'safe'],
             [['gender'], 'string'],
             [['guid'], 'string', 'max' => 40],
@@ -100,7 +100,7 @@ class Student extends \yii\db\ActiveRecord
             [['guardian_name'], 'string', 'max' => 255],
             [['enrollment_no', 'persuing_pilot_licence'], 'string', 'max' => 50],
             [['first_name', 'last_name', 'father_name', 'mother_name', 'house_number', 'street', 'village', 'pincode', 'cros_house_number', 'cros_street', 'cros_village'], 'string', 'max' => 255],
-            [['aadhaar_number'], 'string', 'max' => 20],
+            [['aadhaar_number', 'previous_roll_number'], 'string', 'max' => 20],
             [['std_code', 'telephone', 'cros_std_code', 'cros_telephone'], 'string', 'max' => 11],
             [['application_for', 'previous_year_of_passing'], 'string', 'max' => 100],
         ];

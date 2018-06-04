@@ -119,7 +119,25 @@ class RegistrationController extends AppController {
         return $this->render('_optional-detail', ['model' => $model]);
     }
     public function actionSubject() {
-        return $this->render('_subject');
+        $StudentGuid = Yii::$app->session->get('guid');
+        if (empty($StudentGuid)) {
+            return $this->redirect(['optional-detail']);
+        }
+        $model = new \frontend\models\RegistrationForm;
+        if (!empty($StudentGuid)) {
+            $model->loadSubjectDetail($StudentGuid);
+        }
+        $model->scenario = RegistrationForm::SCENARIO_FOURTH_STEP;
+        if (Yii::$app->request->isPost) {
+            $model->load(Yii::$app->request->post());
+            if ($model->validate()) {
+                $model->postSubjectDetail();
+                Yii::$app->session->set('filled_optional', 1);
+                return $this->redirect(['subject']);
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        return $this->render('_subject', ['model' => $model]);
     }
     
     public function actionReview() {

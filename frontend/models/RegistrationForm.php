@@ -222,6 +222,14 @@ class RegistrationForm extends \yii\base\Model {
             [['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
             , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
             'family_income', 'economically_backward'], 'required', 'on' => self::SCENARIO_THIRD_STEP],
+                        
+            [['previous_board', 'previous_subject1', 'previous_subject2', 'previous_subject3', 'previous_subject4', 'previous_subject5', 
+                'previous_subject6', 'previous_subject7', 'previous_toc1', 'previous_toc2', 'previous_toc3', 'previous_toc4', 'previous_toc5',
+                'previous_toc6', 'previous_toc7', 'previous_group_aa', 'previous_group_ab', 'previous_group_b'], 'integer'],
+            [['previous_passing_year', 'previous_roll_number', 'previous_other_subject1', 'previous_other_subject2', 'previous_other_subject3', 
+                'previous_other_subject4', 'previous_other_subject5', 'previous_other_subject6', 'previous_other_subject7'
+                ,'previous_theory1','previous_theory2','previous_theory3','previous_theory4','previous_theory5','previous_theory6','previous_theory7',
+                'previous_practical1','previous_practical2','previous_practical3','previous_practical4','previous_practical5','previous_practical6','previous_practical7'], 'string'],
         ];
     }
 
@@ -417,6 +425,25 @@ class RegistrationForm extends \yii\base\Model {
         $this->extra_curricular = $student['extra_curricular_id'];
         $this->family_income = $student['annual_family_income_id'];
         $this->economically_backward = $student['economically_backward_class_id'];
+    }
+    
+    public function loadSubjectDetail($guid = NULL)
+    {
+        return;
+    }
+    
+    public function postSubjectDetail()
+    {
+        $StudentGuid = Yii::$app->session->get('guid');
+        if (empty($StudentGuid)) {
+            throw new \components\exceptions\AppException('previous data not filled');
+        }
+
+        $student = \common\models\Student::findByGuid($StudentGuid, [
+                    'resultFormat' => 'object'
+        ]);
+        
+        
     }
 
 }
