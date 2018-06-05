@@ -33,12 +33,20 @@ return [
         ]
     ],
     'icici' => [
+        'url' => 'https://eazypay.icicibank.com/EazyPG',
+        'merchant' => '166859',
+        'paymentMode' => '9',
+        'defaultStatus' => '2',
         'dev' => [
+            'aesKey' => '1234567891234567'
         ],
         'prod' => [
+            'aesKey' => '1615802168501001'
         ]
     ],
-    'enabled.payment.gateway' => 'dev',
+    
+    'icici.enabled.payment.gateway' => 'dev',
+    'payu.enabled.payment.gateway' => 'dev',
     'template' => [
         'keywords' => [
             '{{username}}', '{{date}}', '{{age}}', '{{password}}', '{{firstname}}', '{{lastname}}'

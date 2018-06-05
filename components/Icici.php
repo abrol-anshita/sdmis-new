@@ -16,11 +16,14 @@ namespace components;
 class Icici extends \yii\base\Component
 {
 
-    public $merchantKey;
-    public $merchantSalt;
-    public $api;
+    public $merchant;
+    public $aesKey;
+    public $subMerchantKey;
+    public $url;
     public $environment = 'dev'; //PROD
-    public $retrieveUrl = 'https://secure.payu.com/api/v2_1/orders/';
+    public $paymentMode;
+    public $defaultStatus;
+    public $verifyUrl = 'https://eazypay.icicibank.com/EazyPGVerify';
     public $response;
 
     public function __construct($config = [])
@@ -30,10 +33,12 @@ class Icici extends \yii\base\Component
 
     public function initParams($config)
     {
-        $this->environment = \Yii::$app->params['enabled.payment.gateway'];
-        $this->merchantKey = $config['merchantKey'];
-        $this->merchantSalt = $config['merchantSalt'];
-        $this->api = ($this->environment == 'live') ? "https://secure.payu.in" : 'https://test.payu.in';
+        $this->environment = \Yii::$app->params['icici.enabled.payment.gateway'];
+        $this->merchant = $config['merchantKey'];
+        $this->aesKey = $config['aesKey'];
+        $this->url = $config['url'];
+        $this->paymentMode = $config['paymentMode'];
+        $this->defaultStatus = $config['defaultStatus'];
     }
 
     public function aes128Encrypt($str, $key)
@@ -42,6 +47,18 @@ class Icici extends \yii\base\Component
         $pad = $block - (strlen($str) % $block);
         $str .=str_repeat(chr($pad), $pad);
         return base64_encode(mcrypt_encrypt(MCRYPT_RIJNDAEL_128, $key, $str, MCRYPT_MODE_ECB));
+    }
+
+    public function retrieveTransactionDetail($transactionId, $params = [])
+    {
+        $retreiveUrl = $this->verifyUrl . '?ezpaytranid=&amount=&paymentmode=&merchantid=&trandate=&pgreferenceno=' . $transactionId;
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, $retreiveUrl);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, TRUE);
+        curl_setopt($ch, CURLOPT_HEADER, FALSE);
+        $response = curl_exec($ch);
+        curl_close($ch);
+        $this->response = $response;
     }
 
 }

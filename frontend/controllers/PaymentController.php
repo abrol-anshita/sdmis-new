@@ -184,8 +184,6 @@ class PaymentController extends HomeController
                 'type' => 'error',
                 'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
             ];
-
-            
             $transactionModel = \common\models\Transaction::findById($transactionId);
             $transactionModel->amount = $postParams['amount'];
             $transactionModel->status = $status;
@@ -202,7 +200,50 @@ class PaymentController extends HomeController
             throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
         }
 
-         return $this->render('thank-you', ['transactionId' => $transactionId]);
+        return $this->render('thank-you', ['transactionId' => $transactionId]);
+    }
+
+    public function iciciPayment()
+    {
+        if (!Yii::$app->request->isPost) {
+            new \components\exceptions\AppException('Invalid Request.');
+        }
+
+        $postParams = \Yii::$app->request->post();
+        $guid = isset($postParams['guid']) ? $postParams['guid'] : '';
+        if (empty($guid)) {
+            throw new \components\exceptions\AppException("Oops! guid argument(s) missing");
+        }
+        // check unqid id registration
+        $params = [
+            'guid' => $guid,
+        ];
+        $model = ''; // find registration model based on guid 
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException("Oops! Look like Registration data doesn't exist or deleted.");
+        }
+        $transactionModel = new \common\models\Transaction;
+        $orderId = $transactionModel->createTransactionId('IC');
+
+        $amount = '';
+        $userId = \Yii::$app->user->id;
+        $mobile = '';
+        $mandatory = $orderId . "|" . ICICI_SUB_MERCHANT_KEY . "|" . $amount;
+
+        $course = (isset($courses[$data['course_id']])) ? $courses[$data['course_id']] : 'NA';
+        $optional_fields = "{$data['name']}|{$data['father_name']}|{$data['date_of_birth']}|{$course}|20|20|20|20|20|20"; //Optional fiels which we have to use for own 
+        // Start Encrypted Form 
+        $enrt_ref_nol = $this->aes128Encrypt($ref_no, ICICI_AESKEY);
+        $enrt_amount1 = $this->aes128Encrypt($amount, ICICI_AESKEY);
+        $enr1_sub_merchant_id = $this->aes128Encrypt(ICICI_SUB_MERCHANT_KEY, ICICI_AESKEY);
+        $enrt_return_url = $this->aes128Encrypt(ICICI_RETURN_URL, ICICI_AESKEY);
+        $enrt_paymode = $this->aes128Encrypt(ICICI_PAYMENT_MODE, ICICI_AESKEY);
+        $enrt_mandacory_fields1 = $this->aes128Encrypt($mandatory, ICICI_AESKEY);
+        $enrt_optional_fieldss = $this->aes128Encrypt($optional_fields, ICICI_AESKEY);
+
+        $url = 'https://eazypay.icicibank.com/EazyPG?merchantid=166859&mandatory fields=' . $enrt_mandacory_fields1 . '&optional fields=' . $enrt_optional_fieldss . '&returnurl=' . $enrt_return_url . '&Reference No=' . $enrt_ref_nol . '&submerchantid=' . $enr1_sub_merchant_id . '&transaction amount=' . $enrt_amount1 . '&paymode=' . $enrt_paymode;
+
+        $this->redirect($url);
     }
 
     /**
