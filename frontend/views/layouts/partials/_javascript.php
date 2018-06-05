@@ -1,7 +1,7 @@
 <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath']?>/dist/plugins/jquery/js/jquery.min.js"></script>
 <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath']?>/dist/plugins/bootstrap/js/popper.min.js"></script>
 <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath']?>/dist/plugins/bootstrap/js/bootstrap.min.js"></script>
-<script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/dropzone/dropzone.js"></script>
+<script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/plugins/dropzone/dropzone.js"></script>
 <!--<script type="text/javascript" src="<?php //echo \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/bootstrap-modal.js"></script>
 <script type="text/javascript" src="<?php //echo \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/bootstrap-modalmanager.js"></script>-->
 <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath']?>/dist/plugins/slick/js/slick.min.js"></script>
