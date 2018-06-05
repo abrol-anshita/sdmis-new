@@ -230,6 +230,7 @@ class RegistrationForm extends \yii\base\Model {
                 'previous_other_subject4', 'previous_other_subject5', 'previous_other_subject6', 'previous_other_subject7'
                 ,'previous_theory1','previous_theory2','previous_theory3','previous_theory4','previous_theory5','previous_theory6','previous_theory7',
                 'previous_practical1','previous_practical2','previous_practical3','previous_practical4','previous_practical5','previous_practical6','previous_practical7'], 'string'],
+            [['previous_board','previous_passing_year', 'previous_roll_number', 'previous_group_aa'], 'required', 'on' => self::SCENARIO_FOURTH_STEP],
         ];
     }
 
@@ -244,6 +245,12 @@ class RegistrationForm extends \yii\base\Model {
         $scenarios[self::SCENARIO_THIRD_STEP] = ['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
             , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
             'family_income', 'economically_backward'];
+        $scenarios[self::SCENARIO_FOURTH_STEP] = ['previous_board', 'previous_subject1', 'previous_subject2', 'previous_subject3', 'previous_subject4', 'previous_subject5', 
+                'previous_subject6', 'previous_subject7', 'previous_toc1', 'previous_toc2', 'previous_toc3', 'previous_toc4', 'previous_toc5',
+                'previous_toc6', 'previous_toc7', 'previous_group_aa', 'previous_group_ab', 'previous_group_b','previous_passing_year', 'previous_roll_number', 'previous_other_subject1', 'previous_other_subject2', 'previous_other_subject3', 
+                'previous_other_subject4', 'previous_other_subject5', 'previous_other_subject6', 'previous_other_subject7'
+                ,'previous_theory1','previous_theory2','previous_theory3','previous_theory4','previous_theory5','previous_theory6','previous_theory7',
+                'previous_practical1','previous_practical2','previous_practical3','previous_practical4','previous_practical5','previous_practical6','previous_practical7'];
         return $scenarios;
     }
 

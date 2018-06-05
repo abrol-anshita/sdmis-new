@@ -42,13 +42,14 @@ class Board extends BaseBoard
             $modelAQ->select($tableName.'.*');
         }
 
-        if (isset($params['id'])) {
-            $modelAQ->andWhere($tableName.'.id =:id', [':id' => $params['id']]);
+        if (isset($params['code'])) {
+            $modelAQ->andWhere($tableName.'.code =:code', [':code' => $params['code']]);
         }
 
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
         }
+        $modelAQ->orderBy(['board.name' => (isset($params['sort']) ? $params['sort'] : SORT_ASC)]);
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
@@ -62,4 +63,22 @@ class Board extends BaseBoard
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
+    
+    public static function getBoardDropdown($code = NULL)
+    {
+        $boards = self::findByParams([
+            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+            'status' => caching\ModelCache::IS_ACTIVE_YES,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'code' => $code,
+        ]);
+        
+        $board = [];
+        foreach($boards as $list) {
+            $board[$list['code']] = $list['name'];
+        }
+        
+        return $board;
+    }
+    
 }
