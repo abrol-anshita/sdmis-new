@@ -210,7 +210,7 @@ $form = ActiveForm::begin([
                                                             <li class="disabled"><a href="javascript:;"></a></li>
                                                             <li class="disabled"><a href="javascript:;"></a></li>
                                                             <li class="disabled"><a href="javascript:;"></a></li>
-                                                            <li class="available"><a href="javascript:;">1 <span class="badge-area">50 Seats</span></a></li>
+                                                            <li class="available" data-toggle="modal" data-target="#exampleModal"><a href="javascript:;">1 <span class="badge-area">50 Seats</span></a></li>
                                                             <li class="not-available"><a href="javascript:;">2 <span class="badge-area">0 Seats</span></a></li>
                                                             <li class="disabled"><a href="javascript:;">3 <span class="badge-area">Science</span></a></li>
                                                             <li class="purpose"><a href="javascript:;">4 <span class="badge-area">Mathematics</span></a></li>
@@ -245,5 +245,24 @@ $form = ActiveForm::begin([
             </div>
         </div>
     </div>
+</div>
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        ...
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="button button--small grey" data-dismiss="modal">Close</button>
+        <button type="button" class="button button--small blue">Save changes</button>
+      </div>
+    </div>
+  </div>
 </div>
 <?php ActiveForm::end(); ?>

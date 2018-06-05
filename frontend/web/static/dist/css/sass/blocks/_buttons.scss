@@ -87,7 +87,24 @@
             top: 6px;
         }
     }
+    &.grey {
+        background: $greyish none repeat scroll 0 0;
+        color: $white !important;
+        border-color: $greyish;
+        @include box-shadow(0 6px 0 0 darken($greyish,8%));
+        &:active {
+            @include box-shadow(0 0px 0 0 darken($greyish,8%));
+            top: 6px;
+        }
+    }
     &--small {
+        &.grey {
+            @include box-shadow(0 4px 0 0 darken($greyish,8%));
+            &:active {
+                @include box-shadow(0 0px 0 0 darken($greyish,8%)); 
+                top: 4px;
+            }
+        }
         &.blue {
             @include box-shadow(0 4px 0 0 darken($blue,8%));
             &:active {
