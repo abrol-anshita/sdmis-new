@@ -249,11 +249,7 @@ RegistrationController.CreateUpdate = (function ($) {
         $('#ShowModal').on('click', '#ModalSubmit', function () {
             console.log($('#ShowModal').data('email'));
             console.log($('#ShowModal').data('mobile'));
-            if(!$('#emailOtp').val().trim()){
-                return false;
-            }
-            
-            if(!$('#mobileOtp').val().trim()){
+            if(!$('#emailOtp').val().trim() && !$('#mobileOtp').val().trim()){
                 return false;
             }
             
