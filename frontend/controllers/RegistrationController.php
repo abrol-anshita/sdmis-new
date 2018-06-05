@@ -115,9 +115,10 @@ class RegistrationController extends AppController {
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        
+
         return $this->render('_optional-detail', ['model' => $model]);
     }
+
     public function actionSubject() {
         $StudentGuid = Yii::$app->session->get('guid');
         if (empty($StudentGuid)) {
@@ -130,7 +131,9 @@ class RegistrationController extends AppController {
         $model->scenario = RegistrationForm::SCENARIO_FOURTH_STEP;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
-            print"<pre>";var_dump($model);die;
+            print"<pre>";
+            var_dump($model);
+            die;
             if ($model->validate()) {
                 $model->postSubjectDetail();
                 Yii::$app->session->set('filled_subject', 1);
@@ -140,7 +143,7 @@ class RegistrationController extends AppController {
         }
         return $this->render('_subject', ['model' => $model]);
     }
-    
+
     public function actionReview() {
         return $this->render('_review');
     }
@@ -148,8 +151,6 @@ class RegistrationController extends AppController {
     public function actionExamCenter() {
         return $this->render('_exam-center');
     }
-
-    
 
     public function actionGetDistrict() {
         if (Yii::$app->request->isAjax) {
@@ -172,6 +173,48 @@ class RegistrationController extends AppController {
             }
         }
         return $str;
+    }
+
+    public function actionSendOtp() {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            if(empty($postData['name']) || empty($postData['mobile']) || empty($postData['email'])){
+                throw new \components\exceptions\AppException('Invalid Args supplied !!');
+            }
+            
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $sendOtp = $this->sendOtp($postData);
+            if ($sendOtp['status'] == 1) {
+                return [
+                    'status' => 1,
+                    'modal' => $this->renderAjax('partials/_otp_modal'),
+                    'emailOtpId' => $sendOtp['emailOtpId'],
+                    'mobileOtpId' => $sendOtp['mobileOtpId'],
+                    'message' => 'Otp Send successfully to Email: '.$postData['email']. ' and Mobile: '.$postData['mobile']
+                ];
+            }
+
+            return [
+                'status' => 0,
+                'message' => 'Oops!! can\'t sent OTP right now. Please try after sometimes'
+            ];
+        }
+    }
+    
+    private function sendOtp($params = [])
+    {
+        $emailOtpId = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::EMAIL_OTP);
+        $mobileOtpId = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP);
+        
+        //Send email
+        
+        //Send SMS
+        
+        return [
+            'status' => 1,
+            'emailOtpId' => $emailOtpId,
+            'mobileOtpId' => $mobileOtpId
+        ];
     }
 
 }

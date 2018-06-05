@@ -12,6 +12,7 @@ RegistrationController.CreateUpdate = (function ($) {
         copyAddress();
         uploadFile();
         getDistrict();
+        getSendOtp();
         $('#BasicDetailForm').on('afterValidate', function (event, messages, errorAttributes) {
             if ($('#BasicDetailForm').find('.has-error').length) {
                 $("#accordion .collapse").each(function (index, value) {
@@ -26,37 +27,37 @@ RegistrationController.CreateUpdate = (function ($) {
             autoclose: true,
             endDate: new Date('07-01-2003')
         });
-        $('.streamOne').on('click', function(){
+        $('.streamOne').on('click', function () {
             $('.streamCode').val(1);
             $('.blockCode').val(1);
         });
-        $('.streamTwo').on('click', function(){
+        $('.streamTwo').on('click', function () {
             $('.streamCode').val(2);
         });
-        $('.streamThree').on('click', function(){
+        $('.streamThree').on('click', function () {
             $('.streamCode').val(3);
         });
         $('#existing__learner').addClass('d-none');
         var streamCode = $('#registrationform-stream_code').val();
-        if(streamCode == '3'){
+        if (streamCode == '3') {
             $('#existing__learner').removeClass('d-none');
         }
-        $('#registrationform-existing_learner').on('change', function(){
+        $('#registrationform-existing_learner').on('change', function () {
             var val = $(this).val();
-            if(val == 1){
+            if (val == 1) {
                 $('#enrolment__no').removeClass('d-none');
-            }else{
+            } else {
                 $('#enrolment__no').addClass('d-none');
                 $('#registrationform-enrolment_no').val('');
             }
         });
         $('#registrationform-existing_learner').trigger('change');
-        if($('#existing__learner').hasClass('d-none')){
+        if ($('#existing__learner').hasClass('d-none')) {
             $('#enrolment__no').addClass('d-none');
         }
     };
-    
-    function nameHint(){
+
+    function nameHint() {
         $('#registrationform-name').on('change', function () {
             var name = $('#registrationform-name').val();
             name = name.split(" ");
@@ -81,127 +82,186 @@ RegistrationController.CreateUpdate = (function ($) {
             $('#mother-last-name').html(motherName.splice(2).join(' '));
         });
     }
-    function copyAddress(){
-        $("#registrationform-same_as_permanent_address").change(function() {
+    function copyAddress() {
+        $("#registrationform-same_as_permanent_address").change(function () {
             var value = $(this).prop("checked") ? true : false;
             $(this).val(value);
-            if(value){
+            if (value) {
                 $('#registrationform-correspondence_house_no').val($('#registrationform-permanent_house_no').val());
                 $('#registrationform-correspondence_house_no').parent('div.form-group').addClass('disabled');
-                
+
                 $('#registrationform-correspondence_street').val($('#registrationform-permanent_street').val());
                 $('#registrationform-correspondence_street').parent('div.form-group').addClass('disabled');
-                
+
                 $('#registrationform-correspondence_village').val($('#registrationform-permanent_village').val());
                 $('#registrationform-correspondence_village').parent('div.form-group').addClass('disabled');
-                
-                $('#registrationform-correspondence_state').val($('#registrationform-permanent_state').val());    
+
+                $('#registrationform-correspondence_state').val($('#registrationform-permanent_state').val());
                 $('#registrationform-correspondence_state').closest('div.form-group').addClass('disabled');
                 $("#registrationform-correspondence_state").trigger("chosen:updated");
-                
+
                 $('#registrationform-correspondence_district').val($('#registrationform-permanent_district').val());
                 $('#registrationform-correspondence_district').closest('div.form-group').addClass('disabled');
                 $("#registrationform-correspondence_district").trigger("chosen:updated");
-                
+
                 $('#registrationform-correspondence_pin_code').val($('#registrationform-permanent_pin_code').val());
                 $('#registrationform-correspondence_pin_code').parent('div.form-group').addClass('disabled');
-                
+
                 $('#registrationform-correspondence_telephone_code').val($('#registrationform-permanent_telephone_code').val());
                 $('#registrationform-correspondence_telephone_code').parent('div.form-group').addClass('disabled');
-                 
+
                 $('#registrationform-correspondence_telephone_no').val($('#registrationform-permanent_telephone_no').val());
                 $('#registrationform-correspondence_telephone_no').parent('div.form-group').addClass('disabled');
-                
-            }else{
+
+            } else {
                 $('#registrationform-correspondence_house_no').val('');
                 $('#registrationform-correspondence_house_no').closest('div.form-group').removeClass('disabled');
-                
+
                 $('#registrationform-correspondence_street').val('');
                 $('#registrationform-correspondence_street').closest('div.form-group').removeClass('disabled');
-                
+
                 $('#registrationform-correspondence_village').val('');
                 $('#registrationform-correspondence_village').closest('div.form-group').removeClass('disabled');
-                
+
                 $('#registrationform-correspondence_state').val('');
                 $('#registrationform-correspondence_state').closest('div.form-group').removeClass('disabled');
                 $("#registrationform-correspondence_state").trigger("chosen:updated");
-                
+
                 $('#registrationform-correspondence_district').val('');
                 $('#registrationform-correspondence_district').closest('div.form-group').removeClass('disabled');
                 $("#registrationform-correspondence_district").trigger("chosen:updated");
-                
+
                 $('#registrationform-correspondence_pin_code').val('');
                 $('#registrationform-correspondence_pin_code').closest('div.form-group').removeClass('disabled');
-                
+
                 $('#registrationform-correspondence_telephone_code').val('');
                 $('#registrationform-correspondence_telephone_code').closest('div.form-group').removeClass('disabled');
-                
+
                 $('#registrationform-correspondence_telephone_no').val('');
                 $('#registrationform-correspondence_telephone_no').closest('div.form-group').removeClass('disabled');
             }
         });
     }
-    
-    function uploadFile(){
+
+    function uploadFile() {
         var file = 'http://res.cloudinary.com/cognitives/image/upload/c_limit,h_1900,w_1900/idp05avebelbxjeiprsn';
-        $('.upload__category').on('click', function(){
+        $('.upload__category').on('click', function () {
             $('#registrationform-category_certificate').val(file);
             $('.input__category').html(file);
         });
-        $('.upload__disability').on('click', function(){
+        $('.upload__disability').on('click', function () {
             $('#registrationform-disability_certificate').val(file);
             $('.input__disability').html(file);
         });
-        $('.upload__ex_serviceman').on('click', function(){
+        $('.upload__ex_serviceman').on('click', function () {
             $('#registrationform-ex_serviceman_certificate').val(file);
             $('.input__ex_serviceman').html(file);
         });
-        $('.upload__ex_serviceman').on('click', function(){
+        $('.upload__ex_serviceman').on('click', function () {
             $('#registrationform-ex_serviceman_certificate').val(file);
             $('.input__ex_serviceman').html(file);
         });
-        $('.upload__photo').on('click', function(){
+        $('.upload__photo').on('click', function () {
             $('#registrationform-photo').val(file);
             $('.input__photo').html(file);
         });
-        $('.upload__identity_document').on('click', function(){
+        $('.upload__identity_document').on('click', function () {
             $('#registrationform-identity_document').val(file);
             $('.input__identity_document').html(file);
         });
-        $('.upload__signature').on('click', function(){
+        $('.upload__signature').on('click', function () {
             $('#registrationform-signature').val(file);
             $('.input__signature').html(file);
         });
-        $('.upload__birth__certificate').on('click', function(){
+        $('.upload__birth__certificate').on('click', function () {
             $('#registrationform-birth_certificate').val(file);
             $('.input__birth__certificate').html(file);
         });
-        $('.upload__previous_qual__certificate').on('click', function(){
+        $('.upload__previous_qual__certificate').on('click', function () {
             $('#registrationform-previous_qualification_certificate').val(file);
             $('.input__previous_qual__certificate').html(file);
         });
-        $('.upload__correspondence__certificate').on('click', function(){
+        $('.upload__correspondence__certificate').on('click', function () {
             $('#registrationform-correspondence_certificate').val(file);
             $('.input__correspondence__certificate').html(file);
         });
-        $('.upload__other__certificate').on('click', function(){
+        $('.upload__other__certificate').on('click', function () {
             $('#registrationform-other_certificate').val(file);
             $('.input__other__certificate').html(file);
         });
     }
-    function getDistrict(){
+    function getDistrict() {
         var state = $('#registrationform-permanent_state').val();
         var district = $('#registrationform-permanent_district').val();
-        if(!district){
+        if (!district) {
             $.ajax({
                 url: 'get-district',
                 method: 'post',
                 data: {state: state},
-                success: function(data){
-                    $("select#registrationform-permanent_district").html(data);                              
+                success: function (data) {
+                    $("select#registrationform-permanent_district").html(data);
                     $("#registrationform-permanent_district").trigger("chosen:updated");
                 }
             });
+        }
+    }
+    function getSendOtp() {
+        $('#GenerateOTP').on('click', function () {
+            var name = $('#registrationform-name').val();
+            var email = $('#registrationform-email').val();
+            var mobile = $('#registrationform-mobile_no').val();
+
+            if (!name.trim() || $('#registrationform-name').closest('div.form-group').hasClass('has-error')) {
+                alert('Enter a valid Name');
+                return false;
+            }
+
+            if (!mobile.trim() || $('#registrationform-mobile_no').closest('div.form-group').hasClass('has-error')) {
+                alert('Enter a valid Mobile No');
+                return false;
+            }
+
+            if (!email.trim() || $('#registrationform-email').closest('div.form-group').hasClass('has-error')) {
+                alert('Enter a valid Email');
+                return false;
+            }
+            $.ajax({
+                url: 'send-otp',
+                method: 'post',
+                data: {name: name, email: email, mobile: mobile},
+                success: function (data) {
+                    console.log(data);
+                    if (data.status == 1) {
+                        $('#ShowModal').html(data.modal);
+                        $('#ShowModal').data('email', data.emailOtpId);
+                        $('#ShowModal').data('mobile', data.mobileOtpId);
+                        $("#otpModal").modal();
+                    }
+
+                    if (data.status == 0) {
+                        alert(data.message);
+                    }
+                }
+            });
+
+        });
+
+        $('#ShowModal').on('click', '#ModalSubmit', function () {
+            console.log($('#ShowModal').data('email'));
+            console.log($('#ShowModal').data('mobile'));
+            if(!$('#emailOtp').val().trim()){
+                return false;
+            }
+            
+            if(!$('#mobileOtp').val().trim()){
+                return false;
+            }
+            
+            $("#otpModal").modal('hide');
+        });
+
+        function checkOtp() {
+
         }
     }
     return {
