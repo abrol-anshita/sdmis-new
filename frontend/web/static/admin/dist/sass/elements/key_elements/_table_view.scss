@@ -29,16 +29,20 @@
                         .icon {
                             margin-left: 5px;
                         }
-                        @include padding-right(15px);
                         cursor: pointer;
                     }
                     &--addButton {
-                        border-left: 2px solid $defaultbg;
-                        @include padding(10px 15px);
                         color: #3c9cc9;
                         font-family: $rubikmedium;
+                        line-height: 1;
                         i {
                             margin-right: 2px;
+                        }
+                    }
+                    div {
+                        @include padding(10px 15px);
+                        + div {
+                            border-left: 2px solid $defaultbg;
                         }
                     }
                 }

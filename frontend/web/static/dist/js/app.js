@@ -16,4 +16,7 @@ $(function () {
     
     // Choosen select
     $(".chzn-search").chosen({width: '100%'});
+    
+    // Input disabled 
+    $('.form-group.disabled').children('input').attr('disabled', 'true');
 });

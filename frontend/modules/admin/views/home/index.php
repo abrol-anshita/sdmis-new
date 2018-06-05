@@ -132,10 +132,18 @@
                         <div class="section-head">
                             <div class="section-head--title">Title of the table</div>
                             <div class="section-head__optionSets">
-                                <div class="section-head__optionSets--filter">Filters <i class="icon fa fa-angle-down"></i></div>
                                 <div class="section-head__optionSets--addButton">
                                     <a class="" href="javascript:;"><i class="fa fa-plus"></i> New</a>
                                 </div>
+                                <div class="section-head__optionSets--filter">ss <i class="icon fa fa-angle-down"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table__structure__head second">
+                        <div class="section-head">
+                            <div class="section-head--title">Title of the table</div>
+                            <div class="section-head__optionSets">
+                                <div class="section-head__optionSets--filter">Filters <i class="icon fa fa-angle-down"></i></div>
                             </div>
                         </div>
                         <div class="filters-wrapper">
