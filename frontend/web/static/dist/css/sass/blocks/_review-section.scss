@@ -59,6 +59,7 @@
             &--detail {
                 position: relative;
                 @include padding(0 20);
+                color: $blue2; 
                 &:before {
                     content: '';
                     background: url('../images/icons/dots-icon.svg') no-repeat;
