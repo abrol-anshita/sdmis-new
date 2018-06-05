@@ -129,13 +129,19 @@
                 <h3>Table with checkbox option</h3>
                 <div class="table__structure table__structure-scrollable">
                     <div class="table__structure__head">
-                        <div class="section-head">
-                            <div class="section-head--title">Title of the table</div>
+                        <div class="section-head res-just-end">
+                            <div class="section-head--title section-head--title-only">Title of the table</div>
                             <div class="section-head__optionSets">
                                 <div class="section-head__optionSets--addButton">
                                     <a class="" href="javascript:;"><i class="fa fa-plus"></i> New</a>
                                 </div>
-                                <div class="section-head__optionSets--filter">ss<i class="icon fa fa-angle-down"></i></div>
+                                <div class="section-head__optionSets--dropdown">
+                                    <select class="chzn-select">
+                                        <option>Export Options</option>
+                                        <option>Import CSV</option>
+                                        <option>Import CSV</option>
+                                    </select>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -151,7 +157,7 @@
                                         <option>40</option>
                                     </select>
                                 </div>
-                                <div class="section-head--title--txt">entries</div>
+                                <div class="section-head--title--txt section-head--title--res-hide480">entries</div>
                             </div>
                             <div class="section-head__optionSets">
                                 <div class="section-head__optionSets--search">

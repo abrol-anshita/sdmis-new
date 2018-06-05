@@ -21,6 +21,16 @@
                     font-family: $primarybold;
                     font-size: ($baseFontSize * 1) + 2;
                     color: $themePurple;
+                    &-only {
+                        max-width: inherit;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        white-space: nowrap;
+                        @media #{$media-phone} {
+                            display: none;
+                        }
+                    }
+
                 }
                 &__optionSets {
                     @include flexbox();
@@ -69,6 +79,33 @@
                             display: none;
                         }
                     }
+                    &--dropdown {
+                        height: 40px;
+                        padding: 0 !important;
+                        .chosen-container {
+                            min-height: 40px;
+                            @include padding(0 8px);
+                            &.chosen-container-single .chosen-single {
+                                border: none;
+                                @include border-radius(0);
+                                height: 40px;
+                                span {
+                                    margin-right: 25px;
+                                    line-height: 40px; 
+                                }
+                                > div:before {
+                                    line-height: 36px;
+                                    height: 40px;
+                                    margin-left: 0;
+                                }
+                            }
+                        }
+                    }
+                }
+                &.res-just-end {
+                    @media #{$media-phone} {
+                        @include justify-content(flex-end);
+                    }
                 }
             }
             &.second {
@@ -100,6 +137,11 @@
                                         margin-left: 0;
                                     }
                                 }
+                            }
+                        }
+                        &--res-hide480 {
+                            @media #{$media-phone} {
+                                display: none;
                             }
                         }
                     }
