@@ -16,9 +16,9 @@ namespace components;
 class Icici extends \yii\base\Component
 {
 
-    public $merchant;
+    public $merchantKey;
     public $aesKey;
-    public $subMerchantKey;
+    public $submerchantKey;
     public $url;
     public $environment = 'dev'; //PROD
     public $paymentMode;
@@ -34,7 +34,8 @@ class Icici extends \yii\base\Component
     public function initParams($config)
     {
         $this->environment = \Yii::$app->params['icici.enabled.payment.gateway'];
-        $this->merchant = $config['merchantKey'];
+        $this->merchantKey = $config['merchantKey'];
+        $this->submerchantKey = $config['submerchantKey'];
         $this->aesKey = $config['aesKey'];
         $this->url = $config['url'];
         $this->paymentMode = $config['paymentMode'];

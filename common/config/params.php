@@ -34,7 +34,8 @@ return [
     ],
     'icici' => [
         'url' => 'https://eazypay.icicibank.com/EazyPG',
-        'merchant' => '166859',
+        'merchantKey' => '166859',
+        'submerchantKey' => '1234',
         'paymentMode' => '9',
         'defaultStatus' => '2',
         'dev' => [
