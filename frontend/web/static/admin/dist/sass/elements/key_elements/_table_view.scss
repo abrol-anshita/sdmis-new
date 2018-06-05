@@ -60,11 +60,23 @@
                     top: auto;
                     background: $white none repeat scroll 0 0; 
                     width: 150px;
+                    line-height: 1;
+                    @include padding(11px 12px);
                     @media #{$media-phone} {
                         width: 115px;
                     }
                     &.head {
-                        @include padding(8px 12px);
+                        @include padding(11px 12px);
+                    }
+                    @-moz-document url-prefix() {
+                        &.head {
+                            @include padding(11.5px 12px);
+                        }  
+                    }
+                }
+                @-moz-document url-prefix() {
+                    .scrolling__element {
+                        margin-top: -1px;
                     }
                 }
                 &.no-data, &.noFix { 
@@ -165,10 +177,16 @@
             }
             tbody>tr:first-child td.scrolling__element {
                 margin-top: 1px;
-                @include padding(9px 12px);
+                @include padding(10px 12px);
+            }
+            @-moz-document url-prefix() {
+                tbody>tr:first-child td.scrolling__element {
+                    margin-top: 0px;
+                    @include padding(10.5px 12px);
+                }
             }
             tbody>tr:last-child td.scrolling__element {
-                @include padding(8.5px 12px);
+                @include padding(12px);
             }
             tbody > tr > td {
                 &.scrolling__element {
