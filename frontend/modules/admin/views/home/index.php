@@ -135,14 +135,31 @@
                                 <div class="section-head__optionSets--addButton">
                                     <a class="" href="javascript:;"><i class="fa fa-plus"></i> New</a>
                                 </div>
-                                <div class="section-head__optionSets--filter">ss <i class="icon fa fa-angle-down"></i></div>
+                                <div class="section-head__optionSets--filter">ss<i class="icon fa fa-angle-down"></i></div>
                             </div>
                         </div>
                     </div>
                     <div class="table__structure__head second">
                         <div class="section-head">
-                            <div class="section-head--title">Title of the table</div>
+                            <div class="section-head--title">
+                                <div class="section-head--title--txt">Show</div>
+                                <div class="section-head--title--dropdown">
+                                    <select class="chzn-select">
+                                        <option>10</option>
+                                        <option>20</option>
+                                        <option>30</option>
+                                        <option>40</option>
+                                    </select>
+                                </div>
+                                <div class="section-head--title--txt">entries</div>
+                            </div>
                             <div class="section-head__optionSets">
+                                <div class="section-head__optionSets--search">
+                                    <div class="form-group">
+                                        <input type="text" placeholder="Search here..." />
+                                        <button type="button" class="search-btn"><i class="fa fa-search"></i></button>
+                                    </div>
+                                </div>
                                 <div class="section-head__optionSets--filter">Filters <i class="icon fa fa-angle-down"></i></div>
                             </div>
                         </div>

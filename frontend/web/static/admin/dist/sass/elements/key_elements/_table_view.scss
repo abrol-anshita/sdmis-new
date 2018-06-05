@@ -39,10 +39,68 @@
                             margin-right: 2px;
                         }
                     }
-                    div {
+                    > div {
                         @include padding(10px 15px);
                         + div {
                             border-left: 2px solid $defaultbg;
+                        }
+                    }
+                    &--search {
+                        position: relative;
+                        border-left: 2px solid $defaultbg;
+                        @include padding(0px !important);
+                        .form-group {
+                            margin-bottom: 0px;
+                            input {
+                                border: none;
+                                height: 40px;
+                                @include padding(4px 35px 4px 10px);
+                            }
+                            .search-btn {
+                                position: absolute;
+                                right: 8px;
+                                top: 50%;
+                                @include translate(0,-50%);
+                                border: none;
+                                background: none repeat scroll 0 0;
+                            }
+                        }
+                        @media #{$media-ipadSmall} {
+                            display: none;
+                        }
+                    }
+                }
+            }
+            &.second {
+                .section-head {
+                    &--title {
+                        @include flexbox();
+                        @include align-items(center);
+                        color: $baseColor;
+                        font-size: $baseFontSize;
+                        &--dropdown {
+                            border-left: 2px solid $defaultbg;
+                            border-right: 2px solid $defaultbg;
+                            height: 40px;
+                            margin: 0 10px;
+                            .chosen-container {
+                                min-height: 40px;
+                                @include padding(0 8px);
+                                &.chosen-container-single .chosen-single {
+                                    border: none;
+                                    @include border-radius(0);
+                                    height: 40px;
+                                    span {
+                                        margin-right: 25px;
+                                        line-height: 40px; 
+                                    }
+                                    > div:before {
+                                        line-height: 36px;
+                                        height: 40px;
+                                        margin-left: 0;
+                                    }
+                                }
+                            }
                         }
                     }
                 }
