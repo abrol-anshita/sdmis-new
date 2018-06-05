@@ -265,3 +265,17 @@
     }
 }
 /* End Multi select breakup section */
+
+/* Begin modal section */
+.modal-header {
+    background: $blue none repeat scroll 0 0;
+    color: $white;
+    @include border-radius(4px 4px 0 0);
+    .close {
+        color: $white;
+        @include opacity(1);
+        cursor: pointer;
+    }
+}
+/* End modal section */
+

@@ -178,6 +178,11 @@
 .no-link {
     cursor: default !important;
 }
+.cursor {
+    &--pointer {
+        cursor: pointer;
+    }
+}
 .margin-bottom-20 {
     margin-bottom: 20px;
 }

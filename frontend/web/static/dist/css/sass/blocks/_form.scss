@@ -29,6 +29,11 @@
                     color: $blue2;
                     display: block;
                 }
+                &--additonal-txt {
+                    color: $blue2;
+                    border-bottom: 1px solid $blue2;
+                    @include font-size(12); 
+                }
                 &--iconMulti {
                     @include flexbox();
                     .is__form__label {
@@ -38,6 +43,13 @@
                         &--info {
                             @include margin-left(12);
                         }
+                    }
+                }
+            }
+            &--widthAuto {
+                .is__form__label {
+                    &--title {
+                        width: auto;
                     }
                 }
             }
