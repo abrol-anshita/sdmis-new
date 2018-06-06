@@ -203,7 +203,6 @@ class Transaction extends BaseTransaction
                     }
                 }
                 else {
-
                     //  icici bank
                 }
 

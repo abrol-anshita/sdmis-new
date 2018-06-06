@@ -61,5 +61,13 @@ class Icici extends \yii\base\Component
         curl_close($ch);
         $this->response = $response;
     }
+    
+    public function getPaymentUrl($params = [])
+    {
+        foreach ($params as $key => $val) {
+            $query .= $key . "=" . $value . "&";
+        }
+        $this->url = rtrim($query, "&");
+    }
 
 }
