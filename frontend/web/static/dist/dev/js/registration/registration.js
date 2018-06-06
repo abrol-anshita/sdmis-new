@@ -13,6 +13,7 @@ RegistrationController.CreateUpdate = (function ($) {
         uploadFile();
         getDistrict();
         getSendOtp();
+        checkForm();
         $('#BasicDetailForm').on('afterValidate', function (event, messages, errorAttributes) {
             if ($('#BasicDetailForm').find('.has-error').length) {
                 $("#accordion .collapse").each(function (index, value) {
@@ -83,8 +84,11 @@ RegistrationController.CreateUpdate = (function ($) {
         });
     }
     function copyAddress() {
-        $("#registrationform-same_as_permanent_address").change(function () {
+        var sameAddr = $('#registrationform-same_as_permanent_address').val();
+        sameAddr == 1 ? $("#same_as_permanent_address").prop("checked", true) : $("#same_as_permanent_address").prop("checked", false);
+        $("#same_as_permanent_address").change(function () {
             var value = $(this).prop("checked") ? true : false;
+            $("#registrationform-same_as_permanent_address").val(value ? 1 : 0);
             $(this).val(value);
             if (value) {
                 $('#registrationform-correspondence_house_no').val($('#registrationform-permanent_house_no').val());
@@ -116,43 +120,71 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $('#registrationform-correspondence_house_no').val('');
                 $('#registrationform-correspondence_house_no').closest('div.form-group').removeClass('disabled');
+                $('#registrationform-correspondence_house_no').removeAttr("disabled");
 
                 $('#registrationform-correspondence_street').val('');
                 $('#registrationform-correspondence_street').closest('div.form-group').removeClass('disabled');
+                $('#registrationform-correspondence_street').removeAttr("disabled");
 
                 $('#registrationform-correspondence_village').val('');
                 $('#registrationform-correspondence_village').closest('div.form-group').removeClass('disabled');
+                $('#registrationform-correspondence_village').removeAttr("disabled");
 
                 $('#registrationform-correspondence_state').val('');
                 $('#registrationform-correspondence_state').closest('div.form-group').removeClass('disabled');
                 $("#registrationform-correspondence_state").trigger("chosen:updated");
+                $('#registrationform-correspondence_state').removeAttr("disabled");
 
                 $('#registrationform-correspondence_district').val('');
                 $('#registrationform-correspondence_district').closest('div.form-group').removeClass('disabled');
                 $("#registrationform-correspondence_district").trigger("chosen:updated");
+                $('#registrationform-correspondence_district').removeAttr("disabled");
 
                 $('#registrationform-correspondence_pin_code').val('');
                 $('#registrationform-correspondence_pin_code').closest('div.form-group').removeClass('disabled');
+                $('#registrationform-correspondence_pin_code').removeAttr("disabled");
 
                 $('#registrationform-correspondence_telephone_code').val('');
                 $('#registrationform-correspondence_telephone_code').closest('div.form-group').removeClass('disabled');
+                $('#registrationform-correspondence_telephone_code').removeAttr("disabled");
 
                 $('#registrationform-correspondence_telephone_no').val('');
                 $('#registrationform-correspondence_telephone_no').closest('div.form-group').removeClass('disabled');
+                $('#registrationform-correspondence_telephone_no').removeAttr("disabled");
             }
         });
     }
 
     function uploadFile() {
         var file = 'http://res.cloudinary.com/cognitives/image/upload/c_limit,h_1900,w_1900/idp05avebelbxjeiprsn';
-        $('.upload__category').on('click', function () {
-            $('#registrationform-category_certificate').val(file);
-            $('.input__category').html(file);
+//        $('.upload__category').on('click', function () {
+//            $('#registrationform-category_certificate').val(file);
+//            $('.input__category').html(file);
+//        });
+        $(".upload__category").uploadFile({
+            maxImage: 1,
+            cloudUpload: false,
+            addRemoveLinks: false,
+            acceptedFiles: ".jpg,.jpeg,.png,.gif,.pdf",
+            onSuccess: function (file, data) {
+                $('#registrationform-category_certificate').val(data.media.cdnPath);
+                $('.input__category').html(data.fileName);
+            }
         });
-        $('.upload__disability').on('click', function () {
-            $('#registrationform-disability_certificate').val(file);
-            $('.input__disability').html(file);
+        $(".upload__disability").uploadFile({
+            maxImage: 1,
+            cloudUpload: false,
+            addRemoveLinks: false,
+            acceptedFiles: ".jpg,.jpeg,.png,.gif,.pdf",
+            onSuccess: function (file, data) {
+                $('#registrationform-disability_certificate').val(data.media.cdnPath);
+                $('.input__disability').html(data.fileName);
+            }
         });
+//        $('.upload__disability').on('click', function () {
+//            $('#registrationform-disability_certificate').val(file);
+//            $('.input__disability').html(file);
+//        });
         $('.upload__ex_serviceman').on('click', function () {
             $('#registrationform-ex_serviceman_certificate').val(file);
             $('.input__ex_serviceman').html(file);
@@ -250,50 +282,54 @@ RegistrationController.CreateUpdate = (function ($) {
             var mobileOtp = $('#mobileOtp').val().trim();
             var emailOtpId = $('#ShowModal').data('email');
             var mobileOtpId = $('#ShowModal').data('mobile');
-            if(!emailOtp && !mobileOtp){
+            if (!emailOtp && !mobileOtp) {
                 return false;
             }
             $.ajax({
                 url: 'validate-otp',
                 method: 'post',
-                data: { emailOtp: emailOtp, emailOtpId: emailOtpId, mobileOtp: mobileOtp, mobileOtpId: mobileOtpId },
+                data: {emailOtp: emailOtp, emailOtpId: emailOtpId, mobileOtp: mobileOtp, mobileOtpId: mobileOtpId},
                 success: function (data) {
-                    console.log(data);
                     if (data.emailValidated == 1) {
                         $('#emailOtp').closest('div.form-group').addClass('disabled');
                         $('.email__alert').addClass('alert-success').removeClass('hide').html('Email OTP Validated Successfull !!');
+                        $('#registrationform-email_verified').val(1);
                     }
-                    
+
                     if (data.mobileValidated == 1) {
                         $('#mobileOtp').closest('div.form-group').addClass('disabled');
                         $('.mobile__alert').addClass('alert-success').removeClass('hide').html('Mobile OTP Validated Successfull !!');
+                        $('#registrationform-mobile_verified').val(1);
                     }
-                    
-                    if(data.emailValidated == 1 && data.mobileValidated == 0){
+
+                    if (data.emailValidated == 1 && data.mobileValidated == 0) {
                         $('#emailOtp').closest('div.form-group').addClass('disabled');
                         $('.email__alert').addClass('alert-success').removeClass('hide').html('Email OTP Validated Successfull !!');
-                    }else if(data.emailValidated == 0 && data.mobileValidated == 1){
+                        $('#registrationform-email_verified').val(1);
+                    } else if (data.emailValidated == 0 && data.mobileValidated == 1) {
                         $('#mobileOtp').closest('div.form-group').addClass('disabled');
                         $('.mobile__alert').addClass('alert-success').removeClass('hide').html('Mobile OTP Validated Successfull !!');
+                        $('#registrationform-mobile_verified').val(1);
                     }
-                    
-                    if($('#emailOtp').closest('div.form-group').hasClass('disabled') && $('#mobileOtp').closest('div.form-group').hasClass('disabled')){
+
+                    if ($('#emailOtp').closest('div.form-group').hasClass('disabled') && $('#mobileOtp').closest('div.form-group').hasClass('disabled')) {
                         $("#otpModal").modal('hide');
+                        $("#GenerateOTP").closest('div.row').addClass('hide');
                     }
                 }
             });
         });
-        
+
         $('#ShowModal').on('click', '.resend__otp', function () {
             var name = $('#registrationform-name').val();
             var data = {};
             data.name = name;
-            if($(this).data('type') == 1){
+            if ($(this).data('type') == 1) {
                 var email = $('#registrationform-email').val();
                 data.email = email;
             }
-            
-            if($(this).data('type') == 2){
+
+            if ($(this).data('type') == 2) {
                 var mobile = $('#registrationform-mobile_no').val();
                 data.mobile = mobile;
             }
@@ -303,19 +339,39 @@ RegistrationController.CreateUpdate = (function ($) {
                 data: data,
                 success: function (data) {
                     if (data.status == 1) {
-                        if(data.emailOtpId){
+                        if (data.emailOtpId) {
                             $('#ShowModal').data('email', data.emailOtpId);
                         }
-                        if(data.mobileOtpId){
+                        if (data.mobileOtpId) {
                             $('#ShowModal').data('mobile', data.mobileOtpId);
-                        } 
+                        }
                     }
                     if (data.status == 0) {
                         alert(data.message);
                     }
                 }
             });
-            
+
+        });
+    }
+    function checkForm() {
+        $('#addressBlock').on('click', function (e) {
+            if ($('#registrationform-email_verified').val() != 1 || $('#registrationform-mobile_verified').val() != 1) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+        });
+        $('#otherBlock').on('click', function (e) {
+            if ($('#registrationform-email_verified').val() != 1 || $('#registrationform-mobile_verified').val() != 1) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+        });
+        $('#basicSubmitButton').on('click', function (e) {
+            if ($('#registrationform-email_verified').val() != 1 || $('#registrationform-mobile_verified').val() != 1) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
         });
     }
     return {

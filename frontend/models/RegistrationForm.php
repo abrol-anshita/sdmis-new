@@ -65,6 +65,8 @@ class RegistrationForm extends \yii\base\Model {
     public $previous_qualification_certificate;
     public $correspondence_certificate;
     public $other_certificate;
+    public $email_verified;
+    public $mobile_verified;
     
     //Step 3
     public $disadvanteged_group;
@@ -184,7 +186,7 @@ class RegistrationForm extends \yii\base\Model {
             [['permanent_telephone_code', 'correspondence_telephone_code'], 'match', 'pattern' => '/^\d{3,6}$/'],
             [['permanent_telephone_no', 'correspondence_telephone_no'], 'match', 'pattern' => '/^\d{5,8}$/'],
             [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'photo', 'identity_document',
-            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
+            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'email_verified', 'mobile_verified'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
             [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission'], 'integer'],
             [['category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'guardian_name', 'photo', 'identity_document',
             'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate'], 'string', 'max' => 255],
@@ -241,7 +243,7 @@ class RegistrationForm extends \yii\base\Model {
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'guardian_name', 'photo', 'identity_document',
-            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate'];
+            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate', 'email_verified', 'mobile_verified', 'same_as_permanent_address'];
         $scenarios[self::SCENARIO_THIRD_STEP] = ['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
             , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
             'family_income', 'economically_backward'];
@@ -335,6 +337,8 @@ class RegistrationForm extends \yii\base\Model {
         $this->study_medium = $studentModel['medium_code'];
         $this->part_admission = $studentModel['part_admission'];
         $this->same_as_permanent_address = $studentModel['same_as_permanent_address'];
+        $this->email_verified = $studentModel['is_email_verified'];
+        $this->mobile_verified = $studentModel['is_mobile_verified'];
     }
 
     public function postBasicDetails() {
@@ -385,6 +389,8 @@ class RegistrationForm extends \yii\base\Model {
         $student->medium_code = $this->study_medium;
         $student->part_admission = $this->part_admission;
         $student->same_as_permanent_address = $this->same_as_permanent_address;
+        $student->is_email_verified = $this->email_verified;
+        $student->is_mobile_verified = $this->mobile_verified;
         $student->save();
         Yii::$app->session->set('guid', $student->guid);
     }
