@@ -44,9 +44,7 @@ class UserSearch extends User
     public function search($params)
     {
         $query = User::find()
-                ->select(['user.*', 'auth_item.name AS role'])
-                ->innerJoin('auth_assignment', 'auth_assignment.user_id = user.id')
-                ->innerJoin('auth_item', 'auth_item.name = auth_assignment.item_name')
+                ->select(['user.*'])
                 ->where('user.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
         $dataProvider = new ActiveDataProvider([

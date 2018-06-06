@@ -68,6 +68,27 @@ var ExamCenterController = (function ($) {
                     }
                 });
             });
+        },
+        calendar: function () {
+            $(".start__date").datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+            }).on('changeDate', function (selected) {
+                var startDate = new Date(selected.date.valueOf());
+                $('.end__date').datepicker('setStartDate', startDate);
+            }).on('clearDate', function (selected) {
+                $('.end__date').datepicker('setStartDate', null);
+            });
+
+            $(".end__date").datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+            }).on('changeDate', function (selected) {
+                var endDate = new Date(selected.date.valueOf());
+                $('.start__date').datepicker('setEndDate', endDate);
+            }).on('clearDate', function (selected) {
+                $('.start__date').datepicker('setEndDate', null);
+            });
         }
     };
 }(jQuery));
@@ -76,6 +97,7 @@ ExamCenterController.Summary = (function ($) {
     var attachEvents = function () {
         ExamCenterController.getState();
         ExamCenterController.getDistrict();
+        ExamCenterController.calendar();
     };
     return {
         init: function () {

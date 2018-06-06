@@ -36,6 +36,12 @@ class ExamCenterController extends AdminController
         
         return $this->render('create', ['model' => $model]);
     }
+    
+    public function actionCalendar()
+    {
+        $model = new \frontend\modules\admin\models\CalenderForm;
+        return $this->render('calendar', ['model' => $model]);  
+    }
 
     public function actionEdit()
     {
