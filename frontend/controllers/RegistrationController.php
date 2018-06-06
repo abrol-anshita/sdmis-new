@@ -4,6 +4,7 @@ namespace frontend\controllers;
 
 use Yii;
 use frontend\models\RegistrationForm;
+use common\models\caching\ModelCache;
 
 /**
  * Description of RegistrationController
@@ -183,7 +184,7 @@ class RegistrationController extends AppController {
             }
             
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            $sendOtp = $this->sendOtp($postData);
+            $sendOtp = $this->generateAndSendOtp($postData);
             if ($sendOtp['status'] == 1) {
                 return [
                     'status' => 1,
@@ -201,10 +202,18 @@ class RegistrationController extends AppController {
         }
     }
     
-    private function sendOtp($params = [])
+    private function generateAndSendOtp($params = [])
     {
-        $emailOtpId = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::EMAIL_OTP);
-        $mobileOtpId = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP);
+        if(array_key_exists('email', $params) && !empty($params['email'])){
+            $emailOtpId = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::EMAIL_OTP);
+            //send email
+        }
+        if(array_key_exists('mobile', $params) && !empty($params['mobile'])){
+            $mobileOtpId = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP);
+            //send sms
+        }
+        
+        
         
         //Send email
         
@@ -212,9 +221,81 @@ class RegistrationController extends AppController {
         
         return [
             'status' => 1,
-            'emailOtpId' => $emailOtpId,
-            'mobileOtpId' => $mobileOtpId
+            'emailOtpId' => !empty($emailOtpId) ? $emailOtpId : 0,
+            'mobileOtpId' => !empty($mobileOtpId) ? $mobileOtpId: 0
         ];
+    }
+    
+    public function actionValidateOtp() 
+    {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            if(empty($postData)){
+                throw new \components\exceptions\AppException('Invalid Args supplied !!');
+            }
+            
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $data = [];
+            if(!empty($postData['emailOtp']) && !empty($postData['emailOtpId'])){
+                $params = [
+                    'id' => $postData['emailOtpId'],
+                    'otp' => $postData['emailOtp'],
+                    'type' => \common\models\OtpLogs::EMAIL_OTP,
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
+                ];
+                $validateOtp = \common\models\OtpLogs::validateOtp($params);
+                if($validateOtp){
+                    $data['emailValidated'] = 1;
+                }else{
+                    $data['emailValidated'] = 0;
+                }
+            }
+            
+            if(!empty($postData['mobileOtp']) && !empty($postData['mobileOtpId'])){
+                $params = [
+                    'id' => $postData['mobileOtpId'],
+                    'otp' => $postData['mobileOtp'],
+                    'type' => \common\models\OtpLogs::MOBILE_OTP,
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
+                ];
+                $validateOtp = \common\models\OtpLogs::validateOtp($params);
+                if($validateOtp){
+                    $data['mobileValidated'] =  1;
+                }else{
+                    $data['mobileValidated'] =  0;
+                }
+            }
+
+            return $data;
+        }
+    }
+    
+    
+    public function actionReSendOtp() {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            if(empty($postData)){
+                throw new \components\exceptions\AppException('Invalid Args supplied !!');
+            }
+            
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $sendOtp = $this->generateAndSendOtp($postData);
+            if ($sendOtp['status'] == 1) {
+                return [
+                    'status' => 1,
+                    'emailOtpId' => $sendOtp['emailOtpId'],
+                    'mobileOtpId' => $sendOtp['mobileOtpId'],
+                    'message' => 'Otp Send successfully !!'
+                ];
+            }
+
+            return [
+                'status' => 0,
+                'message' => 'Oops!! can\'t sent OTP right now. Please try after sometimes'
+            ];
+        }
     }
 
 }

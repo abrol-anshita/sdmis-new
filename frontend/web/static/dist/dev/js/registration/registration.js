@@ -230,7 +230,6 @@ RegistrationController.CreateUpdate = (function ($) {
                 method: 'post',
                 data: {name: name, email: email, mobile: mobile},
                 success: function (data) {
-                    console.log(data);
                     if (data.status == 1) {
                         $('#ShowModal').html(data.modal);
                         $('#ShowModal').data('email', data.emailOtpId);
@@ -247,18 +246,77 @@ RegistrationController.CreateUpdate = (function ($) {
         });
 
         $('#ShowModal').on('click', '#ModalSubmit', function () {
-            console.log($('#ShowModal').data('email'));
-            console.log($('#ShowModal').data('mobile'));
-            if(!$('#emailOtp').val().trim() && !$('#mobileOtp').val().trim()){
+            var emailOtp = $('#emailOtp').val().trim();
+            var mobileOtp = $('#mobileOtp').val().trim();
+            var emailOtpId = $('#ShowModal').data('email');
+            var mobileOtpId = $('#ShowModal').data('mobile');
+            if(!emailOtp && !mobileOtp){
                 return false;
             }
-            
-            $("#otpModal").modal('hide');
+            $.ajax({
+                url: 'validate-otp',
+                method: 'post',
+                data: { emailOtp: emailOtp, emailOtpId: emailOtpId, mobileOtp: mobileOtp, mobileOtpId: mobileOtpId },
+                success: function (data) {
+                    console.log(data);
+                    if (data.emailValidated == 1) {
+                        $('#emailOtp').closest('div.form-group').addClass('disabled');
+                        $('.email__alert').addClass('alert-success').removeClass('hide').html('Email OTP Validated Successfull !!');
+                    }
+                    
+                    if (data.mobileValidated == 1) {
+                        $('#mobileOtp').closest('div.form-group').addClass('disabled');
+                        $('.mobile__alert').addClass('alert-success').removeClass('hide').html('Mobile OTP Validated Successfull !!');
+                    }
+                    
+                    if(data.emailValidated == 1 && data.mobileValidated == 0){
+                        $('#emailOtp').closest('div.form-group').addClass('disabled');
+                        $('.email__alert').addClass('alert-success').removeClass('hide').html('Email OTP Validated Successfull !!');
+                    }else if(data.emailValidated == 0 && data.mobileValidated == 1){
+                        $('#mobileOtp').closest('div.form-group').addClass('disabled');
+                        $('.mobile__alert').addClass('alert-success').removeClass('hide').html('Mobile OTP Validated Successfull !!');
+                    }
+                    
+                    if($('#emailOtp').closest('div.form-group').hasClass('disabled') && $('#mobileOtp').closest('div.form-group').hasClass('disabled')){
+                        $("#otpModal").modal('hide');
+                    }
+                }
+            });
         });
-
-        function checkOtp() {
-
-        }
+        
+        $('#ShowModal').on('click', '.resend__otp', function () {
+            var name = $('#registrationform-name').val();
+            var data = {};
+            data.name = name;
+            if($(this).data('type') == 1){
+                var email = $('#registrationform-email').val();
+                data.email = email;
+            }
+            
+            if($(this).data('type') == 2){
+                var mobile = $('#registrationform-mobile_no').val();
+                data.mobile = mobile;
+            }
+            $.ajax({
+                url: 're-send-otp',
+                method: 'post',
+                data: data,
+                success: function (data) {
+                    if (data.status == 1) {
+                        if(data.emailOtpId){
+                            $('#ShowModal').data('email', data.emailOtpId);
+                        }
+                        if(data.mobileOtpId){
+                            $('#ShowModal').data('mobile', data.mobileOtpId);
+                        } 
+                    }
+                    if (data.status == 0) {
+                        alert(data.message);
+                    }
+                }
+            });
+            
+        });
     }
     return {
         init: function () {

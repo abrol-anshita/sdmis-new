@@ -15,16 +15,18 @@ use common\models\base\OtpLogs as BaseOtpLogs;
  * @property string $created_on
  * @property string $modified_on
  */
-class OtpLogs extends BaseOtpLogs
-{
+class OtpLogs extends BaseOtpLogs {
+
     const EMAIL_OTP = 1;
     const MOBILE_OTP = 2;
+    const VERIFIED = 1;
+    const NOT_VERIFIED = 0;
+    const VALIDATION_TIME = 5;
 
     /**
      * @inheritdoc
      */
-    public function behaviors()
-    {
+    public function behaviors() {
         return [
             [
                 'class' => \yii\behaviors\TimestampBehavior::className(),
@@ -35,51 +37,75 @@ class OtpLogs extends BaseOtpLogs
             ]
         ];
     }
-    
-    private static function findByParams($params = [])
-    {
+
+    private static function findByParams($params = []) {
         $modelAQ = self::find();
         $tableName = self::tableName();
 
         if (isset($params['selectCols']) && !empty($params['selectCols'])) {
             $modelAQ->select($params['selectCols']);
-        }
-        else {
-            $modelAQ->select($tableName.'.*');
+        } else {
+            $modelAQ->select($tableName . '.*');
         }
 
         if (isset($params['id'])) {
-            $modelAQ->andWhere($tableName.'.id =:id', [':id' => $params['id']]);
+            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
         }
 
         if (isset($params['type'])) {
-            $modelAQ->andWhere($tableName.'.otp_type =:type', [':type' => $params['type']]);
+            $modelAQ->andWhere($tableName . '.otp_type =:type', [':type' => $params['type']]);
         }
-        
+
         if (isset($params['otp'])) {
-            $modelAQ->andWhere($tableName.'.otp =:otp', [':otp' => $params['otp']]);
+            $modelAQ->andWhere($tableName . '.otp =:otp', [':otp' => $params['otp']]);
+        }
+
+        if (isset($params['isVerified'])) {
+            $modelAQ->andWhere($tableName . '.is_verified =:isVerified', [':isVerified' => $params['isVerified']]);
         }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
-    
-    public static function findByOtpIdAndOtp($params = [])
-    {
+
+    public static function findByOtpIdAndOtp($params = []) {
         return self::findByParams($params);
     }
-    
-    public function generateOtp($type = NULL)
-    {
-        if(empty($type)){
+
+    public function generateOtp($type = NULL) {
+        if (empty($type)) {
             throw new \components\exceptions\AppException('Type can\'t be empty or Invalid Type');
         }
-        
+
         $model = new \common\models\OtpLogs();
         $model->otp_type = $type;
-        $model->otp = (string)mt_rand(1000, 10000);
-        if($model->save()){
+        $model->otp = (string) mt_rand(1000, 10000);
+        if ($model->save()) {
             return $model->id;
         }
-        
     }
+
+    public function validateOtp($params = []) {
+        if (empty($params)) {
+            throw new \components\exceptions\AppException('Invalid Args Supplied');
+        }
+
+        $otpDetail = self::findByOtpIdAndOtp($params);
+        if (!empty($otpDetail)) {
+            $currentTime = time();
+            $createdTime = $otpDetail->created_on;
+            $diff = round(abs($currentTime - $createdTime) / 60,2);
+            if($diff > self::VALIDATION_TIME){
+                return false;
+            }
+            if ($otpDetail->otp == $params['otp']) {
+                $otpDetail->is_verified = 1;
+                $otpDetail->save(false);
+                return true;
+            }
+            return false;
+        }
+
+        return false;
+    }
+
 }
