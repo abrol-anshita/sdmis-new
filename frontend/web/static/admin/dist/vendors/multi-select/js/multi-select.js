@@ -1050,7 +1050,10 @@
                 $alreadyInitializedSol = $this.data(SearchableOptionList.prototype.DATA_KEY);
 
             if ($alreadyInitializedSol) {
-                result.push($alreadyInitializedSol);
+                $alreadyInitializedSol.$container.html('');
+                var newSol = new SearchableOptionList($this, options);
+                result.push(newSol);
+                setTimeout(function () { newSol.init(); }, 0);
             } else {
                 var newSol = new SearchableOptionList($this, options);
                 result.push(newSol);

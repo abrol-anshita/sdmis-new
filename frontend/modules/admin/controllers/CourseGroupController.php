@@ -123,12 +123,9 @@ class CourseGroupController extends AdminController
         ];
         $subjects = \common\models\Subject::findByCourseCode($code, $params);		
         if (!empty($subjects)) {
-            echo "<option value=''>Select Subject</option>";
             foreach($subjects as $subject) {
                     echo "<option value='".$subject['code']."'>".$subject['name']."</option>";
             }
-        } else {
-            echo "<option value=''>Select Subject</option>";
         }
 		
     }

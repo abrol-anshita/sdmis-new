@@ -21,9 +21,9 @@ $form = ActiveForm::begin([
             ])
             ->dropDownList(common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course',
                 'onchange' => '
-                        $.post( "' . Yii::$app->urlManager->createUrl('admin/course-group/get-subject?code=') . '"+$(this).val(), function( data ) {
-                        $( "select#coursegroup-subject_code" ).html( data );                              
-                        $("#coursegroup-subject_code").trigger("chosen:updated");
+                        $.post( "' . Yii::$app->urlManager->createUrl('admin/course-group/get-subject?code=') . '"+$(this).val(), function( data ) {  
+                        $("#coursegroup-subject_code").html(data);
+                        $("#coursegroup-subject_code").searchableOptionList({showSelectAll: true});
                         });
                 ']
             )->label('Course');
@@ -74,9 +74,9 @@ $form = ActiveForm::begin([
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'subject_code', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                    'template' => "{label}\n <div class='custom-multiSelect'>{input} </div> \n{hint}\n{error}",
                 ])
-                ->dropDownList([], ['class' => 'chzn-select', 'prompt' => 'Select Subject']
+                ->dropDownList([], ['class' => 'multiSelect', 'multiple' => 'multiple']
                 )->label('Subject');
         ?>
     </div>

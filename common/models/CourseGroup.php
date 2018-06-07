@@ -17,7 +17,7 @@ class CourseGroup extends BaseCourseGroup {
     public function rules() {
         $baseRules = parent::rules();
         $myRules = [
-            [['subject_code'], 'integer'],
+            [['subject_code'], 'safe'],
         ];
 
         return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
@@ -40,11 +40,13 @@ class CourseGroup extends BaseCourseGroup {
     }
 
     public function afterSave($insert, $changedAttributes) {
-        if(!empty($this->subject_code)){
-            $courseGroupSubject = new \common\models\CourseGroupSubject;
-            $courseGroupSubject->course_group_id = $this->id;
-            $courseGroupSubject->subject_code = $this->subject_code;
-            $courseGroupSubject->save();
+        if (!empty($this->subject_code)) {
+            foreach ($this->subject_code as $value) {
+                $courseGroupSubject = new \common\models\CourseGroupSubject;
+                $courseGroupSubject->course_group_id = $this->id;
+                $courseGroupSubject->subject_code = (int)$value;
+                $courseGroupSubject->save();
+            }
         }
         parent::afterSave($insert, $changedAttributes);
     }
