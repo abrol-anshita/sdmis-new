@@ -74,9 +74,9 @@ $form = ActiveForm::begin([
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'subject_code', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                    'template' => "{label}\n <div class='custom-multiSelect'>{input} </div> \n{hint}\n{error}",
                 ])
-                ->dropDownList([], ['class' => 'chzn-select', 'prompt' => 'Select Subject']
+                ->dropDownList([1 => 'Peter Griffin', 2 => 'Lois Griffin'], ['class' => 'multiSelect', 'multiple' => 'multiple', 'prompt' => 'Select Subject']
                 )->label('Subject');
         ?>
     </div>

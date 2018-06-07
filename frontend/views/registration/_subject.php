@@ -453,8 +453,8 @@ $form = ActiveForm::begin([
                 </div>
 
                 <div class="is__accordion__paging white--bg">
-<?= Html::a('Previous', ['optional-detail'], ['class' => 'is__accordion__paging--prev', 'name' => 'button']) ?>
-<?= Html::submitButton('Next', ['class' => 'is__accordion__paging--next active', 'name' => 'button']) ?>
+                    <?= Html::a('Previous', ['optional-detail'], ['class' => 'is__accordion__paging--prev', 'name' => 'button']) ?>
+                    <?= Html::submitButton('Next', ['class' => 'is__accordion__paging--next active', 'name' => 'button']) ?>
                 </div>
             </div>
         </div>
