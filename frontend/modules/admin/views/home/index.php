@@ -62,6 +62,19 @@
         <div class="row">
             <div class="col-md-12 col-xs-12">
                 <div class="clearfix"></div>
+                <div class="form-group">
+                    <label>Test</label>
+                    <div class='custom-multiSelect'>
+                        <select class="multiSelect" name="character" multiple="multiple">
+                            <option>ABC</option>
+                            <option>ABC</option>
+                            <option>ABC</option>
+                            <option>ABC</option>
+                            <option>ABC</option>
+                            <option>ABC</option>
+                        </select>
+                    </div>
+                </div>
                 <!-- Begin tabbing section -->
                 <div class="tabbable__custom">
                     <ul class="nav nav-tabs">

@@ -128,4 +128,12 @@
     });
    
     $('.profileIcon').initial({charCount: 2, fontSize:40});
+    // multi select
+    $('.multiSelect').searchableOptionList({
+        showSelectionBelowList: true,
+        showSelectAll: true,
+        texts: {
+            selectNone: 'Deselect all' 
+        }
+    });
 }(jQuery));
