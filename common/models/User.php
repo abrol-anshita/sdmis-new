@@ -31,7 +31,6 @@ class User extends BaseUser implements IdentityInterface
     
     public $reservedUsernames = ['admin'];
     
-    public $role;
     public $password;
     public $verifypassword;
 

@@ -685,9 +685,7 @@
                         throw new Error("Invalid dropzone element.");
                     }
                     if (this.element.dropzone) {
-                         return this.element.dropzone;
-//                        console.log(this.element.dropzone)
-//                        throw new Error("Dropzone already attached.");
+                        throw new Error("Dropzone already attached.");
                     }
                     Dropzone.instances.push(this);
                     this.element.dropzone = this;

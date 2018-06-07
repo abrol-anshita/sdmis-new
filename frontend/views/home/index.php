@@ -1,3 +1,10 @@
+
+<?php
+$this->registerJs('RegistrationController.createUpdate();');
+?>
+<button class="button firstUpload">Upload</button>
+<button class="button secondUpload">Upload1</button>
+<button class="button thirdUpload">Upload2</button>
 <div class="row">
     <div class="col-12">
         <div class="is__accordion">
