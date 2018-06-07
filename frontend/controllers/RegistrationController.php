@@ -129,28 +129,38 @@ class RegistrationController extends AppController {
         if (!empty($StudentGuid)) {
             $model->loadSubjectDetail($StudentGuid);
         }
+        $StudentDetail = RegistrationForm::getStudentDetail($StudentGuid);
         $model->scenario = RegistrationForm::SCENARIO_FOURTH_STEP;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
-            print"<pre>";
-            var_dump($model);
-            die;
             if ($model->validate()) {
+                print"<pre>";
+                var_dump($model);
+                die;
                 $model->postSubjectDetail();
                 Yii::$app->session->set('filled_subject', 1);
                 return $this->redirect(['exam-center']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        return $this->render('_subject', ['model' => $model]);
+        return $this->render('_subject', ['model' => $model, 'StudentDetail' => $StudentDetail]);
+    }
+
+    public function actionExamCenter() {
+        $StudentGuid = Yii::$app->session->get('guid');
+        if (empty($StudentGuid)) {
+            return $this->redirect(['basic-detail']);
+        }
+        $model = new \frontend\models\RegistrationForm;
+        if (!empty($StudentGuid)) {
+            $model->loadOptionalDetail($StudentGuid);
+        }
+        $model->scenario = RegistrationForm::SCENARIO_THIRD_STEP;
+        return $this->render('_exam-center');
     }
 
     public function actionReview() {
         return $this->render('_review');
-    }
-
-    public function actionExamCenter() {
-        return $this->render('_exam-center');
     }
 
     public function actionGetDistrict() {
@@ -179,10 +189,10 @@ class RegistrationController extends AppController {
     public function actionSendOtp() {
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
-            if(empty($postData['name']) || empty($postData['mobile']) || empty($postData['email'])){
+            if (empty($postData['name']) || empty($postData['mobile']) || empty($postData['email'])) {
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
             }
-            
+
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             $sendOtp = $this->generateAndSendOtp($postData);
             if ($sendOtp['status'] == 1) {
@@ -191,7 +201,7 @@ class RegistrationController extends AppController {
                     'modal' => $this->renderAjax('partials/_otp_modal'),
                     'emailOtpId' => $sendOtp['emailOtpId'],
                     'mobileOtpId' => $sendOtp['mobileOtpId'],
-                    'message' => 'Otp Send successfully to Email: '.$postData['email']. ' and Mobile: '.$postData['mobile']
+                    'message' => 'Otp Send successfully to Email: ' . $postData['email'] . ' and Mobile: ' . $postData['mobile']
                 ];
             }
 
@@ -201,42 +211,39 @@ class RegistrationController extends AppController {
             ];
         }
     }
-    
-    private function generateAndSendOtp($params = [])
-    {
-        if(array_key_exists('email', $params) && !empty($params['email'])){
+
+    private function generateAndSendOtp($params = []) {
+        if (array_key_exists('email', $params) && !empty($params['email'])) {
             $emailOtpId = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::EMAIL_OTP);
             //send email
         }
-        if(array_key_exists('mobile', $params) && !empty($params['mobile'])){
+        if (array_key_exists('mobile', $params) && !empty($params['mobile'])) {
             $mobileOtpId = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP);
             //send sms
         }
-        
-        
-        
+
+
+
         //Send email
-        
         //Send SMS
-        
+
         return [
             'status' => 1,
             'emailOtpId' => !empty($emailOtpId) ? $emailOtpId : 0,
-            'mobileOtpId' => !empty($mobileOtpId) ? $mobileOtpId: 0
+            'mobileOtpId' => !empty($mobileOtpId) ? $mobileOtpId : 0
         ];
     }
-    
-    public function actionValidateOtp() 
-    {
+
+    public function actionValidateOtp() {
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
-            if(empty($postData)){
+            if (empty($postData)) {
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
             }
-            
+
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             $data = [];
-            if(!empty($postData['emailOtp']) && !empty($postData['emailOtpId'])){
+            if (!empty($postData['emailOtp']) && !empty($postData['emailOtpId'])) {
                 $params = [
                     'id' => $postData['emailOtpId'],
                     'otp' => $postData['emailOtp'],
@@ -245,14 +252,14 @@ class RegistrationController extends AppController {
                     'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
                 ];
                 $validateOtp = \common\models\OtpLogs::validateOtp($params);
-                if($validateOtp){
+                if ($validateOtp) {
                     $data['emailValidated'] = 1;
-                }else{
+                } else {
                     $data['emailValidated'] = 0;
                 }
             }
-            
-            if(!empty($postData['mobileOtp']) && !empty($postData['mobileOtpId'])){
+
+            if (!empty($postData['mobileOtp']) && !empty($postData['mobileOtpId'])) {
                 $params = [
                     'id' => $postData['mobileOtpId'],
                     'otp' => $postData['mobileOtp'],
@@ -261,25 +268,24 @@ class RegistrationController extends AppController {
                     'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
                 ];
                 $validateOtp = \common\models\OtpLogs::validateOtp($params);
-                if($validateOtp){
-                    $data['mobileValidated'] =  1;
-                }else{
-                    $data['mobileValidated'] =  0;
+                if ($validateOtp) {
+                    $data['mobileValidated'] = 1;
+                } else {
+                    $data['mobileValidated'] = 0;
                 }
             }
 
             return $data;
         }
     }
-    
-    
+
     public function actionReSendOtp() {
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
-            if(empty($postData)){
+            if (empty($postData)) {
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
             }
-            
+
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             $sendOtp = $this->generateAndSendOtp($postData);
             if ($sendOtp['status'] == 1) {
@@ -294,6 +300,29 @@ class RegistrationController extends AppController {
             return [
                 'status' => 0,
                 'message' => 'Oops!! can\'t sent OTP right now. Please try after sometimes'
+            ];
+        }
+    }
+    
+    public function actionGetBoardDetail()
+    {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            if (empty($postData['board'])) {
+                throw new \components\exceptions\AppException('Invalid Args supplied !!');
+            }
+
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $boardDetail = \common\models\Board::findByCode($postData['board']);
+            if (!empty($boardDetail)) {
+                return [
+                    'status' => 1,
+                    'boardDetail' => $boardDetail
+                ];
+            }
+
+            return [
+                'status' => 0
             ];
         }
     }

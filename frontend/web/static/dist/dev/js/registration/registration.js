@@ -14,6 +14,7 @@ RegistrationController.CreateUpdate = (function ($) {
         getDistrict();
         getSendOtp();
         checkForm();
+        validateSubject();
         $('#BasicDetailForm').on('afterValidate', function (event, messages, errorAttributes) {
             if ($('#BasicDetailForm').find('.has-error').length) {
                 $("#accordion .collapse").each(function (index, value) {
@@ -373,6 +374,26 @@ RegistrationController.CreateUpdate = (function ($) {
                 e.preventDefault();
                 e.stopPropagation();
             }
+        });
+    }
+    function validateSubject(){
+        $('#SubjectDetailForm').on('submit', function(){
+            var board = $('#registrationform-previous_board').val();
+            if(!board){
+                return false;
+            }
+            $.ajax({
+                url: 'get-board-detail',
+                method: 'post',
+                data: { board: board },
+                success: function(data){
+                    if(data.status == 1){
+                        
+                    }
+                }
+            });
+            return false;
+            
         });
     }
     return {

@@ -126,10 +126,17 @@ class RegistrationForm extends \yii\base\Model {
     public $previous_group_ab;
     public $previous_group_b;
     
+    // Fifth Step
+    public $exam_center_country;
+    public $exam_center_state;
+    public $exam_center_district;
+    public $exam_center;
+    
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
     const SCENARIO_THIRD_STEP = 'thirdStep';
     const SCENARIO_FOURTH_STEP = 'fourthStep';
+    const SCENARIO_FIFTH_STEP = 'fifthStep';
 
     public function rules() {
         return [
@@ -232,27 +239,85 @@ class RegistrationForm extends \yii\base\Model {
                 'previous_other_subject4', 'previous_other_subject5', 'previous_other_subject6', 'previous_other_subject7'
                 ,'previous_theory1','previous_theory2','previous_theory3','previous_theory4','previous_theory5','previous_theory6','previous_theory7',
                 'previous_practical1','previous_practical2','previous_practical3','previous_practical4','previous_practical5','previous_practical6','previous_practical7'], 'string'],
-            [['previous_board','previous_passing_year', 'previous_roll_number', 'previous_group_aa'], 'required', 'on' => self::SCENARIO_FOURTH_STEP],
+            
+            [['previous_board','previous_passing_year', 'previous_roll_number'], 'required', 'on' => self::SCENARIO_FOURTH_STEP],
+            
+            ['previous_theory1', 'required', 'when' => function ($model) {
+                    return $model->previous_toc1 == 1;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-previous_toc1').val() == '1';
+                }"
+                , 'on' => self::SCENARIO_FOURTH_STEP
+            ],
+            ['previous_theory2', 'required', 'when' => function ($model) {
+                    return $model->previous_toc2 == 1;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-previous_toc2').val() == '1';
+                }"
+                , 'on' => self::SCENARIO_FOURTH_STEP
+            ],
+            ['previous_theory3', 'required', 'when' => function ($model) {
+                    return $model->previous_toc3 == 1;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-previous_toc3').val() == '1';
+                }"
+                , 'on' => self::SCENARIO_FOURTH_STEP
+            ],
+            ['previous_theory4', 'required', 'when' => function ($model) {
+                    return $model->previous_toc4 == 1;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-previous_toc4').val() == '1';
+                }"
+                , 'on' => self::SCENARIO_FOURTH_STEP
+            ],
+            ['previous_theory5', 'required', 'when' => function ($model) {
+                    return $model->previous_toc5 == 1;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-previous_toc5').val() == '1';
+                }"
+                , 'on' => self::SCENARIO_FOURTH_STEP
+            ],
+            ['previous_theory6', 'required', 'when' => function ($model) {
+                    return $model->previous_toc6 == 1;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-previous_toc6').val() == '1';
+                }"
+                , 'on' => self::SCENARIO_FOURTH_STEP
+            ],
+            ['previous_theory7', 'required', 'when' => function ($model) {
+                    return $model->previous_toc7 == 1;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-previous_toc7').val() == '1';
+                }"
+                , 'on' => self::SCENARIO_FOURTH_STEP
+            ],
+            [['exam_center_country' , 'exam_center_state', 'exam_center_district', 'exam_center'], 'required', 'on' => self::SCENARIO_FIFTH_STEP],
+            [['exam_center_country' , 'exam_center_state', 'exam_center_district', 'exam_center'], 'integer'],
         ];
     }
 
     public function scenarios() {
         $scenarios = parent::scenarios();
         $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no'];
+        
         $scenarios[self::SCENARIO_SECOND_STEP] = ['name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'guardian_name', 'photo', 'identity_document',
             'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate', 'email_verified', 'mobile_verified', 'same_as_permanent_address'];
+        
         $scenarios[self::SCENARIO_THIRD_STEP] = ['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
             , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
             'family_income', 'economically_backward'];
+        
         $scenarios[self::SCENARIO_FOURTH_STEP] = ['previous_board', 'previous_subject1', 'previous_subject2', 'previous_subject3', 'previous_subject4', 'previous_subject5', 
                 'previous_subject6', 'previous_subject7', 'previous_toc1', 'previous_toc2', 'previous_toc3', 'previous_toc4', 'previous_toc5',
                 'previous_toc6', 'previous_toc7', 'previous_group_aa', 'previous_group_ab', 'previous_group_b','previous_passing_year', 'previous_roll_number', 'previous_other_subject1', 'previous_other_subject2', 'previous_other_subject3', 
                 'previous_other_subject4', 'previous_other_subject5', 'previous_other_subject6', 'previous_other_subject7'
                 ,'previous_theory1','previous_theory2','previous_theory3','previous_theory4','previous_theory5','previous_theory6','previous_theory7',
                 'previous_practical1','previous_practical2','previous_practical3','previous_practical4','previous_practical5','previous_practical6','previous_practical7'];
+        
+        $scenarios[self::SCENARIO_FIFTH_STEP] = ['exam_center_country' , 'exam_center_state', 'exam_center_district', 'exam_center'];
         return $scenarios;
     }
 
@@ -300,6 +365,7 @@ class RegistrationForm extends \yii\base\Model {
         $this->state_code = $studentModel['state_code'];
         $this->stream_code = $studentModel['stream_code'];
         $this->block_code = $studentModel['block_code'];
+        $this->course_code = $studentModel['course_code'];
         $this->name = $studentModel['first_name'];
         $this->father_name = $studentModel['father_name'];
         $this->mother_name = $studentModel['mother_name'];
@@ -352,6 +418,7 @@ class RegistrationForm extends \yii\base\Model {
         }
         $student->stream_code = $this->stream_code;
         $student->block_code = $this->block_code;
+        $student->course_code = $this->course_code;
         $student->first_name = $this->name;
         $student->father_name = $this->father_name;
         $student->mother_name = $this->mother_name;
@@ -457,6 +524,25 @@ class RegistrationForm extends \yii\base\Model {
         ]);
         
         
+    }
+    
+    public static function getStudentDetail($guid = NULL)
+    {
+        if(empty($guid)){
+            throw new \components\exceptions\AppException('guid can\'t be empty');
+        }
+        
+        return $student = \common\models\Student::findByGuid($guid);
+    }
+    public static function getYear($limit = NULL)
+    {
+        $year = (int)date('Y');
+        $data = [];
+        do{
+            $data[$year] = $year;
+            $year--;
+        }while ($year != 1979);
+        return $data;
     }
 
 }

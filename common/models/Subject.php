@@ -71,12 +71,13 @@ class Subject extends BaseSubject
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['courseCode' => $courseCode], $params));
     }
 
-    public static function getSubjectDropdown()
+    public static function getSubjectDropdown($course = NULL)
     {
         $subjects = self::findByParams([
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
             'status' => caching\ModelCache::IS_ACTIVE_YES,
-            'resultCount' => caching\ModelCache::RETURN_ALL
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'courseCode' => $course
         ]);
         
         $subjectArr = [];
