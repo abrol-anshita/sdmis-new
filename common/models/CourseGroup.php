@@ -40,13 +40,11 @@ class CourseGroup extends BaseCourseGroup {
     }
 
     public function afterSave($insert, $changedAttributes) {
-        if (!empty($this->subject_code) && is_array($this->subject_code)) {
-            foreach ($this->subject_code as $value) {
-                $courseGroupSubject = new \common\models\CourseGroupSubject;
-                $courseGroupSubject->course_group_id = $this->id;
-                $courseGroupSubject->subject_code = $value;
-                $courseGroupSubject->save();
-            }
+        if(!empty($this->subject_code)){
+            $courseGroupSubject = new \common\models\CourseGroupSubject;
+            $courseGroupSubject->course_group_id = $this->id;
+            $courseGroupSubject->subject_code = $this->subject_code;
+            $courseGroupSubject->save();
         }
         parent::afterSave($insert, $changedAttributes);
     }
