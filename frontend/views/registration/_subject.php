@@ -424,7 +424,7 @@ $form = ActiveForm::begin([
                                                 $form->field($model, 'previous_group_aa', [
                                                     'template' => "{label}\n <div class='custom-multiSelect'>{input} </div> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label ']])
-                                                ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown(16), ['class' => 'multi__subject multiSelect', 'multiple' => 'multiple'])
+                                                ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown(17), ['class' => 'multi__subject multiSelect', 'multiple' => 'multiple'])
                                                 ->label('<span class="is__form__label--title">Group A - A - Maximum Subjects 2</span>');
                                         ?>
                                     </div>
@@ -433,7 +433,7 @@ $form = ActiveForm::begin([
                                                 $form->field($model, 'previous_group_ab', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label ']])
-                                                ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown(16), ['class' => 'prev__subject chzn-search'])
+                                                ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown(17), ['class' => 'chzn-search', 'prompt' => 'Select Subject'])
                                                 ->label('<span class="is__form__label--title">Group A - B - Maximum Subjects 1</span>');
                                         ?>
                                     </div>
@@ -442,7 +442,7 @@ $form = ActiveForm::begin([
                                                 $form->field($model, 'previous_group_b', [
                                                     'template' => "{label}\n <div class='custom-multiSelect'>{input} </div> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label ']])
-                                                ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown(16), ['class' => 'multi__subject multiSelect', 'multiple' => 'multiple'])
+                                                ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown(17), ['class' => 'multi__subject multiSelect', 'multiple' => 'multiple'])
                                                 ->label('<span class="is__form__label--title">Group B - Maximum Subjects 5</span>');
                                         ?>
                                     </div>

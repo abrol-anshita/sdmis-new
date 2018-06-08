@@ -72,4 +72,14 @@ class CourseGroupSubject extends BaseCourseGroupSubject
         return $list;
        
     }
+    
+    public static function getCode($subjectCode = NULL)
+    {
+        $data = self::find()->where(['subject_code' => $subjectCode])->one();
+        if(!empty($data)){
+            return $data->course_group_id;
+        }
+        
+        return 0;
+    }
 }

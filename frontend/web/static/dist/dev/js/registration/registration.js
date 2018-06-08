@@ -467,6 +467,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 }
             });
         });
+        $('#registrationform-previous_passing_year').trigger('change');
         $('.prev__subject').on('change', function () {
             var subjectCode = $(this).val();
             var id = $(this).attr('id');
@@ -480,54 +481,38 @@ RegistrationController.CreateUpdate = (function ($) {
             });
         });
 
-        $('.multi__subject').on('change', function () {
-            var subjects = $(this).val();
-            var id = $(this).attr('id');
-            var exist = false;
-            var index = 0;
-            $('.prev__subject').each(function () {
-                var preSub = $(this).val();
-                var count = subjects.length;
-                for (var i = 0; i < count; i++)
-                {
-                    if (subjects[i] === preSub) {
-                        exist = true;
-                        index = i;
-                        alert('You have already selected this subject');
-                        break;
-                    }
-                }
-//                return false;
-//                $.each(subjects, function (index, subject) {
-//                    if (preSub == subject) {
-//                        alert('You have already selected this subject');
+//        $('.multi__subject').on('change', function () {
+//            var subjects = $(this).val();
+//            if (!subjects) {
+//                return;
+//            }
+//            var id = $(this).attr('id');
+//            var exist = false;
+//            var index;
+//            $('.prev__subject').each(function () {
+//                var preSub = $(this).val();
+//                var count = subjects.length;
+//                for (var i = 0; i < count; i++)
+//                {
+//                    if (subjects[i] === preSub) {
 //                        exist = true;
+//                        subjects.pop(i);
+//                        alert('You have already selected this subject');
+//                        break;
 //                    }
-//                });
-                if (exist) {
-                    return false;
-                }
-
-            });
+//                }
+//                if (exist) {
+//                    return false;
+//                }
+//            });
+////            $('#' + id).val(subjects);
+////            $('#' + id).searchableOptionList({showSelectAll: true});
 //            alert($(this).val());
-        });
+//        });
 //        $('#SubjectDetailForm').on('submit', function () {
 //            console.log(board);
 //            var date = new Date();
-////            var board = $('#registrationform-previous_board').val();
-////            if(!board){
-////                return false;
-////            }
-////            $.ajax({
-////                url: 'get-board-detail',
-////                method: 'post',
-////                data: { board: board },
-////                success: function(data){
-////                    if(data.status == 1){
-////                        
-////                    }
-////                }
-////            });
+//            
 //            return false;
 //        });
     }

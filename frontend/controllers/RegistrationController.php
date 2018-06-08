@@ -134,9 +134,6 @@ class RegistrationController extends AppController {
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             if ($model->validate()) {
-                print"<pre>";
-                var_dump($model);
-                die;
                 $model->postSubjectDetail();
                 Yii::$app->session->set('filled_subject', 1);
                 return $this->redirect(['exam-center']);

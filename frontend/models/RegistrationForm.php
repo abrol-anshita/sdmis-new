@@ -20,7 +20,6 @@ class RegistrationForm extends \yii\base\Model {
     public $course_code;
     public $existing_learner;
     public $enrolment_no;
-    
     // Step 2
     public $name;
     public $father_name;
@@ -67,7 +66,6 @@ class RegistrationForm extends \yii\base\Model {
     public $other_certificate;
     public $email_verified;
     public $mobile_verified;
-    
     //Step 3
     public $disadvanteged_group;
     public $mother_tongue;
@@ -81,7 +79,6 @@ class RegistrationForm extends \yii\base\Model {
     public $extra_curricular;
     public $family_income;
     public $economically_backward;
-    
     // Step 4
     public $previous_board;
     public $previous_passing_year;
@@ -125,13 +122,12 @@ class RegistrationForm extends \yii\base\Model {
     public $previous_group_aa;
     public $previous_group_ab;
     public $previous_group_b;
-    
     // Fifth Step
     public $exam_center_country;
     public $exam_center_state;
     public $exam_center_district;
     public $exam_center;
-    
+
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
     const SCENARIO_THIRD_STEP = 'thirdStep';
@@ -231,17 +227,17 @@ class RegistrationForm extends \yii\base\Model {
             [['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
             , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
             'family_income', 'economically_backward'], 'required', 'on' => self::SCENARIO_THIRD_STEP],
-                        
-            [['previous_board', 'previous_subject1', 'previous_subject2', 'previous_subject3', 'previous_subject4', 'previous_subject5', 
-                'previous_subject6', 'previous_subject7', 'previous_toc1', 'previous_toc2', 'previous_toc3', 'previous_toc4', 'previous_toc5',
-                'previous_toc6', 'previous_toc7', 'previous_group_aa', 'previous_group_ab', 'previous_group_b'], 'integer'],
-            [['previous_passing_year', 'previous_roll_number', 'previous_other_subject1', 'previous_other_subject2', 'previous_other_subject3', 
-                'previous_other_subject4', 'previous_other_subject5', 'previous_other_subject6', 'previous_other_subject7'
-                ,'previous_theory1','previous_theory2','previous_theory3','previous_theory4','previous_theory5','previous_theory6','previous_theory7',
-                'previous_practical1','previous_practical2','previous_practical3','previous_practical4','previous_practical5','previous_practical6','previous_practical7'], 'string'],
-            
-            [['previous_board','previous_passing_year', 'previous_roll_number'], 'required', 'on' => self::SCENARIO_FOURTH_STEP],
-            
+            [['previous_board', 'previous_subject1', 'previous_subject2', 'previous_subject3', 'previous_subject4', 'previous_subject5',
+            'previous_subject6', 'previous_subject7', 'previous_toc1', 'previous_toc2', 'previous_toc3', 'previous_toc4', 'previous_toc5',
+            'previous_toc6', 'previous_toc7'], 'integer'],
+            [['previous_passing_year', 'previous_roll_number', 'previous_other_subject1', 'previous_other_subject2', 'previous_other_subject3',
+            'previous_other_subject4', 'previous_other_subject5', 'previous_other_subject6', 'previous_other_subject7'
+            , 'previous_theory1', 'previous_theory2', 'previous_theory3', 'previous_theory4', 'previous_theory5', 'previous_theory6', 'previous_theory7',
+            'previous_practical1', 'previous_practical2', 'previous_practical3', 'previous_practical4', 'previous_practical5', 'previous_practical6', 'previous_practical7'], 'string'],
+            [['previous_theory1', 'previous_theory2', 'previous_theory3', 'previous_theory4', 'previous_theory5',
+            'previous_theory5', 'previous_theory7', 'previous_practical1', 'previous_practical2', 'previous_practical3',
+            'previous_practical4', 'previous_practical5', 'previous_practical6', 'previous_practical7'], 'number'],
+            [['previous_board', 'previous_passing_year', 'previous_roll_number', 'previous_group_aa', 'previous_group_b', 'previous_group_ab'], 'required', 'on' => self::SCENARIO_FOURTH_STEP],
             ['previous_theory1', 'required', 'when' => function ($model) {
                     return $model->previous_toc1 == 1;
                 }, 'whenClient' => "function (attribute, value) {
@@ -291,33 +287,33 @@ class RegistrationForm extends \yii\base\Model {
                 }"
                 , 'on' => self::SCENARIO_FOURTH_STEP
             ],
-            [['exam_center_country' , 'exam_center_state', 'exam_center_district', 'exam_center'], 'required', 'on' => self::SCENARIO_FIFTH_STEP],
-            [['exam_center_country' , 'exam_center_state', 'exam_center_district', 'exam_center'], 'integer'],
+            [['exam_center_country', 'exam_center_state', 'exam_center_district', 'exam_center'], 'required', 'on' => self::SCENARIO_FIFTH_STEP],
+            [['exam_center_country', 'exam_center_state', 'exam_center_district', 'exam_center'], 'integer'],
         ];
     }
 
     public function scenarios() {
         $scenarios = parent::scenarios();
         $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no'];
-        
+
         $scenarios[self::SCENARIO_SECOND_STEP] = ['name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'guardian_name', 'photo', 'identity_document',
             'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate', 'email_verified', 'mobile_verified', 'same_as_permanent_address'];
-        
+
         $scenarios[self::SCENARIO_THIRD_STEP] = ['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
             , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
             'family_income', 'economically_backward'];
-        
-        $scenarios[self::SCENARIO_FOURTH_STEP] = ['previous_board', 'previous_subject1', 'previous_subject2', 'previous_subject3', 'previous_subject4', 'previous_subject5', 
-                'previous_subject6', 'previous_subject7', 'previous_toc1', 'previous_toc2', 'previous_toc3', 'previous_toc4', 'previous_toc5',
-                'previous_toc6', 'previous_toc7', 'previous_group_aa', 'previous_group_ab', 'previous_group_b','previous_passing_year', 'previous_roll_number', 'previous_other_subject1', 'previous_other_subject2', 'previous_other_subject3', 
-                'previous_other_subject4', 'previous_other_subject5', 'previous_other_subject6', 'previous_other_subject7'
-                ,'previous_theory1','previous_theory2','previous_theory3','previous_theory4','previous_theory5','previous_theory6','previous_theory7',
-                'previous_practical1','previous_practical2','previous_practical3','previous_practical4','previous_practical5','previous_practical6','previous_practical7'];
-        
-        $scenarios[self::SCENARIO_FIFTH_STEP] = ['exam_center_country' , 'exam_center_state', 'exam_center_district', 'exam_center'];
+
+        $scenarios[self::SCENARIO_FOURTH_STEP] = ['previous_board', 'previous_subject1', 'previous_subject2', 'previous_subject3', 'previous_subject4', 'previous_subject5',
+            'previous_subject6', 'previous_subject7', 'previous_toc1', 'previous_toc2', 'previous_toc3', 'previous_toc4', 'previous_toc5',
+            'previous_toc6', 'previous_toc7', 'previous_group_aa', 'previous_group_ab', 'previous_group_b', 'previous_passing_year', 'previous_roll_number', 'previous_other_subject1', 'previous_other_subject2', 'previous_other_subject3',
+            'previous_other_subject4', 'previous_other_subject5', 'previous_other_subject6', 'previous_other_subject7'
+            , 'previous_theory1', 'previous_theory2', 'previous_theory3', 'previous_theory4', 'previous_theory5', 'previous_theory6', 'previous_theory7',
+            'previous_practical1', 'previous_practical2', 'previous_practical3', 'previous_practical4', 'previous_practical5', 'previous_practical6', 'previous_practical7'];
+
+        $scenarios[self::SCENARIO_FIFTH_STEP] = ['exam_center_country', 'exam_center_state', 'exam_center_district', 'exam_center'];
         return $scenarios;
     }
 
@@ -471,7 +467,7 @@ class RegistrationForm extends \yii\base\Model {
         $student = \common\models\Student::findByGuid($StudentGuid, [
                     'resultFormat' => 'object'
         ]);
-        
+
         $student->disadvantage_group_id = $this->disadvanteged_group;
         $student->mother_tongue_id = $this->mother_tongue;
         $student->nationality_id = $this->nationality;
@@ -492,7 +488,7 @@ class RegistrationForm extends \yii\base\Model {
         if (empty($student)) {
             throw new \components\exceptions\AppException('Invalid guid');
         }
-        
+
         $this->disadvanteged_group = $student['disadvantage_group_id'];
         $this->mother_tongue = $student['mother_tongue_id'];
         $this->nationality = $student['nationality_id'];
@@ -506,14 +502,18 @@ class RegistrationForm extends \yii\base\Model {
         $this->family_income = $student['annual_family_income_id'];
         $this->economically_backward = $student['economically_backward_class_id'];
     }
-    
-    public function loadSubjectDetail($guid = NULL)
-    {
-        return;
+
+    public function loadSubjectDetail($guid = NULL) {
+        $student = \common\models\Student::findByGuid($guid);
+        if (empty($student)) {
+            throw new \components\exceptions\AppException('Invalid guid');
+        }
+        $this->previous_board = $student['previous_board'];
+        $this->previous_passing_year = $student['previous_year_of_passing'];
+        $this->previous_roll_number = $student['previous_roll_number'];
     }
-    
-    public function postSubjectDetail()
-    {
+
+    public function postSubjectDetail() {
         $StudentGuid = Yii::$app->session->get('guid');
         if (empty($StudentGuid)) {
             throw new \components\exceptions\AppException('previous data not filled');
@@ -522,26 +522,194 @@ class RegistrationForm extends \yii\base\Model {
         $student = \common\models\Student::findByGuid($StudentGuid, [
                     'resultFormat' => 'object'
         ]);
-        
-        
+
+        $student->previous_board = $this->previous_board;
+        $student->previous_year_of_passing = $this->previous_passing_year;
+        $student->previous_roll_number = $this->previous_roll_number;
+        if ($student->save()) {
+            if (!empty($this->previous_subject1)) {
+                $params = [
+                    'subjectCode' => $this->previous_subject1,
+                    'resultFormat' => 'object'
+                ];
+                $previousSubject1 = \common\models\StudentPreviousSubject::findByStudentId($student->id, $params);
+                if (empty($previousSubject1)) {
+                    $previousSubject1 = new \common\models\StudentPreviousSubject;
+                }
+                $previousSubject1->student_id = $student->id;
+                $previousSubject1->subject_code = $this->previous_subject1;
+                $previousSubject1->is_transfer_of_credit = $this->previous_toc1;
+                $previousSubject1->transfer_of_credit_thory_mark = $this->previous_theory1;
+                $previousSubject1->transfer_of_credit_practical_mark = $this->previous_practical1;
+                $previousSubject1->save();
+            }
+
+            if (!empty($this->previous_subject2)) {
+                $params = [
+                    'subjectCode' => $this->previous_subject2,
+                    'resultFormat' => 'object'
+                ];
+                $previousSubject2 = \common\models\StudentPreviousSubject::findByStudentId($student->id, $params);
+                if (empty($previousSubject2)) {
+                    $previousSubject2 = new \common\models\StudentPreviousSubject;
+                }
+                $previousSubject2->student_id = $student->id;
+                $previousSubject2->subject_code = $this->previous_subject2;
+                $previousSubject2->is_transfer_of_credit = $this->previous_toc2;
+                $previousSubject2->transfer_of_credit_thory_mark = $this->previous_theory2;
+                $previousSubject2->transfer_of_credit_practical_mark = $this->previous_practical2;
+                $previousSubject2->save();
+            }
+
+            if (!empty($this->previous_subject3)) {
+                $params = [
+                    'subjectCode' => $this->previous_subject3,
+                    'resultFormat' => 'object'
+                ];
+                $previousSubject3 = \common\models\StudentPreviousSubject::findByStudentId($student->id, $params);
+                if (empty($previousSubject3)) {
+                    $previousSubject3 = new \common\models\StudentPreviousSubject;
+                }
+                $previousSubject3->student_id = $student->id;
+                $previousSubject3->subject_code = $this->previous_subject3;
+                $previousSubject3->is_transfer_of_credit = $this->previous_toc3;
+                $previousSubject3->transfer_of_credit_thory_mark = $this->previous_theory3;
+                $previousSubject3->transfer_of_credit_practical_mark = $this->previous_practical3;
+                $previousSubject3->save();
+            }
+
+            if (!empty($this->previous_subject4)) {
+                $params = [
+                    'subjectCode' => $this->previous_subject4,
+                    'resultFormat' => 'object'
+                ];
+                $previousSubject4 = \common\models\StudentPreviousSubject::findByStudentId($student->id, $params);
+                if (empty($previousSubject4)) {
+                    $previousSubject4 = new \common\models\StudentPreviousSubject;
+                }
+                $previousSubject4->student_id = $student->id;
+                $previousSubject4->subject_code = $this->previous_subject4;
+                $previousSubject4->is_transfer_of_credit = $this->previous_toc4;
+                $previousSubject4->transfer_of_credit_thory_mark = $this->previous_theory4;
+                $previousSubject4->transfer_of_credit_practical_mark = $this->previous_practical4;
+                $previousSubject4->save();
+            }
+
+            if (!empty($this->previous_subject5)) {
+                $params = [
+                    'subjectCode' => $this->previous_subject5,
+                    'resultFormat' => 'object'
+                ];
+                $previousSubject5 = \common\models\StudentPreviousSubject::findByStudentId($student->id, $params);
+                if (empty($previousSubject5)) {
+                    $previousSubject5 = new \common\models\StudentPreviousSubject;
+                }
+                $previousSubject5->student_id = $student->id;
+                $previousSubject5->subject_code = $this->previous_subject5;
+                $previousSubject5->is_transfer_of_credit = $this->previous_toc5;
+                $previousSubject5->transfer_of_credit_thory_mark = $this->previous_theory5;
+                $previousSubject5->transfer_of_credit_practical_mark = $this->previous_practical5;
+                $previousSubject5->save();
+            }
+
+            if (!empty($this->previous_subject6)) {
+                $params = [
+                    'subjectCode' => $this->previous_subject6,
+                    'resultFormat' => 'object'
+                ];
+                $previousSubject6 = \common\models\StudentPreviousSubject::findByStudentId($student->id, $params);
+                if (empty($previousSubject6)) {
+                    $previousSubject6 = new \common\models\StudentPreviousSubject;
+                }
+                $previousSubject6->student_id = $student->id;
+                $previousSubject6->subject_code = $this->previous_subject6;
+                $previousSubject6->is_transfer_of_credit = $this->previous_toc6;
+                $previousSubject6->transfer_of_credit_thory_mark = $this->previous_theory6;
+                $previousSubject6->transfer_of_credit_practical_mark = $this->previous_practical6;
+                $previousSubject6->save();
+            }
+
+            if (!empty($this->previous_subject7)) {
+                $params = [
+                    'subjectCode' => $this->previous_subject7,
+                    'resultFormat' => 'object'
+                ];
+                $previousSubject7 = \common\models\StudentPreviousSubject::findByStudentId($student->id, $params);
+                if (empty($previousSubject7)) {
+                    $previousSubject7 = new \common\models\StudentPreviousSubject;
+                }
+                $previousSubject7->student_id = $student->id;
+                $previousSubject7->subject_code = $this->previous_subject7;
+                $previousSubject7->is_transfer_of_credit = $this->previous_toc7;
+                $previousSubject7->transfer_of_credit_thory_mark = $this->previous_theory7;
+                $previousSubject7->transfer_of_credit_practical_mark = $this->previous_practical7;
+                $previousSubject7->save();
+            }
+            if (!empty($this->previous_group_aa)) {
+                foreach ($this->previous_group_aa as $value) {
+                    $params = [
+                        'subjectCode' => $value,
+                        'resultFormat' => 'object'
+                    ];
+                    $studentSubject1 = \common\models\StudentSubject::findByStudentId($student->id, $params);
+                    if (empty($studentSubject1)) {
+                        $studentSubject1 = new \common\models\StudentSubject;
+                    }
+                    $studentSubject1->student_id = $student->id;
+                    $studentSubject1->subject_code = $value;
+                    $studentSubject1->course_group_id = \common\models\CourseGroupSubject::getCode($value);
+                    $studentSubject1->save();
+                }
+            }
+            if (!empty($this->previous_group_ab)) {
+                    $params = [
+                        'subjectCode' => $this->previous_group_ab,
+                        'resultFormat' => 'object'
+                    ];
+                    $studentSubject2 = \common\models\StudentSubject::findByStudentId($student->id, $params);
+                    if (empty($studentSubject2)) {
+                        $studentSubject2 = new \common\models\StudentSubject;
+                    }
+                    $studentSubject2->student_id = $student->id;
+                    $studentSubject2->subject_code = $this->previous_group_ab;
+                    $studentSubject2->course_group_id = \common\models\CourseGroupSubject::getCode($value);
+                    $studentSubject2->save();
+            }
+            
+            if (!empty($this->previous_group_b)) {
+                foreach ($this->previous_group_b as $value) {
+                    $params = [
+                        'subjectCode' => $value,
+                        'resultFormat' => 'object'
+                    ];
+                    $studentSubject3 = \common\models\StudentSubject::findByStudentId($student->id, $params);
+                    if (empty($studentSubject3)) {
+                        $studentSubject3 = new \common\models\StudentSubject;
+                    }
+                    $studentSubject3->student_id = $student->id;
+                    $studentSubject3->subject_code = $value;
+                    $studentSubject3->course_group_id = \common\models\CourseGroupSubject::getCode($value);
+                    $studentSubject3->save();
+                }
+            }
+        }
     }
-    
-    public static function getStudentDetail($guid = NULL)
-    {
-        if(empty($guid)){
+
+    public static function getStudentDetail($guid = NULL) {
+        if (empty($guid)) {
             throw new \components\exceptions\AppException('guid can\'t be empty');
         }
-        
+
         return $student = \common\models\Student::findByGuid($guid);
     }
-    public static function getYear($limit = NULL)
-    {
-        $year = (int)date('Y');
+
+    public static function getYear($limit = NULL) {
+        $year = (int) date('Y');
         $data = [];
-        do{
+        do {
             $data[$year] = $year;
             $year--;
-        }while ($year != 1979);
+        } while ($year != 1979);
         return $data;
     }
 
