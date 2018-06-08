@@ -12,6 +12,10 @@ use Yii;
  * @property int $stream_code
  * @property int $block_code
  * @property int $study_center_code
+ * @property string $auth_key
+ * @property string $api_auth_token
+ * @property string $password_hash
+ * @property string $password_reset_token
  * @property string $enrollment_no
  * @property string $first_name
  * @property string $last_name
@@ -86,21 +90,14 @@ class Student extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['stream_code', 'block_code', 'study_center_code', 'country_code', 'state_code', 'district_code', 'cros_country_code', 'cros_state_code',
-                'cros_district_code', 'cros_pincode', 'social_class_id', 'is_exserviceman', 'disability_id', 'disadvantage_group_id', 'orphan_id', 
-                'mother_tongue_id', 'nationality_id', 'religion_id', 'previous_qualification_id', 'father_educational_qualification_id', 
-                'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id',
-                'annual_family_income_id', 'economically_backward_class_id', 'is_enrolled_in_science', 'is_email_verified', 
-                'is_mobile_verified', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on',
-                'existing_learner', 'same_as_permanent_address','medium_code','part_admission', 'previous_board'], 'integer'],
+            [['stream_code', 'block_code', 'study_center_code', 'country_code', 'state_code', 'district_code', 'cros_country_code', 'cros_state_code', 'cros_district_code', 'cros_pincode', 'social_class_id', 'is_exserviceman', 'disability_id', 'disadvantage_group_id', 'orphan_id', 'mother_tongue_id', 'nationality_id', 'religion_id', 'previous_qualification_id', 'father_educational_qualification_id', 'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id', 'annual_family_income_id', 'economically_backward_class_id', 'is_enrolled_in_science', 'is_email_verified', 'is_mobile_verified', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
             [['date_of_birth'], 'safe'],
             [['gender'], 'string'],
             [['guid'], 'string', 'max' => 40],
-            [['identity_type', 'identity_no'], 'string', 'max' => 50],
-            [['guardian_name'], 'string', 'max' => 255],
+            [['auth_key'], 'string', 'max' => 32],
+            [['api_auth_token', 'password_hash', 'password_reset_token', 'first_name', 'last_name', 'father_name', 'mother_name', 'house_number', 'street', 'village', 'pincode', 'cros_house_number', 'cros_street', 'cros_village'], 'string', 'max' => 255],
             [['enrollment_no', 'persuing_pilot_licence'], 'string', 'max' => 50],
-            [['first_name', 'last_name', 'father_name', 'mother_name', 'house_number', 'street', 'village', 'pincode', 'cros_house_number', 'cros_street', 'cros_village'], 'string', 'max' => 255],
-            [['aadhaar_number', 'previous_roll_number'], 'string', 'max' => 20],
+            [['aadhaar_number'], 'string', 'max' => 20],
             [['std_code', 'telephone', 'cros_std_code', 'cros_telephone'], 'string', 'max' => 11],
             [['application_for', 'previous_year_of_passing'], 'string', 'max' => 100],
         ];
@@ -117,6 +114,10 @@ class Student extends \yii\db\ActiveRecord
             'stream_code' => Yii::t('app', 'Stream Code'),
             'block_code' => Yii::t('app', 'Block Code'),
             'study_center_code' => Yii::t('app', 'Study Center Code'),
+            'auth_key' => Yii::t('app', 'Auth Key'),
+            'api_auth_token' => Yii::t('app', 'Api Auth Token'),
+            'password_hash' => Yii::t('app', 'Password Hash'),
+            'password_reset_token' => Yii::t('app', 'Password Reset Token'),
             'enrollment_no' => Yii::t('app', 'Enrollment No'),
             'first_name' => Yii::t('app', 'First Name'),
             'last_name' => Yii::t('app', 'Last Name'),

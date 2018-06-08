@@ -36,7 +36,7 @@ class Student extends BaseStudent implements IdentityInterface
      */
     public static function findIdentity($id)
     {
-        return static::findOne(['id' => $id, 'status' => self::STATUS_ACTIVE]);
+        return static::findOne(['id' => $id, 'is_active' => caching\ModelCache::IS_ACTIVE_YES]);
     }
 
     /**
@@ -120,7 +120,7 @@ class Student extends BaseStudent implements IdentityInterface
             return null;
         }
 
-        return static::findOne(['password_reset_token' => $token, 'status' => self::STATUS_ACTIVE]);
+        return static::findOne(['password_reset_token' => $token, 'status' => caching\ModelCache::IS_ACTIVE_YES]);
     }
     
      /**

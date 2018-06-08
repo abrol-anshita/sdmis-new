@@ -3,6 +3,13 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+
+$stateList = $districtList =[];
+if($model->id > 0) {
+    $stateList = \common\models\location\State::getStateDropdown(['countryCode' => $model->country_code]);
+    $districtList = \common\models\location\District::getDistrictDropdown(['stateCode' => $model->state_code]);
+}
+
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -48,33 +55,28 @@ $form = ActiveForm::begin([
 <div class="row">
     <div class="col-md-12 col-xs-12">
         <?=
-        $form->field($model, 'address')->textarea([
-            'type' => 'number',
+        $form->field($model, 'address')->textInput([
             'autofocus' => false,
-            'rows' => 5,
             'class' => 'c9n-ippt',
-        ]);
+        ])->label('Address');
         ?>
     </div>
 </div>
 <div class="row">
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
-        $form->field($model, 'address1')->textarea([
-            'type' => 'number',
+        $form->field($model, 'address1')->textInput([
             'autofocus' => false,
-            'rows' => 5,
             'class' => 'c9n-ippt',
-        ])->label('Optional Address');
+        ])->label('Address Line 1');
         ?>
     </div>
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
-        $form->field($model, 'address2')->textarea([
-            'type' => 'number',
+        $form->field($model, 'address2')->textInput([
             'autofocus' => false,
             'class' => 'c9n-ippt',
-        ])->label('Optional Address');
+        ])->label('Address Line 2');
         ?>
     </div>
 </div>
@@ -95,7 +97,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        [], ['class' => 'chzn-select state', 'prompt' =>' Select State']
+                        $stateList, ['class' => 'chzn-select state', 'prompt' =>'Select State']
                 )->label('State');
         ?>
     </div>
@@ -105,7 +107,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        [], ['class' => 'chzn-select district', 'prompt' =>' Select District']
+                        [], ['class' => 'chzn-select district', 'prompt' =>'Select District']
                 )->label('District');
         ?>
     </div>
@@ -131,80 +133,82 @@ $form = ActiveForm::begin([
     </div>
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
-                $form->field($model, 'is_active', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(
-                        ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
-                )->label('Status');
+            $form->field($model, 'is_active', [
+                'template' => "{label}\n{input}\n{hint}\n{error}",
+            ])
+            ->dropDownList(
+                    ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
+            )->label('Status');
         ?>
     </div>
 </div>
-<div class="row">
-    <div class="col-md-12 col-xs-12">
-        <div class="sectionHead__wrapper">
-            <ul class="upper">
-                <li class="active"><a href="javascript:;">User Information</a></li>
-            </ul>
+<?php if ($model->id <= 0): ?>
+    <div class="row">
+        <div class="col-md-12 col-xs-12">
+            <div class="sectionHead__wrapper">
+                <ul class="upper">
+                    <li class="active"><a href="javascript:;">User Information</a></li>
+                </ul>
+            </div>
         </div>
     </div>
-</div>
-<div class="row">
+    <div class="row">
         <div class="col-md-6 col-xs-12">
-         <?=
-        $form->field($model, 'firstname')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'First Name'
-        ]);
-        ?>
+            <?=
+            $form->field($model, 'firstname')->textInput([
+                'autofocus' => false,
+                'class' => 'c9n-ippt',
+                'placeholder' => 'First Name'
+            ]);
+            ?>
+        </div>
+        <div class="col-md-6 col-xs-12">
+            <?=
+            $form->field($model, 'lastname')->textInput([
+                'autofocus' => false,
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Last Name'
+            ]);
+            ?>
+        </div>
+        <div class="col-md-6 col-xs-12">
+            <?=
+            $form->field($model, 'username')->textInput([
+                'autofocus' => false,
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Username'
+            ]);
+            ?>
+        </div>
+        <div class="col-md-6 col-xs-12">
+            <?=
+            $form->field($model, 'email')->textInput([
+                'autofocus' => false,
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Email'
+            ]);
+            ?>
+        </div>
+        <div class="col-md-6 col-xs-12">
+            <?=
+            $form->field($model, 'password')->passwordInput([
+                'autofocus' => false,
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Password'
+            ]);
+            ?>
+        </div>
+        <div class="col-md-6 col-xs-12">
+            <?=
+            $form->field($model, 'verifypassword')->passwordInput([
+                'autofocus' => false,
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Confirm Password'
+            ]);
+            ?>
+        </div>
     </div>
-    <div class="col-md-6 col-xs-12">
-         <?=
-        $form->field($model, 'lastname')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Last Name'
-        ]);
-        ?>
-    </div>
-    <div class="col-md-6 col-xs-12">
-         <?=
-        $form->field($model, 'username')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Username'
-        ]);
-        ?>
-    </div>
-    <div class="col-md-6 col-xs-12">
-         <?=
-        $form->field($model, 'email')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Email'
-        ]);
-        ?>
-    </div>
-    <div class="col-md-6 col-xs-12">
-         <?=
-        $form->field($model, 'password')->passwordInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Password'
-        ]);
-        ?>
-    </div>
-    <div class="col-md-6 col-xs-12">
-         <?=
-        $form->field($model, 'verifypassword')->passwordInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Confirm Password'
-        ]);
-        ?>
-    </div>
-</div>
+<?php endif;?>
 <div class="row">
     <div class="col-md-12 col-xs-12">
         <div class="form-group">

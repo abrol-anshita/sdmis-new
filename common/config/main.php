@@ -7,14 +7,28 @@ return [
     'vendorPath' => dirname(dirname(__DIR__)) . '/vendor',
     'timeZone' => 'Asia/Kolkata',
     'components' => [
-        'authManager' => [
-            'class' => 'yii\rbac\DbManager',
-        ],
-        'user' => [
-            'class' => 'common\components\User'
-        ],
         'cache' => [
             'class' => 'yii\caching\FileCache',
+        ],
+        'user' => [
+            'class' => 'yii\web\User',
+            'identityClass' => 'common\components\User',
+            'enableAutoLogin' => false,
+            'authTimeout' => 60 * 30,
+            'loginUrl' => ['admin/auth/login'],
+            'identityCookie' => [
+                'name' => '_nios-user',
+            ]
+        ],
+        'student' => [
+            'class' => 'yii\web\User',
+            'identityClass' => 'common\models\Student',
+            'enableAutoLogin' => false,
+            'authTimeout' => 60 * 30,
+            'loginUrl' => ['auth/login'],
+            'identityCookie' => [
+                'name' => '_nios-student',
+            ]
         ],
         'session' => [
             'class' => 'yii\web\Session',
