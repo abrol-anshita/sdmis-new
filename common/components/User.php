@@ -12,7 +12,6 @@ use yii\helpers\ArrayHelper;
  */
 class User extends \yii\web\User
 {
-    private $superAdminRoleId = 1;
     private $_userModules;
 
     public function hasModulePermission($module)
@@ -36,7 +35,11 @@ class User extends \yii\web\User
 
     private function hasSuperAdminUser()
     {
-        return ($this->getIdentity()->role_id === $this->superAdminRoleId) ? TRUE : FALSE;
+        $roleModel = \common\models\Role::getSuperAdminRole();
+        if($roleModel == NULL) {
+            return FALSE;
+        }
+        return ($this->getIdentity()->role_id == $roleModel['id']) ? TRUE : FALSE;
     }
 
 }

@@ -12,7 +12,13 @@ use common\models\base\Role as BaseRole;
  */
 class Role extends BaseRole
 {
-    const Role_EXAMCENTER = 'ExamCenter';
+    const ROLE_EXAMCENTER = 'ExamCenter';
+    const ROLE_SUPERADMIN = 'SuperAdmin';
+    const ROLE_REGIONALCENTER = 'RegionalCenter';
+    const ROLE_ONDEMAND = 'OnDemand';
+    const ROLE_EXAMINER = 'Examiner';
+    const ROLE_ACCOUNTNAT = 'Accountant';
+    const ROLE_MPDD = 'MPDD';
     
     const RESERVED_ROLE = [
         'SuperAdmin', 'Admin', 'RegionalCenter', 'OnDemand', 'ExamCenter', 'Examiner', 'Accountant', 'MPDD'
@@ -72,6 +78,10 @@ class Role extends BaseRole
         if (isset($params['name'])) {
             $modelAQ->andWhere(self::tableName() . '.name =:name', [':name' => $params['name']]);
         }
+        
+        if (isset($params['superAdmin']) && $params['superAdmin'] == FALSE) { 
+            $modelAQ->andWhere(self::tableName() . ".name !='superAdmin'");
+        }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
@@ -118,6 +128,11 @@ class Role extends BaseRole
         }
 
         return TRUE;
+    }
+    
+    public static function getSuperAdminRole()
+    {
+        return self::findByParams(['name' => self::ROLE_SUPERADMIN]);
     }
 
 }

@@ -58,7 +58,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'attribute' => 'role_id',
                                                 'header' => 'Role',
                                                 'value' => function ($model) {
-                                                   return print_r($model->role->name);die;
+                                                   return $model->role->name;
                                                 },
                                             ],
                                             [

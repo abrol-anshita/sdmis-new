@@ -5,6 +5,17 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 ?>
 <?php
+$params = [
+    'superAdmin' => FALSE,
+];
+$roleList = [];
+$roles = common\models\Role::getRoles($params);
+if($roles !== NULL) {
+    foreach($roles as $role) {
+        $roleList[$role['id']] = $role['name'];
+    }
+}
+
 $form = ActiveForm::begin([
             'id' => 'userForm',
             'options' => [
@@ -88,7 +99,7 @@ $form = ActiveForm::begin([
                 $form->field($model, 'role_id', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList(common\models\AuthItem::getRoles(), ['class' => 'chzn-select', 'prompt' => 'Select Role']
+                ->dropDownList($roleList, ['class' => 'chzn-select', 'prompt' => 'Select Role']
                 )->label('Role');
         ?>
     </div>

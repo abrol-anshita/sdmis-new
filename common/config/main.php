@@ -11,8 +11,8 @@ return [
             'class' => 'yii\caching\FileCache',
         ],
         'user' => [
-            'class' => 'yii\web\User',
-            'identityClass' => 'common\components\User',
+            'class' => 'common\components\User',
+            'identityClass' => 'common\models\User',
             'enableAutoLogin' => false,
             'authTimeout' => 60 * 30,
             'loginUrl' => ['admin/auth/login'],
