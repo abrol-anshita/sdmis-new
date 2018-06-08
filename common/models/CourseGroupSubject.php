@@ -51,4 +51,25 @@ class CourseGroupSubject extends BaseCourseGroupSubject
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
+    
+    public static function getCourseGroupSubjectDropdown($courseGroup = NULL)
+    {
+        
+        $courseGroupSubjectModel =  self::find()
+                ->select('course_group_subject.*, subject.name')
+                ->leftJoin('subject', 'subject.code = course_group_subject.subject_code')
+                ->where('course_group_subject.course_group_id=:courseGroupId', [':courseGroupId' => $courseGroup])
+                ->orderBy(['subject.name' => SORT_ASC])
+                ->asArray()
+                ->all();
+        $list = [];
+        if ($courseGroupSubjectModel !== NULL) {
+            foreach ($courseGroupSubjectModel as $value) {
+                $list[$value['subject_code']] = $value['name'];
+            }
+        }
+       
+        return $list;
+       
+    }
 }

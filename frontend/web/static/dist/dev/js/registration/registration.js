@@ -160,7 +160,7 @@ RegistrationController.CreateUpdate = (function ($) {
 
         var file = 'http://res.cloudinary.com/cognitives/image/upload/c_limit,h_1900,w_1900/idp05avebelbxjeiprsn';
 
-        
+
         $('.firstUpload').uploadFile();
         $('.secondUpload').uploadFile();
         $('.thirdUpload').uploadFile();
@@ -187,6 +187,7 @@ RegistrationController.CreateUpdate = (function ($) {
             addRemoveLinks: false,
             acceptedFiles: ".jpg,.jpeg,.png,.gif,.pdf",
             onSuccess: function (file, data) {
+                alert();
                 $('#registrationform-disability_certificate').val(data.media.cdnPath);
                 $('.input__disability').html(data.fileName);
             }
@@ -231,7 +232,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $('#registrationform-other_certificate').val(file);
             $('.input__other__certificate').html(file);
         });
-        
+
 //        $('.upload__ex_serviceman').on('click', function () {
 //            $('#registrationform-ex_serviceman_certificate').val(file);
 //            $('.input__ex_serviceman').html(file);
@@ -422,25 +423,113 @@ RegistrationController.CreateUpdate = (function ($) {
             }
         });
     }
-    function validateSubject(){
-        $('#SubjectDetailForm').on('submit', function(){
-            var board = $('#registrationform-previous_board').val();
-            if(!board){
+    function validateSubject() {
+        var board = null;
+        var eligibleForToc;
+        $('#registrationform-previous_passing_year').on('change', function () {
+            var boardVal = $('#registrationform-previous_board').val();
+            if (!boardVal) {
+                alert('Select Board');
+                $('#registrationform-previous_passing_year').val('');
+                $("#registrationform-previous_passing_year").trigger("chosen:updated");
                 return false;
             }
             $.ajax({
                 url: 'get-board-detail',
                 method: 'post',
-                data: { board: board },
-                success: function(data){
-                    if(data.status == 1){
-                        
+                data: {board: boardVal},
+                success: function (data) {
+                    if (data.status == 1) {
+                        board = data.boardDetail;
+                        var currentYear = new Date().getFullYear();
+                        var passingYear = $('#registrationform-previous_passing_year').val();
+                        var diff = currentYear - passingYear;
+                        if (diff == 0) {
+                            eligibleForToc = true;
+                        } else if (diff >= board.toc_min_year_limit && diff < board.toc_max_year_limit) {
+                            eligibleForToc = true;
+                        } else {
+                            eligibleForToc = false;
+                        }
+                        for (let i = 1; i <= 7; i++) {
+                            if (eligibleForToc) {
+                                if ($('#registrationform-previous_toc' + i).closest('div.form-group').hasClass('disabled')) {
+                                    $('#registrationform-previous_toc' + i).closest('div.form-group').removeClass('disabled')
+                                }
+                                if (i > board.toc_subjects_limit) {
+                                    $('#registrationform-previous_toc' + i).closest('div.form-group').addClass('disabled');
+                                }
+                            } else {
+                                $('#registrationform-previous_toc' + i).closest('div.form-group').addClass('disabled');
+                            }
+                        }
                     }
                 }
             });
-            return false;
-            
         });
+        $('.prev__subject').on('change', function () {
+            var subjectCode = $(this).val();
+            var id = $(this).attr('id');
+            $('.prev__subject').each(function () {
+                if (id != $(this).attr('id') && $(this).val() == subjectCode) {
+                    alert('You have already selected this subject');
+                    $('#' + id).val('');
+                    $('#' + id).trigger("chosen:updated");
+                    return false;
+                }
+            });
+        });
+
+        $('.multi__subject').on('change', function () {
+            var subjects = $(this).val();
+            var id = $(this).attr('id');
+            var exist = false;
+            var index = 0;
+            $('.prev__subject').each(function () {
+                var preSub = $(this).val();
+                var count = subjects.length;
+                for (var i = 0; i < count; i++)
+                {
+                    if (subjects[i] === preSub) {
+                        exist = true;
+                        index = i;
+                        alert('You have already selected this subject');
+                        break;
+                    }
+                }
+//                return false;
+//                $.each(subjects, function (index, subject) {
+//                    if (preSub == subject) {
+//                        alert('You have already selected this subject');
+//                        exist = true;
+//                    }
+//                });
+                if (exist) {
+                    return false;
+                }
+
+            });
+//            alert($(this).val());
+        });
+//        $('#SubjectDetailForm').on('submit', function () {
+//            console.log(board);
+//            var date = new Date();
+////            var board = $('#registrationform-previous_board').val();
+////            if(!board){
+////                return false;
+////            }
+////            $.ajax({
+////                url: 'get-board-detail',
+////                method: 'post',
+////                data: { board: board },
+////                success: function(data){
+////                    if(data.status == 1){
+////                        
+////                    }
+////                }
+////            });
+//            return false;
+//        });
     }
     return {
         init: function () {
