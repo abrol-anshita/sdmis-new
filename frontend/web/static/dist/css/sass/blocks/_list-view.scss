@@ -1,0 +1,27 @@
+/* List view section
+================================ */
+.is__preference__list {
+    &-view {
+        @include flexbox();
+        &.head {
+            background: $blue none repeat scroll 0 0;
+            .is__preference__list-view--ls, .is__preference__list-view--rs {
+                ul {
+                    li {
+                        color: $white;
+                        @include padding(7 10);
+                    }
+                }
+            }
+        }
+        &--ls, &--rs {
+            ul {
+               @include flexbox();
+               
+            }
+        }
+        &--ls {
+            width: calc(#{$viewportSize} - 150px);
+        }
+    }
+}

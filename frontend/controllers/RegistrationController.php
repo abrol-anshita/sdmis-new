@@ -159,6 +159,10 @@ class RegistrationController extends AppController {
     public function actionReview() {
         return $this->render('_review');
     }
+    
+    public function actionStudyCenter() {
+        return $this->render('_study-center');
+    }
 
     public function actionGetDistrict() {
         if (Yii::$app->request->isAjax) {
