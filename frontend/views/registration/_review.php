@@ -23,7 +23,7 @@ $form = ActiveForm::begin([
             <div class="is__section-head d2"><span class="fa fa-eye"></span>Review</div>
             <div class="is__review-container">
                 <div class="is__review-section">
-                    <div class="is__review-section--title">Please Confirm The Details Entered By You: (Basic Details)</div> 
+                    <div class="is__review-section--title">Please Confirm The Details Entered By You: (Basic Details)<a href="javascript:;"><span class="fa fa-pencil"></span></a></div> 
                     <ul class="is__review-section__list">
                         <li>
                             <span class="is__review-section__list--field">Name of Candidate</span>
@@ -44,7 +44,7 @@ $form = ActiveForm::begin([
                     </ul>  
                 </div>
                 <div class="is__review-section multi">
-                    <div class="is__review-section--title">Permanent Address Details</div>
+                    <div class="is__review-section--title">Permanent Address Details <a href="javascript:;"><span class="fa fa-pencil"></span></a></div>
                     <ul class="is__review-section__list">
                         <li class="single">
                             <span class="is__review-section__list--field">House / Flat No</span>
@@ -69,7 +69,7 @@ $form = ActiveForm::begin([
                     </ul>    
                 </div>
                 <div class="is__review-section multi">
-                    <div class="is__review-section--title">Correspondence Address Details</div>
+                    <div class="is__review-section--title">Correspondence Address Details <a href="javascript:;"><span class="fa fa-pencil"></span></a></div>
                     <ul class="is__review-section__list">
                         <li class="single">
                             <span class="is__review-section__list--field">House / Flat No</span>
@@ -93,8 +93,8 @@ $form = ActiveForm::begin([
                         </li> 
                     </ul>    
                 </div>
-                <div class="is__review-section multi">
-                    <div class="is__review-section--title">Other Details</div>
+                <div class="is__review-section">
+                    <div class="is__review-section--title">Other Details <a href="javascript:;"><span class="fa fa-pencil"></span></a></div>
                     <ul class="is__review-section__list">
                         <li class="third">
                             <span class="is__review-section__list--field">Email</span>
@@ -162,8 +162,8 @@ $form = ActiveForm::begin([
                         </li> 
                     </ul>    
                 </div>
-                <div class="is__review-section multi">
-                    <div class="is__review-section--title">Optional Details</div>
+                <div class="is__review-section">
+                    <div class="is__review-section--title">Optional Details <a href="javascript:;"><span class="fa fa-pencil"></span></a></div>
                     <ul class="is__review-section__list">
                         <li class="third">
                             <span class="is__review-section__list--field">Disadvantaged Group</span>
@@ -215,8 +215,8 @@ $form = ActiveForm::begin([
                         </li>
                     </ul>    
                 </div>
-                <div class="is__review-section multi">
-                    <div class="is__review-section--title">Study Centers</div>
+                <div class="is__review-section">
+                    <div class="is__review-section--title">Study Centers <a href="javascript:;"><span class="fa fa-pencil"></span></a></div>
                     <ul class="is__review-section__list">
                         <li class="single">
                             <span class="is__review-section__list--field">Name</span>
@@ -246,8 +246,8 @@ $form = ActiveForm::begin([
                         </li>
                     </ul>
                 </div>
-                <div class="is__review-section multi">
-                    <div class="is__review-section--title">Subjects</div>
+                <div class="is__review-section">
+                    <div class="is__review-section--title">Subjects <a href="javascript:;"><span class="fa fa-pencil"></span></a></div>
                     <ul class="is__review-section__list">
                         <li class="third">
                             <span class="is__review-section__list--field">Subject 1</span>
@@ -263,8 +263,8 @@ $form = ActiveForm::begin([
                         </li> 
                     </ul>    
                 </div>
-                <div class="is__review-section multi">
-                    <div class="is__review-section--title">Previous Subjects Details</div>
+                <div class="is__review-section">
+                    <div class="is__review-section--title">Previous Subjects Details <a href="javascript:;"><span class="fa fa-pencil"></span></a></div>
                     <ul class="is__review-section__list">
                         <li>
                             <span class="is__review-section__list--field">Enrollment No</span>
@@ -278,11 +278,11 @@ $form = ActiveForm::begin([
                             <span class="is__review-section__list--field">Board</span>
                             <span class="is__review-section__list--detail">Andhra Pradesh Board of Secondary Education, Hyderabad</span>
                         </li>
-                        table
+                         
                     </ul>    
                 </div>
-                <div class="is__review-section multi">
-                    <div class="is__review-section--title">Fee Details</div>
+                <div class="is__review-section">
+                    <div class="is__review-section--title">Fee Details <a href="javascript:;"><span class="fa fa-pencil"></span></a></div>
                     <ul class="is__review-section__list">
                         <li class="third">
                             <span class="is__review-section__list--field">Registration Fees</span>
@@ -296,7 +296,14 @@ $form = ActiveForm::begin([
                             <span class="is__review-section__list--field">Total Fees</span>
                             <span class="is__review-section__list--detail">1535</span>
                         </li> 
-                    </ul>    
+                    </ul>
+                    
+                </div>
+                <div class="is__review-section">
+                    <div class="is__review-section--title">Documents <a href="javascript:;"><span class="fa fa-pencil"></span></a></div> 
+                </div>
+                <div class="is__review-section">
+                    <div class="is__review-section--title">Payment Mode <a href="javascript:;"><span class="fa fa-pencil"></span></a></div> 
                 </div>
             </div>
         </div>
