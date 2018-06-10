@@ -1,17 +1,11 @@
 /* List view section
 ================================ */
 .is__preference__list {
-    @media #{$media-ipadSmall} {
-        overflow-x: auto;
-    }
     &-view {
         @include flexbox();
         border-bottom: 3px solid $defaultbg;
         @media #{$media-ipadPortrait} {
             @include flex-direction(column,vertical);
-        }
-        @media #{$media-ipadSmall} {
-            min-width: 600px;
         }
         &.head {
             border-bottom: none;
@@ -68,6 +62,9 @@
                 li {
                     flex: 1;
                     @include flexbox();
+                    @media #{$media-ipadSmall} {
+                        @include flex-direction(column,vertical);
+                    }
                     &:first-child {
                         flex: 1 0 calc(#{$viewportSize} - 300px);
                     }
@@ -88,6 +85,11 @@
                         position: relative;
                         @include padding-left(30);
                         @include margin-left(15);
+                        @media #{$media-ipadSmall} {
+                            @include padding-left(0);
+                            @include margin-left(0);
+                            @include margin-top(4);
+                        }
                         &:before {
                             content: '';
                             background: url('../images/icons/dots-icon.svg') no-repeat;
@@ -98,9 +100,15 @@
                             left: 0;
                             @include translate(0,-50%);
                             @include rotate(90);
+                            @media #{$media-ipadSmall} {
+                                display: none;
+                            }
                         }
                     }
                     &.multi {
+                        @media #{$media-ipadSmall} {
+                            @include flex-direction(row,horizontal);
+                        }
                         .label {
                             color: $blue;
                             position: relative;

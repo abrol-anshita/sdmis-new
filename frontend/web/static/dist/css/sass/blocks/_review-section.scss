@@ -19,6 +19,20 @@
             background: darken($white,5%) none repeat scroll 0 0;
             @include padding(12 20);
             @extend .font-bold;
+            position: relative;
+            width: $viewportSize;
+            .text {
+                width: calc(#{$viewportSize} - 20px);
+                display: block;
+            }
+            .icon {
+                position: absolute;
+                right: 10px;
+                color: $blue;
+                cursor: pointer;
+                top: 50%;
+                @include translate(0,-50%);
+            }
         }
         &__list {
             @include flexbox();
@@ -69,6 +83,65 @@
                     top: 50%;
                     @include translate(0,-50%);
                     @include size(10px);
+                }
+            }
+        }
+        &__img-wrap {
+            @include flexbox();
+            @include margin(15 0);
+            @media #{$media-ipadPortrait} {
+                flex-wrap: wrap;
+                @include margin(0);
+            }
+            li {
+                flex: 0 0 calc(#{$viewportSize} / 4);
+                @media #{$media-ipadPortrait} {
+                    flex: 0 0 calc(#{$viewportSize} / 2);
+                }
+                @media #{$media-tablet} {
+                    flex: 1 0 $viewportSize;
+                }
+                a {
+                    display: block;
+                    @include padding(0 15);
+                    @media #{$media-ipadPortrait} {
+                        @include padding(15);
+                    }
+                    figure {
+                        position: relative;
+                        img {
+                            @include size($viewportSize);
+                            object-fit: cover;
+                            display: block;
+                        }
+                        figcaption {
+                            position: absolute;
+                            left: 0;
+                            bottom: 0;
+                            width: $viewportSize;
+                            @include padding(10);
+                            text-align: center;
+                            color: $white;
+                            background: rgba($zblack,0.5) none repeat scroll 0 0;
+                            @include font-size(13);
+                            line-height: 1; 
+                        }
+                    }
+                }
+            }
+        }
+        &__payment-mode {
+            @include flexbox();
+            @include margin(15 0);
+            flex-wrap: wrap;
+            li {
+                flex: 1 0 calc(#{$viewportSize} / 4 - 40px);
+                @include margin(0 20 20);
+                @media #{$media-ipadPortrait} {
+                    flex: 1 0 calc(#{$viewportSize} / 2 - 40px);
+                }
+                @media #{$media-tablet} {
+                    flex: 1 0 $viewportSize;
                 }
             }
         }

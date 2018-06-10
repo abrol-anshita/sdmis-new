@@ -298,4 +298,10 @@
         background-color:#d93240;
         *background-color:#d93240;
     }
+    &__check-inc {
+        .checkbox span,
+        .radio span {
+            font-size:14px;
+        }
+    }
 }

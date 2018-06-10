@@ -23,7 +23,7 @@ $form = ActiveForm::begin([
             <div class="is__section-head d2"><span class="fa fa-eye"></span>Review</div>
             <div class="is__review-container">
                 <div class="is__review-section">
-                    <div class="is__review-section--title">Please Confirm The Details Entered By You: (Basic Details)<a href="javascript:;"><span class="fa fa-pencil"></span></a></div> 
+                    <div class="is__review-section--title"><span class="text">Please Confirm The Details Entered By You: (Basic Details)</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div> 
                     <ul class="is__review-section__list">
                         <li>
                             <span class="is__review-section__list--field">Name of Candidate</span>
@@ -44,7 +44,7 @@ $form = ActiveForm::begin([
                     </ul>  
                 </div>
                 <div class="is__review-section multi">
-                    <div class="is__review-section--title">Permanent Address Details <a href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                    <div class="is__review-section--title"><span class="text">Permanent Address Details</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
                     <ul class="is__review-section__list">
                         <li class="single">
                             <span class="is__review-section__list--field">House / Flat No</span>
@@ -69,7 +69,7 @@ $form = ActiveForm::begin([
                     </ul>    
                 </div>
                 <div class="is__review-section multi">
-                    <div class="is__review-section--title">Correspondence Address Details <a href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                    <div class="is__review-section--title"><span class="text">Correspondence Address Details</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
                     <ul class="is__review-section__list">
                         <li class="single">
                             <span class="is__review-section__list--field">House / Flat No</span>
@@ -94,7 +94,7 @@ $form = ActiveForm::begin([
                     </ul>    
                 </div>
                 <div class="is__review-section">
-                    <div class="is__review-section--title">Other Details <a href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                    <div class="is__review-section--title"><span class="text">Other Details</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
                     <ul class="is__review-section__list">
                         <li class="third">
                             <span class="is__review-section__list--field">Email</span>
@@ -163,7 +163,7 @@ $form = ActiveForm::begin([
                     </ul>    
                 </div>
                 <div class="is__review-section">
-                    <div class="is__review-section--title">Optional Details <a href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                    <div class="is__review-section--title"><span class="text">Optional Details</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
                     <ul class="is__review-section__list">
                         <li class="third">
                             <span class="is__review-section__list--field">Disadvantaged Group</span>
@@ -216,7 +216,7 @@ $form = ActiveForm::begin([
                     </ul>    
                 </div>
                 <div class="is__review-section">
-                    <div class="is__review-section--title">Study Centers <a href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                    <div class="is__review-section--title"><span class="text">Study Centers</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
                     <ul class="is__review-section__list">
                         <li class="single">
                             <span class="is__review-section__list--field">Name</span>
@@ -247,7 +247,7 @@ $form = ActiveForm::begin([
                     </ul>
                 </div>
                 <div class="is__review-section">
-                    <div class="is__review-section--title">Subjects <a href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                    <div class="is__review-section--title"><span class="text">Subjects</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
                     <ul class="is__review-section__list">
                         <li class="third">
                             <span class="is__review-section__list--field">Subject 1</span>
@@ -264,7 +264,7 @@ $form = ActiveForm::begin([
                     </ul>    
                 </div>
                 <div class="is__review-section">
-                    <div class="is__review-section--title">Previous Subjects Details <a href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                    <div class="is__review-section--title"><span class="text">Previous Subjects Details</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
                     <ul class="is__review-section__list">
                         <li>
                             <span class="is__review-section__list--field">Enrollment No</span>
@@ -282,7 +282,7 @@ $form = ActiveForm::begin([
                     </ul>    
                 </div>
                 <div class="is__review-section">
-                    <div class="is__review-section--title">Fee Details <a href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                    <div class="is__review-section--title"><span class="text">Fee Details</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
                     <ul class="is__review-section__list">
                         <li class="third">
                             <span class="is__review-section__list--field">Registration Fees</span>
@@ -300,10 +300,78 @@ $form = ActiveForm::begin([
                     
                 </div>
                 <div class="is__review-section">
-                    <div class="is__review-section--title">Documents <a href="javascript:;"><span class="fa fa-pencil"></span></a></div> 
+                    <div class="is__review-section--title"><span class="text">Documents</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div> 
+                    <ul class="is__review-section__img-wrap">
+                        <li>
+                            <a href="javascript:;">
+                                <figure>
+                                    <img src="http://via.placeholder.com/500x500" alt="image" />
+                                    <figcaption>Photo</figcaption>
+                                </figure>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="javascript:;">
+                                <figure>
+                                    <img src="http://via.placeholder.com/500x500" alt="image" />
+                                    <figcaption>Ex-Serviceman Certificate</figcaption>
+                                </figure>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="javascript:;">
+                                <figure>
+                                    <img src="http://via.placeholder.com/500x500" alt="image" />
+                                    <figcaption>Identify Document</figcaption>
+                                </figure>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="javascript:;">
+                                <figure>
+                                    <img src="http://via.placeholder.com/500x500" alt="image" />
+                                    <figcaption>Signature Document</figcaption>
+                                </figure>
+                            </a>
+                        </li>
+                    </ul>
                 </div>
                 <div class="is__review-section">
-                    <div class="is__review-section--title">Payment Mode <a href="javascript:;"><span class="fa fa-pencil"></span></a></div> 
+                    <div class="is__review-section--title"><span class="text">Payment Mode</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div> 
+                    <ul class="is__review-section__payment-mode">
+                        <li class="is__form is__form__check-inc">
+                            <div class="radio pull-left">
+                                <label>
+                                    <input name="exampleRadios" id="exampleRadios1" value="option1" type="radio" checked>
+                                    <span for="exampleRadios1">UBI</span>
+                                </label>
+                            </div>
+                        </li>
+                        <li class="is__form is__form__check-inc">
+                            <div class="radio pull-left">
+                                <label>
+                                    <input name="exampleRadios" id="exampleRadios2" value="option2" type="radio">
+                                    <span for="exampleRadios2">ICICI</span>
+                                </label>
+                            </div>
+                        </li>
+                        <li class="is__form is__form__check-inc">
+                            <div class="radio pull-left">
+                                <label>
+                                    <input name="exampleRadios" id="exampleRadios2" value="option2" type="radio">
+                                    <span for="exampleRadios2">IDBI</span>
+                                </label>
+                            </div>
+                        </li>
+                        <li class="is__form is__form__check-inc">
+                            <div class="radio pull-left">
+                                <label>
+                                    <input name="exampleRadios" id="exampleRadios2" value="option2" type="radio">
+                                    <span for="exampleRadios2">CSC Wallet</span>
+                                </label>
+                            </div>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </div>
