@@ -73,11 +73,8 @@ class RegistrationController extends AppController {
         $model = new \frontend\models\RegistrationForm;
         if (!empty($StudentGuid)) {
             $model->loadBasicDetails($StudentGuid);
-        }
-        $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP;
-        $model->permanent_state = Yii::$app->session->get('state_code');
-        if (Yii::$app->request->isPost) {
-            $model->load(Yii::$app->request->post());
+        } else {
+            $model->permanent_state = Yii::$app->session->get('state_code');
             $model->stream_code = Yii::$app->session->get('stream_code');
             $model->block_code = Yii::$app->session->get('block_code');
             $model->state_code = Yii::$app->session->get('state_code');
@@ -86,7 +83,11 @@ class RegistrationController extends AppController {
             $model->course_code = Yii::$app->session->get('course_code');
             $model->existing_learner = Yii::$app->session->get('existing_learner');
             $model->enrolment_no = Yii::$app->session->get('enrolment_no');
+        }
+        $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP;
 
+        if (Yii::$app->request->isPost) {
+            $model->load(Yii::$app->request->post());
             if ($model->validate()) {
                 $model->postBasicDetails();
                 Yii::$app->session->set('filled_basic', 1);
@@ -304,9 +305,8 @@ class RegistrationController extends AppController {
             ];
         }
     }
-    
-    public function actionGetBoardDetail()
-    {
+
+    public function actionGetBoardDetail() {
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
             if (empty($postData['board'])) {

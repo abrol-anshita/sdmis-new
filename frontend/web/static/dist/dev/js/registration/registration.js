@@ -232,6 +232,10 @@ RegistrationController.CreateUpdate = (function ($) {
             $('#registrationform-other_certificate').val(file);
             $('.input__other__certificate').html(file);
         });
+        $('.upload__x__certificate').on('click', function () {
+            $('#registrationform-x_certificate').val(file);
+            $('.input__x__certificate').html(file);
+        });
 
 //        $('.upload__ex_serviceman').on('click', function () {
 //            $('#registrationform-ex_serviceman_certificate').val(file);
@@ -453,12 +457,12 @@ RegistrationController.CreateUpdate = (function ($) {
                         }
                         for (let i = 1; i <= 7; i++) {
                             if (eligibleForToc) {
-                                if ($('#registrationform-previous_toc' + i).closest('div.form-group').hasClass('disabled')) {
-                                    $('#registrationform-previous_toc' + i).closest('div.form-group').removeClass('disabled')
-                                }
-                                if (i > board.toc_subjects_limit) {
-                                    $('#registrationform-previous_toc' + i).closest('div.form-group').addClass('disabled');
-                                }
+//                                if ($('#registrationform-previous_toc' + i).closest('div.form-group').hasClass('disabled')) {
+//                                    $('#registrationform-previous_toc' + i).closest('div.form-group').removeClass('disabled')
+//                                }
+//                                if (i > board.toc_subjects_limit) {
+//                                    $('#registrationform-previous_toc' + i).closest('div.form-group').addClass('disabled');
+//                                }
                             } else {
                                 $('#registrationform-previous_toc' + i).closest('div.form-group').addClass('disabled');
                             }
@@ -482,20 +486,21 @@ RegistrationController.CreateUpdate = (function ($) {
         });
 
 //        $('.multi__subject').on('change', function () {
+//            var elem = $(this);
 //            var subjects = $(this).val();
 //            if (!subjects) {
 //                return;
 //            }
 //            var id = $(this).attr('id');
 //            var exist = false;
-//            var index;
-//            $('.prev__subject').each(function () {
+//            $('.prev__subject').each(function (index) {
 //                var preSub = $(this).val();
 //                var count = subjects.length;
 //                for (var i = 0; i < count; i++)
 //                {
 //                    if (subjects[i] === preSub) {
 //                        exist = true;
+//                        console.log(subjects[i]);
 //                        subjects.pop(i);
 //                        alert('You have already selected this subject');
 //                        break;
@@ -505,16 +510,16 @@ RegistrationController.CreateUpdate = (function ($) {
 //                    return false;
 //                }
 //            });
-////            $('#' + id).val(subjects);
-////            $('#' + id).searchableOptionList({showSelectAll: true});
-//            alert($(this).val());
+//            $(elem).val(subjects);
+//            $(elem).searchableOptionList({});
+//            alert(subjects);
 //        });
-//        $('#SubjectDetailForm').on('submit', function () {
-//            console.log(board);
-//            var date = new Date();
-//            
-//            return false;
-//        });
+        $('#SubjectDetailForm').on('submit', function () {
+            console.log(eligibleForToc);
+            var date = new Date();
+            
+            return false;
+        });
     }
     return {
         init: function () {

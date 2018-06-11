@@ -455,6 +455,17 @@ $form = ActiveForm::begin([
                                                 ->label('<span class="is__form__label--title">Your Previous Qualificationy</span>');
                                         ?>
                                     </div>
+                                    <?php if($model->course_code == 2) { ?>
+                                        <div class="col-12 col-md-6">
+                                            <?=
+                                                    $form->field($model, 'pursuing_pilot_licence', [
+                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label']])
+                                                    ->dropDownList(\frontend\models\RegistrationForm::getYesNO(), ['class' => 'chzn-search'])
+                                                    ->label('<span class="is__form__label--title">Pursuing Pilot Licence</span>');
+                                            ?>
+                                        </div>
+                                    <?php } ?>
                                     <div class="col-12 col-md-6">
                                         <?=
                                                 $form->field($model, 'part_admission', [
@@ -576,6 +587,67 @@ $form = ActiveForm::begin([
                         </div>
                     </div>
                 </div>
+                <?php if($model->course_code == 2) { ?>
+                <div class="card">
+                    <div class="card-header is__accordion__header" id="headingFour">
+                        <h5 class="mb-0">
+                            <button id="xBlock" class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseFour" aria-expanded="true" aria-controls="collapseFour">
+                                <span class="is__accordion__header--icon"><i class="fa fa-info-circle"></i></span>
+                                <span class="is__accordion__header--title">Xth Board Exam</span>
+                            </button>
+                        </h5>
+                    </div>
+                    <div id="collapseFour" class="collapse" aria-labelledby="headingFour" data-parent="#accordion">
+                        <div class="card-body">
+                            <div class="is__form white--bg">
+                                <div class="row">
+                                    <div class="col-12 col-md-6">
+                                        <?=
+                                                $form->field($model, 'x_passing_year', [
+                                                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                ->dropDownList(\frontend\models\RegistrationForm::getYear(), ['class' => 'chzn-search', 'prompt' => 'Select Year'])
+                                                ->label('<span class="is__form__label--title">Year of Passing</span>');
+                                        ?>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <?=
+                                                $form->field($model, 'x_roll_number', [
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
+                                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Roll Number'])
+                                                ->label('<span class="is__form__label--title">Roll Number</span>');
+                                        ?>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <?=
+                                                $form->field($model, 'x_board', [
+                                                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                ->dropDownList(\common\models\Board::getBoardDropdown(), ['class' => 'chzn-search', 'prompt' => 'Select Board'])
+                                                ->label('<span class="is__form__label--title">Board</span>');
+                                        ?>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-group">
+                                            <label class="is__form__label is__form__label__with-info">
+                                                <span class="is__form__label--title">10th Certificate</span> 
+                                            </label>
+                                            <div class="custom-upload">
+                                                <span class="custom-upload--title input__x__certificate"></span>
+                                                <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button upload__x__certificate']) ?>
+
+                                            </div>
+                                            <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
+                                            <?= $form->field($model, 'x_certificate')->hiddenInput()->label(FALSE); ?>
+                                        </div>
+                                    </div>
+                                </div>
+                                <?= $form->field($model, 'course_code')->hiddenInput()->label(FALSE); ?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <?php } ?>
                 <div class="is__accordion__paging white--bg">
                     <?= Html::button('Previous', ['class' => 'is__accordion__paging--prev', 'name' => 'button']) ?>
                     <?= Html::submitButton('Next', ['class' => 'is__accordion__paging--next active', 'id' => 'basicSubmitButton']) ?>
