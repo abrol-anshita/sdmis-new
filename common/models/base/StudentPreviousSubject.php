@@ -18,21 +18,23 @@ use Yii;
  * @property int $modified_on
  * @property int $created_on
  */
-class StudentPreviousSubject extends \yii\db\ActiveRecord
-{
+class StudentPreviousSubject extends \yii\db\ActiveRecord {
+
+    public static function primaryKey() {
+        return ['student_id', 'subject_code'];
+    }
+
     /**
      * {@inheritdoc}
      */
-    public static function tableName()
-    {
+    public static function tableName() {
         return 'student_previous_subject';
     }
 
     /**
      * {@inheritdoc}
      */
-    public function rules()
-    {
+    public function rules() {
         return [
             [['student_id', 'subject_code', 'is_transfer_of_credit', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
             [['transfer_of_credit_thory_mark', 'transfer_of_credit_practical_mark'], 'number'],
@@ -43,8 +45,7 @@ class StudentPreviousSubject extends \yii\db\ActiveRecord
     /**
      * {@inheritdoc}
      */
-    public function attributeLabels()
-    {
+    public function attributeLabels() {
         return [
             'student_id' => Yii::t('app', 'Student ID'),
             'subject_code' => Yii::t('app', 'Subject Code'),
@@ -58,4 +59,5 @@ class StudentPreviousSubject extends \yii\db\ActiveRecord
             'created_on' => Yii::t('app', 'Created On'),
         ];
     }
+
 }

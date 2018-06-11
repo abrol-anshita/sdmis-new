@@ -11,6 +11,21 @@ use common\models\base\StudentPreviousSubject As BaseStudentPreviousSubject;
  */
 class StudentPreviousSubject extends BaseStudentPreviousSubject
 {
+    /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ],
+        ];
+    }
 
     private static function findByParams($params = [])
     {

@@ -104,7 +104,7 @@ $form = ActiveForm::begin([
                                                 $form->field($model, 'previous_toc1', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label']])
-                                                ->dropDownList([1 => 'Yes', 0 => 'No'], ['class' => 'chzn-search', 'prompt' => 'Select Toc'])
+                                                ->dropDownList([1 => 'Yes', 0 => 'No'], ['class' => 'chzn-search prev_toc', 'prompt' => 'Select Toc'])
                                                 ->label('<span class="is__form__label--title">Toc</span>');
                                         ?>
                                     </div>
@@ -149,7 +149,7 @@ $form = ActiveForm::begin([
                                                 $form->field($model, 'previous_toc2', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label']])
-                                                ->dropDownList([1 => 'Yes', 0 => 'No'], ['class' => 'chzn-search', 'prompt' => 'Select Toc'])
+                                                ->dropDownList([1 => 'Yes', 0 => 'No'], ['class' => 'chzn-search prev_toc', 'prompt' => 'Select Toc'])
                                                 ->label('<span class="is__form__label--title">Toc</span>');
                                         ?>
                                     </div>
@@ -194,7 +194,7 @@ $form = ActiveForm::begin([
                                                 $form->field($model, 'previous_toc3', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label']])
-                                                ->dropDownList([1 => 'Yes', 0 => 'No'], ['class' => 'chzn-search', 'prompt' => 'Select Toc'])
+                                                ->dropDownList([1 => 'Yes', 0 => 'No'], ['class' => 'chzn-search prev_toc', 'prompt' => 'Select Toc'])
                                                 ->label('<span class="is__form__label--title">Toc</span>');
                                         ?>
                                     </div>
@@ -239,7 +239,7 @@ $form = ActiveForm::begin([
                                                 $form->field($model, 'previous_toc4', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label']])
-                                                ->dropDownList([1 => 'Yes', 0 => 'No'], ['class' => 'chzn-search', 'prompt' => 'Select Toc'])
+                                                ->dropDownList([1 => 'Yes', 0 => 'No'], ['class' => 'chzn-search prev_toc', 'prompt' => 'Select Toc'])
                                                 ->label('<span class="is__form__label--title">Toc</span>');
                                         ?>
                                     </div>
@@ -284,7 +284,7 @@ $form = ActiveForm::begin([
                                                 $form->field($model, 'previous_toc5', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label']])
-                                                ->dropDownList([1 => 'Yes', 0 => 'No'], ['class' => 'chzn-search', 'prompt' => 'Select Toc'])
+                                                ->dropDownList([1 => 'Yes', 0 => 'No'], ['class' => 'chzn-search prev_toc', 'prompt' => 'Select Toc'])
                                                 ->label('<span class="is__form__label--title">Toc</span>');
                                         ?>
                                     </div>
@@ -329,7 +329,7 @@ $form = ActiveForm::begin([
                                                 $form->field($model, 'previous_toc6', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label ']])
-                                                ->dropDownList([1 => 'Yes', 0 => 'No'], ['class' => 'chzn-search', 'prompt' => 'Select Toc'])
+                                                ->dropDownList([1 => 'Yes', 0 => 'No'], ['class' => 'chzn-search prev_toc', 'prompt' => 'Select Toc'])
                                                 ->label('<span class="is__form__label--title">Toc</span>');
                                         ?>
                                     </div>
@@ -374,7 +374,7 @@ $form = ActiveForm::begin([
                                                 $form->field($model, 'previous_toc7', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label ']])
-                                                ->dropDownList([1 => 'Yes', 0 => 'No'], ['class' => 'chzn-search', 'prompt' => 'Select Toc'])
+                                                ->dropDownList([1 => 'Yes', 0 => 'No'], ['class' => 'chzn-search prev_toc', 'prompt' => 'Select Toc'])
                                                 ->label('<span class="is__form__label--title">Toc</span>');
                                         ?>
                                     </div>
@@ -433,7 +433,7 @@ $form = ActiveForm::begin([
                                                 $form->field($model, 'previous_group_ab', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label ']])
-                                                ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown(17), ['class' => 'chzn-search', 'prompt' => 'Select Subject'])
+                                                ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown(17), ['class' => 'main__subject chzn-search', 'prompt' => 'Select Subject'])
                                                 ->label('<span class="is__form__label--title">Group A - B - Maximum Subjects 1</span>');
                                         ?>
                                     </div>

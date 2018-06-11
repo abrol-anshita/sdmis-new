@@ -234,7 +234,7 @@ class RegistrationForm extends \yii\base\Model {
                 return $('#registrationform-course_code').val() == '2';
                 }"
                 , 'on' => self::SCENARIO_SECOND_STEP
-            ],           
+            ],
             [['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
             , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
             'family_income', 'economically_backward'], 'integer'],
@@ -251,7 +251,7 @@ class RegistrationForm extends \yii\base\Model {
             [['previous_theory1', 'previous_theory2', 'previous_theory3', 'previous_theory4', 'previous_theory5',
             'previous_theory5', 'previous_theory7', 'previous_practical1', 'previous_practical2', 'previous_practical3',
             'previous_practical4', 'previous_practical5', 'previous_practical6', 'previous_practical7'], 'number'],
-            [['previous_board', 'previous_passing_year', 'previous_roll_number', 'previous_group_aa', 'previous_group_b', 'previous_group_ab'], 'required', 'on' => self::SCENARIO_FOURTH_STEP],
+            [['previous_board', 'previous_passing_year', 'previous_roll_number'], 'required', 'on' => self::SCENARIO_FOURTH_STEP],
             ['previous_theory1', 'required', 'when' => function ($model) {
                     return $model->previous_toc1 == 1;
                 }, 'whenClient' => "function (attribute, value) {
@@ -310,7 +310,7 @@ class RegistrationForm extends \yii\base\Model {
         $scenarios = parent::scenarios();
         $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no'];
 
-        $scenarios[self::SCENARIO_SECOND_STEP] = ['name', 'father_name', 'mother_name', 'date_of_birth', 'email',
+        $scenarios[self::SCENARIO_SECOND_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'guardian_name', 'photo', 'identity_document',
@@ -369,7 +369,7 @@ class RegistrationForm extends \yii\base\Model {
     }
 
     public function loadBasicDetails($guid = NULL) {
-        $studentModel = \common\models\Student::findByGuid($guid);
+        $studentModel = \common\models\Student::findByGuid(Yii::$app->student->identity->guid);
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('Invalid guid');
         }
@@ -423,7 +423,7 @@ class RegistrationForm extends \yii\base\Model {
     }
 
     public function postBasicDetails() {
-        $StudentGuid = Yii::$app->session->get('guid');
+        $StudentGuid = Yii::$app->student->identity->guid;
         if (!empty($StudentGuid)) {
             $student = \common\models\Student::findByGuid($StudentGuid, [
                         'resultFormat' => 'object'
@@ -477,12 +477,18 @@ class RegistrationForm extends \yii\base\Model {
         $student->x_roll_number = $this->x_roll_number;
         $student->x_board = $this->x_board;
         $student->persuing_pilot_licence = $this->pursuing_pilot_licence;
+        if(empty($student->guid)){
+           $student->setPassword('qwe123'); //Yii::$app->security->generateRandomString(6)
+        }
         $student->save();
-        Yii::$app->session->set('guid', $student->guid);
+        if(Yii::$app->user->isGuest){
+            return Yii::$app->student->login($student, 3600);
+        }
+        return true;
     }
 
     public function postOptionalDetail() {
-        $StudentGuid = Yii::$app->session->get('guid');
+        $StudentGuid = Yii::$app->student->identity->guid;
         if (empty($StudentGuid)) {
             throw new \components\exceptions\AppException('previous data not filled');
         }
@@ -534,10 +540,62 @@ class RegistrationForm extends \yii\base\Model {
         $this->previous_board = $student['previous_board'];
         $this->previous_passing_year = $student['previous_year_of_passing'];
         $this->previous_roll_number = $student['previous_roll_number'];
+
+        $params = [
+            'resultCount' => 'all'
+        ];
+        $previousSubjects = \common\models\StudentPreviousSubject::findByStudentId($student['id'], $params);
+        if (!empty($previousSubjects)) {
+            foreach ($previousSubjects as $key => $value) {
+                $key = $key +1;
+                if($key == 1){
+                    $this->previous_subject1 = $value['subject_code'];
+                    $this->previous_toc1 = $value['is_transfer_of_credit'];
+                    $this->previous_theory1 = $value['transfer_of_credit_thory_mark'];
+                    $this->previous_practical1 = $value['transfer_of_credit_practical_mark'];
+                }
+                if($key == 2){
+                    $this->previous_subject2 = $value['subject_code'];
+                    $this->previous_toc2 = $value['is_transfer_of_credit'];
+                    $this->previous_theory2 = $value['transfer_of_credit_thory_mark'];
+                    $this->previous_practical2 = $value['transfer_of_credit_practical_mark'];
+                }
+                if($key == 3){
+                    $this->previous_subject3 = $value['subject_code'];
+                    $this->previous_toc3 = $value['is_transfer_of_credit'];
+                    $this->previous_theory3 = $value['transfer_of_credit_thory_mark'];
+                    $this->previous_practical3 = $value['transfer_of_credit_practical_mark'];
+                }
+                if($key == 4){
+                    $this->previous_subject4 = $value['subject_code'];
+                    $this->previous_toc4 = $value['is_transfer_of_credit'];
+                    $this->previous_theory4 = $value['transfer_of_credit_thory_mark'];
+                    $this->previous_practical4 = $value['transfer_of_credit_practical_mark'];
+                }
+                if($key == 5){
+                    $this->previous_subject5 = $value['subject_code'];
+                    $this->previous_toc5 = $value['is_transfer_of_credit'];
+                    $this->previous_theory5 = $value['transfer_of_credit_thory_mark'];
+                    $this->previous_practical5 = $value['transfer_of_credit_practical_mark'];
+                }
+                if($key == 6){
+                    $this->previous_subject6 = $value['subject_code'];
+                    $this->previous_toc6 = $value['is_transfer_of_credit'];
+                    $this->previous_theory6 = $value['transfer_of_credit_thory_mark'];
+                    $this->previous_practica16 = $value['transfer_of_credit_practical_mark'];
+                }
+                if($key == 7){
+                    $this->previous_subject7 = $value['subject_code'];
+                    $this->previous_toc7 = $value['is_transfer_of_credit'];
+                    $this->previous_theory7 = $value['transfer_of_credit_thory_mark'];
+                    $this->previous_practical7 = $value['transfer_of_credit_practical_mark'];
+                }
+            }
+        }
     }
 
     public function postSubjectDetail() {
-        $StudentGuid = Yii::$app->session->get('guid');
+        $StudentGuid = Yii::$app->student->identity->guid;
         if (empty($StudentGuid)) {
             throw new \components\exceptions\AppException('previous data not filled');
         }
@@ -561,6 +619,7 @@ class RegistrationForm extends \yii\base\Model {
                 }
                 $previousSubject1->student_id = $student->id;
                 $previousSubject1->subject_code = $this->previous_subject1;
+                $previousSubject1->subject_name = \common\models\Subject::getName($this->previous_subject1);
                 $previousSubject1->is_transfer_of_credit = $this->previous_toc1;
                 $previousSubject1->transfer_of_credit_thory_mark = $this->previous_theory1;
                 $previousSubject1->transfer_of_credit_practical_mark = $this->previous_practical1;
@@ -578,6 +637,7 @@ class RegistrationForm extends \yii\base\Model {
                 }
                 $previousSubject2->student_id = $student->id;
                 $previousSubject2->subject_code = $this->previous_subject2;
+                $previousSubject2->subject_name = \common\models\Subject::getName($this->previous_subject2);
                 $previousSubject2->is_transfer_of_credit = $this->previous_toc2;
                 $previousSubject2->transfer_of_credit_thory_mark = $this->previous_theory2;
                 $previousSubject2->transfer_of_credit_practical_mark = $this->previous_practical2;
@@ -595,6 +655,7 @@ class RegistrationForm extends \yii\base\Model {
                 }
                 $previousSubject3->student_id = $student->id;
                 $previousSubject3->subject_code = $this->previous_subject3;
+                $previousSubject3->subject_name = \common\models\Subject::getName($this->previous_subject3);
                 $previousSubject3->is_transfer_of_credit = $this->previous_toc3;
                 $previousSubject3->transfer_of_credit_thory_mark = $this->previous_theory3;
                 $previousSubject3->transfer_of_credit_practical_mark = $this->previous_practical3;
@@ -612,6 +673,7 @@ class RegistrationForm extends \yii\base\Model {
                 }
                 $previousSubject4->student_id = $student->id;
                 $previousSubject4->subject_code = $this->previous_subject4;
+                $previousSubject4->subject_name = \common\models\Subject::getName($this->previous_subject4);
                 $previousSubject4->is_transfer_of_credit = $this->previous_toc4;
                 $previousSubject4->transfer_of_credit_thory_mark = $this->previous_theory4;
                 $previousSubject4->transfer_of_credit_practical_mark = $this->previous_practical4;
@@ -629,6 +691,7 @@ class RegistrationForm extends \yii\base\Model {
                 }
                 $previousSubject5->student_id = $student->id;
                 $previousSubject5->subject_code = $this->previous_subject5;
+                $previousSubject5->subject_name = \common\models\Subject::getName($this->previous_subject5);
                 $previousSubject5->is_transfer_of_credit = $this->previous_toc5;
                 $previousSubject5->transfer_of_credit_thory_mark = $this->previous_theory5;
                 $previousSubject5->transfer_of_credit_practical_mark = $this->previous_practical5;
@@ -646,6 +709,7 @@ class RegistrationForm extends \yii\base\Model {
                 }
                 $previousSubject6->student_id = $student->id;
                 $previousSubject6->subject_code = $this->previous_subject6;
+                $previousSubject6->subject_name = \common\models\Subject::getName($this->previous_subject6);
                 $previousSubject6->is_transfer_of_credit = $this->previous_toc6;
                 $previousSubject6->transfer_of_credit_thory_mark = $this->previous_theory6;
                 $previousSubject6->transfer_of_credit_practical_mark = $this->previous_practical6;
@@ -663,6 +727,7 @@ class RegistrationForm extends \yii\base\Model {
                 }
                 $previousSubject7->student_id = $student->id;
                 $previousSubject7->subject_code = $this->previous_subject7;
+                $previousSubject7->subject_name = \common\models\Subject::getName($this->previous_subject7);
                 $previousSubject7->is_transfer_of_credit = $this->previous_toc7;
                 $previousSubject7->transfer_of_credit_thory_mark = $this->previous_theory7;
                 $previousSubject7->transfer_of_credit_practical_mark = $this->previous_practical7;
@@ -685,20 +750,20 @@ class RegistrationForm extends \yii\base\Model {
                 }
             }
             if (!empty($this->previous_group_ab)) {
-                    $params = [
-                        'subjectCode' => $this->previous_group_ab,
-                        'resultFormat' => 'object'
-                    ];
-                    $studentSubject2 = \common\models\StudentSubject::findByStudentId($student->id, $params);
-                    if (empty($studentSubject2)) {
-                        $studentSubject2 = new \common\models\StudentSubject;
-                    }
-                    $studentSubject2->student_id = $student->id;
-                    $studentSubject2->subject_code = $this->previous_group_ab;
-                    $studentSubject2->course_group_id = \common\models\CourseGroupSubject::getCode($value);
-                    $studentSubject2->save();
+                $params = [
+                    'subjectCode' => $this->previous_group_ab,
+                    'resultFormat' => 'object'
+                ];
+                $studentSubject2 = \common\models\StudentSubject::findByStudentId($student->id, $params);
+                if (empty($studentSubject2)) {
+                    $studentSubject2 = new \common\models\StudentSubject;
+                }
+                $studentSubject2->student_id = $student->id;
+                $studentSubject2->subject_code = $this->previous_group_ab;
+                $studentSubject2->course_group_id = \common\models\CourseGroupSubject::getCode($this->previous_group_ab);
+                $studentSubject2->save();
             }
-            
+
             if (!empty($this->previous_group_b)) {
                 foreach ($this->previous_group_b as $value) {
                     $params = [

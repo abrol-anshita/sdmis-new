@@ -426,6 +426,12 @@ RegistrationController.CreateUpdate = (function ($) {
                 e.stopPropagation();
             }
         });
+        $('#xBlock').on('click', function (e) {
+            if ($('#registrationform-email_verified').val() != 1 || $('#registrationform-mobile_verified').val() != 1) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+        });
     }
     function validateSubject() {
         var board = null;
@@ -474,10 +480,30 @@ RegistrationController.CreateUpdate = (function ($) {
         $('#registrationform-previous_passing_year').trigger('change');
         $('.prev__subject').on('change', function () {
             var subjectCode = $(this).val();
+            if (!subjectCode) {
+                return;
+            }
             var id = $(this).attr('id');
             $('.prev__subject').each(function () {
                 if (id != $(this).attr('id') && $(this).val() == subjectCode) {
                     alert('You have already selected this subject');
+                    $('#' + id).val('');
+                    $('#' + id).trigger("chosen:updated");
+                    return false;
+                }
+            });
+        });
+
+        $('.main__subject').on('change', function () {
+            var subjectCode = $(this).val();
+            if (!subjectCode) {
+                return;
+            }
+            var id = $(this).attr('id');
+            $('.prev__subject').each(function (index) {
+                index = index + 1;
+                if ($(this).val() == subjectCode && $('#registrationform-previous_toc' + index).val() == 1) {
+                    alert('You have already selected this subject under TOC');
                     $('#' + id).val('');
                     $('#' + id).trigger("chosen:updated");
                     return false;
@@ -514,11 +540,44 @@ RegistrationController.CreateUpdate = (function ($) {
 //            $(elem).searchableOptionList({});
 //            alert(subjects);
 //        });
-        $('#SubjectDetailForm').on('submit', function () {
-            console.log(eligibleForToc);
-            var date = new Date();
-            
-            return false;
+        $('#SubjectDetailForm').on('beforeSubmit', function () {
+            var tocCount = 0;
+            var subjectCount = 0;
+            if (!eligibleForToc) {
+                $('.prev_toc').each(function () {
+                    if ($(this).val() == 1) {
+                        alert('You are not eligible for Transfer of credit');
+                        return false;
+                    }
+                });
+                return false;
+            }
+            $('.prev_toc').each(function () {
+                if ($(this).val() == 1) {
+                    tocCount += 1;
+                }
+            });
+            if (tocCount > board.toc_subjects_limit) {
+                alert('You are eligible for ' + board.toc_subjects_limit + ' Transfer of credit');
+                return false;
+            }
+
+            $('.multi__subject').each(function () {
+                if ($(this).val()) {
+                    subjectCount += $(this).val().length;
+                }
+            });
+            if ($('#registrationform-previous_group_ab').val()) {
+                subjectCount += 1;
+            }
+            if (subjectCount + tocCount > 7) {
+                alert('You can apply in maximum of 7 subjects including TOC subjects');
+                return false;
+            }
+            if (subjectCount === 0) {
+                alert('You have to apply in atleast one subject');
+                return false;
+            }
         });
     }
     return {

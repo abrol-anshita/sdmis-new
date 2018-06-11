@@ -69,10 +69,9 @@ class RegistrationController extends AppController {
         if (empty(Yii::$app->session->get('course_code')) || empty(Yii::$app->session->get('state_code'))) {
             return $this->redirect(['index']);
         }
-        $StudentGuid = Yii::$app->session->get('guid');
         $model = new \frontend\models\RegistrationForm;
-        if (!empty($StudentGuid)) {
-            $model->loadBasicDetails($StudentGuid);
+        if (!empty(Yii::$app->student->identity->guid)) {
+            $model->loadBasicDetails();
         } else {
             $model->permanent_state = Yii::$app->session->get('state_code');
             $model->stream_code = Yii::$app->session->get('stream_code');
@@ -85,7 +84,6 @@ class RegistrationController extends AppController {
             $model->enrolment_no = Yii::$app->session->get('enrolment_no');
         }
         $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP;
-
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             if ($model->validate()) {
@@ -99,7 +97,7 @@ class RegistrationController extends AppController {
     }
 
     public function actionOptionalDetail() {
-        $StudentGuid = Yii::$app->session->get('guid');
+        $StudentGuid = Yii::$app->student->identity->guid;
         if (empty($StudentGuid)) {
             return $this->redirect(['basic-detail']);
         }
@@ -122,7 +120,7 @@ class RegistrationController extends AppController {
     }
 
     public function actionSubject() {
-        $StudentGuid = Yii::$app->session->get('guid');
+        $StudentGuid = Yii::$app->student->identity->guid;
         if (empty($StudentGuid)) {
             return $this->redirect(['optional-detail']);
         }
@@ -145,7 +143,7 @@ class RegistrationController extends AppController {
     }
 
     public function actionExamCenter() {
-        $StudentGuid = Yii::$app->session->get('guid');
+        $StudentGuid = Yii::$app->student->identity->guid;
         if (empty($StudentGuid)) {
             return $this->redirect(['basic-detail']);
         }

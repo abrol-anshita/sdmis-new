@@ -41,8 +41,8 @@ class Subject extends BaseSubject
             $modelAQ->select($tableName.'.*');
         }
 
-        if (isset($params['id'])) {
-            $modelAQ->andWhere($tableName.'.id =:id', [':id' => $params['id']]);
+        if (isset($params['code'])) {
+            $modelAQ->andWhere($tableName.'.code =:code', [':code' => $params['code']]);
         }
 
         if (isset($params['guid'])) {
@@ -56,9 +56,9 @@ class Subject extends BaseSubject
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
     
-    public static function findById($id, $params = [])
+    public static function findByCode($code, $params = [])
     {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
     }
 
     public static function findByGuid($guid, $params = [])
@@ -86,5 +86,14 @@ class Subject extends BaseSubject
         }
         
         return $subjectArr;
+    }
+    
+    public static function getName($code)
+    {
+        $data = self::findByCode($code);
+        if(!empty($data)){
+            return $data['name'];
+        }
+        return '';
     }
 }
