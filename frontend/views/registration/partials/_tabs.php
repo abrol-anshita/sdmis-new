@@ -1,12 +1,14 @@
 <div class="is__steps">
     <ul>
-        <li class="<?= !empty($filled_state) ? 'completed' : 'selected' ?>">
-            <a href="index">
-                <span class="is__steps--icon"><i class="fa fa-map-marker"></i></span>
-                <span class="is__steps--title">Choose State/UT</span>
-                <span class="is__steps--abbr">CS</span>
-            </a>
-        </li>
+        <?php if(empty(Yii::$app->student->identity->guid)) { ?>
+            <li class="<?= !empty($filled_state) ? 'completed' : 'selected' ?>">
+                <a href="index">
+                    <span class="is__steps--icon"><i class="fa fa-map-marker"></i></span>
+                    <span class="is__steps--title">Choose State/UT</span>
+                    <span class="is__steps--abbr">CS</span>
+                </a>
+            </li>
+        <?php } ?>
         <li class="<?= !empty($filled_basic) ? 'completed' : 'selected' ?>">
             <a href="basic-detail">
                 <span class="is__steps--icon"><i class="fa fa-files-o"></i></span>

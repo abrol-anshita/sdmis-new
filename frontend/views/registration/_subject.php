@@ -23,12 +23,12 @@ $form = ActiveForm::begin([
 <div class="row">
     <div class="col-12">
         <?=
-            $this->render('partials/_tabs.php', [
-                'filled_state' => $filled_state,
-                'filled_optional' => $filled_optional,
-                'filled_basic' => $filled_basic,
-                'filled_subject' => NULL
-            ])
+        $this->render('partials/_tabs.php', [
+            'filled_state' => $filled_state,
+            'filled_optional' => $filled_optional,
+            'filled_basic' => $filled_basic,
+            'filled_subject' => NULL
+        ])
         ?>
         <div class="is__accordion">
             <div id="accordion">
@@ -418,35 +418,104 @@ $form = ActiveForm::begin([
                                         </div>
                                     </div>
                                 </div>
-                                <div class="row">
-                                    <div class="col-12 col-md-4">
-                                        <?=
-                                                $form->field($model, 'previous_group_aa', [
-                                                    'template' => "{label}\n <div class='custom-multiSelect'>{input} </div> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label ']])
-                                                ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown(17), ['class' => 'multi__subject multiSelect', 'multiple' => 'multiple'])
-                                                ->label('<span class="is__form__label--title">Group A - A - Maximum Subjects 2</span>');
-                                        ?>
+                                <?php if (Yii::$app->student->identity->course_code == \common\models\Course::SECONDARY) { ?>
+                                    <div class="row">
+                                        <div class="col-12 col-md-4">
+                                            <?=
+                                                    $form->field($model, 'previous_group_aa', [
+                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label ']])
+                                                    ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown(17), ['class' => 'main__subject chzn-search', 'multiple' => 'multiple'])
+                                                    ->label('<span class="is__form__label--title">Group A - A - Maximum Subjects 2</span>');
+                                            ?>
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <?=
+                                                    $form->field($model, 'previous_group_ab', [
+                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label ']])
+                                                    ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown(17), ['class' => 'main__subject chzn-search', 'prompt' => 'Select Subject'])
+                                                    ->label('<span class="is__form__label--title">Group A - B - Maximum Subjects 1</span>');
+                                            ?>
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <?=
+                                                    $form->field($model, 'previous_group_b', [
+                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label ']])
+                                                    ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown(17), ['class' => 'main__subject chzn-search', 'multiple' => 'multiple'])
+                                                    ->label('<span class="is__form__label--title">Group B - Maximum Subjects 5</span>');
+                                            ?>
+                                        </div>
                                     </div>
-                                    <div class="col-12 col-md-4">
-                                        <?=
-                                                $form->field($model, 'previous_group_ab', [
-                                                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label ']])
-                                                ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown(17), ['class' => 'main__subject chzn-search', 'prompt' => 'Select Subject'])
-                                                ->label('<span class="is__form__label--title">Group A - B - Maximum Subjects 1</span>');
-                                        ?>
+                                <?php } ?>
+                                <?php if (Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
+                                    <div class="row">
+                                        <div class="col-12 col-md-4">
+                                            <?=
+                                                    $form->field($model, 'ss_group_aa', [
+                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label ']])
+                                                    ->dropDownList([1 => 'Yes', 0 => 'No'], ['class' => 'chzn-search', 'multiple' => 'multiple'])
+                                                    ->label('<span class="is__form__label--title">Course Group A-A Maximum Subject 2</span>');
+                                            ?>
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <?=
+                                                    $form->field($model, 'ss_group_ab', [
+                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label ']])
+                                                    ->dropDownList([1 => 'Yes', 0 => 'No'], ['class' => 'chzn-search', 'prompt' => 'Select Subject'])
+                                                    ->label('<span class="is__form__label--title">Course Group A-B Maximum Subject 1</span>');
+                                            ?>
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <?=
+                                                    $form->field($model, 'ss_group_b', [
+                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label ']])
+                                                    ->dropDownList([1 => 'Yes', 0 => 'No'], ['class' => 'chzn-search', 'multiple' => 'multiple'])
+                                                    ->label('<span class="is__form__label--title">Course Group B Maximum Subject 4</span>');
+                                            ?>
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <?=
+                                                    $form->field($model, 'ss_group_c', [
+                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label ']])
+                                                    ->dropDownList([1 => 'Yes', 0 => 'No'], ['class' => 'chzn-search', 'prompt' => 'Select Subject'])
+                                                    ->label('<span class="is__form__label--title">Course Group C Maximum Subject 1</span>');
+                                            ?>
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <?=
+                                                    $form->field($model, 'ss_group_d', [
+                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label ']])
+                                                    ->dropDownList([1 => 'Yes', 0 => 'No'], ['class' => 'chzn-search', 'prompt' => 'Select Subject'])
+                                                    ->label('<span class="is__form__label--title">Course Group D Maximum Subject 1</span>');
+                                            ?>
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <?=
+                                                    $form->field($model, 'ss_group_e', [
+                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label ']])
+                                                    ->dropDownList([1 => 'Yes', 0 => 'No'], ['class' => 'chzn-search', 'prompt' => 'Select Subject'])
+                                                    ->label('<span class="is__form__label--title">Course Group E Maximum Subject 1</span>');
+                                            ?>
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <?=
+                                                    $form->field($model, 'ss_group_f', [
+                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label ']])
+                                                    ->dropDownList([1 => 'Yes', 0 => 'No'], ['class' => 'chzn-search', 'prompt' => 'Select Subject'])
+                                                    ->label('<span class="is__form__label--title">Course Group F Maximum Subject 1</span>');
+                                            ?>
+                                        </div>
                                     </div>
-                                    <div class="col-12 col-md-4">
-                                        <?=
-                                                $form->field($model, 'previous_group_b', [
-                                                    'template' => "{label}\n <div class='custom-multiSelect'>{input} </div> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label ']])
-                                                ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown(17), ['class' => 'multi__subject multiSelect', 'multiple' => 'multiple'])
-                                                ->label('<span class="is__form__label--title">Group B - Maximum Subjects 5</span>');
-                                        ?>
-                                    </div>
-                                </div> 
+                                <?php } ?>
                             </div>	 
                         </div>
                     </div>

@@ -438,7 +438,8 @@ RegistrationController.CreateUpdate = (function ($) {
         var eligibleForToc;
         $('#registrationform-previous_passing_year').on('change', function () {
             var boardVal = $('#registrationform-previous_board').val();
-            if (!boardVal) {
+            var passingYear = $('#registrationform-previous_passing_year').val();
+            if (!boardVal && passingYear) {
                 alert('Select Board');
                 $('#registrationform-previous_passing_year').val('');
                 $("#registrationform-previous_passing_year").trigger("chosen:updated");
@@ -455,6 +456,8 @@ RegistrationController.CreateUpdate = (function ($) {
                         var passingYear = $('#registrationform-previous_passing_year').val();
                         var diff = currentYear - passingYear;
                         if (diff == 0) {
+                            eligibleForToc = true;
+                        } else if (diff < board.toc_min_year_limit) {
                             eligibleForToc = true;
                         } else if (diff >= board.toc_min_year_limit && diff < board.toc_max_year_limit) {
                             eligibleForToc = true;
@@ -561,7 +564,15 @@ RegistrationController.CreateUpdate = (function ($) {
                 alert('You are eligible for ' + board.toc_subjects_limit + ' Transfer of credit');
                 return false;
             }
-
+            $('.prev_toc').each(function (index) {
+                index += 1;
+                if ($(this).val() == 1) {
+                    if (!$('#registrationform-previous_subject' + index).val()) {
+                        alert('Please fill the TOC subject');
+                        return false;
+                    }
+                }
+            });
             $('.multi__subject').each(function () {
                 if ($(this).val()) {
                     subjectCount += $(this).val().length;

@@ -28,6 +28,9 @@ class RegistrationController extends AppController {
     }
 
     public function actionIndex() {
+        if (!empty(Yii::$app->student->identity->guid)) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action');
+        }
         if (empty(Yii::$app->session->get('stream_code'))) {
             return $this->redirect(['home']);
         }
@@ -97,9 +100,12 @@ class RegistrationController extends AppController {
     }
 
     public function actionOptionalDetail() {
+        if (empty(Yii::$app->student->identity->guid)) {
+            return $this->redirect(['/auth/login']);
+        }
         $StudentGuid = Yii::$app->student->identity->guid;
         if (empty($StudentGuid)) {
-            return $this->redirect(['basic-detail']);
+            return $this->redirect(['/auth/login']);
         }
         $model = new \frontend\models\RegistrationForm;
         if (!empty($StudentGuid)) {
@@ -120,6 +126,9 @@ class RegistrationController extends AppController {
     }
 
     public function actionSubject() {
+        if (empty(Yii::$app->student->identity->guid)) {
+            return $this->redirect(['/auth/login']);
+        }
         $StudentGuid = Yii::$app->student->identity->guid;
         if (empty($StudentGuid)) {
             return $this->redirect(['optional-detail']);
@@ -143,6 +152,9 @@ class RegistrationController extends AppController {
     }
 
     public function actionExamCenter() {
+        if (empty(Yii::$app->student->identity->guid)) {
+            return $this->redirect(['/auth/login']);
+        }
         $StudentGuid = Yii::$app->student->identity->guid;
         if (empty($StudentGuid)) {
             return $this->redirect(['basic-detail']);
@@ -156,10 +168,16 @@ class RegistrationController extends AppController {
     }
 
     public function actionReview() {
+        if (empty(Yii::$app->student->identity->guid)) {
+            return $this->redirect(['/auth/login']);
+        }
         return $this->render('_review');
     }
-    
+
     public function actionStudyCenter() {
+        if (empty(Yii::$app->student->identity->guid)) {
+            return $this->redirect(['/auth/login']);
+        }
         return $this->render('_study-center');
     }
 

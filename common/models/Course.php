@@ -12,6 +12,8 @@ use common\models\base\Course as BaseCourse;
  */
 class Course extends BaseCourse
 {
+    const SECONDARY = 1;
+    const SENIOR_SECONDARY = 2;
 
     /**
      * @inheritdoc
