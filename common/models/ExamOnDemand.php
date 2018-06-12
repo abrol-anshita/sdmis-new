@@ -1,0 +1,97 @@
+<?php
+
+namespace common\models;
+
+use Yii;
+use common\models\base\ExamOnDemand as BaseExamOnDemand;
+/**
+ * Description of ExamOnDemand
+ *
+ * @author Pawan Kumar
+ */
+class ExamOnDemand extends BaseExamOnDemand
+{
+    public static function primaryKey()
+    {
+        return ['exam_center_id', 'student_id', 'subject_code', 'confirm_date'];
+    }
+    
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName . '.*');
+        }
+
+        if (isset($params['examCenterId'])) {
+            $modelAQ->andWhere($tableName . '.exam_center_id =:examCenterId', [':examCenterId' => $params['examCenterId']]);
+        }
+
+        if (isset($params['studentId'])) {
+            $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
+        }
+
+        if (isset($params['subjectCode'])) {
+            $modelAQ->andWhere($tableName . '.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
+        }
+
+        if (isset($params['confirmDate'])) {
+            $modelAQ->andWhere($tableName . '.confirm_date =:confirmDate', [':confirmDate' => $params['confirmDate']]);
+        }
+        if (isset($params['joinSubject'])) {
+            $modelAQ->innerJoin('subject', 'subject.code = exam_on_demand.subject_code');
+        }
+        
+        if (isset($params['monthlyDate'])) {
+            $modelAQ->andWhere(new \yii\db\Expression('MONTH('.$tableName.'.confirm_date)').'='.new \yii\db\Expression('MONTH("'.$params['monthlyDate'].'")'));
+        }
+        
+        if (isset($params['yearlyDate'])) {
+            $modelAQ->andWhere('YEAR('.$tableName.'.confirm_date) = YEAR("'.$params['yearlyDate'].'")');
+        }
+        
+        if (isset($params['groupBy'])) {
+            $modelAQ->groupBy($params['groupBy']);
+        }
+        
+        //echo $modelAQ->createCommand()->rawSql; die;
+
+        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+    }
+    
+    public static function findByExamCenterId($examCenterId, $params =[])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['examCenterId' => $examCenterId], $params));
+    }
+    
+    public static function findByStudentId($studentId, $params =[])
+    {
+      return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));  
+    }
+    
+    public static function findBySubjectCode($subjectCode, $params = [])
+    {
+      return self::findByParams(\yii\helpers\ArrayHelper::merge(['subjectCode' => $subjectCode], $params));  
+    }
+    
+    public static function groupByMonthlyExamCalendar($date)
+    {
+        $params = [
+            'selectCols' => [
+                'exam_on_demand.*', 'subject.name'
+            ],
+            'joinSubject' => TRUE,
+            'monthlyDate' => $date,
+            'yearlyDate' => $date,
+            'groupBy' => 'subject_code,confirm_date',
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ];
+        return self::findByParams($params);
+    }
+
+}

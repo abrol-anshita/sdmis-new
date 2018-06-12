@@ -46,6 +46,15 @@ class UserForm extends \yii\base\Model
             [['verifypassword'], 'compare', 'compareAttribute' => 'password', 'skipOnEmpty' => false, 'message' => 'Verify Password should exactly match Password'],
         ];
     }
+    
+    public function beforeValidate()
+    {
+        $roleModel = \common\models\Role::findById($this->role_id);
+        if (isset($roleModel['name']) && $roleModel['name'] == \common\models\Role::ROLE_SUPERADMIN) {
+            $this->addError('role_id', 'Oops! You have selected invalid Role.');
+        }
+        return parent::beforeValidate();
+    }
 
     public function save()
     {
@@ -62,18 +71,14 @@ class UserForm extends \yii\base\Model
             else {
                 $model = new User;
             }
+            
+            
 
             if (!$model->saveUser($this->attributes)) {
                 $this->addErrors($model->getErrors());
                 return FALSE;
             }
             
-            // Assgin Role for new user
-            if ($userId <= 0 && !empty($this->role_id)) {
-                $authmanager = \Yii::$app->authManager;
-                $userRole = $authmanager->getRole($this->role_id);
-                $authmanager->assign($userRole, $model->id);
-            }
 
             $transaction->commit();
             return TRUE;

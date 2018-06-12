@@ -304,5 +304,27 @@ class Helper
         
         return $txt;
     }
+    
+    public static function getMonths($startMonth, $endMonth, $isSeprateMonthYear = TRUE)
+    {
+        $start = (new \DateTime($startMonth))->modify('first day of this month');
+        $end = (new \DateTime($endMonth))->modify('first day of next month');
+        $interval = \DateInterval::createFromDateString('1 month');
+        $period = new \DatePeriod($start, $interval, $end);
+
+        $list = [];
+        foreach ($period as $dt) {
+            if (!$isSeprateMonthYear) {
+                $list[] = $dt->format("Y") . '-' .$dt->format("m"); 
+            }
+            else {
+                $list[] = [
+                    'month' => $dt->format("m"),
+                    'year' => $dt->format("Y")
+                ];
+            }
+        }
+        return $list;
+    }
 
 }

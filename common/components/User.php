@@ -12,6 +12,7 @@ use yii\helpers\ArrayHelper;
  */
 class User extends \yii\web\User
 {
+
     private $_userModules;
 
     public function hasModulePermission($module)
@@ -33,10 +34,30 @@ class User extends \yii\web\User
         return ArrayHelper::isIn($module, $this->_userModules);
     }
 
-    private function hasSuperAdminUser()
+    public function hasAdminUser()
+    {
+        $roleModel = \common\models\Role::getAdminRole();
+        if ($roleModel == NULL) {
+            return FALSE;
+        }
+        $roleIds = ArrayHelper::getColumn($roleModel, 'id');
+        
+        return ArrayHelper::isIn($this->getIdentity()->role_id, $roleIds) ? TRUE : FALSE;
+    }
+
+    public function hasExamCenterUser()
+    {
+        $roleModel = \common\models\Role::getExamCenterRole();
+        if ($roleModel == NULL) {
+            return FALSE;
+        }
+        return ($this->getIdentity()->role_id == $roleModel['id']) ? TRUE : FALSE;
+    }
+
+    public function hasSuperAdminUser()
     {
         $roleModel = \common\models\Role::getSuperAdminRole();
-        if($roleModel == NULL) {
+        if ($roleModel == NULL) {
             return FALSE;
         }
         return ($this->getIdentity()->role_id == $roleModel['id']) ? TRUE : FALSE;

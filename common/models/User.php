@@ -290,9 +290,10 @@ class User extends BaseUser implements IdentityInterface
     public static function getUserByEmailOrUsername($usernameOrEmail, $field = self::SEARCH_BY_USERNAME)
     {
         $params['resultFormat'] = caching\ModelCache::RETURN_TYPE_OBJECT;
-        $params['email'] = $usernameOrEmail;
         if ($field == self::SEARCH_BY_USERNAME) {
             $params['username'] = $usernameOrEmail;
+        } else {
+            $params['email'] = $usernameOrEmail;
         }
 
         return self::findByParams($params);
@@ -326,6 +327,15 @@ class User extends BaseUser implements IdentityInterface
         if (isset($params['guid'])) {
             $modelAQ->andWhere('user.guid =:guid', [':guid' => $params['guid']]);
         }
+        
+        if (isset($params['email'])) {
+            $modelAQ->andWhere('user.email =:email', [':email' => $params['email']]);
+        }
+        
+        if (isset($params['username'])) {
+            $modelAQ->andWhere('user.username =:username', [':username' => $params['username']]);
+        }
+        
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
     
@@ -363,7 +373,10 @@ class User extends BaseUser implements IdentityInterface
                 $this->setAttribute('status', (int)$attributes['status']);
             }
             
-
+            if(isset($attributes['role_id'])) {
+                $this->setAttribute('role_id', (int)$attributes['role_id']);
+            }
+            
             if(isset($attributes['password']) && !empty($attributes['password'])) {
                 $this->setPassword($attributes['password']);
             }

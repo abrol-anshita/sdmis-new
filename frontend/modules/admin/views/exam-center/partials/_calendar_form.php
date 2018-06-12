@@ -1,11 +1,25 @@
 <?php
+
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+
 $days = [
     'monday' => 'Monday',
-    'Tuesday' => 'Tuesday',
-    'Thrusday' => 'Thrusday'
+    'tuesday' => 'Tuesday',
+    'wednesday' => 'Wednesday',
+    'thursday' => 'Thursday',
+    'friday' => 'Friday',
+    'saturday' => 'Saturday',
+    'sunday' => 'Sunday'
 ];
+
+$monthPickerList = [];
+for ($i = 0; $i <= 4; ++$i) {
+    $time = strtotime(sprintf('+%d months', $i));
+    $value = date('Y-m', $time);
+    $label = date('F Y', $time);
+    $monthPickerList[$value] = $label;
+}
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -16,34 +30,49 @@ $form = ActiveForm::begin([
             ],
         ]);
 ?>
+
+<?php if (Yii::$app->user->hasAdminUser()): ?>
+    <?=
+            $form->field($model, 'exam_center_id', [
+                'template' => "{label}\n{input}\n{hint}\n{error}",
+            ])
+            ->dropDownList(
+                    common\models\ExamCenter::getExamCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Exam Center']
+            )->label('Start Exam Center');
+    ?>
+<?php else: ?> 
+    <?= Html::activeHiddenInput($model, 'exam_center_id') ?>
+<?php endif; ?>
 <div class="row">
     <div class="col-md-6 col-sm-12 col-xs-12">
         <?=
-        $form->field($model, 'start_date')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt start__date',
-            'placeholder' => 'Start Date'
-        ])->label('Start Date');
+                $form->field($model, 'start_month', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        $monthPickerList, ['class' => 'chzn-select', 'prompt' => 'Select Month']
+                )->label('Start Month');
         ?>
     </div>
     <div class="col-md-6 col-sm-12 col-xs-12">
         <?=
-        $form->field($model, 'end_date')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt end__date',
-            'placeholder' => 'End Date'
-        ])->label('End Date');
+                $form->field($model, 'end_month', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        $monthPickerList, ['class' => 'chzn-select', 'prompt' => 'Select Month']
+                )->label('End Month');
         ?>
     </div>
 </div>
 <div class="row">
-     <div class="col-md-12 col-sm-12 col-xs-12">
+    <div class="col-md-12 col-sm-12 col-xs-12 custom-multiSelect">
         <?=
                 $form->field($model, 'days', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                       $days, ['class' => 'chzn-select country', 'prompt' => 'Select Days']
+                        $days, ['class' => 'multiSelect', 'multiple' => 'multiple']
                 )->label('Days');
         ?>
     </div>

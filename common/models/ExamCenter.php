@@ -84,5 +84,26 @@ class ExamCenter extends BaseExamCenter
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['userId' => $userId], $params));
     }
+    
+     public static function getExamCenterDropdown($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'exam_center.id', 'exam_center.name'
+            ],
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => 'all',
+        ];
+        $examCenterModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if ($examCenterModel !== NULL) {
+            foreach ($examCenterModel as $examCenter) {
+                $list[$examCenter['id']] = $examCenter['name'];
+            }
+        }
+       
+        return $list;
+    }
 
 }

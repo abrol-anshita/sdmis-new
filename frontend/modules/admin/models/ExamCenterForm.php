@@ -99,7 +99,7 @@ class ExamCenterForm extends \yii\base\Model
 
             if ($this->id <= 0) {
 
-                $roleModel = \common\models\Role::getRole(\common\models\Role::Role_EXAMCENTER);
+                $roleModel = \common\models\Role::getRole(\common\models\Role::ROLE_EXAMCENTER);
 
                 $userModel = new \common\models\User;
                 $this->role_id = $roleModel['id'];

@@ -1,0 +1,87 @@
+<?php
+
+namespace components;
+
+use yii\helpers\ArrayHelper;
+/**
+ * Description of Calendar
+ *
+ * @author Pawan Kumar
+ */
+class Calendar
+{
+
+    public $startMonth;
+    public $startYear;
+
+    public function __construct()
+    {
+        
+    }
+
+    public function build($month, $year, $type = 'general', $subjects = [], $days =[])
+    {
+        $calendar = '<div class="is__calendar-view">';
+        $calendar .= '<div class="is__calendar-view--head">'.date('F', mktime(0,0,0,$month, 1, $year)).', '.$year.'</div>';
+        $calendar .= '<div class="is__calendar-view__scrollable">';
+        $calendar .= '<div class="is__calendar-view__list">';
+        $calendar .= '<div class="is__calendar-view__list--days">';
+
+        $headings = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        $calendar .= '<ul>';
+        foreach ($headings as $heading) {
+            $calendar .= "<li>" . $heading . "</li>";
+        }
+        $calendar .= "</ul></div>";
+
+        $running_day = date('w', mktime(0, 0, 0, $month, 1, $year));
+        $days_in_month = date('t', mktime(0, 0, 0, $month, 1, $year));
+        $days_in_this_week = 1;
+
+        $calendar .= '<div class="is__calendar-view__list--days-count"><ul>';
+
+        /* print "blank" days until the first of the current week */
+        for ($x = 0; $x < $running_day; $x++):
+            $calendar .= '<li class="disabled"><a style="height:70px;" href="javascript:;"></a></li>';
+            $days_in_this_week++;
+        endfor;
+
+        $day_counter = 0;
+        for ($list_day = 1; $list_day <= $days_in_month; $list_day++) {
+            
+            $date = date('Y-m-d', mktime(0, 0, 0, $month, $list_day, $year));
+            $weekday = date('l', strtotime($date));
+            //echo $weekday; die;
+            $cls = (!empty($days) && ArrayHelper::isIn(strtolower($weekday), $days)) ? "selected" : "";
+            $span = '';
+            if($type == 'examinerDashboard' && ArrayHelper::keyExists($date, $subjects)) { 
+                $span = '<span class="badge-area">'.$subjects[$date][0].'</span>';
+            }
+            $calendar .= '<li  class="allocation '.$cls.'" data-date="' . date('d-m-Y', mktime(0, 0, 0, $month, $list_day, $year)) . '">'
+                    . '<a style="height:70px;" href="javascript:;">' . $list_day . $span.'</a></li>';
+            
+            
+            if ($running_day == 6) {
+                $running_day = -1;
+                $days_in_this_week = 0;
+            }
+            $days_in_this_week++;
+            $running_day++;
+            $day_counter++;
+        }
+
+        /* finish the rest of the days in the week */
+        if ($days_in_this_week > 1 && $days_in_this_week < 8):
+            for ($x = 1; $x <= (8 - $days_in_this_week); $x++):
+                $calendar .= '<li class="disabled"><a style="height:70px;" href="javascript:;"></a></li>';
+            endfor;
+        endif;
+
+        $calendar .= '</ul></div>';
+        $calendar .= '</div>';
+        $calendar .= '</div>';
+        $calendar .= '</div>';
+        return $calendar;
+    }
+
+}

@@ -12,23 +12,91 @@ namespace frontend\modules\admin\models;
  * Description of CalenderForm
  *
  * @author Pawan Kumar
- */ 
+ */
 class CalenderForm extends \yii\base\Model
 {
-    public $start_date;
-    public $end_date;
+
+    public $exam_center_id;
+    public $start_month;
+    public $end_month;
     public $days;
-    
+
     /**
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['start_date', 'end_date'], 'required'],
-            [['start_date', 'end_date'], 'date'],
+            [['start_month', 'end_month', 'exam_center_id'], 'required'],
+            [['start_month', 'end_month'], 'string'],
             [['days'], 'safe']
         ];
+    }
+
+    public function beforeValidate()
+    {
+        if ($this->start_month > $this->end_month) {
+            $this->addError('start_month', 'Start month should be smaller or equal from end month.');
+            return false;
+        }
+        return parent::beforeValidate();
+    }
+
+    public function save()
+    {
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+
+            $model = \common\models\ExamCenter::findById($this->exam_center_id, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+            if ($model === NULL) {
+                throw new \components\exceptions\AppException("Sorry, You trying to access exam center doesn't exist or deleted.");
+            }
+
+            $monthList = \components\Helper::getMonths($this->start_month, $this->end_month, FALSE);
+
+            $dateRange = [];
+            if (!empty($this->days)) {
+                foreach ($this->days as $day) {
+                    foreach ($monthList as $month) {
+                        $this->getDay($day, $month, $dateRange);
+                    }
+                }
+            }
+
+            if (!empty($dateRange)) {
+                foreach ($dateRange as $date) {
+                    $params = [
+                        'date' => $date
+                    ];
+                    $examCalModel = \common\models\ExamCenterCalendar::findByExamCenterId($this->exam_center_id, $params);
+                    if($examCalModel == NULL) {
+                        $examCalModel = new \common\models\ExamCenterCalendar;
+                        $examCalModel->isNewRecord = TRUE;
+                        $examCalModel->exam_center_id = $this->exam_center_id;
+                        $examCalModel->date = $date;
+                        $examCalModel->save();
+                    }
+                }
+            }
+
+            $transaction->commit();
+            return TRUE;
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw $ex;
+        }
+    }
+
+    public function getDay($day, $month, &$list)
+    {
+        $date = new \DateTime($month);
+        $date->modify('first ' . ucfirst($day) . ' of this month');
+        $thisMonth = $date->format('m');
+        while ($date->format('m') === $thisMonth) {
+            array_push($list, $date->format('Y-m-d'));
+            $date->modify('next ' . ucfirst($day));
+        }
     }
 
 }

@@ -39,6 +39,8 @@
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/block-date/block-date.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/examcenter/examcenter.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/user/user.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/examcenter/calendar.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/examiner/examiner.js"></script>
 <?php endif; ?>
     
 <script type="text/javascript">

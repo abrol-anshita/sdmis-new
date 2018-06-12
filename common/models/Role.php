@@ -12,6 +12,7 @@ use common\models\base\Role as BaseRole;
  */
 class Role extends BaseRole
 {
+    const ROLE_ADMIN = 'Admin';
     const ROLE_EXAMCENTER = 'ExamCenter';
     const ROLE_SUPERADMIN = 'SuperAdmin';
     const ROLE_REGIONALCENTER = 'RegionalCenter';
@@ -79,6 +80,10 @@ class Role extends BaseRole
             $modelAQ->andWhere(self::tableName() . '.name =:name', [':name' => $params['name']]);
         }
         
+        if (isset($params['inRole'])) {
+            $modelAQ->andWhere(['IN', 'role.name', $params['inRole']]);
+        }
+        
         if (isset($params['superAdmin']) && $params['superAdmin'] == FALSE) { 
             $modelAQ->andWhere(self::tableName() . ".name !='superAdmin'");
         }
@@ -94,6 +99,11 @@ class Role extends BaseRole
     public static function getRole($name, $params =[])
     {
        return self::findByParams(\yii\helpers\ArrayHelper::merge(['name' => $name], $params)); 
+    }
+    
+    public static function findById($id, $params =[])
+    {
+       return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params)); 
     }
     public static function findByGuid($guid, $params =[])
     {
@@ -133,6 +143,16 @@ class Role extends BaseRole
     public static function getSuperAdminRole()
     {
         return self::findByParams(['name' => self::ROLE_SUPERADMIN]);
+    }
+    
+    public static function getExamCenterRole()
+    {
+        return self::findByParams(['name' => self::ROLE_EXAMCENTER]);
+    }
+    
+    public static function getAdminRole()
+    {
+        return self::findByParams(['inRole' => [self::ROLE_ADMIN, self::ROLE_SUPERADMIN], 'resultCount' => caching\ModelCache::RETURN_ALL]);
     }
 
 }

@@ -21,7 +21,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter">Advance Search <i class="icon fa fa-angle-down"></i></div>
                                         <div class="section-head__optionSets--addButton">
-                                            <a class="" href="<?= yii\helpers\Url::toRoute(['stream/save']) ?>"><i class="fa fa-plus"></i> New</a>
+                                            <a class="" href="<?= yii\helpers\Url::toRoute(['exam-center/create']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
                                     </div>
                                 </div>
@@ -78,8 +78,14 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                             [
                                                 'header' => 'Action',
                                                 'class' => 'yii\grid\ActionColumn',
-                                                'template' => '{update} {delete}',
+                                                'template' => '{calendar}{update} {delete}',
                                                 'buttons' => [
+                                                    'calendar' => function ($url, $model, $key) {
+                                                        return Html::a('<i class="fa fa-calendar"></i>', yii\helpers\Url::toRoute(['calendar/index', 'guid' => $model->guid]), [
+                                                                    'title' => Yii::t('yii', 'calendar'),
+                                                                    'class' => 'view'
+                                                        ]);
+                                                    },
                                                     'update' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['exam-center/edit', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),
