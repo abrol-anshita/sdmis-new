@@ -485,12 +485,12 @@ class RegistrationForm extends \yii\base\Model {
         $student->x_roll_number = $this->x_roll_number;
         $student->x_board = $this->x_board;
         $student->persuing_pilot_licence = $this->pursuing_pilot_licence;
-        if(empty($student->guid)){
-           $student->setPassword('qwe123'); //Yii::$app->security->generateRandomString(6)
+        if (empty($student->guid)) {
+            $student->setPassword('qwe123'); //Yii::$app->security->generateRandomString(6)
         }
         $student->save();
-        if(Yii::$app->student->isGuest){
-            return Yii::$app->student->login($student, 3600*60*60);
+        if (Yii::$app->student->isGuest) {
+            return Yii::$app->student->login($student, 3600 * 60 * 60);
         }
         return true;
     }
@@ -555,50 +555,81 @@ class RegistrationForm extends \yii\base\Model {
         $previousSubjects = \common\models\StudentPreviousSubject::findByStudentId($student['id'], $params);
         if (!empty($previousSubjects)) {
             foreach ($previousSubjects as $key => $value) {
-                $key = $key +1;
-                if($key == 1){
+                $key = $key + 1;
+                if ($key == 1) {
                     $this->previous_subject1 = $value['subject_code'];
                     $this->previous_toc1 = $value['is_transfer_of_credit'];
                     $this->previous_theory1 = $value['transfer_of_credit_thory_mark'];
                     $this->previous_practical1 = $value['transfer_of_credit_practical_mark'];
                 }
-                if($key == 2){
+                if ($key == 2) {
                     $this->previous_subject2 = $value['subject_code'];
                     $this->previous_toc2 = $value['is_transfer_of_credit'];
                     $this->previous_theory2 = $value['transfer_of_credit_thory_mark'];
                     $this->previous_practical2 = $value['transfer_of_credit_practical_mark'];
                 }
-                if($key == 3){
+                if ($key == 3) {
                     $this->previous_subject3 = $value['subject_code'];
                     $this->previous_toc3 = $value['is_transfer_of_credit'];
                     $this->previous_theory3 = $value['transfer_of_credit_thory_mark'];
                     $this->previous_practical3 = $value['transfer_of_credit_practical_mark'];
                 }
-                if($key == 4){
+                if ($key == 4) {
                     $this->previous_subject4 = $value['subject_code'];
                     $this->previous_toc4 = $value['is_transfer_of_credit'];
                     $this->previous_theory4 = $value['transfer_of_credit_thory_mark'];
                     $this->previous_practical4 = $value['transfer_of_credit_practical_mark'];
                 }
-                if($key == 5){
+                if ($key == 5) {
                     $this->previous_subject5 = $value['subject_code'];
                     $this->previous_toc5 = $value['is_transfer_of_credit'];
                     $this->previous_theory5 = $value['transfer_of_credit_thory_mark'];
                     $this->previous_practical5 = $value['transfer_of_credit_practical_mark'];
                 }
-                if($key == 6){
+                if ($key == 6) {
                     $this->previous_subject6 = $value['subject_code'];
                     $this->previous_toc6 = $value['is_transfer_of_credit'];
                     $this->previous_theory6 = $value['transfer_of_credit_thory_mark'];
                     $this->previous_practica16 = $value['transfer_of_credit_practical_mark'];
                 }
-                if($key == 7){
+                if ($key == 7) {
                     $this->previous_subject7 = $value['subject_code'];
                     $this->previous_toc7 = $value['is_transfer_of_credit'];
                     $this->previous_theory7 = $value['transfer_of_credit_thory_mark'];
                     $this->previous_practical7 = $value['transfer_of_credit_practical_mark'];
                 }
             }
+        }
+
+        $postParams = [
+            'resultCount' => 'all',
+                //'selectCols' => 'subject_code',
+                //'courseGroupId' => \common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_AA,
+        ];
+        $data = [];
+        $studentSubjects = \common\models\StudentSubject::findByStudentId($student['id'], $postParams);
+
+        if (!empty($studentSubjects)) {
+            foreach ($studentSubjects as $key => $value) {
+                if ($value['course_group_id'] == \common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_AA) {
+                    $data['sCourseAA'][] = $value['subject_code'];
+                }
+                if ($value['course_group_id'] == \common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_AB) {
+                    $data['sCourseAB'][] = $value['subject_code'];
+                }
+                if ($value['course_group_id'] == \common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_B) {
+                    $data['sCourseB'][] = $value['subject_code'];
+                }
+            }
+        }
+        if (!empty($data['sCourseAA'])) {
+            $this->previous_group_aa = $data['sCourseAA'];
+        }
+        if (!empty($data['sCourseAB'])) {
+            $this->previous_group_ab = $data['sCourseAB'][0];
+        }
+        if (!empty($data['sCourseB'])) {
+            $this->previous_group_b = $data['sCourseB'];
         }
     }
 
@@ -741,50 +772,64 @@ class RegistrationForm extends \yii\base\Model {
                 $previousSubject7->transfer_of_credit_practical_mark = $this->previous_practical7;
                 $previousSubject7->save();
             }
+            $params = [
+                'resultCount' => 'all',
+                'resultFormat' => 'object',
+                'courseGroupId' => \common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_AA,
+            ];
+            $studentSubject = \common\models\StudentSubject::findByStudentId($student->id, $params);
+            if (!empty($studentSubject)) {
+                foreach ($studentSubject as $key => $val) {
+                    $val->delete();
+                }
+            }
             if (!empty($this->previous_group_aa)) {
                 foreach ($this->previous_group_aa as $value) {
-                    $params = [
-                        'subjectCode' => $value,
-                        'resultFormat' => 'object'
-                    ];
-                    $studentSubject1 = \common\models\StudentSubject::findByStudentId($student->id, $params);
-                    if (empty($studentSubject1)) {
-                        $studentSubject1 = new \common\models\StudentSubject;
-                    }
+                    $studentSubject1 = new \common\models\StudentSubject;
                     $studentSubject1->student_id = $student->id;
                     $studentSubject1->subject_code = $value;
-                    $studentSubject1->course_group_id = \common\models\CourseGroupSubject::getCode($value);
+                    $studentSubject1->course_group_id = \common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_AA;
                     $studentSubject1->save();
                 }
             }
-            if (!empty($this->previous_group_ab)) {
-                $params = [
-                    'subjectCode' => $this->previous_group_ab,
-                    'resultFormat' => 'object'
-                ];
-                $studentSubject2 = \common\models\StudentSubject::findByStudentId($student->id, $params);
-                if (empty($studentSubject2)) {
-                    $studentSubject2 = new \common\models\StudentSubject;
+
+            $params = [
+                'resultCount' => 'all',
+                'resultFormat' => 'object',
+                'courseGroupId' => \common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_AB,
+            ];
+            $studentSubject = \common\models\StudentSubject::findByStudentId($student->id, $params);
+            if (!empty($studentSubject)) {
+                if (!empty($studentSubject)) {
+                    foreach ($studentSubject as $key => $val) {
+                        $val->delete();
+                    }
                 }
+            }
+            if (!empty($this->previous_group_ab)) {
+                $studentSubject2 = new \common\models\StudentSubject;
                 $studentSubject2->student_id = $student->id;
                 $studentSubject2->subject_code = $this->previous_group_ab;
-                $studentSubject2->course_group_id = \common\models\CourseGroupSubject::getCode($this->previous_group_ab);
+                $studentSubject2->course_group_id = \common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_AB;
                 $studentSubject2->save();
             }
-
+            $params = [
+                'resultCount' => 'all',
+                'resultFormat' => 'object',
+                'courseGroupId' => \common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_B,
+            ];
+            $studentSubject = \common\models\StudentSubject::findByStudentId($student->id, $params);
+            if (!empty($studentSubject)) {
+                foreach ($studentSubject as $key => $val) {
+                    $val->delete();
+                }
+            }
             if (!empty($this->previous_group_b)) {
                 foreach ($this->previous_group_b as $value) {
-                    $params = [
-                        'subjectCode' => $value,
-                        'resultFormat' => 'object'
-                    ];
-                    $studentSubject3 = \common\models\StudentSubject::findByStudentId($student->id, $params);
-                    if (empty($studentSubject3)) {
-                        $studentSubject3 = new \common\models\StudentSubject;
-                    }
+                    $studentSubject3 = new \common\models\StudentSubject;
                     $studentSubject3->student_id = $student->id;
                     $studentSubject3->subject_code = $value;
-                    $studentSubject3->course_group_id = \common\models\CourseGroupSubject::getCode($value);
+                    $studentSubject3->course_group_id = \common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_B;
                     $studentSubject3->save();
                 }
             }
@@ -807,6 +852,11 @@ class RegistrationForm extends \yii\base\Model {
             $year--;
         } while ($year != 1979);
         return $data;
+    }
+    
+    public function validateSubject()
+    {
+        return true;
     }
 
 }

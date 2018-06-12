@@ -12,6 +12,12 @@ use common\models\base\CourseGroupSubject as BaseCourseGroupSubject;
  */
 class CourseGroupSubject extends BaseCourseGroupSubject
 {
+    const SECONDARY_COURSE_GROUP_AA = 17;
+    const SECONDARY_COURSE_GROUP_AB = 18;
+    const SECONDARY_COURSE_GROUP_B = 100000;
+    const SENIOR_SECONDARY_CG_AA = 20;
+    const SENIOR_SECONDARY_CG_AB = 21;
+
     /**
      * @inheritdoc
      */

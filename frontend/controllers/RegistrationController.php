@@ -141,7 +141,7 @@ class RegistrationController extends AppController {
         $model->scenario = RegistrationForm::SCENARIO_FOURTH_STEP;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
-            if ($model->validate()) {
+            if ($model->validate() && $model->validateSubject()) {
                 $model->postSubjectDetail();
                 Yii::$app->session->set('filled_subject', 1);
                 return $this->redirect(['exam-center']);

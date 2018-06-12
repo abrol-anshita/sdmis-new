@@ -481,6 +481,15 @@ RegistrationController.CreateUpdate = (function ($) {
             });
         });
         $('#registrationform-previous_passing_year').trigger('change');
+        Array.prototype.contains = function (obj) {
+            var i = this.length;
+            while (i--) {
+                if (this[i] == obj) {
+                    return true;
+                }
+            }
+            return false;
+        }
         $('.prev__subject').on('change', function () {
             var subjectCode = $(this).val();
             if (!subjectCode) {
@@ -495,6 +504,30 @@ RegistrationController.CreateUpdate = (function ($) {
                     return false;
                 }
             });
+
+            $('.main__subject').each(function () {
+                var arr = $(this).val();
+                if (arr) {
+                    if (typeof arr !== 'undefined' && arr.length > 0 && arr.contains(subjectCode) && $('#registrationform-previous_toc' + id.match(/\d+/)).val() == 1) {
+                        alert('You have already selected this under main subject');
+                        $('#' + id).val('');
+                        $('#' + id).trigger("chosen:updated");
+                    }
+                }
+
+            });
+            
+            $('.main__subject_single').each(function () {
+                var arr = $(this).val();
+                if (arr) {
+                    if (subjectCode == arr && $('#registrationform-previous_toc' + id.match(/\d+/)).val() == 1) {
+                        alert('You have already selected this under main subject');
+                        $('#' + id).val('');
+                        $('#' + id).trigger("chosen:updated");
+                    }
+                }
+
+            });
         });
 
         $('.main__subject').on('change', function () {
@@ -503,16 +536,68 @@ RegistrationController.CreateUpdate = (function ($) {
                 return;
             }
             var id = $(this).attr('id');
+            var exist = false;
             $('.prev__subject').each(function (index) {
                 index = index + 1;
-                if ($(this).val() == subjectCode && $('#registrationform-previous_toc' + index).val() == 1) {
-                    alert('You have already selected this subject under TOC');
+                var count = subjectCode.length;
+                for (var i = 0; i < count; i++)
+                {
+                    if (subjectCode[i] === $(this).val() && $('#registrationform-previous_toc' + index).val() == 1) {
+                        exist = true;
+                        subjectCode.splice(i, 1);
+                        alert('You have already selected this subject in TOC');
+                        $('#' + id).val(subjectCode);
+                        $('#' + id).trigger("chosen:updated");
+                        break;
+                    }
+                }
+                if (exist) {
+                    return false;
+                }
+            });
+//            var existMain = false;
+//            $('.main__subject').each(function () {
+//                if (id != $(this).attr('id')) {
+//                    var count = subjectCode.length;
+//                    for (var i = 0; i < count; i++)
+//                    {
+//                        if ($(this).val() && $.inArray(subjectCode[i], $(this).val())) {
+//                            existMain = true;
+//                            subjectCode.splice(i, 1);
+//                            alert('You have already selected this subject');
+//                            $('#' + id).val(subjectCode);
+//                            $('#' + id).trigger("chosen:updated");
+//                            break;
+//                        }
+//                    }
+//                    if (existMain) {
+//                        return false;
+//                    }
+//                }
+//            });
+        });
+
+        $('.main__subject_single').on('change', function () {
+            var subjectCode = $(this).val();
+            if (!subjectCode) {
+                return;
+            }
+            var id = $(this).attr('id');
+            var exist = false;
+            $('.prev__subject').each(function (index) {
+                index = index + 1;
+                if (subjectCode === $(this).val() && $('#registrationform-previous_toc' + index).val() == 1) {
+                    exist = true;
+                    alert('You have already selected this subject in TOC');
                     $('#' + id).val('');
                     $('#' + id).trigger("chosen:updated");
+                }
+                if (exist) {
                     return false;
                 }
             });
         });
+        $(".s__subject_aa").chosen({max_selected_options: 2});
 
 //        $('.multi__subject').on('change', function () {
 //            var elem = $(this);
