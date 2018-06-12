@@ -653,19 +653,21 @@ RegistrationController.CreateUpdate = (function ($) {
                 index += 1;
                 if ($(this).val() == 1) {
                     if (!$('#registrationform-previous_subject' + index).val()) {
-                        alert('Please fill the TOC subject');
+                        alert('Please fill the TOC subject name');
                         return false;
                     }
                 }
             });
-            $('.multi__subject').each(function () {
+            $('.main__subject').each(function () {
                 if ($(this).val()) {
                     subjectCount += $(this).val().length;
                 }
             });
-            if ($('#registrationform-previous_group_ab').val()) {
-                subjectCount += 1;
-            }
+            $('.main__subject_single').each(function () {
+                if ($(this).val()) {
+                    subjectCount += 1;
+                }
+            });
             if (subjectCount + tocCount > 7) {
                 alert('You can apply in maximum of 7 subjects including TOC subjects');
                 return false;
