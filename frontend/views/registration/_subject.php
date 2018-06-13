@@ -87,7 +87,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'previous_subject1', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label']])
-                                                    ->dropDownList(\common\models\Subject::getSubjectDropdown($StudentDetail['course_code']), ['class' => 'prev__subject chzn-search chznSearchSingle', 'prompt' => 'Select Subject'])
+                                                    ->dropDownList(\common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code), ['class' => 'prev__subject chzn-search chznSearchSingle', 'prompt' => 'Select Subject'])
                                                     ->label('<span class="is__form__label--title">Select Subject 1</span>');
                                             ?>
                                         </div>
@@ -132,7 +132,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'previous_subject2', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label']])
-                                                    ->dropDownList(\common\models\Subject::getSubjectDropdown($StudentDetail['course_code']), ['class' => 'prev__subject chzn-search chznSearchSingle', 'prompt' => 'Select Subject'])
+                                                    ->dropDownList(\common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code), ['class' => 'prev__subject chzn-search chznSearchSingle', 'prompt' => 'Select Subject'])
                                                     ->label('<span class="is__form__label--title">Select Subject 2</span>');
                                             ?>
                                         </div>
@@ -177,7 +177,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'previous_subject3', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label']])
-                                                    ->dropDownList(\common\models\Subject::getSubjectDropdown($StudentDetail['course_code']), ['class' => 'prev__subject chzn-search chznSearchSingle', 'prompt' => 'Select Subject'])
+                                                    ->dropDownList(\common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code), ['class' => 'prev__subject chzn-search chznSearchSingle', 'prompt' => 'Select Subject'])
                                                     ->label('<span class="is__form__label--title">Select Subject 3</span>');
                                             ?>
                                         </div>
@@ -222,7 +222,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'previous_subject4', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label']])
-                                                    ->dropDownList(\common\models\Subject::getSubjectDropdown($StudentDetail['course_code']), ['class' => 'prev__subject chzn-search chznSearchSingle', 'prompt' => 'Select Subject'])
+                                                    ->dropDownList(\common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code), ['class' => 'prev__subject chzn-search chznSearchSingle', 'prompt' => 'Select Subject'])
                                                     ->label('<span class="is__form__label--title">Select Subject 4</span>');
                                             ?>
                                         </div>
@@ -267,7 +267,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'previous_subject5', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label']])
-                                                    ->dropDownList(\common\models\Subject::getSubjectDropdown($StudentDetail['course_code']), ['class' => 'prev__subject chzn-search chznSearchSingle', 'prompt' => 'Select Subject'])
+                                                    ->dropDownList(\common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code), ['class' => 'prev__subject chzn-search chznSearchSingle', 'prompt' => 'Select Subject'])
                                                     ->label('<span class="is__form__label--title">Select Subject 5</span>');
                                             ?>
                                         </div>
@@ -312,7 +312,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'previous_subject6', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label']])
-                                                    ->dropDownList(\common\models\Subject::getSubjectDropdown($StudentDetail['course_code']), ['class' => 'prev__subject chzn-search chznSearchSingle', 'prompt' => 'Select Subject'])
+                                                    ->dropDownList(\common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code), ['class' => 'prev__subject chzn-search chznSearchSingle', 'prompt' => 'Select Subject'])
                                                     ->label('<span class="is__form__label--title">Select Subject 6</span>');
                                             ?>
                                         </div>
@@ -357,7 +357,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'previous_subject7', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label ']])
-                                                    ->dropDownList(\common\models\Subject::getSubjectDropdown($StudentDetail['course_code']), ['class' => 'prev__subject chzn-search chznSearchSingle', 'prompt' => 'Select Subject'])
+                                                    ->dropDownList(\common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code), ['class' => 'prev__subject chzn-search chznSearchSingle', 'prompt' => 'Select Subject'])
                                                     ->label('<span class="is__form__label--title">Select Subject 7</span>');
                                             ?>
                                         </div>
@@ -457,7 +457,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'previous_group_b', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label ']])
-                                                    ->dropDownList([], ['class' => 'main__subject chzn-search prev_subject_b', 'multiple' => 'multiple'])
+                                                    ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown(\common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_B), ['class' => 'main__subject chzn-search prev_subject_b', 'multiple' => 'multiple'])
                                                     ->label('<span class="is__form__label--title">Group B - Maximum Subjects 5</span>');
                                             ?>
                                         </div>
@@ -489,7 +489,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'ss_group_b', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label ']])
-                                                    ->dropDownList([311 => 'Mathematics', 321 => 'Home Science*'], ['class' => 'main__subject s__subject_b chzn-search', 'multiple' => 'multiple'])
+                                                    ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown(\common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_B), ['class' => 'main__subject s__subject_b chzn-search', 'multiple' => 'multiple'])
                                                     ->label('<span class="is__form__label--title">Course Group B Maximum Subject 4</span>');
                                             ?>
                                         </div>
@@ -498,7 +498,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'ss_group_c', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label ']])
-                                                    ->dropDownList([312 => 'Physics' , 315 => 'History'], ['class' => 'main__subject_single chznSearchSingle chzn-search', 'prompt' => 'Select Subject'])
+                                                    ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown(\common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_C), ['class' => 'main__subject_single chznSearchSingle chzn-search', 'prompt' => 'Select Subject'])
                                                     ->label('<span class="is__form__label--title">Course Group C Maximum Subject 1</span>');
                                             ?>
                                         </div>
@@ -507,7 +507,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'ss_group_d', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label ']])
-                                                    ->dropDownList([], ['class' => 'main__subject_single chznSearchSingle chzn-search', 'prompt' => 'Select Subject'])
+                                                    ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown(\common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_D), ['class' => 'main__subject_single chznSearchSingle chzn-search', 'prompt' => 'Select Subject'])
                                                     ->label('<span class="is__form__label--title">Course Group D Maximum Subject 1</span>');
                                             ?>
                                         </div>
@@ -516,7 +516,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'ss_group_e', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label ']])
-                                                    ->dropDownList([], ['class' => 'main__subject_single chznSearchSingle chzn-search', 'prompt' => 'Select Subject'])
+                                                    ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown(\common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_E), ['class' => 'main__subject_single chznSearchSingle chzn-search', 'prompt' => 'Select Subject'])
                                                     ->label('<span class="is__form__label--title">Course Group E Maximum Subject 1</span>');
                                             ?>
                                         </div>
@@ -525,7 +525,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'ss_group_f', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label ']])
-                                                    ->dropDownList([], ['class' => 'main__subject_single chznSearchSingle chzn-search', 'prompt' => 'Select Subject'])
+                                                    ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown(\common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_F), ['class' => 'main__subject_single chznSearchSingle chzn-search', 'prompt' => 'Select Subject'])
                                                     ->label('<span class="is__form__label--title">Course Group F Maximum Subject 1</span>');
                                             ?>
                                         </div>

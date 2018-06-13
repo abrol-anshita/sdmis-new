@@ -591,7 +591,7 @@ class RegistrationForm extends \yii\base\Model {
                     $this->previous_subject6 = $value['subject_code'];
                     $this->previous_toc6 = $value['is_transfer_of_credit'];
                     $this->previous_theory6 = $value['transfer_of_credit_thory_mark'];
-                    $this->previous_practica16 = $value['transfer_of_credit_practical_mark'];
+                    $this->previous_practical6 = $value['transfer_of_credit_practical_mark'];
                 }
                 if ($key == 7) {
                     $this->previous_subject7 = $value['subject_code'];
@@ -1092,6 +1092,100 @@ class RegistrationForm extends \yii\base\Model {
     }
 
     public function validateSubject() {
+        
+        $board = \common\models\Board::findByCode($this->previous_board);
+        $eligibleForToc = false;
+        $tocCount = 0;
+        $mainSubjectCount = 0; 
+        if(empty($board)){
+            throw new \components\exceptions\AppException('Board can\'t be empty');
+        }
+        $diff = date('Y') - $this->previous_passing_year;
+        if($diff == 0){
+            $eligibleForToc = true;
+        }elseif ($diff < $board['toc_min_year_limit']) {
+            $eligibleForToc = true;
+        }elseif ($diff >= $board['toc_min_year_limit'] && $diff < $board['toc_max_year_limit']) {
+            $eligibleForToc = true;
+        }else{
+            $eligibleForToc = false;
+        }
+        if(!$eligibleForToc){
+            if(!empty($this->previous_toc1) || !empty($this->previous_toc2) || !empty($this->previous_toc3) || !empty($this->previous_toc4) || !empty($this->previous_toc5) || !empty($this->previous_toc6) || !empty($this->previous_toc7)){
+                throw new \components\exceptions\AppException('You are not eligible for TOC');
+            }
+        }
+        
+        if(!empty($this->previous_toc1)){
+            $tocCount += 1;
+        }
+        if(!empty($this->previous_toc2)){
+            $tocCount += 1;
+        }
+        if(!empty($this->previous_toc3)){
+            $tocCount += 1;
+        }
+        if(!empty($this->previous_toc4)){
+            $tocCount += 1;
+        }
+        if(!empty($this->previous_toc5)){
+            $tocCount += 1;
+        }
+        if(!empty($this->previous_toc6)){
+            $tocCount += 1;
+        }
+        if(!empty($this->previous_toc7)){
+            $tocCount += 1;
+        }
+        
+        if(Yii::$app->student->identity->course_code === \common\models\Course::SECONDARY){
+            if(!empty($this->previous_group_aa)){
+                $mainSubjectCount += count($this->previous_group_aa);
+            }
+            if(!empty($this->previous_group_ab)){
+                $mainSubjectCount += 1;
+            }
+            if(!empty($this->previous_group_b)){
+                $mainSubjectCount += count($this->previous_group_b);
+            }
+        }
+        
+        if(Yii::$app->student->identity->course_code === \common\models\Course::SENIOR_SECONDARY){
+            if(!empty($this->ss_group_aa)){
+                $mainSubjectCount += count($this->ss_group_aa);
+            }
+            if(!empty($this->ss_group_ab)){
+                $mainSubjectCount += 1;
+            }
+            if(!empty($this->ss_group_b)){
+                $mainSubjectCount += count($this->ss_group_b);
+            }
+            if(!empty($this->ss_group_c)){
+                $mainSubjectCount += 1;
+            }
+            if(!empty($this->ss_group_d)){
+                $mainSubjectCount += 1;
+            }
+            if(!empty($this->ss_group_e)){
+                $mainSubjectCount += 1;
+            }
+            if(!empty($this->ss_group_f)){
+                $mainSubjectCount += 1;
+            }
+        }
+        if($tocCount + $mainSubjectCount > 7){
+            throw new \components\exceptions\AppException('You can\'t  apply more than 7 subjects including TOC subjects');
+        }
+        
+        if($mainSubjectCount == 0){
+            throw new \components\exceptions\AppException('You have to apply in atleast one subject');
+        }
+        
+        if(Yii::$app->student->identity->persuing_pilot_licence){
+            if(empty($this->ss_pilot)){
+                throw new \components\exceptions\AppException('You have to apply in atleast one pilot subject');
+            }
+        }
         return true;
     }
 

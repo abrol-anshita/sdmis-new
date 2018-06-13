@@ -137,7 +137,6 @@ class RegistrationController extends AppController {
         if (!empty($StudentGuid)) {
             $model->loadSubjectDetail($StudentGuid);
         }
-        $StudentDetail = RegistrationForm::getStudentDetail($StudentGuid);
         $model->scenario = RegistrationForm::SCENARIO_FOURTH_STEP;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
@@ -148,7 +147,7 @@ class RegistrationController extends AppController {
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        return $this->render('_subject', ['model' => $model, 'StudentDetail' => $StudentDetail]);
+        return $this->render('_subject', ['model' => $model]);
     }
 
     public function actionExamCenter() {
