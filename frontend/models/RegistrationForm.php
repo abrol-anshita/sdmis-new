@@ -1095,8 +1095,8 @@ class RegistrationForm extends \yii\base\Model {
         
         $board = \common\models\Board::findByCode($this->previous_board);
         $eligibleForToc = false;
-        $tocCount = 0;
-        $mainSubjectCount = 0; 
+        $tocCount = [];
+        $mainSubjectCount = []; 
         if(empty($board)){
             throw new \components\exceptions\AppException('Board can\'t be empty');
         }
@@ -1117,67 +1117,78 @@ class RegistrationForm extends \yii\base\Model {
         }
         
         if(!empty($this->previous_toc1)){
-            $tocCount += 1;
+            $tocCount[] = $this->previous_subject1;
         }
         if(!empty($this->previous_toc2)){
-            $tocCount += 1;
+            $tocCount[] = $this->previous_subject2;
         }
         if(!empty($this->previous_toc3)){
-            $tocCount += 1;
+            $tocCount[] = $this->previous_subject3;
         }
         if(!empty($this->previous_toc4)){
-            $tocCount += 1;
+            $tocCount[] = $this->previous_subject4;
         }
         if(!empty($this->previous_toc5)){
-            $tocCount += 1;
+            $tocCount[] = $this->previous_subject5;
         }
         if(!empty($this->previous_toc6)){
-            $tocCount += 1;
+            $tocCount[] = $this->previous_subject6;
         }
         if(!empty($this->previous_toc7)){
-            $tocCount += 1;
+            $tocCount[] = $this->previous_subject7;
         }
         
         if(Yii::$app->student->identity->course_code === \common\models\Course::SECONDARY){
             if(!empty($this->previous_group_aa)){
-                $mainSubjectCount += count($this->previous_group_aa);
+                foreach ($this->previous_group_aa as $key => $value) {
+                    $mainSubjectCount[] = $value;
+                }
             }
             if(!empty($this->previous_group_ab)){
-                $mainSubjectCount += 1;
+                $mainSubjectCount[] = $this->previous_group_ab;
             }
             if(!empty($this->previous_group_b)){
-                $mainSubjectCount += count($this->previous_group_b);
+                foreach ($this->previous_group_b as $key => $value) {
+                    $mainSubjectCount[] = $value;
+                }
             }
         }
         
         if(Yii::$app->student->identity->course_code === \common\models\Course::SENIOR_SECONDARY){
             if(!empty($this->ss_group_aa)){
-                $mainSubjectCount += count($this->ss_group_aa);
+                foreach ($this->ss_group_aa as $key => $value) {
+                    $mainSubjectCount[] = $value;
+                }
             }
             if(!empty($this->ss_group_ab)){
-                $mainSubjectCount += 1;
+                $mainSubjectCount[] = $this->ss_group_ab;
             }
             if(!empty($this->ss_group_b)){
-                $mainSubjectCount += count($this->ss_group_b);
+                foreach ($this->ss_group_b as $key => $value) {
+                    $mainSubjectCount[] = $value;
+                }
             }
             if(!empty($this->ss_group_c)){
-                $mainSubjectCount += 1;
+                $mainSubjectCount[] = $this->ss_group_c;
             }
             if(!empty($this->ss_group_d)){
-                $mainSubjectCount += 1;
+                $mainSubjectCount[] = $this->ss_group_d;
             }
             if(!empty($this->ss_group_e)){
-                $mainSubjectCount += 1;
+                $mainSubjectCount[] = $this->ss_group_e;
             }
             if(!empty($this->ss_group_f)){
-                $mainSubjectCount += 1;
+                $mainSubjectCount[] = $this->ss_group_f;
             }
         }
-        if($tocCount + $mainSubjectCount > 7){
+        if(!empty(array_intersect($mainSubjectCount, $tocCount))){
+            throw new \components\exceptions\AppException('TOC subjects and main subjects can\'t be the same. Please choose different subjects for TOC');
+        }
+        if(count($tocCount) + count($mainSubjectCount) > 7){
             throw new \components\exceptions\AppException('You can\'t  apply more than 7 subjects including TOC subjects');
         }
         
-        if($mainSubjectCount == 0){
+        if(count($mainSubjectCount) == 0){
             throw new \components\exceptions\AppException('You have to apply in atleast one subject');
         }
         
