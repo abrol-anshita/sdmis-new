@@ -516,7 +516,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 }
 
             });
-            
+
             $('.main__subject_single').each(function () {
                 var arr = $(this).val();
                 if (arr) {
@@ -597,7 +597,46 @@ RegistrationController.CreateUpdate = (function ($) {
                 }
             });
         });
-        $(".s__subject_aa").chosen({max_selected_options: 2});
+        var pilot = $('#previous__subject').data('pilot');
+        if (pilot) {
+            $('.prev__subject').each(function (index) {
+                index = index + 1;
+                $(this).val('');
+                $('#' + $(this).attr('id')).trigger("chosen:updated");
+
+                $('#registrationform-previous_toc' + index).val('');
+                $('#registrationform-previous_toc' + index).trigger("chosen:updated");
+
+                $('#registrationform-previous_other_subject' + index).val('');
+                $('#registrationform-previous_theory' + index).val('');
+                $('#registrationform-previous_practical' + index).val('');
+            });
+            $('#previous__subject').addClass('hide');
+            $('#pilot').addClass('show');
+        } else {
+            $('#previous__subject').addClass('show');
+            $('#pilot').addClass('hide');
+        }
+        $(".s__subject_aa").chosen({
+            max_selected_options: 2,
+            width: '100%'
+        });
+        $(".s__subject_b").chosen({
+            max_selected_options: 4,
+            width: '100%'
+        });
+        $(".s__subject_pilot").chosen({
+            max_selected_options: 2,
+            width: '100%'
+        });
+        $(".prev_subject_aa").chosen({
+            max_selected_options: 2,
+            width: '100%'
+        });
+        $(".prev_subject_b").chosen({
+            max_selected_options: 5,
+            width: '100%'
+        });
 
 //        $('.multi__subject').on('change', function () {
 //            var elem = $(this);
@@ -649,15 +688,24 @@ RegistrationController.CreateUpdate = (function ($) {
                 alert('You are eligible for ' + board.toc_subjects_limit + ' Transfer of credit');
                 return false;
             }
+            var existName = false;
             $('.prev_toc').each(function (index) {
                 index += 1;
+
                 if ($(this).val() == 1) {
                     if (!$('#registrationform-previous_subject' + index).val()) {
+                        existName = true;
                         alert('Please fill the TOC subject name');
                         return false;
                     }
                 }
+                if (existName) {
+                    return false;
+                }
             });
+            if (existName) {
+                return false;
+            }
             $('.main__subject').each(function () {
                 if ($(this).val()) {
                     subjectCount += $(this).val().length;
@@ -674,6 +722,10 @@ RegistrationController.CreateUpdate = (function ($) {
             }
             if (subjectCount === 0) {
                 alert('You have to apply in atleast one subject');
+                return false;
+            }
+            if (pilot && !$('#registrationform-ss_pilot').val()) {
+                alert('Please Select one pilot subject');
                 return false;
             }
         });

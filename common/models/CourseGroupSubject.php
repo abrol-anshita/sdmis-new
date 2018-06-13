@@ -14,9 +14,14 @@ class CourseGroupSubject extends BaseCourseGroupSubject
 {
     const SECONDARY_COURSE_GROUP_AA = 17;
     const SECONDARY_COURSE_GROUP_AB = 18;
-    const SECONDARY_COURSE_GROUP_B = 100000;
+    const SECONDARY_COURSE_GROUP_B = 1000;
     const SENIOR_SECONDARY_CG_AA = 20;
     const SENIOR_SECONDARY_CG_AB = 21;
+    const SENIOR_SECONDARY_CG_B = 2000;
+    const SENIOR_SECONDARY_CG_C = 2001;
+    const SENIOR_SECONDARY_CG_D = 2002;
+    const SENIOR_SECONDARY_CG_E = 2003;
+    const SENIOR_SECONDARY_CG_F = 2004;
 
     /**
      * @inheritdoc
