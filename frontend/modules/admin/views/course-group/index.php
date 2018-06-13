@@ -52,11 +52,15 @@ $this->title = 'Course Group Manager';
                                         'attribute' => 'parent_id',
                                         'label' => 'Parent Course Group ',
                                         'value' => function ($data) {
-                                            return (isset($data->parent->name)) ? $data->parent->name : '';
+                                            return (isset($data->parent->name)) ? $data->course->name.' - '. $data->parent->name : '';
                                         }
                                     ],
                                     [
                                         'attribute' => 'name',
+                                        'label' => 'Name',
+                                        'value' => function ($data) {
+                                            return $data->course->name.' - '. $data->name;
+                                        }
                                     ],
                                     
                                     

@@ -41,10 +41,19 @@ class CourseGroup extends BaseCourseGroup {
 
     public function afterSave($insert, $changedAttributes) {
         if (!empty($this->subject_code)) {
+            $prevSubjects = \common\models\CourseGroupSubject::findByCourseGroupId($this->id, [
+                        'resultCount' => 'all',
+                        'resultFormat' => 'object'
+            ]);
+            if (!empty($prevSubjects)) {
+                foreach ($prevSubjects as $key => $val) {
+                    $val->delete();
+                }
+            }
             foreach ($this->subject_code as $value) {
                 $courseGroupSubject = new \common\models\CourseGroupSubject;
                 $courseGroupSubject->course_group_id = $this->id;
-                $courseGroupSubject->subject_code = (int)$value;
+                $courseGroupSubject->subject_code = (int) $value;
                 $courseGroupSubject->save();
             }
         }
@@ -81,15 +90,16 @@ class CourseGroup extends BaseCourseGroup {
     }
 
     public static function getParentCourseListDropdown() {
-        $parentList = self::findByParams([
-                    'isDeleted' => caching\ModelCache::IS_DELETED_NO,
-                    'status' => caching\ModelCache::IS_ACTIVE_YES,
-                    'resultCount' => caching\ModelCache::RETURN_ALL
-        ]);
-
+        $parentList = self::find()
+                ->select('course_group.*, course.name as courseName')
+                ->leftJoin('course', 'course.code = course_group.course_code')
+                ->where(['course_group.is_deleted' => caching\ModelCache::IS_DELETED_NO, 'course_group.is_active' => caching\ModelCache::IS_ACTIVE_YES])
+                ->orderBy(['course.name' => SORT_ASC])
+                ->asArray()
+                ->all();
         $courseGroup = [];
         foreach ($parentList as $list) {
-            $courseGroup[$list['id']] = $list['name'];
+            $courseGroup[$list['id']] = $list["courseName"] . '-' . $list['name'];
         }
 
         return $courseGroup;

@@ -136,10 +136,11 @@ class RegistrationForm extends \yii\base\Model {
     public $ss_group_f;
     public $ss_pilot;
     // Fifth Step
+    public $exam_center;
     public $exam_center_country;
     public $exam_center_state;
     public $exam_center_district;
-    public $exam_center;
+    
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
@@ -309,7 +310,7 @@ class RegistrationForm extends \yii\base\Model {
                 }"
                 , 'on' => self::SCENARIO_FOURTH_STEP
             ],
-            [['exam_center_country', 'exam_center_state', 'exam_center_district', 'exam_center'], 'required', 'on' => self::SCENARIO_FIFTH_STEP],
+//            [['exam_center_country', 'exam_center_state', 'exam_center_district', 'exam_center'], 'required', 'on' => self::SCENARIO_FIFTH_STEP],
             [['exam_center_country', 'exam_center_state', 'exam_center_district', 'exam_center'], 'integer'],
         ];
     }
@@ -1197,6 +1198,11 @@ class RegistrationForm extends \yii\base\Model {
                 throw new \components\exceptions\AppException('You have to apply in atleast one pilot subject');
             }
         }
+        return true;
+    }
+    
+    public function loadExamCenterDetail()
+    {
         return true;
     }
 

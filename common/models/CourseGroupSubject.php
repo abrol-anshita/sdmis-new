@@ -52,7 +52,11 @@ class CourseGroupSubject extends BaseCourseGroupSubject
         }
 
         if (isset($params['id'])) {
-            $modelAQ->andWhere($tableName.'.id =:id', [':id' => $params['id']]);
+            $modelAQ->andWhere($tableName.'.course_group_id =:id', [':id' => $params['id']]);
+        }
+        
+        if (isset($params['courseGroupId'])) {
+            $modelAQ->andWhere($tableName.'.course_group_id =:courseGroupId', [':courseGroupId' => $params['courseGroupId']]);
         }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
@@ -61,6 +65,11 @@ class CourseGroupSubject extends BaseCourseGroupSubject
     public static function findById($id, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+    
+    public static function findByCourseGroupId($courseGroupId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['courseGroupId' => $courseGroupId], $params));
     }
     
     public static function getCourseGroupSubjectDropdown($courseGroup = NULL)
@@ -92,5 +101,21 @@ class CourseGroupSubject extends BaseCourseGroupSubject
         }
         
         return 0;
+    }
+    
+    public static function getSubjectsByCourseGroupId($courseGroupId = NULL)
+    {
+        $params = [
+            'resultCount' => 'all',
+            'selectCols' => 'subject_code',
+            'courseGroupId' => $courseGroupId
+        ];
+        $subjects = self::findByParams($params);
+        $list = [];
+        foreach ($subjects as $key => $value) {
+            $list[] = $value['subject_code'];
+        }
+        
+        return $list;
     }
 }

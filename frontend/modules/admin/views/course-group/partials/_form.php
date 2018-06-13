@@ -16,26 +16,20 @@ $form = ActiveForm::begin([
 <div class="row">
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
-            $form->field($model, 'course_code', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
-            ])
-            ->dropDownList(common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course',
-                'onchange' => '
-                        $.post( "' . Yii::$app->urlManager->createUrl('admin/course-group/get-subject?code=') . '"+$(this).val(), function( data ) {  
-                        $("#coursegroup-subject_code").html(data);
-                        $("#coursegroup-subject_code").searchableOptionList({showSelectAll: true});
-                        });
-                ']
-            )->label('Course');
+                $form->field($model, 'course_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course', 'data-id' => $model->id]
+                )->label('Course');
         ?>
     </div>
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
-            $form->field($model, 'parent_id', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
-            ])
-            ->dropDownList(common\models\CourseGroup::getParentCourseListDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Parent Group']
-            )->label('Parent Group');
+                $form->field($model, 'parent_id', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(common\models\CourseGroup::getParentCourseListDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Parent Group']
+                )->label('Parent Group');
         ?>
     </div>
 </div>
@@ -74,10 +68,10 @@ $form = ActiveForm::begin([
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'subject_code', [
-                    'template' => "{label}\n <div class='custom-multiSelect'>{input} </div> \n{hint}\n{error}",
-                ])
-                ->dropDownList([], ['class' => 'multiSelect', 'multiple' => 'multiple']
-                )->label('Subject');
+                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                    'labelOptions' => ['class' => 'is__form__label ']])
+                ->dropDownList([], ['class' => 'chznSearchSingle chzn-search', 'multiple' => 'multiple'])
+                ->label('Subject');
         ?>
     </div>
 </div>
@@ -93,3 +87,17 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <?php ActiveForm::end(); ?>
+<?php
+$this->registerJs('
+    $("#coursegroup-course_code").on("change", function(){
+        if(!$(this).val()){
+            return;
+        }
+        var id = $(this).data("id");
+        $.post( "' . Yii::$app->urlManager->createUrl('admin/course-group/get-subject?code=') . '"+$(this).val()+"&courseGroupId="+id, function( data ) {  
+            $("#coursegroup-subject_code").html(data);
+            $("#coursegroup-subject_code").trigger("chosen:updated");
+        });
+    });
+    $("#coursegroup-course_code").trigger("change");
+');

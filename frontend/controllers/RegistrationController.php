@@ -155,15 +155,13 @@ class RegistrationController extends AppController {
             return $this->redirect(['/auth/login']);
         }
         $StudentGuid = Yii::$app->student->identity->guid;
-        if (empty($StudentGuid)) {
-            return $this->redirect(['basic-detail']);
-        }
+        
         $model = new \frontend\models\RegistrationForm;
         if (!empty($StudentGuid)) {
-            $model->loadOptionalDetail($StudentGuid);
+            $model->loadExamCenterDetail();
         }
-        $model->scenario = RegistrationForm::SCENARIO_THIRD_STEP;
-        return $this->render('_exam-center');
+        $model->scenario = RegistrationForm::SCENARIO_FIFTH_STEP;
+        return $this->render('_exam-center', ['model' => $model]);
     }
 
     public function actionReview() {

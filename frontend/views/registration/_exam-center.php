@@ -9,7 +9,7 @@ $this->registerJs('RegistrationController.createUpdate();');
 ?>
 <?php
 $form = ActiveForm::begin([
-            'id' => 'BasicDetailForm',
+            'id' => 'ExamCenterForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'
@@ -41,136 +41,48 @@ $form = ActiveForm::begin([
                                         </div>
                                     </div>
                                     <div class="col-12 col-md-4">
-                                        <div class="form-group">
-                                            <label class="is__form__label is__form__label__required">
-                                                <span class="is__form__label--title">Country</span>
-                                            </label>
-                                            <div class="chsn-noSearch">
-                                                <select class="chzn-search">
-                                                    <option>Select Country</option>
-                                                    <option value="">India</option>
-                                                    <option value="">Other</option> 
-                                                </select>
-                                            </div>
-                                            <div class="help-block">Please Select Country</div>
-                                        </div>
+                                        <?=
+                                                $form->field($model, 'exam_center_country', [
+                                                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label']])
+                                                ->dropDownList([], ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Country'])
+                                                ->label('<span class="is__form__label--title">Country</span>');
+                                        ?>
                                     </div>
                                     <div class="col-12 col-md-4">
-                                        <div class="form-group">
-                                            <label class="is__form__label is__form__label__required">
-                                                <span class="is__form__label--title">State/UT</span>
-                                            </label>
-                                            <div class="chsn-noSearch">
-                                                <select class="chzn-search">
-                                                    <option>Select State/UT</option>
-                                                    <option value="">Andaman &amp; Nicobar Islands</option>
-                                                    <option value="">Andhra Pradesh</option>
-                                                    <option value="">Arunachal Pradesh</option>
-                                                    <option value="">Assam</option>
-                                                    <option value="">Bihar</option>
-                                                    <option value="">Chandigarh</option>
-                                                    <option value="">Chhattisgarh</option>
-                                                    <option value="">Dadra &amp; Nagar Haveli</option>
-                                                    <option value="">Daman &amp; Diu</option>
-                                                    <option value="">Delhi</option>
-                                                    <option value="">Goa</option>
-                                                    <option value="">Gujarat</option>
-                                                    <option value="">Haryana</option>
-                                                    <option value="">Himachal Pradesh</option>
-                                                    <option value="">Jammu and Kashmir</option>
-                                                    <option value="">Jharkhand</option>
-                                                    <option value="">Karnataka</option>
-                                                    <option value="">Kerala</option>
-                                                    <option value="">Lakshadweep</option>
-                                                    <option value="">Madhya Pradesh</option>
-                                                    <option value="">Maharashtra</option>
-                                                    <option value="">Manipur</option>
-                                                    <option value="">Meghalaya</option>
-                                                    <option value="">Mizoram</option>
-                                                    <option value="">Nagaland</option>
-                                                    <option value="">Odisha</option>
-                                                    <option value="">Puducherry</option>
-                                                    <option value="">Punjab</option>
-                                                    <option value="">Rajasthan</option>
-                                                    <option value="">Sikkim</option>
-                                                    <option value="">Tamil Nadu</option>
-                                                    <option value="">Telangana</option>
-                                                    <option value="">Tripura</option>
-                                                    <option value="">Uttar Pradesh</option>
-                                                    <option value="">Uttarakhand</option>
-                                                    <option value="">West Bengal</option>
-                                                </select>
-                                            </div>
-                                            <div class="help-block">Please Select State/UT</div>
-                                        </div>	
+                                        <?=
+                                                $form->field($model, 'exam_center_state', [
+                                                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label']])
+                                                ->dropDownList([], ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT'])
+                                                ->label('<span class="is__form__label--title">State/UT</span>');
+                                        ?>
                                     </div>
                                     <div class="col-12 col-md-4">
-                                        <div class="form-group">
-                                            <label class="is__form__label is__form__label__required">
-                                                <span class="is__form__label--title">District</span>
-                                            </label>
-                                            <div class="chsn-noSearch">
-                                                <select class="chzn-search">
-                                                    <option>Select District</option>
-                                                    <option value="">Andaman &amp; Nicobar Islands</option>
-                                                    <option value="">Andhra Pradesh</option>
-                                                    <option value="">Arunachal Pradesh</option>
-                                                    <option value="">Assam</option>
-                                                    <option value="">Bihar</option>
-                                                    <option value="">Chandigarh</option>
-                                                    <option value="">Chhattisgarh</option>
-                                                    <option value="">Dadra &amp; Nagar Haveli</option>
-                                                    <option value="">Daman &amp; Diu</option>
-                                                    <option value="">Delhi</option>
-                                                    <option value="">Goa</option>
-                                                    <option value="">Gujarat</option>
-                                                    <option value="">Haryana</option>
-                                                    <option value="">Himachal Pradesh</option>
-                                                    <option value="">Jammu and Kashmir</option>
-                                                    <option value="">Jharkhand</option>
-                                                    <option value="">Karnataka</option>
-                                                    <option value="">Kerala</option>
-                                                    <option value="">Lakshadweep</option>
-                                                    <option value="">Madhya Pradesh</option>
-                                                    <option value="">Maharashtra</option>
-                                                    <option value="">Manipur</option>
-                                                    <option value="">Meghalaya</option>
-                                                    <option value="">Mizoram</option>
-                                                    <option value="">Nagaland</option>
-                                                    <option value="">Odisha</option>
-                                                    <option value="">Puducherry</option>
-                                                    <option value="">Punjab</option>
-                                                    <option value="">Rajasthan</option>
-                                                    <option value="">Sikkim</option>
-                                                    <option value="">Tamil Nadu</option>
-                                                    <option value="">Telangana</option>
-                                                    <option value="">Tripura</option>
-                                                    <option value="">Uttar Pradesh</option>
-                                                    <option value="">Uttarakhand</option>
-                                                    <option value="">West Bengal</option>
-                                                </select>
-                                            </div>
-                                            <div class="help-block">Please Select District</div>
-                                        </div>	
+                                        <?=
+                                                $form->field($model, 'exam_center_district', [
+                                                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label']])
+                                                ->dropDownList([], ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select District'])
+                                                ->label('<span class="is__form__label--title">District</span>');
+                                        ?>
                                     </div>
                                     <div class="col-12 col-md-4">
-                                        <div class="form-group">
-                                            <label class="is__form__label ">
-                                                <span class="is__form__label--title">Exam Center</span>
-                                            </label>
-                                            <div class="chsn-noSearch">
-                                                <select class="chzn-search">
-                                                    <option>Select Exam Center</option> 
-                                                    <option value="">Exam Center 1</option>
-                                                    <option value="">Exam Center 2</option>
-                                                </select>
-                                            </div>
-                                            <div class="help-block">Please Select Exam Center</div>
-                                        </div> 
-                                    </div> 
-                                </div> 
+                                        <?=
+                                                $form->field($model, 'exam_center', [
+                                                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label']])
+                                                ->dropDownList([], ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Exam Center'])
+                                                ->label('<span class="is__form__label--title">Exam Center</span>');
+                                        ?> 
+                                    </div>
+                                    <div class="col-12">
+                                        <?= Html::button('Get Exam Dates', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'GetExamDate']) ?>
+                                        <div class="clearfix"></div> 
+                                    </div>
+                                </div>
                             </div>
-                            <div class="is__calendar p-0">
+                            <div class="is__calendar p-0 pt-3">
                                 <div class="row">
                                     <div class="col-12 col-md-12">
                                         <div class="is__form__sub-head">
@@ -247,22 +159,22 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body">
-        ...
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="button button--small grey" data-dismiss="modal">Close</button>
-        <button type="button" class="button button--small blue">Save changes</button>
-      </div>
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                ...
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="button button--small grey" data-dismiss="modal">Close</button>
+                <button type="button" class="button button--small blue">Save changes</button>
+            </div>
+        </div>
     </div>
-  </div>
 </div>
 <?php ActiveForm::end(); ?>
