@@ -23,7 +23,7 @@ $this->registerJs('ExaminerController.summary()');
                                    <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter">Advance Search <i class="icon fa fa-angle-down"></i></div>
                                         <div class="section-head__optionSets--addButton">
-                                            <a class="" href="<?= yii\helpers\Url::toRoute(['examiner/upload-paper']) ?>"><i class="fa fa-plus"></i> Upload</a>
+                                            <a class="" href="<?= yii\helpers\Url::toRoute(['examiner/upload-secondary-exam']) ?>"><i class="fa fa-plus"></i> Upload</a>
                                         </div>
                                     </div>
                                 </div>
@@ -77,6 +77,15 @@ $this->registerJs('ExaminerController.summary()');
                                                     else {
                                                         return Html::a("<span class='badge badge-danger'><span class='title'>Pending</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateExamPaper', 'title' => 'Pending', 'data-url' => yii\helpers\Url::toRoute(['examiner/verify-paper', 'guid' => $model->guid])]);
                                                     }
+                                                },
+                                            ],
+                                            [
+                                                'header' => 'Download',
+                                                'format' => 'raw',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                   return '<a href="'.yii\helpers\Url::toRoute(['examiner/download', 'guid' => $model->guid]).'"><i class="fa fa-cloud-download"></i></a>';
                                                 },
                                             ],
                                             [

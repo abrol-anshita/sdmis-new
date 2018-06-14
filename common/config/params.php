@@ -9,6 +9,7 @@ return [
     //Upload Settings
     'upload.dir' => dirname(__FILE__) . '/../../frontend/web/uploads',
     'upload.dir.tempFolderName' => 'temp',
+    'upload.dir.paperFolderName' => 'paper',
     'upload.baseHttpPath' => 'http://' . $domain . '/uploads',
     'upload.baseHttpPath.relative' => '/uploads',
     'upload.deletelocalfile.afterUploadToS3' => true,

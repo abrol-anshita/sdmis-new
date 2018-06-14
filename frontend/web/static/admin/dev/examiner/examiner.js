@@ -21,6 +21,7 @@ var ExaminerController = (function ($) {
                         if (data.success == "1") {
                             if (data.status == "1") {
                                 elem.attr('title', 'Verified');
+                                elem.removeClass('updateExamPaper');
                                 elem.html("<span class='badge badge-success'><span class='title'>Verified</span> <i class='fa fa-spin fa-spinner spinner'></i></span>");
                             } else {
                                 elem.attr('title', 'Pending');

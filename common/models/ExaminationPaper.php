@@ -50,6 +50,18 @@ class ExaminationPaper extends BaseExaminationPaper
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
         }
+        
+        if (isset($params['subjectCode'])) {
+            $modelAQ->andWhere($tableName.'.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
+        }
+        
+        if (isset($params['courseCode'])) {
+            $modelAQ->andWhere($tableName.'.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
+        }
+        
+        if (isset($params['date'])) {
+            $modelAQ->andWhere($tableName.'.date =:date', [':date' => $params['date']]);
+        }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
@@ -63,6 +75,9 @@ class ExaminationPaper extends BaseExaminationPaper
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
+    public static function findBySubjectId($subjectId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['subjectCode' => $subjectId], $params));
+    }
     
-
 }

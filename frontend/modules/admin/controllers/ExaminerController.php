@@ -92,10 +92,55 @@ class ExaminerController extends AdminController
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
-    
-    public function actionUploadPaper()
+
+    public function actionUploadSecondaryExam()
     {
-        return $this->render('upload-paper');
+
+        $model = new \frontend\modules\admin\models\UploadForm;
+        if (Yii::$app->request->isPost) {
+            $model->course_code = 1;
+            if ($model->load(Yii::$app->request->post()) && $model->save()) {
+                $this->setSuccessMessage('Secondary Examination Paper uploaded successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['examiner/summary']));
+            }
+        }
+        
+        $subjects = \common\models\Subject::getSubjectDropdown(1);
+        return $this->render('secondary-upload', [
+                    'secondary' => TRUE,
+                    'model' => $model,
+                    'subjects' => $subjects
+        ]);
     }
 
+    public function actionUploadSeniorSecondaryExam()
+    {
+        $model = new \frontend\modules\admin\models\UploadForm;
+        if (Yii::$app->request->isPost) {
+            $model->course_code = 2;
+            if ($model->load(Yii::$app->request->post()) && $model->save()) {
+                $this->setSuccessMessage('Senior Secondary Examination Paper uploaded successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['examiner/summary']));
+            }
+        }
+
+        $subjects = \common\models\Subject::getSubjectDropdown(2);
+        return $this->render('senior-secondary-upload', [
+                    'seniorSecondary' => TRUE,
+                    'model' => $model,
+                    'subjects' => $subjects
+        ]);
+    }
+    
+    public function actionDownload($guid)
+    {
+        $model = ExaminationPaper::findByGuid($guid);
+        if ($model == NULL) {
+            throw new \components\exceptions\AppException("Invalid Request.");
+        }
+
+        $response = Yii::$app->getResponse();
+        $response->setDownloadHeaders($model['filename'], 'application/pdf', false);
+        $response->content = base64_decode($model['filecontent']);
+    }
 }
