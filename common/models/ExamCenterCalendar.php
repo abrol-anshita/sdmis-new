@@ -60,5 +60,17 @@ class ExamCenterCalendar extends BaseExamCenterCalendar
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['examCenterId' => $examCenterId], $params));
     }
+    
+    public static function getExamDates($id, $params = [])
+    {
+        $data = self::findByExamCenterId($id, $params);
+        $list = [];
+        if(!empty($data)){
+            foreach ($data as $key => $value) {
+                $list[] = $value['date'];
+            }
+        }
+        return $list;
+    }
 
 }

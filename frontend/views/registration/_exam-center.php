@@ -45,7 +45,7 @@ $form = ActiveForm::begin([
                                                 $form->field($model, 'exam_center_country', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label']])
-                                                ->dropDownList([], ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Country'])
+                                                ->dropDownList(\common\models\location\Country::getCountryDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Country'])
                                                 ->label('<span class="is__form__label--title">Country</span>');
                                         ?>
                                     </div>
@@ -91,6 +91,9 @@ $form = ActiveForm::begin([
                                     </div>
                                 </div>
                                 <div class="row">
+                                    <div class="col-12 calendar__view">
+                                        
+                                    </div>
                                     <div class="col-12">
                                         <div class="is__calendar-view p-0">
                                             <div class="is__calendar-view__header">
@@ -158,23 +161,5 @@ $form = ActiveForm::begin([
         </div>
     </div>
 </div>
-<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                ...
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="button button--small grey" data-dismiss="modal">Close</button>
-                <button type="button" class="button button--small blue">Save changes</button>
-            </div>
-        </div>
-    </div>
-</div>
+<div id="subjectModalId"></div>
 <?php ActiveForm::end(); ?>

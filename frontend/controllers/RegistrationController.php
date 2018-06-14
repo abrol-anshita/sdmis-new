@@ -340,5 +340,142 @@ class RegistrationController extends AppController {
             ];
         }
     }
+    
+    public function actionGetState()
+    {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            if (empty($postData['country'])) {
+                throw new \components\exceptions\AppException('Invalid Args supplied !!');
+            }
+            $params = [
+                'countryCode' => $postData['country']
+            ];
+            $states = \common\models\location\State::getStateDropdown($params);
+            $str = '';
+            if (!empty($states)) {
+                $str .= "<option value=''>Select State/UT</option>";
+                foreach ($states as $key => $state) {
+                    $str .= "<option value='" . $key . "'>" . $state . "</option>";
+                }
+            } else {
+                $str .= "<option value=''>Select State/UT</option>";
+            }
+            
+            return $str;
+        }
+    }
+    
+    public function actionGetExamCenter()
+    {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            if (empty($postData['district'])) {
+                throw new \components\exceptions\AppException('Invalid Args supplied !!');
+            }
+            $district = \common\models\location\District::findByCode($postData['district']);
+            if(empty($district['region_code'])){
+                throw new \components\exceptions\AppException('No region code found for this district !!');
+            }
+            $params = [
+                'regionalCode' => $district['region_code']
+            ];
+            $examCenters = \common\models\ExamCenter::getExamCenterDropdown($params);
+            $str = '';
+            if (!empty($examCenters)) {
+                $str .= "<option value=''>Select Exam Center</option>";
+                foreach ($examCenters as $key => $examCenter) {
+                    $str .= "<option value='" . $key . "'>" . $examCenter . "</option>";
+                }
+            } else {
+                $str .= "<option value=''>Select Exam Center</option>";
+            }
+            
+            return $str;
+        }
+    }
+    
+    public function actionGetExamCenterCalendar()
+    {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            if (empty($postData['examCenterId'])) {
+                throw new \components\exceptions\AppException('Invalid Args supplied !!');
+            }
+            $examCenterDetail = \common\models\ExamCenter::findById($postData['examCenterId']);
+            $examCenterDates= \common\models\ExamCenterCalendar::getExamDates($postData['examCenterId'], [
+                'resultCount' => 'all',
+                'orderBy' => ['exam_center_calendar.date' => SORT_ASC]
+            ]);
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            if(!empty($examCenterDates)){
+                $date = $examCenterDates[0];
+                $month = date("n", strtotime($date));
+                $year = date("Y", strtotime($date));
+                $seats = $examCenterDetail['seats_available'];
+                $calendar = $this->renderPartial('partials/_calendar', ['month' => $month, 'year' => $year, 
+                    'examCenterDates'=> $examCenterDates, 'seats' => $seats, 'examCenterId' => $postData['examCenterId']]);
+                return [
+                    'status' => 1,
+                    'calendar' => $calendar
+                ];
+            }else{
+                return [
+                    'status' => 0
+                ];
+            }
+        }
+    }
+    
+    public function actionGetMainSubject()
+    {
+        $appliedSubjects = [];
+        $subjects = \common\models\StudentSubject::getStudentSubject(Yii::$app->student->identity->id);
+        $appliedSubjects = \yii\helpers\ArrayHelper::getColumn(\common\models\ExamOnDemand::findByStudentId(Yii::$app->student->identity->id, [
+            'resultCount' => 'all'
+        ]), 'subject_code');
+        $list = [];
+        Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        foreach($subjects as $key => $subject){
+            if(!in_array($key, $appliedSubjects)){
+                $list[$key] = $subject;
+            }
+        }
+        if(!empty($list)){
+            return [
+                'status' => 1,
+                'modal' => $this->renderPartial('partials/_subject_modal', ['list' => $list])
+            ];
+        }
+        
+        return [
+            'status' => 0
+        ];
+    }
+    
+    public function actionSubmitMainSubject()
+    {
+        $postData = Yii::$app->request->post();
+        if(empty($postData)){
+            throw new \components\exceptions\AppException('Invalid Args supplied !!');
+        }
+        Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $model = new \common\models\ExamOnDemand;
+        $model->exam_center_id = $postData['centerId'];
+        $model->subject_code = $postData['subjectCode'];
+        $model->student_id = Yii::$app->student->identity->id;
+        $model->confirm_date = date('Y-m-d', strtotime($postData['date']));
+        if($model->save()){
+            return [
+                'status' => 1,
+                'message' => 'subject saved !!'
+            ];
+        }
+        
+        return [
+            'status' => 0,
+            'message' => 'subject saved !!'
+        ];
+    }
 
 }

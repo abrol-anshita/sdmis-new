@@ -81,6 +81,9 @@ class District extends BaseDistrict
         if (isset($params['stateCode'])) {
             $modelAQ->andWhere('district.state_code = :stateCode', [':stateCode' => $params['stateCode']]);
         }
+        if (isset($params['code'])) {
+            $modelAQ->andWhere('district.code = :code', [':code' => $params['code']]);
+        }
 
         if (isset($params['isDeleted'])) {
             $modelAQ->andWhere('district.is_deleted = :isDeleted', [':isDeleted' => $params['isDeleted']]);
