@@ -15,6 +15,7 @@ RegistrationController.CreateUpdate = (function ($) {
         getSendOtp();
         checkForm();
         validateSubject();
+        getExamCenterData();
         $('#BasicDetailForm').on('afterValidate', function (event, messages, errorAttributes) {
             if ($('#BasicDetailForm').find('.has-error').length) {
                 $("#accordion .collapse").each(function (index, value) {
@@ -277,7 +278,7 @@ RegistrationController.CreateUpdate = (function ($) {
     function getDistrict() {
         var state = $('#registrationform-permanent_state').val();
         var district = $('#registrationform-permanent_district').val();
-        if (!district) {
+        if (state ) {
             $.ajax({
                 url: 'get-district',
                 method: 'post',
@@ -729,6 +730,9 @@ RegistrationController.CreateUpdate = (function ($) {
                 return false;
             }
         });
+    }
+    function getExamCenterData(){
+        alert();
     }
     return {
         init: function () {

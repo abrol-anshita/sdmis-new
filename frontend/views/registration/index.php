@@ -49,7 +49,7 @@ $form = ActiveForm::begin([
                                                 $form->field($model, 'state_code', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-search', 'prompt' => 'Select State']
+                                                ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State']
                                                 )->label('<span class="is__form__label--title">State/UT</span>');
                                         ?>
                                     </div>
@@ -58,7 +58,7 @@ $form = ActiveForm::begin([
                                                 $form->field($model, 'identity_type', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                ->dropDownList($model->getIdentityType(), ['class' => 'chzn-search', 'prompt' => 'Select Indetity Type']
+                                                ->dropDownList($model->getIdentityType(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Indetity Type']
                                                 )->label('<span class="is__form__label--title">Identity Type</span>');
                                         ?>
                                     </div>
@@ -75,7 +75,7 @@ $form = ActiveForm::begin([
                                                 $form->field($model, 'existing_learner', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                ->dropDownList(\frontend\models\RegistrationForm::getYesNo(), ['class' => 'chzn-search', 'prompt' => 'Select']
+                                                ->dropDownList(\frontend\models\RegistrationForm::getYesNo(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select']
                                                 )->label('<span class="is__form__label--title">Are You an Existing NIOS Learner</span>');
                                         ?>
                                     </div>
@@ -92,17 +92,17 @@ $form = ActiveForm::begin([
                                                 $form->field($model, 'course_code', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                ->dropDownList(\common\models\Course::getCourseDropdown(), ['class' => 'chzn-search', 'prompt' => 'Select Course']
+                                                ->dropDownList(\common\models\Course::getCourseDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Course']
                                                 )->label('<span class="is__form__label--title">Course Applying For</span>');
                                         ?>
                                     </div>
-<?= $form->field($model, 'stream_code')->hiddenInput()->label(false); ?>
+                                    <?= $form->field($model, 'stream_code')->hiddenInput()->label(false); ?>
                                 </div>
                                 <div class="row">
                                     <div class="col-12"> 
                                         <div class="is__button__container is__button__container--right">
-<?= Html::button('Reset', ['class' => 'button button--right-res-full button--small button--radius blue', 'name' => 'button']) ?>
-<?= Html::submitButton('Submit', ['class' => 'button button--right-res-full button--small button--radius blue', 'name' => 'button']) ?>
+                                            <?= Html::button('Reset', ['class' => 'button button--right-res-full button--small button--radius blue', 'name' => 'button']) ?>
+                                            <?= Html::submitButton('Submit', ['class' => 'button button--right-res-full button--small button--radius blue', 'name' => 'button']) ?>
                                         </div>
 
                                     </div>
