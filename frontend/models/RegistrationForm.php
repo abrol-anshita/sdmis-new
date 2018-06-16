@@ -1200,10 +1200,5 @@ class RegistrationForm extends \yii\base\Model {
         }
         return true;
     }
-    
-    public function loadExamCenterDetail()
-    {
-        return true;
-    }
 
 }

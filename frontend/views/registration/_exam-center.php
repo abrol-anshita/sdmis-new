@@ -101,7 +101,7 @@ $form = ActiveForm::begin([
                 </div>
                 <div class="is__accordion__paging white--bg">
                     <button type="button" class="is__accordion__paging--prev" name="button">Previous</button>
-                    <button type="submit" class="is__accordion__paging--next active" name="button">Next</button>
+                    <button data-url="<?= \yii\helpers\Url::toRoute(['/registration/review'])?>" type="submit" class="is__accordion__paging--next active" name="button">Next</button>
                 </div>
             </div>
         </div>

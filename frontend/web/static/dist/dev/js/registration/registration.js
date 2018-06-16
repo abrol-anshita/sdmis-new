@@ -836,6 +836,9 @@ RegistrationController.CreateUpdate = (function ($) {
                     if (data.status == 1) {
                         $('#subjectModalId').html(data.modal);
                         $('#subjectModal').modal();
+                        $(".chznSearchSingle").chosen({
+                            width: '100%'
+                        });
                     }
                 }
             });
@@ -905,6 +908,22 @@ RegistrationController.CreateUpdate = (function ($) {
             getCalendar({
                 prevMonth: prevMonth
             });
+        });
+        $('#ExamCenterForm').on('beforeSubmit', function () {
+            $.ajax({
+                url: 'check-exam-center-status',
+                method: 'post',
+                data: {},
+                success: function (data) {
+                    if (data.status == 1) {
+                        var url = $('.is__accordion__paging--next').data('url');
+                        window.location.href = url;
+                    }else{
+                        alert('Please select exam centers for all your main subjects');
+                    }
+                }
+            });
+            return false;
         });
     }
     return {

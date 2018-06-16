@@ -42,55 +42,31 @@ $form = ActiveForm::begin([
                                 </div>
                                 <div class="row">
                                     <div class="col-12 col-md-4">
-                                        <div class="form-group">
-                                            <label class="is__form__label is__form__label__required">
-                                                <span class="is__form__label--title">Country</span>
-                                            </label>
-                                            <div class='chsn-noSearch'>
-                                                <select class="chzn-search">
-                                                    <option>Select Country</option>
-                                                    <option>First value</option>
-                                                    <option>First value</option>
-                                                    <option>First value</option>
-                                                    <option>First value</option>
-                                                    <option>First value</option>
-                                                </select>
-                                            </div>
-                                        </div>
+                                        <?=
+                                                $form->field($model, 'exam_center_country', [
+                                                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label']])
+                                                ->dropDownList(\common\models\location\Country::getCountryDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Country'])
+                                                ->label('<span class="is__form__label--title">Country</span>');
+                                        ?>
                                     </div>
                                     <div class="col-12 col-md-4">
-                                        <div class="form-group">
-                                            <label class="is__form__label is__form__label__required">
-                                                <span class="is__form__label--title">State</span>
-                                            </label>
-                                            <div class='chsn-noSearch'>
-                                                <select class="chzn-search">
-                                                    <option>Select State</option>
-                                                    <option>First value</option>
-                                                    <option>First value</option>
-                                                    <option>First value</option>
-                                                    <option>First value</option>
-                                                    <option>First value</option>
-                                                </select>
-                                            </div>
-                                        </div>
+                                        <?=
+                                                $form->field($model, 'exam_center_state', [
+                                                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label']])
+                                                ->dropDownList([], ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT'])
+                                                ->label('<span class="is__form__label--title">State/UT</span>');
+                                        ?>
                                     </div>
                                     <div class="col-12 col-md-4">
-                                        <div class="form-group">
-                                            <label class="is__form__label is__form__label__required">
-                                                <span class="is__form__label--title">District</span>
-                                            </label>
-                                            <div class='chsn-noSearch'>
-                                                <select class="chzn-search">
-                                                    <option>Select District</option>
-                                                    <option>First value</option>
-                                                    <option>First value</option>
-                                                    <option>First value</option>
-                                                    <option>First value</option>
-                                                    <option>First value</option>
-                                                </select>
-                                            </div>
-                                        </div>
+                                        <?=
+                                                $form->field($model, 'exam_center_district', [
+                                                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label']])
+                                                ->dropDownList([], ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select District'])
+                                                ->label('<span class="is__form__label--title">District</span>');
+                                        ?>
                                     </div>
                                 </div>
                                 <div class="row">

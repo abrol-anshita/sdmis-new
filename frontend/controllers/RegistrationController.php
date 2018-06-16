@@ -155,13 +155,23 @@ class RegistrationController extends AppController {
             return $this->redirect(['/auth/login']);
         }
         $StudentGuid = Yii::$app->student->identity->guid;
-        
+
         $model = new \frontend\models\RegistrationForm;
-        if (!empty($StudentGuid)) {
-            $model->loadExamCenterDetail();
-        }
+
         $model->scenario = RegistrationForm::SCENARIO_FIFTH_STEP;
         return $this->render('_exam-center', ['model' => $model]);
+    }
+
+    public function actionStudyCenter() {
+        if (empty(Yii::$app->student->identity->guid)) {
+            return $this->redirect(['/auth/login']);
+        }
+        $StudentGuid = Yii::$app->student->identity->guid;
+
+        $model = new \frontend\models\RegistrationForm;
+
+        $model->scenario = RegistrationForm::SCENARIO_FIFTH_STEP;
+        return $this->render('_study-center', ['model' => $model]);
     }
 
     public function actionReview() {
@@ -169,13 +179,6 @@ class RegistrationController extends AppController {
             return $this->redirect(['/auth/login']);
         }
         return $this->render('_review');
-    }
-
-    public function actionStudyCenter() {
-        if (empty(Yii::$app->student->identity->guid)) {
-            return $this->redirect(['/auth/login']);
-        }
-        return $this->render('_study-center');
     }
 
     public function actionGetDistrict() {
@@ -340,9 +343,8 @@ class RegistrationController extends AppController {
             ];
         }
     }
-    
-    public function actionGetState()
-    {
+
+    public function actionGetState() {
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
             if (empty($postData['country'])) {
@@ -361,20 +363,19 @@ class RegistrationController extends AppController {
             } else {
                 $str .= "<option value=''>Select State/UT</option>";
             }
-            
+
             return $str;
         }
     }
-    
-    public function actionGetExamCenter()
-    {
+
+    public function actionGetExamCenter() {
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
             if (empty($postData['district'])) {
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
             }
             $district = \common\models\location\District::findByCode($postData['district']);
-            if(empty($district['region_code'])){
+            if (empty($district['region_code'])) {
                 throw new \components\exceptions\AppException('No region code found for this district !!');
             }
             $params = [
@@ -390,96 +391,94 @@ class RegistrationController extends AppController {
             } else {
                 $str .= "<option value=''>Select Exam Center</option>";
             }
-            
+
             return $str;
         }
     }
-    
-    public function actionGetExamCenterCalendar()
-    {
+
+    public function actionGetExamCenterCalendar() {
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
             if (empty($postData['examCenterId'])) {
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
             }
             $examCenterDetail = \common\models\ExamCenter::findById($postData['examCenterId']);
-            if(empty($examCenterDetail['seats_available'])){
+            if (empty($examCenterDetail['seats_available'])) {
                 throw new \components\exceptions\AppException('No seats available for this center!!');
             }
             $examCenterDates = \common\models\ExamCenterCalendar::getExamDates($postData['examCenterId'], [
-                'seat' => $examCenterDetail['seats_available']
+                        'seat' => $examCenterDetail['seats_available']
             ]);
             $studentExamDates = \common\models\ExamOnDemand::getStudentExamDates($postData['examCenterId']);
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            if(!empty($examCenterDates)){
-                foreach ($examCenterDates as $key => $value)break;
+            if (!empty($examCenterDates)) {
+                foreach ($examCenterDates as $key => $value)
+                    break;
                 $date = $key;
                 $month = date("n", strtotime($date));
                 $year = date("Y", strtotime($date));
                 $prevMonth = $month - 1;
                 $nextMonth = $month + 1;
-                if(!empty($postData['nextMonth'])){
+                if (!empty($postData['nextMonth'])) {
                     $month = $postData['nextMonth'];
                     $prevMonth = $month - 1;
                     $nextMonth = $month + 1;
                 }
-                if(!empty($postData['prevMonth'])){
+                if (!empty($postData['prevMonth'])) {
                     $month = $postData['prevMonth'];
                     $prevMonth = $month - 1;
                     $nextMonth = $month + 1;
                 }
                 $seats = $examCenterDetail['seats_available'];
                 $calendar = $this->renderPartial('partials/_calendar', [
-                            'month' => $month, 
-                            'year' => $year, 
-                            'examCenterDates'=> $examCenterDates, 
-                            'studentExamDates' => $studentExamDates, 
-                            'examCenterId' => $postData['examCenterId'],
-                            'nextMonth' => $nextMonth,
-                            'prevMonth' => $prevMonth,
-                        ]);
+                    'month' => $month,
+                    'year' => $year,
+                    'examCenterDates' => $examCenterDates,
+                    'studentExamDates' => $studentExamDates,
+                    'examCenterId' => $postData['examCenterId'],
+                    'nextMonth' => $nextMonth,
+                    'prevMonth' => $prevMonth,
+                ]);
                 return [
                     'status' => 1,
                     'calendar' => $calendar
                 ];
-            }else{
+            } else {
                 return [
                     'status' => 0
                 ];
             }
         }
     }
-    
-    public function actionGetMainSubject()
-    {
+
+    public function actionGetMainSubject() {
         $appliedSubjects = [];
         $subjects = \common\models\StudentSubject::getStudentSubject(Yii::$app->student->identity->id);
         $appliedSubjects = \yii\helpers\ArrayHelper::getColumn(\common\models\ExamOnDemand::findByStudentId(Yii::$app->student->identity->id, [
-            'resultCount' => 'all'
-        ]), 'subject_code');
+                            'resultCount' => 'all'
+                        ]), 'subject_code');
         $list = [];
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-        foreach($subjects as $key => $subject){
-            if(!in_array($key, $appliedSubjects)){
+        foreach ($subjects as $key => $subject) {
+            if (!in_array($key, $appliedSubjects)) {
                 $list[$key] = $subject;
             }
         }
-        if(!empty($list)){
+        if (!empty($list)) {
             return [
                 'status' => 1,
                 'modal' => $this->renderPartial('partials/_subject_modal', ['list' => $list])
             ];
         }
-        
+
         return [
             'status' => 0
         ];
     }
-    
-    public function actionSubmitMainSubject()
-    {
+
+    public function actionSubmitMainSubject() {
         $postData = Yii::$app->request->post();
-        if(empty($postData)){
+        if (empty($postData)) {
             throw new \components\exceptions\AppException('Invalid Args supplied !!');
         }
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -488,34 +487,33 @@ class RegistrationController extends AppController {
         $model->subject_code = $postData['subjectCode'];
         $model->student_id = Yii::$app->student->identity->id;
         $model->proposed_date = date('Y-m-d', strtotime($postData['date']));
-        if($model->save()){
+        if ($model->save()) {
             return [
                 'status' => 1,
                 'message' => 'subject saved !!'
             ];
         }
-        
+
         return [
             'status' => 0,
             'message' => 'subject saved !!'
         ];
     }
-    
-    public function actionDeleteMainSubject()
-    {
+
+    public function actionDeleteMainSubject() {
         $postData = Yii::$app->request->post();
-        if(empty($postData)){
+        if (empty($postData)) {
             throw new \components\exceptions\AppException('Invalid Args supplied !!');
         }
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-        $model =  \common\models\ExamOnDemand::findByKeys([
-            'centerId' => $postData['centerId'],
-            'subjectCode' => $postData['subjectCode'],
-            'proposeDate' => $postData['date'],
-            'studentId' => \Yii::$app->student->identity->id,
-            'resultFormat' => 'object' 
+        $model = \common\models\ExamOnDemand::findByKeys([
+                    'centerId' => $postData['centerId'],
+                    'subjectCode' => $postData['subjectCode'],
+                    'proposeDate' => $postData['date'],
+                    'studentId' => \Yii::$app->student->identity->id,
+                    'resultFormat' => 'object'
         ]);
-        if(!empty($model) && $model->delete()){
+        if (!empty($model) && $model->delete()) {
             return [
                 'status' => 1,
                 'message' => 'subject Removed !!'
@@ -525,6 +523,32 @@ class RegistrationController extends AppController {
             'status' => 0,
             'message' => 'subject saved !!'
         ];
+    }
+
+    public function actionCheckExamCenterStatus() {
+        if (Yii::$app->request->isAjax) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $subjects = \common\models\StudentSubject::findByStudentId(Yii::$app->student->identity->id, [
+                        'resultCount' => 'all'
+            ]);
+            $subjects = \yii\helpers\ArrayHelper::getColumn($subjects, 'subject_code');
+
+            $examSubjects = \common\models\ExamOnDemand::findByStudentId(Yii::$app->student->identity->id, [
+                        'resultCount' => 'all'
+            ]);
+            $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
+
+            $result = array_diff($subjects, $examSubjects);
+
+            if (empty($result)) {
+                return [
+                    'status' => 1
+                ];
+            }
+            return [
+                'status' => 0
+            ];
+        }
     }
 
 }
