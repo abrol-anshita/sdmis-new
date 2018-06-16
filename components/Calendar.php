@@ -22,7 +22,16 @@ class Calendar
     public function build($month, $year, $type = 'general', $subjects = [], $days =[])
     {
         $calendar = '<div class="is__calendar-view">';
-        $calendar .= '<div class="is__calendar-view--head">'.date('F', mktime(0,0,0,$month, 1, $year)).', '.$year.'</div>';
+        $calendar .='<div class="is__calendar-view__header">'.
+            '<div class="is__calendar-view__header--ls">January, 2018</div>'.
+           ' <div class="is__calendar-view__header--rs">'.
+                '<div class="is__calendar-view__header--rs--arrows">'.
+                    '<span class="arrow-prev"><i class="fa fa-angle-left"></i></span>'.
+                    '<span class="arrow-next"><i class="fa fa-angle-right"></i></span>'.
+                '</div>'.
+            '</div>'.
+        '</div>';
+        //$calendar .= '<div class="is__calendar-view--head">'.date('F', mktime(0,0,0,$month, 1, $year)).', '.$year.'</div>';
         $calendar .= '<div class="is__calendar-view__scrollable">';
         $calendar .= '<div class="is__calendar-view__list">';
         $calendar .= '<div class="is__calendar-view__list--days">';
