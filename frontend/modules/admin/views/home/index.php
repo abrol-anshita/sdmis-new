@@ -64,8 +64,25 @@
                 <div class="clearfix"></div>
                 <div class="form-group">
                     <label>Test</label>
-                    <div class='custom-multiSelect'>
-                        <select class="multiSelect" name="character" multiple="multiple">
+                    <div class='cog-select'>
+                        <select class="chzn-multi" multiple="multiple">
+                            <option>First</option>
+                            <option>Second</option>
+                            <option>Third</option>
+                            <option>Fourth</option>
+                            <option>Fifth</option>
+                        </select>
+                        <div class="chzn-select--options">
+                            <ul class="chosen-choices">
+                                
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Test</label>
+                    <div class='cog-select'>
+                        <select class="chzn-select chznSearchSingle" name="character">
                             <option>ABC</option>
                             <option>ABC</option>
                             <option>ABC</option>
@@ -73,6 +90,7 @@
                             <option>ABC</option>
                             <option>ABC</option>
                         </select>
+                        <div class="chzn-select--options"></div>
                     </div>
                 </div>
                 <!-- Begin tabbing section -->

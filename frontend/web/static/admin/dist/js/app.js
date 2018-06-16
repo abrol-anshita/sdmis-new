@@ -98,7 +98,33 @@ $(".search__toggle #SearchToggle").on('click', function() {
 /**********************************/
 
 $(".chzn-select").chosen({width: '100%'});
+$(".chzn-multi").chosen({width: '100%'});
+//$('.chosen-container-multi .chosen-choices .search-choice').clone().appendTo('.chzn-select--options .chosen-choices');
 
+function multiClone() {
+    $('.chosen-container-multi').on('click', function () {
+        if($('.chosen-container-multi .chosen-drop .chosen-results').html() !== '') {
+            $('.chosen-with-drop .chosen-drop .chosen-results li').on('click', function () {
+                var sourceClone = $(this).parents('.chosen-container-multi').children('.chosen-choices').children();
+                var destinationClone = $(this).parents('.chosen-container-multi').next('.chzn-select--options').children('.chosen-choices');
+                destinationClone.empty();
+                sourceClone.clone().appendTo(destinationClone);
+            });
+            $('.chzn-select--options .search-choice-close').on('click', function () {
+                var elemParent = $(this).parent();
+                elemParent.each(function() {
+                    var sourceDataVal = $(this);
+                    var destDataVal = $(this).parents('.chzn-select--options').prev('.chosen-container-multi').children('.chosen-choices').find('.search-choice');
+                    if (sourceDataVal.attr('data-option-array-index') === destDataVal.attr('data-option-array-index')) {
+                        $(this).remove();
+                        $(this).parents('.chzn-select--options').prev('.chosen-container-multi').children('.chosen-choices').find('.search-choice').remove();
+                    }
+                });
+            });
+        }
+    });
+};
+multiClone();
 /***********************************/
 /* Switchery Toggle */
 /**********************************/
