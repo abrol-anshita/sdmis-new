@@ -54,14 +54,7 @@ class ExaminerController extends AdminController
     public function actionVerifyPaper($guid)
     {
         try {
-            $model = \common\models\ExaminationPaper::findByGuid($guid, [
-                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-
-            if ($model === NULL) {
-                throw new \components\exceptions\AppException("Invalid Request.");
-            }
-
+            $model = $this->__ExamPaperModel($guid);
             $status = ($model->is_verified == ExaminationPaper::IS_VERIFIED_YES) ? ExaminationPaper::IS_VERIFIED_NO : ExaminationPaper::IS_VERIFIED_YES;
             $model->is_verified = $status;
             $model->save(TRUE, ['is_verified']);
@@ -76,14 +69,7 @@ class ExaminerController extends AdminController
     public function actionDelete($guid)
     {
         try {
-            $model = \common\models\ExaminationPaper::findByGuid($guid, [
-                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-
-            if ($model === NULL) {
-                throw new \components\exceptions\AppException("Invalid Request.");
-            }
-
+            $model = $this->__ExamPaperModel($guid);
             $model->delete();
             $this->setSuccessMessage('Examination Paper deleted successfully.');
             return $this->redirect(\yii\helpers\Url::toRoute(['examiner/summary']));
@@ -104,7 +90,7 @@ class ExaminerController extends AdminController
                 return $this->redirect(\yii\helpers\Url::toRoute(['examiner/summary']));
             }
         }
-        
+
         $subjects = \common\models\Subject::getSubjectDropdown(1);
         return $this->render('secondary-upload', [
                     'secondary' => TRUE,
@@ -131,7 +117,7 @@ class ExaminerController extends AdminController
                     'subjects' => $subjects
         ]);
     }
-    
+
     public function actionDownload($guid)
     {
         $model = ExaminationPaper::findByGuid($guid);
@@ -143,4 +129,87 @@ class ExaminerController extends AdminController
         $response->setDownloadHeaders($model['filename'], 'application/pdf', false);
         $response->content = base64_decode($model['filecontent']);
     }
+
+    public function actionDownloadAll()
+    {
+        $examPaperIds = Yii::$app->request->post('ids');
+        if (!isset($examPaperIds) || empty($examPaperIds)) {
+            throw new \components\exceptions\AppException("Invalid Request.");
+        }
+
+        $zip = new \ZipArchive();
+        $tempFile = tempnam('.', '');
+        $zip->open($tempFile, \ZipArchive::CREATE);
+
+        foreach ($examPaperIds as $id) {
+            $model = $this->__ExamPaperModel(NULL, $id);
+            $zip->addFromString(basename($model->filename), $model->filecontent);
+        }
+
+        $zip->close();
+        $filename = 'examination-'.date('d-M-Y');
+        header('Content-disposition: attachment; filename='.$filename.'.zip');
+        header('Content-type: application/zip');
+        readfile($tempFile);
+        exit;
+    }
+
+    public function actionVerifiedAll()
+    {
+        $examPaperIds = Yii::$app->request->post('ids');
+        if (!isset($examPaperIds) || empty($examPaperIds)) {
+            throw new \components\exceptions\AppException("Invalid Request.");
+        }
+
+        try {
+
+            foreach ($examPaperIds as $id) {
+                $model = $this->__ExamPaperModel(NULL, $id);
+                $status = ($model->is_verified == ExaminationPaper::IS_VERIFIED_YES) ? ExaminationPaper::IS_VERIFIED_NO : ExaminationPaper::IS_VERIFIED_YES;
+                $model->is_verified = $status;
+                $model->save(TRUE, ['is_verified']);
+            }
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+
+    public function actionDeleteAll()
+    {
+        $examPaperIds = Yii::$app->request->post('ids');
+        if (!isset($examPaperIds) || empty($examPaperIds)) {
+            throw new \components\exceptions\AppException("Invalid Request.");
+        }
+
+        try {
+            foreach ($examPaperIds as $id) {
+                $model = $this->__deleteExamPaper(NULL, $id);
+                $model->delete();
+            }
+            $this->setSuccessMessage('Examination Paper deleted successfully.');
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        return $this->redirect(\yii\helpers\Url::toRoute(['examiner/summary']));
+    }
+
+    private function __ExamPaperModel($guid = NULL, $id = NULL)
+    {
+        try {
+            $function = (!empty($guid)) ? 'findByGuid' : 'findById';
+            $param = (!empty($guid)) ? $guid : $id;
+            $model = \common\models\ExaminationPaper::{$function}($param, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+            if ($model === NULL) {
+                throw new \components\exceptions\AppException("Invalid Request.");
+            }
+        }
+        catch (Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        return $model;
+    }
+
 }

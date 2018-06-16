@@ -18,16 +18,46 @@ $this->registerJs('ExaminerController.summary()');
                     <section class="widget__wrapper">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
-                                <div class="section-head">
-                                   <div class="section-head--title">Summary</div>
-                                   <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter">Advance Search <i class="icon fa fa-angle-down"></i></div>
+                                <div class="section-head res-just-end">
+                                    <div class="section-head--title section-head--title-only">Examination Papers</div>
+                                    <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--addButton">
-                                            <a class="" href="<?= yii\helpers\Url::toRoute(['examiner/upload-secondary-exam']) ?>"><i class="fa fa-plus"></i> Upload</a>
+                                            <a href="javascript:;"><i class="fa fa-plus"></i> Upload</a>
+                                        </div>
+                                        <div class="section-head__optionSets--dropdown cog-select">
+                                            <select class="chzn-select moreActionPerform">
+                                                <option value="">More Options</option>
+                                                <option value="delete-all">Delete All</option>
+                                                <option value="download-all">Download All</option>
+                                                <option value="verified-all">Mark As Verified</option>
+                                            </select>
                                         </div>
                                     </div>
                                 </div>
-                                <?php //$this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                            </div>
+                            <div class="table__structure__head second">
+                                <div class="section-head">
+                                    <div class="section-head--title">
+                                        <div class="section-head--title--txt">Show</div>
+                                        <div class="section-head--title--dropdown cog-select">
+                                            <select class="chzn-select" name="ExamCenterSearch[pagesize]">
+                                                <option value="10">10</option> 
+                                                <option value="20">20</option>
+                                                <option value="50">50</option>
+                                                <option value="100">100</option>
+                                            </select>
+                                        </div>
+                                        <div class="section-head--title--txt section-head--title--res-hide480">entries</div>
+                                    </div>
+                                    <div class="section-head__optionSets">
+                                        <div class="section-head__optionSets--search">
+                                            <div class="form-group">
+                                                <input type="text" name="ExamCenterSearch[search]" placeholder="Search here..." />
+                                                <button type="button" class="search-btn"><i class="fa fa-search"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                             <?php
                             $gridView = GridView::begin([
@@ -37,13 +67,23 @@ $this->registerJs('ExaminerController.summary()');
                                         'dataProvider' => $dataProvider,
                                         'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
                                         'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
-                                        'filterSelector' => "input[name='ExamCenterSearch[search]']",
+                                        'filterSelector' => "select[name='pagesize'],input[name='ExamCenterSearch[search]']",
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [
                                             'prevPageLabel' => 'Previous',
                                             'nextPageLabel' => 'Next',
                                         ],
                                         'columns' => [
+                                            [
+                                                'class' => 'yii\grid\CheckboxColumn',
+                                                'name' => 'id',
+                                                'checkboxOptions' => ['class' => 'checkboxMessages', 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']],
+                                                'header' => Html::checkBox('id_all', false, [
+                                                    'class' => 'select-on-check-all',
+                                                    'label' => '<span></span>',
+                                                    'labelOptions' => ['class' => 'custom-checkbox']
+                                                ]),
+                                            ],
                                             [
                                                 'attribute' => 'date',
                                                 'value' => function ($model) {
@@ -122,4 +162,4 @@ $this->registerJs('ExaminerController.summary()');
             </div>
         </div>
     </section>
-</div>
+</div> 

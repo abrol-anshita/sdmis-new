@@ -48,6 +48,48 @@ var ExaminerController = (function ($) {
 ExaminerController.Summary = (function ($) {
     var attachEvents = function () {
         ExaminerController.updateStatus();
+        $('.moreActionPerform').on('change', function (e) {
+            e.preventDefault();
+            var elem = $(this);
+            var action = elem.val();
+            var ids = [];
+            var message = 'Oops! Please select at least one table row to perform this action.';
+            $.each($('.table .checkboxMessages'), function (indx, obj) {
+                if ($(obj).is(':checked')) {
+                    ids.push($(obj).val());
+                }
+            });
+
+            if (ids.length <= 0) {
+                $().General_ShowErrorMessage({message: message});
+                return;
+            }
+            
+            if (action == 'download-all' || action === 'delete-all') {
+                $.redirect(baseHttpPath + '/examiner/download-all', {ids: ids, _csrf: yii.getCsrfToken()});
+                return;
+            }
+
+            $.ajax({
+                type: 'POST',
+                url: baseHttpPath + '/examiner/' + action,
+                dataType: 'json',
+                data: {ids: ids, _csrf: yii.getCsrfToken()},
+                success: function (data, textStatus, jqXHR) {
+                    if (data.success == "1") {
+                        if (data.status == "1") {
+                        }
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                },
+                beforeSend: function (jqXHR, settings) {
+                },
+                complete: function (jqXHR, textStatus) {
+                }
+            });
+        });
     };
     return {
         init: function () {

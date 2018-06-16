@@ -97,8 +97,7 @@ $(".search__toggle #SearchToggle").on('click', function() {
 /* select dropdown js */
 /**********************************/
 
-$(".chznSearchSingle").chosen({width: '100%', disable_search: true});
-$(".chznSearchSingle").chosen({width: '100%'});
+$(".chzn-select").chosen({width: '100%'});
 
 /***********************************/
 /* Switchery Toggle */
