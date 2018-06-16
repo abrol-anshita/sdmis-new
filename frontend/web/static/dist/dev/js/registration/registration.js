@@ -794,6 +794,23 @@ RegistrationController.CreateUpdate = (function ($) {
                 }
             });
         });
+        function getCalendar(options) {
+            var examCenter = $('#registrationform-exam_center').val();
+            var params = {
+                examCenterId: examCenter
+            }
+            Object.assign(params, options);
+            $.ajax({
+                url: 'get-exam-center-calendar',
+                method: 'post',
+                data: params,
+                success: function (data) {
+                    if (data.status == 1) {
+                        $('.calendar__view').html(data.calendar);
+                    }
+                }
+            });
+        }
 
         $('#GetExamDate').on('click', function () {
             var country = $('#registrationform-exam_center_country').val();
@@ -805,17 +822,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 alert('Please select valid options from country, state, district and exam center');
                 return false;
             }
-
-            $.ajax({
-                url: 'get-exam-center-calendar',
-                method: 'post',
-                data: {examCenterId: examCenter},
-                success: function (data) {
-                    if (data.status == 1) {
-                        $('.calendar__view').html(data.calendar);
-                    }
-                }
-            });
+            getCalendar();
 
         });
         var date;
@@ -827,7 +834,6 @@ RegistrationController.CreateUpdate = (function ($) {
                 data: {},
                 success: function (data) {
                     if (data.status == 1) {
-                        console.log(data);
                         $('#subjectModalId').html(data.modal);
                         $('#subjectModal').modal();
                     }
@@ -847,35 +853,17 @@ RegistrationController.CreateUpdate = (function ($) {
                 data: {subjectCode: subject, centerId: centerId, date: date},
                 success: function (data) {
                     if (data.status == 1) {
-                        console.log(data);
                         $('#subjectModal').modal('hide');
-                        $('#GetExamDate').trigger('click');
-                    }
-                }
-            });
-        });
-
-        $('#subjectModalId').on('click', '#submitSubjectModal', function () {
-            var subject = $('#studentMainSubject').val();
-            var centerId = $('#registrationform-exam_center').val();
-            if (!subject || !centerId || !date) {
-                return false;
-            }
-            $.ajax({
-                url: 'submit-main-subject',
-                method: 'post',
-                data: {subjectCode: subject, centerId: centerId, date: date},
-                success: function (data) {
-                    if (data.status == 1) {
-                        $('#subjectModal').modal('hide');
-                        $('#GetExamDate').trigger('click');
+                        var nextMonth = $('.next__month').data('id');
+                        getCalendar({
+                            nextMonth: nextMonth - 1
+                        });
                     }
                 }
             });
         });
 
         $('.calendar__view').on('click', '.selected__subject', function () {
-
             var subject = $(this).data('code');
             var date = $(this).data('date');
             var centerId = $('#registrationform-exam_center').val();
@@ -891,12 +879,32 @@ RegistrationController.CreateUpdate = (function ($) {
                     success: function (data) {
                         if (data.status == 1) {
                             $('#subjectModal').modal('hide');
-                            $('#GetExamDate').trigger('click');
+                            var nextMonth = $('.next__month').data('id');
+                            getCalendar({
+                                nextMonth: nextMonth - 1
+                            });
                         }
                     }
                 });
             }
-
+        });
+        $('.calendar__view').on('click', '.next__month', function () {
+            var nextMonth = $(this).data('id');
+            if (!nextMonth) {
+                return false;
+            }
+            getCalendar({
+                nextMonth: nextMonth
+            });
+        });
+        $('.calendar__view').on('click', '.prev__month', function () {
+            var prevMonth = $(this).data('id');
+            if (!prevMonth) {
+                return false;
+            }
+            getCalendar({
+                prevMonth: prevMonth
+            });
         });
     }
     return {

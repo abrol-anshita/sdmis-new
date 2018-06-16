@@ -7,8 +7,8 @@ use yii\helpers\ArrayHelper;
         <div class="is__calendar-view__header--ls"><?= date('F', mktime(0, 0, 0, $month, 1, $year)); ?>, <?= $year ?></div>
         <div class="is__calendar-view__header--rs">
             <div class="is__calendar-view__header--rs--arrows">
-                <span class="arrow-prev"><i class="fa fa-angle-left"></i></span>
-                <span class="arrow-next"><i class="fa fa-angle-right"></i></span>
+                <span class="arrow-prev prev__month" data-id="<?= $prevMonth; ?>"><i class="fa fa-angle-left"></i></span>
+                <span class="arrow-next next__month" data-id="<?= $nextMonth; ?>"><i class="fa fa-angle-right"></i></span>
             </div>
         </div>
     </div>

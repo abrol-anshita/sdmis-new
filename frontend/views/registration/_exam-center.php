@@ -94,60 +94,6 @@ $form = ActiveForm::begin([
                                     <div class="col-12 calendar__view">
                                         
                                     </div>
-                                    <div class="col-12">
-                                        <div class="is__calendar-view p-0">
-                                            <div class="is__calendar-view__header">
-                                                <div class="is__calendar-view__header--ls">January, 2018</div>
-                                                <div class="is__calendar-view__header--rs">
-                                                    <div class="is__calendar-view__header--rs--current">Today</div>
-                                                    <div class="is__calendar-view__header--rs--arrows">
-                                                        <span class="arrow-prev"><i class="fa fa-angle-left"></i></span>
-                                                        <span class="arrow-next"><i class="fa fa-angle-right"></i></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="is__calendar-view__scrollable">
-                                                <div class="is__calendar-view__list">
-                                                    <div class="is__calendar-view__list--days">
-                                                        <ul>
-                                                            <li>Mon</li>
-                                                            <li>Tue</li>
-                                                            <li>Wed</li>
-                                                            <li>Thur</li>
-                                                            <li>Fri</li>
-                                                            <li>Sat</li>
-                                                            <li>Sun</li>
-                                                        </ul>
-                                                    </div>
-                                                    <div class="is__calendar-view__list--days-count">
-                                                        <ul>
-                                                            <li class="disabled"><a href="javascript:;"></a></li>
-                                                            <li class="disabled"><a href="javascript:;"></a></li>
-                                                            <li class="disabled"><a href="javascript:;"></a></li>
-                                                            <li class="disabled"><a href="javascript:;"></a></li>
-                                                            <li class="available" data-toggle="modal" data-target="#exampleModal"><a href="javascript:;">1 <span class="badge-area">50 Seats</span></a></li>
-                                                            <li class="not-available"><a href="javascript:;">2 <span class="badge-area">0 Seats</span></a></li>
-                                                            <li class="disabled"><a href="javascript:;">3 <span class="badge-area">Science</span></a></li>
-                                                            <li class="purpose"><a href="javascript:;">4 <span class="badge-area">Mathematics</span></a></li>
-                                                            <li class="available"><a href="javascript:;">5 <span class="badge-area">50 Seats</span></a></li>
-                                                            <li class="booked"><a href="javascript:;">6 <span class="badge-area">0 Seats</span></a></li>
-                                                            <li class="disabled"><a href="javascript:;">7 <span class="badge-area">Science</span></a></li>
-                                                            <li class="purpose"><a href="javascript:;">8 <span class="badge-area">Mathematics</span></a></li>
-                                                            <li class="booked"><a href="javascript:;">9 <span class="badge-area">50 Seats</span></a></li>
-                                                            <li class="disabled"><a href="javascript:;">10 <span class="badge-area">0 Seats</span></a></li>
-                                                            <li class="booked"><a href="javascript:;">11 <span class="badge-area">Mathematics</span></a></li>
-                                                            <li class="disabled"><a href="javascript:;">12 <span class="badge-area">Science</span></a></li>
-                                                            <li class="not-available"><a href="javascript:;">13 <span class="badge-area">0 Seats</span></a></li>
-                                                            <li class="available"><a href="javascript:;">14 <span class="badge-area">50 Seats</span></a></li>
-                                                            <li class="purpose"><a href="javascript:;">15 <span class="badge-area">Mathematics</span></a></li>
-                                                            <li class="disabled"><a href="javascript:;">16</a></li>
-                                                            <li class="disabled"><a href="javascript:;">17</a></li>
-                                                        </ul>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
                                 </div>
                             </div>
                         </div>

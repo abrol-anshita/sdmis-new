@@ -410,15 +410,34 @@ class RegistrationController extends AppController {
                 'seat' => $examCenterDetail['seats_available']
             ]);
             $studentExamDates = \common\models\ExamOnDemand::getStudentExamDates($postData['examCenterId']);
-            foreach ($examCenterDates as $key => $value)break;
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             if(!empty($examCenterDates)){
+                foreach ($examCenterDates as $key => $value)break;
                 $date = $key;
                 $month = date("n", strtotime($date));
                 $year = date("Y", strtotime($date));
+                $prevMonth = $month - 1;
+                $nextMonth = $month + 1;
+                if(!empty($postData['nextMonth'])){
+                    $month = $postData['nextMonth'];
+                    $prevMonth = $month - 1;
+                    $nextMonth = $month + 1;
+                }
+                if(!empty($postData['prevMonth'])){
+                    $month = $postData['prevMonth'];
+                    $prevMonth = $month - 1;
+                    $nextMonth = $month + 1;
+                }
                 $seats = $examCenterDetail['seats_available'];
-                $calendar = $this->renderPartial('partials/_calendar', ['month' => $month, 'year' => $year, 
-                    'examCenterDates'=> $examCenterDates, 'studentExamDates' => $studentExamDates, 'seats' => $seats, 'examCenterId' => $postData['examCenterId']]);
+                $calendar = $this->renderPartial('partials/_calendar', [
+                            'month' => $month, 
+                            'year' => $year, 
+                            'examCenterDates'=> $examCenterDates, 
+                            'studentExamDates' => $studentExamDates, 
+                            'examCenterId' => $postData['examCenterId'],
+                            'nextMonth' => $nextMonth,
+                            'prevMonth' => $prevMonth,
+                        ]);
                 return [
                     'status' => 1,
                     'calendar' => $calendar
