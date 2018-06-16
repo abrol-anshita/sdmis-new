@@ -206,36 +206,36 @@ if(subMenu) {
     subMenu.append("<span class='arrow'><i class='fa fa-angle-down'></i></span>");
 };
 
-var accordianMenu = $('.page__sidebar-standaloneNav-listing > li.sub-children > .arrow');
-$(accordianMenu).removeClass('active').prev('.sub-nav').slideUp();
+var accordianMenu = $('.page__sidebar-standaloneNav-listing > li.sub-children > a');
+$(accordianMenu).next('.sub-nav').slideUp();
 $(accordianMenu).on('click', function (e) {
     e.preventDefault();
     e.stopPropagation();
     if ($(this).hasClass('active')) {
-        $(this).removeClass('active').prev('.sub-nav').slideUp();
+        $(this).next('.sub-nav').slideUp();
         $(this).parent('.sub-children').removeClass('active');
     }
     else {
-        accordianMenu.removeClass('active').prev('.sub-nav').slideUp();
+        accordianMenu.next('.sub-nav').slideUp();
         accordianMenu.parent('.sub-children').removeClass('active');
-        $(this).addClass('active').prev('.sub-nav').slideToggle();
+        $(this).next('.sub-nav').slideToggle();
         $(this).parent('.sub-children').addClass('active');
     };
 });
 
-var accordianSubMenu = $('.page__sidebar-standaloneNav-listing .sub-nav > li.sub-children .arrow');
-$(accordianSubMenu).removeClass('active').prev('.sub-sub-nav').slideUp();
-$(accordianSubMenu).on('click', function (e) {
-    e.preventDefault();
-    e.stopPropagation();
-    if ($(this).hasClass('active')) {
-        $(this).removeClass('active').prev('.sub-sub-nav').slideUp();
-    }
-    else {
-        accordianSubMenu.removeClass('active').prev('.sub-sub-nav').slideUp();
-        $(this).addClass('active').prev('.sub-sub-nav').slideToggle();
-    };
-});
+//var accordianSubMenu = $('.page__sidebar-standaloneNav-listing .sub-nav > li.sub-children .arrow');
+//$(accordianSubMenu).removeClass('active').prev('.sub-sub-nav').slideUp();
+//$(accordianSubMenu).on('click', function (e) {
+//    e.preventDefault();
+//    e.stopPropagation();
+//    if ($(this).hasClass('active')) {
+//        $(this).removeClass('active').prev('.sub-sub-nav').slideUp();
+//    }
+//    else {
+//        accordianSubMenu.removeClass('active').prev('.sub-sub-nav').slideUp();
+//        $(this).addClass('active').prev('.sub-sub-nav').slideToggle();
+//    };
+//});
 
 
 
