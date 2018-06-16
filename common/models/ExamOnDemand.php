@@ -93,5 +93,28 @@ class ExamOnDemand extends BaseExamOnDemand
         ];
         return self::findByParams($params);
     }
-
+    
+    public function getStudentExamDates($centerId)
+    {
+        $data =  self::find()
+                ->select('exam_on_demand.*, subject.name')
+                ->leftJoin('subject', 'exam_on_demand.subject_code = subject.code')
+                ->where('exam_on_demand.exam_center_id=:centerId', [':centerId' => $centerId])
+                ->andWhere('exam_on_demand.student_id=:studentId', [':studentId' => Yii::$app->student->identity->id])
+                ->orderBy(['subject.name' => SORT_ASC])
+                ->asArray()
+                ->all();
+        $list = [];
+        if ($data !== NULL) {
+            foreach ($data as $value) {
+                $list[$value['proposed_date']] = [$value['subject_code'], $value['name'],];
+            }
+        }
+        return $list;
+    }
+    
+    public static function findByKeys($params = [])
+    {
+        return self::findByParams($params);
+    }
 }

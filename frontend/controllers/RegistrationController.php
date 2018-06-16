@@ -403,18 +403,22 @@ class RegistrationController extends AppController {
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
             }
             $examCenterDetail = \common\models\ExamCenter::findById($postData['examCenterId']);
-            $examCenterDates= \common\models\ExamCenterCalendar::getExamDates($postData['examCenterId'], [
-                'resultCount' => 'all',
-                'orderBy' => ['exam_center_calendar.date' => SORT_ASC]
+            if(empty($examCenterDetail['seats_available'])){
+                throw new \components\exceptions\AppException('No seats available for this center!!');
+            }
+            $examCenterDates = \common\models\ExamCenterCalendar::getExamDates($postData['examCenterId'], [
+                'seat' => $examCenterDetail['seats_available']
             ]);
+            $studentExamDates = \common\models\ExamOnDemand::getStudentExamDates($postData['examCenterId']);
+            foreach ($examCenterDates as $key => $value)break;
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             if(!empty($examCenterDates)){
-                $date = $examCenterDates[0];
+                $date = $key;
                 $month = date("n", strtotime($date));
                 $year = date("Y", strtotime($date));
                 $seats = $examCenterDetail['seats_available'];
                 $calendar = $this->renderPartial('partials/_calendar', ['month' => $month, 'year' => $year, 
-                    'examCenterDates'=> $examCenterDates, 'seats' => $seats, 'examCenterId' => $postData['examCenterId']]);
+                    'examCenterDates'=> $examCenterDates, 'studentExamDates' => $studentExamDates, 'seats' => $seats, 'examCenterId' => $postData['examCenterId']]);
                 return [
                     'status' => 1,
                     'calendar' => $calendar
@@ -464,7 +468,7 @@ class RegistrationController extends AppController {
         $model->exam_center_id = $postData['centerId'];
         $model->subject_code = $postData['subjectCode'];
         $model->student_id = Yii::$app->student->identity->id;
-        $model->confirm_date = date('Y-m-d', strtotime($postData['date']));
+        $model->proposed_date = date('Y-m-d', strtotime($postData['date']));
         if($model->save()){
             return [
                 'status' => 1,
@@ -472,6 +476,32 @@ class RegistrationController extends AppController {
             ];
         }
         
+        return [
+            'status' => 0,
+            'message' => 'subject saved !!'
+        ];
+    }
+    
+    public function actionDeleteMainSubject()
+    {
+        $postData = Yii::$app->request->post();
+        if(empty($postData)){
+            throw new \components\exceptions\AppException('Invalid Args supplied !!');
+        }
+        Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $model =  \common\models\ExamOnDemand::findByKeys([
+            'centerId' => $postData['centerId'],
+            'subjectCode' => $postData['subjectCode'],
+            'proposeDate' => $postData['date'],
+            'studentId' => \Yii::$app->student->identity->id,
+            'resultFormat' => 'object' 
+        ]);
+        if(!empty($model) && $model->delete()){
+            return [
+                'status' => 1,
+                'message' => 'subject Removed !!'
+            ];
+        }
         return [
             'status' => 0,
             'message' => 'subject saved !!'

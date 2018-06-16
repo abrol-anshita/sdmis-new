@@ -45,15 +45,18 @@ use yii\helpers\ArrayHelper;
                         $date = date('Y-m-d', mktime(0, 0, 0, $month, $list_day, $year));
                         $weekday = date('l', strtotime($date));
                         //echo $weekday; die;
-                        $class = '';
-                        $span = '';
-                        if (ArrayHelper::isIn($date, $examCenterDates) && $seats> 0) {
-                            $span = '<span class="badge-area">' . $seats . ' seats</span>';
-                            $class = "available show__subject";
-                        }
-                        if($seats == 0){
-                            $span = '<span class="badge-area">' . $seats . ' seats</span>';
-                            $class = "booked";
+                        $class = ''; $span = '';
+                        if (ArrayHelper::keyExists($date, $studentExamDates)) {
+                            $span = '<span class="badge-area selected__subject" data-date='. $date .' data-code= '.$studentExamDates[$date][0].'>' . $studentExamDates[$date][1] . ' </span>';
+                            $class = "purpose";
+                        }elseif (ArrayHelper::keyExists($date, $examCenterDates)) {
+                            if($examCenterDates[$date] == 0){
+                                $class = "booked";
+                            }else{
+                                $class = "available show__subject";
+                            }
+                            $span = '<span class="badge-area">' . $examCenterDates[$date] . ' seats</span>';
+                            
                         }
                         echo '<li  class="allocation ' . $class . '" data-date="' . date('d-m-Y', mktime(0, 0, 0, $month, $list_day, $year)) . '">'
                                 . '<a href="javascript:;">' . $list_day . $span . '</a></li>';

@@ -10,19 +10,16 @@ use common\models\base\ExamCenterCalendar as BaseExamCenterCalendar;
  *
  * @author Pawan Kumar
  */
-class ExamCenterCalendar extends BaseExamCenterCalendar
-{
+class ExamCenterCalendar extends BaseExamCenterCalendar {
 
-    public static function primaryKey()
-    {
-        return  ['exam_center_id', 'date'];
+    public static function primaryKey() {
+        return ['exam_center_id', 'date'];
     }
 
     /**
      * @inheritdoc
      */
-    public function behaviors()
-    {
+    public function behaviors() {
         return [
             [
                 'class' => \yii\behaviors\TimestampBehavior::className(),
@@ -33,15 +30,13 @@ class ExamCenterCalendar extends BaseExamCenterCalendar
         ];
     }
 
-    private static function findByParams($params = [])
-    {
+    private static function findByParams($params = []) {
         $modelAQ = self::find();
         $tableName = self::tableName();
 
         if (isset($params['selectCols']) && !empty($params['selectCols'])) {
             $modelAQ->select($params['selectCols']);
-        }
-        else {
+        } else {
             $modelAQ->select($tableName . '.*');
         }
 
@@ -55,19 +50,26 @@ class ExamCenterCalendar extends BaseExamCenterCalendar
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
-    
-    public static function findByExamCenterId($examCenterId, $params =[])
-    {
+
+    public static function findByExamCenterId($examCenterId, $params = []) {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['examCenterId' => $examCenterId], $params));
     }
-    
-    public static function getExamDates($id, $params = [])
-    {
-        $data = self::findByExamCenterId($id, $params);
+
+    public static function getExamDates($id, $params = []) {
+        $data = Yii::$app->db->createCommand('SELECT `exam_center_calendar`.*, COALESCE(c, 0) AS centerCount
+                FROM `exam_center_calendar`
+                LEFT JOIN (SELECT exam_on_demand.proposed_date, exam_on_demand.exam_center_id, COUNT(*) c 
+                FROM `exam_on_demand`
+                GROUP BY exam_on_demand.proposed_date) `exam_on_demand`
+                ON `exam_center_calendar`.exam_center_id = `exam_on_demand`.exam_center_id AND 
+                exam_center_calendar.`date` = exam_on_demand.`proposed_date` AND
+                exam_center_calendar.`exam_center_id` = ' .$id. '
+                ORDER BY exam_center_calendar.`date`')
+                ->queryAll();
         $list = [];
-        if(!empty($data)){
+        if (!empty($data)) {
             foreach ($data as $key => $value) {
-                $list[] = $value['date'];
+                $list[ $value['date']] =  $params['seat'] - $value['centerCount'];
             }
         }
         return $list;

@@ -278,7 +278,7 @@ RegistrationController.CreateUpdate = (function ($) {
     function getDistrict() {
         var state = $('#registrationform-permanent_state').val();
         var district = $('#registrationform-permanent_district').val();
-        if (state ) {
+        if (state) {
             $.ajax({
                 url: 'get-district',
                 method: 'post',
@@ -731,92 +731,92 @@ RegistrationController.CreateUpdate = (function ($) {
             }
         });
     }
-    function getExamCenterData(){
-        $('#registrationform-exam_center_country').on('change', function(){
-           var country = $(this).val();
-           if(!country){
-               $('#registrationform-exam_center_state').html('');
-               $('#registrationform-exam_center_state').trigger('chosen:updated');
-               
-               $('#registrationform-exam_center_district').html('');
-               $('#registrationform-exam_center_district').trigger('chosen:updated');
-               
-               $('#registrationform-exam_center').html('');
-               $('#registrationform-exam_center').trigger('chosen:updated');
-               return false;
-           }
-           $.ajax({
-               url: 'get-state',
-               method: 'post',
-               data:{country: country},
-               success: function(data){
-                   $('select#registrationform-exam_center_state').html(data);
-                   $('#registrationform-exam_center_state').trigger('chosen:updated');
-               }
-           });
+    function getExamCenterData() {
+        $('#registrationform-exam_center_country').on('change', function () {
+            var country = $(this).val();
+            if (!country) {
+                $('#registrationform-exam_center_state').html('');
+                $('#registrationform-exam_center_state').trigger('chosen:updated');
+
+                $('#registrationform-exam_center_district').html('');
+                $('#registrationform-exam_center_district').trigger('chosen:updated');
+
+                $('#registrationform-exam_center').html('');
+                $('#registrationform-exam_center').trigger('chosen:updated');
+                return false;
+            }
+            $.ajax({
+                url: 'get-state',
+                method: 'post',
+                data: {country: country},
+                success: function (data) {
+                    $('select#registrationform-exam_center_state').html(data);
+                    $('#registrationform-exam_center_state').trigger('chosen:updated');
+                }
+            });
         });
-        
-        $('#registrationform-exam_center_state').on('change', function(){
-           var state = $(this).val();
-           if(!state){
-               $('#registrationform-exam_center_district').html('');
-               $('#registrationform-exam_center_district').trigger('chosen:updated');
-               
-               $('#registrationform-exam_center').html('');
-               $('#registrationform-exam_center').trigger('chosen:updated');
-               return false;
-           }
-           $.ajax({
-               url: 'get-district',
-               method: 'post',
-               data:{state: state},
-               success: function(data){
-                   $('select#registrationform-exam_center_district').html(data);
-                   $('#registrationform-exam_center_district').trigger('chosen:updated');
-               }
-           });
+
+        $('#registrationform-exam_center_state').on('change', function () {
+            var state = $(this).val();
+            if (!state) {
+                $('#registrationform-exam_center_district').html('');
+                $('#registrationform-exam_center_district').trigger('chosen:updated');
+
+                $('#registrationform-exam_center').html('');
+                $('#registrationform-exam_center').trigger('chosen:updated');
+                return false;
+            }
+            $.ajax({
+                url: 'get-district',
+                method: 'post',
+                data: {state: state},
+                success: function (data) {
+                    $('select#registrationform-exam_center_district').html(data);
+                    $('#registrationform-exam_center_district').trigger('chosen:updated');
+                }
+            });
         });
-        
-        $('#registrationform-exam_center_district').on('change', function(){
-           var district = $(this).val();
-           if(!district){
-               $('#registrationform-exam_center').html('');
-               $('#registrationform-exam_center').trigger('chosen:updated');
-               return false;
-           }
-           $.ajax({
-               url: 'get-exam-center',
-               method: 'post',
-               data:{district: district},
-               success: function(data){
-                   $('select#registrationform-exam_center').html(data);
-                   $('#registrationform-exam_center').trigger('chosen:updated');
-               }
-           });
+
+        $('#registrationform-exam_center_district').on('change', function () {
+            var district = $(this).val();
+            if (!district) {
+                $('#registrationform-exam_center').html('');
+                $('#registrationform-exam_center').trigger('chosen:updated');
+                return false;
+            }
+            $.ajax({
+                url: 'get-exam-center',
+                method: 'post',
+                data: {district: district},
+                success: function (data) {
+                    $('select#registrationform-exam_center').html(data);
+                    $('#registrationform-exam_center').trigger('chosen:updated');
+                }
+            });
         });
-        
-        $('#GetExamDate').on('click', function() {
+
+        $('#GetExamDate').on('click', function () {
             var country = $('#registrationform-exam_center_country').val();
             var state = $('#registrationform-exam_center_state').val();
             var district = $('#registrationform-exam_center_district').val();
             var examCenter = $('#registrationform-exam_center').val();
-            
-            if(!country || !state || !district || !examCenter){
+
+            if (!country || !state || !district || !examCenter) {
                 alert('Please select valid options from country, state, district and exam center');
                 return false;
             }
-            
+
             $.ajax({
                 url: 'get-exam-center-calendar',
                 method: 'post',
-                data: { examCenterId: examCenter },
-                success: function(data){
-                    if(data.status == 1){
+                data: {examCenterId: examCenter},
+                success: function (data) {
+                    if (data.status == 1) {
                         $('.calendar__view').html(data.calendar);
                     }
                 }
             });
-            
+
         });
         var date;
         $('.calendar__view').on('click', '.show__subject', function () {
@@ -825,8 +825,8 @@ RegistrationController.CreateUpdate = (function ($) {
                 url: 'get-main-subject',
                 method: 'post',
                 data: {},
-                success: function(data){
-                    if(data.status == 1){
+                success: function (data) {
+                    if (data.status == 1) {
                         console.log(data);
                         $('#subjectModalId').html(data.modal);
                         $('#subjectModal').modal();
@@ -834,25 +834,69 @@ RegistrationController.CreateUpdate = (function ($) {
                 }
             });
         });
-        
-        $('#subjectModalId').on('click', '#submitSubjectModal', function(){
+
+        $('#subjectModalId').on('click', '#submitSubjectModal', function () {
             var subject = $('#studentMainSubject').val();
             var centerId = $('#registrationform-exam_center').val();
-            if(!subject || !centerId || !date){
+            if (!subject || !centerId || !date) {
                 return false;
             }
             $.ajax({
                 url: 'submit-main-subject',
                 method: 'post',
-                data: {subjectCode : subject, centerId: centerId, date: date},
-                success: function(data){
-                    if(data.status == 1){
+                data: {subjectCode: subject, centerId: centerId, date: date},
+                success: function (data) {
+                    if (data.status == 1) {
                         console.log(data);
                         $('#subjectModal').modal('hide');
+                        $('#GetExamDate').trigger('click');
                     }
                 }
             });
-            console.log();
+        });
+
+        $('#subjectModalId').on('click', '#submitSubjectModal', function () {
+            var subject = $('#studentMainSubject').val();
+            var centerId = $('#registrationform-exam_center').val();
+            if (!subject || !centerId || !date) {
+                return false;
+            }
+            $.ajax({
+                url: 'submit-main-subject',
+                method: 'post',
+                data: {subjectCode: subject, centerId: centerId, date: date},
+                success: function (data) {
+                    if (data.status == 1) {
+                        $('#subjectModal').modal('hide');
+                        $('#GetExamDate').trigger('click');
+                    }
+                }
+            });
+        });
+
+        $('.calendar__view').on('click', '.selected__subject', function () {
+
+            var subject = $(this).data('code');
+            var date = $(this).data('date');
+            var centerId = $('#registrationform-exam_center').val();
+            if (!subject || !centerId || !date) {
+                return false;
+            }
+            var result = confirm("Are you sure you want to De-Select this date!!");
+            if (result) {
+                $.ajax({
+                    url: 'delete-main-subject',
+                    method: 'post',
+                    data: {subjectCode: subject, centerId: centerId, date: date},
+                    success: function (data) {
+                        if (data.status == 1) {
+                            $('#subjectModal').modal('hide');
+                            $('#GetExamDate').trigger('click');
+                        }
+                    }
+                });
+            }
+
         });
     }
     return {
