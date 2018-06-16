@@ -812,7 +812,7 @@ RegistrationController.CreateUpdate = (function ($) {
             });
         }
 
-        $('#GetExamDate').on('click', function () {
+        $('#registrationform-exam_center').on('change', function () {
             var country = $('#registrationform-exam_center_country').val();
             var state = $('#registrationform-exam_center_state').val();
             var district = $('#registrationform-exam_center_district').val();

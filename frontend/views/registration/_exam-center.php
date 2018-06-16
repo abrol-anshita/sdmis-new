@@ -76,10 +76,6 @@ $form = ActiveForm::begin([
                                                 ->label('<span class="is__form__label--title">Exam Center</span>');
                                         ?> 
                                     </div>
-                                    <div class="col-12">
-                                        <?= Html::button('Get Exam Dates', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'GetExamDate']) ?>
-                                        <div class="clearfix"></div> 
-                                    </div>
                                 </div>
                             </div>
                             <div class="is__calendar p-0 pt-3">
