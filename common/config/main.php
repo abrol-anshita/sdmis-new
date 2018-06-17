@@ -14,7 +14,6 @@ return [
             'class' => 'common\components\User',
             'identityClass' => 'common\models\User',
             'enableAutoLogin' => false,
-            'authTimeout' => 60 * 30,
             'loginUrl' => ['admin/auth/login'],
             'identityCookie' => [
                 'name' => '_nios-user',
@@ -24,7 +23,6 @@ return [
             'class' => 'yii\web\User',
             'identityClass' => 'common\models\Student',
             'enableAutoLogin' => false,
-            'authTimeout' => 60 * 30,
             'loginUrl' => ['auth/login'],
             'identityCookie' => [
                 'name' => '_nios-student',

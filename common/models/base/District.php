@@ -8,10 +8,8 @@ use Yii;
  * This is the model class for table "district".
  *
  * @property string $guid
- * @property string $regional_center_code
  * @property int $state_code
  * @property string $name
- * @property string $region_code
  * @property int $code
  * @property int $is_study_center_district
  * @property int $is_active
@@ -24,6 +22,7 @@ use Yii;
  * @property User $createdBy
  * @property User $modifiedBy
  * @property State $stateCode
+ * @property StudyCenter[] $studyCenters
  */
 class District extends \yii\db\ActiveRecord
 {
@@ -44,7 +43,6 @@ class District extends \yii\db\ActiveRecord
             [['state_code', 'code', 'is_study_center_district', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['name', 'code'], 'required'],
             [['guid'], 'string', 'max' => 36],
-            [['regional_center_code', 'region_code'], 'string', 'max' => 10],
             [['name'], 'string', 'max' => 100],
             [['guid'], 'unique'],
             [['code'], 'unique'],
@@ -61,10 +59,8 @@ class District extends \yii\db\ActiveRecord
     {
         return [
             'guid' => Yii::t('app', 'Guid'),
-            'regional_center_code' => Yii::t('app', 'Regional Center Code'),
             'state_code' => Yii::t('app', 'State Code'),
             'name' => Yii::t('app', 'Name'),
-            'region_code' => Yii::t('app', 'Region Code'),
             'code' => Yii::t('app', 'Code'),
             'is_study_center_district' => Yii::t('app', 'Is Study Center District'),
             'is_active' => Yii::t('app', 'Is Active'),
@@ -98,5 +94,13 @@ class District extends \yii\db\ActiveRecord
     public function getStateCode()
     {
         return $this->hasOne(State::className(), ['code' => 'state_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyCenters()
+    {
+        return $this->hasMany(StudyCenter::className(), ['district_code' => 'code']);
     }
 }

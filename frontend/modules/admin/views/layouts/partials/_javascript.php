@@ -26,22 +26,23 @@
  
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/js/app.js"></script>
     
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/common/status.js"></script>
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/common/app.js"></script>
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/common/yii.js"></script>
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/common/yii.gridView.js"></script>
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/common/jquery.pjax.js"></script>
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/common/yii.validation.js"></script>
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/common/yii.activeForm.js"></script>
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/common/flash-message.js"></script>
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/common/uploadfile.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/common/status.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/common/app.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/common/yii.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/common/yii.gridView.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/common/jquery.pjax.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/common/yii.validation.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/common/yii.activeForm.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/common/flash-message.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/common/uploadfile.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/location/location.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/academic-year/academic-year.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/block-date/block-date.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/examcenter/examcenter.js"></script>
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/user/user.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/user/user.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/examcenter/calendar.js"></script>
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/examiner/examiner.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/examiner/examiner.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/regional/regional.js"></script>
 <?php endif; ?>
     
 <script type="text/javascript">

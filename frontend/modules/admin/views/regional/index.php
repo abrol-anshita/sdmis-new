@@ -4,7 +4,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 
 $this->title = 'Regional Center';
-$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -46,6 +46,38 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'attribute' => 'name',
                                             ],
                                             [
+                                                'header' => 'State',
+                                                'attribute' => 'state_code',
+                                                'value' => function ($model) {
+                                                    return $model->stateCode->name;
+                                                },
+                                            ],
+                                            [
+                                                'header' => 'District',
+                                                'attribute' => 'district_code',
+                                                'value' => function ($model) {
+                                                    return $model->districtCode->name;
+                                                },
+                                            ],
+                                            [
+                                                'attribute' => 'email',
+                                            ],
+                                            [
+                                                'header' => 'Mobile',
+                                                'attribute' => 'mobile_no',
+                                            ],
+                                            [
+                                                'header' => 'Phone',
+                                                'attribute' => 'phone_no',
+                                            ],
+                                            [
+                                                'header' => 'Fax',
+                                                'attribute' => 'fax_no',
+                                            ],
+                                            [
+                                                'attribute' => 'alternet_email',
+                                            ],
+                                            [
                                                 'attribute' => 'is_active',
                                                 'header' => 'Status',
                                                 'format' => 'raw',
@@ -53,10 +85,10 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     if ($model->is_active) {
-                                                        return Html::a("<span class='badge badge-success'>Active</span><i class='fa fa-spin fa-spinner hide'></i>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['regional/center/status', 'guid' => $model->guid])]);
+                                                        return Html::a("<span class='badge badge-success'>Active</span><i class='fa fa-spin fa-spinner hide'></i>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['regional/status', 'guid' => $model->guid])]);
                                                     }
                                                     else {
-                                                        return Html::a("<span class='badge badge-danger'>Inactive</span><i class='fa fa-spin fa-spinner hide'></i>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['regional/center/status', 'guid' => $model->guid])]);
+                                                        return Html::a("<span class='badge badge-danger'>Inactive</span><i class='fa fa-spin fa-spinner hide'></i>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['regional/status', 'guid' => $model->guid])]);
                                                     }
                                                 },
                                             ],
@@ -66,12 +98,12 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'template' => '{update} {delete}',
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['regional/center/edit', 'guid' => $model->guid]), [
+                                                        return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['regional/edit', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),
                                                         ]);
                                                     },
                                                     'delete' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['regional/center/delete', 'guid' => $model->guid]), [
+                                                        return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['regional/delete', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Delete'),
                                                                     'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
                                                                     'data-method' => 'post',

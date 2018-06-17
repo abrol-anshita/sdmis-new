@@ -5,14 +5,14 @@ namespace common\models\search;
 use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use common\models\RegionalCenter;
+use common\models\Regional;
 
 /**
  * Description of RegionalCenterSearch
  *
  * @author Pawan Kumar
  */
-class RegionalCenterSearch extends RegionalCenter
+class RegionalSearch extends Regional
 {
 
     public $name;
@@ -45,7 +45,7 @@ class RegionalCenterSearch extends RegionalCenter
      */
     public function search($params)
     {
-        $query = RegionalCenter::find();
+        $query = Regional::find();
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -53,7 +53,7 @@ class RegionalCenterSearch extends RegionalCenter
 
         $this->load($params);
 
-        $query->andFilterWhere(['like', 'regional_center.name', $this->name]);
+        $query->andFilterWhere(['like', 'regional.name', $this->name]);
         $query->orderBy(['created_on' => SORT_DESC]);
 
         return $dataProvider;

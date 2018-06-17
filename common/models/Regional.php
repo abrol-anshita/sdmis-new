@@ -1,15 +1,16 @@
 <?php
+
 namespace common\models;
 
 use Yii;
-use common\models\base\RegionalCenter as BaseRegionalCenter;
+use common\models\base\Regional as BaseRegional;
 
 /**
- * Description of RegionalCenter
+ * Description of Regional
  *
  * @author Pawan Kumar
  */
-class RegionalCenter extends BaseRegionalCenter
+class Regional extends BaseRegional
 {
 
     /**
@@ -28,7 +29,7 @@ class RegionalCenter extends BaseRegionalCenter
             \components\behaviors\GuidBehavior::className()
         ];
     }
-    
+
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -40,10 +41,10 @@ class RegionalCenter extends BaseRegionalCenter
             $modelAQ->select(self::tableName() . '.*');
         }
 
-        if (isset($params['id'])) {
-            $modelAQ->andWhere(self::tableName() . '.id =:id', [':id' => $params['id']]);
+        if (isset($params['guid'])) {
+            $modelAQ->andWhere(self::tableName() . '.guid =:guid', [':guid' => $params['guid']]);
         }
-        
+
         if (isset($params['code'])) {
             $modelAQ->andWhere(self::tableName() . '.code =:code', [':code' => $params['code']]);
         }
@@ -64,12 +65,12 @@ class RegionalCenter extends BaseRegionalCenter
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
-    
+
     public static function findByCode($code, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
     }
-    
+
     public static function getRegionalCenterList($params = [])
     {
         return self::findByParams($params);
@@ -84,7 +85,7 @@ class RegionalCenter extends BaseRegionalCenter
     {
         $queryParams = [
             'selectCols' => [
-                'regional.id', 'regional.name'
+                'regional.code', 'regional.name'
             ],
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'resultCount' => 'all',
@@ -93,7 +94,7 @@ class RegionalCenter extends BaseRegionalCenter
         $list = [];
         if ($regionalCenterModel !== NULL) {
             foreach ($regionalCenterModel as $regionalCenter) {
-                $list[$regionalCenter['id']] = $regionalCenter['name'];
+                $list[$regionalCenter['code']] = $regionalCenter['name'];
             }
         }
         return $list;

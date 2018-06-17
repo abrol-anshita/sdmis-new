@@ -3,11 +3,10 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
-use yii\helpers\ArrayHelper;
+
 
 $hide = (isset($model->id) && ($model->id) > 0 ) ? 'hide' : '';
 $stateDropDownList = common\models\location\State::getStateDropdown();
-$regionalCenterDropDownList = common\models\RegionalCenter::getRegionalCenterDropdown();
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -73,28 +72,6 @@ $form = ActiveForm::begin([
         ?>
     </div>
 </div>
-<div class="row">
-
-    <div class="col-md-6 col-xs-12">
-        <?=
-                $form->field($model, 'regional_center_code', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList([], ['class' => 'chzn-select']
-                )->label('Regional Center')
-        ?>
-    </div>
-    <div class="col-md-6 col-xs-12">
-        <?=
-        $form->field($model, 'region_code')->textInput([
-            'autofocus' => true,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Region Code'
-        ])->label('Region Code')
-        ?>
-    </div>
-</div>
-
 <div class="row">
     <div class="col-md-12 col-xs-12">
         <div class="form-group">
