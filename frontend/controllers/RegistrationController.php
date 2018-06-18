@@ -590,6 +590,17 @@ class RegistrationController extends AppController {
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
                         'studyCenterCode' => $postData['code']
             ]);
+            $studyCenterSeat = \common\models\StudyCenterSeat::find()->where([
+                        'study_center_code' => $postData['code'],
+                        'stream_code' => Yii::$app->student->identity->stream_code,
+                        'block_code' => Yii::$app->student->identity->block_code
+                    ])->one();
+            if (empty($studyCenterSeat)) {
+                return [
+                    'status' => 0,
+                    'message' => 'No Seats are available in this Study Center !!'
+                ];
+            }
             $newPreference = 0;
             if (!empty($studentStudyCenter)) {
                 $studentStudyCenter->perference = $postData['pref'];
@@ -601,17 +612,10 @@ class RegistrationController extends AppController {
                 $studentStudyCenter->perference = $postData['pref'];
                 $newPreference = 1;
             }
-            if ($studentStudyCenter->save()) {
-                if($newPreference){
-                    $studyCenterSeat = \common\models\StudyCenterSeat::find()->where([
-                        'study_center_code' => $postData['code'], 
-                        'stream_code' => Yii::$app->student->identity->stream_code,
-                        'block_code' => Yii::$app->student->identity->block_code
-                        ])->one();
-                    if(!empty($studyCenterSeat)){
+            if ($studyCenterSeat->seats_consumed < $studyCenterSeat->seats_available && $studentStudyCenter->save()) {
+                if ($newPreference) {
                         $studyCenterSeat->seats_consumed += 1;
                         $studyCenterSeat->save();
-                    }
                 }
                 return [
                     'status' => 1,
@@ -639,11 +643,11 @@ class RegistrationController extends AppController {
             if (!empty($studentStudyCenter)) {
                 if ($studentStudyCenter->delete()) {
                     $studyCenterSeat = \common\models\StudyCenterSeat::find()->where([
-                        'study_center_code' => $postData['code'], 
-                        'stream_code' => Yii::$app->student->identity->stream_code,
-                        'block_code' => Yii::$app->student->identity->block_code
-                        ])->one();
-                    if(!empty($studyCenterSeat)){
+                                'study_center_code' => $postData['code'],
+                                'stream_code' => Yii::$app->student->identity->stream_code,
+                                'block_code' => Yii::$app->student->identity->block_code
+                            ])->one();
+                    if (!empty($studyCenterSeat)) {
                         $studyCenterSeat->seats_consumed -= 1;
                         $studyCenterSeat->save();
                     }
