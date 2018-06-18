@@ -135,11 +135,18 @@ class RegistrationForm extends \yii\base\Model {
     public $ss_group_e;
     public $ss_group_f;
     public $ss_pilot;
+    
     // Fifth Step
     public $exam_center;
     public $exam_center_country;
     public $exam_center_state;
     public $exam_center_district;
+    
+    // Sixth Step
+    public $study_center;
+    public $study_center_country;
+    public $study_center_state;
+    public $study_center_district;
     
 
     const SCENARIO_FIRST_STEP = 'firstStep';
@@ -147,6 +154,7 @@ class RegistrationForm extends \yii\base\Model {
     const SCENARIO_THIRD_STEP = 'thirdStep';
     const SCENARIO_FOURTH_STEP = 'fourthStep';
     const SCENARIO_FIFTH_STEP = 'fifthStep';
+    const SCENARIO_SIXTH_STEP = 'sixthStep';
 
     public function rules() {
         return [
@@ -312,6 +320,7 @@ class RegistrationForm extends \yii\base\Model {
             ],
 //            [['exam_center_country', 'exam_center_state', 'exam_center_district', 'exam_center'], 'required', 'on' => self::SCENARIO_FIFTH_STEP],
             [['exam_center_country', 'exam_center_state', 'exam_center_district', 'exam_center'], 'integer'],
+            [['study_center_country', 'study_center_state', 'study_center_district', 'study_center'], 'integer'],
         ];
     }
 
@@ -339,6 +348,9 @@ class RegistrationForm extends \yii\base\Model {
             'ss_group_aa', 'ss_group_ab', 'ss_group_b', 'ss_group_c', 'ss_group_d', 'ss_group_e', 'ss_group_f', 'ss_pilot'];
 
         $scenarios[self::SCENARIO_FIFTH_STEP] = ['exam_center_country', 'exam_center_state', 'exam_center_district', 'exam_center'];
+        
+        $scenarios[self::SCENARIO_SIXTH_STEP] = ['study_center_country', 'study_center_state', 'study_center_district', 'study_center'];
+        
         return $scenarios;
     }
 

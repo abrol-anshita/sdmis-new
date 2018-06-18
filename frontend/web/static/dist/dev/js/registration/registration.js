@@ -16,6 +16,7 @@ RegistrationController.CreateUpdate = (function ($) {
         checkForm();
         validateSubject();
         getExamCenterData();
+        getStudyCenterData();
         $('#BasicDetailForm').on('afterValidate', function (event, messages, errorAttributes) {
             if ($('#BasicDetailForm').find('.has-error').length) {
                 $("#accordion .collapse").each(function (index, value) {
@@ -925,6 +926,78 @@ RegistrationController.CreateUpdate = (function ($) {
             });
             return false;
         });
+    }
+    function getStudyCenterData(){
+        $('#registrationform-study_center_country').on('change', function () {
+            var country = $(this).val();
+            if (!country) {
+                $('#registrationform-study_center_state').html('');
+                $('#registrationform-study_center_state').trigger('chosen:updated');
+
+                $('#registrationform-study_center_district').html('');
+                $('#registrationform-study_center_district').trigger('chosen:updated');
+                return false;
+            }
+            $.ajax({
+                url: 'get-state',
+                method: 'post',
+                data: {country: country},
+                success: function (data) {
+                    $('select#registrationform-study_center_state').html(data);
+                    $('#registrationform-study_center_state').trigger('chosen:updated');
+                }
+            });
+        });
+
+        $('#registrationform-study_center_state').on('change', function () {
+            var state = $(this).val();
+            if (!state) {
+                $('#registrationform-study_center_district').html('');
+                $('#registrationform-study_center_district').trigger('chosen:updated');
+                return false;
+            }
+            $.ajax({
+                url: 'get-district',
+                method: 'post',
+                data: {state: state},
+                success: function (data) {
+                    $('select#registrationform-study_center_district').html(data);
+                    $('#registrationform-study_center_district').trigger('chosen:updated');
+                }
+            });
+        });
+
+        $('#registrationform-study_center_district').on('change', function () {
+            var district = $(this).val();
+            if (!district) {
+                return false;
+            }
+            $.ajax({
+                url: 'get-study-center',
+                method: 'post',
+                data: {district: district},
+                success: function (data) {
+                    console.log(data);
+                }
+            });
+        });
+//        function getCalendar(options) {
+//            var examCenter = $('#registrationform-exam_center').val();
+//            var params = {
+//                examCenterId: examCenter
+//            }
+//            Object.assign(params, options);
+//            $.ajax({
+//                url: 'get-exam-center-calendar',
+//                method: 'post',
+//                data: params,
+//                success: function (data) {
+//                    if (data.status == 1) {
+//                        $('.calendar__view').html(data.calendar);
+//                    }
+//                }
+//            });
+//        }
     }
     return {
         init: function () {

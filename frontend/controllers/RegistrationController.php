@@ -170,7 +170,7 @@ class RegistrationController extends AppController {
 
         $model = new \frontend\models\RegistrationForm;
 
-        $model->scenario = RegistrationForm::SCENARIO_FIFTH_STEP;
+        $model->scenario = RegistrationForm::SCENARIO_SIXTH_STEP;
         return $this->render('_study-center', ['model' => $model]);
     }
 
@@ -548,6 +548,24 @@ class RegistrationController extends AppController {
             return [
                 'status' => 0
             ];
+        }
+    }
+
+    public function actionGetStudyCenter() {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            if (empty($postData) && empty($postData['disrtict'])) {
+                throw new \components\exceptions\AppException('Invalid Args supplied !!');
+            }
+            print_r($postData);die;
+            $district = \common\models\location\District::findByCode($postData['district']);
+            if (empty($district['region_code'])) {
+                throw new \components\exceptions\AppException('No region code found for this district !!');
+            }
+            $params = [
+                'regionalCode' => $district['region_code']
+            ];
+            $examCenters = \common\models\StudyCenter::getStudyCenterDropdown($params);
         }
     }
 
