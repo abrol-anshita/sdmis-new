@@ -566,7 +566,6 @@ class RegistrationController extends AppController {
                 ];
             }
             $studyCenters = \common\models\StudyCenter::findByRegionalCenterCode($district['region_code']);
-            //print"<pre>";print_r($studyCenters);
             if (!empty($studyCenters)) {
                 return [
                     'status' => 1,
@@ -608,6 +607,32 @@ class RegistrationController extends AppController {
             return [
                 'status' => 0,
                 'message' => 'Something went wrong while saving the preference !!'
+            ];
+        }
+    }
+
+    public function actionRemoveStudyCenter() {
+        if (Yii::$app->request->isAjax) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $postData = Yii::$app->request->post();
+            if (empty($postData) && empty($postData['code']) && empty($postData['pref'])) {
+                throw new \components\exceptions\AppException('Invalid Args supplied !!');
+            }
+            $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId(Yii::$app->student->identity->id, [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                        'studyCenterCode' => $postData['code']
+            ]);
+            if (!empty($studentStudyCenter)) {
+                if ($studentStudyCenter->delete()) {
+                    return [
+                        'status' => 1,
+                        'message' => 'Preference deleted successfully'
+                    ];
+                }
+            }
+            return [
+                'status' => 0,
+                'message' => 'Something went wrong while deleting the preference !!'
             ];
         }
     }

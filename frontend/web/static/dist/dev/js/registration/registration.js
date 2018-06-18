@@ -1003,42 +1003,47 @@ RegistrationController.CreateUpdate = (function ($) {
             var code = $(this).data('code');
             var pref = $(this).data('pref');
             var id = $(this).data('id');
-            var count = 0;
             if ($(this).hasClass('active')) {
+                var result = confirm('Are you sure you want to De-Select this preference !!');
+                if (result) {
+                    $.ajax({
+                        url: 'remove-study-center',
+                        method: 'post',
+                        data: {code: code, pref: pref},
+                        success: function (data) {
+                            if (data.status == 1) {
+                                alert(data.message);
+                                getStudyCenter();
+                            }
+                        }
+                    });
+                }
                 return;
             }
-
-            $('.select_center_preference').each(function () {
-                if ($(this).hasClass('active')) {
-                    count += 1;
-                }
-            });
             var exists;
             $('.select_center_preference').each(function () {
                 if ($(this).attr('id') !== id) {
-                    if($(this).data('pref') == pref){
+                    if ($(this).data('pref') == pref && $(this).hasClass('active')) {
                         exists = true;
                         alert('You have already selected this preference !!');
                         return false;
                     }
                 }
             });
-            if(exists){
+            if (exists) {
                 return;
             }
-            //if ( count < 3 ) {
-                $.ajax({
-                    url: 'submit-study-center',
-                    method: 'post',
-                    data: {code: code, pref: pref},
-                    success: function (data) {
-                        if (data.status == 1) {
-                            alert(data.message);
-                            getStudyCenter();
-                        }
+            $.ajax({
+                url: 'submit-study-center',
+                method: 'post',
+                data: {code: code, pref: pref},
+                success: function (data) {
+                    if (data.status == 1) {
+                        alert(data.message);
+                        getStudyCenter();
                     }
-                });
-           // }
+                }
+            });
 
         });
     }
