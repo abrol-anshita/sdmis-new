@@ -590,15 +590,29 @@ class RegistrationController extends AppController {
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
                         'studyCenterCode' => $postData['code']
             ]);
+            $newPreference = 0;
             if (!empty($studentStudyCenter)) {
                 $studentStudyCenter->perference = $postData['pref'];
+                $newPreference = 0;
             } else {
                 $studentStudyCenter = new \common\models\StudentStudyCenter;
                 $studentStudyCenter->student_id = Yii::$app->student->identity->id;
                 $studentStudyCenter->study_center_code = $postData['code'];
                 $studentStudyCenter->perference = $postData['pref'];
+                $newPreference = 1;
             }
             if ($studentStudyCenter->save()) {
+                if($newPreference){
+                    $studyCenterSeat = \common\models\StudyCenterSeat::find()->where([
+                        'study_center_code' => $postData['code'], 
+                        'stream_code' => Yii::$app->student->identity->stream_code,
+                        'block_code' => Yii::$app->student->identity->block_code
+                        ])->one();
+                    if(!empty($studyCenterSeat)){
+                        $studyCenterSeat->seats_consumed += 1;
+                        $studyCenterSeat->save();
+                    }
+                }
                 return [
                     'status' => 1,
                     'message' => 'Preference saved successfully'
@@ -624,6 +638,15 @@ class RegistrationController extends AppController {
             ]);
             if (!empty($studentStudyCenter)) {
                 if ($studentStudyCenter->delete()) {
+                    $studyCenterSeat = \common\models\StudyCenterSeat::find()->where([
+                        'study_center_code' => $postData['code'], 
+                        'stream_code' => Yii::$app->student->identity->stream_code,
+                        'block_code' => Yii::$app->student->identity->block_code
+                        ])->one();
+                    if(!empty($studyCenterSeat)){
+                        $studyCenterSeat->seats_consumed -= 1;
+                        $studyCenterSeat->save();
+                    }
                     return [
                         'status' => 1,
                         'message' => 'Preference deleted successfully'

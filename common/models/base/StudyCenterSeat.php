@@ -18,6 +18,10 @@ use Yii;
  */
 class StudyCenterSeat extends \yii\db\ActiveRecord
 {
+    public static function primaryKey()
+    {
+        return ['study_center_code', 'stream_code', 'block_code'];
+    }
     /**
      * {@inheritdoc}
      */
@@ -34,7 +38,7 @@ class StudyCenterSeat extends \yii\db\ActiveRecord
         return [
             [['study_center_code'], 'integer'],
             [['stream_code', 'block_code'], 'string', 'max' => 6],
-            [['seats_available', 'seats_consumed'], 'string', 'max' => 20],
+            [['seats_available', 'seats_consumed'], 'number'],
             [['academic_year_code'], 'string', 'max' => 4],
             [['study_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_code' => 'code']],
         ];
