@@ -51,7 +51,7 @@ class Calendar
 
         /* print "blank" days until the first of the current week */
         for ($x = 0; $x < $running_day; $x++):
-            $calendar .= '<li class="disabled"><a style="height:70px;" href="javascript:;"></a></li>';
+            $calendar .= '<li class="disabled"><a href="javascript:;"></a></li>';
             $days_in_this_week++;
         endfor;
 
@@ -67,7 +67,7 @@ class Calendar
                 $span = '<span class="badge-area">'.$subjects[$date][0].'</span>';
             }
             $calendar .= '<li  class="allocation '.$cls.'" data-date="' . date('d-m-Y', mktime(0, 0, 0, $month, $list_day, $year)) . '">'
-                    . '<a style="height:70px;" href="javascript:;">' . $list_day . $span.'</a></li>';
+                    . '<a href="javascript:;">' . $list_day . $span.'</a></li>';
             
             
             if ($running_day == 6) {

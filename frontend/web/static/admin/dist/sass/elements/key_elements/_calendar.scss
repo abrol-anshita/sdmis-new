@@ -6,11 +6,27 @@
     background: $white none repeat scroll 0 0;
     @include padding(20px);
     &-view {
-        &--head {
-            background: $defaultbg none repeat scroll 0 0;
-            color: $zblack;
-            @include padding(10px);
-            text-align: center;
+        &__header {
+            @include flexbox();
+            @include justify-content(space-between);
+            @include align-items(center);
+            &--ls {
+                font-size: ($baseFontSize * 1) + 4;
+                font-family: $primarybold;
+            }
+            &--rs {
+                @include flexbox();
+                @include align-items(center);
+                &--arrows {
+                    span {
+                        background: darken($white,5%) none repeat scroll 0 0;
+                        @include padding(5px 10px);
+                        display: inline-block;
+                        cursor: pointer;
+                        margin: 0 2px;
+                    }
+                }
+            }
         }
         &__scrollable {
             overflow-x: auto;
@@ -33,10 +49,10 @@
                             @include flexbox();
                             @include align-items(flex-start);
                             @include justify-content(flex-end);
-                            height: 120px;
+                            height: 90px;
                             @include padding(15px 10px);
                             background: $white none repeat scroll 0 0;
-                            font-size: ($baseFontSize * 1) + 2;
+                            font-size: ($baseFontSize * 1) + 4;
                             position: relative;
                             .badge-area {
                                 position: absolute;
@@ -61,7 +77,11 @@
                         &.disabled, &.disabled a {
                             background: darken($white,8%) none repeat scroll 0 0;
                             cursor: not-allowed;
-                        } 
+                        }
+                        &.active, &.active a {
+                            background: lighten($green,8%) none repeat scroll 0 0;
+                            color: $white;
+                        }
                     }
                 }
             }

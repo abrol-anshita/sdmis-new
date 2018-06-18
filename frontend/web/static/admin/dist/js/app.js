@@ -111,15 +111,22 @@ function multiClone() {
                 sourceClone.clone().appendTo(destinationClone);
             });
             $('.chzn-select--options .search-choice-close').on('click', function () {
-                var elemParent = $(this).parent();
-                elemParent.each(function() {
-                    var sourceDataVal = $(this);
-                    var destDataVal = $(this).parents('.chzn-select--options').prev('.chosen-container-multi').children('.chosen-choices').find('.search-choice');
-                    if (sourceDataVal.attr('data-option-array-index') === destDataVal.attr('data-option-array-index')) {
-                        $(this).remove();
-                        $(this).parents('.chzn-select--options').prev('.chosen-container-multi').children('.chosen-choices').find('.search-choice').remove();
+                var elem = $(this);
+                var elemIndex = elem.data('option-array-index');
+                var parentElement = elem.closest('.cog-select');
+                
+                $.each(parentElement.find('.chosen-choices > li.search-choice'), function(index, obj) {
+                    if(elemIndex == $(obj).find('.search-choice-close').data('option-array-index')) {
+                        
+                        $.each(parentElement.find('.chosen-drop').find('ul.chosen-results > li.result-selected'), function(index, obj1){
+                            if(elemIndex == $(obj1).data('option-array-index')) {
+                                $(obj).remove();
+                                $(obj1).remove();
+                            }
+                        });
                     }
                 });
+                //$(".chzn-multi").val('').trigger("chosen:updated");
             });
         }
     });
