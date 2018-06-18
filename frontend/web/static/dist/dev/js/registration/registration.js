@@ -919,7 +919,7 @@ RegistrationController.CreateUpdate = (function ($) {
                     if (data.status == 1) {
                         var url = $('.is__accordion__paging--next').data('url');
                         window.location.href = url;
-                    }else{
+                    } else {
                         alert('Please select exam centers for all your main subjects');
                     }
                 }
@@ -927,7 +927,7 @@ RegistrationController.CreateUpdate = (function ($) {
             return false;
         });
     }
-    function getStudyCenterData(){
+    function getStudyCenterData() {
         $('#registrationform-study_center_country').on('change', function () {
             var country = $(this).val();
             if (!country) {
@@ -966,38 +966,81 @@ RegistrationController.CreateUpdate = (function ($) {
                 }
             });
         });
+        function getStudyCenter(options) {
+            var district = $('#registrationform-study_center_district').val();
+            if (!district) {
+                return false;
+            }
+            var params = {
+                district: district
+            }
+            Object.assign(params, options);
+            $.ajax({
+                url: 'get-study-center',
+                method: 'post',
+                data: params,
+                success: function (data) {
+                    if (data.status == 1) {
+                        $('#studyCenterList').html(data.studyCenterlist);
+                    }
+                    if (data.status == 0) {
+                        $('#studyCenterList').html('');
+                        alert(data.message);
+                    }
+                }
+            });
+        }
 
         $('#registrationform-study_center_district').on('change', function () {
             var district = $(this).val();
             if (!district) {
                 return false;
             }
-            $.ajax({
-                url: 'get-study-center',
-                method: 'post',
-                data: {district: district},
-                success: function (data) {
-                    console.log(data);
+            getStudyCenter();
+        });
+
+        $('#studyCenterList').on('click', '.select_center_preference', function () {
+            var code = $(this).data('code');
+            var pref = $(this).data('pref');
+            var id = $(this).data('id');
+            var count = 0;
+            if ($(this).hasClass('active')) {
+                return;
+            }
+
+            $('.select_center_preference').each(function () {
+                if ($(this).hasClass('active')) {
+                    count += 1;
                 }
             });
+            var exists;
+            $('.select_center_preference').each(function () {
+                if ($(this).attr('id') !== id) {
+                    if($(this).data('pref') == pref){
+                        exists = true;
+                        alert('You have already selected this preference !!');
+                        return false;
+                    }
+                }
+            });
+            if(exists){
+                return;
+            }
+            //if ( count < 3 ) {
+                $.ajax({
+                    url: 'submit-study-center',
+                    method: 'post',
+                    data: {code: code, pref: pref},
+                    success: function (data) {
+                        if (data.status == 1) {
+                            alert(data.message);
+                            getStudyCenter();
+                        }
+                    }
+                });
+           // }
+
         });
-//        function getCalendar(options) {
-//            var examCenter = $('#registrationform-exam_center').val();
-//            var params = {
-//                examCenterId: examCenter
-//            }
-//            Object.assign(params, options);
-//            $.ajax({
-//                url: 'get-exam-center-calendar',
-//                method: 'post',
-//                data: params,
-//                success: function (data) {
-//                    if (data.status == 1) {
-//                        $('.calendar__view').html(data.calendar);
-//                    }
-//                }
-//            });
-//        }
     }
     return {
         init: function () {

@@ -75,75 +75,8 @@ $form = ActiveForm::begin([
                                             <div class="is__form__sub-head--title">Please Choose State / UT & District for your Study Center</div>
                                         </div>
                                         <div class="clearfix"></div>
-                                        <div class="is__preference__list">
-                                            <div class="is__preference__list-view head">
-                                                <div class="is__preference__list-view--ls">
-                                                    <ul>
-                                                        <li>Name</li>
-                                                        <li>Seat</li>
-                                                        <li>Availability</li>
-                                                    </ul>
-                                                </div>
-                                                <div class="is__preference__list-view--rs">
-                                                    <ul>
-                                                        <li>Preference</li>
-                                                    </ul>
-                                                </div>
-                                            </div>
-                                            <div class="is__preference__list-view">
-                                                <div class="is__preference__list-view--ls">
-                                                    <ul>
-                                                        <li>P.I. Shaiksha Niketan <span class="code">030410</span></li>
-                                                        <li>300</li>
-                                                        <li>300</li>
-                                                        <li class="multi">
-                                                            <span class="label">Address</span>
-                                                            <span>Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</span>
-                                                        </li>
-                                                    </ul>
-                                                </div>
-                                                <div class="is__preference__list-view--rs">
-                                                    <ul>
-                                                        <li class="label">Preference</li>
-                                                        <li>
-                                                            <a href="javascript:;">1</a>
-                                                        </li>
-                                                        <li>
-                                                            <a href="javascript:;">2</a>
-                                                        </li>
-                                                        <li>
-                                                            <a href="javascript:;">3</a>
-                                                        </li>
-                                                    </ul>
-                                                </div>
-                                            </div> 
-                                            <div class="is__preference__list-view">
-                                                <div class="is__preference__list-view--ls">
-                                                    <ul>
-                                                        <li>P.I. Shaiksha Niketan <span class="code">030410</span></li>
-                                                        <li>300</li>
-                                                        <li>300</li>
-                                                        <li class="multi">
-                                                            <span class="label">Address</span>
-                                                            <span>Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</span>
-                                                        </li>
-                                                    </ul>
-                                                </div>
-                                                <div class="is__preference__list-view--rs">
-                                                    <ul>
-                                                        <li class="label">Preference</li>
-                                                        <li class="active preferenceOne">
-                                                            <a href="javascript:;">1</a>
-                                                        </li>
-                                                        <li class="preferenceTwo">
-                                                            <a href="javascript:;">2</a>
-                                                        </li>
-                                                        <li class="preferenceThree">
-                                                            <a href="javascript:;">3</a>
-                                                        </li>
-                                                    </ul>
-                                                </div>
-                                            </div> 
+                                        <div id="studyCenterList">
+                                            
                                         </div>
                                     </div>
                                 </div>

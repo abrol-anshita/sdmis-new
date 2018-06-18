@@ -89,4 +89,16 @@ class AcademicYear extends BaseAcademicYear
         
         return $academicYear;
     }
+    
+    public static function getActiveAcademicYearCode()
+    {
+        $academicYear = self::findByParams([
+            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+            'status' => caching\ModelCache::IS_ACTIVE_YES
+        ]);
+        if(!empty($academicYear)){
+            return $academicYear['code'];
+        }
+        return date('Y');
+    }
 }

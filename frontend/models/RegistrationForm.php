@@ -501,6 +501,7 @@ class RegistrationForm extends \yii\base\Model {
         $student->persuing_pilot_licence = $this->pursuing_pilot_licence;
         if (empty($student->guid)) {
             $student->setPassword('qwe123'); //Yii::$app->security->generateRandomString(6)
+            $student->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(); //Yii::$app->security->generateRandomString(6)
         }
         $student->save();
         if (Yii::$app->student->isGuest) {

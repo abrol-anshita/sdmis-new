@@ -1,4 +1,5 @@
 <?php
+
 namespace common\models;
 
 use Yii;
@@ -9,14 +10,12 @@ use common\models\base\StudyCenter as BaseStudyCenter;
  *
  * @author Ravi Sikarwar
  */
-class StudyCenter extends BaseStudyCenter
-{
+class StudyCenter extends BaseStudyCenter {
 
     /**
      * @inheritdoc
      */
-    public function behaviors()
-    {
+    public function behaviors() {
         return [
             [
                 'class' => \yii\behaviors\TimestampBehavior::className(),
@@ -29,14 +28,12 @@ class StudyCenter extends BaseStudyCenter
         ];
     }
 
-    private static function findByParams($params = [])
-    {
+    private static function findByParams($params = []) {
         $modelAQ = self::find();
 
         if (isset($params['selectCols']) && !empty($params['selectCols'])) {
             $modelAQ->select($params['selectCols']);
-        }
-        else {
+        } else {
             $modelAQ->select(self::tableName() . '.*');
         }
 
@@ -50,24 +47,39 @@ class StudyCenter extends BaseStudyCenter
         if (isset($params['guid'])) {
             $modelAQ->andWhere(self::tableName() . '.guid =:guid', [':guid' => $params['guid']]);
         }
+        if (isset($params['regionalCenterCode'])) {
+            $modelAQ->andWhere(self::tableName() . '.regional_center_code =:regionalCenterCode', [':regionalCenterCode' => $params['regionalCenterCode']]);
+        }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
 
-    public static function findById($id, $params = [])
-    {
+    public static function findById($id, $params = []) {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
 
-    public static function findByGuid($guid, $params = [])
-    {
+    public static function findByGuid($guid, $params = []) {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
-    
-    public static function findByCode($code, $params = [])
-    {
+
+    public static function findByCode($code, $params = []) {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
     }
 
+    public static function findByRegionalCenterCode($regionalCenterCode, $params = []) {
+        $data = self::find()
+                ->select('study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed, student_study_center.perference')
+                ->leftJoin('study_center_seat', 'study_center.code = study_center_seat.study_center_code')
+                ->leftJoin('student_study_center', 'study_center.code = student_study_center.study_center_code')
+                ->where('study_center.regional_center_code=:regionalCenterCode', [':regionalCenterCode' => $regionalCenterCode])
+                ->andWhere('study_center_seat.stream_code=:streamCode', [':streamCode' => Yii::$app->student->identity->stream_code])
+                ->andWhere('study_center_seat.block_code=:blockCode', [':blockCode' => Yii::$app->student->identity->block_code])
+                ->andWhere('study_center_seat.academic_year_code=:academicYearCode', [':academicYearCode' => Yii::$app->student->identity->academic_year_code])
+                ->orWhere('student_study_center.student_id=:studentId', [':studentId' => Yii::$app->student->identity->id])
+                ->orderBy(['study_center.name' => SORT_ASC])
+                ->asArray()
+                ->all();
+        return $data;
+    }
 
 }

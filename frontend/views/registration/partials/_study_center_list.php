@@ -1,0 +1,53 @@
+<?php
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+?>
+<div class="is__preference__list">
+    <div class="is__preference__list-view head">
+        <div class="is__preference__list-view--ls">
+            <ul>
+                <li>Name</li>
+                <li>Seat</li>
+                <li>Availability</li>
+            </ul>
+        </div>
+        <div class="is__preference__list-view--rs">
+            <ul>
+                <li>Preference</li>
+            </ul>
+        </div>
+    </div>
+    <?php foreach($studyCenters as $key => $value) { ?>
+        <div class="is__preference__list-view">
+            <div class="is__preference__list-view--ls">
+                <ul>
+                    <li><?= $value['name'] ?><span class="code"><?= $value['code'] ?></span></li>
+                    <li><?= $value['seats_available'] ?></li>
+                    <li><?= $value['seats_available'] -  $value['seats_consumed'] ?></li>
+                    <li class="multi">
+                        <span class="label">Address</span>
+                        <span><?= $value['address1'] ?>, <?= $value['address2'] ?>, <?= $value['address3'] ?>.</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="is__preference__list-view--rs">
+                <ul>
+                    <li class="label">Preference</li>
+                    <li id="<?= $value['code']. '_1_'. $key ?>" class="select_center_preference <?php if($value['perference'] == 1) {echo 'active';} ?>" data-code="<?= $value['code'] ?>" data-pref="1">
+                        <a href="javascript:;">1</a>
+                    </li>
+                    <li id="<?= $value['code']. '_2_'. $key ?>" class="select_center_preference <?php if($value['perference'] == 2) {echo 'active';} ?>" data-code="<?= $value['code'] ?>" data-pref="2">
+                        <a href="javascript:;">2</a>
+                    </li>
+                    <li id="<?= $value['code']. '_3_'. $key ?>" class="select_center_preference <?php if($value['perference'] == 3) {echo 'active';} ?>" data-code="<?= $value['code'] ?>" data-pref="3">
+                        <a href="javascript:;">3</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    <?php } ?>
+</div>
+

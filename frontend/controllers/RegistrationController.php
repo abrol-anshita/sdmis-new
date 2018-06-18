@@ -553,19 +553,62 @@ class RegistrationController extends AppController {
 
     public function actionGetStudyCenter() {
         if (Yii::$app->request->isAjax) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             $postData = Yii::$app->request->post();
             if (empty($postData) && empty($postData['disrtict'])) {
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
             }
-            print_r($postData);die;
             $district = \common\models\location\District::findByCode($postData['district']);
             if (empty($district['region_code'])) {
-                throw new \components\exceptions\AppException('No region code found for this district !!');
+                return [
+                    'status' => 0,
+                    'message' => 'No study centers found for this district'
+                ];
             }
-            $params = [
-                'regionalCode' => $district['region_code']
+            $studyCenters = \common\models\StudyCenter::findByRegionalCenterCode($district['region_code']);
+            //print"<pre>";print_r($studyCenters);
+            if (!empty($studyCenters)) {
+                return [
+                    'status' => 1,
+                    'studyCenterlist' => $this->renderPartial('partials/_study_center_list', ['studyCenters' => $studyCenters])
+                ];
+            }
+            return [
+                'status' => 0,
+                'message' => 'No study centers found for this district'
             ];
-            $examCenters = \common\models\StudyCenter::getStudyCenterDropdown($params);
+        }
+    }
+
+    public function actionSubmitStudyCenter() {
+        if (Yii::$app->request->isAjax) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $postData = Yii::$app->request->post();
+            if (empty($postData) && empty($postData['code']) && empty($postData['pref'])) {
+                throw new \components\exceptions\AppException('Invalid Args supplied !!');
+            }
+            $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId(Yii::$app->student->identity->id, [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                        'studyCenterCode' => $postData['code']
+            ]);
+            if (!empty($studentStudyCenter)) {
+                $studentStudyCenter->perference = $postData['pref'];
+            } else {
+                $studentStudyCenter = new \common\models\StudentStudyCenter;
+                $studentStudyCenter->student_id = Yii::$app->student->identity->id;
+                $studentStudyCenter->study_center_code = $postData['code'];
+                $studentStudyCenter->perference = $postData['pref'];
+            }
+            if ($studentStudyCenter->save()) {
+                return [
+                    'status' => 1,
+                    'message' => 'Preference saved successfully'
+                ];
+            }
+            return [
+                'status' => 0,
+                'message' => 'Something went wrong while saving the preference !!'
+            ];
         }
     }
 
