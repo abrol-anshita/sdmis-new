@@ -22,8 +22,7 @@ use yii\helpers\Html;
     <body class="body <?= isset(Yii::$app->params['bodyClass']) ? Yii::$app->params['bodyClass'] : '' ?>"> 
         <?php $this->beginBody() ?>
         <div class="clearfix"></div>
-
-        <div class="container"><?= $content ?></div>
+        <?= $content ?>
         <div id="uploadImageModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel"></div>
         <?= $this->render('partials/_javascript.php') ?>
         <?php $this->endBody() ?>

@@ -1,0 +1,31 @@
+/* Error section
+================================ */
+.error__theme {
+    text-align: center;
+    min-height: calc(100vh - 164px);
+    @include flexbox();
+    @include flex-direction(column,vertical);
+    @include justify-content(center);
+    figure {
+        height: 100px;
+        img {
+            margin: 0 auto;
+            height: 100%;
+        }
+    }
+    &__content {
+        h2 {
+            @include font-size(140); 
+            line-height: 1 !important;
+            color: #d71f29;
+            margin-top: 25px;
+            @extend .font-bold;
+        }
+        p {
+            @include font-size(20);
+            color: #d71f29;
+            text-transform: uppercase;
+            @extend .font-bold;
+        }
+    } 
+}

@@ -62,6 +62,9 @@ ul li, ol li {
     background: $white none repeat scroll 0 0;
     border: 1px solid $border;
 }
+.page-bodySection {
+    min-height: calc(100vh - 164px); 
+}
 /* End Basic Coding
    ================================ */
 
@@ -81,6 +84,7 @@ ul li, ol li {
 @import 'blocks/calendar'; 
 @import 'blocks/review-section';
 @import 'blocks/list-view';
+@import 'blocks/error';
 
 /* Pages Includes
    ================================ */

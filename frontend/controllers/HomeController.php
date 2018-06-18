@@ -28,4 +28,8 @@ class HomeController extends AppController
     {
         return $this->render('third');
     }
+    public function actionError()
+    {
+        return $this->render('error');
+    }
 }
