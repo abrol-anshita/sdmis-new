@@ -42,8 +42,8 @@ class Medium extends BaseMedium
             $modelAQ->select($tableName.'.*');
         }
 
-        if (isset($params['id'])) {
-            $modelAQ->andWhere($tableName.'.id =:id', [':id' => $params['id']]);
+        if (isset($params['code'])) {
+            $modelAQ->andWhere($tableName.'.code =:code', [':code' => $params['code']]);
         }
 
         if (isset($params['guid'])) {
@@ -57,9 +57,9 @@ class Medium extends BaseMedium
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
     
-    public static function findById($id, $params = [])
+    public static function findByCode($code, $params = [])
     {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
     }
 
     public static function findByGuid($guid, $params = [])
@@ -95,5 +95,13 @@ class Medium extends BaseMedium
        
         return $list;
     }
-
+    
+    public static function getName($code, $params = [])
+    {
+        $data = self::findByCode($code, $params);
+        if(!empty($data)){
+            return $data['name'];
+        }
+        return 'Invalid Value';
+    }
 }

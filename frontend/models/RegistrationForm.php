@@ -442,6 +442,7 @@ class RegistrationForm extends \yii\base\Model {
         $this->x_roll_number = $studentModel['x_roll_number'];
         $this->x_board = $studentModel['x_board'];
         $this->pursuing_pilot_licence = $studentModel['persuing_pilot_licence'];
+        $this->previous_qualification = $studentModel['previous_qualification_id'];
     }
 
     public function postBasicDetails() {
@@ -499,6 +500,7 @@ class RegistrationForm extends \yii\base\Model {
         $student->x_roll_number = $this->x_roll_number;
         $student->x_board = $this->x_board;
         $student->persuing_pilot_licence = $this->pursuing_pilot_licence;
+        $student->previous_qualification_id = $this->previous_qualification;
         if (empty($student->guid)) {
             $student->setPassword('qwe123'); //Yii::$app->security->generateRandomString(6)
             $student->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(); //Yii::$app->security->generateRandomString(6)

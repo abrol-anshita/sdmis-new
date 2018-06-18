@@ -28,19 +28,19 @@ $form = ActiveForm::begin([
                         <ul class="is__review-section__list">
                             <li>
                                 <span class="is__review-section__list--field">Name of Candidate</span>
-                                <span class="is__review-section__list--detail">Vivek Kumar Thakur</span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->first_name; ?></span>
                             </li>
                             <li>
                                 <span class="is__review-section__list--field">Father's Name</span>
-                                <span class="is__review-section__list--detail">Sh. Kusheshwar Thakur</span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->father_name; ?></span>
                             </li>
                             <li>
                                 <span class="is__review-section__list--field">Mother's Name</span>
-                                <span class="is__review-section__list--detail">Smt. Manju Devi</span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->mother_name; ?></span>
                             </li>
                             <li>
                                 <span class="is__review-section__list--field">Guardian's / Institution's Name</span>
-                                <span class="is__review-section__list--detail">Mongia Computer Institute</span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->guardian_name; ?></span>
                             </li>
                         </ul>  
                     </div>
@@ -49,23 +49,27 @@ $form = ActiveForm::begin([
                         <ul class="is__review-section__list">
                             <li class="single">
                                 <span class="is__review-section__list--field">House / Flat No</span>
-                                <span class="is__review-section__list--detail">RZ-A 125 Sita Puri</span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->house_number; ?></span>
                             </li> 
                             <li class="single">
                                 <span class="is__review-section__list--field">Street / Village</span>
-                                <span class="is__review-section__list--detail">Stree No 20, </span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->street; ?>, <?= Yii::$app->student->identity->village; ?></span>
                             </li> 
                             <li class="single">
                                 <span class="is__review-section__list--field">State/UT</span>
-                                <span class="is__review-section__list--detail">Bihar </span>
+                                <span class="is__review-section__list--detail"><?= \common\models\location\State::getName(Yii::$app->student->identity->state_code); ?> </span>
                             </li> 
                             <li class="single">
                                 <span class="is__review-section__list--field">District</span>
-                                <span class="is__review-section__list--detail">Khagaria </span>
+                                <span class="is__review-section__list--detail"><?= \common\models\location\District::getName(Yii::$app->student->identity->district_code); ?> </span>
+                            </li> 
+                            <li class="single">
+                                <span class="is__review-section__list--field">Pin Code</span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->pincode; ?> </span>
                             </li> 
                             <li class="single">
                                 <span class="is__review-section__list--field">Telephone</span>
-                                <span class="is__review-section__list--detail">011 25638562 </span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->std_code; ?> <?= Yii::$app->student->identity->telephone; ?> </span>
                             </li> 
                         </ul>    
                     </div>
@@ -74,23 +78,27 @@ $form = ActiveForm::begin([
                         <ul class="is__review-section__list">
                             <li class="single">
                                 <span class="is__review-section__list--field">House / Flat No</span>
-                                <span class="is__review-section__list--detail">RZ-A 125 Sita Puri</span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->cros_house_number; ?></span>
                             </li> 
                             <li class="single">
                                 <span class="is__review-section__list--field">Street / Village</span>
-                                <span class="is__review-section__list--detail">Stree No 20, </span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->cros_street; ?>, <?= Yii::$app->student->identity->cros_village; ?></span>
                             </li> 
                             <li class="single">
                                 <span class="is__review-section__list--field">State/UT</span>
-                                <span class="is__review-section__list--detail">Bihar </span>
+                                <span class="is__review-section__list--detail"><?= \common\models\location\State::getName(Yii::$app->student->identity->cros_state_code); ?> </span>
                             </li> 
                             <li class="single">
                                 <span class="is__review-section__list--field">District</span>
-                                <span class="is__review-section__list--detail">Khagaria </span>
+                                <span class="is__review-section__list--detail"><?= \common\models\location\District::getName(Yii::$app->student->identity->cros_district_code); ?> </span>
+                            </li> 
+                            <li class="single">
+                                <span class="is__review-section__list--field">Pin Code</span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->cros_pincode; ?> </span>
                             </li> 
                             <li class="single">
                                 <span class="is__review-section__list--field">Telephone</span>
-                                <span class="is__review-section__list--detail">011 25638562 </span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->cros_std_code; ?> <?= Yii::$app->student->identity->cros_telephone; ?> </span>
                             </li> 
                         </ul>    
                     </div>
@@ -99,68 +107,70 @@ $form = ActiveForm::begin([
                         <ul class="is__review-section__list">
                             <li class="third">
                                 <span class="is__review-section__list--field">Email</span>
-                                <span class="is__review-section__list--detail">khanhusna334@gmail.com</span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->email; ?></span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Mobile No</span>
-                                <span class="is__review-section__list--detail">7895856898 </span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->mobile_no; ?> </span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Date of Birth</span>
-                                <span class="is__review-section__list--detail">12-jul-1995 </span>
+                                <span class="is__review-section__list--detail"><?= date('d-m-Y', strtotime(Yii::$app->student->identity->date_of_birth)); ?> </span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Aadhaar No</span>
-                                <span class="is__review-section__list--detail">785412365895</span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->aadhaar_number; ?></span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Identity Type</span>
-                                <span class="is__review-section__list--detail">Bank Account</span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->identity_type; ?></span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Identity No</span>
-                                <span class="is__review-section__list--detail">8956232145457854</span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->identity_no; ?></span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Gender</span>
-                                <span class="is__review-section__list--detail">Female</span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->gender; ?></span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Social Category / Caste</span>
-                                <span class="is__review-section__list--detail">General</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->social_class_id); ?></span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Disability</span>
-                                <span class="is__review-section__list--detail">Not Applicable</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->disability_id); ?></span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Ex-serviceman</span>
-                                <span class="is__review-section__list--detail">Yes</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->is_exserviceman); ?></span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Orphan</span>
-                                <span class="is__review-section__list--detail">Institute for Orphan</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->orphan_id); ?></span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Course Applied For</span>
-                                <span class="is__review-section__list--detail">Secondary</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\Course::getNameByCode(Yii::$app->student->identity->course_code); ?></span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Medium of Study</span>
-                                <span class="is__review-section__list--detail">Hindi</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\Medium::getName(Yii::$app->student->identity->medium_code); ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Your Previous Qualification</span>
-                                <span class="is__review-section__list--detail">VIII</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->previous_qualification_id); ?></span>
                             </li> 
                             <li class="third">
-                                <span class="is__review-section__list--field">Are You Applying Under Part Admissioin or Dual Enrollment</span>
-                                <span class="is__review-section__list--detail">No</span>
-                            </li> 
-                            <li class="third">
-                                <span class="is__review-section__list--field">Persuing Pilot Licence</span>
-                                <span class="is__review-section__list--detail">No</span>
-                            </li> 
+                                <span class="is__review-section__list--field">Are You Applying Under Part Admission or Dual Enrollment</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->part_admission); ?></span>
+                            </li>
+                            <?php if(Yii::$app->student->identity->course_code == 2){ ?>
+                                <li class="third">
+                                    <span class="is__review-section__list--field">Persuing Pilot Licence</span>
+                                    <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->persuing_pilot_licence; ?></span>
+                                </li>
+                            <?php } ?>
                         </ul>    
                     </div>
                     <div class="is__review-section">

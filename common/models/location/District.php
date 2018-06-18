@@ -129,5 +129,14 @@ class District extends BaseDistrict
        
         return $list;
     }
+    
+    public static function getName($code, $params = [])
+    {
+        $data = self::findByCode($code, $params);
+        if(!empty($data)){
+            return $data['name'];
+        }
+        return 'Invalid Value';
+    }
 
 }
