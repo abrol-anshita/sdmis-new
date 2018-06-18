@@ -826,6 +826,7 @@ RegistrationController.CreateUpdate = (function ($) {
             getCalendar();
 
         });
+        $('#registrationform-exam_center').trigger('change');
         var date;
         $('.calendar__view').on('click', '.show__subject', function () {
             date = $(this).data('date');
@@ -910,21 +911,23 @@ RegistrationController.CreateUpdate = (function ($) {
                 prevMonth: prevMonth
             });
         });
-        $('#ExamCenterForm').on('beforeSubmit', function () {
+        var error = false;
+        $('#submitExamCenter').on('click', function () {
             $.ajax({
                 url: 'check-exam-center-status',
                 method: 'post',
                 data: {},
                 success: function (data) {
                     if (data.status == 1) {
-                        var url = $('.is__accordion__paging--next').data('url');
-                        window.location.href = url;
+                        error = true;
+                        $('#ExamCenterForm').submit();
                     } else {
                         alert('Please select exam centers for all your main subjects');
                     }
                 }
             });
-            return false;
+            if (!error)
+                return false;
         });
     }
     function getStudyCenterData() {
@@ -998,7 +1001,7 @@ RegistrationController.CreateUpdate = (function ($) {
             }
             getStudyCenter();
         });
-
+        $('#registrationform-study_center_district').trigger('change');
         $('#studyCenterList').on('click', '.select_center_preference', function () {
             var code = $(this).data('code');
             var pref = $(this).data('pref');
@@ -1045,6 +1048,24 @@ RegistrationController.CreateUpdate = (function ($) {
                 }
             });
 
+        });
+        var ajaxSent = false;
+        $('#submitStudyCenter').on('click', function (e) {
+            $.ajax({
+                url: 'check-study-center-status',
+                method: 'post',
+                data: {},
+                success: function (data) {
+                    if (data.status == 1) {
+                        ajaxSent = true;
+                        $('#StudyCenterForm').submit();
+                    } else {
+                        alert('You have to select all 3 preference !!');
+                    }
+                }
+            });
+            if (!ajaxSent)
+                return false;
         });
     }
     return {

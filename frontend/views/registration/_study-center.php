@@ -9,7 +9,7 @@ $this->registerJs('RegistrationController.createUpdate();');
 ?>
 <?php
 $form = ActiveForm::begin([
-            'id' => 'BasicDetailForm',
+            'id' => 'StudyCenterForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'
@@ -56,7 +56,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'study_center_state', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label']])
-                                                    ->dropDownList([], ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT'])
+                                                    ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT'])
                                                     ->label('<span class="is__form__label--title">State/UT</span>');
                                             ?>
                                         </div>
@@ -65,7 +65,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'study_center_district', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label']])
-                                                    ->dropDownList([], ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select District'])
+                                                    ->dropDownList(\common\models\location\District::getDistrictDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select District'])
                                                     ->label('<span class="is__form__label--title">District</span>');
                                             ?>
                                         </div>
@@ -84,6 +84,10 @@ $form = ActiveForm::begin([
                                 </div>
                             </div>
                         </div>
+                    </div>
+                    <div class="is__accordion__paging white--bg">
+                        <button type="button" class="is__accordion__paging--prev" name="button">Previous</button>
+                        <button id="submitStudyCenter" type="submit" class="is__accordion__paging--next active" name="button">Next</button>
                     </div>
                 </div>
             </div>

@@ -143,7 +143,6 @@ class RegistrationForm extends \yii\base\Model {
     public $exam_center_district;
     
     // Sixth Step
-    public $study_center;
     public $study_center_country;
     public $study_center_state;
     public $study_center_district;
@@ -320,7 +319,8 @@ class RegistrationForm extends \yii\base\Model {
             ],
 //            [['exam_center_country', 'exam_center_state', 'exam_center_district', 'exam_center'], 'required', 'on' => self::SCENARIO_FIFTH_STEP],
             [['exam_center_country', 'exam_center_state', 'exam_center_district', 'exam_center'], 'integer'],
-            [['study_center_country', 'study_center_state', 'study_center_district', 'study_center'], 'integer'],
+            [['study_center_country', 'study_center_state', 'study_center_district'], 'integer'],
+            [['study_center_country', 'study_center_state', 'study_center_district'], 'required', 'on' => self::SCENARIO_SIXTH_STEP],
         ];
     }
 
@@ -349,7 +349,7 @@ class RegistrationForm extends \yii\base\Model {
 
         $scenarios[self::SCENARIO_FIFTH_STEP] = ['exam_center_country', 'exam_center_state', 'exam_center_district', 'exam_center'];
         
-        $scenarios[self::SCENARIO_SIXTH_STEP] = ['study_center_country', 'study_center_state', 'study_center_district', 'study_center'];
+        $scenarios[self::SCENARIO_SIXTH_STEP] = ['study_center_country', 'study_center_state', 'study_center_district'];
         
         return $scenarios;
     }
@@ -1213,5 +1213,60 @@ class RegistrationForm extends \yii\base\Model {
         }
         return true;
     }
-
+    
+    public function loadStudyCenter()
+    {
+        $StudentGuid = Yii::$app->student->identity->guid;
+        if (!empty($StudentGuid)) {
+            $student = \common\models\Student::findByGuid($StudentGuid);
+            
+            $this->study_center_country = $student['study_center_country'];
+            $this->study_center_state = $student['study_center_state'] ;
+            $this->study_center_district = $student['study_center_district'];
+        }
+    }
+    public function postStudyCenter()
+    {
+        $StudentGuid = Yii::$app->student->identity->guid;
+        if (!empty($StudentGuid)) {
+            $student = \common\models\Student::findByGuid($StudentGuid, [
+                        'resultFormat' => 'object'
+            ]);
+            
+            $student->study_center_country = $this->study_center_country;
+            $student->study_center_state = $this->study_center_state;
+            $student->study_center_district = $this->study_center_district;
+            $student->save();
+        }
+    }
+    
+    public function loadExamCenter()
+    {
+        $StudentGuid = Yii::$app->student->identity->guid;
+        if (!empty($StudentGuid)) {
+            $student = \common\models\Student::findByGuid($StudentGuid);
+            
+            $this->exam_center_country = $student['exam_center_country'];
+            $this->exam_center_state = $student['exam_center_state'] ;
+            $this->exam_center_district = $student['exam_center_district'];
+            $this->exam_center = $student['exam_center'];
+        }
+    }
+    
+    public function postExamCenter()
+    {
+        $StudentGuid = Yii::$app->student->identity->guid;
+        if (!empty($StudentGuid)) {
+            $student = \common\models\Student::findByGuid($StudentGuid, [
+                        'resultFormat' => 'object'
+            ]);
+            $student->exam_center_country = $this->exam_center_country;
+            $student->exam_center_state = $this->exam_center_state;
+            $student->exam_center_district = $this->exam_center_district;
+            $student->exam_center = $this->exam_center;
+            $student->save();
+        }
+    }
+    
+    
 }

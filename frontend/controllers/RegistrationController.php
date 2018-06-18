@@ -157,8 +157,17 @@ class RegistrationController extends AppController {
         $StudentGuid = Yii::$app->student->identity->guid;
 
         $model = new \frontend\models\RegistrationForm;
-
+        $model->loadExamCenter();
         $model->scenario = RegistrationForm::SCENARIO_FIFTH_STEP;
+        if (Yii::$app->request->isPost) {
+            $model->load(Yii::$app->request->post());
+            if ($model->validate()) {
+                $model->postExamCenter();
+                Yii::$app->session->set('exam_center', 1);
+                return $this->redirect(['review']);
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
         return $this->render('_exam-center', ['model' => $model]);
     }
 
@@ -169,8 +178,19 @@ class RegistrationController extends AppController {
         $StudentGuid = Yii::$app->student->identity->guid;
 
         $model = new \frontend\models\RegistrationForm;
-
+        $model->loadStudyCenter();
         $model->scenario = RegistrationForm::SCENARIO_SIXTH_STEP;
+        if (Yii::$app->request->isPost) {
+            $model->load(Yii::$app->request->post());
+            if ($model->validate()) {
+                $model->postStudyCenter();
+                Yii::$app->session->set('study_center', 1);
+                return $this->redirect(['review']);
+            }else{
+                var_dump($model->getErrors());die;
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
         return $this->render('_study-center', ['model' => $model]);
     }
 
@@ -614,8 +634,8 @@ class RegistrationController extends AppController {
             }
             if ($studyCenterSeat->seats_consumed < $studyCenterSeat->seats_available && $studentStudyCenter->save()) {
                 if ($newPreference) {
-                        $studyCenterSeat->seats_consumed += 1;
-                        $studyCenterSeat->save();
+                    $studyCenterSeat->seats_consumed += 1;
+                    $studyCenterSeat->save();
                 }
                 return [
                     'status' => 1,
@@ -660,6 +680,34 @@ class RegistrationController extends AppController {
             return [
                 'status' => 0,
                 'message' => 'Something went wrong while deleting the preference !!'
+            ];
+        }
+    }
+
+    public function actionCheckStudyCenterStatus() {
+        if (Yii::$app->request->isAjax) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId(Yii::$app->student->identity->id, [
+                        'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+            ]);
+
+            if (!empty($studentStudyCenter)) {
+                $count = 0;
+                $pref = [];
+                foreach ($studentStudyCenter as $key => $value) {
+                    $count += 1;
+                }
+                if ($count == 3) {
+                    return [
+                        'status' => 1
+                    ];
+                }
+                return [
+                    'status' => 0
+                ];
+            }
+            return [
+                'status' => 0
             ];
         }
     }
