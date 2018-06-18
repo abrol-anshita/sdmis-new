@@ -14,23 +14,21 @@ class Calendar
     public $startMonth;
     public $startYear;
 
-    public function __construct()
-    {
-        
-    }
-
-    public function build($month, $year, $type = 'general', $subjects = [], $days =[])
+    public function build($month, $year, $type = 'general', $subjects = [], $days =[], $pagination = FALSE)
     {
         $calendar = '<div class="is__calendar-view">';
         $calendar .='<div class="is__calendar-view__header">'.
-            '<div class="is__calendar-view__header--ls">January, 2018</div>'.
-           ' <div class="is__calendar-view__header--rs">'.
-                '<div class="is__calendar-view__header--rs--arrows">'.
-                    '<span class="arrow-prev"><i class="fa fa-angle-left"></i></span>'.
-                    '<span class="arrow-next"><i class="fa fa-angle-right"></i></span>'.
-                '</div>'.
-            '</div>'.
-        '</div>';
+            '<div class="is__calendar-view__header--ls">'.date('F', mktime(0,0,0,$month, 1, $year)).', '.$year.'</div>';
+        
+        if ($pagination) {
+            $calendar .= ' <div class="is__calendar-view__header--rs">' .
+                '<div class="is__calendar-view__header--rs--arrows">' .
+                    '<span class="arrow-prev" data-date="'.date('d-M-Y', mktime(0,0,0,$month, 1, $year)).'"><i class="fa fa-angle-left"></i></span>' .
+                    '<span class="arrow-next" data-date="'.date('d-M-Y', mktime(0,0,0,$month, 1, $year)).'"><i class="fa fa-angle-right"></i></span>' .
+                '</div>' .
+            '</div>';
+        }
+        $calendar .= '</div>';
         //$calendar .= '<div class="is__calendar-view--head">'.date('F', mktime(0,0,0,$month, 1, $year)).', '.$year.'</div>';
         $calendar .= '<div class="is__calendar-view__scrollable">';
         $calendar .= '<div class="is__calendar-view__list">';

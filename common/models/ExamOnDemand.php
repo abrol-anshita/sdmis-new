@@ -43,10 +43,20 @@ class ExamOnDemand extends BaseExamOnDemand
         if (isset($params['confirmDate'])) {
             $modelAQ->andWhere($tableName . '.confirm_date =:confirmDate', [':confirmDate' => $params['confirmDate']]);
         }
+        
         if (isset($params['joinSubject'])) {
             $modelAQ->innerJoin('subject', 'subject.code = exam_on_demand.subject_code');
+
+            if (isset($params['joinCourse'])) {
+                $modelAQ->innerJoin('course', 'course.code = subject.course_code');
+            }
         }
         
+        if (isset($params['inMonthYearDates'])) {
+            $modelAQ->andWhere(['IN', new \yii\db\Expression('DATE_FORMAT(`confirm_date`,"%m-%Y")'), $params['inMonthYearDates']]);
+        }
+        
+       
         if (isset($params['monthlyDate'])) {
             $modelAQ->andWhere(new \yii\db\Expression('MONTH('.$tableName.'.confirm_date)').'='.new \yii\db\Expression('MONTH("'.$params['monthlyDate'].'")'));
         }
@@ -79,15 +89,15 @@ class ExamOnDemand extends BaseExamOnDemand
       return self::findByParams(\yii\helpers\ArrayHelper::merge(['subjectCode' => $subjectCode], $params));  
     }
     
-    public static function groupByMonthlyExamCalendar($date)
+    public static function groupByMonthlyExamCalendar($dates)
     {
         $params = [
             'selectCols' => [
-                'exam_on_demand.*', 'subject.name'
+                'exam_on_demand.*', 'subject.name', 'course.name AS courseName', 'course.code AS courseCode'
             ],
             'joinSubject' => TRUE,
-            'monthlyDate' => $date,
-            'yearlyDate' => $date,
+            'joinCourse' => TRUE,
+            'inMonthYearDates' => $dates,
             'groupBy' => 'subject_code,confirm_date',
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ];

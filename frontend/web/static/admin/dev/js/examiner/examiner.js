@@ -3,6 +3,38 @@ var ExaminerController = (function ($) {
         summary: function () {
             ExaminerController.Summary.init();
         },
+        pagination: function (){
+            $('.examinerDashboard').on('click', '.arrow-prev,.arrow-next', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var elem = $(this);
+                var date = $(elem).attr('data-date');
+                if (typeof date === 'undefined' || date === '') {
+                    return;
+                }
+                var action = (elem.hasClass('arrow-prev')) ? 'pervious' : 'next';
+                
+                
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath+'/examiner/index',
+                    dataType: 'json',
+                    data: {date:date, action: action, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.examinerDashboard').html(data.calendar);
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                    },
+                    complete: function (jqXHR, textStatus) {
+                    }
+                });
+            });
+        },
         updateStatus: function () {
             $('.updateExamPaper').on('click', function (e) {
                 e.preventDefault();
@@ -47,6 +79,11 @@ var ExaminerController = (function ($) {
 
 ExaminerController.Summary = (function ($) {
     var attachEvents = function () {
+
+        $(document).on('pjax:complete', function (event, xhr, textStatus, options) {
+        });
+        
+        
         ExaminerController.updateStatus();
         $('.moreActionPerform').on('change', function (e) {
             e.preventDefault();

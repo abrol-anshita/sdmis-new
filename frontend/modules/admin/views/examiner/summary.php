@@ -2,6 +2,7 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use yii\widgets\Pjax;
 
 $this->title = 'Examination Paper Summary';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
@@ -22,7 +23,7 @@ $this->registerJs('ExaminerController.summary()');
                                     <div class="section-head--title section-head--title-only">Examination Papers</div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--addButton">
-                                            <a href="javascript:;"><i class="fa fa-plus"></i> Upload</a>
+                                            <a href="<?= yii\helpers\Url::toRoute(['examiner/upload-secondary-exam']) ?>">Upload</a>
                                         </div>
                                         <div class="section-head__optionSets--dropdown cog-select">
                                             <select class="chzn-select moreActionPerform">
@@ -40,7 +41,7 @@ $this->registerJs('ExaminerController.summary()');
                                     <div class="section-head--title">
                                         <div class="section-head--title--txt">Show</div>
                                         <div class="section-head--title--dropdown cog-select">
-                                            <select class="chzn-select" name="ExamCenterSearch[pagesize]">
+                                            <select class="chzn-select" name="ExaminationPaperSearch[pagesize]">
                                                 <option value="10">10</option> 
                                                 <option value="20">20</option>
                                                 <option value="50">50</option>
@@ -52,7 +53,7 @@ $this->registerJs('ExaminerController.summary()');
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--search">
                                             <div class="form-group">
-                                                <input type="text" name="ExamCenterSearch[search]" placeholder="Search here..." />
+                                                <input type="text" name="ExaminationPaperSearch[search]" placeholder="Search here..." />
                                                 <button type="button" class="search-btn"><i class="fa fa-search"></i></button>
                                             </div>
                                         </div>
@@ -60,6 +61,7 @@ $this->registerJs('ExaminerController.summary()');
                                 </div>
                             </div>
                             <?php
+                            Pjax::begin(['id' => 'examinerSubjectList']);
                             $gridView = GridView::begin([
                                         'tableOptions' => [
                                             'class' => 'table'
@@ -67,7 +69,7 @@ $this->registerJs('ExaminerController.summary()');
                                         'dataProvider' => $dataProvider,
                                         'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
                                         'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
-                                        'filterSelector' => "select[name='pagesize'],input[name='ExamCenterSearch[search]']",
+                                        'filterSelector' => "select[name='ExaminationPaperSearch[pagesize]'],input[name='ExaminationPaperSearch[search]']",
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [
                                             'prevPageLabel' => 'Previous',
@@ -156,6 +158,7 @@ $this->registerJs('ExaminerController.summary()');
 
                             $gridView->end();
                             ?>
+                            <?php Pjax::end() ?>
                         </div>
                     </section>
                 </div> 

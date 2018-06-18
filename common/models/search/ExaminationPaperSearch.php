@@ -15,15 +15,8 @@ use common\models\ExaminationPaper;
 class ExaminationPaperSearch extends ExaminationPaper
 {
 
-     /**
-     * @inheritdoc
-     */
-    public function rules()
-    {
-        return [
-            [['course_code', 'subject_code'], 'integer'],
-        ];
-    }
+    public $pagesize;
+    public $search;
 
     /**
      * @inheritdoc
@@ -32,6 +25,16 @@ class ExaminationPaperSearch extends ExaminationPaper
     {
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
+    }
+
+    public function rules()
+    {
+        $myRules = [
+            [['search'], 'string'],
+            [['pagesize'], 'integer']
+        ];
+
+        return $myRules;
     }
 
     /**
@@ -49,18 +52,19 @@ class ExaminationPaperSearch extends ExaminationPaper
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'pagination' => [
+                'pageSize' => ($this->pagesize > 0) ? $this->pagesize : Yii::$app->params['paginationLimit']
+            ],
         ]);
 
         $this->load($params);
 
-        $query->andFilterWhere([
-            'course_code' => $this->course_code
-        ]);
-        $query->andFilterWhere([
-            'subject_code' => $this->subject_code
-        ]);
 
-
+        $query->andFilterWhere(['or',
+            ['like', 'subject.name', $this->search],
+            ['like', 'course.name', $this->search],
+            ['like', 'subject.code', $this->search],
+        ]);
         $query->orderBy(['examination_paper.created_on' => SORT_DESC]);
 
         return $dataProvider;

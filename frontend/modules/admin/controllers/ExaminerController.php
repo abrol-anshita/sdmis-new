@@ -28,16 +28,39 @@ class ExaminerController extends AdminController
 
     public function actionIndex()
     {
-        $date = date('Y-m-d');
-        $subjects = [];
-        $examOnDemandModel = \common\models\ExamOnDemand::groupByMonthlyExamCalendar($date);
+        $currentMonth = date('m-Y');
+        $nextMonth = date('m-Y', strtotime('+1 month', time()));
+        if (Yii::$app->request->isAjax) {
+            $postDate = Yii::$app->request->post('date');
+            $action = Yii::$app->request->post('action');
+            if (empty($postDate) || empty($action)) {
+                throw new \components\exceptions\AppException("Invalid Request.");
+            }
+            
+            $currentMonth = date('m-Y', strtotime($postDate));
+            $nextMonth = ($action == 'next') ? date('m-Y', strtotime('+1 month', strtotime($postDate))) : date('m-Y', strtotime('-2 month', strtotime($postDate)));
+        }
+        
+        $queryParams = [$currentMonth, $nextMonth];
+
+        $courseSubjects = $subjects = [];
+        $examOnDemandModel = \common\models\ExamOnDemand::groupByMonthlyExamCalendar($queryParams);
         if ($examOnDemandModel !== NULL) {
             foreach ($examOnDemandModel as $exam) {
                 $subjects[$exam['confirm_date']][] = $exam['name'];
+                $courseSubjects[$exam['courseCode']][] = [
+                    'name' => $exam['name'],
+                    'code' => $exam ['subject_code'],
+                    'date' => $exam['confirm_date']
+                ];
             }
         }
+        if (Yii::$app->request->isAjax) {
+            $calendar = $this->renderPartial('partials/_calendar.php', ['dateList' => $queryParams, 'subjects' => $subjects, 'courseSubjects' => $courseSubjects]);
+            return \components\Helper::outputJsonResponse(['success' => 1, 'calendar' => $calendar]);
+        }
 
-        return $this->render('index', ['subjects' => $subjects, 'date' => $date]);
+        return $this->render('index', ['subjects' => $subjects, 'dateList' => $queryParams, 'courseSubjects' => $courseSubjects]);
     }
 
     public function actionSummary()
