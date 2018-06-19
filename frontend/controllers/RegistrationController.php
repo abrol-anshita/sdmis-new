@@ -200,9 +200,11 @@ class RegistrationController extends AppController {
         }
         $subjects = \common\models\StudentSubject::getStudentSubject(Yii::$app->student->identity->id);
         $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters(Yii::$app->student->identity->id);
+        $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters(Yii::$app->student->identity->id);
         return $this->render('_review', [
             'subjects' => $subjects,
-            'studentStudyCentes' => $studentStudyCentes
+            'studentStudyCentes' => $studentStudyCentes,
+            'studentExamCentes' => $studentExamCentes
         ]);
     }
 

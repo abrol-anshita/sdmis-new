@@ -165,7 +165,7 @@ $form = ActiveForm::begin([
                                 <span class="is__review-section__list--field">Are You Applying Under Part Admission or Dual Enrollment</span>
                                 <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->part_admission); ?></span>
                             </li>
-                            <?php if(Yii::$app->student->identity->course_code == 2){ ?>
+                            <?php if (Yii::$app->student->identity->course_code == 2) { ?>
                                 <li class="third">
                                     <span class="is__review-section__list--field">Persuing Pilot Licence</span>
                                     <span class="is__review-section__list--detail"><?= !empty(Yii::$app->student->identity->persuing_pilot_licence) ? 'Yes' : 'No'; ?></span>
@@ -246,7 +246,7 @@ $form = ActiveForm::begin([
                             </li>
                         </ul>    
                     </div>
-                    
+
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">Previous Subjects Details</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
                         <ul class="is__review-section__list">
@@ -267,7 +267,10 @@ $form = ActiveForm::begin([
                     </div>
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">Subjects</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
-                        <?php if(!empty($subjects)) {  $i = 0 ?>
+                        <?php
+                        if (!empty($subjects)) {
+                            $i = 0
+                            ?>
                             <ul class="is__review-section__list">
                                 <?php foreach ($subjects as $value): ?>
                                     <li class="third">
@@ -278,27 +281,54 @@ $form = ActiveForm::begin([
                             </ul>
                         <?php } ?>
                     </div>
-                    <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Study Centers</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
-                        <?php if(!empty($studentStudyCentes)) { ?>
-                            <?php  foreach($studentStudyCentes as $studyCenter): ?>
-                                <ul class="is__review-section__list">
-                                    <li class="single">
-                                        <span class="is__review-section__list--field">Name</span>
-                                        <span class="is__review-section__list--detail"><?= $studyCenter['name']; ?></span>
-                                    </li>
-                                    <li class="">
-                                        <span class="is__review-section__list--field">Address</span>
-                                        <span class="is__review-section__list--detail"><?= $studyCenter['address1'].', '.$studyCenter['address2']. ', '.$studyCenter['address3']; ?></span>
-                                    </li>
-                                    <li class="">
-                                        <span class="is__review-section__list--field">Preference</span>
-                                        <span class="is__review-section__list--detail"><?= $studyCenter['perference']; ?></span>
-                                    </li>
-                                </ul>
-                            <?php endforeach; ?>
-                        <?php } ?>
-                    </div>
+                    <?php if (Yii::$app->student->identity->stream_code <= 2) { ?>
+                        <div class="is__review-section">
+                            <div class="is__review-section--title"><span class="text">Study Centers</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                            <?php if (!empty($studentStudyCentes)) { ?>
+                                <?php foreach ($studentStudyCentes as $studyCenter): ?>
+                                    <ul class="is__review-section__list">
+                                        <li class="single">
+                                            <span class="is__review-section__list--field">Name</span>
+                                            <span class="is__review-section__list--detail"><?= $studyCenter['name']; ?></span>
+                                        </li>
+                                        <li class="">
+                                            <span class="is__review-section__list--field">Address</span>
+                                            <span class="is__review-section__list--detail"><?= $studyCenter['address1'] . ', ' . $studyCenter['address2'] . ', ' . $studyCenter['address3']; ?></span>
+                                        </li>
+                                        <li class="">
+                                            <span class="is__review-section__list--field">Preference</span>
+                                            <span class="is__review-section__list--detail"><?= $studyCenter['perference']; ?></span>
+                                        </li>
+                                    </ul>
+                                <?php endforeach; ?>
+                            <?php } ?>
+                        </div>
+                    <?php } ?>
+
+                    <?php if (Yii::$app->student->identity->stream_code >= 3) { ?>
+                        <div class="is__review-section">
+                            <div class="is__review-section--title"><span class="text">Exam Centers</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                            <?php if (!empty($studentExamCentes)) { ?>
+                                <?php foreach ($studentExamCentes as $examCenter): ?>
+                                    <ul class="is__review-section__list">
+                                        <li class="third">
+                                            <span class="is__review-section__list--field">Exam Center</span>
+                                            <span class="is__review-section__list--detail"><?= $examCenter['name']?></span>
+                                        </li>
+                                        <li class="third">
+                                            <span class="is__review-section__list--field">Subject</span>
+                                            <span class="is__review-section__list--detail"><?= $examCenter['subject_code']?> - <?= $examCenter['subjectName']?></span>
+                                        </li>
+                                        <li class="third">
+                                            <span class="is__review-section__list--field">Proposed Date</span>
+                                            <span class="is__review-section__list--detail"><?= date('d-M-Y', strtotime($examCenter['proposed_date']))?></span>
+                                        </li>
+                                    </ul>
+                                <?php endforeach; ?>
+                            <?php } ?>
+                        </div>
+                    <?php } ?>
+                    
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">Fee Details</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
                         <ul class="is__review-section__list">
