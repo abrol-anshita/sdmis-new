@@ -472,7 +472,7 @@ RegistrationController.CreateUpdate = (function ($) {
                         for (let i = 1; i <= 7; i++) {
                             if (eligibleForToc) {
 //                                if ($('#registrationform-previous_toc' + i).closest('div.form-group').hasClass('disabled')) {
-//                                    $('#registrationform-previous_toc' + i).closest('div.form-group').removeClass('disabled')
+                                    $('#registrationform-previous_toc' + i).closest('div.form-group').removeClass('disabled')
 //                                }
 //                                if (i > board.toc_subjects_limit) {
 //                                    $('#registrationform-previous_toc' + i).closest('div.form-group').addClass('disabled');
