@@ -168,62 +168,99 @@ $form = ActiveForm::begin([
                             <?php if(Yii::$app->student->identity->course_code == 2){ ?>
                                 <li class="third">
                                     <span class="is__review-section__list--field">Persuing Pilot Licence</span>
-                                    <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->persuing_pilot_licence; ?></span>
+                                    <span class="is__review-section__list--detail"><?= !empty(Yii::$app->student->identity->persuing_pilot_licence) ? 'Yes' : 'No'; ?></span>
                                 </li>
                             <?php } ?>
                         </ul>    
                     </div>
+                    <?php if (Yii::$app->student->identity->course_code == 2) { ?>
+                        <div class="is__review-section">
+                            <div class="is__review-section--title"><span class="text">Xth Board Exam Details</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                            <ul class="is__review-section__list">
+                                <li>
+                                    <span class="is__review-section__list--field">Year of Passing</span>
+                                    <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->x_passing_year; ?></span>
+                                </li>
+                                <li>
+                                    <span class="is__review-section__list--field">Roll Number</span>
+                                    <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->x_roll_number; ?></span>
+                                </li> 
+                                <li class="single">
+                                    <span class="is__review-section__list--field">Board</span>
+                                    <span class="is__review-section__list--detail"><?= \common\models\Board::getName(Yii::$app->student->identity->x_board); ?></span>
+                                </li>
+
+                            </ul>    
+                        </div>
+                    <?php } ?>
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">Optional Details</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
                         <ul class="is__review-section__list">
                             <li class="third">
                                 <span class="is__review-section__list--field">Disadvantaged Group</span>
-                                <span class="is__review-section__list--detail">Not Applicable</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->disadvantage_group_id); ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Mother Tongue</span>
-                                <span class="is__review-section__list--detail">Hindi</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->mother_tongue_id); ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Nationality</span>
-                                <span class="is__review-section__list--detail">Indian</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->nationality_id); ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Religion</span>
-                                <span class="is__review-section__list--detail">Hindu</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->religion_id); ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Father's Edu. Qualification</span>
-                                <span class="is__review-section__list--detail">No Education</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->father_educational_qualification_id); ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Mother's Edu. Qualification</span>
-                                <span class="is__review-section__list--detail">No Education</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->mother_educational_qualification_id); ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Place of Residence</span>
-                                <span class="is__review-section__list--detail">Metropolitan City</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->residence_place_id); ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Your Geographical Area</span>
-                                <span class="is__review-section__list--detail">Any Other</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->geographical_area_id); ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Employment</span>
-                                <span class="is__review-section__list--detail">Unemployed</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->employment_id); ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Extra Curricular</span>
-                                <span class="is__review-section__list--detail">Any Other Cultural Activities</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->extra_curricular_id); ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Annual Family Income</span>
-                                <span class="is__review-section__list--detail">Upto 50000</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->annual_family_income_id); ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Economically Backward Class</span>
-                                <span class="is__review-section__list--detail">Not Applicable</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->economically_backward_class_id); ?></span>
                             </li>
+                        </ul>    
+                    </div>
+                    <div class="is__review-section">
+                        <div class="is__review-section--title"><span class="text">Subjects</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                        <ul class="is__review-section__list">
+                            <li class="third">
+                                <span class="is__review-section__list--field">Subject 1</span>
+                                <span class="is__review-section__list--detail">Hindi-201</span>
+                            </li>
+                            <li class="third">
+                                <span class="is__review-section__list--field">Subject 2</span>
+                                <span class="is__review-section__list--detail">Bengali-203</span>
+                            </li>
+                            <li class="third">
+                                <span class="is__review-section__list--field">Subject 3</span>
+                                <span class="is__review-section__list--detail">Science and Technology-212</span>
+                            </li> 
                         </ul>    
                     </div>
                     <div class="is__review-section">
@@ -256,23 +293,6 @@ $form = ActiveForm::begin([
                                 <span class="is__review-section__list--detail">2</span>
                             </li>
                         </ul>
-                    </div>
-                    <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Subjects</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
-                        <ul class="is__review-section__list">
-                            <li class="third">
-                                <span class="is__review-section__list--field">Subject 1</span>
-                                <span class="is__review-section__list--detail">Hindi-201</span>
-                            </li>
-                            <li class="third">
-                                <span class="is__review-section__list--field">Subject 2</span>
-                                <span class="is__review-section__list--detail">Bengali-203</span>
-                            </li>
-                            <li class="third">
-                                <span class="is__review-section__list--field">Subject 3</span>
-                                <span class="is__review-section__list--detail">Science and Technology-212</span>
-                            </li> 
-                        </ul>    
                     </div>
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">Previous Subjects Details</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>

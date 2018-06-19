@@ -86,4 +86,13 @@ class Board extends BaseBoard
         return $board;
     }
     
+    public static function getName($code, $params = [])
+    {
+        $data = self::findByCode($code);
+        if(!empty($data)){
+            return $data['name'];
+        }
+        return 'Invalid Value';
+    }
+    
 }
