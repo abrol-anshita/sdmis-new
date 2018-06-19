@@ -279,7 +279,7 @@ RegistrationController.CreateUpdate = (function ($) {
     function getDistrict() {
         var state = $('#registrationform-permanent_state').val();
         var district = $('#registrationform-permanent_district').val();
-        if (state) {
+        if (state && !district) {
             $.ajax({
                 url: 'get-district',
                 method: 'post',
@@ -441,6 +441,9 @@ RegistrationController.CreateUpdate = (function ($) {
         $('#registrationform-previous_passing_year').on('change', function () {
             var boardVal = $('#registrationform-previous_board').val();
             var passingYear = $('#registrationform-previous_passing_year').val();
+            if(!passingYear){
+                return false;
+            }
             if (!boardVal && passingYear) {
                 alert('Select Board');
                 $('#registrationform-previous_passing_year').val('');
@@ -820,7 +823,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var examCenter = $('#registrationform-exam_center').val();
 
             if (!country || !state || !district || !examCenter) {
-                alert('Please select valid options from country, state, district and exam center');
+                //alert('Please select valid options from country, state, district and exam center');
                 return false;
             }
             getCalendar();

@@ -19,7 +19,7 @@ $form = ActiveForm::begin([
 <div class="container">
     <div class="row">
         <div class="col-12">
-            <?= $this->render('partials/_tabs.php') ?>
+            <?= $this->render('partials/_tabs.php', ['studyCenter' => 1]) ?>
             <div class="is__accordion">
                 <div id="accordion">
                     <div class="card">
@@ -86,8 +86,8 @@ $form = ActiveForm::begin([
                         </div>
                     </div>
                     <div class="is__accordion__paging white--bg">
-                        <button type="button" class="is__accordion__paging--prev" name="button">Previous</button>
-                        <button id="submitStudyCenter" type="submit" class="is__accordion__paging--next active" name="button">Next</button>
+                        <?= Html::a('Previous', ['subject'], ['class' => 'is__accordion__paging--prev', 'name' => 'button']) ?>
+                        <?= Html::submitButton('Next', ['class' => 'is__accordion__paging--next active', 'name' => 'button', 'id' => 'submitStudyCenter']) ?>
                     </div>
                 </div>
             </div>

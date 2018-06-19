@@ -6,9 +6,7 @@ use yii\bootstrap\ActiveForm;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
-$filled_basic = Yii::$app->session->get('filled_basic');
 $filled_state = Yii::$app->session->get('filled_state');
-$filled_optional = Yii::$app->session->get('filled_optional');
 $disableClass = '';$disableClassAddr = '';
 $disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? 'disabled' : '';
 $disableClassAddr = !empty($model->same_as_permanent_address) ? 'disabled' : '';
@@ -25,7 +23,7 @@ $form = ActiveForm::begin([
 <div class="container">
     <div class="row">
         <div class="col-12">
-            <?= $this->render('partials/_tabs.php', ['filled_basic' => NULL, 'filled_state' => $filled_state, 'filled_optional' => $filled_optional]) ?>
+            <?= $this->render('partials/_tabs.php', ['filled_state' => $filled_state, 'basicDetail' => 1]) ?>
             <div class="is__section-head">Online Registration Form For <?= \common\models\Course::getNameByCode(Yii::$app->session->get('course_code')) ?></div>
             <div class="is__accordion">
                 <div id="accordion">
@@ -650,7 +648,7 @@ $form = ActiveForm::begin([
                         </div>
                     <?php } ?>
                     <div class="is__accordion__paging white--bg">
-                        <?= Html::button('Previous', ['class' => 'is__accordion__paging--prev', 'name' => 'button']) ?>
+                        <?= Html::button('Previous', ['class' => 'is__accordion__paging--prev '.$disableClass, 'name' => 'button']) ?>
                         <?= Html::submitButton('Next', ['class' => 'is__accordion__paging--next active', 'id' => 'basicSubmitButton']) ?>
                     </div>
                 </div>

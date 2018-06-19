@@ -21,13 +21,7 @@ $form = ActiveForm::begin([
 <div class="container">
     <div class="row">
         <div class="col-12">
-            <?=
-            $this->render('partials/_tabs.php', [
-                'filled_optional' => NULL,
-                'filled_basic' => $filled_basic,
-                'filled_state' => $filled_state
-            ])
-            ?>
+            <?= $this->render('partials/_tabs.php', ['optionalDetail' => 1]) ?>
             <div class="is__accordion">
                 <div id="accordion">
                     <div class="card">

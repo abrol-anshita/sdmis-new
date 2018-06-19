@@ -135,18 +135,15 @@ class RegistrationForm extends \yii\base\Model {
     public $ss_group_e;
     public $ss_group_f;
     public $ss_pilot;
-    
     // Fifth Step
     public $exam_center;
     public $exam_center_country;
     public $exam_center_state;
     public $exam_center_district;
-    
     // Sixth Step
     public $study_center_country;
     public $study_center_state;
     public $study_center_district;
-    
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
@@ -348,9 +345,9 @@ class RegistrationForm extends \yii\base\Model {
             'ss_group_aa', 'ss_group_ab', 'ss_group_b', 'ss_group_c', 'ss_group_d', 'ss_group_e', 'ss_group_f', 'ss_pilot'];
 
         $scenarios[self::SCENARIO_FIFTH_STEP] = ['exam_center_country', 'exam_center_state', 'exam_center_district', 'exam_center'];
-        
+
         $scenarios[self::SCENARIO_SIXTH_STEP] = ['study_center_country', 'study_center_state', 'study_center_district'];
-        
+
         return $scenarios;
     }
 
@@ -446,9 +443,8 @@ class RegistrationForm extends \yii\base\Model {
     }
 
     public function postBasicDetails() {
-        $StudentGuid = Yii::$app->student->identity->guid;
-        if (!empty($StudentGuid)) {
-            $student = \common\models\Student::findByGuid($StudentGuid, [
+        if (!Yii::$app->student->isGuest && !empty(Yii::$app->student->identity->guid)) {
+            $student = \common\models\Student::findByGuid(Yii::$app->student->identity->guid, [
                         'resultFormat' => 'object'
             ]);
         } else {
@@ -501,7 +497,9 @@ class RegistrationForm extends \yii\base\Model {
         $student->x_board = $this->x_board;
         $student->persuing_pilot_licence = $this->pursuing_pilot_licence;
         $student->previous_qualification_id = $this->previous_qualification;
+        $student->form_step = 1;
         if (empty($student->guid)) {
+            $student->form_step = 1;
             $student->setPassword('qwe123'); //Yii::$app->security->generateRandomString(6)
             $student->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(); //Yii::$app->security->generateRandomString(6)
         }
@@ -534,6 +532,9 @@ class RegistrationForm extends \yii\base\Model {
         $student->extra_curricular_id = $this->extra_curricular;
         $student->annual_family_income_id = $this->family_income;
         $student->economically_backward_class_id = $this->economically_backward;
+        if (Yii::$app->student->identity->form_step < 2) {
+            $student->form_step = 2;
+        }
         $student->save();
     }
 
@@ -643,13 +644,13 @@ class RegistrationForm extends \yii\base\Model {
                 }
                 if ($value['course_group_id'] == \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_B) {
                     $data['ssCourseB'][] = $value['subject_code'];
-                    if($value['subject_code'] == 311){
+                    if ($value['subject_code'] == 311) {
                         $data['ssCoursePilot'][] = $value['subject_code'];
                     }
                 }
                 if ($value['course_group_id'] == \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_C) {
                     $data['ssCourseC'][] = $value['subject_code'];
-                    if($value['subject_code'] == 312){
+                    if ($value['subject_code'] == 312) {
                         $data['ssCoursePilot'][] = $value['subject_code'];
                     }
                 }
@@ -694,7 +695,7 @@ class RegistrationForm extends \yii\base\Model {
         if (!empty($data['ssCourseF'])) {
             $this->ss_group_f = $data['ssCourseF'][0];
         }
-        if(!empty($data['ssCoursePilot'])){
+        if (!empty($data['ssCoursePilot'])) {
             $this->ss_pilot = $data['ssCoursePilot'];
         }
     }
@@ -712,6 +713,9 @@ class RegistrationForm extends \yii\base\Model {
         $student->previous_board = $this->previous_board;
         $student->previous_year_of_passing = $this->previous_passing_year;
         $student->previous_roll_number = $this->previous_roll_number;
+        if (Yii::$app->student->identity->form_step < 3) {
+            $student->form_step = 3;
+        }
         if ($student->save()) {
             if (!empty($this->previous_subject1)) {
                 $params = [
@@ -838,7 +842,7 @@ class RegistrationForm extends \yii\base\Model {
                 $previousSubject7->transfer_of_credit_practical_mark = $this->previous_practical7;
                 $previousSubject7->save();
             }
-            
+
             //Secondary Main Subjects
             $params = [
                 'resultCount' => 'all',
@@ -1063,7 +1067,7 @@ class RegistrationForm extends \yii\base\Model {
                 if (!empty($studentMaths)) {
                     $studentMaths->delete();
                 }
-                
+
                 $params = [
                     'resultFormat' => 'object',
                     'courseGroupId' => \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_C,
@@ -1108,155 +1112,155 @@ class RegistrationForm extends \yii\base\Model {
     }
 
     public function validateSubject() {
-        
+
         $board = \common\models\Board::findByCode($this->previous_board);
         $eligibleForToc = false;
         $tocCount = [];
-        $mainSubjectCount = []; 
-        if(empty($board)){
+        $mainSubjectCount = [];
+        if (empty($board)) {
             throw new \components\exceptions\AppException('Board can\'t be empty');
         }
         $diff = date('Y') - $this->previous_passing_year;
-        if($diff == 0){
+        if ($diff == 0) {
             $eligibleForToc = true;
-        }elseif ($diff < $board['toc_min_year_limit']) {
+        } elseif ($diff < $board['toc_min_year_limit']) {
             $eligibleForToc = true;
-        }elseif ($diff >= $board['toc_min_year_limit'] && $diff < $board['toc_max_year_limit']) {
+        } elseif ($diff >= $board['toc_min_year_limit'] && $diff < $board['toc_max_year_limit']) {
             $eligibleForToc = true;
-        }else{
+        } else {
             $eligibleForToc = false;
         }
-        if(!$eligibleForToc){
-            if(!empty($this->previous_toc1) || !empty($this->previous_toc2) || !empty($this->previous_toc3) || !empty($this->previous_toc4) || !empty($this->previous_toc5) || !empty($this->previous_toc6) || !empty($this->previous_toc7)){
+        if (!$eligibleForToc) {
+            if (!empty($this->previous_toc1) || !empty($this->previous_toc2) || !empty($this->previous_toc3) || !empty($this->previous_toc4) || !empty($this->previous_toc5) || !empty($this->previous_toc6) || !empty($this->previous_toc7)) {
                 throw new \components\exceptions\AppException('You are not eligible for TOC');
             }
         }
-        
-        if(!empty($this->previous_toc1)){
+
+        if (!empty($this->previous_toc1)) {
             $tocCount[] = $this->previous_subject1;
         }
-        if(!empty($this->previous_toc2)){
+        if (!empty($this->previous_toc2)) {
             $tocCount[] = $this->previous_subject2;
         }
-        if(!empty($this->previous_toc3)){
+        if (!empty($this->previous_toc3)) {
             $tocCount[] = $this->previous_subject3;
         }
-        if(!empty($this->previous_toc4)){
+        if (!empty($this->previous_toc4)) {
             $tocCount[] = $this->previous_subject4;
         }
-        if(!empty($this->previous_toc5)){
+        if (!empty($this->previous_toc5)) {
             $tocCount[] = $this->previous_subject5;
         }
-        if(!empty($this->previous_toc6)){
+        if (!empty($this->previous_toc6)) {
             $tocCount[] = $this->previous_subject6;
         }
-        if(!empty($this->previous_toc7)){
+        if (!empty($this->previous_toc7)) {
             $tocCount[] = $this->previous_subject7;
         }
-        
-        if(Yii::$app->student->identity->course_code === \common\models\Course::SECONDARY){
-            if(!empty($this->previous_group_aa)){
+
+        if (Yii::$app->student->identity->course_code === \common\models\Course::SECONDARY) {
+            if (!empty($this->previous_group_aa)) {
                 foreach ($this->previous_group_aa as $key => $value) {
                     $mainSubjectCount[] = $value;
                 }
             }
-            if(!empty($this->previous_group_ab)){
+            if (!empty($this->previous_group_ab)) {
                 $mainSubjectCount[] = $this->previous_group_ab;
             }
-            if(!empty($this->previous_group_b)){
+            if (!empty($this->previous_group_b)) {
                 foreach ($this->previous_group_b as $key => $value) {
                     $mainSubjectCount[] = $value;
                 }
             }
         }
-        
-        if(Yii::$app->student->identity->course_code === \common\models\Course::SENIOR_SECONDARY){
-            if(!empty($this->ss_group_aa)){
+
+        if (Yii::$app->student->identity->course_code === \common\models\Course::SENIOR_SECONDARY) {
+            if (!empty($this->ss_group_aa)) {
                 foreach ($this->ss_group_aa as $key => $value) {
                     $mainSubjectCount[] = $value;
                 }
             }
-            if(!empty($this->ss_group_ab)){
+            if (!empty($this->ss_group_ab)) {
                 $mainSubjectCount[] = $this->ss_group_ab;
             }
-            if(!empty($this->ss_group_b)){
+            if (!empty($this->ss_group_b)) {
                 foreach ($this->ss_group_b as $key => $value) {
                     $mainSubjectCount[] = $value;
                 }
             }
-            if(!empty($this->ss_group_c)){
+            if (!empty($this->ss_group_c)) {
                 $mainSubjectCount[] = $this->ss_group_c;
             }
-            if(!empty($this->ss_group_d)){
+            if (!empty($this->ss_group_d)) {
                 $mainSubjectCount[] = $this->ss_group_d;
             }
-            if(!empty($this->ss_group_e)){
+            if (!empty($this->ss_group_e)) {
                 $mainSubjectCount[] = $this->ss_group_e;
             }
-            if(!empty($this->ss_group_f)){
+            if (!empty($this->ss_group_f)) {
                 $mainSubjectCount[] = $this->ss_group_f;
             }
         }
-        if(!empty(array_intersect($mainSubjectCount, $tocCount))){
+        if (!empty(array_intersect($mainSubjectCount, $tocCount))) {
             throw new \components\exceptions\AppException('TOC subjects and main subjects can\'t be the same. Please choose different subjects for TOC');
         }
-        if(count($tocCount) + count($mainSubjectCount) > 7){
+        if (count($tocCount) + count($mainSubjectCount) > 7) {
             throw new \components\exceptions\AppException('You can\'t  apply more than 7 subjects including TOC subjects');
         }
-        
-        if(count($mainSubjectCount) == 0){
+
+        if (count($mainSubjectCount) == 0) {
             throw new \components\exceptions\AppException('You have to apply in atleast one subject');
         }
-        
-        if(Yii::$app->student->identity->persuing_pilot_licence){
-            if(empty($this->ss_pilot)){
+
+        if (Yii::$app->student->identity->persuing_pilot_licence) {
+            if (empty($this->ss_pilot)) {
                 throw new \components\exceptions\AppException('You have to apply in atleast one pilot subject');
             }
         }
         return true;
     }
-    
-    public function loadStudyCenter()
-    {
+
+    public function loadStudyCenter() {
         $StudentGuid = Yii::$app->student->identity->guid;
         if (!empty($StudentGuid)) {
             $student = \common\models\Student::findByGuid($StudentGuid);
-            
+
             $this->study_center_country = $student['study_center_country'];
-            $this->study_center_state = $student['study_center_state'] ;
+            $this->study_center_state = $student['study_center_state'];
             $this->study_center_district = $student['study_center_district'];
         }
     }
-    public function postStudyCenter()
-    {
+
+    public function postStudyCenter() {
         $StudentGuid = Yii::$app->student->identity->guid;
         if (!empty($StudentGuid)) {
             $student = \common\models\Student::findByGuid($StudentGuid, [
                         'resultFormat' => 'object'
             ]);
-            
+
             $student->study_center_country = $this->study_center_country;
             $student->study_center_state = $this->study_center_state;
             $student->study_center_district = $this->study_center_district;
+            if (Yii::$app->student->identity->form_step < 4) {
+                $student->form_step = 4;
+            }
             $student->save();
         }
     }
-    
-    public function loadExamCenter()
-    {
+
+    public function loadExamCenter() {
         $StudentGuid = Yii::$app->student->identity->guid;
         if (!empty($StudentGuid)) {
             $student = \common\models\Student::findByGuid($StudentGuid);
-            
+
             $this->exam_center_country = $student['exam_center_country'];
-            $this->exam_center_state = $student['exam_center_state'] ;
+            $this->exam_center_state = $student['exam_center_state'];
             $this->exam_center_district = $student['exam_center_district'];
             $this->exam_center = $student['exam_center'];
         }
     }
-    
-    public function postExamCenter()
-    {
+
+    public function postExamCenter() {
         $StudentGuid = Yii::$app->student->identity->guid;
         if (!empty($StudentGuid)) {
             $student = \common\models\Student::findByGuid($StudentGuid, [
@@ -1266,9 +1270,11 @@ class RegistrationForm extends \yii\base\Model {
             $student->exam_center_state = $this->exam_center_state;
             $student->exam_center_district = $this->exam_center_district;
             $student->exam_center = $this->exam_center;
+            if (Yii::$app->student->identity->form_step < 4) {
+                $student->form_step = 4;
+            }
             $student->save();
         }
     }
-    
-    
+
 }

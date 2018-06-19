@@ -87,7 +87,7 @@ class AuthController extends Controller
 
         $model = new \frontend\models\LoginForm();
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
-            return $this->goBack();
+            return $this->redirect(['/registration/review']);
         }
         else {
             $model->password = '';

@@ -12,16 +12,16 @@ use common\models\base\CourseGroupSubject as BaseCourseGroupSubject;
  */
 class CourseGroupSubject extends BaseCourseGroupSubject
 {
-    const SECONDARY_COURSE_GROUP_AA = 17;
-    const SECONDARY_COURSE_GROUP_AB = 18;
-    const SECONDARY_COURSE_GROUP_B = 1000;
-    const SENIOR_SECONDARY_CG_AA = 20;
-    const SENIOR_SECONDARY_CG_AB = 21;
-    const SENIOR_SECONDARY_CG_B = 2000;
-    const SENIOR_SECONDARY_CG_C = 2001;
-    const SENIOR_SECONDARY_CG_D = 2002;
-    const SENIOR_SECONDARY_CG_E = 2003;
-    const SENIOR_SECONDARY_CG_F = 2004;
+    const SECONDARY_COURSE_GROUP_AA = 2;
+    const SECONDARY_COURSE_GROUP_AB = 3;
+    const SECONDARY_COURSE_GROUP_B = 4;
+    const SENIOR_SECONDARY_CG_AA = 11;
+    const SENIOR_SECONDARY_CG_AB = 12;
+    const SENIOR_SECONDARY_CG_B = 5;
+    const SENIOR_SECONDARY_CG_C = 6;
+    const SENIOR_SECONDARY_CG_D = 7;
+    const SENIOR_SECONDARY_CG_E = 8;
+    const SENIOR_SECONDARY_CG_F = 9;
 
     /**
      * @inheritdoc

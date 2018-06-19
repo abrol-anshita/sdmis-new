@@ -6,9 +6,7 @@ use yii\bootstrap\ActiveForm;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
-$filled_basic = Yii::$app->session->get('filled_basic');
 $filled_state = Yii::$app->session->get('filled_state');
-$filled_optional = Yii::$app->session->get('filled_optional');
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -24,8 +22,6 @@ $form = ActiveForm::begin([
         <div class="col-12">
             <?=
             $this->render('partials/_tabs.php', [
-                'filled_optional' => $filled_optional,
-                'filled_basic' => $filled_basic,
                 'filled_state' => NULL
             ])
             ?>

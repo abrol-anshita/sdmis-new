@@ -66,10 +66,10 @@ class RegistrationController extends AppController {
     }
 
     public function actionBasicDetail() {
-        if (empty(Yii::$app->session->get('stream_code'))) {
+        if (Yii::$app->student->isGuest && empty(Yii::$app->session->get('stream_code'))) {
             return $this->redirect(['home']);
         }
-        if (empty(Yii::$app->session->get('course_code')) || empty(Yii::$app->session->get('state_code'))) {
+        if (Yii::$app->student->isGuest && empty(Yii::$app->session->get('course_code')) || Yii::$app->student->isGuest && empty(Yii::$app->session->get('state_code'))) {
             return $this->redirect(['index']);
         }
         $model = new \frontend\models\RegistrationForm;
@@ -91,7 +91,6 @@ class RegistrationController extends AppController {
             $model->load(Yii::$app->request->post());
             if ($model->validate()) {
                 $model->postBasicDetails();
-                Yii::$app->session->set('filled_basic', 1);
                 return $this->redirect(['optional-detail']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -102,6 +101,9 @@ class RegistrationController extends AppController {
     public function actionOptionalDetail() {
         if (empty(Yii::$app->student->identity->guid)) {
             return $this->redirect(['/auth/login']);
+        }
+        if (Yii::$app->student->identity->form_step < 1) {
+            return $this->redirect(['basic-detail']);
         }
         $StudentGuid = Yii::$app->student->identity->guid;
         if (empty($StudentGuid)) {
@@ -116,7 +118,6 @@ class RegistrationController extends AppController {
             $model->load(Yii::$app->request->post());
             if ($model->validate()) {
                 $model->postOptionalDetail();
-                Yii::$app->session->set('filled_optional', 1);
                 return $this->redirect(['subject']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -128,6 +129,9 @@ class RegistrationController extends AppController {
     public function actionSubject() {
         if (empty(Yii::$app->student->identity->guid)) {
             return $this->redirect(['/auth/login']);
+        }
+        if (Yii::$app->student->identity->form_step < 2) {
+            return $this->redirect(['optional-detail']);
         }
         $StudentGuid = Yii::$app->student->identity->guid;
         if (empty($StudentGuid)) {
@@ -142,17 +146,30 @@ class RegistrationController extends AppController {
             $model->load(Yii::$app->request->post());
             if ($model->validate() && $model->validateSubject()) {
                 $model->postSubjectDetail();
-                Yii::$app->session->set('filled_subject', 1);
-                return $this->redirect(['exam-center']);
+                return $this->redirect(['resolve']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
         return $this->render('_subject', ['model' => $model]);
     }
-
+    
+    public function actionResolve()
+    {
+        if(Yii::$app->student->identity->stream_code >= 3){
+            return $this->redirect(['exam-center']);
+        }else{
+            return $this->redirect(['study-center']);
+        }
+    }
     public function actionExamCenter() {
         if (empty(Yii::$app->student->identity->guid)) {
             return $this->redirect(['/auth/login']);
+        }
+        if(Yii::$app->student->identity->stream_code < 3){
+            throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
+        }
+        if (Yii::$app->student->identity->form_step < 3) {
+            return $this->redirect(['subject']);
         }
         $StudentGuid = Yii::$app->student->identity->guid;
 
@@ -163,7 +180,6 @@ class RegistrationController extends AppController {
             $model->load(Yii::$app->request->post());
             if ($model->validate()) {
                 $model->postExamCenter();
-                Yii::$app->session->set('exam_center', 1);
                 return $this->redirect(['review']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -175,6 +191,13 @@ class RegistrationController extends AppController {
         if (empty(Yii::$app->student->identity->guid)) {
             return $this->redirect(['/auth/login']);
         }
+        
+        if(Yii::$app->student->identity->stream_code > 2){
+            throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
+        }
+        if (Yii::$app->student->identity->form_step < 3) {
+            return $this->redirect(['subject']);
+        }
         $StudentGuid = Yii::$app->student->identity->guid;
 
         $model = new \frontend\models\RegistrationForm;
@@ -184,7 +207,6 @@ class RegistrationController extends AppController {
             $model->load(Yii::$app->request->post());
             if ($model->validate()) {
                 $model->postStudyCenter();
-                Yii::$app->session->set('study_center', 1);
                 return $this->redirect(['review']);
             }else{
                 var_dump($model->getErrors());die;
@@ -197,6 +219,10 @@ class RegistrationController extends AppController {
     public function actionReview() {
         if (empty(Yii::$app->student->identity->guid)) {
             return $this->redirect(['/auth/login']);
+        }
+        
+        if (Yii::$app->student->identity->form_step < 4) {
+            return $this->redirect(['resolve']);
         }
         $subjects = \common\models\StudentSubject::getStudentSubject(Yii::$app->student->identity->id);
         $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters(Yii::$app->student->identity->id);

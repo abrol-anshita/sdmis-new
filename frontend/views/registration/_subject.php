@@ -6,10 +6,6 @@ use yii\bootstrap\ActiveForm;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
-$filled_basic = Yii::$app->session->get('filled_basic');
-$filled_state = Yii::$app->session->get('filled_state');
-$filled_optional = Yii::$app->session->get('filled_optional');
-$filled_subject = Yii::$app->session->get('filled_subject');
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -24,12 +20,7 @@ $form = ActiveForm::begin([
     <div class="row">
         <div class="col-12">
             <?=
-            $this->render('partials/_tabs.php', [
-                'filled_state' => $filled_state,
-                'filled_optional' => $filled_optional,
-                'filled_basic' => $filled_basic,
-                'filled_subject' => NULL
-            ])
+            $this->render('partials/_tabs.php', ['subject' => 1])
             ?>
             <div class="is__accordion">
                 <div id="accordion">

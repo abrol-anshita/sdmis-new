@@ -19,7 +19,7 @@ $form = ActiveForm::begin([
 <div class="container">
     <div class="row">
         <div class="col-12">
-            <?= $this->render('partials/_tabs.php') ?>
+            <?= $this->render('partials/_tabs.php', ['review' => 1]) ?>
             <div class="is__list-section">
                 <div class="is__section-head d2"><span class="fa fa-eye"></span>Review</div>
                 <div class="is__review-container">
@@ -311,15 +311,15 @@ $form = ActiveForm::begin([
                             <?php if (!empty($studentExamCentes)) { ?>
                                 <?php foreach ($studentExamCentes as $examCenter): ?>
                                     <ul class="is__review-section__list">
-                                        <li class="third">
+                                        <li class="single">
                                             <span class="is__review-section__list--field">Exam Center</span>
                                             <span class="is__review-section__list--detail"><?= $examCenter['name']?></span>
                                         </li>
-                                        <li class="third">
+                                        <li>
                                             <span class="is__review-section__list--field">Subject</span>
                                             <span class="is__review-section__list--detail"><?= $examCenter['subject_code']?> - <?= $examCenter['subjectName']?></span>
                                         </li>
-                                        <li class="third">
+                                        <li>
                                             <span class="is__review-section__list--field">Proposed Date</span>
                                             <span class="is__review-section__list--detail"><?= date('d-M-Y', strtotime($examCenter['proposed_date']))?></span>
                                         </li>

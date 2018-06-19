@@ -68,17 +68,26 @@ class StudyCenter extends BaseStudyCenter {
 
     public static function findByRegionalCenterCode($regionalCenterCode, $params = []) {
         $data = self::find()
-                ->select('study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed, student_study_center.perference')
+                ->select('study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed')
                 ->leftJoin('study_center_seat', 'study_center.code = study_center_seat.study_center_code')
-                ->leftJoin('student_study_center', 'study_center.code = student_study_center.study_center_code')
                 ->where('study_center.regional_center_code=:regionalCenterCode', [':regionalCenterCode' => $regionalCenterCode])
                 ->andWhere('study_center_seat.stream_code=:streamCode', [':streamCode' => Yii::$app->student->identity->stream_code])
                 ->andWhere('study_center_seat.block_code=:blockCode', [':blockCode' => Yii::$app->student->identity->block_code])
                 ->andWhere('study_center_seat.academic_year_code=:academicYearCode', [':academicYearCode' => Yii::$app->student->identity->academic_year_code])
-                ->orWhere('student_study_center.student_id=:studentId', [':studentId' => Yii::$app->student->identity->id])
                 ->orderBy(['study_center.name' => SORT_ASC])
                 ->asArray()
                 ->all();
+
+        foreach ($data as $key => $value) {
+            $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId(Yii::$app->student->identity->id, [
+                        'studyCenterCode' => $value['code'],
+            ]);
+            if(!empty($studentStudyCenter)){
+                $data[$key]['perference'] = $studentStudyCenter['perference'];
+            }else{
+                $data[$key]['perference'] = NULL;
+            }
+        }
         return $data;
     }
 
