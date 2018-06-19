@@ -63,4 +63,19 @@ class StudentStudyCenter extends BaseStudentStudyCenter
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
     }
+    
+    public static function getSelectedCenters($studentId, $params = [])
+    {
+        $data =  self::find()
+                ->select('student_study_center.*, study_center.code, study_center.name, study_center.address1, study_center.address2, study_center.address3')
+                ->leftJoin('study_center', 'student_study_center.study_center_code = study_center.code')
+                ->where('student_study_center.student_id=:studentId', [':studentId' => $studentId])
+                ->orderBy(['student_study_center.perference' => SORT_ASC])
+                ->asArray()
+                ->all();
+        if (!empty($data)) {
+            return $data;
+        }
+        return [];
+    }
 }

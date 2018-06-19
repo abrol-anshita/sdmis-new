@@ -198,7 +198,12 @@ class RegistrationController extends AppController {
         if (empty(Yii::$app->student->identity->guid)) {
             return $this->redirect(['/auth/login']);
         }
-        return $this->render('_review');
+        $subjects = \common\models\StudentSubject::getStudentSubject(Yii::$app->student->identity->id);
+        $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters(Yii::$app->student->identity->id);
+        return $this->render('_review', [
+            'subjects' => $subjects,
+            'studentStudyCentes' => $studentStudyCentes
+        ]);
     }
 
     public function actionGetDistrict() {

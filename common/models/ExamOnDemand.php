@@ -117,7 +117,7 @@ class ExamOnDemand extends BaseExamOnDemand
         $list = [];
         if ($data !== NULL) {
             foreach ($data as $value) {
-                $list[$value['proposed_date']] = [$value['subject_code'], $value['name'],];
+                $list[$value['proposed_date']] = [$value['subject_code'], $value['name'].'-'.$value['subject_code'],];
             }
         }
         return $list;

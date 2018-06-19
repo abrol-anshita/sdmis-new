@@ -85,7 +85,7 @@ class CourseGroupSubject extends BaseCourseGroupSubject
         $list = [];
         if ($courseGroupSubjectModel !== NULL) {
             foreach ($courseGroupSubjectModel as $value) {
-                $list[$value['subject_code']] = $value['name'];
+                $list[$value['subject_code']] = $value['name']. '-'. $value['subject_code'];
             }
         }
        

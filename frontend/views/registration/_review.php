@@ -246,71 +246,58 @@ $form = ActiveForm::begin([
                             </li>
                         </ul>    
                     </div>
-                    <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Subjects</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
-                        <ul class="is__review-section__list">
-                            <li class="third">
-                                <span class="is__review-section__list--field">Subject 1</span>
-                                <span class="is__review-section__list--detail">Hindi-201</span>
-                            </li>
-                            <li class="third">
-                                <span class="is__review-section__list--field">Subject 2</span>
-                                <span class="is__review-section__list--detail">Bengali-203</span>
-                            </li>
-                            <li class="third">
-                                <span class="is__review-section__list--field">Subject 3</span>
-                                <span class="is__review-section__list--detail">Science and Technology-212</span>
-                            </li> 
-                        </ul>    
-                    </div>
-                    <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Study Centers</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
-                        <ul class="is__review-section__list">
-                            <li class="single">
-                                <span class="is__review-section__list--field">Name</span>
-                                <span class="is__review-section__list--detail">P.l. Shiksha Niketan</span>
-                            </li>
-                            <li class="">
-                                <span class="is__review-section__list--field">Address</span>
-                                <span class="is__review-section__list--detail">Mathurapur Gogri . Khagaria , Bihar</span>
-                            </li>
-                            <li class="">
-                                <span class="is__review-section__list--field">Preference</span>
-                                <span class="is__review-section__list--detail">1</span>
-                            </li>
-                        </ul>
-                        <ul class="is__review-section__list">
-                            <li class="single">
-                                <span class="is__review-section__list--field">Name</span>
-                                <span class="is__review-section__list--detail">Pirnagra</span>
-                            </li>
-                            <li class="">
-                                <span class="is__review-section__list--field">Address</span>
-                                <span class="is__review-section__list--detail">Pirnagra P.o. Prinagar, Via Beldour, Khagaria, Bihar</span>
-                            </li>
-                            <li class="">
-                                <span class="is__review-section__list--field">Preference</span>
-                                <span class="is__review-section__list--detail">2</span>
-                            </li>
-                        </ul>
-                    </div>
+                    
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">Previous Subjects Details</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
                         <ul class="is__review-section__list">
                             <li>
-                                <span class="is__review-section__list--field">Enrollment No</span>
-                                <span class="is__review-section__list--detail">785445</span>
+                                <span class="is__review-section__list--field">Roll No</span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->previous_roll_number; ?></span>
                             </li>
                             <li>
                                 <span class="is__review-section__list--field">Year of Passing</span>
-                                <span class="is__review-section__list--detail">2014</span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->previous_year_of_passing; ?></span>
                             </li> 
                             <li class="single">
                                 <span class="is__review-section__list--field">Board</span>
-                                <span class="is__review-section__list--detail">Andhra Pradesh Board of Secondary Education, Hyderabad</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\Board::getName(Yii::$app->student->identity->previous_board); ?></span>
                             </li>
 
                         </ul>    
+                    </div>
+                    <div class="is__review-section">
+                        <div class="is__review-section--title"><span class="text">Subjects</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                        <?php if(!empty($subjects)) {  $i = 0 ?>
+                            <ul class="is__review-section__list">
+                                <?php foreach ($subjects as $value): ?>
+                                    <li class="third">
+                                        <span class="is__review-section__list--field">Subject <?= ++$i ?></span>
+                                        <span class="is__review-section__list--detail"><?= $value ?></span>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
+                        <?php } ?>
+                    </div>
+                    <div class="is__review-section">
+                        <div class="is__review-section--title"><span class="text">Study Centers</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                        <?php if(!empty($studentStudyCentes)) { ?>
+                            <?php  foreach($studentStudyCentes as $studyCenter): ?>
+                                <ul class="is__review-section__list">
+                                    <li class="single">
+                                        <span class="is__review-section__list--field">Name</span>
+                                        <span class="is__review-section__list--detail"><?= $studyCenter['name']; ?></span>
+                                    </li>
+                                    <li class="">
+                                        <span class="is__review-section__list--field">Address</span>
+                                        <span class="is__review-section__list--detail"><?= $studyCenter['address1'].', '.$studyCenter['address2']. ', '.$studyCenter['address3']; ?></span>
+                                    </li>
+                                    <li class="">
+                                        <span class="is__review-section__list--field">Preference</span>
+                                        <span class="is__review-section__list--detail"><?= $studyCenter['perference']; ?></span>
+                                    </li>
+                                </ul>
+                            <?php endforeach; ?>
+                        <?php } ?>
                     </div>
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">Fee Details</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>

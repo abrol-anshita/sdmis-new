@@ -79,7 +79,7 @@ class StudentSubject extends BaseStudentSubject
         $list = [];
         if ($studentSubject !== NULL) {
             foreach ($studentSubject as $value) {
-                $list[$value['subject_code']] = $value['name'];
+                $list[$value['subject_code']] = $value['name'].'-'.$value['subject_code'];
             }
         }
        
