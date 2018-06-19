@@ -441,7 +441,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'study_medium', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\CourseMedium::getMediumDropdown(Yii::$app->session->get('course_code')), ['class' => 'chzn-search chznSearchSingle'])
+                                                    ->dropDownList(\common\models\CourseMedium::getMediumDropdown(Yii::$app->student->identity->course_code), ['class' => 'chzn-search chznSearchSingle'])
                                                     ->label('<span class="is__form__label--title">Medium of Study</span>');
                                             ?>
                                         </div>

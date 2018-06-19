@@ -1085,7 +1085,7 @@ class RegistrationForm extends \yii\base\Model {
                     }
                     $studentSubject2 = new \common\models\StudentSubject;
                     $studentSubject2->student_id = $student->id;
-                    $studentSubject2->subject_code = $this->ss_group_f;
+                    $studentSubject2->subject_code = $value;
                     $studentSubject2->course_group_id = $courseGroupId;
                     $studentSubject2->save();
                 }
