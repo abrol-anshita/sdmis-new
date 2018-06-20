@@ -190,8 +190,8 @@ class RegistrationForm extends \yii\base\Model {
                 }"],
             // Second Step validation
             [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender', 'aadhaar_no',
-            'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
-            'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
+            'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code',
+            'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
             [['email'], 'email'],
             [['mobile_no'], 'string', 'max' => 10],
             [['aadhaar_no'], 'string', 'max' => 12],
@@ -459,8 +459,13 @@ class RegistrationForm extends \yii\base\Model {
         $student->date_of_birth = date('Y-m-d', strtotime($this->date_of_birth));
         $student->gender = $this->gender;
         $student->aadhaar_number = $this->aadhaar_no;
-        $student->mobile_no = $this->mobile_no;
-        $student->email = $this->email;
+        if (empty($student->guid)) {
+            $student->mobile_no = $this->mobile_no;
+            $student->email = $this->email;
+        }else{
+            $student->mobile_no = Yii::$app->student->identity->mobile_no;
+            $student->email = Yii::$app->student->identity->email;
+        }
         $student->house_number = $this->permanent_house_no;
         $student->street = $this->permanent_street;
         $student->village = $this->permanent_village;

@@ -47,7 +47,7 @@ class RegistrationController extends AppController {
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             if ($model->validate()) {
-                if (Yii::$app->session->get('stream_code') != 3) {
+                if (Yii::$app->session->get('stream_code') < 3) {
                     $model->existing_learner = 0;
                     $model->enrolment_no = '';
                 }
@@ -208,8 +208,6 @@ class RegistrationController extends AppController {
             if ($model->validate()) {
                 $model->postStudyCenter();
                 return $this->redirect(['review']);
-            }else{
-                var_dump($model->getErrors());die;
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
