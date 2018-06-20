@@ -1,0 +1,124 @@
+/* Counter section
+================================ */
+.counters__wrapper {
+    &__main {
+        @include flexbox(); 
+        flex-wrap:wrap; 
+        @include padding(18);
+        &--tile {
+            flex: 0 0 calc(#{$viewportSize} / 3 - 36px);
+            background: $white none repeat scroll 0 0; 
+            @include box-shadow (0px 0px 47px -8px rgba(0,0,0,0.10));
+            margin: 18px;
+            position: relative;
+            
+            @media #{$media-desktop} {
+                flex: 0 0 calc(#{$viewportSize} / 2 - 20px);
+            }
+            @media #{$media-tablet} {
+                flex: 0 0 calc(#{$viewportSize} - 20px);
+            }
+            a { 
+                @include flexbox();
+                @include align-items(center);
+                height: $viewportSize;
+            }
+            &--icon {  
+                position: absolute; 
+                right: 15px;
+                top: 15px;
+                line-height: 0.9;
+                
+                span {
+                    color: rgba(0, 0, 0, 0.3);
+                    @include font-size(55);
+                }
+                @media screen and (min-width : 1200px) and (max-width : 1282px) {
+                    width: 60px;
+                }
+            }
+            &--content {
+                @include flexbox();
+                @include flex-direction(column,vertical);
+                .title {
+                    color: $zblack; 
+                    font-size: ($baseFontSize * 1) + 1;
+                    letter-spacing: 1px;
+                    position: relative;
+                    @include padding(10px);
+                    @media screen and (min-width : 1200px) and (max-width : 1282px) {
+                        font-family: $baseFontSize;
+                    }
+                    &:after {
+                        content: '';
+                        height: 2px;
+                        left: 0;
+                        display: block;
+                        width: 50px;
+                        bottom: 0;
+                        position: absolute;
+                        @include border-radius(0px 2px 2px 0px);
+                    }
+                }
+                .counter {
+                    font-size: ($baseFontSize * 1) + 6;
+                    @include padding(10px);
+                }
+            }
+            &.clr1 { 
+                .counters__wrapper__main--tile {
+                    &--icon {
+                        background: #ec8347 none repeat scroll 0 0;
+                    }
+                    &--content {
+                        .title:after {
+                            background: #fd9309 none repeat scroll 0 0;
+                        }
+                    }
+                } 
+            }
+            &.clr2 {
+                a {
+                    .counters__wrapper__main--tile {
+                        &--icon {
+                            background: #4ba750 none repeat scroll 0 0;
+                        }
+                        &--content {
+                            .title:after {
+                                background: #4ba750 none repeat scroll 0 0;
+                            }
+                        }
+                    }
+                }
+            }
+            &.clr3 {
+                a {
+                    .counters__wrapper__main--tile {
+                        &--icon {
+                            background: #e73c3a none repeat scroll 0 0;
+                        }
+                        &--content {
+                            .title:after {
+                                background: #e73c3a none repeat scroll 0 0;
+                            }
+                        }
+                    }
+                }
+            }
+            &.clr4 {
+                a {
+                    .counters__wrapper__main--tile {
+                        &--icon {
+                            background: #09b3ca none repeat scroll 0 0;
+                        }
+                        &--content {
+                            .title:after {
+                                background: #09b3ca none repeat scroll 0 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }  
+} 

@@ -32,4 +32,8 @@ class HomeController extends AppController
     {
         return $this->render('error');
     }
+    public function actionAdmission()
+    {
+        return $this->render('admission');
+    }
 }

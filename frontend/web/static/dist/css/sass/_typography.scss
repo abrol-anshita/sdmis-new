@@ -70,6 +70,7 @@ $primary-fonts-regular:                  'NunitoRegular', Arial, sans-serif;
 $primary-fonts-semiBold:                 'NunitoSemiBold', Arial, sans-serif;
 $primary-fonts-bold:                     'NunitoBold', Arial, sans-serif;
 $primary-fonts-black:                    'NunitoBlack', Arial, sans-serif;
+$primary-fonts-exBold:                    'NunitoExtraBold', Arial, sans-serif;
 
 
 
@@ -153,6 +154,9 @@ h4, h5, h6 {
 }
 .font-bold {
     font-family: $primary-fonts-bold;
+}
+.font-exBold {
+    font-family: $primary-fonts-exBold;
 }
 
 
