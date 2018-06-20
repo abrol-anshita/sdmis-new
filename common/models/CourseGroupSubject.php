@@ -88,7 +88,12 @@ class CourseGroupSubject extends BaseCourseGroupSubject
                 $list[$value['subject_code']] = $value['name']. '-'. $value['subject_code'];
             }
         }
-       
+        if(Yii::$app->student->identity->persuing_pilot_licence == 1 && $courseGroup == \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_B){
+            unset($list[311]);
+        }
+        if(Yii::$app->student->identity->persuing_pilot_licence == 1 && $courseGroup == \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_C){
+            unset($list[312]);
+        }
         return $list;
        
     }

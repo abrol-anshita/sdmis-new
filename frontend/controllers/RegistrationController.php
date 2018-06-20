@@ -283,12 +283,15 @@ class RegistrationController extends AppController {
 
     private function generateAndSendOtp($params = []) {
         if (array_key_exists('email', $params) && !empty($params['email'])) {
-            $emailOtpId = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::EMAIL_OTP);
+            $emailOtp = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::EMAIL_OTP);
             //send email
         }
         if (array_key_exists('mobile', $params) && !empty($params['mobile'])) {
-            $mobileOtpId = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP);
+            $mobileOtp = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP);
             //send sms
+            $message = 'Dear User, Your generated PIN(OTP) is '.$mobileOtp[1].' Please validate through this OTP code. From NIOS HQ';
+            $resp = new \components\Sms();
+            $resp->send($params['mobile'], $message);
         }
 
 
@@ -298,8 +301,8 @@ class RegistrationController extends AppController {
 
         return [
             'status' => 1,
-            'emailOtpId' => !empty($emailOtpId) ? $emailOtpId : 0,
-            'mobileOtpId' => !empty($mobileOtpId) ? $mobileOtpId : 0
+            'emailOtpId' => !empty($emailOtp[0]) ? $emailOtp[0] : 0,
+            'mobileOtpId' => !empty($mobileOtp[0]) ? $mobileOtp[0] : 0
         ];
     }
 

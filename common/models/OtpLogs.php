@@ -78,9 +78,9 @@ class OtpLogs extends BaseOtpLogs {
 
         $model = new \common\models\OtpLogs();
         $model->otp_type = $type;
-        $model->otp = (string) mt_rand(10000, 100000);
+        $model->otp = (string) mt_rand(100000, 1000000);
         if ($model->save()) {
-            return $model->id;
+            return [$model->id, $model->otp];
         }
     }
 
