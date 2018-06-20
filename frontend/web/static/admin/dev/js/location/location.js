@@ -26,8 +26,13 @@ var LocationController = (function ($) {
                     if (data.success == "1") {
                         elem.data('status', data.status);
                         if (params.module == 'status') {
-                            var html = (data.status == "1") ? "<a href='javascript:;' title='Active'><span class='badge badge-success'>Active</span><i class='fa fa-spin fa-spinner hide'></i></a>" : "<a href='javascript:;' title='Inactive'><span class='badge badge-danger'>Inactive</span><i class='fa fa-spin fa-spinner hide'></i></a>";
-                            elem.html(html);
+                            if (data.status == "1") {
+                                elem.attr('title', 'Active');
+                                elem.html("<span class='badge badge-success'><span class='title'>Active</span> <i class='fa fa-spin fa-spinner spinner'></i></span>");
+                            } else {
+                                elem.attr('title', 'Inactive');
+                                elem.html("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>");
+                            }
                         }
                         if (params.module == 'delete') {
                             toastr.success("Record deleted successfully.");
@@ -37,8 +42,7 @@ var LocationController = (function ($) {
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
                     if (params.module == 'status') {
-                        elem.find('.badge').removeClass('hide');
-                        elem.find('.fa').addClass('hide');
+                        elem.find('.badge').removeClass('badge--spins');
                     }
                     if (params.module == 'delete') {
                         elem.find('.fa').removeClass('fa-spin fa-spinner').addClass('fa-trash'); // delete 
@@ -47,8 +51,7 @@ var LocationController = (function ($) {
                 },
                 beforeSend: function (jqXHR, settings) {
                     if (params.module == 'status') {
-                        elem.find('.badge').addClass('hide');
-                        elem.find('.fa').removeClass('hide');
+                        elem.find('.badge').addClass('badge--spins');
                     }
                     if (params.module == 'delete') {
                         elem.find('.fa').removeClass('fa-trash').addClass('fa-spin fa-spinner');
@@ -56,8 +59,7 @@ var LocationController = (function ($) {
                 },
                 complete: function (jqXHR, textStatus) {
                     if (params.module == 'status') {
-                        elem.find('.badge').removeClass('hide');
-                        elem.find('.fa').addClass('hide');
+                         elem.find('.badge').removeClass('badge--spins');
                     }
                     if (params.module == 'delete') {
                         elem.find('.fa').removeClass('fa-spin fa-spinner').addClass('fa-trash');

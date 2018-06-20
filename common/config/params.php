@@ -1,11 +1,11 @@
 <?php
-$domain =  (isset($_SERVER) && isset($_SERVER['HTTP_HOST']))  ? $_SERVER['HTTP_HOST'] : '';
+
+$domain = (isset($_SERVER) && isset($_SERVER['HTTP_HOST'])) ? $_SERVER['HTTP_HOST'] : '';
 return [
     'adminEmail' => ' cm@nios.ac.in',
     'supportEmail' => 'support@example.com',
     'user.passwordResetTokenExpire' => 3600,
     'applicationEnv' => isset($_SERVER['APPLICATION_ENV']) ? $_SERVER['APPLICATION_ENV'] : 'PROD',
-    
     //Upload Settings
     'upload.dir' => dirname(__FILE__) . '/../../frontend/web/uploads',
     'upload.dir.tempFolderName' => 'temp',
@@ -13,13 +13,50 @@ return [
     'upload.baseHttpPath' => 'http://' . $domain . '/uploads',
     'upload.baseHttpPath.relative' => '/uploads',
     'upload.deletelocalfile.afterUploadToS3' => true,
-    'upload.uploadToS3' => FALSE, 
+    'upload.uploadToS3' => FALSE,
     'paginationLimit' => 50,
-    
     'amazons3.key' => 'AKIAJZL7HJBJ7AD24HYDDQ',
     'amazons3.secret' => 'qG8MUZt9g3qbjNM0w0DDF5Jbc1gTQXeuryCHIqD5a2',
     'amazons3.bucket' => 'redox-uat',
-    'amazons3.region' => 'ap-south-1',  
+    'amazons3.region' => 'ap-south-1',
+    'payu' => [
+        'dev' => [
+            'url' => 'https://test.payu.in',
+            'merchantID' => 4991634,
+            'merchantKey' => 'gtKFFx',
+            'merchantSalt' => 'eCwWELxi'
+        ],
+        'prod' => [
+            'url' => 'https://secure.payu.in',
+            'merchantID' => 4991634,
+            'merchantKey' => 'ypR6oB',
+            'merchantSalt' => 'DcxYFfWe'
+        ]
+    ],
+    'icici' => [
+        'url' => 'https://eazypay.icicibank.com/EazyPG',
+        'merchantKey' => '166859',
+        'submerchantKey' => '1234',
+        'paymentMode' => '9',
+        'defaultStatus' => '2',
+        'dev' => [
+            'aesKey' => '1234567891234567'
+        ],
+        'prod' => [
+            'aesKey' => '1615802168501001'
+        ]
+    ],
     
-    'paginationLimit' => 50
+    'icici.enabled.payment.gateway' => 'dev',
+    'payu.enabled.payment.gateway' => 'dev',
+    'template' => [
+        'keywords' => [
+            '{{username}}', '{{date}}', '{{age}}', '{{password}}', '{{firstname}}', '{{lastname}}'
+        ]
+    ],
+   
+    'sendGrid.apiKey1' => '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',
+    'sendGrid.apiKey2' => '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',
+   
+    'otp.enabled.api' => 'sendGrid.apiKey1',
 ];

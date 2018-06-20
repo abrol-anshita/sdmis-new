@@ -1,0 +1,219 @@
+<?php
+
+namespace common\models;
+
+use Yii;
+use common\models\base\Transaction as BaseTransaction;
+
+/**
+ * Description of Transaction
+ *
+ * @author Ravi
+ */
+class Transaction extends BaseTransaction
+{
+
+    const TYPE_PAYU = 'payu';
+
+    private $payuPrefix = 'PU-';
+
+    const TYPE_STATUS_PAID = 'PAID';
+    const TYPE_STATUS_FAILED = 'FAILED';
+    const TYPE_STATUS_PENDING = 'PENDING';
+    const TYPE_STATUS_FOR_APPROVAL = 'APPROVAL';
+    const TYPE_STATUS_FOR_CREATED = 'CREATED';
+    const MODULE_FEE = 'FEE';
+    const MODULE_REGISTRATION = 'REGISTRATION';
+    const RECORD_IS_PROCESSED = 1;
+    const RECORD_IS_NOT_PROCESS = 0;
+    const RECORD_IS_READY_TO_PROCESS = 2;
+    const RECORD_IS_PROCESSED_FAILED = -1;
+
+    public $error;
+
+    /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ],
+        ];
+    }
+
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName . '.*');
+        }
+
+        if (isset($params['id'])) {
+            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        }
+
+        if (isset($params['guid'])) {
+            $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
+        }
+
+        if (isset($params['courseCode'])) {
+            $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
+        }
+
+        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+    }
+
+    public static function findById($id, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+
+    public function createTransactionId($perfix)
+    {
+        while (true)
+        {
+            $transactionId = $perfix . '_' . rand(10000, 99999999);
+            $exists = Transaction::find()->where('transaction_id = :transactionId ', [':transactionId' => $transactionId])->exists();
+            if (!$exists) {
+                break;
+            }
+        }
+        return $transactionId;
+    }
+
+    public function createTransaction($data)
+    {
+        try {
+            $model = new Transaction;
+            $model->isNewRecord = TRUE;
+            $model->setAttributes($data);
+            if (!$model->save()) {
+                return FALSE;
+            }
+        }
+        catch (\Exception $ex) {
+            return FALSE;
+        }
+        return $model->id;
+    }
+
+    public function createImportJob($limit = 500)
+    {
+        try {
+            $params = [
+                'selectCols' => 'id,created_at',
+                'isProcessed' => self::RECORD_IS_NOT_PROCESS,
+                'status' => self::TYPE_STATUS_FOR_CREATED,
+                'limit' => $limit
+            ];
+
+            $transactionModel = self::findByParams($params);
+            if ($transactionModel == NULL) {
+                return FALSE;
+            }
+            
+            $transactionList =[];
+            
+            foreach($transactionModel as $transaction){
+
+                $currentTime = time();
+                $transactionTime = $transaction['created_at'];
+                $fetchedTime = 1800 + $transactionTime;
+                if ($fetchedTime < $currentTime) {
+                    $transactionList[$i] = $transaction['id'];
+                }
+            }
+
+            $transactionData = $transactionList;//\yii\helpers\ArrayHelper::getColumn($transactionModel, 'id');
+
+            //Create a Job
+            $jobData = [
+                'transactionIds' => $transactionData
+            ];
+
+            $jobId = \common\models\BeanstalkJob::createSyncTransactionJob($jobData);
+            $updateArrs = [
+                'is_processed' => self::RECORD_IS_READY_TO_PROCESS,
+                'beanstalk_job_id' => $jobId,
+            ];
+
+            Transaction::updateAll($updateArrs);
+        }
+        catch (\Exception $ex) {
+            return FALSE;
+        }
+        return TRUE;
+    }
+
+    public function saveFailedMessage($ids, $message)
+    {
+        $condition = (is_array($ids)) ? "id IN (" . implode(',', $ids) . ")" : "id = $ids";
+        self::updateAll(['is_processed' => self::RECORD_IS_PROCESSED_FAILED, 'failed_msg' => $message], $condition);
+    }
+
+    public function retreiveTransactionDetails($transactionList)
+    {
+        if (empty($transactionList)) {
+            return FALSE;
+        }
+        
+        // intialize component for payu model
+         Yii::$app->set('payu', [
+            'class' => 'components\PayuMoney',
+            'environment' => $integrationModel['field1'],
+            'merchantKey' => $integrationModel['field2'],
+            'merchantSalt' => $integrationModel['field3'],
+        ]);
+
+        foreach ($transactionList as $transactionId) {
+            try {
+
+                $params = [
+                    'resultFormat' => 'array'
+                ];
+                $transactionModel = self::findById($transactionId, $params);
+                if ($transactionModel === NULL) {
+                    throw new \components\exceptions\AppException("Transaction Id not found.");
+                }
+
+                $status = self::TYPE_STATUS_FAILED;
+                $isProcessed = self::RECORD_IS_PROCESSED_FAILED;
+
+                if ($transactionModel['type'] === self::TYPE_PAYU) {
+
+                    \Yii::$app->payu->retrievesOrder($transactionModel['transaction_id']);
+                    $response = \yii\helpers\Json::encode(\Yii::$app->response); // response from payu
+                    if (\Yii::$app->response['status']['statusCode'] == 'SUCCESS') { // success
+                        $status = self::TYPE_STATUS_PAID;
+                        $isProcessed = self::RECORD_IS_PROCESSED;
+                    }
+                    else if (\Yii::$app->response['status']['statusCode'] == 'DATA_NOT_FOUND') { // if blank
+                        continue;
+                    }
+                }
+                else {
+                    //  icici bank
+                    
+                }
+
+                Transaction::updateAll(['response' => $response, 'is_processed' => $isProcessed, 'status' => $status], 'id = :id', [':id' => $transactionModel['id']]);
+            }
+            catch (\Exception $ex) {
+                $this->processFailed($transactionModel['id'], $ex->getMessage());
+            }
+        }
+        return TRUE;
+    }
+
+}

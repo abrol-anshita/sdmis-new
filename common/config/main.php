@@ -44,7 +44,7 @@ return [
             'showScriptName' => false,
             'enableStrictParsing' => false,
             'rules' => [
-                //to be defined in each area (front or back)
+            //to be defined in each area (front or back)
             ],
         ],
         'assetManager' => [
@@ -81,6 +81,15 @@ return [
                     ],
                 ],
             ],
+        ],
+        'sendgrid' => [
+            'class' => 'components\SendGridComponent'
+        ],
+        'template' => [
+            'class' => 'components\TemplateComponent'
+        ],
+        'email' => [
+            'class' => 'components\EmailComponent',
         ],
     ]
 ];
