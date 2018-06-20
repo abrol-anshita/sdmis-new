@@ -289,9 +289,10 @@ class RegistrationController extends AppController {
         if (array_key_exists('mobile', $params) && !empty($params['mobile'])) {
             $mobileOtp = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP);
             //send sms
-            $message = 'Dear User, Your generated PIN(OTP) is '.$mobileOtp[1].' Please validate through this OTP code. From NIOS HQ';
-            $resp = new \components\Sms();
-            $resp->send($params['mobile'], $message);
+            $message = Yii::$app->template->OtpSmsMessage($mobileOtp[1]);
+            $smsModel = new \components\Sms();
+            $smsModel->type = \components\Sms::API_SMSBUSINESS;
+            $smsModel->send($params['mobile'], $message);
         }
 
 

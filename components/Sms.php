@@ -11,7 +11,13 @@ class Sms extends \yii\base\Component
 {
     const API_FOXXGLOVE = 'foxglove';
     const API_JUSTSMS = 'justsms';
-
+    const API_SMSBUSINESS = 'smsbusiness';
+    
+    const SB_GATEWAY_URL = 'http://smsbusiness.in/api/pushsms.php';
+    const SB_PROFILE_ID = '922450';
+    const SB_API_KEY = '010Ev2vg0OprA9lLY63canOT3eYvw';
+    const SB_SENDER_ID = 'NIOSHQ';
+    
     public $username;
     public $password;
     public $apiKey;
@@ -23,11 +29,14 @@ class Sms extends \yii\base\Component
 
     public function send($mobile, $message)
     {
-        if ($this->type === sel::API_FOXXGLOVE) {
+        if ($this->type === self::API_FOXXGLOVE) {
             $this->foxxGlove($mobile, $message);
         }
         else if ($this->type == self::API_JUSTSMS) {
             $this->justSms($mobile, $message);
+        }
+        else if ($this->type == self::API_SMSBUSINESS) {
+            $this->smsBusiness($mobile, $message);
         }
     }
 
@@ -55,6 +64,28 @@ class Sms extends \yii\base\Component
     {
         $response = \components\Helper::httpGet($this->deliveryApiUrl . "?APIKey=$this->apiKey&jobid={$jobId}");
         $this->response = $response;
+    }
+    
+    public function smsBusiness($mobileNo = NULL, $message = NULL)
+    {
+        if(empty($mobileNo) || empty($message)){
+            return false;
+        }
+        $message = trim($message);
+        $message = str_replace (' ', '%20', $message);
+        
+        $url = self::SB_GATEWAY_URL.'?usr='. self::SB_PROFILE_ID.'&key='. self::SB_API_KEY.'&sndr='. self::SB_SENDER_ID.'&ph='.$mobileNo.'&text='.$message.'&rpt=1';
+        $response = \components\Helper::httpGet($url);
+        $decodeResponse = json_decode($response, TRUE);
+
+        $this->response['success'] = FALSE;
+        $this->response['response'] = $response;
+        $this->response['message'] = 'SEND';
+
+        if ($decodeResponse['ErrorCode'] === '000') {
+            $this->response['success'] = TRUE;
+            $this->response['message'] = 'FAILED';
+        }
     }
 
 }

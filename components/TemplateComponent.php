@@ -1,6 +1,6 @@
 <?php
 
-namespace common\components;
+namespace components;
 
 use Yii;
 
@@ -28,6 +28,16 @@ class TemplateComponent extends \yii\base\Component
         }
 
         $this->templateContent = strtr($params['content'], $varMap);
+    }
+    
+    public function OtpSmsMessage($otp = NULL)
+    {
+        if(empty($otp)){
+            return '';
+        }
+        $this->templateContent = 'Dear User, Your generated PIN(OTP) is '.$otp.' Please validate through this OTP code. From NIOS HQ';
+        
+        return $this->templateContent;
     }
 
 }
