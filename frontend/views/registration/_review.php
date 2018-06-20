@@ -9,7 +9,7 @@ $this->registerJs('RegistrationController.createUpdate();');
 ?>
 <?php
 $form = ActiveForm::begin([
-            'id' => 'BasicDetailForm',
+            'id' => 'ReviewDetailForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'
@@ -24,7 +24,7 @@ $form = ActiveForm::begin([
                 <div class="is__section-head d2"><span class="fa fa-eye"></span>Review</div>
                 <div class="is__review-container">
                     <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Please Confirm The Details Entered By You: (Basic Details)</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div> 
+                        <div class="is__review-section--title"><span class="text">Please Confirm The Details Entered By You: (Basic Details)</span> <a class="icon" href="<?= Url::toRoute(['basic-detail'])?>"><span class="fa fa-pencil"></span></a></div> 
                         <ul class="is__review-section__list">
                             <li>
                                 <span class="is__review-section__list--field">Name of Candidate</span>
@@ -45,7 +45,7 @@ $form = ActiveForm::begin([
                         </ul>  
                     </div>
                     <div class="is__review-section multi">
-                        <div class="is__review-section--title"><span class="text">Permanent Address Details</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                        <div class="is__review-section--title"><span class="text">Permanent Address Details</span> <a class="icon" href="<?= Url::toRoute(['basic-detail'])?>"><span class="fa fa-pencil"></span></a></div>
                         <ul class="is__review-section__list">
                             <li class="single">
                                 <span class="is__review-section__list--field">House / Flat No</span>
@@ -74,7 +74,7 @@ $form = ActiveForm::begin([
                         </ul>    
                     </div>
                     <div class="is__review-section multi">
-                        <div class="is__review-section--title"><span class="text">Correspondence Address Details</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                        <div class="is__review-section--title"><span class="text">Correspondence Address Details</span> <a class="icon" href="<?= Url::toRoute(['basic-detail'])?>"><span class="fa fa-pencil"></span></a></div>
                         <ul class="is__review-section__list">
                             <li class="single">
                                 <span class="is__review-section__list--field">House / Flat No</span>
@@ -103,7 +103,7 @@ $form = ActiveForm::begin([
                         </ul>    
                     </div>
                     <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Other Details</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                        <div class="is__review-section--title"><span class="text">Other Details</span> <a class="icon" href="<?= Url::toRoute(['basic-detail'])?>"><span class="fa fa-pencil"></span></a></div>
                         <ul class="is__review-section__list">
                             <li class="third">
                                 <span class="is__review-section__list--field">Email</span>
@@ -115,7 +115,7 @@ $form = ActiveForm::begin([
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Date of Birth</span>
-                                <span class="is__review-section__list--detail"><?= date('d-m-Y', strtotime(Yii::$app->student->identity->date_of_birth)); ?> </span>
+                                <span class="is__review-section__list--detail"><?= date('d-M-Y', strtotime(Yii::$app->student->identity->date_of_birth)); ?> </span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Aadhaar No</span>
@@ -170,12 +170,23 @@ $form = ActiveForm::begin([
                                     <span class="is__review-section__list--field">Persuing Pilot Licence</span>
                                     <span class="is__review-section__list--detail"><?= !empty(Yii::$app->student->identity->persuing_pilot_licence) ? 'Yes' : 'No'; ?></span>
                                 </li>
+                                <li class="third">
+                                    <span class="is__review-section__list--field">Existing Learner</span>
+                                    <span class="is__review-section__list--detail"><?= !empty(Yii::$app->student->identity->existing_learner) ? 'Yes' : 'No'; ?></span>
+                                </li>
+                                <?php if(!empty(Yii::$app->student->identity->existing_learner)){ ?>
+                                    <li class="third">
+                                        <span class="is__review-section__list--field">Enrollment No</span>
+                                        <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->enrollment_no; ?></span>
+                                    </li>
+                                <?php } ?>
+
                             <?php } ?>
                         </ul>    
                     </div>
                     <?php if (Yii::$app->student->identity->course_code == 2) { ?>
                         <div class="is__review-section">
-                            <div class="is__review-section--title"><span class="text">Xth Board Exam Details</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                            <div class="is__review-section--title"><span class="text">Xth Board Exam Details</span> <a class="icon" href="<?= Url::toRoute(['basic-detail'])?>"><span class="fa fa-pencil"></span></a></div>
                             <ul class="is__review-section__list">
                                 <li>
                                     <span class="is__review-section__list--field">Year of Passing</span>
@@ -194,7 +205,7 @@ $form = ActiveForm::begin([
                         </div>
                     <?php } ?>
                     <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Optional Details</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                        <div class="is__review-section--title"><span class="text">Optional Details</span> <a class="icon" href="<?= Url::toRoute(['optional-detail'])?>"><span class="fa fa-pencil"></span></a></div>
                         <ul class="is__review-section__list">
                             <li class="third">
                                 <span class="is__review-section__list--field">Disadvantaged Group</span>
@@ -248,7 +259,7 @@ $form = ActiveForm::begin([
                     </div>
 
                     <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Previous Subjects Details</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                        <div class="is__review-section--title"><span class="text">Previous Subjects Details</span> <a class="icon" href="<?= Url::toRoute(['subject'])?>"><span class="fa fa-pencil"></span></a></div>
                         <ul class="is__review-section__list">
                             <li>
                                 <span class="is__review-section__list--field">Roll No</span>
@@ -266,7 +277,7 @@ $form = ActiveForm::begin([
                         </ul>    
                     </div>
                     <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Subjects</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                        <div class="is__review-section--title"><span class="text">Subjects</span> <a class="icon" href="<?= Url::toRoute(['subject'])?>"><span class="fa fa-pencil"></span></a></div>
                         <?php
                         if (!empty($subjects)) {
                             $i = 0
@@ -283,7 +294,7 @@ $form = ActiveForm::begin([
                     </div>
                     <?php if (Yii::$app->student->identity->stream_code <= 2) { ?>
                         <div class="is__review-section">
-                            <div class="is__review-section--title"><span class="text">Study Centers</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                            <div class="is__review-section--title"><span class="text">Study Centers</span> <a class="icon" href="<?= Url::toRoute(['study-center'])?>"><span class="fa fa-pencil"></span></a></div>
                             <?php if (!empty($studentStudyCentes)) { ?>
                                 <?php foreach ($studentStudyCentes as $studyCenter): ?>
                                     <ul class="is__review-section__list">
@@ -307,30 +318,30 @@ $form = ActiveForm::begin([
 
                     <?php if (Yii::$app->student->identity->stream_code >= 3) { ?>
                         <div class="is__review-section">
-                            <div class="is__review-section--title"><span class="text">Exam Centers</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                            <div class="is__review-section--title"><span class="text">Exam Centers</span> <a class="icon" href="<?= Url::toRoute(['exam-center'])?>"><span class="fa fa-pencil"></span></a></div>
                             <?php if (!empty($studentExamCentes)) { ?>
                                 <?php foreach ($studentExamCentes as $examCenter): ?>
                                     <ul class="is__review-section__list">
                                         <li class="single">
                                             <span class="is__review-section__list--field">Exam Center</span>
-                                            <span class="is__review-section__list--detail"><?= $examCenter['name']?></span>
+                                            <span class="is__review-section__list--detail"><?= $examCenter['name'] ?></span>
                                         </li>
                                         <li>
                                             <span class="is__review-section__list--field">Subject</span>
-                                            <span class="is__review-section__list--detail"><?= $examCenter['subject_code']?> - <?= $examCenter['subjectName']?></span>
+                                            <span class="is__review-section__list--detail"><?= $examCenter['subject_code'] ?> - <?= $examCenter['subjectName'] ?></span>
                                         </li>
                                         <li>
                                             <span class="is__review-section__list--field">Proposed Date</span>
-                                            <span class="is__review-section__list--detail"><?= date('d-M-Y', strtotime($examCenter['proposed_date']))?></span>
+                                            <span class="is__review-section__list--detail"><?= date('d-M-Y', strtotime($examCenter['proposed_date'])) ?></span>
                                         </li>
                                     </ul>
                                 <?php endforeach; ?>
                             <?php } ?>
                         </div>
                     <?php } ?>
-                    
+
                     <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Fee Details</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div>
+                        <div class="is__review-section--title"><span class="text">Fee Details</span></div>
                         <ul class="is__review-section__list">
                             <li class="third">
                                 <span class="is__review-section__list--field">Registration Fees</span>
@@ -348,7 +359,7 @@ $form = ActiveForm::begin([
 
                     </div>
                     <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Documents</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div> 
+                        <div class="is__review-section--title"><span class="text">Documents</span> <a class="icon" href="<?= Url::toRoute(['basic-detail'])?>"><span class="fa fa-pencil"></span></a></div> 
                         <ul class="is__review-section__img-wrap">
                             <li>
                                 <a href="javascript:;">
@@ -385,7 +396,7 @@ $form = ActiveForm::begin([
                         </ul>
                     </div>
                     <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Payment Mode</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div> 
+                        <div class="is__review-section--title"><span class="text">Payment Mode</span></div> 
                         <ul class="is__review-section__payment-mode">
                             <li class="is__form is__form__check-inc">
                                 <div class="radio pull-left">

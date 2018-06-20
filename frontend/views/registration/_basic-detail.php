@@ -10,6 +10,7 @@ $filled_state = Yii::$app->session->get('filled_state');
 $disableClass = '';$disableClassAddr = '';
 $disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? 'disabled' : '';
 $disableClassAddr = !empty($model->same_as_permanent_address) ? 'disabled' : '';
+$courseCode = Yii::$app->student->isGuest ? Yii::$app->session->get('course_code') : Yii::$app->student->identity->course_code;
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -24,7 +25,7 @@ $form = ActiveForm::begin([
     <div class="row">
         <div class="col-12">
             <?= $this->render('partials/_tabs.php', ['filled_state' => $filled_state, 'basicDetail' => 1]) ?>
-            <div class="is__section-head">Online Registration Form For <?= \common\models\Course::getNameByCode(Yii::$app->session->get('course_code')) ?></div>
+            <div class="is__section-head">Online Registration Form For <?= \common\models\Course::getNameByCode($courseCode) ?></div>
             <div class="is__accordion">
                 <div id="accordion">
                     <div class="card">
@@ -74,7 +75,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                     $form->field($model, 'date_of_birth', [
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                                                    ->textInput(['maxlength' => true, 'class' => 'date_of_birth form-control is__form__field', 'placeholder' => 'dd-mm-yyyy'])
+                                                    ->textInput(['maxlength' => true, 'class' => 'date_of_birth form-control is__form__field', 'placeholder' => 'dd-mm-yyyy', 'data-course' => $courseCode])
                                                     ->label('<span class="is__form__label--title">Date of Birth</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title="For Secondary Course, You should be minimim 14 years of age. For Senior Seconday, You should be minimun 15 years of age"><i class="fa fa-question-circle-o"></i></span>');
                                             ?>

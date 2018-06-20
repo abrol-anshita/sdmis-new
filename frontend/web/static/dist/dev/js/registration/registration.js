@@ -26,10 +26,19 @@ RegistrationController.CreateUpdate = (function ($) {
                 });
             }
         });
+        var courseCode = $(".date_of_birth").data('course');
+        var initialDate;
+        if(courseCode && courseCode == 1){
+            initialDate = '07-31-2004';
+        }else if(courseCode && courseCode == 2){
+            initialDate = '07-31-2003';
+        }else{
+            initialDate = '07-31-2003';
+        }
         $(".date_of_birth").datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,
-            endDate: new Date('07-01-2003')
+            endDate: new Date(initialDate)
         });
         $('.streamOne').on('click', function () {
             $('.streamCode').val(1);
