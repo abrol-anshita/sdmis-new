@@ -285,6 +285,15 @@ class RegistrationController extends AppController {
         if (array_key_exists('email', $params) && !empty($params['email'])) {
             $emailOtp = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::EMAIL_OTP);
             //send email
+            $emailParams = [
+                'fromName' => 'NIOS TEAM',
+                'fromEmail' => 'admin@nios.ac.in',
+                'toName' => $params['name'],
+                'toEmail' => $params['email'],
+                'template' => Yii::$app->template->OtpSmsMessage($emailOtp[1]),
+                'subject' => 'OTP for verification'
+            ];
+            $result = Yii::$app->sendgrid->sendEmail($emailParams);
         }
         if (array_key_exists('mobile', $params) && !empty($params['mobile'])) {
             $mobileOtp = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP);

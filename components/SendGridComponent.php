@@ -1,21 +1,21 @@
 <?php
+
+namespace components;
+
 use Yii;
 
-class SendGridComponent extends \yii\base\Component
-{
+class SendGridComponent extends \yii\base\Component {
 
     public $apiKey;
     public $sendGridErrors;
 
-    public function init()
-    {
-        $this->apiKey = Yii::$app->params['sendGrid.apiKey'];
+    public function init() {
+        $this->apiKey = Yii::$app->params['sendGrid.apiKey3'];
 
         parent::init();
     }
 
-    public function sendEmail($params)
-    {
+    public function sendEmail($params) {
         $options = array(
             'turn_off_ssl_verification' => true
         );
@@ -24,38 +24,24 @@ class SendGridComponent extends \yii\base\Component
         $sendgrid = new \SendGrid($this->apiKey, $options);
 
         try {
-
-            $mail = new \SendGrid\Mail();
-            $from = new \SendGrid\Email($params['fromName'], $params['fromEmail']);
-            $mail->setFrom($from);
-            $mail->setSubject($params['subject']);
-            $personalization = new \SendGrid\Personalization();
+            $email = new \SendGrid\Mail\Mail();
+            $email->setFrom($params['fromEmail'], $params['fromName']);
+            $email->setSubject($params['subject']);
             if (is_array($params['toEmail']) && count($params['toEmail']) > 0) {
-                foreach ($params['toEmail'] as $details) {
-                    $email = new \SendGrid\Email($details['name'], $details['email']);
-                    $personalization->addTo($email);
-                    $mail->addPersonalization($personalization);
-                }
+                $email->addTos($params['toEmail']);
+                $email->addContent("text/plain", $params['template']);
+            } else {
+                $email->addTo($params['toEmail'], $params['toName']);
+                $email->addContent("text/plain", $params['template']);
             }
-            else {
-                $email = new \SendGrid\Email($params['toName'], $params['toEmail']);
-                $personalization->addTo($email);
-                $mail->addPersonalization($personalization);
-            }
-
-            $content = new \SendGrid\Content("text/html", $params['template']);
-            $mail->addContent($content);
-            $sendgrid->client->mail()->send()->post($mail);
-
+            $response = $sendgrid->send($email);
             return TRUE;
-        }
-        catch (\SendGrid\Exception $e) {
+        } catch (\SendGrid\Exception $e) {
             foreach ($e->getErrors() as $er) {
                 $this->sendGridErrors[] = $er;
             }
             return FALSE;
-        }
-        catch (\Exception $e) {
+        } catch (\Exception $e) {
             $this->sendGridErrors[] = $e->getMessage();
             return FALSE;
         }

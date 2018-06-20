@@ -19,6 +19,7 @@
         "yiisoft/yii2-bootstrap": "*",
         "yiisoft/yii2-swiftmailer": "*",
         "yiisoft/yii2-redis": "*",
+        "sendgrid/sendgrid": "*",
         "aws/aws-sdk-php": "*"
     },
     "require-dev": {

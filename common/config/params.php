@@ -57,6 +57,7 @@ return [
    
     'sendGrid.apiKey1' => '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',
     'sendGrid.apiKey2' => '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',
+    'sendGrid.apiKey3' => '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',
    
     'otp.enabled.api' => 'sendGrid.apiKey1',
 ];
