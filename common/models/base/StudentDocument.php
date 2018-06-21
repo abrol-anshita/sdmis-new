@@ -19,6 +19,9 @@ use Yii;
  */
 class StudentDocument extends \yii\db\ActiveRecord
 {
+    public static function primaryKey() {
+        return ['student_id', 'media_id'];
+    }
     /**
      * {@inheritdoc}
      */
@@ -33,7 +36,7 @@ class StudentDocument extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['student_id', 'media_id', 'approved_by', 'approved_date'], 'integer'],
+            [['student_id', 'media_id', 'approved_by', 'approved_date', 'type'], 'integer'],
             [['comment'], 'string'],
             [['approved_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['approved_by' => 'id']],
             [['media_id'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['media_id' => 'id']],

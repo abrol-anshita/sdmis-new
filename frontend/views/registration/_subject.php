@@ -400,7 +400,7 @@ $form = ActiveForm::begin([
 
                                                     </div>
                                                     <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
-                                                    <?= $form->field($model, 'previous_marksheet')->hiddenInput()->label(FALSE); ?>
+                                                    <?= $form->field($model, 'previous_marksheet')->fileInput()->label(FALSE); ?>
                                                 </div>
                                             </div>
                                         </div>

@@ -10,7 +10,7 @@ class SendGridComponent extends \yii\base\Component {
     public $sendGridErrors;
 
     public function init() {
-        $this->apiKey = Yii::$app->params['sendGrid.apiKey3'];
+        $this->apiKey = Yii::$app->params['sendGrid.apiKeyNIOS'];
 
         parent::init();
     }

@@ -147,6 +147,7 @@ class RegistrationForm extends \yii\base\Model {
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
+    const SCENARIO_SECOND_STEP_UPDATE = 'secondStepUpdate';
     const SCENARIO_THIRD_STEP = 'thirdStep';
     const SCENARIO_FOURTH_STEP = 'fourthStep';
     const SCENARIO_FIFTH_STEP = 'fifthStep';
@@ -192,6 +193,9 @@ class RegistrationForm extends \yii\base\Model {
             [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender', 'aadhaar_no',
             'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
+            [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender', 'aadhaar_no',
+            'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code',
+            'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code'], 'required', 'on' => self::SCENARIO_SECOND_STEP_UPDATE],
             [['email'], 'email'],
             [['mobile_no'], 'string', 'max' => 10],
             [['aadhaar_no'], 'string', 'max' => 12],
@@ -206,11 +210,16 @@ class RegistrationForm extends \yii\base\Model {
             [['permanent_state', 'permanent_district', 'correspondence_state', 'correspondence_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no'], 'integer'],
             [['permanent_telephone_code', 'correspondence_telephone_code'], 'match', 'pattern' => '/^\d{3,6}$/'],
             [['permanent_telephone_no', 'correspondence_telephone_no'], 'match', 'pattern' => '/^\d{5,8}$/'],
+            
             [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'photo', 'identity_document',
-            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'email_verified', 'mobile_verified'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
+            'signature', 'email_verified', 'mobile_verified'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
+            [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification'
+                , 'part_admission', 'email_verified', 'mobile_verified'], 'required', 'on' => self::SCENARIO_SECOND_STEP_UPDATE],
+            
             [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission'], 'integer'],
-            [['category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'guardian_name', 'photo', 'identity_document',
-            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate'], 'string', 'max' => 255],
+            [['category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'photo', 'identity_document',
+            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate', 'x_certificate'],
+                'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
             ['category_certificate', 'required', 'when' => function ($model) {
                     return $model->category != '1';
                 }, 'whenClient' => "function (attribute, value) {
@@ -248,12 +257,14 @@ class RegistrationForm extends \yii\base\Model {
                 }"
                 , 'on' => self::SCENARIO_SECOND_STEP
             ],
+            //Third Step Validations
             [['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
             , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
             'family_income', 'economically_backward'], 'integer'],
             [['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
             , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
             'family_income', 'economically_backward'], 'required', 'on' => self::SCENARIO_THIRD_STEP],
+            //Fourth Step Validations
             [['previous_board', 'previous_subject1', 'previous_subject2', 'previous_subject3', 'previous_subject4', 'previous_subject5',
             'previous_subject6', 'previous_subject7', 'previous_toc1', 'previous_toc2', 'previous_toc3', 'previous_toc4', 'previous_toc5',
             'previous_toc6', 'previous_toc7'], 'integer'],
@@ -265,6 +276,7 @@ class RegistrationForm extends \yii\base\Model {
             'previous_theory5', 'previous_theory7', 'previous_practical1', 'previous_practical2', 'previous_practical3',
             'previous_practical4', 'previous_practical5', 'previous_practical6', 'previous_practical7'], 'number'],
             [['previous_board', 'previous_passing_year', 'previous_roll_number'], 'required', 'on' => self::SCENARIO_FOURTH_STEP],
+            [['previous_marksheet'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
             ['previous_theory1', 'required', 'when' => function ($model) {
                     return $model->previous_toc1 == 1;
                 }, 'whenClient' => "function (attribute, value) {
@@ -326,6 +338,13 @@ class RegistrationForm extends \yii\base\Model {
         $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no'];
 
         $scenarios[self::SCENARIO_SECOND_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
+            'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
+            'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
+            'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'guardian_name', 'photo', 'identity_document',
+            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
+            'x_passing_year', 'x_roll_number', 'x_certificate', 'x_board', 'pursuing_pilot_licence'];
+        
+        $scenarios[self::SCENARIO_SECOND_STEP_UPDATE] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'guardian_name', 'photo', 'identity_document',
@@ -462,7 +481,7 @@ class RegistrationForm extends \yii\base\Model {
         if (empty($student->guid)) {
             $student->mobile_no = $this->mobile_no;
             $student->email = $this->email;
-        }else{
+        } else {
             $student->mobile_no = Yii::$app->student->identity->mobile_no;
             $student->email = Yii::$app->student->identity->email;
         }
@@ -502,13 +521,15 @@ class RegistrationForm extends \yii\base\Model {
         $student->x_board = $this->x_board;
         $student->persuing_pilot_licence = $this->pursuing_pilot_licence;
         $student->previous_qualification_id = $this->previous_qualification;
-        $student->form_step = 1;
         if (empty($student->guid)) {
             $student->form_step = 1;
             $student->setPassword('qwe123'); //Yii::$app->security->generateRandomString(6)
             $student->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(); //Yii::$app->security->generateRandomString(6)
         }
-        $student->save();
+        $result = $student->save();
+        if($result){
+            $this->UploadFiles($student->id);
+        }
         if (Yii::$app->student->isGuest) {
             return Yii::$app->student->login($student, 3600 * 60 * 60);
         }
@@ -1095,6 +1116,25 @@ class RegistrationForm extends \yii\base\Model {
                     $studentSubject2->save();
                 }
             }
+            if(!empty($this->previous_marksheet)){
+                $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
+                $extension = $this->previous_marksheet->extension;
+                $fileName = time() . '_' . $this->previous_marksheet->baseName ;
+                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                //saving the file to temporary folder
+                if ($this->previous_marksheet->saveAs($filePath)) {
+                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
+                    if(!empty($result['media'])){
+                        $mediaId = $result['media']['orig'];
+                        $val = \common\models\StudentDocument::SaveDocument($student->id, \common\models\StudentDocument::PREV_CERTIFICATE, $mediaId);
+                        if($val){
+                            $response[] = ['Saved Xth certificate file.'];
+                        }
+                    }
+                } else {
+                    $response[] = ['Unable to save Xth certificate file.'];
+                }
+            }
         }
     }
 
@@ -1280,6 +1320,231 @@ class RegistrationForm extends \yii\base\Model {
             }
             $student->save();
         }
+    }
+
+    public function UploadFiles($studentId) 
+    {
+        $response = [];
+        if (\Yii::$app->request->isPost) {
+            $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
+            
+            if (!empty($this->category_certificate)) {
+                $extension = $this->category_certificate->extension;
+                $fileName = time() . '_' . $this->category_certificate->baseName ;
+                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                //saving the file to temporary folder
+                if ($this->category_certificate->saveAs($filePath)) {
+                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
+                    if(!empty($result['media'])){
+                        $mediaId = $result['media']['orig'];
+                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::CATEGORY_CERTIFICATE, $mediaId);
+                        if($val){
+                            $response[] = ['Saved category certificate file.'];
+                        }
+                    }
+                } else {
+                    $response[] = ['Unable to save category certificate file.'];
+                }
+            }
+            if (!empty($this->disability_certificate)) {
+                $extension = $this->disability_certificate->extension;
+                $fileName = time() . '_' . $this->disability_certificate->baseName ;
+                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                //saving the file to temporary folder
+                if ($this->disability_certificate->saveAs($filePath)) {
+                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
+                    if(!empty($result['media'])){
+                        $mediaId = $result['media']['orig'];
+                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::DISABILITY_CERTIFICATE, $mediaId);
+                        if($val){
+                            $response[] = ['Saved disability certificate file.'];
+                        }
+                    }
+                } else {
+                    $response[] = ['Unable to save disability certificate file.'];
+                }
+            }
+            if (!empty($this->ex_serviceman_certificate)) {
+                $extension = $this->ex_serviceman_certificate->extension;
+                $fileName = time() . '_' . $this->ex_serviceman_certificate->baseName ;
+                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                //saving the file to temporary folder
+                if ($this->ex_serviceman_certificate->saveAs($filePath)) {
+                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
+                    if(!empty($result['media'])){
+                        $mediaId = $result['media']['orig'];
+                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE, $mediaId);
+                        if($val){
+                            $response[] = ['Saved ex serviceman certificate file.'];
+                        }
+                    }
+                } else {
+                    $response[] = ['Unable to save ex serviceman certificate file.'];
+                }
+            }
+            if (!empty($this->photo)) {
+                $extension = $this->photo->extension;
+                $fileName = time() . '_' . $this->photo->baseName ;
+                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                //saving the file to temporary folder
+                if ($this->photo->saveAs($filePath)) {
+                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
+                    if(!empty($result['media'])){
+                        $mediaId = $result['media']['orig'];
+                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::PHOTO, $mediaId);
+                        if($val){
+                            $response[] = ['Saved photo file.'];
+                        }
+                    }
+                } else {
+                    $response[] = ['Unable to save photo file.'];
+                }
+            }
+            if (!empty($this->identity_document)) {
+                $extension = $this->identity_document->extension;
+                $fileName = time() . '_' . $this->identity_document->baseName ;
+                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                //saving the file to temporary folder
+                if ($this->identity_document->saveAs($filePath)) {
+                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
+                    if(!empty($result['media'])){
+                        $mediaId = $result['media']['orig'];
+                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::IDENTITY_DOCUMENT, $mediaId);
+                        if($val){
+                            $response[] = ['Saved identity document file.'];
+                        }
+                    }
+                } else {
+                    $response[] = ['Unable to save identity document file.'];
+                }
+            }
+            if (!empty($this->signature)) {
+                $extension = $this->signature->extension;
+                $fileName = time() . '_' . $this->signature->baseName ;
+                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                //saving the file to temporary folder
+                if ($this->signature->saveAs($filePath)) {
+                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
+                    if(!empty($result['media'])){
+                        $mediaId = $result['media']['orig'];
+                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::SIGNATURE, $mediaId);
+                        if($val){
+                            $response[] = ['Saved signature file.'];
+                        }
+                    }
+                } else {
+                    $response[] = ['Unable to save signature file.'];
+                }
+            }
+            if (!empty($this->birth_certificate)) {
+                $extension = $this->birth_certificate->extension;
+                $fileName = time() . '_' . $this->birth_certificate->baseName ;
+                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                //saving the file to temporary folder
+                if ($this->birth_certificate->saveAs($filePath)) {
+                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
+                    if(!empty($result['media'])){
+                        $mediaId = $result['media']['orig'];
+                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::BIRTH_CERTIFICATE, $mediaId);
+                        if($val){
+                            $response[] = ['Saved birth certificate file.'];
+                        }
+                    }
+                } else {
+                    $response[] = ['Unable to save birth certificate file.'];
+                }
+            }
+            
+            if (!empty($this->previous_qualification_certificate)) {
+                $extension = $this->previous_qualification_certificate->extension;
+                $fileName = time() . '_' . $this->previous_qualification_certificate->baseName ;
+                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                //saving the file to temporary folder
+                if ($this->previous_qualification_certificate->saveAs($filePath)) {
+                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
+                    if(!empty($result['media'])){
+                        $mediaId = $result['media']['orig'];
+                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE, $mediaId);
+                        if($val){
+                            $response[] = ['Saved previous qualification certificate file.'];
+                        }
+                    }
+                } else {
+                    $response[] = ['Unable to save previous qualification certificate file.'];
+                }
+            }
+            if (!empty($this->correspondence_certificate)) {
+                $extension = $this->correspondence_certificate->extension;
+                $fileName = time() . '_' . $this->correspondence_certificate->baseName ;
+                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                //saving the file to temporary folder
+                if ($this->correspondence_certificate->saveAs($filePath)) {
+                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
+                    if(!empty($result['media'])){
+                        $mediaId = $result['media']['orig'];
+                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE, $mediaId);
+                        if($val){
+                            $response[] = ['Saved correspondence certificate file.'];
+                        }
+                    }
+                } else {
+                    $response[] = ['Unable to save correspondence certificate file.'];
+                }
+            }
+            if (!empty($this->other_certificate)) {
+                $extension = $this->other_certificate->extension;
+                $fileName = time() . '_' . $this->other_certificate->baseName ;
+                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                //saving the file to temporary folder
+                if ($this->other_certificate->saveAs($filePath)) {
+                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
+                    if(!empty($result['media'])){
+                        $mediaId = $result['media']['orig'];
+                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::OTHER_CERTIFICATE, $mediaId);
+                        if($val){
+                            $response[] = ['Saved other certificate file.'];
+                        }
+                    }
+                } else {
+                    $response[] = ['Unable to save other certificate file.'];
+                }
+            }
+            if (!empty($this->x_certificate)) {
+                $extension = $this->x_certificate->extension;
+                $fileName = time() . '_' . $this->x_certificate->baseName ;
+                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                //saving the file to temporary folder
+                if ($this->x_certificate->saveAs($filePath)) {
+                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
+                    if(!empty($result['media'])){
+                        $mediaId = $result['media']['orig'];
+                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::X_CERTIFICATE, $mediaId);
+                        if($val){
+                            $response[] = ['Saved Xth certificate file.'];
+                        }
+                    }
+                } else {
+                    $response[] = ['Unable to save Xth certificate file.'];
+                }
+            }
+        }
+
+        return $response;
+    }
+
+    private function saveOnS3($fileName, $extension) 
+    {
+        $options = [
+            'ProcessLocalFile' => true,
+            'RenameFile' => true
+        ];
+        $filePath = \Yii::getAlias('@webroot') . \Yii::$app->params['upload.baseHttpPath.relative'] . '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . $fileName;
+        
+        $model = new \common\models\Media;
+        $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
+//        var_dump($filePath);die;
+//        unlink($filePath);
+        return $response = ['success' => 1, 'extension' => $extension, 'fileName' => $fileName, 'media' => $awsResponse];
     }
 
 }

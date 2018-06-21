@@ -12,7 +12,20 @@ use common\models\base\StudentDocument as BaseStudentDocument;
  */
 class StudentDocument extends BaseStudentDocument
 {
-
+    
+    const CATEGORY_CERTIFICATE = 1;
+    const DISABILITY_CERTIFICATE = 2;
+    const EX_SERVICEMAN_CERTIFICATE = 3;
+    const PHOTO = 4;
+    const IDENTITY_DOCUMENT = 5;
+    const SIGNATURE = 6;
+    const BIRTH_CERTIFICATE = 7;
+    const PREVIOUS_QUAL_CERTIFICATE = 8;
+    const CORRESPONDENCE_CERTIFICATE = 9;
+    const OTHER_CERTIFICATE = 10;
+    const X_CERTIFICATE = 11;
+    const PREV_CERTIFICATE = 12;
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -28,7 +41,11 @@ class StudentDocument extends BaseStudentDocument
         if (isset($params['studentId'])) {
             $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
         }
-
+        
+        if (isset($params['type'])) {
+            $modelAQ->andWhere($tableName . '.type =:type', [':type' => $params['type']]);
+        }
+        
         if (isset($params['mediaId'])) {
             $modelAQ->andWhere($tableName . '.media_id =:mediaId', [':mediaId' => $params['mediaId']]);
         }
@@ -44,5 +61,62 @@ class StudentDocument extends BaseStudentDocument
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
     }
-
+    
+    public static function SaveDocument($studentId, $type, $mediaId)
+    {
+        $model = self::findByStudentId($studentId, [
+            'type' => $type,
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+        ]);
+        if(empty($model)){
+            $model = new \common\models\StudentDocument();
+            $model->student_id = $studentId;
+            $model->type = $type;
+        }
+        $model->media_id = $mediaId;
+        if($model->save()){
+            return true;
+        }
+        return false;
+    }
+    
+    public static function getDocuments($studentId)
+    {
+        $data =  self::find()
+                ->select('student_document.*, media.cdn_path')
+                ->leftJoin('media', 'student_document.media_id = media.id')
+                ->where('student_document.student_id=:studentId', [':studentId' => $studentId])
+                ->orderBy(['student_document.type' => SORT_ASC])
+                ->asArray()
+                ->all();
+       
+        return $data;
+    }
+    
+    public static function getType()
+    {
+        return [
+            self::CATEGORY_CERTIFICATE => 'Category Certificate',
+            self::DISABILITY_CERTIFICATE => 'Disability Certificate',
+            self::EX_SERVICEMAN_CERTIFICATE => 'Ex-Serviceman Certificate',
+            self::PHOTO => 'Photo',
+            self::IDENTITY_DOCUMENT => 'Identity Document',
+            self::SIGNATURE => 'Signature',
+            self::BIRTH_CERTIFICATE => 'Birth Certificate',
+            self::PREVIOUS_QUAL_CERTIFICATE => 'Previous Qualification Certificate',
+            self::CORRESPONDENCE_CERTIFICATE => 'Correspondence Certificate',
+            self::OTHER_CERTIFICATE => 'Other Certificate',
+            self::X_CERTIFICATE => 'Xth Certificate',
+            self::PREV_CERTIFICATE => 'Previous Marksheet'
+        ];
+    }
+    
+    public static function getTypeName($id)
+    {
+        $data = self::getType();
+        if(array_key_exists($id, $data)){
+            return $data[$id];
+        }
+        return 'Invalid Value';
+    }
 }

@@ -18,5 +18,5 @@ $(function () {
     $(".chznSearchSingle").chosen({width: '100%'});
     
     // Input disabled 
-    $('.form-group.disabled').children('input').attr('disabled', 'true');
+    $('.form-group.disabled').children('input').attr('readonly', 'true');
 });

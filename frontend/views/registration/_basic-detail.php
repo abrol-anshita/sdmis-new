@@ -17,7 +17,8 @@ $form = ActiveForm::begin([
             'id' => 'BasicDetailForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
-                'autocomplete' => 'off'
+                'autocomplete' => 'off',
+                'enctype' => 'multipart/form-data'
             ],
         ]);
 ?>
@@ -370,8 +371,8 @@ $form = ActiveForm::begin([
                                                     <span class="custom-upload--title input__category"></span>
                                                     <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button upload__category']) ?>
                                                 </div>
-                                                <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
-                                                <?= $form->field($model, 'category_certificate')->hiddenInput()->label(FALSE); ?>
+                                                <span class="upload-info">(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span>
+                                                <?= $form->field($model, 'category_certificate')->fileInput()->label(FALSE); ?>
                                             </div>
                                         </div>
                                         <div class="col-12 col-md-6">
@@ -392,8 +393,8 @@ $form = ActiveForm::begin([
                                                     <span class="custom-upload--title input__disability"></span>
                                                     <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button upload__disability']) ?>
                                                 </div>
-                                                <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
-                                                <?= $form->field($model, 'disability_certificate')->hiddenInput()->label(FALSE); ?>
+                                                <span class="upload-info">(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span>
+                                                <?= $form->field($model, 'disability_certificate')->fileInput()->label(FALSE); ?>
                                             </div>
                                         </div>
                                         <div class="col-12 col-md-6">
@@ -415,8 +416,8 @@ $form = ActiveForm::begin([
                                                     <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button upload__ex_serviceman']) ?>
 
                                                 </div>
-                                                <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
-                                                <?= $form->field($model, 'ex_serviceman_certificate')->hiddenInput()->label(FALSE); ?>
+                                                <span class="upload-info">(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span>
+                                                <?= $form->field($model, 'ex_serviceman_certificate')->fileInput()->label(FALSE); ?>
                                             </div>
                                         </div>
                                         <div class="col-12 col-md-6">
@@ -494,8 +495,8 @@ $form = ActiveForm::begin([
                                                     <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button upload__photo']) ?>
 
                                                 </div>
-                                                <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
-                                                <?= $form->field($model, 'photo')->hiddenInput()->label(FALSE); ?>
+                                                <span class="upload-info">(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span>
+                                                <?= $form->field($model, 'photo')->fileInput()->label(FALSE); ?>
                                             </div>
                                         </div>
                                         <div class="col-12 col-md-6">
@@ -508,8 +509,8 @@ $form = ActiveForm::begin([
                                                     <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button upload__identity_document']) ?>
 
                                                 </div>
-                                                <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
-                                                <?= $form->field($model, 'identity_document')->hiddenInput()->label(FALSE); ?>
+                                                <span class="upload-info">(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span>
+                                                <?= $form->field($model, 'identity_document')->fileInput()->label(FALSE); ?>
                                             </div>
                                         </div>
                                         <div class="col-12 col-md-6">
@@ -522,8 +523,8 @@ $form = ActiveForm::begin([
                                                     <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button upload__signature']) ?>
 
                                                 </div>
-                                                <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
-                                                <?= $form->field($model, 'signature')->hiddenInput()->label(FALSE); ?>
+                                                <span class="upload-info">(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span>
+                                                <?= $form->field($model, 'signature')->fileInput()->label(FALSE); ?>
                                             </div>
                                         </div>
                                         <div class="col-12 col-md-6">
@@ -536,8 +537,8 @@ $form = ActiveForm::begin([
                                                     <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button upload__birth__certificate']) ?>
 
                                                 </div>
-                                                <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
-                                                <?= $form->field($model, 'birth_certificate')->hiddenInput()->label(FALSE); ?>
+                                                <span class="upload-info">(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span>
+                                                <?= $form->field($model, 'birth_certificate')->fileInput()->label(FALSE); ?>
                                             </div>
                                         </div>
                                         <div class="col-12 col-md-6">
@@ -550,8 +551,8 @@ $form = ActiveForm::begin([
                                                     <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button upload__previous_qual__certificate']) ?>
 
                                                 </div>
-                                                <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
-                                                <?= $form->field($model, 'previous_qualification_certificate')->hiddenInput()->label(FALSE); ?>
+                                                <span class="upload-info">(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span>
+                                                <?= $form->field($model, 'previous_qualification_certificate')->fileInput()->label(FALSE); ?>
                                             </div>
                                         </div>
                                         <div class="col-12 col-md-6">
@@ -564,8 +565,8 @@ $form = ActiveForm::begin([
                                                     <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button upload__correspondence__certificate']) ?>
 
                                                 </div>
-                                                <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
-                                                <?= $form->field($model, 'correspondence_certificate')->hiddenInput()->label(FALSE); ?>
+                                                <span class="upload-info">(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span>
+                                                <?= $form->field($model, 'correspondence_certificate')->fileInput()->label(FALSE); ?>
                                             </div>
                                         </div>
                                         <div class="col-12 col-md-6">
@@ -578,8 +579,8 @@ $form = ActiveForm::begin([
                                                     <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button upload__other__certificate']) ?>
 
                                                 </div>
-                                                <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
-                                                <?= $form->field($model, 'other_certificate')->hiddenInput()->label(FALSE); ?>
+                                                <span class="upload-info">(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span>
+                                                <?= $form->field($model, 'other_certificate')->fileInput()->label(FALSE); ?>
                                             </div>
                                         </div>
                                     </div>
@@ -637,8 +638,8 @@ $form = ActiveForm::begin([
                                                         <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button upload__x__certificate']) ?>
 
                                                     </div>
-                                                    <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
-                                                    <?= $form->field($model, 'x_certificate')->hiddenInput()->label(FALSE); ?>
+                                                    <span class="upload-info">(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span>
+                                                    <?= $form->field($model, 'x_certificate')->fileInput()->label(FALSE); ?>
                                                 </div>
                                             </div>
                                         </div>

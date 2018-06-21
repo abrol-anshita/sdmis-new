@@ -355,22 +355,26 @@ RegistrationController.CreateUpdate = (function ($) {
                 success: function (data) {
                     if (data.emailValidated == 1) {
                         $('#emailOtp').closest('div.form-group').addClass('disabled');
+                        $('#registrationform-email').closest('div.form-group').addClass('disabled');
                         $('.email__alert').addClass('alert-success').removeClass('hide').html('Email OTP Validated Successfully !!');
                         $('#registrationform-email_verified').val(1);
                     }
 
                     if (data.mobileValidated == 1) {
                         $('#mobileOtp').closest('div.form-group').addClass('disabled');
+                        $('#registrationform-mobile_no').closest('div.form-group').addClass('disabled');
                         $('.mobile__alert').addClass('alert-success').removeClass('hide').html('Mobile OTP Validated Successfully !!');
                         $('#registrationform-mobile_verified').val(1);
                     }
 
                     if (data.emailValidated == 1 && data.mobileValidated == 0) {
                         $('#emailOtp').closest('div.form-group').addClass('disabled');
+                        $('#registrationform-email').closest('div.form-group').addClass('disabled');
                         $('.email__alert').addClass('alert-success').removeClass('hide').html('Email OTP Validated Successfully !!');
                         $('#registrationform-email_verified').val(1);
                     } else if (data.emailValidated == 0 && data.mobileValidated == 1) {
                         $('#mobileOtp').closest('div.form-group').addClass('disabled');
+                        $('#registrationform-mobile_no').closest('div.form-group').addClass('disabled');
                         $('.mobile__alert').addClass('alert-success').removeClass('hide').html('Mobile OTP Validated Successfully !!');
                         $('#registrationform-mobile_verified').val(1);
                     }
@@ -379,7 +383,7 @@ RegistrationController.CreateUpdate = (function ($) {
                         $("#otpModal").modal('hide');
                         $("#GenerateOTP").closest('div.row').addClass('hide');
                     }
-                    $('.form-group.disabled').children('input').attr('disabled', 'true');
+                    $('.form-group.disabled').children('input').attr('readonly', 'true');
                 }
             });
         });
