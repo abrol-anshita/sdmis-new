@@ -248,7 +248,7 @@ class RegistrationForm extends \yii\base\Model {
                 }"
                 , 'on' => self::SCENARIO_SECOND_STEP
             ],
-            [['x_passing_year', 'x_roll_number', 'x_certificate'], 'string'],
+            [['x_passing_year', 'x_roll_number'], 'string'],
             [['pursuing_pilot_licence', 'x_board'], 'integer'],
             [['x_passing_year', 'x_roll_number', 'x_certificate', 'x_board'], 'required', 'when' => function ($model) {
                     return $model->course_code == 2;
@@ -523,8 +523,18 @@ class RegistrationForm extends \yii\base\Model {
         $student->previous_qualification_id = $this->previous_qualification;
         if (empty($student->guid)) {
             $student->form_step = 1;
-            $student->setPassword('qwe123'); //Yii::$app->security->generateRandomString(6)
+            $password = Yii::$app->security->generateRandomString(8);
+            $student->setPassword($password);
             $student->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(); //Yii::$app->security->generateRandomString(6)
+            $emailParams = [
+                'fromName' => 'NIOS TEAM',
+                'fromEmail' => 'admin@nios.ac.in',
+                'toName' => $student->first_name,
+                'toEmail' => $student->email,
+                'template' => Yii::$app->template->LoginDetailsMail($student->first_name, $student->email, $password),
+                'subject' => 'Login Details'
+            ];
+            $result = Yii::$app->sendgrid->sendEmail($emailParams);
         }
         $result = $student->save();
         if($result){

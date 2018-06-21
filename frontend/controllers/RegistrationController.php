@@ -104,6 +104,7 @@ class RegistrationController extends AppController {
             $model->previous_qualification_certificate = UploadedFile::getInstance($model, 'previous_qualification_certificate');
             $model->correspondence_certificate = UploadedFile::getInstance($model, 'correspondence_certificate');
             $model->other_certificate = UploadedFile::getInstance($model, 'other_certificate');
+            $model->x_certificate = UploadedFile::getInstance($model, 'x_certificate');
             
             if ($model->validate()) {
                 $model->postBasicDetails();
