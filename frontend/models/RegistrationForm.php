@@ -361,7 +361,7 @@ class RegistrationForm extends \yii\base\Model {
             'previous_other_subject4', 'previous_other_subject5', 'previous_other_subject6', 'previous_other_subject7'
             , 'previous_theory1', 'previous_theory2', 'previous_theory3', 'previous_theory4', 'previous_theory5', 'previous_theory6', 'previous_theory7',
             'previous_practical1', 'previous_practical2', 'previous_practical3', 'previous_practical4', 'previous_practical5', 'previous_practical6', 'previous_practical7',
-            'ss_group_aa', 'ss_group_ab', 'ss_group_b', 'ss_group_c', 'ss_group_d', 'ss_group_e', 'ss_group_f', 'ss_pilot'];
+            'ss_group_aa', 'ss_group_ab', 'ss_group_b', 'ss_group_c', 'ss_group_d', 'ss_group_e', 'ss_group_f', 'ss_pilot', 'previous_marksheet'];
 
         $scenarios[self::SCENARIO_FIFTH_STEP] = ['exam_center_country', 'exam_center_state', 'exam_center_district', 'exam_center'];
 
