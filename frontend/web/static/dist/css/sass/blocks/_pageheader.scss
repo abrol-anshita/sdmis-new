@@ -14,8 +14,60 @@
             &__info {
                 li {
                     @include flexbox();
+                    @include align-items(center);
+                    @include font-size(13);
+                    line-height: 1;
+                    margin-top: 12px;
                     span {
-                        @include border-radius(50%);
+                        @extend .font-bold;
+                        &.icon {
+                            @include border-radius(50%);
+                            background: lighten($blue,10%) none repeat scroll 0 0;
+                            @include size(25px);
+                            @include flexbox();
+                            @include align-items(center);
+                            @include justify-content(center);
+                            margin-right: 10px;
+                            i {
+                                @include font-size(12);
+                                line-height: 1;
+                            }
+                        }
+                    }
+                    a {
+                        @extend .font-bold;
+                        @include font-size(13);
+                        line-height: 1;
+                    }
+                }
+            }
+            &__login {
+                background: $blue none repeat scroll 0 0;
+                @include margin-top(15);
+                width: $viewportSize;
+                &.loggedIn {
+                    text-align: left;
+                }
+                .user-info {
+                    @include flexbox();
+                    width: $viewportSize;
+                    @include align-items(center);
+                    @include justify-content(center);
+                    color: $white;
+                    cursor: pointer;
+                    @include padding(10 15);
+                    .icon {
+                        margin-right: 12px;
+                    }
+                    .title {
+                        @extend .font-bold;
+                        @include font-size(13);
+                        line-height: 1;
+                    }
+                    &.dropdown-toggle {
+                        &:after {
+                            display: none;
+                        }
                     }
                 }
             }

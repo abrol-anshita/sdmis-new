@@ -11,17 +11,25 @@
                         <div class="header__main__rs__info">
                             <ul>
                                 <li>
-                                    <span><i class="fa fa-envelope"></i></span>
+                                    <span class="icon"><i class="fa fa-envelope"></i></span>
                                     <a href="mailto:sap.nios@gmail.com">sap.nios@gmail.com</a>
                                 </li>
                                 <li>
-                                    <span><i class="fa fa-phone"></i></span>
+                                    <span class="icon"><i class="fa fa-phone"></i></span>
                                     Toll Free : <span>1800-180-9393</span>
                                 </li>
                             </ul>
                         </div>
-                        <div class="header__main__rs__login">
-                            
+                        <div class="header__main__rs__login loggedIn">
+                            <div class="user-info dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="icon fa fa-user-circle"></span>
+                                <div class="title">Login</div>
+                            </div>
+                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                <a href="#">Action</a>
+                                <a href="#">Another action</a>
+                                <a href="#">Something else here</a>
+                            </div>
                         </div>
                     </div>
                 </div>
