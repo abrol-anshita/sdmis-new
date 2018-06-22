@@ -17,8 +17,7 @@ use Yii;
  * @property string $password_hash
  * @property string $password_reset_token
  * @property string $enrollment_no
- * @property string $first_name
- * @property string $last_name
+ * @property string $first
  * @property string $father_name
  * @property string $mother_name
  * @property string $date_of_birth
@@ -95,7 +94,7 @@ class Student extends \yii\db\ActiveRecord
             [['gender'], 'string'],
             [['guid'], 'string', 'max' => 40],
             [['auth_key'], 'string', 'max' => 32],
-            [['api_auth_token', 'password_hash', 'password_reset_token', 'first_name', 'last_name', 'father_name', 'mother_name', 'house_number', 'street', 'village', 'pincode', 'cros_house_number', 'cros_street', 'cros_village'], 'string', 'max' => 255],
+            [['api_auth_token', 'password_hash', 'password_reset_token', 'name', 'father_name', 'mother_name', 'house_number', 'street', 'village', 'pincode', 'cros_house_number', 'cros_street', 'cros_village'], 'string', 'max' => 255],
             [['enrollment_no', 'persuing_pilot_licence'], 'string', 'max' => 50],
             [['aadhaar_number'], 'string', 'max' => 20],
             [['std_code', 'telephone', 'cros_std_code', 'cros_telephone'], 'string', 'max' => 11],
@@ -119,8 +118,7 @@ class Student extends \yii\db\ActiveRecord
             'password_hash' => Yii::t('app', 'Password Hash'),
             'password_reset_token' => Yii::t('app', 'Password Reset Token'),
             'enrollment_no' => Yii::t('app', 'Enrollment No'),
-            'first_name' => Yii::t('app', 'First Name'),
-            'last_name' => Yii::t('app', 'Last Name'),
+            'name' => Yii::t('app', 'First Name'),
             'father_name' => Yii::t('app', 'Father Name'),
             'mother_name' => Yii::t('app', 'Mother Name'),
             'date_of_birth' => Yii::t('app', 'Date Of Birth'),

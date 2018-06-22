@@ -415,7 +415,7 @@ class RegistrationForm extends \yii\base\Model {
         $this->stream_code = $studentModel['stream_code'];
         $this->block_code = $studentModel['block_code'];
         $this->course_code = $studentModel['course_code'];
-        $this->name = $studentModel['first_name'];
+        $this->name = $studentModel['name'];
         $this->father_name = $studentModel['father_name'];
         $this->mother_name = $studentModel['mother_name'];
         $this->date_of_birth = date('d-m-Y', strtotime($studentModel['date_of_birth']));
@@ -472,7 +472,7 @@ class RegistrationForm extends \yii\base\Model {
         $student->stream_code = $this->stream_code;
         $student->block_code = $this->block_code;
         $student->course_code = $this->course_code;
-        $student->first_name = $this->name;
+        $student->name = $this->name;
         $student->father_name = $this->father_name;
         $student->mother_name = $this->mother_name;
         $student->date_of_birth = date('Y-m-d', strtotime($this->date_of_birth));
@@ -526,19 +526,19 @@ class RegistrationForm extends \yii\base\Model {
             $password = Yii::$app->security->generateRandomString(8);
             $student->setPassword($password);
             $student->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(); //Yii::$app->security->generateRandomString(6)
-            $emailParams = [
-                'fromName' => 'NIOS TEAM',
-                'fromEmail' => 'admin@nios.ac.in',
-                'toName' => $student->first_name,
-                'toEmail' => $student->email,
-                'template' => Yii::$app->template->LoginDetailsMail($student->first_name, $student->email, $password),
-                'subject' => 'Login Details'
-            ];
-            $result = Yii::$app->sendgrid->sendEmail($emailParams);
         }
         $result = $student->save();
         if($result){
             $this->UploadFiles($student->id);
+            $emailParams = [
+                'fromName' => 'NIOS TEAM',
+                'fromEmail' => 'admin@nios.ac.in',
+                'toName' => $student->name,
+                'toEmail' => 'insphere.nitish@gmail.com', //$student->email,
+                'template' => Yii::$app->template->LoginDetailsMail($student->name, $student->email, $password),
+                'subject' => 'Login Details'
+            ];
+            $result = Yii::$app->sendgrid->sendEmail($emailParams);
         }
         if (Yii::$app->student->isGuest) {
             return Yii::$app->student->login($student, 3600 * 60 * 60);

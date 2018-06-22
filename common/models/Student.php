@@ -175,8 +175,8 @@ class Student extends BaseStudent implements IdentityInterface
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
     
-    public static function findByEnrollmentNumber($enrollment, $params = [])
+    public static function findByUsername($username, $params = [])
     {
-        return Student::findByParams(\yii\helpers\ArrayHelper::merge(['enrollment_no' => $enrollment], $params));
+        return Student::findByParams(\yii\helpers\ArrayHelper::merge(['emailId' => $username], $params));
     }
 }

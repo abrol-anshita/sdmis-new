@@ -28,7 +28,7 @@ $form = ActiveForm::begin([
                         <ul class="is__review-section__list">
                             <li>
                                 <span class="is__review-section__list--field">Name of Candidate</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->first_name; ?></span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->name; ?></span>
                             </li>
                             <li>
                                 <span class="is__review-section__list--field">Father's Name</span>

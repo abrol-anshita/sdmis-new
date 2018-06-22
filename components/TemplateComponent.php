@@ -43,11 +43,11 @@ class TemplateComponent extends \yii\base\Component
     public function LoginDetailsMail($name, $username, $password)
     {
         $domain = (isset($_SERVER) && isset($_SERVER['HTTP_HOST'])) ? $_SERVER['HTTP_HOST'] : '';
-        $this->templateContent = 'Dear '.$name.'\\n, We have created a login in the NIOS Student Management Information '
-                . 'System Portal Successfully !!\\n Below are the Login credentials \\n'
-                . 'Url: '.$domain.'\\n'
-                . 'Username: '.$username.'\\n'
-                . 'Password: '.$password.'\\n';
+        $this->templateContent = 'Dear '.$name.', We have created a login in the NIOS Student Management Information '
+                . 'System Portal Successfully !! Below are the Login credentials  '
+                . 'Url: '.$domain.'  '
+                . 'Username: '.$username.'  '
+                . 'Password: '.$password.'  ';
         
         return $this->templateContent;
     }

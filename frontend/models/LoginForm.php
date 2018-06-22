@@ -14,7 +14,7 @@ use common\models\Student;
 class LoginForm extends Model
 {
 
-    public $enrollment_no;
+    public $username;
     public $password;
     public $rememberMe = true;
     private $_student;
@@ -25,8 +25,8 @@ class LoginForm extends Model
     public function rules()
     {
         return [
-            // enrollment_no and password are both required
-            [['enrollment_no'], 'required', 'message' => 'Enrollment number cannot be blank.'],
+            // username and password are both required
+            [['username'], 'required', 'message' => 'Username number cannot be blank.'],
             [['password'], 'required'],
             // rememberMe must be a boolean value
             ['rememberMe', 'boolean'],
@@ -47,13 +47,13 @@ class LoginForm extends Model
         if (!$this->hasErrors()) {
             $student = $this->getStudent();
             if (!$student || !$student->validatePassword($this->password)) {
-                $this->addError($attribute, 'Incorrect enrollment number or password.');
+                $this->addError($attribute, 'Incorrect username number or password.');
             }
         }
     }
 
     /**
-     * Logs in a student using the provided enrollment number and password.
+     * Logs in a student using the provided username number and password.
      *
      * @return bool whether the student is logged in successfully
      */
@@ -68,7 +68,7 @@ class LoginForm extends Model
     }
 
     /**
-     * Finds student by [[enrollment number]]
+     * Finds student by [[username number]]
      *
      * @return student|null
      */
@@ -80,9 +80,9 @@ class LoginForm extends Model
                 'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
                 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ];
-            $this->_student = Student::findByEnrollmentNumber($this->enrollment_no, $params);
+            $this->_student = Student::findByUsername($this->username, $params);
         }
-
+        
         return $this->_student;
     }
 
