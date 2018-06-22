@@ -28,11 +28,11 @@ RegistrationController.CreateUpdate = (function ($) {
         });
         var courseCode = $(".date_of_birth").data('course');
         var initialDate;
-        if(courseCode && courseCode == 1){
+        if (courseCode && courseCode == 1) {
             initialDate = '07-31-2004';
-        }else if(courseCode && courseCode == 2){
+        } else if (courseCode && courseCode == 2) {
             initialDate = '07-31-2003';
-        }else{
+        } else {
             initialDate = '07-31-2003';
         }
         $(".date_of_birth").datepicker({
@@ -168,42 +168,103 @@ RegistrationController.CreateUpdate = (function ($) {
     }
 
     function uploadFile() {
-//        $('.upload__ex_serviceman').on('click', function () {
-//            $('#registrationform-ex_serviceman_certificate').val(file);
-//            $('.input__ex_serviceman').html(file);
-//        });
-//        $('.upload__ex_serviceman').on('click', function () {
-//            $('#registrationform-ex_serviceman_certificate').val(file);
-//            $('.input__ex_serviceman').html(file);
-//        });
-//        $('.upload__photo').on('click', function () {
-//            $('#registrationform-photo').val(file);
-//            $('.input__photo').html(file);
-//        });
-//        $('.upload__identity_document').on('click', function () {
-//            $('#registrationform-identity_document').val(file);
-//            $('.input__identity_document').html(file);
-//        });
-//        $('.upload__signature').on('click', function () {
-//            $('#registrationform-signature').val(file);
-//            $('.input__signature').html(file);
-//        });
-//        $('.upload__birth__certificate').on('click', function () {
-//            $('#registrationform-birth_certificate').val(file);
-//            $('.input__birth__certificate').html(file);
-//        });
-//        $('.upload__previous_qual__certificate').on('click', function () {
-//            $('#registrationform-previous_qualification_certificate').val(file);
-//            $('.input__previous_qual__certificate').html(file);
-//        });
-//        $('.upload__correspondence__certificate').on('click', function () {
-//            $('#registrationform-correspondence_certificate').val(file);
-//            $('.input__correspondence__certificate').html(file);
-//        });
-//        $('.upload__other__certificate').on('click', function () {
-//            $('#registrationform-other_certificate').val(file);
-//            $('.input__other__certificate').html(file);
-//        });
+        $('#registrationform-category_certificate').on('change', function () {
+            var filename = $("#registrationform-category_certificate").val();
+            if (/^\s*$/.test(filename)) {
+                $("#categoryUpload").val('No files selected !!');
+            } else {
+                $("#categoryUpload").val(filename.replace("C:\\fakepath\\", ""));
+            }
+        });
+        $('#registrationform-disability_certificate').on('change', function () {
+            var filename = $("#registrationform-disability_certificate").val();
+            if (/^\s*$/.test(filename)) {
+                $("#disabilityUpload").val('No files selected !!');
+            } else {
+                $("#disabilityUpload").val(filename.replace("C:\\fakepath\\", ""));
+            }
+        });
+        $('#registrationform-ex_serviceman_certificate').on('change', function () {
+            var filename = $("#registrationform-ex_serviceman_certificate").val();
+            if (/^\s*$/.test(filename)) {
+                $("#ex_servicemanUpload").val('No files selected !!');
+            } else {
+                $("#ex_servicemanUpload").val(filename.replace("C:\\fakepath\\", ""));
+            }
+        });
+        $('#registrationform-photo').on('change', function () {
+            var filename = $("#registrationform-photo").val();
+            if (/^\s*$/.test(filename)) {
+                $("#photoUpload").val('No files selected !!');
+            } else {
+                $("#photoUpload").val(filename.replace("C:\\fakepath\\", ""));
+            }
+        });
+        $('#registrationform-identity_document').on('change', function () {
+            var filename = $("#registrationform-identity_document").val();
+            if (/^\s*$/.test(filename)) {
+                $("#identityUpload").val('No files selected !!');
+            } else {
+                $("#identityUpload").val(filename.replace("C:\\fakepath\\", ""));
+            }
+        });
+        $('#registrationform-signature').on('change', function () {
+            var filename = $("#registrationform-signature").val();
+            if (/^\s*$/.test(filename)) {
+                $("#signatureUpload").val('No files selected !!');
+            } else {
+                $("#signatureUpload").val(filename.replace("C:\\fakepath\\", ""));
+            }
+        });
+        $('#registrationform-birth_certificate').on('change', function () {
+            var filename = $("#registrationform-birth_certificate").val();
+            if (/^\s*$/.test(filename)) {
+                $("#birthUpload").val('No files selected !!');
+            } else {
+                $("#birthUpload").val(filename.replace("C:\\fakepath\\", ""));
+            }
+        });
+        $('#registrationform-previous_qualification_certificate').on('change', function () {
+            var filename = $("#registrationform-previous_qualification_certificate").val();
+            if (/^\s*$/.test(filename)) {
+                $("#previous_qualificationUpload").val('No files selected !!');
+            } else {
+                $("#previous_qualificationUpload").val(filename.replace("C:\\fakepath\\", ""));
+            }
+        });
+        $('#registrationform-correspondence_certificate').on('change', function () {
+            var filename = $("#registrationform-correspondence_certificate").val();
+            if (/^\s*$/.test(filename)) {
+                $("#correspondenceUpload").val('No files selected !!');
+            } else {
+                $("#correspondenceUpload").val(filename.replace("C:\\fakepath\\", ""));
+            }
+        });
+        $('#registrationform-other_certificate').on('change', function () {
+            var filename = $("#registrationform-other_certificate").val();
+            if (/^\s*$/.test(filename)) {
+                $("#otherUpload").val('No files selected !!');
+            } else {
+                $("#otherUpload").val(filename.replace("C:\\fakepath\\", ""));
+            }
+        });
+        $('#registrationform-x_certificate').on('change', function () {
+            var filename = $("#registrationform-x_certificate").val();
+            if (/^\s*$/.test(filename)) {
+                $("#xUpload").val('No files selected !!');
+            } else {
+                $("#xUpload").val(filename.replace("C:\\fakepath\\", ""));
+            }
+        });
+        $('#registrationform-previous_marksheet').on('change', function () {
+            var filename = $("#registrationform-previous_marksheet").val();
+            if (/^\s*$/.test(filename)) {
+                $("#previous_marksheet").val('No files selected !!');
+            } else {
+                $("#previous_marksheet").val(filename.replace("C:\\fakepath\\", ""));
+            }
+        });
+        
     }
     function getDistrict() {
         var state = $('#registrationform-permanent_state').val();
@@ -374,7 +435,7 @@ RegistrationController.CreateUpdate = (function ($) {
         $('#registrationform-previous_passing_year').on('change', function () {
             var boardVal = $('#registrationform-previous_board').val();
             var passingYear = $('#registrationform-previous_passing_year').val();
-            if(!passingYear){
+            if (!passingYear) {
                 return false;
             }
             if (!boardVal && passingYear) {
@@ -405,7 +466,7 @@ RegistrationController.CreateUpdate = (function ($) {
                         for (let i = 1; i <= 7; i++) {
                             if (eligibleForToc) {
 //                                if ($('#registrationform-previous_toc' + i).closest('div.form-group').hasClass('disabled')) {
-                                    $('#registrationform-previous_toc' + i).closest('div.form-group').removeClass('disabled')
+                                $('#registrationform-previous_toc' + i).closest('div.form-group').removeClass('disabled')
 //                                }
 //                                if (i > board.toc_subjects_limit) {
 //                                    $('#registrationform-previous_toc' + i).closest('div.form-group').addClass('disabled');

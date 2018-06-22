@@ -395,12 +395,14 @@ $form = ActiveForm::begin([
                                                         <span class="is__form__label--title">Upload Failed Marksheet</span> 
                                                     </label>
                                                     <div class="custom-upload">
-                                                        <span class="custom-upload--title"></span>
-                                                        <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button upload__signature']) ?>
-
+                                                        <input id="previous_marksheet" type="text" class="form-control is__form__field" placeholder="Upload you file" />
+                                                        <label>
+                                                            <span class="custom-upload--button"><i class="fa fa-upload"></i>
+                                                                Browse… 
+                                                                <?= $form->field($model, 'previous_marksheet')->fileInput(['class' => 'd-none'])->label(FALSE); ?>                                                        </span>
+                                                        </label>
                                                     </div>
-                                                    <span class="upload-info">(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 1MB)</span>
-                                                    <?= $form->field($model, 'previous_marksheet')->fileInput()->label(FALSE); ?>
+                                                    <span class="upload-info">(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span>
                                                 </div>
                                             </div>
                                         </div>
