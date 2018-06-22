@@ -89,12 +89,13 @@
         &__img-wrap {
             @include flexbox();
             @include margin(15 0);
+            flex-wrap: wrap; 
             @media #{$media-ipadPortrait} {
-                flex-wrap: wrap;
                 @include margin(0);
             }
             li {
                 flex: 0 0 calc(#{$viewportSize} / 4);
+                @include margin-bottom(15);
                 @media #{$media-ipadPortrait} {
                     flex: 0 0 calc(#{$viewportSize} / 2);
                 }
@@ -111,6 +112,7 @@
                         position: relative;
                         img {
                             @include size($viewportSize);
+                            height: 170px;
                             object-fit: cover;
                             display: block;
                         }

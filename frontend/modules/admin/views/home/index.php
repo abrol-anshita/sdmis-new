@@ -507,6 +507,73 @@
                                 <span class="is__review-section__list--detail">Vivek Kumar Thakur</span>
                             </li>
                         </ul>
+                        <div class="is__review-section--title"><span class="text">Review Image grid</span></div>
+                        <ul class="is__review-section__img-wrap">
+                            <li>
+                                <a href="javascript:;">
+                                    <figure>
+                                        <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
+                                        <figcaption>Photo</figcaption>
+                                    </figure>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="javascript:;">
+                                    <figure>
+                                        <img src="https://privacy.google.com/images/og-image-v1.png" alt="image">
+                                        <figcaption>Identity Document</figcaption>
+                                    </figure>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="javascript:;">
+                                    <figure>
+                                        <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
+                                        <figcaption>Photo</figcaption>
+                                    </figure>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="javascript:;">
+                                    <figure>
+                                        <img src="https://privacy.google.com/images/og-image-v1.png" alt="image">
+                                        <figcaption>Identity Document</figcaption>
+                                    </figure>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="javascript:;">
+                                    <figure>
+                                        <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
+                                        <figcaption>Photo</figcaption>
+                                    </figure>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="javascript:;">
+                                    <figure>
+                                        <img src="https://privacy.google.com/images/og-image-v1.png" alt="image">
+                                        <figcaption>Identity Document</figcaption>
+                                    </figure>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="javascript:;">
+                                    <figure>
+                                        <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
+                                        <figcaption>Photo</figcaption>
+                                    </figure>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="javascript:;">
+                                    <figure>
+                                        <img src="https://privacy.google.com/images/og-image-v1.png" alt="image">
+                                        <figcaption>Identity Document</figcaption>
+                                    </figure>
+                                </a>
+                            </li>
+                        </ul>
                     </div>
                 </div>
                 

@@ -99,39 +99,6 @@ $(".search__toggle #SearchToggle").on('click', function() {
 
 $(".chzn-select").chosen({width: '100%'});
 $(".chzn-multi").chosen({width: '100%'});
-//$('.chosen-container-multi .chosen-choices .search-choice').clone().appendTo('.chzn-select--options .chosen-choices');
-
-function multiClone() {
-    $('.chosen-container-multi').on('click', function () {
-        if($('.chosen-container-multi .chosen-drop .chosen-results').html() !== '') {
-            $('.chosen-with-drop .chosen-drop .chosen-results li').on('click', function () {
-                var sourceClone = $(this).parents('.chosen-container-multi').children('.chosen-choices').children();
-                var destinationClone = $(this).parents('.chosen-container-multi').next('.chzn-select--options').children('.chosen-choices');
-                destinationClone.empty();
-                sourceClone.clone().appendTo(destinationClone);
-            });
-            $('.chzn-select--options .search-choice-close').on('click', function () {
-                var elem = $(this);
-                var elemIndex = elem.data('option-array-index');
-                var parentElement = elem.closest('.cog-select');
-                
-                $.each(parentElement.find('.chosen-choices > li.search-choice'), function(index, obj) {
-                    if(elemIndex == $(obj).find('.search-choice-close').data('option-array-index')) {
-                        
-                        $.each(parentElement.find('.chosen-drop').find('ul.chosen-results > li.result-selected'), function(index, obj1){
-                            if(elemIndex == $(obj1).data('option-array-index')) {
-                                $(obj).remove();
-                                $(obj1).remove();
-                            }
-                        });
-                    }
-                });
-                //$(".chzn-multi").val('').trigger("chosen:updated");
-            });
-        }
-    });
-};
-multiClone();
 /***********************************/
 /* Switchery Toggle */
 /**********************************/
