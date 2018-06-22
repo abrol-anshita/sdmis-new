@@ -16,16 +16,6 @@ return [
         '@npm'   => '@vendor/npm-asset',
     ],
     'components' => [
-        'user' => [
-            'identityClass' => 'common\models\User',
-            'enableAutoLogin' => FALSE,
-            'enableSession' => TRUE,
-            'loginUrl' => ['/admin/auth/login'],
-            'identityCookie' => [
-                'name' => 'PHPSESSID',
-                'secure' =>  FALSE
-            ],
-        ],
         'log' => [
             'traceLevel' => YII_DEBUG ? 3 : 0,
             'targets' => [
@@ -38,7 +28,7 @@ return [
         'errorHandler' => [
             'errorAction' => 'site/error',
         ],
-        'defaultRoute' => 'home/index',
+        'defaultRoute' => 'registration/home',
         'urlManager' => [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
