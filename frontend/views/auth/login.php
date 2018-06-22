@@ -1,5 +1,4 @@
 <?php
-
 /* @var $this yii\web\View */
 /* @var $form yii\bootstrap\ActiveForm */
 /* @var $model \common\models\LoginForm */
@@ -10,30 +9,33 @@ use yii\bootstrap\ActiveForm;
 $this->title = 'Login';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
-<div class="site-login">
-    <h1><?= Html::encode($this->title) ?></h1>
-
-    <p>Please fill out the following fields to login:</p>
-
-    <div class="row">
-        <div class="col-lg-5">
-            <?php $form = ActiveForm::begin(['id' => 'login-form']); ?>
-
-                <?= $form->field($model, 'username')->textInput(['autofocus' => true]) ?>
-
-                <?= $form->field($model, 'password')->passwordInput() ?>
-
-                <?= $form->field($model, 'rememberMe')->checkbox() ?>
-
-                <div style="color:#999;margin:1em 0">
-                    If you forgot your password you can <?= Html::a('reset it', ['site/request-password-reset']) ?>.
-                </div>
-
-                <div class="form-group">
-                    <?= Html::submitButton('Login', ['class' => 'btn btn-primary', 'name' => 'login-button']) ?>
-                </div>
-
-            <?php ActiveForm::end(); ?>
+<?php $form = ActiveForm::begin(['id' => 'login-form']); ?>
+<div class="login__content is__form">
+    <form class="login__content-form">
+        <h3 class="login__content-form-title">Login to your account</h3>
+        <?=
+                $form->field($model, 'username', [
+                    'template' => "{label}\n <div class='input-icon'><i class='fa fa-user'></i>{input} </div> \n{hint}\n{error}",
+                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                ->textInput(['autofocus' => true, 'placeholder' => 'Username/Email'])
+                ->label('<label class="is__form__label">Username / Email</label>');
+        ?>
+        <?=
+                $form->field($model, 'password', [
+                    'template' => "{label}\n <div class='input-icon'><i class='fa fa-user'></i>{input} </div> \n{hint}\n{error}",
+                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                ->passwordInput(['placeholder' => 'Password'])
+                ->label('<label class="is__form__label">Password</label>');
+        ?>
+        <div class="form-group">
+            <div class="checkbox pull-left field-RememberMe">
+                <label>
+                    <input id="same_as_permanent_address" name="LoginForm[rememberMe]" value="1" type="checkbox">
+                    <span for="RememberMe">Remember Me</span>
+                </label>
+            </div>
         </div>
-    </div>
+        <?= Html::submitButton('Login', ['class' => 'button blue button--small button--block button--radius', 'name' => 'login-button']) ?>
+    </form>
 </div>
+<?php ActiveForm::end(); ?>

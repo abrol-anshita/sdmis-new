@@ -526,10 +526,6 @@ class RegistrationForm extends \yii\base\Model {
             $password = Yii::$app->security->generateRandomString(8);
             $student->setPassword($password);
             $student->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(); //Yii::$app->security->generateRandomString(6)
-        }
-        $result = $student->save();
-        if($result){
-            $this->UploadFiles($student->id);
             $emailParams = [
                 'fromName' => 'NIOS TEAM',
                 'fromEmail' => 'admin@nios.ac.in',
@@ -539,6 +535,10 @@ class RegistrationForm extends \yii\base\Model {
                 'subject' => 'Login Details'
             ];
             $result = Yii::$app->sendgrid->sendEmail($emailParams);
+        }
+        $result = $student->save();
+        if($result){
+            $this->UploadFiles($student->id);
         }
         if (Yii::$app->student->isGuest) {
             return Yii::$app->student->login($student, 3600 * 60 * 60);

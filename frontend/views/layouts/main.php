@@ -23,7 +23,9 @@ use yii\helpers\Html;
         <?php $this->beginBody() ?>
         <?= $this->render('partials/_header.php') ?>
         <div class="clearfix"></div>
-        <?= $content ?>
+        <div class="page-bodySection">
+            <?= $content ?>
+        </div>
         <div id="uploadImageModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel"></div>
         <?= $this->render('partials/_footer.php') ?>
         <?= $this->render('partials/_javascript.php') ?>
