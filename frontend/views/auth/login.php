@@ -17,14 +17,14 @@ $this->params['breadcrumbs'][] = $this->title;
                 $form->field($model, 'username', [
                     'template' => "{label}\n <div class='input-icon'><i class='fa fa-user'></i>{input} </div> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->textInput(['autofocus' => true, 'placeholder' => 'Username/Email'])
+                ->textInput(['autofocus' => true, 'placeholder' => 'Username/Email', 'class' => 'form-control is__form__field'])
                 ->label('<label class="is__form__label">Username / Email</label>');
         ?>
         <?=
                 $form->field($model, 'password', [
-                    'template' => "{label}\n <div class='input-icon'><i class='fa fa-user'></i>{input} </div> \n{hint}\n{error}",
+                    'template' => "{label}\n <div class='input-icon'><i class='fa fa-key'></i>{input} </div> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->passwordInput(['placeholder' => 'Password'])
+                ->passwordInput(['placeholder' => 'Password', 'class' => 'form-control is__form__field'])
                 ->label('<label class="is__form__label">Password</label>');
         ?>
         <div class="form-group">

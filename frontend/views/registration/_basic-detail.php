@@ -368,11 +368,15 @@ $form = ActiveForm::begin([
                                                     <span class="is__form__label--title">Category/Caste Certificate</span> 
                                                 </label>
                                                 <div class="custom-upload">
-                                                    <span class="custom-upload--title input__category"></span>
-                                                    <?= Html::button('<i class="fa fa-upload"></i> Browse', ['class' => 'custom-upload--button upload__category']) ?>
+                                                    <input type="text" class="form-control is__form__field" placeholder="Upload you file" />
+                                                    <label>
+                                                        <span class="custom-upload--button"><i class="fa fa-upload"></i>
+                                                            Browse… 
+                                                            <?= $form->field($model, 'category_certificate')->fileInput(['class' => 'd-none'])->label(FALSE); ?>
+                                                        </span>
+                                                    </label>
                                                 </div>
                                                 <span class="upload-info">(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span>
-                                                <?= $form->field($model, 'category_certificate')->fileInput()->label(FALSE); ?>
                                             </div>
                                         </div>
                                         <div class="col-12 col-md-6">

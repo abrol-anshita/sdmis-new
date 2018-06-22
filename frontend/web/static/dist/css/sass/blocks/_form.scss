@@ -81,21 +81,11 @@
             resize: none;
         }
         .custom-upload {
-            border: 1px solid $border;
-            border-right: none;
-            height: 34px;
-            position: relative;
-            @include border-radius(0 4px 4px 0);
             @include flexbox();
-            @include align-items(center);
-            &--title {
-                display: inline-block;
-                text-overflow: ellipsis;
-                white-space: nowrap;
-                word-wrap: normal;
-                overflow: hidden;
-                width: calc(#{$viewportSize} - 87px);
-                @include padding(0 12);
+            position: relative;
+            .is__form__field {
+                width: calc(#{$viewportSize} - 98px);
+                border-right: none;
             }
             &--button {
                 background: $blue none repeat scroll 0 0;
@@ -106,7 +96,9 @@
                 right: 0;
                 height: $viewportSize;
                 @include border-radius(0 4px 4px 0);
-                @include font-size(14);
+                @include font-size(13);
+                line-height: 34px;
+                @include padding(0 10);
                 cursor: pointer;
                 top: 0;
                 i {

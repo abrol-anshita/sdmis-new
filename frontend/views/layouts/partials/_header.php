@@ -27,20 +27,20 @@ use yii\helpers\Url;
                             </ul>
                         </div>
                         <div class="header__main__rs__login <?= !Yii::$app->student->isGuest ? 'loggedIn' : '' ?>">
+                            <?php if (Yii::$app->student->isGuest) { ?>
+                            <a href="<?= Url::toRoute(['/auth/login']) ?>" class="user-info">
+                                    <span class="icon fa fa-user-circle"></span>
+                                    <div class="title">Login</div>
+                                </a>
+                            <?php } else { ?>
                             <div class="user-info dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <span class="icon fa fa-user-circle"></span>
-                                <?php if (!Yii::$app->student->isGuest) { ?>
-                                    <div class="title"><?= Yii::$app->student->identity->name; ?></div>
-                                <?php } else { ?>
-                                    <div class="title">Login</div>
-                                <?php } ?>
-
+                                <div class="title"><?= Yii::$app->student->identity->name; ?></div>
                             </div>
                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                <?php if (!Yii::$app->student->isGuest) { ?>
-                                    <?= Html::a('Logout', ['/auth/logout'], ['data-method' => 'POST', 'data-params' => []]) ?>
-                                <?php } ?>
+                                <?= Html::a('Logout', ['/auth/logout'], ['data-method' => 'POST', 'data-params' => []]) ?>
                             </div>
+                            <?php } ?>
                         </div>
                     </div>
                 </div>
