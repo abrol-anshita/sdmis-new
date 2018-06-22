@@ -1,0 +1,85 @@
+/* Login section
+================================ */
+
+.login {
+    &__class {
+        .page-bodySection {
+            min-height: calc(100vh - 338px);
+        }        
+    }
+    &__content {
+        background: $white none repeat scroll 0 0;
+        border: 1px solid $border;
+        @include border-radius(2px);
+        margin: 60px auto;
+        @include padding(30);
+        width: 420px;
+        @media #{$media-ipadSmall} {
+            @include padding(20 20 30);
+            width: calc(#{$viewportSize} - 50px);
+        }
+        &-form {
+            &-title {
+                border-bottom: 1px solid #d1d5da;
+                margin: 0 -30px 25px;
+                padding: 0 30px 15px;
+                font-weight: 300;
+                @include font-size(24);
+                line-height: 1;
+                @media #{$media-ipadSmall} {
+                    margin: 0 -20px 25px;
+                    @include font-size(19);
+                    line-height: 1;
+                }
+            }
+            &-option {
+                display: block;
+                margin: 25px 0;
+                position: relative;
+                text-align: center;
+                &:after {
+                    border-top: 1px solid $border;
+                    content: "";
+                    display: block;
+                    height: 1px;
+                    position: absolute;
+                    top: 15px;
+                    width: $viewportSize;
+                }
+                span {
+                    background-color: $white;
+                    display: inline-block;
+                    @include padding(5 20);
+                    position: relative;
+                    z-index: 90 !important;
+                }
+            }
+            .forgot_password {
+                text-align: right;
+                @include margin-top(2);
+                @media #{$media-tablet} {
+                    text-align: left;
+                    @include margin-bottom(30);
+                }
+            }
+        }
+        .input-icon {
+            position: relative;
+            > i {
+                display: block;
+                color: #8e98a7; 
+                @include font-size(16);
+                line-height: 1;
+                @include margin(9 2 4 10);
+                position: absolute;
+                text-align: center;
+                width: 16px;
+                z-index: 3;
+            }
+            > .form-control {
+                @include padding-left(33);
+            }
+        }
+    }
+    /* //End single section login style */
+} 

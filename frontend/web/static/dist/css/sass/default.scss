@@ -71,7 +71,8 @@ ul li, ol li {
 /* Miscellaneous Includes
    ================================ */
 @import 'blocks/globalClasses';
-@import 'blocks/generic-content';
+@import 'blocks/login';
+@import 'blocks/generic_content';
 @import 'blocks/buttons';
 @import 'blocks/form'; 
 @import 'blocks/banner';
@@ -82,8 +83,8 @@ ul li, ol li {
 @import 'blocks/dependencies_Breakup'; 
 @import 'blocks/steps'; 
 @import 'blocks/calendar'; 
-@import 'blocks/review-section';
-@import 'blocks/list-view';
+@import 'blocks/review_section'; 
+@import 'blocks/list_view';
 @import 'blocks/error';
 @import 'blocks/student_dashboard';
 @import 'blocks/counter'; 
