@@ -49,7 +49,7 @@
                                                 <li>Submitted</li>
                                                 <li>Review Pending</li>
                                             </ul>
-                                            <a href="javascript:;"><span class="fa fa-eye"></span> Review Form</a>
+                                            <a class="counters__wrapper__main--tile__action--item" href="javascript:;"><span class="fa fa-eye"></span> Review Form</a>
                                         </div>
                                     </div> 
                                     <div class="counters__wrapper__main--tile clr2"> 
@@ -61,7 +61,7 @@
                                             <ul> 
                                                 <li>Paid</li>
                                             </ul>
-                                            <a href="javascript:;"><span class="fa fa-download"></span> Download Recipt</a>
+                                            <a class="counters__wrapper__main--tile__action--item" href="javascript:;"><span class="fa fa-download"></span> Download Recipt</a>
                                         </div>
                                     </div> 
                                     <div class="counters__wrapper__main--tile clr3"> 
@@ -73,7 +73,7 @@
                                             <ul> 
                                                 <li><span class="pending--document">4</span>Documents Pending</li>
                                             </ul>
-                                            <a href="javascript:;"><span class="fa fa-eye"></span> View Documents</a>
+                                            <a class="counters__wrapper__main--tile__action--item" href="javascript:;"><span class="fa fa-eye"></span> View Documents</a>
                                         </div>
                                     </div> 
                                     <div class="counters__wrapper__main--tile clr4"> 
@@ -85,7 +85,7 @@
                                             <ul>
                                                 <li>Dispatched</li> 
                                             </ul>
-                                            <a href="javascript:;"><span class="fa fa-download"></span> Download Online</a>
+                                            <a class="counters__wrapper__main--tile__action--item" href="javascript:;"><span class="fa fa-download"></span> Download Online</a>
                                         </div>
                                     </div>
                                     <div class="counters__wrapper__main--tile clr5"> 
@@ -99,7 +99,7 @@
                                                 <li><a href="javascript:;">I Card</a></li>
                                                 <li><a href="javascript:;">Hall Ticket</a></li> 
                                             </ul>
-                                            <a href="javascript:;"><span class="fa fa-eye"></span> View All</a>
+                                            <a class="counters__wrapper__main--tile__action--item" href="javascript:;"><span class="fa fa-eye"></span> View All</a>
                                         </div>
                                     </div>
                                     <div class="counters__wrapper__main--tile clr6 digilocker">  
@@ -108,7 +108,7 @@
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <li><a href="javascript:;">Link Digilocker</a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="javascript:;">Link Digilocker</a></li> 
                                             </ul> 
                                         </div>
                                     </div>
