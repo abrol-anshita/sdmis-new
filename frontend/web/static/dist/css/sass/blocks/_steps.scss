@@ -1,9 +1,9 @@
 /* steps section
 ================================ */
 .is__steps {
-    @include margin(20 0);
+    @include margin(0 0 20);
     @media #{$media-ipadSmall} {
-        @include margin(40 0 20);
+        @include margin(0 0 20);
     }
     &--icon {
         @include border-radius(50%);

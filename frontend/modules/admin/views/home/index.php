@@ -346,7 +346,15 @@
                     <div class="row">
                         <div class="col-12 col-lg-6">
                             <div class="is__calendar-view">
-                                <div class="is__calendar-view--head">January, 2018</div>
+                                <div class="is__calendar-view__header">
+                                    <div class="is__calendar-view__header--ls">January, 2018</div>
+                                    <div class="is__calendar-view__header--rs">
+                                        <div class="is__calendar-view__header--rs--arrows">
+                                            <span class="arrow-prev prev__month"><i class="fa fa-angle-left"></i></span>
+                                            <span class="arrow-next next__month"><i class="fa fa-angle-right"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
                                 <div class="is__calendar-view__scrollable">
                                     <div class="is__calendar-view__list">
                                         <div class="is__calendar-view__list--days">
@@ -405,7 +413,15 @@
                         </div>
                         <div class="col-12 col-lg-6">
                             <div class="is__calendar-view">
-                                <div class="is__calendar-view--head">January, 2018</div>
+                                <div class="is__calendar-view__header">
+                                    <div class="is__calendar-view__header--ls">January, 2018</div>
+                                    <div class="is__calendar-view__header--rs">
+                                        <div class="is__calendar-view__header--rs--arrows">
+                                            <span class="arrow-prev prev__month"><i class="fa fa-angle-left"></i></span>
+                                            <span class="arrow-next next__month"><i class="fa fa-angle-right"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
                                 <div class="is__calendar-view__scrollable">
                                     <div class="is__calendar-view__list">
                                         <div class="is__calendar-view__list--days">

@@ -130,10 +130,36 @@
                 @include margin-top(4);
             }
         }
-        &.disabled {
+        &.has-success {
             .is__form__label {
                 &--title, &--info{
+                    color: $green2;
+                }
+            }  
+            .is__form__field, .chosen-container.chosen-container-single .chosen-single {
+                border-color: $green2;
+            }
+            .help-block {
+                @include font-size(13);
+                color: $green2;
+                display: block;
+                @include margin-top(8);
+                letter-spacing: 0px;
+            }
+            .aditional-text + .help-block {
+                @include margin-top(4);
+            }
+        }
+        &.disabled {
+            .is__form__label {
+                &--title, &--info, &--additonal-txt{
                     color: $greyish;
+                }
+                &--additonal-txt {
+                    border-color: $greyish;
+                    &.cursor--pointer {
+                        cursor: not-allowed;
+                    }
                 }
                 &__required {
                     .is__form__label--title:after {
@@ -295,5 +321,10 @@
         .radio span {
             font-size:14px;
         }
+    }
+    .alert {
+        @include padding(10);
+        @include font-size(14);
+        line-height: 1;
     }
 }

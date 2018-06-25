@@ -2,16 +2,11 @@
 ================================ */
 
 .login {
-    &__class {
-        .page-bodySection {
-            min-height: calc(100vh - 338px);
-        }        
-    }
     &__content {
         background: $white none repeat scroll 0 0;
         border: 1px solid $border;
         @include border-radius(2px);
-        margin: 60px auto;
+        margin: 0px auto; 
         @include padding(30);
         width: 420px;
         @media #{$media-ipadSmall} {

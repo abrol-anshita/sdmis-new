@@ -63,7 +63,8 @@ ul li, ol li {
     border: 1px solid $border;
 }
 .page-bodySection {
-    min-height: calc(100vh - 164px); 
+    min-height: calc(100vh - 318px);
+    @include margin(50 0);
 }
 /* End Basic Coding
    ================================ */
