@@ -6,17 +6,29 @@
         flex-wrap:wrap; 
         @include padding(18);
         &--tile {
-            flex: 0 0 calc(#{$viewportSize} / 3 - 36px);
-            background: $white none repeat scroll 0 0; 
+            flex: 0 0 calc(#{$viewportSize} / 3 - 36px);  
+            background-size: contain !important;
+            background-position: bottom center !important;
             @include box-shadow (0px 0px 47px -8px rgba(0,0,0,0.10));
+            @include padding(15);
             margin: 18px;
             position: relative;
             
             @media #{$media-desktop} {
-                flex: 0 0 calc(#{$viewportSize} / 2 - 20px);
+                flex: 0 0 calc(#{$viewportSize} / 2 - 36px);
             }
             @media #{$media-tablet} {
                 flex: 0 0 calc(#{$viewportSize} - 20px);
+            }
+            &:after {
+                content:'';
+                width: $viewportSize;
+                background: rgba(0, 0, 0, 0.3) none repeat scroll 0 0;
+                display: block;
+                position: absolute;
+                bottom: 0px;
+                left: 0;
+                height: 5px;
             }
             a { 
                 @include flexbox();
@@ -27,83 +39,43 @@
                 position: absolute; 
                 right: 15px;
                 top: 15px;
-                line-height: 0.9;
                 
                 span {
                     color: rgba(0, 0, 0, 0.3);
                     @include font-size(55);
+                    line-height: 0.85;
                 }
                 @media screen and (min-width : 1200px) and (max-width : 1282px) {
                     width: 60px;
                 }
             }
-            &--content {
-                @include flexbox();
-                @include flex-direction(column,vertical);
-                .title {
-                    color: $zblack; 
-                    font-size: ($baseFontSize * 1) + 1;
-                    letter-spacing: 1px;
-                    position: relative;
-                    @include padding(10px);
-                    @media screen and (min-width : 1200px) and (max-width : 1282px) {
-                        font-family: $baseFontSize;
-                        }   
-                } 
+            &--title {
+                color: $white;
+                @include font-size(22);
+                @extend .font-semiBold;
             }
+             
             &.clr1 { 
-                .counters__wrapper__main--tile {
-                    &--icon {
-                        background: #ec8347 none repeat scroll 0 0;
-                    }
-                    &--content {
-                        .title:after {
-                            background: #fd9309 none repeat scroll 0 0;
-                        }
-                    }
-                } 
-            }
-            &.clr2 {
-                a {
-                    .counters__wrapper__main--tile {
-                        &--icon {
-                            background: #4ba750 none repeat scroll 0 0;
-                        }
-                        &--content {
-                            .title:after {
-                                background: #4ba750 none repeat scroll 0 0;
-                            }
-                        }
-                    }
-                }
-            }
-            &.clr3 {
-                a {
-                    .counters__wrapper__main--tile {
-                        &--icon {
-                            background: #e73c3a none repeat scroll 0 0;
-                        }
-                        &--content {
-                            .title:after {
-                                background: #e73c3a none repeat scroll 0 0;
-                            }
-                        }
-                    }
-                }
-            }
-            &.clr4 {
-                a {
-                    .counters__wrapper__main--tile {
-                        &--icon {
-                            background: #09b3ca none repeat scroll 0 0;
-                        }
-                        &--content {
-                            .title:after {
-                                background: #09b3ca none repeat scroll 0 0;
-                            }
-                        }
-                    }
-                }
+               background: url('../images/counter-bg.png') no-repeat #ec8347;
+            } 
+            &.clr2 { 
+               background: url('../images/counter-bg.png') no-repeat #10cfbd;
+            } 
+            &.clr3 { 
+               background: url('../images/counter-bg.png') no-repeat #45aaee;
+            } 
+            &.clr4 { 
+               background: url('../images/counter-bg.png') no-repeat #a6c659;
+            } 
+            &.clr5 { 
+               background: url('../images/counter-bg.png') no-repeat #7f60ef;
+            } 
+            &.clr6 { 
+               background: url('../images/counter-bg.png') no-repeat #ee45b0;
+            } 
+            &.digilocker {
+                background: url('../images/digilocker-bg.png') no-repeat #ee45b0 !important;
+                background-position: center right !important;
             }
         }
     }  
