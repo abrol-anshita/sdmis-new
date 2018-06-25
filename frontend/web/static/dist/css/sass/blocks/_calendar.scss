@@ -4,6 +4,46 @@
     background: $white none repeat scroll 0 0;
     @include padding(20);
     &-view {
+        &__labels {
+            ul {
+                @include flexbox();
+                @include align-items(center);
+                @include justify-content(space-between);
+                flex-wrap: wrap;
+                @media #{$media-tablet} {
+                    @include flex-direction(column,vertical);
+                    @include align-items(flex-start);
+                    @include justify-content(flex-start);
+                }
+                li {
+                    @include flexbox();
+                    @include align-items(center);
+                    @include margin-bottom(15);
+                }
+            }
+            &--color { 
+                @include size(20px);
+                @include margin-right(10);
+                &.clr1 {
+                    background: darken($white,8%) none repeat scroll 0 0;
+                }
+                &.clr2 {
+                    background: $green none repeat scroll 0 0;
+                }
+                &.clr3 {
+                    background: $red none repeat scroll 0 0;
+                }
+                &.clr4 {
+                    background: $orange3 none repeat scroll 0 0;
+                }
+                &.clr5 {
+                    background: $blue none repeat scroll 0 0;
+                }
+            }
+            &--text {
+                width: calc(#{$viewportSize} - 30px);
+            }
+        }
         &__scrollable {
             overflow-x: auto;
         }
