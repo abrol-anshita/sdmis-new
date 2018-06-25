@@ -41,11 +41,18 @@
                                 <div class="counters__wrapper__main">
                                     <div class="counters__wrapper__main--tile clr1"> 
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-sticky-note"></span></div>
-                                        <div class="counters__wrapper__main--tile--content">
-                                            <span class="title">TOTAL SMS</span>
-                                            <span class="counter">50</span>
-                                        </div> 
-                                    </div>  
+                                        <div class="counters__wrapper__main--tile--title">
+                                            Admission Form
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                            <ul>
+                                                <li>sdf</li>
+                                                <li>sdfsd</li>
+                                            </ul>
+                                            <a href="javascript:;">asdfasdf</a>
+                                        </div>
+                                    </div> 
+                                    
                                 </div>
                             </div>
                         </div> 
