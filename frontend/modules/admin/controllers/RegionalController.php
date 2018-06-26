@@ -5,6 +5,7 @@ namespace frontend\modules\admin\controllers;
 use Yii;
 use common\models\Regional;
 use common\models\caching\ModelCache;
+use frontend\modules\admin\controllers\regional\RegionalTrait;
 
 /**
  * Description of RegionalController
@@ -13,7 +14,8 @@ use common\models\caching\ModelCache;
  */
 class RegionalController extends AdminController
 {
-
+    use RegionalTrait;
+    
     public function actionIndex()
     {
         $searchModel = new \common\models\search\RegionalSearch;
@@ -27,11 +29,10 @@ class RegionalController extends AdminController
     public function actionCreate()
     {
         $model = new \frontend\modules\admin\models\RegionalForm;
-        $model->setScenario(\frontend\modules\admin\models\RegionalForm::SCENARIO_INSERT);
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Regional center has been added successfully.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['regional/center/index']));
+                return $this->redirect(\yii\helpers\Url::toRoute(['regional/index']));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }

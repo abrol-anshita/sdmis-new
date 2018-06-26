@@ -94,14 +94,38 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <div class="row">
-    <div class="col-md-12 col-sm-12 col-xs-12">
-        <?=
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <div class="cog-select">
+            <?=
                 $form->field($model, 'role_id', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList($roleList, ['class' => 'chzn-select', 'prompt' => 'Select Role']
                 )->label('Role');
-        ?>
+            ?>
+        </div>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-12 Regional">
+        <div class="cog-select">
+            <?=
+                    $form->field($model, 'regional_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Role']
+                    )->label('Regional');
+            ?>
+        </div>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-12 ExamCenter">
+        <div class="cog-select">
+            <?=
+                    $form->field($model, 'exam_center_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\ExamCenter::getExamCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Role']
+                    )->label('Exam Center');
+            ?>
+        </div>
     </div>
 </div>
 <div class="row">

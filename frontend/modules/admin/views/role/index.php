@@ -34,7 +34,7 @@ $this->title = 'Role';
                                                     <td><?= $i ?></td>
                                                     <td><?= $role['name'] ?></td>
                                                     <td class="scrolling__element">
-                                                        <?php if (!\yii\helpers\ArrayHelper::isIn($role['name'], \common\models\AuthItem::RESERVED_ROLE)): ?>
+                                                        <?php if (!\yii\helpers\ArrayHelper::isIn($role['name'], \common\models\Role::RESERVED_ROLE)): ?>
                                                             <a href="<?= yii\helpers\Url::toRoute(['role/delete', 'guid' => $role['guid']]) ?>" class="delete"><i class="fa fa-trash"></i></a>
                                                         <?php endif; ?>
                                                     </td>

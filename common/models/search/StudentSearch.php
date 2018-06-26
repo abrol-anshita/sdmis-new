@@ -1,0 +1,77 @@
+<?php
+
+namespace common\models\search;
+
+use Yii;
+use common\models\Student;
+use yii\data\ActiveDataProvider;
+
+/**
+ * Description of StudentSearch
+ *
+ * @author Pawan Kumar
+ */
+class StudentSearch extends \common\models\Student
+{
+    public $name;
+
+    /**
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [['name'], 'string'],
+        ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function scenarios()
+    {
+        // bypass scenarios() implementation in the parent class
+        return Model::scenarios();
+    }
+
+    /**
+     * Creates data provider instance with search query applied
+     *
+     * @param array $params
+     *
+     * @return ActiveDataProvider
+     */
+    public function search($params)
+    {
+        $query = Student::find()
+                ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+        ]);
+
+        $this->load($params);
+        $query->andFilterWhere(['like', 'student.name', $this->name]);
+        $query->orderBy(['board.created_on' => SORT_DESC]);
+
+        return $dataProvider;
+    }
+    
+    public function searchForVerifier($params)
+    {
+      
+        $query = Student::find()
+                ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+        ]);
+
+        $this->load($params);
+        $query->andFilterWhere(['like', 'student.name', $this->name]);
+        $query->orderBy(['student.created_on' => SORT_DESC]);
+
+        return $dataProvider;
+    }
+
+}

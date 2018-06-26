@@ -25,6 +25,9 @@ class UserForm extends \yii\base\Model
     
     public $role_id;
     
+    public $exam_center_code;
+    public $regional_code;
+    
     const SCENARIO_USER_INSERT = 'insert';
     const SCENARIO_USER_UPDATE = 'update';
     
@@ -36,7 +39,7 @@ class UserForm extends \yii\base\Model
         return [
             [['firstname', 'lastname', 'username', 'email', 'status', 'role_id'], 'required'],
             [['password', 'verifypassword', ], 'required', 'on' => self::SCENARIO_USER_INSERT],
-            [['id'], 'integer'],
+            [['id', 'exam_center_id','regional_code'], 'integer'],
             [['guid'], 'string', 'max' => 39],
             [['firstname', 'lastname', 'role_id'], 'string', 'max' => 255],
             ['username', 'string', 'min' => 5, 'max' => 15],

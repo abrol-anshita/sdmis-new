@@ -154,5 +154,17 @@ class Role extends BaseRole
     {
         return self::findByParams(['inRole' => [self::ROLE_ADMIN, self::ROLE_SUPERADMIN], 'resultCount' => caching\ModelCache::RETURN_ALL]);
     }
+    
+    public static function rolesArr()
+    {
+        return [
+            self::ROLE_EXAMCENTER => self::ROLE_EXAMCENTER,
+            self::ROLE_REGIONALCENTER => self::ROLE_REGIONALCENTER,
+            self::ROLE_ONDEMAND => self::ROLE_ONDEMAND,
+            self::ROLE_EXAMINER => self::ROLE_EXAMINER,
+            self::ROLE_ACCOUNTNAT => self::ROLE_ACCOUNTNAT,
+            self::ROLE_MPDD => self::ROLE_MPDD
+        ];
+    }
 
 }

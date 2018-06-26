@@ -142,79 +142,12 @@ $form = ActiveForm::begin([
         ?>
     </div>
 </div>
-<?php if ($model->id <= 0): ?>
-    <div class="row">
-        <div class="col-md-12 col-xs-12">
-            <div class="sectionHead__wrapper">
-                <ul class="upper">
-                    <li class="active"><a href="javascript:;">User Information</a></li>
-                </ul>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-xs-12">
-            <?=
-            $form->field($model, 'firstname')->textInput([
-                'autofocus' => false,
-                'class' => 'c9n-ippt',
-                'placeholder' => 'First Name'
-            ]);
-            ?>
-        </div>
-        <div class="col-md-6 col-xs-12">
-            <?=
-            $form->field($model, 'lastname')->textInput([
-                'autofocus' => false,
-                'class' => 'c9n-ippt',
-                'placeholder' => 'Last Name'
-            ]);
-            ?>
-        </div>
-        <div class="col-md-6 col-xs-12">
-            <?=
-            $form->field($model, 'username')->textInput([
-                'autofocus' => false,
-                'class' => 'c9n-ippt',
-                'placeholder' => 'Username'
-            ]);
-            ?>
-        </div>
-        <div class="col-md-6 col-xs-12">
-            <?=
-            $form->field($model, 'email')->textInput([
-                'autofocus' => false,
-                'class' => 'c9n-ippt',
-                'placeholder' => 'Email'
-            ]);
-            ?>
-        </div>
-        <div class="col-md-6 col-xs-12">
-            <?=
-            $form->field($model, 'password')->passwordInput([
-                'autofocus' => false,
-                'class' => 'c9n-ippt',
-                'placeholder' => 'Password'
-            ]);
-            ?>
-        </div>
-        <div class="col-md-6 col-xs-12">
-            <?=
-            $form->field($model, 'verifypassword')->passwordInput([
-                'autofocus' => false,
-                'class' => 'c9n-ippt',
-                'placeholder' => 'Confirm Password'
-            ]);
-            ?>
-        </div>
-    </div>
-<?php endif;?>
 <div class="row">
     <div class="col-md-12 col-xs-12">
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
                 <?= Html::submitButton((isset($model->guid) && !empty($model->guid)) ? 'Update' : 'Create', ['class' => 'button blue small', 'name' => 'button']) ?>
-                <a href="<?= Url::toRoute(['board/index']) ?>" class="button grey small">Cancel</a>            
+                <a href="<?= Url::toRoute(['exam-center/index']) ?>" class="button grey small">Cancel</a>            
             </div>
         </div>
     </div>

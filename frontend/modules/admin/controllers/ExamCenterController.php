@@ -31,7 +31,6 @@ class ExamCenterController extends AdminController
     public function actionCreate()
     {
         $model = new ExamCenterForm;
-        $model->scenario = ExamCenterForm::SCENARIO_USER_INSERT;
         if (Yii::$app->request->isPost) {
             $model->created_by = Yii::$app->user->id;
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {

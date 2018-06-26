@@ -16,6 +16,7 @@ class RegionalForm extends \yii\base\Model
     public $guid;
     public $code;
     public $name;
+    public $designation;
     public $country_code;
     public $state_code;
     public $district_code;
@@ -25,22 +26,10 @@ class RegionalForm extends \yii\base\Model
     public $fax_no;
     public $regional_email;
     public $alternet_email;
-    // user login information
-    public $firstname;
-    public $lastname;
-    public $designation;
-    public $email;
-    public $username;
-    public $password;
-    public $verifypassword;
     public $is_active;
     public $modified_by;
     public $created_by;
     
-    private $role_id;
-
-    const SCENARIO_INSERT = 'insertUser';
-
     /**
      * @inheritdoc
      */
@@ -56,22 +45,12 @@ class RegionalForm extends \yii\base\Model
             [['phone_no'], 'string', 'max' => 12],
             [['regional_email', 'alternet_email'], 'string', 'max' => 50],
             [['regional_email', 'alternet_email'], 'email'],
-            
             [['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => \common\models\location\Country::className(), 'targetAttribute' => ['country_code' => 'code']],
             [['district_code'], 'exist', 'skipOnError' => true, 'targetClass' => \common\models\location\District::className(), 'targetAttribute' => ['district_code' => 'code']],
             [['state_code'], 'exist', 'skipOnError' => true, 'targetClass' => \common\models\location\State::className(), 'targetAttribute' => ['state_code' => 'code']],
-            
-            [['firstname', 'lastname', 'username', 'email'], 'required','on' => self::SCENARIO_INSERT],
-            [['password', 'verifypassword',], 'required', 'on' => self::SCENARIO_INSERT],
-            [['firstname', 'lastname'], 'string', 'max' => 255],
-            ['username', 'string', 'min' => 5, 'max' => 15],
-            ['username', 'match', 'pattern' => '/^[a-zA-Z0-9]+$/', 'message' => 'Username can only contain alphabets and numbers.'],
-            ['email', 'email'],
-            ['password', 'string', 'min' => 6],
-            [['verifypassword'], 'compare', 'compareAttribute' => 'password', 'skipOnEmpty' => false, 'message' => 'Verify Password should exactly match Password'],
         ];
     }
-    
+
     public function attributeLabels()
     {
         $parentAttrs = parent::attributeLabels();
@@ -116,21 +95,6 @@ class RegionalForm extends \yii\base\Model
                 $this->addErrors($model->getErrors());
                 $transaction->rollBack();
                 return FALSE;
-            }
-
-            if ($this->guid <= 0) {
-
-                $roleModel = \common\models\Role::getRole(\common\models\Role::ROLE_REGIONALCENTER);
-
-                $userModel = new \common\models\User;
-                $this->role_id = $roleModel['id'];
-                if (!$userModel->saveUser($this->attributes)) {
-                    $this->addErrors($model->getErrors());
-                    return FALSE;
-                }
-
-                // save user id on regional table
-                Regional::updateAll(['user_id' => $userModel->id], 'guid=:guid', [':guid' => $model->guid]);
             }
             
             $transaction->commit();

@@ -31,17 +31,6 @@ class ExamCenterForm extends \yii\base\Model
     public $is_active;
     public $modified_by;
     public $created_by;
-    // user login information
-    public $firstname;
-    public $lastname;
-    public $email;
-    public $username;
-    public $password;
-    public $verifypassword;
-    
-    public $role_id;
-
-    const SCENARIO_USER_INSERT = 'create';
 
     /**
      * @inheritdoc
@@ -50,20 +39,11 @@ class ExamCenterForm extends \yii\base\Model
     {
         return [
             [['name', 'exam_center_code', 'address', 'regional_code', 'country_code', 'state_code', 'pincode', 'seats_available'], 'required'],
-            [['id','regional_code', 'country_code', 'state_code', 'district_code', 'pincode', 'seats_available', 'is_active', 'modified_by', 'created_by', 'role_id'], 'integer'],
+            [['id','regional_code', 'country_code', 'state_code', 'district_code', 'pincode', 'seats_available', 'is_active', 'modified_by', 'created_by'], 'integer'],
             [['name', 'address', 'address1', 'address2'], 'string'],
             [['guid'], 'string', 'max' => 36],
             [['exam_center_code'], 'string', 'max' => 20],
-            // user infomation
-            [['firstname', 'lastname', 'username', 'email'], 'required', 'on' => self::SCENARIO_USER_INSERT],
-            [['password', 'verifypassword',], 'required', 'on' => self::SCENARIO_USER_INSERT],
-            [['firstname', 'lastname'], 'string', 'max' => 255],
-            ['username', 'string', 'min' => 5, 'max' => 15],
-            ['username', 'match', 'pattern' => '/^[a-zA-Z0-9]+$/', 'message' => 'Username can only contain alphabets and numbers.'],
-            ['email', 'email'],
-            ['password', 'string', 'min' => 6],
-            [['verifypassword'], 'compare', 'compareAttribute' => 'password', 'skipOnEmpty' => false, 'message' => 'Verify Password should exactly match Password'],
-        ];
+         ];
     }
 
     public function save()
@@ -97,21 +77,6 @@ class ExamCenterForm extends \yii\base\Model
                 return FALSE;
             }
 
-            if ($this->id <= 0) {
-
-                $roleModel = \common\models\Role::getRole(\common\models\Role::ROLE_EXAMCENTER);
-
-                $userModel = new \common\models\User;
-                $this->role_id = $roleModel['id'];
-                if (!$userModel->saveUser($this->attributes)) {
-                    $this->addErrors($model->getErrors());
-                    return FALSE;
-                }
-
-                // save user id on exam center table
-                ExamCenter::updateAll(['user_id' => $userModel->id], 'id=:id', [':id' => $model->id]);
-            }
-            
             $transaction->commit();
         }
         catch (\Exception $ex) {
