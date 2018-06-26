@@ -2,6 +2,24 @@ var UserController = (function ($) {
     return {
         permission: function () {
             UserController.Permission.init();
+        },
+        getRole: function () {
+            $('#userform-role_id').on('change', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var elem = $(this);
+                var roleId = elem.val();
+                $('.examCenter,.regional').addClass('hide');
+                if (roleId == '3') {
+                    $('.regional').addClass('hide');
+                    $('.examCenter').removeClass('hide');
+                    $(".regional").val('').trigger("chosen:updated");
+                } else if (roleId == '4') {
+                    $('.examCenter').addClass('hide');
+                    $('.regional').removeClass('hide');
+                    $(".examCenter").val('').trigger("chosen:updated");
+                }
+            });
         }
     };
 }(jQuery));

@@ -5,17 +5,6 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 ?>
 <?php
-$params = [
-    'superAdmin' => FALSE,
-];
-$roleList = [];
-$roles = common\models\Role::getRoles($params);
-if($roles !== NULL) {
-    foreach($roles as $role) {
-        $roleList[$role['id']] = $role['name'];
-    }
-}
-
 $form = ActiveForm::begin([
             'id' => 'userForm',
             'options' => [
@@ -100,29 +89,29 @@ $form = ActiveForm::begin([
                 $form->field($model, 'role_id', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList($roleList, ['class' => 'chzn-select', 'prompt' => 'Select Role']
+                ->dropDownList(\common\models\Role::rolesArr(), ['class' => 'chzn-select', 'prompt' => 'Select Role']
                 )->label('Role');
             ?>
         </div>
     </div>
-    <div class="col-md-6 col-sm-6 col-xs-12 Regional">
+    <div class="col-md-6 col-sm-6 col-xs-12 regional hide">
         <div class="cog-select">
             <?=
                     $form->field($model, 'regional_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Role']
+                    ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select']
                     )->label('Regional');
             ?>
         </div>
     </div>
-    <div class="col-md-6 col-sm-6 col-xs-12 ExamCenter">
+    <div class="col-md-6 col-sm-6 col-xs-12 examCenter hide">
         <div class="cog-select">
             <?=
                     $form->field($model, 'exam_center_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\ExamCenter::getExamCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Role']
+                    ->dropDownList(common\models\ExamCenter::getExamCenterDropdown(), ['class' => 'chzn-select']
                     )->label('Exam Center');
             ?>
         </div>

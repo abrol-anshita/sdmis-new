@@ -7,13 +7,13 @@ use Yii;
 /**
  * This is the model class for table "exam_center_calendar".
  *
- * @property int $exam_center_id
+ * @property int $exam_center_code
  * @property string $date
  * @property int $created_by
  * @property int $created_on
  *
- * @property ExamCenter $examCenter
  * @property User $createdBy
+ * @property ExamCenter $examCenterCode
  */
 class ExamCenterCalendar extends \yii\db\ActiveRecord
 {
@@ -31,10 +31,10 @@ class ExamCenterCalendar extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['exam_center_id', 'created_by', 'created_on'], 'integer'],
+            [['exam_center_code', 'created_by', 'created_on'], 'integer'],
             [['date'], 'safe'],
-            [['exam_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => ExamCenter::className(), 'targetAttribute' => ['exam_center_id' => 'id']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
+            [['exam_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => ExamCenter::className(), 'targetAttribute' => ['exam_center_code' => 'code']],
         ];
     }
 
@@ -44,7 +44,7 @@ class ExamCenterCalendar extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'exam_center_id' => Yii::t('app', 'Exam Center ID'),
+            'exam_center_code' => Yii::t('app', 'Exam Center Code'),
             'date' => Yii::t('app', 'Date'),
             'created_by' => Yii::t('app', 'Created By'),
             'created_on' => Yii::t('app', 'Created On'),
@@ -54,16 +54,16 @@ class ExamCenterCalendar extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getExamCenter()
+    public function getCreatedBy()
     {
-        return $this->hasOne(ExamCenter::className(), ['id' => 'exam_center_id']);
+        return $this->hasOne(User::className(), ['id' => 'created_by']);
     }
 
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getCreatedBy()
+    public function getExamCenterCode()
     {
-        return $this->hasOne(User::className(), ['id' => 'created_by']);
+        return $this->hasOne(ExamCenter::className(), ['code' => 'exam_center_code']);
     }
 }

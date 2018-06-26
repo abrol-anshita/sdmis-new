@@ -12,14 +12,14 @@ use common\models\base\Role as BaseRole;
  */
 class Role extends BaseRole
 {
-    const ROLE_ADMIN = 'Admin';
-    const ROLE_EXAMCENTER = 'ExamCenter';
-    const ROLE_SUPERADMIN = 'SuperAdmin';
-    const ROLE_REGIONALCENTER = 'RegionalCenter';
-    const ROLE_ONDEMAND = 'OnDemand';
-    const ROLE_EXAMINER = 'Examiner';
-    const ROLE_ACCOUNTNAT = 'Accountant';
-    const ROLE_MPDD = 'MPDD';
+    const ROLE_SUPERADMIN = 1;
+    const ROLE_ADMIN = 2;
+    const ROLE_EXAMCENTER = 3;
+    const ROLE_REGIONALCENTER = 4;
+    const ROLE_ONDEMAND = 5;
+    const ROLE_EXAMINER = 6;
+    const ROLE_ACCOUNTNAT = 7;
+    const ROLE_MPDD = 8;
     
     const RESERVED_ROLE = [
         'SuperAdmin', 'Admin', 'RegionalCenter', 'OnDemand', 'ExamCenter', 'Examiner', 'Accountant', 'MPDD'
@@ -71,21 +71,13 @@ class Role extends BaseRole
         if (isset($params['id'])) {
             $modelAQ->andWhere(self::tableName() . '.id =:id', [':id' => $params['id']]);
         }
-
-        if (isset($params['guid'])) {
-            $modelAQ->andWhere(self::tableName() . '.guid =:guid', [':guid' => $params['guid']]);
-        }
-
-        if (isset($params['name'])) {
-            $modelAQ->andWhere(self::tableName() . '.name =:name', [':name' => $params['name']]);
-        }
         
         if (isset($params['inRole'])) {
-            $modelAQ->andWhere(['IN', 'role.name', $params['inRole']]);
+            $modelAQ->andWhere(['IN', 'role.id', $params['inRole']]);
         }
         
         if (isset($params['superAdmin']) && $params['superAdmin'] == FALSE) { 
-            $modelAQ->andWhere(self::tableName() . ".name !='superAdmin'");
+            $modelAQ->andWhere(self::tableName() . ".id !=".self::ROLE_SUPERADMIN);
         }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
@@ -110,44 +102,14 @@ class Role extends BaseRole
        return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params)); 
     }
 
-    public function saveRole()
-    {
-        try {
-            $model = new Role;
-            $model->isNewRecord = TRUE;
-            $model->attributes = $this->attributes;
-            $model->save();
-        }
-        catch (\Exception $ex) {
-            throw $ex;
-        }
-        return TRUE;
-    }
-
-    public function createReservedRoles()
-    {
-        foreach (self::RESERVED_ROLE as $role) {
-            try {
-                if (empty(self::getRole($role))) {
-                    self::saveRole($role);
-                }
-            }
-            catch (\Exception $ex) {
-                throw $ex;
-            }
-        }
-
-        return TRUE;
-    }
-    
     public static function getSuperAdminRole()
     {
-        return self::findByParams(['name' => self::ROLE_SUPERADMIN]);
+        return self::findByParams(['id' => self::ROLE_SUPERADMIN]);
     }
     
     public static function getExamCenterRole()
     {
-        return self::findByParams(['name' => self::ROLE_EXAMCENTER]);
+        return self::findByParams(['id' => self::ROLE_EXAMCENTER]);
     }
     
     public static function getAdminRole()
@@ -158,12 +120,12 @@ class Role extends BaseRole
     public static function rolesArr()
     {
         return [
-            self::ROLE_EXAMCENTER => self::ROLE_EXAMCENTER,
-            self::ROLE_REGIONALCENTER => self::ROLE_REGIONALCENTER,
-            self::ROLE_ONDEMAND => self::ROLE_ONDEMAND,
-            self::ROLE_EXAMINER => self::ROLE_EXAMINER,
-            self::ROLE_ACCOUNTNAT => self::ROLE_ACCOUNTNAT,
-            self::ROLE_MPDD => self::ROLE_MPDD
+            self::ROLE_EXAMCENTER => 'Exam Center',
+            self::ROLE_REGIONALCENTER =>'Regional Center',
+            self::ROLE_ONDEMAND => 'On Demand',
+            self::ROLE_EXAMINER =>  'Examiner',
+            self::ROLE_ACCOUNTNAT => 'Accountant',
+            self::ROLE_MPDD => 'MPDD'
         ];
     }
 

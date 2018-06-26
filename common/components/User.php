@@ -3,6 +3,7 @@
 namespace common\components;
 
 use Yii;
+use common\models\Role;
 use yii\helpers\ArrayHelper;
 
 /**
@@ -12,7 +13,6 @@ use yii\helpers\ArrayHelper;
  */
 class User extends \yii\web\User
 {
-
     private $_userModules;
 
     public function hasModulePermission($module)
@@ -36,31 +36,42 @@ class User extends \yii\web\User
 
     public function hasAdminUser()
     {
-        $roleModel = \common\models\Role::getAdminRole();
-        if ($roleModel == NULL) {
-            return FALSE;
-        }
-        $roleIds = ArrayHelper::getColumn($roleModel, 'id');
-        
-        return ArrayHelper::isIn($this->getIdentity()->role_id, $roleIds) ? TRUE : FALSE;
+        return ($this->getIdentity()->role_id === Role::ROLE_ADMIN) ? TRUE : FALSE;
     }
 
     public function hasExamCenterUser()
     {
-        $roleModel = \common\models\Role::getExamCenterRole();
-        if ($roleModel == NULL) {
-            return FALSE;
-        }
-        return ($this->getIdentity()->role_id == $roleModel['id']) ? TRUE : FALSE;
+        return ($this->getIdentity()->role_id == Role::ROLE_EXAMCENTER) ? TRUE : FALSE;
     }
 
     public function hasSuperAdminUser()
     {
-        $roleModel = \common\models\Role::getSuperAdminRole();
-        if ($roleModel == NULL) {
-            return FALSE;
-        }
-        return ($this->getIdentity()->role_id == $roleModel['id']) ? TRUE : FALSE;
+        return ($this->getIdentity()->role_id == Role::ROLE_SUPERADMIN) ? TRUE : FALSE;
+    }
+
+    public function hasExaminerUser()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_EXAMINER) ? TRUE : FALSE;
+    }
+
+    public function hasRegionalCenterUser()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_REGIONALCENTER) ? TRUE : FALSE;
+    }
+
+    public function hasMPDDUser()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_MPDD) ? TRUE : FALSE;
+    }
+
+    public function hasAccountantUser()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_ACCOUNTNAT) ? TRUE : FALSE;
+    }
+
+    public function hasOnDemandUser()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_ONDEMAND) ? TRUE : FALSE;
     }
 
 }

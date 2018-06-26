@@ -131,11 +131,17 @@ return [
                 ],
             ]
         ],
-        
-//        'permission' => [
-//            'icon' => 'fa fa-angle-double-right',
-//            'url' => '/admin/permission',
-//            'name' => 'Module Permission'
-//        ],
+    ],
+    'examinerSidebar' => [
+        'dashboard' => [
+            'icon' => 'fa fa-tachometer',
+            'url' => '/admin/examiner/index',
+            'name' => 'Dashboard'
+        ],
+        'summary' => [
+            'icon' => 'fa fa-tachometer',
+            'url' => '/admin/examiner/summary',
+            'name' => 'Summary'
+        ],
     ],
 ];

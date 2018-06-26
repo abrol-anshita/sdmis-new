@@ -89,7 +89,7 @@ class ExamCenter extends BaseExamCenter
     {
         $queryParams = [
             'selectCols' => [
-                'exam_center.id', 'exam_center.name'
+                'exam_center.code', 'exam_center.name'
             ],
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
@@ -99,7 +99,7 @@ class ExamCenter extends BaseExamCenter
         $list = [];
         if ($examCenterModel !== NULL) {
             foreach ($examCenterModel as $examCenter) {
-                $list[$examCenter['id']] = $examCenter['name'];
+                $list[$examCenter['code']] = $examCenter['name'];
             }
         }
        

@@ -11,5 +11,20 @@ use common\models\base\UserConnection as BaseUserConnection;
  */
 class UserConnection extends BaseUserConnection
 {
-    //put your code here
+    public function saveConnection($data)
+    {
+        try {
+
+            $model = new UserConnection;
+            $model->isNewRecord = TRUE;
+            $model->setAttributes($data);
+            if ($model->save()) {
+                return TRUE;
+            }
+        }
+        catch (\Exception $ex) {
+            throw $ex;
+        }
+        return FALSE;
+    }
 }

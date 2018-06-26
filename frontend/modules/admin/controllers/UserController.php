@@ -127,7 +127,7 @@ class UserController extends AdminController
         }
         return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
     }
-
+    
     public function findByModel($guid)
     {
         $model = User::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);

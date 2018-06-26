@@ -1,6 +1,7 @@
 <?php
 $this->title = (isset($model->id) && $model->id > 0) ? "Edit User" : "Create User";
 $this->registerJs("UserController.permission()");
+$this->registerJs("UserController.getRole()");
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">

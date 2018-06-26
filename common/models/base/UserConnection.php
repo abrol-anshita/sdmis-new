@@ -10,9 +10,9 @@ use Yii;
  * @property int $id
  * @property int $user_id
  * @property int $regional_code
- * @property int $exam_center_id
+ * @property int $exam_center_code
  *
- * @property ExamCenter $examCenter
+ * @property ExamCenter $examCenterCode
  * @property Regional $regionalCode
  * @property User $user
  */
@@ -32,8 +32,8 @@ class UserConnection extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['user_id', 'regional_code', 'exam_center_id'], 'integer'],
-            [['exam_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => ExamCenter::className(), 'targetAttribute' => ['exam_center_id' => 'id']],
+            [['user_id', 'regional_code', 'exam_center_code'], 'integer'],
+            [['exam_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => ExamCenter::className(), 'targetAttribute' => ['exam_center_code' => 'code']],
             [['regional_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_code' => 'code']],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['user_id' => 'id']],
         ];
@@ -48,16 +48,16 @@ class UserConnection extends \yii\db\ActiveRecord
             'id' => Yii::t('app', 'ID'),
             'user_id' => Yii::t('app', 'User ID'),
             'regional_code' => Yii::t('app', 'Regional Code'),
-            'exam_center_id' => Yii::t('app', 'Exam Center ID'),
+            'exam_center_code' => Yii::t('app', 'Exam Center Code'),
         ];
     }
 
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getExamCenter()
+    public function getExamCenterCode()
     {
-        return $this->hasOne(ExamCenter::className(), ['id' => 'exam_center_id']);
+        return $this->hasOne(ExamCenter::className(), ['code' => 'exam_center_code']);
     }
 
     /**

@@ -39,7 +39,7 @@ class UserForm extends \yii\base\Model
         return [
             [['firstname', 'lastname', 'username', 'email', 'status', 'role_id'], 'required'],
             [['password', 'verifypassword', ], 'required', 'on' => self::SCENARIO_USER_INSERT],
-            [['id', 'exam_center_id','regional_code'], 'integer'],
+            [['id', 'exam_center_code','regional_code'], 'integer'],
             [['guid'], 'string', 'max' => 39],
             [['firstname', 'lastname', 'role_id'], 'string', 'max' => 255],
             ['username', 'string', 'min' => 5, 'max' => 15],
@@ -73,15 +73,21 @@ class UserForm extends \yii\base\Model
             }
             else {
                 $model = new User;
+                $model->loadDefaultValues(TRUE);
             }
-            
-            
 
             if (!$model->saveUser($this->attributes)) {
                 $this->addErrors($model->getErrors());
                 return FALSE;
             }
             
+            if ($this->role_id == \common\models\Role::ROLE_REGIONALCENTER) {
+               (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'regional_code' => $this->regional_code]); 
+            }
+            
+            if($this->role_id == \common\models\Role::ROLE_EXAMCENTER) {
+                (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'exam_center_code' => $this->exam_center_code]); 
+            }
 
             $transaction->commit();
             return TRUE;

@@ -2,6 +2,9 @@
 use yii\helpers\Url;
 
 $menu = Yii::$app->params['adminSidebar'];
+if(Yii::$app->user->hasExaminerUser()) {
+    $menu = Yii::$app->params['examinerSidebar'];
+}
 ?>
 <aside class="page__sidebar hidden-print">
     <div class="page__sidebar-wrapper navbar-collapse ">

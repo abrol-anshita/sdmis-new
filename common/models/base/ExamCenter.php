@@ -7,11 +7,10 @@ use Yii;
 /**
  * This is the model class for table "exam_center".
  *
- * @property int $id
+ * @property int $code
  * @property string $guid
  * @property int $user_id
  * @property int $regional_code
- * @property string $exam_center_code
  * @property string $name
  * @property string $address
  * @property string $address1
@@ -27,6 +26,10 @@ use Yii;
  * @property int $created_by
  * @property int $modified_on
  * @property int $created_on
+ *
+ * @property ExamCenterCalendar[] $examCenterCalendars
+ * @property ExamOnDemand[] $examOnDemands
+ * @property UserConnection[] $userConnections
  */
 class ExamCenter extends \yii\db\ActiveRecord
 {
@@ -44,11 +47,12 @@ class ExamCenter extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['user_id', 'regional_code', 'country_code', 'state_code', 'district_code', 'pincode', 'seats_available', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
+            [['code'], 'required'],
+            [['code', 'user_id', 'regional_code', 'country_code', 'state_code', 'district_code', 'pincode', 'seats_available', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
             [['address', 'address1', 'address2'], 'string'],
             [['guid'], 'string', 'max' => 36],
-            [['exam_center_code'], 'string', 'max' => 20],
             [['name'], 'string', 'max' => 255],
+            [['code'], 'unique'],
         ];
     }
 
@@ -58,11 +62,10 @@ class ExamCenter extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => Yii::t('app', 'ID'),
+            'code' => Yii::t('app', 'Code'),
             'guid' => Yii::t('app', 'Guid'),
             'user_id' => Yii::t('app', 'User ID'),
             'regional_code' => Yii::t('app', 'Regional Code'),
-            'exam_center_code' => Yii::t('app', 'Exam Center Code'),
             'name' => Yii::t('app', 'Name'),
             'address' => Yii::t('app', 'Address'),
             'address1' => Yii::t('app', 'Address1'),
@@ -79,5 +82,29 @@ class ExamCenter extends \yii\db\ActiveRecord
             'modified_on' => Yii::t('app', 'Modified On'),
             'created_on' => Yii::t('app', 'Created On'),
         ];
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getExamCenterCalendars()
+    {
+        return $this->hasMany(ExamCenterCalendar::className(), ['exam_center_code' => 'code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getExamOnDemands()
+    {
+        return $this->hasMany(ExamOnDemand::className(), ['exam_center_code' => 'code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getUserConnections()
+    {
+        return $this->hasMany(UserConnection::className(), ['exam_center_code' => 'code']);
     }
 }
