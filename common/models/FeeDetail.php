@@ -84,7 +84,11 @@ class FeeDetail extends BaseFeeDetail
             'part_admission_registration_fee_per_subject' => 'Part admission registration fee per subject', 
             'cost_of_course_material_per_subject' => 'Cost of course material per subject', 
             'application_form_fee' => 'Application form fee', 
-            'late_fee' => 'Late fee'
+            'late_fee' => 'Late fee',
+            'registration_fee_per_subject' => 'Registration fee per subject',
+            'exam_fee_per_subject' => 'Exam fee per subject',
+            'additional_fee_per_subject' => 'Additional fee per subject',
+            'practical_fee_per_subject' => 'Practical fee per subject'
         ];
     }
 }
