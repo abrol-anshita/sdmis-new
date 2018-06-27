@@ -109,8 +109,6 @@ class RegistrationController extends AppController {
             if ($model->validate()) {
                 $model->postBasicDetails();
                 return $this->redirect(['optional-detail']);
-            }else{
-                var_dump($model->getErrors());die;
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
@@ -218,7 +216,6 @@ class RegistrationController extends AppController {
         if (Yii::$app->student->identity->form_step < 3) {
             return $this->redirect(['subject']);
         }
-        $StudentGuid = Yii::$app->student->identity->guid;
 
         $model = new \frontend\models\RegistrationForm;
         $model->loadStudyCenter();
