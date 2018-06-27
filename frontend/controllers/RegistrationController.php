@@ -14,6 +14,21 @@ use yii\web\UploadedFile;
  */
 class RegistrationController extends AppController {
 
+    public function actions() {
+        return [
+            'error' => [
+                'class' => 'yii\web\ErrorAction',
+            ],
+        ];
+    }
+
+    public function actionError() {
+        $exception = Yii::$app->errorHandler->exception;
+        if ($exception !== null) {
+            return $this->render('error', ['exception' => $exception]);
+        }
+    }
+
     public function actionHome() {
         if (Yii::$app->request->post()) {
             $data = Yii::$app->request->post();
@@ -89,11 +104,11 @@ class RegistrationController extends AppController {
             $model->enrolment_no = Yii::$app->session->get('enrolment_no');
             $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP;
         }
-        
+
         if (Yii::$app->request->isPost) {
-            
+
             $model->load(Yii::$app->request->post());
-            
+
             $model->category_certificate = UploadedFile::getInstance($model, 'category_certificate');
             $model->disability_certificate = UploadedFile::getInstance($model, 'disability_certificate');
             $model->ex_serviceman_certificate = UploadedFile::getInstance($model, 'ex_serviceman_certificate');
@@ -105,7 +120,7 @@ class RegistrationController extends AppController {
             $model->correspondence_certificate = UploadedFile::getInstance($model, 'correspondence_certificate');
             $model->other_certificate = UploadedFile::getInstance($model, 'other_certificate');
             $model->x_certificate = UploadedFile::getInstance($model, 'x_certificate');
-            
+
             if ($model->validate()) {
                 $model->postBasicDetails();
                 return $this->redirect(['optional-detail']);
@@ -170,20 +185,20 @@ class RegistrationController extends AppController {
         }
         return $this->render('_subject', ['model' => $model]);
     }
-    
-    public function actionResolve()
-    {
-        if(Yii::$app->student->identity->stream_code >= 3){
+
+    public function actionResolve() {
+        if (Yii::$app->student->identity->stream_code >= 3) {
             return $this->redirect(['exam-center']);
-        }else{
+        } else {
             return $this->redirect(['study-center']);
         }
     }
+
     public function actionExamCenter() {
         if (empty(Yii::$app->student->identity->guid)) {
             return $this->redirect(['/auth/login']);
         }
-        if(Yii::$app->student->identity->stream_code < 3){
+        if (Yii::$app->student->identity->stream_code < 3) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
         if (Yii::$app->student->identity->form_step < 3) {
@@ -209,8 +224,8 @@ class RegistrationController extends AppController {
         if (empty(Yii::$app->student->identity->guid)) {
             return $this->redirect(['/auth/login']);
         }
-        
-        if(Yii::$app->student->identity->stream_code > 2){
+
+        if (Yii::$app->student->identity->stream_code > 2) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
         if (Yii::$app->student->identity->form_step < 3) {
@@ -235,7 +250,7 @@ class RegistrationController extends AppController {
         if (empty(Yii::$app->student->identity->guid)) {
             return $this->redirect(['/auth/login']);
         }
-        
+
         if (Yii::$app->student->identity->form_step < 4) {
             return $this->redirect(['resolve']);
         }
@@ -244,10 +259,10 @@ class RegistrationController extends AppController {
         $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters(Yii::$app->student->identity->id);
         $studentDocuments = \common\models\StudentDocument::getDocuments(Yii::$app->student->identity->id);
         return $this->render('_review', [
-            'subjects' => $subjects,
-            'studentStudyCentes' => $studentStudyCentes,
-            'studentExamCentes' => $studentExamCentes,
-            'studentDocuments' => $studentDocuments
+                    'subjects' => $subjects,
+                    'studentStudyCentes' => $studentStudyCentes,
+                    'studentExamCentes' => $studentExamCentes,
+                    'studentDocuments' => $studentDocuments
         ]);
     }
 

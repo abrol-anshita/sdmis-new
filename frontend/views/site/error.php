@@ -1,5 +1,4 @@
 <?php
-
 /* @var $this yii\web\View */
 /* @var $name string */
 /* @var $message string */
@@ -9,12 +8,24 @@ use yii\helpers\Html;
 
 $this->title = $name;
 ?>
-<div class="site-error">
+<!-- Begin Error section -->
+<div class="error__theme">
+    <figure>
+        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/icons/error.svg" alt="icon">
+    </figure>
+    <div class="error__theme__content">
+        <h2>404</h2>
+        <p>Page not found.</p>
+    </div>
+</div>
+<!-- End Error section -->
 
-    <h1><?= Html::encode($this->title) ?></h1>
+<!--<div class="site-error">
+
+    <h1><?php //echo Html::encode($this->title) ?></h1>
 
     <div class="alert alert-danger">
-        <?= nl2br(Html::encode($message)) ?>
+        <?php //echo nl2br(Html::encode($message)) ?>
     </div>
 
     <p>
@@ -24,4 +35,4 @@ $this->title = $name;
         Please contact us if you think this is a server error. Thank you.
     </p>
 
-</div>
+</div>-->
