@@ -40,8 +40,8 @@ class ExamCenterCalendar extends BaseExamCenterCalendar {
             $modelAQ->select($tableName . '.*');
         }
 
-        if (isset($params['examCenterId'])) {
-            $modelAQ->andWhere($tableName . '.exam_center_id =:examCenterId', [':examCenterId' => $params['examCenterId']]);
+        if (isset($params['examCenterCode'])) {
+            $modelAQ->andWhere($tableName . '.exam_center_code =:examCenterCode', [':examCenterCode' => $params['examCenterCode']]);
         }
 
         if (isset($params['date'])) {
@@ -55,15 +55,15 @@ class ExamCenterCalendar extends BaseExamCenterCalendar {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['examCenterId' => $examCenterId], $params));
     }
 
-    public static function getExamDates($id, $params = []) {
+    public static function getExamDates($code, $params = []) {
         $data = Yii::$app->db->createCommand('SELECT `exam_center_calendar`.*, COALESCE(c, 0) AS centerCount
                 FROM `exam_center_calendar`
-                LEFT JOIN (SELECT exam_on_demand.proposed_date, exam_on_demand.exam_center_id, COUNT(*) c 
+                LEFT JOIN (SELECT exam_on_demand.proposed_date, exam_on_demand.exam_center_code, COUNT(*) c 
                 FROM `exam_on_demand`
                 GROUP BY exam_on_demand.proposed_date) `exam_on_demand`
-                ON `exam_center_calendar`.exam_center_id = `exam_on_demand`.exam_center_id AND 
+                ON `exam_center_calendar`.exam_center_code = `exam_on_demand`.exam_center_code AND 
                 exam_center_calendar.`date` = exam_on_demand.`proposed_date` AND
-                exam_center_calendar.`exam_center_id` = ' .$id. '
+                exam_center_calendar.`exam_center_code` = ' .$code. '
                 ORDER BY exam_center_calendar.`date`')
                 ->queryAll();
         $list = [];

@@ -13,7 +13,7 @@ class ExamOnDemand extends BaseExamOnDemand
 {
     public static function primaryKey()
     {
-        return ['exam_center_id', 'student_id', 'subject_code', 'confirm_date'];
+        return ['exam_center_code', 'student_id', 'subject_code', 'confirm_date'];
     }
     
     private static function findByParams($params = [])
@@ -28,8 +28,8 @@ class ExamOnDemand extends BaseExamOnDemand
             $modelAQ->select($tableName . '.*');
         }
 
-        if (isset($params['examCenterId'])) {
-            $modelAQ->andWhere($tableName . '.exam_center_id =:examCenterId', [':examCenterId' => $params['examCenterId']]);
+        if (isset($params['examCenterCode'])) {
+            $modelAQ->andWhere($tableName . '.exam_center_code =:examCenterCode', [':examCenterCode' => $params['examCenterCode']]);
         }
 
         if (isset($params['studentId'])) {
@@ -104,12 +104,12 @@ class ExamOnDemand extends BaseExamOnDemand
         return self::findByParams($params);
     }
     
-    public function getStudentExamDates($centerId)
+    public function getStudentExamDates($centerCode)
     {
         $data =  self::find()
                 ->select('exam_on_demand.*, subject.name')
                 ->leftJoin('subject', 'exam_on_demand.subject_code = subject.code')
-                ->where('exam_on_demand.exam_center_id=:centerId', [':centerId' => $centerId])
+                ->where('exam_on_demand.exam_center_code=:centerCode', [':centerCode' => $centerCode])
                 ->andWhere('exam_on_demand.student_id=:studentId', [':studentId' => Yii::$app->student->identity->id])
                 ->orderBy(['subject.name' => SORT_ASC])
                 ->asArray()
@@ -132,7 +132,7 @@ class ExamOnDemand extends BaseExamOnDemand
     {
         $data =  self::find()
                 ->select('exam_on_demand.*, subject.name as subjectName, exam_center.name, exam_center.address, exam_center.address1, exam_center.address2')
-                ->leftJoin('exam_center', 'exam_on_demand.exam_center_id = exam_center.id')
+                ->leftJoin('exam_center', 'exam_on_demand.exam_center_code = exam_center.code')
                 ->leftJoin('subject', 'exam_on_demand.subject_code = subject.code')
                 ->where('exam_on_demand.student_id=:studentId', [':studentId' => $studentId])
                 ->orderBy(['exam_on_demand.proposed_date' => SORT_ASC])

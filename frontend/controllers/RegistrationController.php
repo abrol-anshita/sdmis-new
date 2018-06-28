@@ -472,12 +472,12 @@ class RegistrationController extends AppController {
             if (empty($postData['district'])) {
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
             }
-            $district = \common\models\location\District::findByCode($postData['district']);
-            if (empty($district['region_code'])) {
-                throw new \components\exceptions\AppException('No region code found for this district !!');
-            }
+//            $district = \common\models\location\District::findByCode($postData['district']);
+//            if (empty($district['region_code'])) {
+//                throw new \components\exceptions\AppException('No region code found for this district !!');
+//            }
             $params = [
-                'regionalCode' => $district['region_code']
+                'districtCode' => $postData['district']
             ];
             $examCenters = \common\models\ExamCenter::getExamCenterDropdown($params);
             $str = '';
@@ -500,7 +500,7 @@ class RegistrationController extends AppController {
             if (empty($postData['examCenterId'])) {
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
             }
-            $examCenterDetail = \common\models\ExamCenter::findById($postData['examCenterId']);
+            $examCenterDetail = \common\models\ExamCenter::findByCode($postData['examCenterId']);
             if (empty($examCenterDetail['seats_available'])) {
                 throw new \components\exceptions\AppException('No seats available for this center!!');
             }
@@ -581,7 +581,7 @@ class RegistrationController extends AppController {
         }
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
         $model = new \common\models\ExamOnDemand;
-        $model->exam_center_id = $postData['centerId'];
+        $model->exam_center_code = $postData['centerId'];
         $model->subject_code = $postData['subjectCode'];
         $model->student_id = Yii::$app->student->identity->id;
         $model->proposed_date = date('Y-m-d', strtotime($postData['date']));
@@ -605,7 +605,7 @@ class RegistrationController extends AppController {
         }
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
         $model = \common\models\ExamOnDemand::findByKeys([
-                    'centerId' => $postData['centerId'],
+                    'examCenterCode' => $postData['centerId'],
                     'subjectCode' => $postData['subjectCode'],
                     'proposeDate' => $postData['date'],
                     'studentId' => \Yii::$app->student->identity->id,

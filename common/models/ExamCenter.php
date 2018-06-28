@@ -42,8 +42,8 @@ class ExamCenter extends BaseExamCenter
             $modelAQ->select($tableName . '.*');
         }
 
-        if (isset($params['id'])) {
-            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        if (isset($params['code'])) {
+            $modelAQ->andWhere($tableName . '.code =:code', [':code' => $params['code']]);
         }
 
         if (isset($params['guid'])) {
@@ -61,6 +61,9 @@ class ExamCenter extends BaseExamCenter
         if (isset($params['userId'])) {
             $modelAQ->andWhere($tableName . '.user_id =:userId', [':userId' => $params['userId']]);
         }
+        if (isset($params['districtCode'])) {
+            $modelAQ->andWhere($tableName . '.district_code =:districtCode', [':districtCode' => $params['districtCode']]);
+        }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
@@ -70,9 +73,9 @@ class ExamCenter extends BaseExamCenter
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id, 'guid' => $guid], $params));
     }
 
-    public static function findById($id, $params = [])
+    public static function findByCode($code, $params = [])
     {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
     }
 
     public static function findByGuid($guid, $params = [])
