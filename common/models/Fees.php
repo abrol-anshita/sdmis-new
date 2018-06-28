@@ -63,6 +63,17 @@ class Fees extends BaseFees
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
         }
+        if (isset($params['academicYearCode'])) {
+            $modelAQ->andWhere($tableName.'.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
+        }
+        
+        if (isset($params['streamCode'])) {
+            $modelAQ->andWhere($tableName.'.stream_code =:streamCode', [':streamCode' => $params['streamCode']]);
+        }
+        
+        if (isset($params['courseCode'])) {
+            $modelAQ->andWhere($tableName.'.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
+        }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
@@ -75,5 +86,10 @@ class Fees extends BaseFees
     public static function findByGuid($guid, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
+    }
+    
+    public static function findByKeys($params = [])
+    {
+        return self::findByParams($params);
     }
 }

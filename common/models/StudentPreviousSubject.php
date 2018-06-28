@@ -46,6 +46,9 @@ class StudentPreviousSubject extends BaseStudentPreviousSubject
         if (isset($params['subjectCode'])) {
             $modelAQ->andWhere($tableName . '.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
         }
+        if (isset($params['isToc'])) {
+            $modelAQ->andWhere($tableName . '.is_transfer_of_credit =:isToc', [':isToc' => $params['isToc']]);
+        }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
@@ -53,6 +56,15 @@ class StudentPreviousSubject extends BaseStudentPreviousSubject
     public static function findByStudentId($studentId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
+    }
+    public static function findByKeys($studentId, $params = [])
+    {
+        $data =  self::findByStudentId($studentId, $params);
+        $list = [];
+        foreach ($data as $key => $value) {
+            $list[$value['subject_code']] = $value['subject_name'];
+        }
+        return $list;
     }
 
 }
