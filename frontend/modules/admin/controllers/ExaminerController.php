@@ -104,21 +104,35 @@ class ExaminerController extends AdminController
 
     public function actionUploadSecondaryExam()
     {
-
+        $courseCode = 1;
         $model = new \frontend\modules\admin\models\UploadForm;
         if (Yii::$app->request->isPost) {
-            $model->course_code = 1;
+            $model->course_code = $secondayCourseCode;
             if ($model->load(Yii::$app->request->post()) && $model->save()) {
                 $this->setSuccessMessage('Secondary Examination Paper uploaded successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['examiner/summary']));
             }
         }
+        
+        //Uploaded subject files
+        $queryParams = [
+            'date' => date('Y-m-d'),
+            'resultCount' => ModelCache::RETURN_ALL
+        ];
+        $examinationPapers = [];
+        $examinationPaperModel = ExaminationPaper::findByCourseCode($courseCode, $queryParams);
+        if ($examinationPaperModel !== NULL) {
+            foreach ($examinationPaperModel as $paper) {
+                $examinationPapers[$paper['subject_code']] = $paper['filename'];
+            }
+        }
 
-        $subjects = \common\models\Subject::getSubjectDropdown(1);
+        $subjects = \common\models\Subject::getSubjectDropdown($courseCode);
         return $this->render('secondary-upload', [
                     'secondary' => TRUE,
                     'model' => $model,
-                    'subjects' => $subjects
+                    'subjects' => $subjects,
+                    'examinationPapers' => $examinationPapers
         ]);
     }
 
@@ -147,7 +161,7 @@ class ExaminerController extends AdminController
         if ($model == NULL) {
             throw new \components\exceptions\AppException("Invalid Request.");
         }
-
+        $this->logDownloadPapers($model['id']);
         $response = Yii::$app->getResponse();
         $response->setDownloadHeaders($model['filename'], 'application/pdf', false);
         $response->content = base64_decode($model['filecontent']);
@@ -166,6 +180,7 @@ class ExaminerController extends AdminController
 
         foreach ($examPaperIds as $id) {
             $model = $this->__ExamPaperModel(NULL, $id);
+            $this->logDownloadPapers($id);
             $zip->addFromString(basename($model->filename), $model->filecontent);
         }
 
@@ -233,6 +248,28 @@ class ExaminerController extends AdminController
             throw new \components\exceptions\AppException($ex->getMessage());
         }
         return $model;
+    }
+    
+    private function logDownloadPapers($examinationPaperId)
+    {
+        try {
+            $requestHeaders = Yii::$app->request->headers->toArray();
+            $user_ip = \components\Helper::GetUserIp();
+
+            $loggingParams = [
+                'examination_paper_id' => $examinationPaperId,
+                'user_id' => Yii::$app->user->id,
+                'ipaddress' => $user_ip,
+                'datetime' => date('Y-m-d H:i:s'),
+                'useragent' => $requestHeaders['user-agent'][0]
+            ];
+
+            (new \common\models\DownloadExaminationPaper)->saveDownloadLogs($loggingParams);
+        }
+        catch (\Exception $ex) {
+            return FALSE;
+        }
+        return TRUE;
     }
 
 }

@@ -75,9 +75,15 @@ class ExaminationPaper extends BaseExaminationPaper
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
+    
     public static function findBySubjectId($subjectId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['subjectCode' => $subjectId], $params));
+    }
+    
+    public static function findByCourseCode($courseCode, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['courseCode' => $courseCode], $params));
     }
     
 }

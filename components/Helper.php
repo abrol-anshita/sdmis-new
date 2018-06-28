@@ -42,6 +42,7 @@ class Helper
             throw $ex;
         }
     }
+
     /**
      * shorten string but not cut words
      * 
@@ -136,14 +137,13 @@ class Helper
         }
     }
 
-   
     public static function outputJsonResponse($returnArr = [])
     {
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
 
         return $returnArr;
     }
-    
+
     public static function convertModelErrorsToString($errors)
     {
         $errorStr = '';
@@ -156,7 +156,6 @@ class Helper
 
         return rtrim($errorStr, ", ");
     }
-
 
     public static function extractZip($zip_file, $dir_extract)
     {
@@ -263,8 +262,6 @@ class Helper
         # 02:22:05
     }
 
-    
-   
     public static function cleanGuid($guid, $validation = FALSE)
     {
         if ($guid === NULL)
@@ -301,10 +298,10 @@ class Helper
     public static function htmlEncode($content)
     {
         $txt = \yii\helpers\Html::encode($content);
-        
+
         return $txt;
     }
-    
+
     public static function getMonths($startMonth, $endMonth, $isSeprateMonthYear = TRUE)
     {
         $start = (new \DateTime($startMonth))->modify('first day of this month');
@@ -315,7 +312,7 @@ class Helper
         $list = [];
         foreach ($period as $dt) {
             if (!$isSeprateMonthYear) {
-                $list[] = $dt->format("Y") . '-' .$dt->format("m"); 
+                $list[] = $dt->format("Y") . '-' . $dt->format("m");
             }
             else {
                 $list[] = [
@@ -327,7 +324,7 @@ class Helper
         return $list;
     }
 
-     public static function httpGet($url)
+    public static function httpGet($url)
     {
         $headers = array();
 
@@ -344,6 +341,31 @@ class Helper
         curl_close($curl);
 
         return $response;
+    }
+
+    public static function GetUserIp()
+    {
+        //Just get the headers if we can or else use the SERVER global
+        if (function_exists('apache_request_headers')) {
+            $headers = apache_request_headers();
+        }
+        else {
+            $headers = $_SERVER;
+        }
+
+        //Get the forwarded IP if it exists
+        if (array_key_exists('X-Forwarded-For', $headers) && filter_var($headers['X-Forwarded-For'], FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
+            $the_ip = $headers['X-Forwarded-For'];
+        }
+        elseif (array_key_exists('HTTP_X_FORWARDED_FOR', $headers) && filter_var($headers['HTTP_X_FORWARDED_FOR'], FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)
+        ) {
+            $the_ip = $headers['HTTP_X_FORWARDED_FOR'];
+        }
+        else {
+            $the_ip = filter_var($_SERVER['REMOTE_ADDR'], FILTER_VALIDATE_IP, FILTER_FLAG_IPV4);
+        }
+
+        return $the_ip;
     }
 
 }

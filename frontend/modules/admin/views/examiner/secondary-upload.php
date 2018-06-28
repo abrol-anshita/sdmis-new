@@ -29,6 +29,11 @@ $this->title = 'Examiner - Upload Paper';
                                 <div class="row">
                                     <?php foreach ($subjects as $subjectId => $name): ?>
                                         <div class="col-md-6 col-sm-12">
+                                            <?php
+                                            if (\yii\helpers\ArrayHelper::keyExists($subjectId, $examinationPapers)) {
+                                                echo $examinationPapers[$subjectId];
+                                            }
+                                            ?>
                                             <?= $form->field($model, "file[$subjectId]")->fileInput()->label(ucfirst($name)) ?>
                                         </div>
                                     <?php endforeach; ?>
