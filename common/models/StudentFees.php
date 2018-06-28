@@ -120,9 +120,9 @@ class StudentFees extends BaseStudentFees {
                     $list[$value['fee_type_id']]['tocFees'] = ($value['amount'] * $previousTocSubjectsCount);
                 }
             }
-            print"<pre>";
-            print_r($feeDetail);
-            die;
+//            print"<pre>";
+//            print_r($feeDetail);
+//            die;
         } elseif (Yii::$app->student->identity->stream_code == 4 && Yii::$app->student->identity->course_code == 2) {
             
         }
