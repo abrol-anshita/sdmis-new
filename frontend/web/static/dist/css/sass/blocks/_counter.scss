@@ -5,13 +5,17 @@
         @include flexbox(); 
         flex-wrap:wrap; 
         @include padding(18);
+        
+        @media #{$media-ipadSmall} {
+            @include padding(0);
+        }
         &--tile {
-            flex: 0 0 calc(#{$viewportSize} / 3 - 36px);  
-            background-size: contain !important;
+            flex: 0 0 calc(#{$viewportSize} / 3 - 36px); 
+            @include background-size(contain !important);
             background-position: bottom center !important;
             @include box-shadow (0px 0px 47px -8px rgba(0,0,0,0.10));
             @include padding(15);
-            margin: 18px;
+            @include margin(18);
             position: relative;
             @include flexbox();
             @include flex-direction(column,vertical);
@@ -22,7 +26,12 @@
                 flex: 0 0 calc(#{$viewportSize} / 2 - 36px);
             }
             @media #{$media-ipadSmall} {
-                flex: 0 0 calc(#{$viewportSize} - 20px);
+                flex: 0 0 calc(#{$viewportSize} - 36px);
+                @include margin(18 18 0 18);
+                
+                &:last-child {
+                    @include margin-bottom(18);
+                }
             }
             &:after {
                 content:'';

@@ -1,0 +1,27 @@
+/* inner pages section
+================================ */
+.inner__wrapper {
+    @include padding(36);
+
+    @media #{$media-ipadPortrait} {
+        @include padding(18);
+    }
+    
+    &__head {
+        @include flexbox();
+        @extend .font-exBold;
+        @include font-size(28);
+        color: $darkBlue2;
+        @include margin-bottom(30);
+        
+        a {
+            margin-left: auto;
+            @include font-size(16);
+            color: $white;
+            background: $blue none repeat scroll 0 0;
+            @include padding(10 20);
+            @include border-radius(5); 
+            display: block;
+        }
+    }
+} 

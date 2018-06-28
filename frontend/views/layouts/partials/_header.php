@@ -48,3 +48,12 @@ use yii\helpers\Url;
         </div>
     </div>
 </div>
+
+
+<!-- Begin Responsive Profile -->
+<div class="responsive-standalone responsive-standalone-main">
+    <a href="javascript:;" class="responsive-standalone-close"><span class="close-text">Close</span><span class="fa fa-close" aria-hidden="true"></span></a>
+    <div class="standalone-menu"></div>
+</div>
+<div class="responsive-standalone-overlay"></div>
+<!-- //End Responsive Profile -->

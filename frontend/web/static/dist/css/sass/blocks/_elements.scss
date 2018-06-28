@@ -1,0 +1,158 @@
+/* Elements section
+================================ */
+/* Begin List card view */ 
+.list__view {
+    
+    &__card {
+        @include font-size(22);
+        @extend .font-semiBold;
+        @include padding(22); 
+        background: $white none repeat scroll 0 0;
+        @include box-shadow (0px 0px 47px -8px rgba(0,0,0,0.10));
+        @include margin(15 0);
+        @include flexbox(); 
+
+        @media #{$media-ipadSmall} {
+           @include flex-direction(column,vertical);
+           @include margin-bottom(15);
+        }
+        
+        span {
+            display: block; 
+            @include font-size(14);
+            @extend .font-semiBold; 
+            color: $blk50;
+            @include margin-top(5);
+            &:first-child {
+                @include margin-top(15); 
+            }
+        } 
+        &--content {
+            &--extended {
+                h3 {
+                    @include font-size(20);
+                    @extend .font-exBold;
+                    @include margin(16 0 8 0);
+                    color: $zblack;
+                }
+                p {
+                    color: $blk50;
+                    @include font-size(16);
+                    @extend .font-regular;
+                    line-height: 1.5 !important;
+                    letter-spacing: 0;
+                }
+                figure {
+                    @include box-shadow (0px 0px 47px -8px rgba(0,0,0,0.10));
+                    overflow: hidden;
+                    @include padding(8);
+                }
+            }
+        }
+        &--action {
+            margin-left: auto;
+        }
+    }
+}
+/* End list card view */  
+
+/* Begin Document View */
+.document__wrapper {
+    &__main {
+        @include flexbox(); 
+        flex-wrap:wrap;  
+        @include margin(-15 -18 0 -18); 
+        
+        @media #{$media-ipadSmall} {
+            @include padding(0);
+        }
+        &--tile {
+            flex: 0 0 calc(#{$viewportSize} / 2 - 36px);  
+            @include box-shadow (0px 0px 47px -8px rgba(0,0,0,0.10));
+            @include padding(15);
+            @include margin(18); 
+            @include border-radius(2px); 
+            min-height: 130px;
+            border: 2px solid $grey;
+            @include flexbox();
+            @include justify-content(space-between);
+            
+            @media #{$media-desktop} {
+                flex: 0 0 calc(#{$viewportSize} / 2 - 36px);
+            }
+            @media #{$media-ipadSmall} {
+                flex: 0 0 calc(#{$viewportSize} - 36px);
+                @include margin(18 18 0 18);
+                
+                &:last-child {
+                    @include margin-bottom(18);
+                }
+            } 
+            &--data { 
+                @include flexbox();
+                @include flex-direction(column,vertical);
+                
+                &--head {
+                   @include font-size(16);
+                   @extend .font-exBold;
+                   @include margin-bottom(6);
+                } 
+                &--main {
+                    @include justify-content(center); 
+                    @include flexbox();
+                    @include flex-direction(column,vertical);
+                    height: 100%;
+                    span { 
+                        display: block;
+                        @include font-size(16); 
+                        color: $blk50;
+                        @include margin-bottom(18);
+                    }
+                }
+            }
+            &--doc {
+                figure {
+                    img {
+                        min-height: 220px;
+                        min-width: 220px;
+                        display: block;
+                        object-fit: cover;
+                        width: 220px;
+                        height: 220px;
+                    }
+                }
+            }
+        }
+        .approved--doc {
+            border: 2px solid #219611;
+            
+            .document__wrapper__main--tile--data--main {
+                @include justify-content(center);
+                @include align-items(center);
+                @include flexbox();
+                min-width: 252px;
+                height: 100%;
+                color: #219611;
+                @include font-size(20);
+                @extend .font-semiBold;
+            }
+            .document__wrapper__main--tile--data--main span {
+                display: block; 
+                @include font-size(28);
+                @include margin-right(6);
+                color: #219611;
+            }
+        }
+        .rejected--doc {
+            border: 2px solid #f50c0d;
+            .rejected {
+                color: #f50c0d;
+                @include font-size(28); 
+            }
+        }
+        .pending--doc {
+            border: 2px solid #e6ae03;
+        }
+    }
+}
+/* End Document View */

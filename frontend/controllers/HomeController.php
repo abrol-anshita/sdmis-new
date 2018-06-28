@@ -36,4 +36,37 @@ class HomeController extends AppController
     {
         return $this->render('admission');
     }
+    public function actionExamResults()
+    {
+        return $this->render('exam-results');
+    }
+    public function actionEServices()
+    {
+        return $this->render('e-services');
+    }
+    public function actionNotification()
+    {
+        return $this->render('notification');
+    }
+    public function actionNotificationDetail()
+    {
+        return $this->render('notification-detail');
+    }
+    public function actionNewsList()
+    {
+        return $this->render('news-list');
+    }
+    public function actionNewsDetail()
+    {
+        return $this->render('news-detail');
+    }
+    public function actionStudyMetrialDownload()
+    {
+        return $this->render('study-metrial-download');
+    }
+    public function actionMyDocument()
+    {
+        return $this->render('my-document'); 
+    }
 }
+

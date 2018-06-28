@@ -10,6 +10,7 @@
 <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath']?>/dist/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
 <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath']?>/dist/plugins/chosen-bootstrap/js/chosen.jquery.min.js"></script>
 <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath']?>/dist/plugins/multi-select/js/multi-select.js"></script>
+<script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath']?>/dist/plugins/newsbox/js/jquery.bootstrap.newsbox.min.js"></script>
 
 <!-- End Core Plugins -->
 
