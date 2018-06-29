@@ -44,7 +44,7 @@ $form = ActiveForm::begin([
     </div>
     <div class="col-md-6 col-sm-12 col-xs-12">
         <?=
-        $form->field($model, 'exam_center_code')->textInput([
+        $form->field($model, 'code')->textInput([
             'autofocus' => false,
             'class' => 'c9n-ippt',
             'placeholder' => 'Name'

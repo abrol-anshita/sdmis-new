@@ -13,6 +13,7 @@ use yii\helpers\ArrayHelper;
  */
 class User extends \yii\web\User
 {
+
     private $_userModules;
 
     public function hasModulePermission($module)
@@ -36,11 +37,17 @@ class User extends \yii\web\User
 
     public function hasAdminUser()
     {
+        if ($this->hasSuperAdminUser()) {
+            return TRUE;
+        }
         return ($this->getIdentity()->role_id === Role::ROLE_ADMIN) ? TRUE : FALSE;
     }
 
     public function hasExamCenterUser()
     {
+        if ($this->hasSuperAdminUser()) {
+            return TRUE;
+        }
         return ($this->getIdentity()->role_id == Role::ROLE_EXAMCENTER) ? TRUE : FALSE;
     }
 
@@ -51,26 +58,41 @@ class User extends \yii\web\User
 
     public function hasExaminerUser()
     {
+        if ($this->hasSuperAdminUser()) {
+            return TRUE;
+        }
         return ($this->getIdentity()->role_id == Role::ROLE_EXAMINER) ? TRUE : FALSE;
     }
 
     public function hasRegionalCenterUser()
     {
+        if ($this->hasSuperAdminUser()) {
+            return TRUE;
+        }
         return ($this->getIdentity()->role_id == Role::ROLE_REGIONALCENTER) ? TRUE : FALSE;
     }
 
     public function hasMPDDUser()
     {
+        if ($this->hasSuperAdminUser()) {
+            return TRUE;
+        }
         return ($this->getIdentity()->role_id == Role::ROLE_MPDD) ? TRUE : FALSE;
     }
 
     public function hasAccountantUser()
     {
+        if ($this->hasSuperAdminUser()) {
+            return TRUE;
+        }
         return ($this->getIdentity()->role_id == Role::ROLE_ACCOUNTNAT) ? TRUE : FALSE;
     }
 
     public function hasOnDemandUser()
     {
+        if ($this->hasSuperAdminUser()) {
+            return TRUE;
+        }
         return ($this->getIdentity()->role_id == Role::ROLE_ONDEMAND) ? TRUE : FALSE;
     }
 

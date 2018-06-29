@@ -19,7 +19,7 @@ class ExamCenterSearch extends \common\models\ExamCenter
     public function rules()
     {
         return [
-            [['regional_code', 'exam_center_code'], 'integer'],
+            [['regional_code', 'code'], 'integer'],
             [['name'], 'safe'],
         ];
     }
@@ -53,7 +53,7 @@ class ExamCenterSearch extends \common\models\ExamCenter
 
         $query->andFilterWhere([
             'regional_code' => $this->regional_code,
-            'exam_center_code' => $this->exam_center_code
+            'code' => $this->code
         ]);
         $query->andFilterWhere(['like', 'exam_center.name', $this->name]);
         $query->orderBy(['exam_center.created_on' => SORT_DESC]);

@@ -6,7 +6,6 @@ use Yii;
 use common\models\ExamCenter;
 use common\models\search\ExamCenterSearch;
 use common\models\caching\ModelCache;
-use common\models\Permission;
 use frontend\modules\admin\models\ExamCenterForm;
 
 /**
