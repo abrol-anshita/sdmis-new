@@ -12,6 +12,7 @@ use common\models\base\ExamCenter as BaseExamCenter;
  */
 class ExamCenter extends BaseExamCenter
 {
+    const ATTENDANCE_DOWNLOAD_TIME = '10:00';
 
     /**
      * @inheritdoc
@@ -42,6 +43,10 @@ class ExamCenter extends BaseExamCenter
             $modelAQ->select($tableName . '.*');
         }
 
+        if (isset($params['joinUserConnection'])) {
+            $modelAQ->innerJoin('user_connection', 'exam_center.code = user_connection.exam_center_code');
+        }
+
         if (isset($params['code'])) {
             $modelAQ->andWhere($tableName . '.code =:code', [':code' => $params['code']]);
         }
@@ -59,7 +64,7 @@ class ExamCenter extends BaseExamCenter
         }
 
         if (isset($params['userId'])) {
-            $modelAQ->andWhere($tableName . '.user_id =:userId', [':userId' => $params['userId']]);
+            $modelAQ->andWhere('user_connection.user_id =:userId', [':userId' => $params['userId']]);
         }
         if (isset($params['districtCode'])) {
             $modelAQ->andWhere($tableName . '.district_code =:districtCode', [':districtCode' => $params['districtCode']]);

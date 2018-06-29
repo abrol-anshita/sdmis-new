@@ -44,6 +44,11 @@ class AdminSidebarWidget extends Widget
                 'url' => '/admin/exam-center/summary',
                 'name' => 'Summary'
             ],
+            'attendance' => [
+                'icon' => 'fa fa-file',
+                'url' => '/admin/exam-center/attendance',
+                'name' => 'Attendance'
+            ],
         ];
     }
 

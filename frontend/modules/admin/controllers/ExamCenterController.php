@@ -122,6 +122,78 @@ class ExamCenterController extends AdminController
         }
     }
 
+    public function actionAttendance()
+    {   
+        $this->layout = false;
+        if (!Yii::$app->user->hasExamCenterUser()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $params = [];
+        $params['joinUserConnection'] = true;
+        $params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+        $examCenterModel = \common\models\ExamCenter::findByUserId(Yii::$app->user->id, $params);
+
+        if ($examCenterModel === NULL) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+
+        $params = [];
+        $params['examCenterCode'] = $examCenterModel->code;
+        $params['date'] = date('Y-m-d');
+        $examCenterCalendar = \common\models\ExamCenterCalendar::findByExamCenterId(Yii::$app->user->id, $params);
+
+        if ($examCenterCalendar === NULL) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'There is no exam for you today!'));
+        }
+
+        if(date('H:i') < ExamCenter::ATTENDANCE_DOWNLOAD_TIME) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'The time is for download '.ExamCenter::ATTENDANCE_DOWNLOAD_TIME));
+        }
+
+        $examCenterName = $this->__generateExamCenterName($examCenterModel);
+        return $this->render('attendance', [
+            'examCenterModel' => $examCenterModel,
+            'examCenterName' => $examCenterName
+        ]);
+    }
+
+    public function actionAttendanceGetData($page = NULL)
+    {
+        echo $page;die;
+        
+        $params['exam_center_code'] = $examCenterModel['ExamCenter']['id'];
+        $params['confirm_date'] = date('Y-m-d');
+        //$params['is_paid'] = ACTIVE;
+        //$params['Registration.is_approved'] = ACTIVE;
+        //$params['AND']['not']['enrollment_no'] = '';
+
+        $examCenterCalendar = \common\models\ExamCenterCalendar::findByExamCenterId(Yii::$app->user->id, $params);
+
+
+        $success = 1;
+        if (\Yii::$app->request->isPost) {
+            if ($stateModel->load(\Yii::$app->request->post()) && $stateModel->validate() && $stateModel->save()) {
+                return \components\Helper::outputJsonResponse(['success' => 1]);
+            }
+            $errors = $stateModel->errors;
+            return \components\Helper::outputJsonResponse(['success' => 0, 'errors' => $errors]);
+        }
+        $htmlTemplate = $this->renderAjax('partials/_state-form.php', [ 'model' => $stateModel, 'districtList' => $districtList]);
+        return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);        
+    }
+
+    private function __generateExamCenterName($model) {
+
+        $address1 = (!empty($model->address1)) ? ($model->address1 . ', ') : '';
+        $address2 = (!empty($model->address2)) ? ($model->address2 . ', ') : '';
+        $address3 = (!empty($model->address3)) ? ($model->address3 . ', ') : '';
+        $district = (isset($model->district->name)) ? $model->district->name . ', ' : '';
+        $state = (isset($model->state->name)) ? $model->state->name . ', ' : '';
+        $pincode = (isset($model->pincode)) ? ' - '. ($model->pincode) : '';
+        return $model->name. '&nbsp;&nbsp;&nbsp;'.$address1.$address2.$address3.$district.$state.$pincode;
+    }
+
     private function __validateExamCenterModel($params = [], $isObject = FALSE)
     {
         $model = NULL;

@@ -9,7 +9,6 @@ use Yii;
  *
  * @property int $code
  * @property string $guid
- * @property int $user_id
  * @property int $regional_code
  * @property string $name
  * @property string $address
@@ -48,7 +47,7 @@ class ExamCenter extends \yii\db\ActiveRecord
     {
         return [
             [['code'], 'required'],
-            [['code', 'user_id', 'regional_code', 'country_code', 'state_code', 'district_code', 'pincode', 'seats_available', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
+            [['code', 'regional_code', 'country_code', 'state_code', 'district_code', 'pincode', 'seats_available', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
             [['address', 'address1', 'address2'], 'string'],
             [['guid'], 'string', 'max' => 36],
             [['name'], 'string', 'max' => 255],
@@ -64,7 +63,6 @@ class ExamCenter extends \yii\db\ActiveRecord
         return [
             'code' => Yii::t('app', 'Code'),
             'guid' => Yii::t('app', 'Guid'),
-            'user_id' => Yii::t('app', 'User ID'),
             'regional_code' => Yii::t('app', 'Regional Code'),
             'name' => Yii::t('app', 'Name'),
             'address' => Yii::t('app', 'Address'),
