@@ -260,6 +260,16 @@ class RegistrationController extends AppController {
         $studentDocuments = \common\models\StudentDocument::getDocuments(Yii::$app->student->identity->id);
         $fees = \common\models\StudentFees::calculateStudentFees();
         $studentFees = \common\models\StudentFees::getStudentFees();
+        if (Yii::$app->request->isPost) {
+            $postParams = Yii::$app->request->post();
+            if(empty($postParams['paymentMethod'])){
+                throw new \components\exceptions\AppException('Please select a payment method !!');
+            }
+            if($postParams['paymentMethod'] == 2){
+                return $this->redirect(['payment/icici-payment']);
+            }
+            
+        }
         return $this->render('_review', [
                     'subjects' => $subjects,
                     'studentStudyCentes' => $studentStudyCentes,

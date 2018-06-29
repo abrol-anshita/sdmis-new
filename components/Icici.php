@@ -24,7 +24,7 @@ class Icici extends \yii\base\Component
     public $paymentMode;
     public $defaultStatus;
     public $verifyUrl = 'https://eazypay.icicibank.com/EazyPGVerify';
-    public $response;
+    public $response = 'http://admin.nios.co.in/payment/icici-response';
 
     public function __construct($config = [])
     {
@@ -36,7 +36,7 @@ class Icici extends \yii\base\Component
         $this->environment = \Yii::$app->params['icici.enabled.payment.gateway'];
         $this->merchantKey = $config['merchantKey'];
         $this->submerchantKey = $config['submerchantKey'];
-        $this->aesKey = $config['aesKey'];
+        $this->aesKey = $config[\Yii::$app->params['icici.enabled.payment.gateway']]['aesKey'];
         $this->url = $config['url'];
         $this->paymentMode = $config['paymentMode'];
         $this->defaultStatus = $config['defaultStatus'];
@@ -64,8 +64,9 @@ class Icici extends \yii\base\Component
     
     public function getPaymentUrl($params = [])
     {
+        $query = '';
         foreach ($params as $key => $val) {
-            $query .= $key . "=" . $value . "&";
+            $query .= $key . "=" . $val . "&";
         }
         $this->url = rtrim($query, "&");
     }

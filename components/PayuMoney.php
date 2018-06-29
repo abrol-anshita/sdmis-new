@@ -30,10 +30,10 @@ class PayuMoney extends \yii\base\Component
 
     public function initParams($config)
     {
-        $this->environment = \Yii::$app->params['enabled.payment.gateway'];
-        $this->merchantKey = $config['merchantKey'];
-        $this->merchantSalt = $config['merchantSalt'];
-        $this->api = ($this->environment == 'live') ? "https://secure.payu.in" : 'https://test.payu.in';
+        $this->environment = \Yii::$app->params['payu.enabled.payment.gateway'];
+        $this->merchantKey = $config[\Yii::$app->params['payu.enabled.payment.gateway']]['merchantKey'];
+        $this->merchantSalt = $config[\Yii::$app->params['payu.enabled.payment.gateway']]['merchantSalt'];
+        $this->api = $config[\Yii::$app->params['payu.enabled.payment.gateway']]['url'];
     }
 
     public function hashSalt($params = [])

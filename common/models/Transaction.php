@@ -13,10 +13,8 @@ use common\models\base\Transaction as BaseTransaction;
 class Transaction extends BaseTransaction
 {
 
-    const TYPE_PAYU = 'payu';
-
-    private $payuPrefix = 'PU-';
-
+    const TYPE_PAYU = 'PAYU';
+    const TYPE_ICICI = 'ICICI';
     const TYPE_STATUS_PAID = 'PAID';
     const TYPE_STATUS_FAILED = 'FAILED';
     const TYPE_STATUS_PENDING = 'PENDING';
@@ -30,6 +28,7 @@ class Transaction extends BaseTransaction
     const RECORD_IS_PROCESSED_FAILED = -1;
 
     public $error;
+    private $payuPrefix = 'PU-';
 
     /**
      * @inheritdoc

@@ -345,15 +345,15 @@ $form = ActiveForm::begin([
                         <ul class="is__review-section__list">
                             <li class="third">
                                 <span class="is__review-section__list--field">Registration Fees</span>
-                                <span class="is__review-section__list--detail"><?= $studentFees['registrationFees'].'.00'?></span>
+                                <span class="is__review-section__list--detail"><?= $studentFees['registrationFees'] . '.00' ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Online Application Fees</span>
-                                <span class="is__review-section__list--detail"><?= $studentFees['applicationFees']?></span>
+                                <span class="is__review-section__list--detail"><?= $studentFees['applicationFees'] ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Total Fees</span>
-                                <span class="is__review-section__list--detail"><?= $studentFees['totalFees']?></span>
+                                <span class="is__review-section__list--detail"><?= $studentFees['totalFees'] ?></span>
                             </li> 
                         </ul>
 
@@ -366,7 +366,7 @@ $form = ActiveForm::begin([
                                     <li>
                                         <a href="javascript:;">
                                             <figure>
-                                                <img src="<?= $value['cdn_path']?>" alt="image" />
+                                                <img src="<?= $value['cdn_path'] ?>" alt="image" />
                                                 <figcaption><?= \common\models\StudentDocument::getTypeName($value['type']); ?></figcaption>
                                             </figure>
                                         </a>
@@ -382,7 +382,7 @@ $form = ActiveForm::begin([
                             <li class="is__form is__form__check-inc">
                                 <div class="radio pull-left">
                                     <label>
-                                        <input name="exampleRadios" id="exampleRadios1" value="option1" type="radio" checked>
+                                        <input name="paymentMethod" id="exampleRadios1" value="1" type="radio" checked>
                                         <span for="exampleRadios1">UBI</span>
                                     </label>
                                 </div>
@@ -390,7 +390,7 @@ $form = ActiveForm::begin([
                             <li class="is__form is__form__check-inc">
                                 <div class="radio pull-left">
                                     <label>
-                                        <input name="exampleRadios" id="exampleRadios2" value="option2" type="radio">
+                                        <input name="paymentMethod" id="exampleRadios2" value="2" type="radio">
                                         <span for="exampleRadios2">ICICI</span>
                                     </label>
                                 </div>
@@ -398,7 +398,7 @@ $form = ActiveForm::begin([
                             <li class="is__form is__form__check-inc">
                                 <div class="radio pull-left">
                                     <label>
-                                        <input name="exampleRadios" id="exampleRadios2" value="option2" type="radio">
+                                        <input name="paymentMethod" id="exampleRadios2" value="3" type="radio">
                                         <span for="exampleRadios2">IDBI</span>
                                     </label>
                                 </div>
@@ -406,12 +406,13 @@ $form = ActiveForm::begin([
                             <li class="is__form is__form__check-inc">
                                 <div class="radio pull-left">
                                     <label>
-                                        <input name="exampleRadios" id="exampleRadios2" value="option2" type="radio">
+                                        <input name="paymentMethod" id="exampleRadios2" value="4" type="radio">
                                         <span for="exampleRadios2">CSC Wallet</span>
                                     </label>
                                 </div>
                             </li>
                         </ul>
+                        <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
                     </div>
                 </div>
             </div>

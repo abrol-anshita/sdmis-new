@@ -9,14 +9,12 @@ use Yii;
  *
  * @author Ravi
  */
-class PaymentController extends HomeController
-{
+class PaymentController extends HomeController {
 
     private $payuObj;
     private $iciciObj;
 
-    public function beforeAction($action)
-    {
+    public function beforeAction($action) {
         $this->enableCsrfValidation = FALSE;
 
         $this->_setPayuConfig();
@@ -31,8 +29,7 @@ class PaymentController extends HomeController
      * @return type
      * @throws \components\exceptions\AppException
      */
-    public function actionPayuProcess()
-    {
+    public function actionPayuProcess() {
         if (!Yii::$app->request->isPost) {
             new \components\exceptions\AppException('Invalid Request.');
         }
@@ -107,8 +104,7 @@ class PaymentController extends HomeController
      * @return type
      * @throws \components\exceptions\AppException
      */
-    public function actionPayuSuccess()
-    {
+    public function actionPayuSuccess() {
         if (!Yii::$app->request->isPost) {
             new \components\exceptions\AppException('Invalid Request.');
         }
@@ -146,8 +142,7 @@ class PaymentController extends HomeController
             $transaction->commit();
             Yii::$app->session->setFlash($message['type'], $message['message']);
             $session->remove($payuSessionKey);
-        }
-        catch (Exception $ex) {
+        } catch (Exception $ex) {
             $transaction->rollBack();
             $session->remove($payuSessionKey);
             throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
@@ -161,8 +156,7 @@ class PaymentController extends HomeController
      * @return type
      * @throws \components\exceptions\AppException
      */
-    public function actionPayuFailed()
-    {
+    public function actionPayuFailed() {
         if (!Yii::$app->request->isPost) {
             new \components\exceptions\AppException('Invalid Request.');
         }
@@ -192,8 +186,7 @@ class PaymentController extends HomeController
             $transaction->commit();
             Yii::$app->session->setFlash($message['type'], $message['message']);
             $session->remove($payuSessionKey);
-        }
-        catch (Exception $ex) {
+        } catch (Exception $ex) {
             $transaction->rollBack();
             $session->remove($payuSessionKey);
             throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
@@ -207,51 +200,39 @@ class PaymentController extends HomeController
      * @return type
      * @throws \components\exceptions\AppException
      */
-    public function iciciPayment()
-    {
-        if (!Yii::$app->request->isPost) {
-            new \components\exceptions\AppException('Invalid Request.');
-        }
-
-        $postParams = \Yii::$app->request->post();
-        $guid = isset($postParams['guid']) ? $postParams['guid'] : '';
-        if (empty($guid)) {
-            throw new \components\exceptions\AppException("Oops! guid argument(s) missing");
-        }
-        // check unqid id registration
-        $params = [
-            'guid' => $guid,
-        ];
-        $model = ''; // find registration model based on guid 
-        if ($model === NULL) {
-            throw new \components\exceptions\AppException("Oops! Look like Registration data doesn't exist or deleted.");
+    public function actionIciciPayment() {
+//        print"<pre>";print_r($this->iciciObj);die;
+        if (Yii::$app->student->isGuest) {
+            throw new \components\exceptions\AppException("Oops! you are not allowed to perform this action");
         }
         $transactionModel = new \common\models\Transaction;
         $orderId = $transactionModel->createTransactionId('IC');
 
+        $studentFees = \common\models\StudentFees::findByStudentId(Yii::$app->student->identity->id, [
+                    'module' => \common\models\StudentFees::ADMISSION,
+        ]);
+        if (empty($studentFees['total_fee'])) {
+            throw new \components\exceptions\AppException("Oops! No fees found", 404);
+        }
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-            $amount = '';
-            $userId = \Yii::$app->user->id;
-            $mobile = '';
+            $amount = $studentFees['total_fee'];
+            $userId = \Yii::$app->student->identity->id;
+            $mobile = \Yii::$app->student->identity->mobile_no;;
             $mandatory_fields = $orderId . "|" . $this->iciciObj->submerchantKey . "|" . $amount;
 
-            $course = '';
+            $course = \Yii::$app->student->identity->course_code;
             $optional_fields = "|20|20|20|20|20|20";
 
             // Start Encrypted Form 
-            $enc_ref_no = $this->aes128Encrypt($orderId, ICICI_AESKEY);
-            $enc_amount = $this->aes128Encrypt($amount, ICICI_AESKEY);
-            $enc_submerchant_id = $this->aes128Encrypt(ICICI_SUB_MERCHANT_KEY, ICICI_AESKEY);
-            $enc_return_url = $this->aes128Encrypt(ICICI_RETURN_URL, ICICI_AESKEY);
-            $enc_paymode = $this->aes128Encrypt(ICICI_PAYMENT_MODE, ICICI_AESKEY);
-            $enc_mandacory_fields = $this->aes128Encrypt($mandatory, ICICI_AESKEY);
-            $enc_optional_fields = $this->aes128Encrypt($optional_fields, ICICI_AESKEY);
+            $enc_ref_no = $this->iciciObj->aes128Encrypt($orderId, $this->iciciObj->aesKey);
+            $enc_amount = $this->iciciObj->aes128Encrypt($amount, $this->iciciObj->aesKey);
+            $enc_submerchant_id = $this->iciciObj->aes128Encrypt($this->iciciObj->submerchantKey, $this->iciciObj->aesKey);
+            $enc_return_url = $this->iciciObj->aes128Encrypt($this->iciciObj->response, $this->iciciObj->aesKey);
+            $enc_paymode = $this->iciciObj->aes128Encrypt($this->iciciObj->paymentMode, $this->iciciObj->aesKey);
+            $enc_mandacory_fields = $this->iciciObj->aes128Encrypt($mandatory_fields, $this->iciciObj->aesKey);
+            $enc_optional_fields = $this->iciciObj->aes128Encrypt($optional_fields, $this->iciciObj->aesKey);
 
-            $transactionData['amount'] = $amount;
-            $transactionData['userId'] = $userId;
-            $transactionData['mobile'] = $mobile;
-            $transactionData['mandatoryFields'] = $mandatory_fields;
             $postParams['course'] = $course;
             $postParams['optionalFields'] = $optional_fields;
             $postParams['encRefNo'] = $enc_ref_no;
@@ -265,12 +246,12 @@ class PaymentController extends HomeController
             $transactionData = [
                 'transaction_id' => $orderId,
                 'type' => \common\models\Transaction::TYPE_ICICI,
-                'registration_id' => $model->id,
-                'module' => \common\models\Transaction::MODULE_REGISTRATION,
+                'student_fees_id' => $studentFees['id'],
                 'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
                 'amount' => $amount,
+                'student_id' => $userId,
             ];
-
+            
             $transactionId = $transactionModel->createTransaction($transactionData);
             if (!$transactionId) {
                 throw new \components\exceptions\AppException("Sorry, While processing payment has been raise error. Please try again.");
@@ -278,12 +259,12 @@ class PaymentController extends HomeController
             // save into transaction detail
             $transactionDetailModel = new \common\models\base\TransactionDetail();
             $transactionDetailModel->isNewRecord = TRUE;
-            $transactionDetailModel->transaction_id = '';
-            $transactionDetailModel->type = '';
+            $transactionDetailModel->transaction_id = $transactionId;
+            $transactionDetailModel->type = \common\models\StudentFees::ADMISSION;
             $transactionDetailModel->unit_amount = '';
             $transactionDetailModel->no_of_unit = '';
-            $transactionDetailModel->total_amount = '';
-            $transactionDetailModel->description = '';
+            $transactionDetailModel->total_amount = $amount;
+            $transactionDetailModel->description = 'Testing';
             $transactionDetailModel->save();
             // save into transaction log
             $transactionLogModel = new \common\models\base\TransactionLog;
@@ -294,20 +275,17 @@ class PaymentController extends HomeController
             $transactionLogModel->save();
 
             $transaction->commit();
-        }
-        catch (Exception $ex) {
+        } catch (Exception $ex) {
             $transaction->rollBack();
             //throw exception 
         }
-        \Yii::$app->icici->getPaymentUrl($params);
-        $url = \Yii::$app->icici->url;
-
+        $this->iciciObj->getPaymentUrl($postParams);
+        $url = $this->iciciObj->url;
         //'https://eazypay.icicibank.com/EazyPG?merchantid=166859&mandatory fields=' . $enrt_mandacory_fields1 . '&optional fields=' . $enrt_optional_fieldss . '&returnurl=' . $enrt_return_url . '&Reference No=' . $enrt_ref_nol . '&submerchantid=' . $enr1_sub_merchant_id . '&transaction amount=' . $enrt_amount1 . '&paymode=' . $enrt_paymode;
-        $this->redirect($url);
+        $this->redirect('https://eazypay.icicibank.com/EazyPG?'.$url);
     }
 
-    public function actionIciciResponse()
-    {
+    public function actionIciciResponse() {
         if (!\Yii::$app->request->isPost) {
             new \components\exceptions\AppException('Invalid Response From Icici.');
         }
@@ -348,8 +326,7 @@ class PaymentController extends HomeController
             $transaction->commit();
             Yii::$app->session->setFlash($message['type'], $message['message']);
             $session->remove($iciciSessionKey);
-        }
-        catch (Exception $ex) {
+        } catch (Exception $ex) {
             $transaction->rollBack();
             $session->remove($iciciSessionKey);
             throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
@@ -361,20 +338,18 @@ class PaymentController extends HomeController
     /**
      * Set payu configuration
      */
-    private function _setPayuConfig()
-    {
-        $mode = Yii::$app->params['enabled.payment.gateway'];
-        $payuParams = Yii::$app->params['payment.gateway']['payu'][$mode];
+    private function _setPayuConfig() {
+        $mode = Yii::$app->params['payu.enabled.payment.gateway'];
+        $payuParams = Yii::$app->params['payu'];
         $this->payuObj = new \components\PayuMoney($payuParams);
     }
 
     /**
      * Set icici configuration
      */
-    private function _setIciciConfig()
-    {
+    private function _setIciciConfig() {
         $mode = Yii::$app->params['icici.enabled.payment.gateway'];
-        $iciciParams = Yii::$app->params['payment.gateway']['icici'][$mode];
+        $iciciParams = Yii::$app->params['icici'];
         $this->iciciObj = new \components\Icici($iciciParams);
     }
 

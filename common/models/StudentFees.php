@@ -283,7 +283,7 @@ class StudentFees extends BaseStudentFees {
     public static function getStudentFees() 
     {
         $list = [];
-        $data = $model = self::findByStudentId(Yii::$app->student->identity->id, [
+        $data = self::findByStudentId(Yii::$app->student->identity->id, [
                     'module' => self::ADMISSION,
         ]);
         if (empty($data)) {

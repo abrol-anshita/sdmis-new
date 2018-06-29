@@ -9,7 +9,7 @@ use Yii;
  *
  * @property int $id
  * @property string $transaction_id
- * @property int $registration_id
+ * @property int $student_id
  * @property int $stream_code
  * @property string $type
  * @property string $module
@@ -42,8 +42,8 @@ class Transaction extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['registration_id', 'stream_code', 'is_processed', 'beanstalk_job_id', 'created_on', 'modified_on'], 'integer'],
-            [['type', 'module', 'response', 'requested_data', 'failed_msg'], 'string'],
+            [['student_id', 'is_processed', 'beanstalk_job_id', 'created_on', 'modified_on', 'student_fees_id'], 'integer'],
+            [['type', 'response', 'requested_data', 'failed_msg'], 'string'],
             [['amount'], 'number'],
             [['transaction_id'], 'string', 'max' => 100],
             [['status'], 'string', 'max' => 50],
@@ -58,10 +58,9 @@ class Transaction extends \yii\db\ActiveRecord
         return [
             'id' => Yii::t('app', 'ID'),
             'transaction_id' => Yii::t('app', 'Transaction ID'),
-            'registration_id' => Yii::t('app', 'Registration ID'),
+            'student_id' => Yii::t('app', 'Registration ID'),
             'stream_code' => Yii::t('app', 'Stream Code'),
             'type' => Yii::t('app', 'Type'),
-            'module' => Yii::t('app', 'Module'),
             'amount' => Yii::t('app', 'Amount'),
             'status' => Yii::t('app', 'Status'),
             'response' => Yii::t('app', 'Response'),
