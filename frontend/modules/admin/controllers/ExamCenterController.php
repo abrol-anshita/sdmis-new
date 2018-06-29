@@ -160,26 +160,36 @@ class ExamCenterController extends AdminController
 
     public function actionAttendanceGetData($page = NULL)
     {
-        echo $page;die;
+        $offset =  ($page == 0) ? $page : ($page * ExamCenter::ATTENDANCE_RECORD_LIMIT);
+
+        $params = [];
+        $params['joinUserConnection'] = true;
+        $params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+        $examCenterModel = \common\models\ExamCenter::findByUserId(Yii::$app->user->id, $params);
         
-        $params['exam_center_code'] = $examCenterModel['ExamCenter']['id'];
-        $params['confirm_date'] = date('Y-m-d');
-        //$params['is_paid'] = ACTIVE;
-        //$params['Registration.is_approved'] = ACTIVE;
-        //$params['AND']['not']['enrollment_no'] = '';
+        $queryParams = [];
+        $queryParams['resultCount'] = ModelCache::RETURN_ALL;
+        $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+        $queryParams['joinStudent'] = 'student';
+        $queryParams['joinSubject'] = 'subject';
+        $queryParams['joinCourse'] = 'course';
+        $queryParams['examCenterCode'] = $examCenterModel->code;
+        $queryParams['confirmDate'] = date('Y-m-d');
+        $queryParams['offset'] = $offset;
+        $queryParams['limit'] = ExamCenter::ATTENDANCE_RECORD_LIMIT;
+        $queryParams['orderBy'] = ['subject.code' => SORT_ASC, 'course.code' => SORT_ASC, 'student.id' => SORT_ASC];
+        //$queryParams['is_paid'] = ACTIVE;
+        //$queryParams['Registration.is_approved'] = ACTIVE;
+        //$queryParams['AND']['not']['enrollment_no'] = '';
 
-        $examCenterCalendar = \common\models\ExamCenterCalendar::findByExamCenterId(Yii::$app->user->id, $params);
+        $examOnDemandModel = \common\models\ExamOnDemand::findByExamCenterCode($examCenterModel->code, $queryParams);
 
+        if(empty($examOnDemandModel) || $examOnDemandModel === NULL) {
+            return \components\Helper::outputJsonResponse(['success' => 0]);
+        }
 
         $success = 1;
-        if (\Yii::$app->request->isPost) {
-            if ($stateModel->load(\Yii::$app->request->post()) && $stateModel->validate() && $stateModel->save()) {
-                return \components\Helper::outputJsonResponse(['success' => 1]);
-            }
-            $errors = $stateModel->errors;
-            return \components\Helper::outputJsonResponse(['success' => 0, 'errors' => $errors]);
-        }
-        $htmlTemplate = $this->renderAjax('partials/_state-form.php', [ 'model' => $stateModel, 'districtList' => $districtList]);
+        $htmlTemplate = $this->renderAjax('partials/_attendance_summary.php', [ 'examOnDemandModel' => $examOnDemandModel, 'offset' => $offset]);
         return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);        
     }
 

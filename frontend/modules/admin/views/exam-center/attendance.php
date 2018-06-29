@@ -104,7 +104,7 @@ margin:10mm 5mm;
 <script type="text/javascript">
 $(document).ready(function(){
 
-  //loading(0);
+  loading(0);
 
   function loading(count = 0) {
     $.ajax({
@@ -112,9 +112,10 @@ $(document).ready(function(){
         type: "GET",
         dataType: 'html',
         success: function (data) {
-          if(data != 0) {
-            $("table.data").append(data);
-            loading(count+1);
+          var obj = $.parseJSON(data);
+          if(obj.success == '1') {
+            $("table.data").append(obj.template);
+            loading(1);
           }
           else {
             $('.loading').html('');

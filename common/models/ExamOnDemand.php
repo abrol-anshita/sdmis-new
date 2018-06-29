@@ -51,6 +51,10 @@ class ExamOnDemand extends BaseExamOnDemand
                 $modelAQ->innerJoin('course', 'course.code = subject.course_code');
             }
         }
+
+        if (isset($params['joinStudent'])) {
+            $modelAQ->innerJoin('student', 'student.id = exam_on_demand.student_id');
+        }
         
         if (isset($params['inMonthYearDates'])) {
             $modelAQ->andWhere(['IN', new \yii\db\Expression('DATE_FORMAT(`confirm_date`,"%m-%Y")'), $params['inMonthYearDates']]);
@@ -74,9 +78,9 @@ class ExamOnDemand extends BaseExamOnDemand
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
     
-    public static function findByExamCenterId($examCenterId, $params =[])
+    public static function findByExamCenterCode($examCenterCode, $params =[])
     {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['examCenterId' => $examCenterId], $params));
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['examCenterCode' => $examCenterCode], $params));
     }
     
     public static function findByStudentId($studentId, $params =[])
