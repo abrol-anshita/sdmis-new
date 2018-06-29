@@ -85,4 +85,24 @@ class StudentSubject extends BaseStudentSubject
        
         return $list;
     }
+    
+    public function getStudentPracticalSubject($studentId)
+    {
+        $studentSubject =  self::find()
+                ->select('student_subject.*, subject.name')
+                ->leftJoin('subject', 'subject.code = student_subject.subject_code')
+                ->where('student_subject.student_id=:studentId', [':studentId' => $studentId])
+                ->andWhere('subject.is_practical=:isPractical', [':isPractical' => 1])
+                ->orderBy(['subject.name' => SORT_ASC])
+                ->asArray()
+                ->all();
+        $list = [];
+        if ($studentSubject !== NULL) {
+            foreach ($studentSubject as $value) {
+                $list[$value['subject_code']] = $value['name'].'-'.$value['subject_code'];
+            }
+        }
+       
+        return $list;
+    }
 }

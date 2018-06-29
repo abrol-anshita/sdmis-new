@@ -258,12 +258,14 @@ class RegistrationController extends AppController {
         $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters(Yii::$app->student->identity->id);
         $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters(Yii::$app->student->identity->id);
         $studentDocuments = \common\models\StudentDocument::getDocuments(Yii::$app->student->identity->id);
-        $fees = \common\models\StudentFees::calculateFees();
+        $fees = \common\models\StudentFees::calculateStudentFees();
+        $studentFees = \common\models\StudentFees::getStudentFees();
         return $this->render('_review', [
                     'subjects' => $subjects,
                     'studentStudyCentes' => $studentStudyCentes,
                     'studentExamCentes' => $studentExamCentes,
-                    'studentDocuments' => $studentDocuments
+                    'studentDocuments' => $studentDocuments,
+                    'studentFees' => $studentFees
         ]);
     }
 

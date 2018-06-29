@@ -19,6 +19,10 @@ use Yii;
  */
 class StudentFeeDetail extends \yii\db\ActiveRecord
 {
+    public static function primaryKey()
+    {
+        return ['student_fees_id', 'component_type'];
+    }
     /**
      * {@inheritdoc}
      */

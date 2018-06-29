@@ -14,7 +14,7 @@ use Yii;
  * @property string $total_fee
  * @property int $status
  * @property int $created_on
- * @property int $cteated_by
+ * @property int $created_by
  * @property int $modified_on
  * @property int $modified_by
  *
@@ -41,10 +41,10 @@ class StudentFees extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['student_id', 'stream_code', 'status', 'created_on', 'cteated_by', 'modified_on', 'modified_by'], 'integer'],
+            [['student_id', 'stream_code', 'status', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['module'], 'string'],
             [['total_fee'], 'number'],
-            [['cteated_by'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['cteated_by' => 'id']],
+            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['modified_by' => 'id']],
             [['stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Stream::className(), 'targetAttribute' => ['stream_code' => 'code']],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
@@ -64,7 +64,7 @@ class StudentFees extends \yii\db\ActiveRecord
             'total_fee' => 'Total Fee',
             'status' => 'Status',
             'created_on' => 'Created On',
-            'cteated_by' => 'Cteated By',
+            'created_by' => 'Cteated By',
             'modified_on' => 'Modified On',
             'modified_by' => 'Modified By',
         ];
@@ -83,7 +83,7 @@ class StudentFees extends \yii\db\ActiveRecord
      */
     public function getCteatedBy()
     {
-        return $this->hasOne(Student::className(), ['id' => 'cteated_by']);
+        return $this->hasOne(Student::className(), ['id' => 'created_by']);
     }
 
     /**

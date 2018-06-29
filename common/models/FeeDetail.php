@@ -74,21 +74,21 @@ class FeeDetail extends BaseFeeDetail
     public static function getFeeType()
     {
         return [ 
-            'gen_category_male_fee' => 'General category male fee', 
-            'gen_category_female_fee' => 'General category female fee', 
-            'exempted_category_fee' => 'Exempted category fee', 
-            'gen_category_male_fee_additional_subject' => 'General category male fee additional subject', 
-            'gen_category_female_fee_addtional_subject' => 'General category female fee addtional subject', 
-            'extemped_category_fee_additional_subject' => 'Extemped category fee additional subject', 
+            'gen_category_male_fee' => 'General category male fees', 
+            'gen_category_female_fee' => 'General category female fees', 
+            'exempted_category_fee' => 'Exempted category fees', 
+            'gen_category_male_fee_additional_subject' => 'General category male fees additional subject', 
+            'gen_category_female_fee_addtional_subject' => 'General category female fees addtional subject', 
+            'extemped_category_fee_additional_subject' => 'Extemped category fees additional subject', 
             'toc_fee_per_subject' => 'TOC fee per subject', 
-            'part_admission_registration_fee_per_subject' => 'Part admission registration fee per subject', 
+            'part_admission_registration_fee_per_subject' => 'Part admission registration fees per subject', 
             'cost_of_course_material_per_subject' => 'Cost of course material per subject', 
-            'application_form_fee' => 'Application form fee', 
-            'late_fee' => 'Late fee',
-            'registration_fee_per_subject' => 'Registration fee per subject',
-            'exam_fee_per_subject' => 'Exam fee per subject',
-            'additional_fee_per_subject' => 'Additional fee per subject',
-            'practical_fee_per_subject' => 'Practical fee per subject'
+            'application_form_fee' => 'Application form fees', 
+            'late_fee' => 'Late fees',
+            'registration_fee_per_subject' => 'Registration fees per subject',
+            'exam_fee_per_subject' => 'Exam fees per subject',
+            'additional_fee_per_subject' => 'Additional fees per subject',
+            'practical_fee_per_subject' => 'Practical fees per subject'
         ];
     }
 }
