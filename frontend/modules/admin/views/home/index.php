@@ -177,9 +177,7 @@
                         <div class="section-head res-just-end">
                             <div class="section-head--title section-head--title-only">Title of the table</div>
                             <div class="section-head__optionSets">
-                                <div class="section-head__optionSets--addButton">
-                                    <a class="" href="javascript:;"><i class="fa fa-plus"></i> New</a>
-                                </div>
+                                <div class="section-head__optionSets--filter"><i class="icon right-margin fa fa-search"></i>Filters</div>
                                 <div class="section-head__optionSets--dropdown">
                                     <select class="chzn-select">
                                         <option>Export Options</option>
@@ -211,7 +209,7 @@
                                         <button type="button" class="search-btn"><i class="fa fa-search"></i></button>
                                     </div>
                                 </div>
-                                <div class="section-head__optionSets--filter">Filters <i class="icon fa fa-angle-down"></i></div>
+                                
                             </div>
                         </div>
                         <div class="filters-wrapper">

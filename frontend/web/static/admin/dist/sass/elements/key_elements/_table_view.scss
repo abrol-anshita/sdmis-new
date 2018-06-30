@@ -38,6 +38,10 @@
                     &--filter {
                         .icon {
                             margin-left: 5px;
+                            &.right-margin {
+                                margin-left: 0px;
+                                margin-right: 8px;
+                            }
                         }
                         cursor: pointer;
                     }
@@ -51,6 +55,7 @@
                     }
                     > div {
                         @include padding(10px 15px);
+                        flex: 1;
                         + div {
                             border-left: 2px solid $defaultbg;
                         }
