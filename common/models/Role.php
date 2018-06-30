@@ -18,7 +18,7 @@ class Role extends BaseRole
     const ROLE_REGIONALCENTER = 4;
     const ROLE_ONDEMAND = 5;
     const ROLE_EXAMINER = 6;
-    const ROLE_ACCOUNTNAT = 7;
+    const ROLE_ACCOUNTANT = 7;
     const ROLE_MPDD = 8;
     const ROLE_VERIFIER = 9;
     
@@ -125,7 +125,7 @@ class Role extends BaseRole
             self::ROLE_REGIONALCENTER =>'Regional Center',
             self::ROLE_ONDEMAND => 'On Demand',
             self::ROLE_EXAMINER =>  'Examiner',
-            self::ROLE_ACCOUNTNAT => 'Accountant',
+            self::ROLE_ACCOUNTANT => 'Accountant',
             self::ROLE_MPDD => 'MPDD'
         ];
     }

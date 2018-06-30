@@ -29,6 +29,16 @@ class AdminSidebarWidget extends Widget
         else if (Yii::$app->user->hasExaminerUser()) {
             $this->examinerMenu();
         }
+        
+        // menu fot accountant
+        else if (Yii::$app->user->hasAccountantUser()) {
+            $this->accountantMenu();
+        }
+
+        // menu fot mpdd
+        else if (Yii::$app->user->hasMPDDUser()) {
+            $this->mpddMenu();
+        }
     }
     
     public function examCenterMenu()
@@ -199,6 +209,63 @@ class AdminSidebarWidget extends Widget
                     ],
                 ]
             ]
+        ];
+    }
+    
+    private function accountantMenu()
+    {
+        return $this->menu = [
+            'registration' => [
+                'icon' => 'fa fa-users',
+                'url' => '',
+                'name' => 'Registrations',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-recycle',
+                        'url' => Url::toRoute(['account/']),
+                        'name' => 'Dashboard',
+                    ],
+                    [
+                        'icon' => 'fa fa fa-key',
+                        'url' => '/admin/role',
+                        'name' => 'Paid Summary'
+                    ],
+                    [
+                        'icon' => 'fa fa fa-key',
+                        'url' => '/admin/role',
+                        'name' => 'Unpaid Summary'
+                    ]
+                ]
+            ],
+        ];
+    }
+
+    private function mpddMenu()
+    {
+        return $this->menu = [
+
+            'registration' => [
+                'icon' => 'fa fa-users',
+                'url' => '',
+                'name' => 'Registrations',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-recycle',
+                        'url' => '/admin/user/index',
+                        'name' => 'Dashboard',
+                    ],
+                    [
+                        'icon' => 'fa fa fa-key',
+                        'url' => '/admin/role',
+                        'name' => 'Paid Summary'
+                    ],
+                    [
+                        'icon' => 'fa fa fa-key',
+                        'url' => '/admin/role',
+                        'name' => 'Unpaid Summary'
+                    ]
+                ]
+            ],
         ];
     }
 

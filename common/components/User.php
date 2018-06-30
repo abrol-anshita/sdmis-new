@@ -85,7 +85,7 @@ class User extends \yii\web\User
         if ($this->hasSuperAdminUser()) {
             return TRUE;
         }
-        return ($this->getIdentity()->role_id == Role::ROLE_ACCOUNTNAT) ? TRUE : FALSE;
+        return ($this->getIdentity()->role_id == Role::ROLE_ACCOUNTANT) ? TRUE : FALSE;
     }
 
     public function hasOnDemandUser()
