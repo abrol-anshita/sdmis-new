@@ -323,6 +323,7 @@ class StudentFees extends BaseStudentFees {
             }
         }
         $list['registrationFees'] = $total;
+        $list['id'] = $data['id'];
         return $list;
     }
 

@@ -44,7 +44,7 @@ class Transaction extends \yii\db\ActiveRecord
         return [
             [['student_id', 'is_processed', 'beanstalk_job_id', 'created_on', 'modified_on', 'student_fees_id'], 'integer'],
             [['type', 'response', 'requested_data', 'failed_msg'], 'string'],
-            [['amount'], 'number'],
+            [['amount', 'response_amount'], 'number'],
             [['transaction_id'], 'string', 'max' => 100],
             [['status'], 'string', 'max' => 50],
         ];

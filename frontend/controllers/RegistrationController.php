@@ -265,8 +265,13 @@ class RegistrationController extends AppController {
             if(empty($postParams['paymentMethod'])){
                 throw new \components\exceptions\AppException('Please select a payment method !!');
             }
+            Yii::$app->session->set(Yii::$app->student->identity->id.'-'. \common\models\StudentFees::ADMISSION, $studentFees['totalFees']);
+            Yii::$app->session->set(Yii::$app->student->identity->id.'-'. 'studentFeeId', $studentFees['id']);
             if($postParams['paymentMethod'] == 2){
                 return $this->redirect(['payment/icici-payment']);
+            }
+            if($postParams['paymentMethod'] == 1 || $postParams['paymentMethod'] == 3){
+                return $this->redirect(['payment/payu-payment']);
             }
             
         }

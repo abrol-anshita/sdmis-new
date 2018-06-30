@@ -88,6 +88,7 @@ use Yii;
  * @property int $study_center_state
  * @property int $study_center_district
  * @property int $form_step
+ * @property int $pay_status
  * @property int $is_active
  * @property int $is_deleted
  * @property int $modified_by
@@ -123,7 +124,7 @@ class Student extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['academic_year_code', 'stream_code', 'block_code', 'course_code', 'existing_learner', 'study_center_code', 'country_code', 'state_code', 'district_code', 'cros_country_code', 'cros_state_code', 'cros_district_code', 'cros_pincode', 'same_as_permanent_address', 'social_class_id', 'is_exserviceman', 'disability_id', 'disadvantage_group_id', 'orphan_id', 'mother_tongue_id', 'nationality_id', 'religion_id', 'medium_code', 'previous_qualification_id', 'part_admission', 'father_educational_qualification_id', 'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id', 'annual_family_income_id', 'economically_backward_class_id', 'previous_board', 'x_board', 'is_enrolled_in_science', 'is_email_verified', 'is_mobile_verified', 'exam_center', 'exam_center_country', 'exam_center_state', 'exam_center_district', 'study_center_country', 'study_center_state', 'study_center_district', 'form_step', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
+            [['academic_year_code', 'stream_code', 'block_code', 'course_code', 'existing_learner', 'study_center_code', 'country_code', 'state_code', 'district_code', 'cros_country_code', 'cros_state_code', 'cros_district_code', 'cros_pincode', 'same_as_permanent_address', 'social_class_id', 'is_exserviceman', 'disability_id', 'disadvantage_group_id', 'orphan_id', 'mother_tongue_id', 'nationality_id', 'religion_id', 'medium_code', 'previous_qualification_id', 'part_admission', 'father_educational_qualification_id', 'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id', 'annual_family_income_id', 'economically_backward_class_id', 'previous_board', 'x_board', 'is_enrolled_in_science', 'is_email_verified', 'is_mobile_verified', 'exam_center', 'exam_center_country', 'exam_center_state', 'exam_center_district', 'study_center_country', 'study_center_state', 'study_center_district', 'form_step', 'pay_status', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
             [['date_of_birth'], 'safe'],
             [['gender'], 'string'],
             [['guid'], 'string', 'max' => 40],

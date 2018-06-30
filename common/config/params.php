@@ -22,12 +22,16 @@ return [
     'payu' => [
         'dev' => [
             'url' => 'https://test.payu.in',
+            'surl' => 'http://'.$domain.'/payment/payu-success',
+            'furl' => 'http://'.$domain.'/payment/payu-failed',
             'merchantID' => 4991634,
             'merchantKey' => 'gtKFFx',
             'merchantSalt' => 'eCwWELxi'
         ],
         'prod' => [
             'url' => 'https://secure.payu.in',
+            'surl' => 'http://'.$domain.'/payment/payu-success',
+            'furl' => 'http://'.$domain.'/payment/payu-failed',
             'merchantID' => 4991634,
             'merchantKey' => 'ypR6oB',
             'merchantSalt' => 'DcxYFfWe'

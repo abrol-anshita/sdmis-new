@@ -22,6 +22,8 @@ class PayuMoney extends \yii\base\Component
     public $environment = 'dev'; //PROD
     public $retrieveUrl = 'https://secure.payu.com/api/v2_1/orders/';
     public $response;
+    public $surl;
+    public $furl;
 
     public function __construct($config = [])
     {
@@ -34,6 +36,8 @@ class PayuMoney extends \yii\base\Component
         $this->merchantKey = $config[\Yii::$app->params['payu.enabled.payment.gateway']]['merchantKey'];
         $this->merchantSalt = $config[\Yii::$app->params['payu.enabled.payment.gateway']]['merchantSalt'];
         $this->api = $config[\Yii::$app->params['payu.enabled.payment.gateway']]['url'];
+        $this->surl = $config[\Yii::$app->params['payu.enabled.payment.gateway']]['surl'];
+        $this->furl = $config[\Yii::$app->params['payu.enabled.payment.gateway']]['furl'];
     }
 
     public function hashSalt($params = [])
