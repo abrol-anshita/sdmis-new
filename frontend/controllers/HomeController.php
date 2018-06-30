@@ -68,5 +68,9 @@ class HomeController extends AppController
     {
         return $this->render('my-document'); 
     }
+    public function actionMainHome()
+    {
+        return $this->render('main-home'); 
+    }
 }
 
