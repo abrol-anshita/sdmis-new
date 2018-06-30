@@ -80,6 +80,9 @@
             @media #{$media-desktop} {
                 flex: 0 0 calc(#{$viewportSize} / 2 - 36px);
             }
+            @media #{$media-ipadPortrait} {
+                flex: 0 0 calc(#{$viewportSize} - 36px); 
+            }
             @media #{$media-ipadSmall} {
                 flex: 0 0 calc(#{$viewportSize} - 36px);
                 @include margin(18 18 0 18);
@@ -91,6 +94,10 @@
             &--data { 
                 @include flexbox();
                 @include flex-direction(column,vertical);
+               
+                @media #{$media-ipadPortrait} {
+                    width: $viewportSize;  
+                }
                 
                 &--head {
                    @include font-size(16);
@@ -102,11 +109,31 @@
                     @include flexbox();
                     @include flex-direction(column,vertical);
                     height: 100%;
+                    max-width: 250px;
+
+                    @media #{$media-ipadPortrait} {
+                        max-width: 100%; 
+                    }
+                    
                     span { 
                         display: block;
                         @include font-size(16); 
                         color: $blk50;
                         @include margin-bottom(18);
+                    }
+                    .form-group {
+                        @include flexbox();
+                        @include justify-content(flex-start); 
+                        @include align-items(flex-end);
+                        height: $viewportSize;
+                        
+                        input[type='file'] {
+                            width: 240px;
+                            max-width: 100%;
+                            overflow: hidden;
+                            @include font-size(14);
+                            border: none !important;  
+                        }
                     }
                 }
             }
@@ -119,6 +146,17 @@
                         object-fit: cover;
                         width: 220px;
                         height: 220px;
+
+                        @media #{$media-desktop} {
+                            min-height: auto !important;
+                            min-width: auto !important; 
+                            max-width: 130px;
+                            height: 130px;
+                        }
+                        @media #{$media-ipadPortrait} {
+                            min-height: auto !important;
+                            min-width: 220px; 
+                        }
                     }
                 }
             }

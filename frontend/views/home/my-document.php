@@ -87,12 +87,20 @@
                                                             </figure>
                                                         </div>
                                                     </div>
-                                                    <div class="document__wrapper__main--tile pending--doc">
-                                                        sdfasdfasdf
-                                                    </div>
-                                                    <div class="document__wrapper__main--tile approved--doc">
-                                                       <div class="document__wrapper__main--tile--data">
-                                                            sdadfasdf
+                                                    <div class="document__wrapper__main--tile rejected--doc">
+                                                        <div class="document__wrapper__main--tile--data">
+                                                            <div class="document__wrapper__main--tile--data--head">
+                                                                Identify Document
+                                                            </div>
+                                                            <div class="document__wrapper__main--tile--data--main"> 
+                                                                <span class="rejected">Rejected</span>
+                                                                <span class="msg">Photo not clear, cant be able to see the pict</span>
+                                                                <span class="upload-msg">Re-upload the photo</span>
+                                                                <div class="form-group">
+                                                                    <input type="file" class="form-control-file border" name="file">
+                                                                </div>
+                                                                 
+                                                            </div>
                                                         </div>
                                                         <div class="document__wrapper__main--tile--doc">
                                                             <figure>
@@ -100,6 +108,112 @@
                                                             </figure>
                                                         </div>
                                                     </div>
+                                                    <div class="document__wrapper__main--tile pending--doc">
+                                                        <div class="document__wrapper__main--tile--data">
+                                                            <div class="document__wrapper__main--tile--data--head">
+                                                               Signature Document
+                                                            </div>
+                                                            <div class="document__wrapper__main--tile--data--main"> 
+                                                                <span class="rejected">Pending</span>
+                                                                <span class="msg">Photo not uploaded</span>
+                                                                <span class="upload-msg">Upload the photo</span>
+                                                                <div class="form-group">
+                                                                    <input type="file" class="form-control-file border" name="file">
+                                                                </div>
+                                                                 
+                                                            </div>
+                                                        </div>
+                                                        <div class="document__wrapper__main--tile--doc">
+                                                            <figure>
+                                                                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/mobileapp-bg.jpg" class="img-fluid">
+                                                            </figure>
+                                                        </div>
+                                                    </div>
+                                                    <div class="document__wrapper__main--tile pending--doc">
+                                                        <div class="document__wrapper__main--tile--data">
+                                                            <div class="document__wrapper__main--tile--data--head">
+                                                               Other Document
+                                                            </div>
+                                                            <div class="document__wrapper__main--tile--data--main"> 
+                                                                <span class="rejected">Pending</span>
+                                                                <span class="msg">Photo not uploaded</span>
+                                                                <span class="upload-msg">Upload the photo</span>
+                                                                <div class="form-group">
+                                                                    <input type="file" class="form-control-file border" name="file">
+                                                                </div>
+                                                                 
+                                                            </div>
+                                                        </div>
+                                                        <div class="document__wrapper__main--tile--doc">
+                                                            <figure>
+                                                                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/mobileapp-bg.jpg" class="img-fluid">
+                                                            </figure>
+                                                        </div>
+                                                    </div>
+                                                    <div class="document__wrapper__main--tile pending--doc">
+                                                        <div class="document__wrapper__main--tile--data">
+                                                            <div class="document__wrapper__main--tile--data--head">
+                                                               Disability Document
+                                                            </div>
+                                                            <div class="document__wrapper__main--tile--data--main"> 
+                                                                <span class="rejected">Pending</span>
+                                                                <span class="msg">Photo not uploaded</span>
+                                                                <span class="upload-msg">Upload the photo</span>
+                                                                <div class="form-group">
+                                                                    <input type="file" class="form-control-file border" name="file">
+                                                                </div>
+                                                                 
+                                                            </div>
+                                                        </div>
+                                                        <div class="document__wrapper__main--tile--doc">
+                                                            <figure>
+                                                                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/mobileapp-bg.jpg" class="img-fluid">
+                                                            </figure>
+                                                        </div>
+                                                    </div>
+                                                    <div class="document__wrapper__main--tile pending--doc">
+                                                        <div class="document__wrapper__main--tile--data">
+                                                            <div class="document__wrapper__main--tile--data--head">
+                                                              Other Document
+                                                            </div>
+                                                            <div class="document__wrapper__main--tile--data--main"> 
+                                                                <span class="rejected">Pending</span>
+                                                                <span class="msg">Photo not uploaded</span>
+                                                                <span class="upload-msg">Upload the photo</span>
+                                                                <div class="form-group">
+                                                                    <input type="file" class="form-control-file border" name="file">
+                                                                </div>
+                                                                 
+                                                            </div>
+                                                        </div>
+                                                        <div class="document__wrapper__main--tile--doc">
+                                                            <figure>
+                                                                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/mobileapp-bg.jpg" class="img-fluid">
+                                                            </figure>
+                                                        </div>
+                                                    </div>
+                                                    <div class="document__wrapper__main--tile rejected--doc">
+                                                        <div class="document__wrapper__main--tile--data">
+                                                            <div class="document__wrapper__main--tile--data--head">
+                                                              Other Document
+                                                            </div>
+                                                            <div class="document__wrapper__main--tile--data--main"> 
+                                                                <span class="rejected">Pending</span>
+                                                                <span class="msg">Photo in not clear and also photo is blur, Blur images are not allowed to upload, use clear photo to get approved</span>
+                                                                <span class="upload-msg">Upload the photo</span>
+                                                                <div class="form-group">
+                                                                    <input type="file" class="form-control-file border" name="file">
+                                                                </div>
+                                                                 
+                                                            </div>
+                                                        </div>
+                                                        <div class="document__wrapper__main--tile--doc">
+                                                            <figure>
+                                                                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/mobileapp-bg.jpg" class="img-fluid">
+                                                            </figure>
+                                                        </div>
+                                                    </div>
+                                                     
                                                 </div>
                                             </div> 
                                         </div>
