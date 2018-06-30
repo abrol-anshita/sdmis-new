@@ -80,6 +80,20 @@
                     </div>
                 </div>
                 <div class="form-group">
+                    <label>Category/Caste Certificate</label>
+                    <div class="custom-upload">
+                        <input id="categoryUpload" type="text" placeholder="Upload you file" />
+                        <label>
+                            <span class="custom-upload--button"><i class="fa fa-upload"></i>
+                                Browse… 
+                                <input type="file" class="hide" />
+                            </span>
+                        </label>
+                    </div>
+                    <span class="upload-info">(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span>
+                    <span class="help-block help-block-error">Here message here</span>
+                </div>
+                <div class="form-group">
                     <label>Test</label>
                     <div class='cog-select'>
                         <select class="chzn-select chznSearchSingle" name="character">
@@ -526,68 +540,73 @@
                         <div class="is__review-section--title"><span class="text">Review Image grid</span></div>
                         <ul class="is__review-section__img-wrap">
                             <li>
-                                <a href="javascript:;">
-                                    <figure>
-                                        <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
-                                        <figcaption>Photo</figcaption>
-                                    </figure>
-                                </a>
+                                <figure>
+                                    <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
+                                </figure>
+                                <div class="content-section">
+                                    <div class="content-section--title">Identity Document</div>
+                                    <div class="content-section--action">
+                                        <a class="approve" href="javascript:;"><i class="fa fa-check"></i>Approve</a>
+                                        <a class="reject" href="javascript:;"><i class="fa fa-close"></i>Reject</a>
+                                    </div>
+                                </div>
                             </li>
                             <li>
-                                <a href="javascript:;">
-                                    <figure>
-                                        <img src="https://privacy.google.com/images/og-image-v1.png" alt="image">
-                                        <figcaption>Identity Document</figcaption>
-                                    </figure>
-                                </a>
+                                <figure>
+                                    <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
+                                </figure>
+                                <div class="content-section">
+                                    <div class="content-section--title">Identity Document</div>
+                                    <div class="content-section--action">
+                                        <a class="approve" href="javascript:;"><i class="fa fa-check"></i>Approved</a>
+                                    </div>
+                                </div>
                             </li>
                             <li>
-                                <a href="javascript:;">
-                                    <figure>
-                                        <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
-                                        <figcaption>Photo</figcaption>
-                                    </figure>
-                                </a>
+                                <figure>
+                                    <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
+                                </figure>
+                                <div class="content-section">
+                                    <div class="content-section--title">Identity Document</div>
+                                    <div class="content-section--action">
+                                        <a class="approve" href="javascript:;"><i class="fa fa-check"></i>Approve</a>
+                                        <a class="reject" href="javascript:;"><i class="fa fa-close"></i>Reject</a>
+                                    </div>
+                                </div>
                             </li>
                             <li>
-                                <a href="javascript:;">
-                                    <figure>
-                                        <img src="https://privacy.google.com/images/og-image-v1.png" alt="image">
-                                        <figcaption>Identity Document</figcaption>
-                                    </figure>
-                                </a>
+                                <figure>
+                                    <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
+                                </figure>
+                                <div class="content-section">
+                                    <div class="content-section--title">Identity Document</div>
+                                    <div class="content-section--action">
+                                        <a class="approve" href="javascript:;"><i class="fa fa-check"></i>Approved</a>
+                                    </div>
+                                </div>
                             </li>
                             <li>
-                                <a href="javascript:;">
-                                    <figure>
-                                        <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
-                                        <figcaption>Photo</figcaption>
-                                    </figure>
-                                </a>
+                                <figure>
+                                    <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
+                                </figure>
+                                <div class="content-section">
+                                    <div class="content-section--title">Identity Document</div>
+                                    <div class="content-section--action">
+                                        <a class="approve" href="javascript:;"><i class="fa fa-check"></i>Approve</a>
+                                        <a class="reject" href="javascript:;"><i class="fa fa-close"></i>Reject</a>
+                                    </div>
+                                </div>
                             </li>
                             <li>
-                                <a href="javascript:;">
-                                    <figure>
-                                        <img src="https://privacy.google.com/images/og-image-v1.png" alt="image">
-                                        <figcaption>Identity Document</figcaption>
-                                    </figure>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="javascript:;">
-                                    <figure>
-                                        <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
-                                        <figcaption>Photo</figcaption>
-                                    </figure>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="javascript:;">
-                                    <figure>
-                                        <img src="https://privacy.google.com/images/og-image-v1.png" alt="image">
-                                        <figcaption>Identity Document</figcaption>
-                                    </figure>
-                                </a>
+                                <figure>
+                                    <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
+                                </figure>
+                                <div class="content-section">
+                                    <div class="content-section--title">Identity Document</div>
+                                    <div class="content-section--action">
+                                        <a class="approve" href="javascript:;"><i class="fa fa-check"></i>Approved</a>
+                                    </div>
+                                </div>
                             </li>
                         </ul>
                     </div>

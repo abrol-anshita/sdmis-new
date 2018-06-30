@@ -137,40 +137,53 @@
             @media #{$media-ipadPortrait} {
                 margin: 0;
             }
-            li {
-                flex: 0 0 calc(#{$viewportSize} / 4);
-                margin-bottom: 15px;
+            li { 
+                flex: 0 0 calc(#{$viewportSize} / 4 - 30px);
+                margin: 0 15px 15px;
+                background: darken($white,5%) none repeat scroll 0 0;
+                @media #{$media-desktop} {
+                    flex: 0 0 calc(#{$viewportSize} / 3 - 30px);
+                }
                 @media #{$media-ipadPortrait} {
-                    flex: 0 0 calc(#{$viewportSize} / 2);
+                    flex: 0 0 calc(#{$viewportSize} / 2 - 30px);
                 }
                 @media #{$media-tablet} {
                     flex: 1 0 $viewportSize;
+                    margin-bottom: 15px;
                 }
-                a {
-                    display: block;
-                    @include padding(0 15px);
-                    @media #{$media-ipadPortrait} {
-                        @include padding(15px);
+                figure {
+                    position: relative;
+                    img {
+                        @include size($viewportSize);
+                        height: 170px;
+                        object-fit: cover;
+                        display: block;
                     }
-                    figure {
-                        position: relative;
-                        img {
-                            @include size($viewportSize);
-                            height: 170px;
-                            object-fit: cover;
-                            display: block;
-                        }
-                        figcaption {
-                            position: absolute;
-                            left: 0;
-                            bottom: 0;
-                            width: $viewportSize;
+                }
+                .content-section {
+                    &--title {
+                        @include padding(12px 20px);
+                        font-family: $primarybold;
+                    }
+                    &--action {
+                        @include flexbox();
+                        border-top: 2px solid $white;
+                        @include justify-content(space-between);
+                        a {
                             @include padding(10px);
                             text-align: center;
-                            color: $white;
-                            background: rgba($zblack,0.5) none repeat scroll 0 0;
-                            font-size: ($baseFontSize * 1) - 1;
-                            line-height: 1; 
+                            flex: 1;
+                            &.reject {
+                                background: $red none repeat scroll 0 0;
+                                color: $white;
+                            }
+                            &.approve {
+                                background: $green none repeat scroll 0 0;
+                                color: $white;
+                            }
+                            i {
+                                margin-right: 5px;
+                            }
                         }
                     }
                 }
