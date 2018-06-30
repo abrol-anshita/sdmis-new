@@ -150,7 +150,8 @@
         }
         &-scrollable {
             position: relative;
-            overflow: hidden; 
+            width: 100%;
+            display: inline-block;
             .table-responsive {
                 width: calc(#{$viewportSize} - 150px); 
                 white-space: nowrap;
