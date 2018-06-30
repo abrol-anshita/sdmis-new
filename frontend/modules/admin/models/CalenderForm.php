@@ -16,7 +16,7 @@ namespace frontend\modules\admin\models;
 class CalenderForm extends \yii\base\Model
 {
 
-    public $exam_center_id;
+    public $exam_center_code;
     public $start_month;
     public $end_month;
     public $days;
@@ -27,7 +27,7 @@ class CalenderForm extends \yii\base\Model
     public function rules()
     {
         return [
-            [['start_month', 'end_month', 'exam_center_id'], 'required'],
+            [['start_month', 'end_month', 'exam_center_code'], 'required'],
             [['start_month', 'end_month'], 'string'],
             [['days'], 'safe']
         ];
@@ -47,7 +47,7 @@ class CalenderForm extends \yii\base\Model
         $transaction = \Yii::$app->db->beginTransaction();
         try {
 
-            $model = \common\models\ExamCenter::findById($this->exam_center_id, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+            $model = \common\models\ExamCenter::findByCode($this->exam_center_code, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
             if ($model === NULL) {
                 throw new \components\exceptions\AppException("Sorry, You trying to access exam center doesn't exist or deleted.");
             }
@@ -68,11 +68,11 @@ class CalenderForm extends \yii\base\Model
                     $params = [
                         'date' => $date
                     ];
-                    $examCalModel = \common\models\ExamCenterCalendar::findByExamCenterId($this->exam_center_id, $params);
+                    $examCalModel = \common\models\ExamCenterCalendar::findByExamCenterCode($this->exam_center_code, $params);
                     if($examCalModel == NULL) {
                         $examCalModel = new \common\models\ExamCenterCalendar;
                         $examCalModel->isNewRecord = TRUE;
-                        $examCalModel->exam_center_id = $this->exam_center_id;
+                        $examCalModel->exam_center_code = $this->exam_center_code;
                         $examCalModel->date = $date;
                         $examCalModel->save();
                     }

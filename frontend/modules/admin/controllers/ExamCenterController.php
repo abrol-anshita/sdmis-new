@@ -11,13 +11,16 @@ use frontend\modules\admin\models\ExamCenterForm;
 /**
  * Description of ExamCenterController
  *
- * @author Pawan
+ * @author Pawan Kumar
  */
 class ExamCenterController extends AdminController
 {
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->hasAdminUser()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new ExamCenterSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
@@ -29,6 +32,10 @@ class ExamCenterController extends AdminController
 
     public function actionCreate()
     {
+        if (!Yii::$app->user->hasAdminUser()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $model = new ExamCenterForm;
         if (Yii::$app->request->isPost) {
             $model->created_by = Yii::$app->user->id;
@@ -41,9 +48,144 @@ class ExamCenterController extends AdminController
 
         return $this->render('create', ['model' => $model]);
     }
-
-    public function actionCalendar()
+    
+    public function actionEdit($guid)
     {
+        $examCenterModel = $this->__validateExamCenterModel(['guid' => $guid]);
+        $model = new ExamCenterForm;
+        $model->attributes = $examCenterModel;
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('Exam Center updated successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['exam-center/index']));
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+
+        return $this->render('create', ['model' => $model]);
+    }
+    
+    public function actionView($guid) 
+    {
+        $examCenterModel = $this->__validateExamCenterModel(['guid' => $guid], TRUE);
+        return $this->render('view', ['model' => $examCenterModel]);
+    }
+    
+    public function actionDelete($guid)
+    {
+        if (!Yii::$app->user->hasAdminUser()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        try {
+            $examCenterModel = $this->__validateExamCenterModel(['guid' => $guid], TRUE);
+            $examCenterModel->delete();
+            $this->setSuccessMessage('Exam Center deleted successfully.');
+            return $this->redirect(\yii\helpers\Url::toRoute(['exam-center/index']));
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+//    public function actionCalendar()
+//    {
+//        if (!Yii::$app->user->hasExamCenterUser()) {
+//            throw new \components\exceptions\AppException("Forbidden Access.");
+//        }
+//
+//        $model = ExamCenter::findByUserId(Yii::$app->user->id);
+//        if ($model === NULL) {
+//            throw new \components\exceptions\AppException('Invalid Request');
+//        }
+//
+//        $currentMonth = date('m-Y');
+//        $nextMonth = date('m-Y', strtotime('+1 month', time()));
+//        if (Yii::$app->request->isAjax) {
+//            $postDate = Yii::$app->request->post('date');
+//            $action = Yii::$app->request->post('action');
+//            if (empty($postDate) || empty($action)) {
+//                throw new \components\exceptions\AppException("Invalid Request.");
+//            }
+//
+//            $currentMonth = date('m-Y', strtotime($postDate));
+//            $nextMonth = ($action == 'next') ? date('m-Y', strtotime('+1 month', strtotime($postDate))) : date('m-Y', strtotime('-1 month', strtotime($postDate)));
+//        }
+//
+//        $params = [
+//            'resultCount' => ModelCache::RETURN_ALL
+//        ];
+//        $calendarExamDates = \common\models\ExamCenterCalendar::findByExamCenterCode($model['code'], $params);
+//
+//
+//        $queryParams = [$currentMonth, $nextMonth];
+//        sort($queryParams);
+//        if (Yii::$app->request->isAjax) {
+//            $calendar = $this->renderPartial('partials/_calendar.php', ['dates' => $queryParams,'calendarDates' => $calendarExamDates, 'code' => $model['code']]);
+//            return \components\Helper::outputJsonResponse(['success' => 1, 'calendar' => $calendar]);
+//        }
+//
+//        $examCenterParams = [
+//            'selectCols' => ['subject.name', 'exam_on_demand.*', 'course.name AS courseName'],
+//            'confirmDate' => date('Y-m-d'),
+//            'joinSubject' => TRUE,
+//            'joinCourse' => TRUE,
+//            'resultCount' => ModelCache::RETURN_ALL
+//        ];
+//
+//        $todayExamList = \common\models\ExamOnDemand::findByExamCenterCode($model['code'], $examCenterParams);
+//
+//        return $this->render('dashboard', ['calendarDates' => $calendarExamDates, 'dates' => $queryParams, 'todayExams' => $todayExamList, 'code' => $model['code']]);
+//    }
+
+//    public function actionTodayExam()
+//    {
+//        if (!Yii::$app->user->hasExamCenterUser()) {
+//            throw new \components\exceptions\AppException("Forbidden Access.");
+//        }
+//        
+//        $postParams = Yii::$app->request->post();
+//        if (!isset($postParams['code']) || $postParams['code'] <= 0) {
+//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+//        }
+//
+//        if (!isset($postParams['date']) || $postParams['date'] <= 0) {
+//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+//        }
+//
+//
+//        $examCenterParams = [
+//            'selectCols' => ['subject.name', 'exam_on_demand.*', 'course.name AS courseName'],
+//            'confirmDate' => $postParams['date'],
+//            'joinSubject' => TRUE,
+//            'joinCourse' => TRUE,
+//            'resultCount' => ModelCache::RETURN_ALL
+//        ];
+//
+//        $todayExamList = \common\models\ExamOnDemand::findByExamCenterCode($postParams['code'], $examCenterParams);
+//        $template = $this->renderPartial('partials/_subject-list.php', ['exams' => $todayExamList]);
+//        
+//        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
+//    }
+//    
+//    public function actionExam()
+//    {
+//        if (!Yii::$app->user->hasExamCenterUser()) {
+//            throw new \components\exceptions\AppException("Forbidden Access.");
+//        }
+//
+//        $model = ExamCenter::findByUserId(Yii::$app->user->id);
+//        if ($model === NULL) {
+//            throw new \components\exceptions\AppException('Invalid Request');
+//        }
+//    }
+
+    public function actionCreateCalendar()
+    {
+        if (!Yii::$app->user->hasAdminUser()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $model = new \frontend\modules\admin\models\CalenderForm;
         if (!Yii::$app->user->hasAdminUser() && !Yii::$app->user->hasExamCenterUser()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -54,7 +196,7 @@ class ExamCenterController extends AdminController
             if ($examCenterModel === NULL) {
                 throw new \components\exceptions\AppException("Sorry, You are trying to access exam center doesn't exist or deleted");
             }
-            $model->exam_center_id = $examCenterModel['id'];
+            $model->exam_center_code = $examCenterModel['code'];
         }
 
         if (Yii::$app->request->isPost) {
@@ -71,56 +213,13 @@ class ExamCenterController extends AdminController
         return $this->render('calendar', ['model' => $model]);
     }
 
-    public function actionViewCalendar()
-    {
-        if (!Yii::$app->session->has('calendar')) {
-            return $this->redirect(\yii\helpers\Url::toRoute(['exam-center/calendar']));
-        }
-
-        if (!Yii::$app->user->hasAdminUser() && !Yii::$app->user->hasExamCenterUser()) {
-            throw new \components\exceptions\AppException("Forbidden Access.");
-        }
-
-        $model = ExamCenter::findByUserId(Yii::$app->user->id);
-        if ($model === NULL) {
-            throw new \components\exceptions\AppException('Invalid Request');
-        }
-
-        $calendarModel = \common\models\ExamCenterCalendar::findByExamCenterId($model->exam_center_id);
-
-        return $this->render('view-calendar');
-    }
+    
 
     
 
-    public function actionEdit($guid)
-    {
-        $examCenterModel = $this->__validateExamCenterModel(['guid' => $guid]);
-        $model = new ExamCenterForm;
-        $model->attributes = $examCenterModel;
-        if (Yii::$app->request->isPost) {
-            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage('Exam Center updated successfully.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['exam-center/index']));
-            }
-            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
-        }
+  
 
-        return $this->render('create', ['model' => $model]);
-    }
-
-    public function actionDelete($guid)
-    {
-        try {
-            $examCenterModel = $this->__validateExamCenterModel(['guid' => $guid], TRUE);
-            $examCenterModel->delete();
-            $this->setSuccessMessage('Exam Center deleted successfully.');
-            return $this->redirect(\yii\helpers\Url::toRoute(['exam-center/index']));
-        }
-        catch (\Exception $ex) {
-            throw new \components\exceptions\AppException($ex->getMessage());
-        }
-    }
+   
 
     /**
      *  get attendance
@@ -142,9 +241,8 @@ class ExamCenterController extends AdminController
         }
 
         $params = [];
-        $params['examCenterCode'] = $examCenterModel->code;
         $params['date'] = date('Y-m-d');
-        $examCenterCalendar = \common\models\ExamCenterCalendar::findByExamCenterId(Yii::$app->user->id, $params);
+        $examCenterCalendar = \common\models\ExamCenterCalendar::findByExamCenterCode($examCenterModel->code, $params);
 
         if ($examCenterCalendar === NULL) {
             throw new \components\exceptions\AppException(Yii::t('app', 'There is no exam for you today!'));
@@ -251,15 +349,16 @@ class ExamCenterController extends AdminController
         return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);        
     }
 
-    private function __generateExamCenterName($model) {
+    private function __generateExamCenterName($model)
+    {
 
         $address1 = (!empty($model->address1)) ? ($model->address1 . ', ') : '';
         $address2 = (!empty($model->address2)) ? ($model->address2 . ', ') : '';
         $address3 = (!empty($model->address3)) ? ($model->address3 . ', ') : '';
         $district = (isset($model->district->name)) ? $model->district->name . ', ' : '';
         $state = (isset($model->state->name)) ? $model->state->name . ', ' : '';
-        $pincode = (isset($model->pincode)) ? ' - '. ($model->pincode) : '';
-        return $model->name. '&nbsp;&nbsp;&nbsp;'.$address1.$address2.$address3.$district.$state.$pincode;
+        $pincode = (isset($model->pincode)) ? ' - ' . ($model->pincode) : '';
+        return $model->name . '&nbsp;&nbsp;&nbsp;' . $address1 . $address2 . $address3 . $district . $state . $pincode;
     }
 
     private function __validateExamCenterModel($params = [], $isObject = FALSE)

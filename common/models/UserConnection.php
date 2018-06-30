@@ -11,6 +11,42 @@ use common\models\base\UserConnection as BaseUserConnection;
  */
 class UserConnection extends BaseUserConnection
 {
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName . '.*');
+        }
+
+        if (isset($params['id'])) {
+            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        }
+
+        if (isset($params['userId'])) {
+            $modelAQ->andWhere($tableName . '.user_id =:userId', [':userId' => $params['userId']]);
+        }
+
+        if (isset($params['regionalCode'])) {
+            $modelAQ->andWhere($tableName . '.regional_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
+        }
+
+        if (isset($params['examCenterCode'])) {
+            $modelAQ->andWhere($tableName . '.exam_center_code =:examCenterCode', [':examCenterCode' => $params['examCenterCode']]);
+        }
+        
+        if (isset($params['notNullExamCenterCode'])) {
+            $modelAQ->andWhere($tableName . '.exam_center_code IS NOT NULL');
+        }
+
+
+        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+    }
+
     public function saveConnection($data)
     {
         try {
@@ -26,5 +62,10 @@ class UserConnection extends BaseUserConnection
             throw $ex;
         }
         return FALSE;
+    }
+    
+    public static function findByUserId($userId, $params=[])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['userId' => $userId], $params));
     }
 }

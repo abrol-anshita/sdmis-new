@@ -44,12 +44,16 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                         'columns' => [
                                             [
                                                 'attribute' => 'code',
-                                            ],
-                                            [
-                                                'attribute' => 'regional_code',
+                                                'format' => 'raw',
+                                                'value' => function ($model) {
+                                                    return '<a href="'.\yii\helpers\Url::toRoute(['exam-center/view', 'guid' => $model->guid]).'" class="link-blue" target="_blank">'.$model->code.'</a>';
+                                                }
                                             ],
                                             [
                                                 'attribute' => 'name',
+                                            ],
+                                            [
+                                                'attribute' => 'regional_code',
                                             ],
                                             [
                                                 'attribute' => 'seats_available',
@@ -81,7 +85,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                 'template' => '{calendar}{update} {delete}',
                                                 'buttons' => [
                                                     'calendar' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-calendar"></i>', yii\helpers\Url::toRoute(['calendar/index', 'guid' => $model->guid]), [
+                                                        return Html::a('<i class="fa fa-calendar"></i>', yii\helpers\Url::toRoute(['exam-center/calendar', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'calendar'),
                                                                     'class' => 'view'
                                                         ]);

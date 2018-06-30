@@ -82,41 +82,43 @@ $form = ActiveForm::begin([
         ?>
     </div>
 </div>
-<div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <div class="cog-select">
-            <?=
-                $form->field($model, 'role_id', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(\common\models\Role::rolesArr(), ['class' => 'chzn-select', 'prompt' => 'Select Role']
-                )->label('Role');
-            ?>
+<?php if (\Yii::$app->user->hasAdminUser()): ?>
+    <div class="row">
+        <div class="col-md-6 col-sm-6 col-xs-12">
+            <div class="cog-select">
+                <?=
+                        $form->field($model, 'role_id', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(\common\models\Role::rolesArr(), ['class' => 'chzn-select', 'prompt' => 'Select Role']
+                        )->label('Role');
+                ?>
+            </div>
+        </div>
+        <div class="col-md-6 col-sm-6 col-xs-12 regional hide">
+            <div class="cog-select">
+                <?=
+                        $form->field($model, 'regional_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select']
+                        )->label('Regional');
+                ?>
+            </div>
+        </div>
+        <div class="col-md-6 col-sm-6 col-xs-12 examCenter hide">
+            <div class="cog-select">
+                <?=
+                        $form->field($model, 'exam_center_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(common\models\ExamCenter::getExamCenterDropdown(), ['class' => 'chzn-select']
+                        )->label('Exam Center');
+                ?>
+            </div>
         </div>
     </div>
-    <div class="col-md-6 col-sm-6 col-xs-12 regional hide">
-        <div class="cog-select">
-            <?=
-                    $form->field($model, 'regional_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select']
-                    )->label('Regional');
-            ?>
-        </div>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12 examCenter hide">
-        <div class="cog-select">
-            <?=
-                    $form->field($model, 'exam_center_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(common\models\ExamCenter::getExamCenterDropdown(), ['class' => 'chzn-select']
-                    )->label('Exam Center');
-            ?>
-        </div>
-    </div>
-</div>
+<?php endif;?>
 <div class="row">
     <div class="col-md-12 col-xs-12">
         <div class="form-group">

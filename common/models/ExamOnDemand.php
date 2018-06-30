@@ -11,6 +11,8 @@ use common\models\base\ExamOnDemand as BaseExamOnDemand;
  */
 class ExamOnDemand extends BaseExamOnDemand
 {
+    public $totalStudent;
+    
     public static function primaryKey()
     {
         return ['exam_center_code', 'student_id', 'subject_code', 'confirm_date'];
@@ -28,6 +30,9 @@ class ExamOnDemand extends BaseExamOnDemand
             $modelAQ->select($tableName . '.*');
         }
 
+        if (isset($params['id'])) {
+            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        }
         if (isset($params['examCenterCode'])) {
             $modelAQ->andWhere($tableName . '.exam_center_code =:examCenterCode', [':examCenterCode' => $params['examCenterCode']]);
         }
@@ -55,6 +60,10 @@ class ExamOnDemand extends BaseExamOnDemand
                 $modelAQ->andWhere('subject.is_practical =:isPractical', [':isPractical' => $params['subjectIsPractical']]);
             }
         }
+        if(isset($params['joinExaminationPaper'])) {
+            $modelAQ->innerJoin('examination_paper', 'examination_paper.subject_code = exam_on_demand.subject_code');
+        }
+        
 
         if (isset($params['joinStudent'])) {
             $modelAQ->innerJoin('student', 'student.id = exam_on_demand.student_id');
@@ -93,6 +102,11 @@ class ExamOnDemand extends BaseExamOnDemand
     public static function findByExamCenterCode($examCenterCode, $params =[])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['examCenterCode' => $examCenterCode], $params));
+    }
+    
+    public static function findById($id, $params =[])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
     
     public static function findByStudentId($studentId, $params =[])

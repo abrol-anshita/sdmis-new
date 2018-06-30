@@ -14,11 +14,16 @@ return [
     'upload.baseHttpPath.relative' => '/uploads',
     'upload.deletelocalfile.afterUploadToS3' => true,
     'upload.uploadToS3' => FALSE,
+    
     'paginationLimit' => 50,
+    
     'amazons3.key' => 'AKIAJZL7HJBJ7AD24HYDDQ',
     'amazons3.secret' => 'qG8MUZt9g3qbjNM0w0DDF5Jbc1gTQXeuryCHIqD5a2',
     'amazons3.bucket' => 'redox-uat',
     'amazons3.region' => 'ap-south-1',
+    
+    'paper.downloading.time' => '08:00 PM',
+    
     'payu' => [
         'dev' => [
             'url' => 'https://test.payu.in',

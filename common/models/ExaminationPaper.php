@@ -62,6 +62,10 @@ class ExaminationPaper extends BaseExaminationPaper
         if (isset($params['date'])) {
             $modelAQ->andWhere($tableName.'.date =:date', [':date' => $params['date']]);
         }
+        
+        if (isset($params['isVerified'])) {
+            $modelAQ->andWhere($tableName.'.is_verified =:isVerified', [':isVerified' => $params['isVerified']]);
+        }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }

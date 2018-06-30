@@ -51,7 +51,7 @@ class ExamCenterCalendar extends BaseExamCenterCalendar {
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
 
-    public static function findByExamCenterId($examCenterCode, $params = []) {
+    public static function findByExamCenterCode($examCenterCode, $params = []) {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['examCenterCode' => $examCenterCode], $params));
     }
 

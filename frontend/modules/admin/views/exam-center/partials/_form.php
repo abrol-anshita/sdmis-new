@@ -4,12 +4,11 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
-$stateList = $districtList =[];
-if($model->id > 0) {
+$stateList = $districtList = [];
+if ($model->id > 0) {
     $stateList = \common\models\location\State::getStateDropdown(['countryCode' => $model->country_code]);
     $districtList = \common\models\location\District::getDistrictDropdown(['stateCode' => $model->state_code]);
 }
-
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -35,20 +34,22 @@ $form = ActiveForm::begin([
 <div class="row">
     <div class="col-md-6 col-sm-12 col-xs-12">
         <?=
-        $form->field($model, 'regional_code')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Name'
-        ]);
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
         $form->field($model, 'code')->textInput([
             'autofocus' => false,
             'class' => 'c9n-ippt',
-            'placeholder' => 'Name'
+            'placeholder' => 'Code',
+            'disabled' => ($model->code > 0) ? TRUE : FALSE
         ]);
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'regional_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        \common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select country', 'prompt' => 'Select Country']
+                )->label('Regional');
         ?>
     </div>
 </div>
@@ -87,7 +88,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                       \common\models\location\Country::getCountryDropdown(), ['class' => 'chzn-select country', 'prompt' => 'Select Country']
+                        \common\models\location\Country::getCountryDropdown(), ['class' => 'chzn-select country', 'prompt' => 'Select Country']
                 )->label('Country');
         ?>
     </div>
@@ -97,7 +98,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        $stateList, ['class' => 'chzn-select state', 'prompt' =>'Select State']
+                        $stateList, ['class' => 'chzn-select state', 'prompt' => 'Select State']
                 )->label('State');
         ?>
     </div>
@@ -107,7 +108,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        [], ['class' => 'chzn-select district', 'prompt' =>'Select District']
+                        [], ['class' => 'chzn-select district', 'prompt' => 'Select District']
                 )->label('District');
         ?>
     </div>
@@ -133,12 +134,12 @@ $form = ActiveForm::begin([
     </div>
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
-            $form->field($model, 'is_active', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
-            ])
-            ->dropDownList(
-                    ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
-            )->label('Status');
+                $form->field($model, 'is_active', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
+                )->label('Status');
         ?>
     </div>
 </div>

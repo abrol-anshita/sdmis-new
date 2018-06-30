@@ -1,5 +1,5 @@
 <?php
-$this->title = (isset($model->id) && $model->id > 0) ? "Update Exam Center" : "Create Exam Center";
+$this->title = (isset($model->code) && $model->code > 0) ? "Update Exam Center" : "Create Exam Center";
 
 $this->registerJs('ExamCenterController.summary()');
 ?>

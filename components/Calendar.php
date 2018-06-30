@@ -10,21 +10,21 @@ use yii\helpers\ArrayHelper;
  */
 class Calendar
 {
-
     public $startMonth;
     public $startYear;
 
-    public function build($month, $year, $type = 'general', $subjects = [], $days =[], $pagination = FALSE)
+    public function build($month, $year, $params =[])
     {
         $calendar = '<div class="is__calendar-view">';
         $calendar .='<div class="is__calendar-view__header">'.
             '<div class="is__calendar-view__header--ls">'.date('F', mktime(0,0,0,$month, 1, $year)).', '.$year.'</div>';
         
-        if ($pagination) {
+        //print_r($params['dateArr']);die;
+        if (isset($params['pagination']) && $params['pagination']) {
             $calendar .= ' <div class="is__calendar-view__header--rs">' .
                 '<div class="is__calendar-view__header--rs--arrows">' .
-                    '<span class="arrow-prev" data-date="'.date('d-M-Y', mktime(0,0,0,$month, 1, $year)).'"><i class="fa fa-angle-left"></i></span>' .
-                    '<span class="arrow-next" data-date="'.date('d-M-Y', mktime(0,0,0,$month, 1, $year)).'"><i class="fa fa-angle-right"></i></span>' .
+                    '<span class="arrow-prev" data-date="'.date('d-M-Y', strtotime('01-'.$params['dateArr'][0])).'"><i class="fa fa-angle-left"></i></span>' .
+                    '<span class="arrow-next" data-date="'.date('d-M-Y', strtotime('01-'.$params['dateArr'][1])).'"><i class="fa fa-angle-right"></i></span>' .
                 '</div>' .
             '</div>';
         }
@@ -59,12 +59,18 @@ class Calendar
             $date = date('Y-m-d', mktime(0, 0, 0, $month, $list_day, $year));
             $weekday = date('l', strtotime($date));
             //echo $weekday; die;
-            $cls = (!empty($days) && ArrayHelper::isIn(strtolower($weekday), $days)) ? "selected" : "";
+            $cls = (!empty($days) && ArrayHelper::isIn(strtolower($weekday), $days)) ? "active" : "";
             $span = '';
-            if($type == 'examinerDashboard' && ArrayHelper::keyExists($date, $subjects)) { 
+            if(isset($params['type']) && $params['type'] == 'examinerDashboard' && ArrayHelper::keyExists($date, $subjects)) { 
                 $span = '<span class="badge-area">'.$subjects[$date][0].'</span>';
             }
-            $calendar .= '<li  class="allocation '.$cls.'" data-date="' . date('d-m-Y', mktime(0, 0, 0, $month, $list_day, $year)) . '">'
+            
+            $seletedClass = $examCenterCode = '';
+            if(isset($params['type']) && $params['type'] == 'examCenterDashboard' && ArrayHelper::isIn($date, $params['calendarDates'])) { 
+              $cls .= ' active';
+              $examCenterCode = 'data-code="'.$params['code'].'"';
+            }
+            $calendar .= '<li  class="allocation '.$cls.'" data-date="' . date('d-m-Y', mktime(0, 0, 0, $month, $list_day, $year)) . '" '.$examCenterCode.'>'
                     . '<a href="javascript:;">' . $list_day . $span.'</a></li>';
             
             

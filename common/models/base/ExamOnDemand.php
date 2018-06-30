@@ -7,6 +7,7 @@ use Yii;
 /**
  * This is the model class for table "exam_on_demand".
  *
+ * @property int $id
  * @property int $exam_center_code
  * @property int $student_id
  * @property int $subject_code
@@ -47,6 +48,7 @@ class ExamOnDemand extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
+            'id' => Yii::t('app', 'ID'),
             'exam_center_code' => Yii::t('app', 'Exam Center Code'),
             'student_id' => Yii::t('app', 'Student ID'),
             'subject_code' => Yii::t('app', 'Subject Code'),

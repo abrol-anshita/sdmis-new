@@ -14,7 +14,7 @@ class UserController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::USER)) {
+        if ($action->id !== "profile" && !Yii::$app->user->hasModulePermission(Permission::USER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -53,6 +53,21 @@ class UserController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $userModel = $this->findByModel($guid);
+
+        $model = new \frontend\modules\admin\models\UserForm;
+        $model->attributes = $userModel->attributes;
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('User has been updated successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
+            }
+        }
+        return $this->render('create', ['model' => $model]);
+    }
+    
+    public function actionProfile()
+    {
+        $userModel = $this->findByModel(Yii::$app->user->identity->guid);
 
         $model = new \frontend\modules\admin\models\UserForm;
         $model->attributes = $userModel->attributes;

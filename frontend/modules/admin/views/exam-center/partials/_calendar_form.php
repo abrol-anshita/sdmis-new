@@ -33,15 +33,15 @@ $form = ActiveForm::begin([
 
 <?php if (Yii::$app->user->hasAdminUser()): ?>
     <?=
-            $form->field($model, 'exam_center_id', [
+            $form->field($model, 'exam_center_code', [
                 'template' => "{label}\n{input}\n{hint}\n{error}",
             ])
             ->dropDownList(
                     common\models\ExamCenter::getExamCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Exam Center']
-            )->label('Start Exam Center');
+            )->label('Exam Center Name');
     ?>
 <?php else: ?> 
-    <?= Html::activeHiddenInput($model, 'exam_center_id') ?>
+    <?= Html::activeHiddenInput($model, 'exam_center_code') ?>
 <?php endif; ?>
 <div class="row">
     <div class="col-md-6 col-sm-12 col-xs-12">

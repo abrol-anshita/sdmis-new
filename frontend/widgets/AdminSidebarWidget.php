@@ -13,7 +13,7 @@ use yii\helpers\Url;
  */
 class AdminSidebarWidget extends Widget
 {
-    private $menu;
+    private $menu = [];
 
     public function init()
     {
@@ -36,17 +36,17 @@ class AdminSidebarWidget extends Widget
         $this->menu = [
             'dashboard' => [
                 'icon' => 'fa fa-tachometer',
-                'url' => '/admin/exam-center/index',
+                'url' => '/admin/modules/exam-center/index',
                 'name' => 'Dashboard'
             ],
             'summary' => [
                 'icon' => 'fa fa-tachometer',
-                'url' => '/admin/exam-center/summary',
+                'url' => '/admin/modules/exam-center/summary',
                 'name' => 'Summary'
             ],
             'attendance' => [
                 'icon' => 'fa fa-file',
-                'url' => '/admin/exam-center/attendance',
+                'url' => '/admin/modules/exam-center/attendance',
                 'name' => 'Attendance'
             ],
             'practical-attendance' => [

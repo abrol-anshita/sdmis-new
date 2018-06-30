@@ -38,5 +38,4 @@
         <?php endif; ?>
     </div>
 </div>
-</div>
 <!-- End list of courses view -->

@@ -67,6 +67,7 @@ class ExamCenter extends BaseExamCenter
         if (isset($params['userId'])) {
             $modelAQ->andWhere('user_connection.user_id =:userId', [':userId' => $params['userId']]);
         }
+        
         if (isset($params['districtCode'])) {
             $modelAQ->andWhere($tableName . '.district_code =:districtCode', [':districtCode' => $params['districtCode']]);
         }
@@ -91,7 +92,7 @@ class ExamCenter extends BaseExamCenter
 
     public static function findByUserId($userId, $params = [])
     {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['userId' => $userId], $params));
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['userId' => $userId, 'joinUserConnection' => TRUE], $params));
     }
     
      public static function getExamCenterDropdown($params = [])
