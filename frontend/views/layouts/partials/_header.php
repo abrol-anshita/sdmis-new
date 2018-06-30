@@ -17,24 +17,27 @@ use yii\helpers\Url;
                         <div class="header__main__rs__info">
                             <ul>
                                 <li>
-                                    <span class="icon"><i class="fa fa-envelope"></i></span>
-                                    <a href="mailto:sap.nios@gmail.com">sap.nios@gmail.com</a>
-                                </li>
-                                <li>
                                     <span class="icon"><i class="fa fa-phone"></i></span>
-                                    Toll Free : <span>1800-180-9393</span>
+                                    <span class="resHide">Toll Free :</span> <span>1800-180-9393</span>
                                 </li>
                             </ul>
                         </div>
                         <div class="header__main__rs__login <?= !Yii::$app->student->isGuest ? 'loggedIn' : '' ?>">
                             <?php if (Yii::$app->student->isGuest) { ?>
-                            <a href="<?= Url::toRoute(['/auth/login']) ?>" class="user-info">
-                                    <span class="icon fa fa-user-circle"></span>
-                                    <div class="title">Login</div>
-                                </a>
-                            <?php } else { ?>
-                            <div class="user-info dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <a href="<?= Url::toRoute(['/auth/login']) ?>" class="user-info d-none">
                                 <span class="icon fa fa-user-circle"></span>
+                                <div class="title">Login</div>
+                            </a>
+                            <div class="user-info user-info--loggedIn dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <div class="user-image image-covered" style="background-image: url('<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/avatar.png')"></div>
+                                <div class="title">Mayank Mehendiratta</div>
+                            </div>
+                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                <?= Html::a('<span class="fa fa-sign-out"></span> Logout', ['/auth/logout'], ['data-method' => 'POST', 'data-params' => []]) ?>
+                            </div>
+                            <?php } else { ?>
+                            <div class="user-info user-info--loggedIn dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <div class="user-image image-covered" style="background-image: url('<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/avatar.png')"></div>
                                 <div class="title"><?= Yii::$app->student->identity->name; ?></div>
                             </div>
                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">

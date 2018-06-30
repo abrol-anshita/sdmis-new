@@ -9,7 +9,7 @@ use yii\bootstrap\ActiveForm;
 $this->title = 'Login';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
-<?php $form = ActiveForm::begin(['id' => 'login-form']); ?>
+<?php $form = ActiveForm::begin(['id' => 'login-form', 'options'=>['class'=> 'login__main']]); ?>
 <div class="login__content is__form">
     <form class="login__content-form">
         <h3 class="login__content-form-title">Login to your account</h3>

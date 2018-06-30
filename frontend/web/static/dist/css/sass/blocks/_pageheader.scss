@@ -7,17 +7,27 @@
         @include flexbox();
         @include justify-content(space-between);
         @include align-items(center);
+        @media #{$media-tablet} {
+            @include flex-direction(column,vertical);
+        }
         &--logo {
             width: 320px;
         }
         &__rs {
+            @media #{$media-tablet} {
+                @include flexbox();
+                @include justify-content(space-between);
+                @include align-items(center); 
+                width: $viewportSize;
+                @include margin-top(12);
+            }
             &__info {
                 li {
                     @include flexbox();
                     @include align-items(center);
                     @include font-size(13);
                     line-height: 1;
-                    margin-top: 12px;
+                    @include margin-top(12);
                     span {
                         @extend .font-bold;
                         &.icon {
@@ -39,14 +49,23 @@
                         @include font-size(13);
                         line-height: 1;
                     }
+                    @media #{$media-tablet} {
+                        @include margin-top(0);
+                        span {
+                            &.icon, &.resHide {
+                                display: none;
+                            }
+                        }
+                    }
                 }
             }
             &__login {
                 background: $blue none repeat scroll 0 0;
                 @include margin-top(15);
                 width: $viewportSize;
-                &.loggedIn {
-                    text-align: left;
+                max-width: 185px;
+                @media #{$media-tablet} {
+                    @include margin-top(0);
                 }
                 .user-info {
                     @include flexbox();
@@ -64,11 +83,23 @@
                         @include font-size(13);
                         line-height: 1;
                     }
-                    &.dropdown-toggle {
-                        &:after {
-                            display: none;
+                    .user-image {
+                        @include size(25px);
+                        @include border-radius(50px);
+                        @include margin-right(10);
+                    }
+                    &--loggedIn {
+                        @include justify-content(flex-start);
+                        .title {
+                            text-overflow: ellipsis;
+                            overflow: hidden;
+                            white-space: nowrap;
+                            width: calc(100% - 46px);
                         }
                     }
+                }
+                .dropdown-menu {
+                    @include border-radius(0);
                 }
             }
         }

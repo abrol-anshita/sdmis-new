@@ -2,6 +2,11 @@
 ================================ */
 
 .login {
+    &__main {
+        min-height: calc(100vh - 221px);
+        @include flexbox();
+        @include align-items(center);
+    } 
     &__content {
         background: $white none repeat scroll 0 0;
         border: 1px solid $border;
