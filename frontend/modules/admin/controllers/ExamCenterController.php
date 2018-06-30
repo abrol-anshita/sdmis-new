@@ -122,6 +122,9 @@ class ExamCenterController extends AdminController
         }
     }
 
+    /**
+     *  get attendance
+     */
     public function actionAttendance()
     {   
         $this->layout = false;
@@ -158,14 +161,61 @@ class ExamCenterController extends AdminController
         ]);
     }
 
-    public function actionAttendanceGetData($page = NULL)
+    /**
+     *  get practical attendance
+     */
+    public function actionPracticalAttendance($pdf = NULL, $start = NULL, $end = NULL)
+    {
+        if (!Yii::$app->user->hasExamCenterUser()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        if(isset($pdf) && !empty($pdf)) {
+
+            $this->layout = false;
+            if(empty($start) || empty($end)) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'From and To date are required!'));
+            }
+            else if(strtotime($start) > strtotime($end)) {
+                
+                throw new \components\exceptions\AppException(Yii::t('app', 'From never large to date!'));
+            }
+            else if(strtotime($end) > time()) {
+                throw new \components\exceptions\AppException(Yii::t('app', "You can't download future dates attendance!"));
+            }
+
+            // exam-center detail
+            $params = [];
+            $params['joinUserConnection'] = true;
+            $params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+            $examCenterModel = \common\models\ExamCenter::findByUserId(Yii::$app->user->id, $params);
+
+            if ($examCenterModel === NULL) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+            }
+
+            $examCenterName = $this->__generateExamCenterName($examCenterModel);
+            return $this->render('attendance', [
+                'examCenterModel' => $examCenterModel,
+                'examCenterName' => $examCenterName,
+                'isPractical' => $pdf,
+                'startDate' => $start,
+                'toDate' => $end
+            ]);
+
+        }
+
+        return $this->render('practical-attendance');
+    }
+
+    public function actionAttendanceGetData($page = NULL, $practical = NULL, $startDate = NULL, $toDate = NULL)
     {
         $offset =  ($page == 0) ? $page : ($page * ExamCenter::ATTENDANCE_RECORD_LIMIT);
 
         $params = [];
         $params['joinUserConnection'] = true;
         $params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
-        $examCenterModel = \common\models\ExamCenter::findByUserId(Yii::$app->user->id, $params);
+        $examCenterModel = ExamCenter::findByUserId(Yii::$app->user->id, $params);
         
         $queryParams = [];
         $queryParams['resultCount'] = ModelCache::RETURN_ALL;
@@ -174,13 +224,21 @@ class ExamCenterController extends AdminController
         $queryParams['joinSubject'] = 'subject';
         $queryParams['joinCourse'] = 'course';
         $queryParams['examCenterCode'] = $examCenterModel->code;
-        $queryParams['confirmDate'] = date('Y-m-d');
         $queryParams['offset'] = $offset;
         $queryParams['limit'] = ExamCenter::ATTENDANCE_RECORD_LIMIT;
         $queryParams['orderBy'] = ['subject.code' => SORT_ASC, 'course.code' => SORT_ASC, 'student.id' => SORT_ASC];
         //$queryParams['is_paid'] = ACTIVE;
         //$queryParams['Registration.is_approved'] = ACTIVE;
         //$queryParams['AND']['not']['enrollment_no'] = '';
+
+        if(isset($practical) && $practical == \common\models\Subject::IS_PRACTICAL_YES) {
+            $queryParams['subjectIsPractical'] = \common\models\Subject::IS_PRACTICAL_YES;
+            $queryParams['confirmFromDate'] = $startDate;
+            $queryParams['confirmToDate'] = $toDate;
+        }
+        else {
+            $queryParams['confirmDate'] = date('Y-m-d');
+        }        
 
         $examOnDemandModel = \common\models\ExamOnDemand::findByExamCenterCode($examCenterModel->code, $queryParams);
 

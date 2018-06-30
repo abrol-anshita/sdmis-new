@@ -12,6 +12,10 @@ use common\models\base\Subject as BaseSubject;
  */
 class Subject extends BaseSubject
 {
+
+    const IS_PRACTICAL_NO = 0;
+    const IS_PRACTICAL_YES = 1;
+
     /**
      * @inheritdoc
      */

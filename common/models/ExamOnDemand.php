@@ -50,6 +50,10 @@ class ExamOnDemand extends BaseExamOnDemand
             if (isset($params['joinCourse'])) {
                 $modelAQ->innerJoin('course', 'course.code = subject.course_code');
             }
+
+            if (isset($params['subjectIsPractical'])) {
+                $modelAQ->andWhere('subject.is_practical =:isPractical', [':isPractical' => $params['subjectIsPractical']]);
+            }
         }
 
         if (isset($params['joinStudent'])) {
@@ -67,6 +71,14 @@ class ExamOnDemand extends BaseExamOnDemand
         
         if (isset($params['yearlyDate'])) {
             $modelAQ->andWhere('YEAR('.$tableName.'.confirm_date) = YEAR("'.$params['yearlyDate'].'")');
+        }
+
+        if (isset($params['confirmFromDate'])) {
+            $modelAQ->andWhere(['>=', $tableName.'.confirm_date', date('Y-m-d', strtotime($params['confirmFromDate']))]);
+        }
+
+        if (isset($params['confirmToDate'])) {
+            $modelAQ->andWhere(['<=', $tableName.'.confirm_date', date('Y-m-d', strtotime($params['confirmToDate']))]);
         }
         
         if (isset($params['groupBy'])) {
