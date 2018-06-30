@@ -39,6 +39,7 @@ return [
         'submerchantKey' => '1234',
         'paymentMode' => '9',
         'defaultStatus' => '2',
+        'returnPath' => $domain.'/payment/icici-response',
         'dev' => [
             'aesKey' => '1234567891234567'
         ],

@@ -31,8 +31,7 @@ class TransactionLog extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['id'], 'required'],
-            [['id', 'transaction_id', 'created_on'], 'integer'],
+            [['transaction_id', 'created_on'], 'integer'],
             [['request_type', 'log'], 'string'],
             [['id'], 'unique'],
             [['transaction_id'], 'exist', 'skipOnError' => true, 'targetClass' => Transaction::className(), 'targetAttribute' => ['transaction_id' => 'id']],

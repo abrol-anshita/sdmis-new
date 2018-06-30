@@ -24,7 +24,8 @@ class Icici extends \yii\base\Component
     public $paymentMode;
     public $defaultStatus;
     public $verifyUrl = 'https://eazypay.icicibank.com/EazyPGVerify';
-    public $response = 'http://admin.nios.co.in/payment/icici-response';
+    public $response;
+    public $postData;
 
     public function __construct($config = [])
     {
@@ -40,6 +41,7 @@ class Icici extends \yii\base\Component
         $this->url = $config['url'];
         $this->paymentMode = $config['paymentMode'];
         $this->defaultStatus = $config['defaultStatus'];
+        $this->response = $config['returnPath'];
     }
 
     public function aes128Encrypt($str, $key)
@@ -68,7 +70,7 @@ class Icici extends \yii\base\Component
         foreach ($params as $key => $val) {
             $query .= $key . "=" . $val . "&";
         }
-        $this->url = rtrim($query, "&");
+        $this->postData = rtrim($query, "&");
     }
 
 }

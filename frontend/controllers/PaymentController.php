@@ -222,7 +222,7 @@ class PaymentController extends HomeController {
             $mandatory_fields = $orderId . "|" . $this->iciciObj->submerchantKey . "|" . $amount;
 
             $course = \Yii::$app->student->identity->course_code;
-            $optional_fields = "|20|20|20|20|20|20";
+            $optional_fields = $orderId. "|". \Yii::$app->student->identity->id. "|" .$course. "|".\Yii::$app->student->identity->stream_code;
 
             // Start Encrypted Form 
             $enc_ref_no = $this->iciciObj->aes128Encrypt($orderId, $this->iciciObj->aesKey);
@@ -233,15 +233,14 @@ class PaymentController extends HomeController {
             $enc_mandacory_fields = $this->iciciObj->aes128Encrypt($mandatory_fields, $this->iciciObj->aesKey);
             $enc_optional_fields = $this->iciciObj->aes128Encrypt($optional_fields, $this->iciciObj->aesKey);
 
-            $postParams['course'] = $course;
-            $postParams['optionalFields'] = $optional_fields;
-            $postParams['encRefNo'] = $enc_ref_no;
-            $postParams['encAmount'] = $enc_amount;
-            $postParams['encSubmerchantId'] = $enc_submerchant_id;
-            $postParams['encReturnUrl'] = $enc_return_url;
-            $postParams['encPaymode'] = $enc_paymode;
-            $postParams['encMandatoryFields'] = $enc_mandacory_fields;
-            $postParams['encOptionalFields'] = $enc_optional_fields;
+            $postParams['merchantid'] = $this->iciciObj->merchantKey;
+            $postParams['optional fields'] = $enc_optional_fields;
+            $postParams['Reference No'] = $enc_ref_no;
+            $postParams['transaction amount'] = $enc_amount;
+            $postParams['submerchantid'] = $enc_submerchant_id;
+            $postParams['returnurl'] = $enc_return_url;
+            $postParams['paymode'] = $enc_paymode;
+            $postParams['mandatory fields'] = $enc_mandacory_fields;
 
             $transactionData = [
                 'transaction_id' => $orderId,
@@ -256,16 +255,7 @@ class PaymentController extends HomeController {
             if (!$transactionId) {
                 throw new \components\exceptions\AppException("Sorry, While processing payment has been raise error. Please try again.");
             }
-            // save into transaction detail
-            $transactionDetailModel = new \common\models\base\TransactionDetail();
-            $transactionDetailModel->isNewRecord = TRUE;
-            $transactionDetailModel->transaction_id = $transactionId;
-            $transactionDetailModel->type = \common\models\StudentFees::ADMISSION;
-            $transactionDetailModel->unit_amount = '';
-            $transactionDetailModel->no_of_unit = '';
-            $transactionDetailModel->total_amount = $amount;
-            $transactionDetailModel->description = 'Testing';
-            $transactionDetailModel->save();
+            
             // save into transaction log
             $transactionLogModel = new \common\models\base\TransactionLog;
             $transactionLogModel->isNewRecord = TRUE;
@@ -281,8 +271,14 @@ class PaymentController extends HomeController {
         }
         $this->iciciObj->getPaymentUrl($postParams);
         $url = $this->iciciObj->url;
-        //'https://eazypay.icicibank.com/EazyPG?merchantid=166859&mandatory fields=' . $enrt_mandacory_fields1 . '&optional fields=' . $enrt_optional_fieldss . '&returnurl=' . $enrt_return_url . '&Reference No=' . $enrt_ref_nol . '&submerchantid=' . $enr1_sub_merchant_id . '&transaction amount=' . $enrt_amount1 . '&paymode=' . $enrt_paymode;
-        $this->redirect('https://eazypay.icicibank.com/EazyPG?'.$url);
+//        print"<pre>";print_r($this->iciciObj);
+//        print"<pre>";print_r($postParams);die;
+//        'https://eazypay.icicibank.com/EazyPG?merchantid=166859&mandatory fields=' . $enrt_mandacory_fields1 . '&optional fields=' . $enrt_optional_fieldss . '&returnurl=' . $enrt_return_url . '&Reference No=' . $enrt_ref_nol . '&submerchantid=' . $enr1_sub_merchant_id . '&transaction amount=' . $enrt_amount1 . '&paymode=' . $enrt_paymode;
+//        $this->redirect('https://eazypay.icicibank.com/EazyPG?'.$url);
+        return $this->renderPartial('icici-redirect', [
+                    'action' => $this->iciciObj->url,
+                    'paramList' => $this->iciciObj->postData //$postParams //
+        ]);
     }
 
     public function actionIciciResponse() {
