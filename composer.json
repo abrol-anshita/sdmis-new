@@ -20,7 +20,8 @@
         "yiisoft/yii2-swiftmailer": "*",
         "yiisoft/yii2-redis": "*",
         "sendgrid/sendgrid": "*",
-        "aws/aws-sdk-php": "*"
+        "aws/aws-sdk-php": "*",
+        "spipu/html2pdf": "*"
     },
     "require-dev": {
          "yiisoft/yii2-codeception": "*",

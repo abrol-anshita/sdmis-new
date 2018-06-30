@@ -808,4 +808,24 @@ class RegistrationController extends AppController {
         }
     }
 
+    public function actionHallTicket(){
+        if (empty(Yii::$app->student->identity->guid)) {
+            return $this->redirect(['/auth/login']);
+        }
+
+        $queryParams = [];
+        $queryParams['resultCount'] = ModelCache::RETURN_ALL;
+        $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+        $queryParams['joinStudent'] = 'student';
+        $queryParams['joinSubject'] = 'subject';
+        $queryParams['joinCourse'] = 'course';
+        //$queryParams['is_paid'] = 1;
+        //$queryParams['is_approved'] = 1;
+        //'AND' => array('not' => array('Registration.enrollment_no' => ''))
+
+        $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId(Yii::$app->student->identity->id, $queryParams);
+
+        return $this->render('hall-ticket', ['examOnDemandModel' => $examOnDemandModel]);
+    }
+
 }
