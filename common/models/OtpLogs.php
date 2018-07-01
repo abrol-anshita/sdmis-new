@@ -71,7 +71,7 @@ class OtpLogs extends BaseOtpLogs {
         return self::findByParams($params);
     }
 
-    public function generateOtp($type = NULL) {
+    public static function generateOtp($type = NULL) {
         if (empty($type)) {
             throw new \components\exceptions\AppException('Type can\'t be empty or Invalid Type');
         }
@@ -84,7 +84,7 @@ class OtpLogs extends BaseOtpLogs {
         }
     }
 
-    public function validateOtp($params = []) {
+    public static function validateOtp($params = []) {
         if (empty($params)) {
             throw new \components\exceptions\AppException('Invalid Args Supplied');
         }

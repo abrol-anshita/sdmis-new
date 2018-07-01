@@ -95,5 +95,13 @@ class User extends \yii\web\User
         }
         return ($this->getIdentity()->role_id == Role::ROLE_ONDEMAND) ? TRUE : FALSE;
     }
+    
+    public function hasVerifierUser()
+    {
+        if ($this->hasSuperAdminUser()) {
+            return TRUE;
+        }
+        return ($this->getIdentity()->role_id == Role::ROLE_VERIFIER) ? TRUE : FALSE;
+    }
 
 }

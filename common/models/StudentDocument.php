@@ -49,6 +49,10 @@ class StudentDocument extends BaseStudentDocument
         if (isset($params['mediaId'])) {
             $modelAQ->andWhere($tableName . '.media_id =:mediaId', [':mediaId' => $params['mediaId']]);
         }
+        
+        if (isset($params['joinMedia'])) {
+            $modelAQ->innerJoin('media', 'media.id = student_document.media_id');
+        }
 
         if (isset($params['approvedBy'])) {
             $modelAQ->andWhere($tableName . '.approved_by =:approvedBy', [':approvedBy' => $params['approvedBy']]);

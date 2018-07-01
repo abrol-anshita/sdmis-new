@@ -14,6 +14,8 @@ use yii\data\ActiveDataProvider;
 class StudentSearch extends \common\models\Student
 {
     public $name;
+    public $course_code;
+    public $stream_code;
 
     /**
      * @inheritdoc
@@ -22,6 +24,7 @@ class StudentSearch extends \common\models\Student
     {
         return [
             [['name'], 'string'],
+            [['course_code', 'stream_code'], 'integer']
         ];
     }
 

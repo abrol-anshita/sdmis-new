@@ -20,6 +20,7 @@ class Role extends BaseRole
     const ROLE_EXAMINER = 6;
     const ROLE_ACCOUNTNAT = 7;
     const ROLE_MPDD = 8;
+    const ROLE_VERIFIER = 9;
     
     const RESERVED_ROLE = [
         'SuperAdmin', 'Admin', 'RegionalCenter', 'OnDemand', 'ExamCenter', 'Examiner', 'Accountant', 'MPDD'

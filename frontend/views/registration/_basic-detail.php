@@ -9,8 +9,8 @@ $this->registerJs('RegistrationController.createUpdate();');
 $filled_state = Yii::$app->session->get('filled_state');
 $disableClass = '';
 $disableClassAddr = '';
-$disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? 'disabled' : '';
-$disableClassAddr = !empty($model->same_as_permanent_address) ? 'disabled' : '';
+$disableClass = '';//!empty($model->email_verified) && !empty($model->mobile_verified) ? 'disabled' : '';
+$disableClassAddr = ''; //!empty($model->same_as_permanent_address) ? 'disabled' : '';
 $courseCode = Yii::$app->student->isGuest ? Yii::$app->session->get('course_code') : Yii::$app->student->identity->course_code;
 ?>
 <?php
