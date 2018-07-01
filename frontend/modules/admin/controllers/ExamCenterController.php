@@ -182,22 +182,22 @@ class ExamCenterController extends AdminController
 
     public function actionCreateCalendar()
     {
-        if (!Yii::$app->user->hasAdminUser()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+//        if (!Yii::$app->user->hasAdminUser()) {
+//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+//        }
         
         $model = new \frontend\modules\admin\models\CalenderForm;
-        if (!Yii::$app->user->hasAdminUser() && !Yii::$app->user->hasExamCenterUser()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+//        if (!Yii::$app->user->hasAdminUser() && !Yii::$app->user->hasExamCenterUser()) {
+//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+//        }
 
-        if (Yii::$app->user->hasExamCenterUser()) {
-            $examCenterModel = ExamCenter::findByUserId(Yii::$app->user->id);
-            if ($examCenterModel === NULL) {
-                throw new \components\exceptions\AppException("Sorry, You are trying to access exam center doesn't exist or deleted");
-            }
-            $model->exam_center_code = $examCenterModel['code'];
-        }
+//        if (Yii::$app->user->hasExamCenterUser()) {
+//            $examCenterModel = ExamCenter::findByUserId(Yii::$app->user->id);
+//            if ($examCenterModel === NULL) {
+//                throw new \components\exceptions\AppException("Sorry, You are trying to access exam center doesn't exist or deleted");
+//            }
+//            $model->exam_center_code = $examCenterModel['code'];
+//        }
 
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {

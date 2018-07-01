@@ -41,7 +41,7 @@ $form = ActiveForm::begin([
                 $form->field($model, 'type', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList(['EMAIL' => 'EMAIL', 'SMS' => 'SMS'], ['class' => 'chzn-select']
+                ->dropDownList(['EMAIL' => 'EMAIL', 'SMS' => 'SMS', 'DOC' => 'DOC'], ['class' => 'chzn-select']
                 )->label('Select Template Type')
         ?>
     </div>
@@ -59,7 +59,7 @@ $form = ActiveForm::begin([
 
 <div class="row">
     <div class="col-md-12 col-sm-12 col-xs-12">
-        <span>Tags : <?= print_r(array_values(\Yii::$app->params['template']['keywords'])); ?></span>   
+        <span>Tags : <?= implode(' || ',array_values(\Yii::$app->params['template']['keywords'])); ?></span>   
     </div>
 </div>
 

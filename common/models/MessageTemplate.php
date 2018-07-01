@@ -7,6 +7,10 @@ use common\models\base\MessageTemplate as BaseMessageTemplate;
 
 class MessageTemplate extends BaseMessageTemplate
 {
+    
+    const TEMPLATE_EMAIL = 'EMAIL';
+    const TEMPLATE_SMS = 'SMS';
+    const TEMPLATE_DOC_REASON = 'DOC';
 
     /**
      * @inheritdoc
@@ -44,6 +48,10 @@ class MessageTemplate extends BaseMessageTemplate
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
         }
+        
+        if (isset($params['type'])) {
+            $modelAQ->andWhere($tableName . '.type =:type', [':type' => $params['type']]);
+        }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
@@ -56,6 +64,11 @@ class MessageTemplate extends BaseMessageTemplate
     public static function findByGuid($guid, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
+    }
+    
+    public static function findByType($type, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['type' => $type], $params));
     }
 
 }

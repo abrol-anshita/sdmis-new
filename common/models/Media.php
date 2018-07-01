@@ -115,6 +115,11 @@ class Media extends BaseMedia
 
         return $mediaIds;
     }
+    
+    public static function findById($id, $params=[])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
 
     private static function findByParams($params = [])
     {

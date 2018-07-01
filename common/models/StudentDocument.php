@@ -26,6 +26,10 @@ class StudentDocument extends BaseStudentDocument
     const X_CERTIFICATE = 11;
     const PREV_CERTIFICATE = 12;
     
+    const IS_APPROVED_NO = 0;
+    const IS_APPROVED_YES = 1;
+    const IS_REJECTED_YES = 2;
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -36,6 +40,10 @@ class StudentDocument extends BaseStudentDocument
         }
         else {
             $modelAQ->select($tableName . '.*');
+        }
+        
+        if (isset($params['id'])) {
+            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
         }
 
         if (isset($params['studentId'])) {
@@ -54,8 +62,12 @@ class StudentDocument extends BaseStudentDocument
             $modelAQ->innerJoin('media', 'media.id = student_document.media_id');
         }
 
-        if (isset($params['approvedBy'])) {
-            $modelAQ->andWhere($tableName . '.approved_by =:approvedBy', [':approvedBy' => $params['approvedBy']]);
+        if (isset($params['modifiedBy'])) {
+            $modelAQ->andWhere($tableName . '.modified_by =:modifiedBy', [':modifiedBy' => $params['modifiedBy']]);
+        }
+        
+        if (isset($params['modifiedDate'])) {
+            $modelAQ->andWhere($tableName . '.modified_date =:modifiedDate', [':modifiedDate' => $params['modifiedDate']]);
         }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);

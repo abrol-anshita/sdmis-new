@@ -11,6 +11,16 @@ $prevSubjectParams = [
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
 ];
 $studentPrevSubjects = \common\models\StudentPreviousSubject::findByStudentId($model->id, $prevSubjectParams);
+
+
+$docParams = [
+    'selectCols' => ['student_document.*', 'media.cdn_path'],
+    'joinMedia' => TRUE,
+    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+];
+$studentDocuments = \common\models\StudentDocument::findByStudentId($model->id, $docParams);
+
+$this->registerJs('VerifierController.summary()');
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php', ['backUrl' => \yii\helpers\Url::toRoute(['exam-center/index'])]) ?>
 <div class="page-main-content">
@@ -22,72 +32,35 @@ $studentPrevSubjects = \common\models\StudentPreviousSubject::findByStudentId($m
                     <div class="is__review-container">
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">DOCUMENTS</span></div>
-                        <ul class="is__review-section__img-wrap">
-                            <li>
-                                <a href="javascript:;">
-                                    <figure>
-                                        <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
-                                        <figcaption>Photo</figcaption>
-                                    </figure>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="javascript:;">
-                                    <figure>
-                                        <img src="https://privacy.google.com/images/og-image-v1.png" alt="image">
-                                        <figcaption>Identity Document</figcaption>
-                                    </figure>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="javascript:;">
-                                    <figure>
-                                        <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
-                                        <figcaption>Photo</figcaption>
-                                    </figure>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="javascript:;">
-                                    <figure>
-                                        <img src="https://privacy.google.com/images/og-image-v1.png" alt="image">
-                                        <figcaption>Identity Document</figcaption>
-                                    </figure>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="javascript:;">
-                                    <figure>
-                                        <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
-                                        <figcaption>Photo</figcaption>
-                                    </figure>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="javascript:;">
-                                    <figure>
-                                        <img src="https://privacy.google.com/images/og-image-v1.png" alt="image">
-                                        <figcaption>Identity Document</figcaption>
-                                    </figure>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="javascript:;">
-                                    <figure>
-                                        <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
-                                        <figcaption>Photo</figcaption>
-                                    </figure>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="javascript:;">
-                                    <figure>
-                                        <img src="https://privacy.google.com/images/og-image-v1.png" alt="image">
-                                        <figcaption>Identity Document</figcaption>
-                                    </figure>
-                                </a>
-                            </li>
-                        </ul>
+                            <?php if (!empty($studentDocuments)): ?>
+                                <ul class="is__review-section__img-wrap">
+                                    <?php foreach ($studentDocuments as $doc): ?>
+                                      <?php $update = 1;
+                                        if ($doc['is_approved'] !== \common\models\StudentDocument::IS_APPROVED_YES || $doc['is_approved'] !== \common\models\StudentDocument::IS_REJECTED_YES) {
+                                            $update = 0;
+                                        }    
+                                        ?>
+                                        <li>
+                                            <figure>
+                                                <img src="<?= $doc['cdn_path'] ?>" alt="image">
+                                            </figure>
+                                            <div class="content-section">
+                                                <div class="content-section--title"><?= \common\models\StudentDocument::getTypeName($doc['type']) ?></div>
+                                                <div class="content-section--action action--block" <?php if (!$update):?> data-guid="<?= $model->guid ?>" data-mid="<?= $doc['media_id'] ?>" <?php endif ?>>
+                                                    <?php if ($doc['is_approved'] && $doc['is_approved'] == \common\models\StudentDocument::IS_APPROVED_YES): ?>
+                                                        <a class="approve " href="javascript:;"><i class="fa fa-check"></i>Approved</a>
+                                                    <?php elseif ($doc['is_approved'] == \common\models\StudentDocument::IS_REJECTED_YES): ?>
+                                                        <a class="reject" href="javascript:;"><i class="fa fa-close"></i>Rejected</a>
+                                                    <?php else: ?>
+                                                        <a class="approve approveDoc" href="javascript:;"><i class="fa fa-check"></i>Approve</a>
+                                                        <a class="reject rejectDoc" href="javascript:;"><i class="fa fa-close"></i>Reject</a>
+                                                    <?php endif; ?>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            <?php endif; ?>
                             <div class="is__review-section--title"><span class="text">Basic Details</span></div> 
                             <ul class="is__review-section__list">
                                 <li>

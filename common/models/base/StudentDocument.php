@@ -7,21 +7,20 @@ use Yii;
 /**
  * This is the model class for table "student_document".
  *
+ * @property int $id
  * @property int $student_id
  * @property int $media_id
- * @property string $comment
- * @property int $approved_by
- * @property int $approved_date
+ * @property int $type
+ * @property int $is_approved
+ * @property int $modified_by
+ * @property int $modified_date
  *
- * @property User $approvedBy
+ * @property User $modifiedBy
  * @property Media $media
  * @property Student $student
  */
 class StudentDocument extends \yii\db\ActiveRecord
 {
-    public static function primaryKey() {
-        return ['student_id', 'media_id'];
-    }
     /**
      * {@inheritdoc}
      */
@@ -36,9 +35,8 @@ class StudentDocument extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['student_id', 'media_id', 'approved_by', 'approved_date', 'type'], 'integer'],
-            [['comment'], 'string'],
-            [['approved_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['approved_by' => 'id']],
+            [['student_id', 'media_id', 'type', 'is_approved', 'modified_by', 'modified_date'], 'integer'],
+            [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
             [['media_id'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['media_id' => 'id']],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
         ];
@@ -50,20 +48,22 @@ class StudentDocument extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
+            'id' => Yii::t('app', 'ID'),
             'student_id' => Yii::t('app', 'Student ID'),
             'media_id' => Yii::t('app', 'Media ID'),
-            'comment' => Yii::t('app', 'Comment'),
-            'approved_by' => Yii::t('app', 'Approved By'),
-            'approved_date' => Yii::t('app', 'Approved Date'),
+            'type' => Yii::t('app', 'Type'),
+            'is_approved' => Yii::t('app', 'Is Approved'),
+            'modified_by' => Yii::t('app', 'Modified By'),
+            'modified_date' => Yii::t('app', 'Modified Date'),
         ];
     }
 
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getApprovedBy()
+    public function getModifiedBy()
     {
-        return $this->hasOne(User::className(), ['id' => 'approved_by']);
+        return $this->hasOne(User::className(), ['id' => 'modified_by']);
     }
 
     /**

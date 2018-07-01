@@ -1,0 +1,88 @@
+<?php
+
+namespace common\models;
+
+use Yii;
+use common\models\base\Notification as BaseNotification;
+
+/**
+ * Description of Notification
+ *
+ * @author Pawan
+ */
+class Notification extends BaseNotification
+{
+    
+      /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on'],
+                ],
+            ],
+        ];
+    }
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select('notification.*');
+        }
+
+        if (isset($params['id'])) {
+            $modelAQ->andWhere('notification.id =:id', [':id' => $params['id']]);
+        }
+
+        if (isset($params['studentId'])) {
+            $modelAQ->andWhere('notification.student_id =:studentId', [':studentId' => $params['studentId']]);
+        }
+        
+        if (isset($params['userId'])) {
+            $modelAQ->andWhere('notification.user_id =:userId', [':userId' => $params['userId']]);
+        }
+        
+        if (isset($params['studentDocumentId'])) {
+            $modelAQ->andWhere('notification.student_document_id =:studentDocumentId', [':studentDocumentId' => $params['studentDocumentId']]);
+        }
+        
+        if (isset($params['userCreatedBy'])) {
+            $modelAQ->andWhere('notification.user_created_by =:userCreatedBy', [':userCreatedBy' => $params['userCreatedBy']]);
+        }
+        
+         if (isset($params['studentCreatedBy'])) {
+            $modelAQ->andWhere('notification.student_created_by =:studentCreatedBy', [':studentCreatedBy' => $params['studentCreatedBy']]);
+        }
+
+        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+    }
+    
+    public static function findById($id, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+    
+    public function saveNotification($data)
+    {
+        try {
+            $model = new Notification;
+            $model->setAttributes($data);
+            if ($model->save()) {
+                return $model->id;
+            }
+        }
+        catch (Exception $ex) {
+            throw $ex;
+        }
+        return FALSE;
+    }
+
+}

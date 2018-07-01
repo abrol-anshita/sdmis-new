@@ -69,6 +69,7 @@ use yii\helpers\Html;
             <div class="loading__spinner-overlay"></div>
         </div>
         <?= $this->render('partials/_javascript.php') ?>
+        <?= $this->render('partials/_notification-modal.php') ?>
         <?php $this->endBody() ?>
     </body>
 </html>
