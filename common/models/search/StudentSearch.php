@@ -16,6 +16,13 @@ class StudentSearch extends \common\models\Student
     public $name;
     public $course_code;
     public $stream_code;
+    public $type;
+    public $admissionStatus;
+    public $bookStatus;
+    public $fromDate;
+    public $toDate;
+    public $existingLearner;
+    public $toc;
 
     /**
      * @inheritdoc
@@ -28,14 +35,14 @@ class StudentSearch extends \common\models\Student
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
-    public function scenarios()
-    {
-        // bypass scenarios() implementation in the parent class
-        return Model::scenarios();
-    }
+//    /**
+//     * @inheritdoc
+//     */
+//    public function scenarios()
+//    {
+//        // bypass scenarios() implementation in the parent class
+//        return Model::scenarios();
+//    }
 
     /**
      * Creates data provider instance with search query applied
@@ -54,8 +61,14 @@ class StudentSearch extends \common\models\Student
         ]);
 
         $this->load($params);
+
+        if (isset($this->type) && !empty($this->type)) {
+            $paystatus = ($this->type == Student::TYPE_PAID) ? 1 : 0;
+            $query->andFilterWhere(['student.pay_status' => $paystatus]);
+        }
+
         $query->andFilterWhere(['like', 'student.name', $this->name]);
-        $query->orderBy(['board.created_on' => SORT_DESC]);
+        $query->orderBy(['student.created_on' => SORT_DESC]);
 
         return $dataProvider;
     }

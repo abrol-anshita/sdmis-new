@@ -14,6 +14,9 @@ use common\models\base\Student as BaseStudent;
 class Student extends BaseStudent implements IdentityInterface
 {
 
+    const TYPE_PAID = 'paid';
+    const TYPE_UNPAID = 'unpaid';
+
     /**
      * @inheritdoc
      */

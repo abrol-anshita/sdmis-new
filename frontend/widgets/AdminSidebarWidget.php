@@ -86,10 +86,33 @@ class AdminSidebarWidget extends Widget
     public function adminMenu()
     {
         $this->menu = [
+
             'dashboard' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => '/admin/home/index',
                 'name' => 'Dashboard'
+            ],
+            'registration' => [
+                'icon' => 'fa fa-users',
+                'url' => '',
+                'name' => 'Registrations',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-recycle',
+                        'url' => Url::toRoute(['student/index']),
+                        'name' => 'Dashboard',
+                    ],
+                    [
+                        'icon' => 'fa fa fa-key',
+                        'url' => Url::toRoute(['student/registration','type'=>  \common\models\Student::TYPE_PAID]),
+                        'name' => 'Paid Summary'
+                    ],
+                    [
+                        'icon' => 'fa fa fa-key',
+                        'url' => Url::toRoute(['student/registration','type'=>  \common\models\Student::TYPE_UNPAID]),
+                        'name' => 'Unpaid Summary'
+                    ]
+                ]
             ],
             'user' => [
                 'icon' => 'fa fa-users',
@@ -214,59 +237,12 @@ class AdminSidebarWidget extends Widget
     
     private function accountantMenu()
     {
-        return $this->menu = [
-            'registration' => [
-                'icon' => 'fa fa-users',
-                'url' => '',
-                'name' => 'Registrations',
-                'children' => [
-                    [
-                        'icon' => 'fa fa-recycle',
-                        'url' => Url::toRoute(['account/']),
-                        'name' => 'Dashboard',
-                    ],
-                    [
-                        'icon' => 'fa fa fa-key',
-                        'url' => '/admin/role',
-                        'name' => 'Paid Summary'
-                    ],
-                    [
-                        'icon' => 'fa fa fa-key',
-                        'url' => '/admin/role',
-                        'name' => 'Unpaid Summary'
-                    ]
-                ]
-            ],
-        ];
+        return $this->menu = [];
     }
 
     private function mpddMenu()
     {
-        return $this->menu = [
-
-            'registration' => [
-                'icon' => 'fa fa-users',
-                'url' => '',
-                'name' => 'Registrations',
-                'children' => [
-                    [
-                        'icon' => 'fa fa-recycle',
-                        'url' => '/admin/user/index',
-                        'name' => 'Dashboard',
-                    ],
-                    [
-                        'icon' => 'fa fa fa-key',
-                        'url' => '/admin/role',
-                        'name' => 'Paid Summary'
-                    ],
-                    [
-                        'icon' => 'fa fa fa-key',
-                        'url' => '/admin/role',
-                        'name' => 'Unpaid Summary'
-                    ]
-                ]
-            ],
-        ];
+        return $this->menu = [];
     }
 
     public function run()

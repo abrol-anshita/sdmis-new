@@ -3,14 +3,14 @@
 namespace frontend\modules\admin\controllers\modules;
 
 use Yii;
-use frontend\modules\admin\controllers\common\StudentController;
+
 
 /* Description of AccountantController
  *
  * @author Ravi Sikarwar
  */
 
-class AccountantController extends StudentController
+class AccountantController extends \frontend\modules\admin\controllers\AdminController
 {
 
     public function beforeAction($action)

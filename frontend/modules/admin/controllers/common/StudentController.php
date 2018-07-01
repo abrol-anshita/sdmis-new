@@ -19,5 +19,26 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                     'dataProvider' => $dataProvider
         ]);
     }
+    
+    public function actionRegistration($type = NULL)
+    {
+        if (isset($type) && !empty($type) && !in_array($type, [\common\models\Student::TYPE_PAID, \common\models\Student::TYPE_UNPAID])) {
+            throw new \components\exceptions\AppException('Invalid type');
+        }
+        try {
+            $model = new \common\models\search\StudentSearch;
+            $model->type = $type;
+            $dataProvider = $model->search(\Yii::$app->request->queryParams);
+
+            return $this->render('index', [
+                        'type' => $type,
+                        'searchModel' => $model,
+                        'dataProvider' => $dataProvider
+            ]);
+        }
+        catch (Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
 
 }
