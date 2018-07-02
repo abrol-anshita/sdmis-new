@@ -95,7 +95,7 @@ class AdminSidebarWidget extends Widget
             'registration' => [
                 'icon' => 'fa fa-users',
                 'url' => '',
-                'name' => 'Registrations',
+                'name' => 'Students',
                 'children' => [
                     [
                         'icon' => 'fa fa-recycle',
