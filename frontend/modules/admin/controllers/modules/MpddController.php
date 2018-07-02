@@ -21,5 +21,16 @@ class MpddController extends \frontend\modules\admin\controllers\AdminController
 
         return parent::beforeAction($action);
     }
+    
+    public function actionIndex()
+    {
+        $searchModel = new StudentSearch;
+        $dataProvider = $searchModel->searchForVerifier(\Yii::$app->request->queryParams);
+
+        return $this->render('index', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider
+        ]);
+    }
 
 }

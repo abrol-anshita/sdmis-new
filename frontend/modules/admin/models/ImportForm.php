@@ -27,7 +27,6 @@ class ImportForm extends Model
         $this->file = \yii\web\UploadedFile::getInstance($this, 'file');
         if ($this->validate()) {
             $time = time();
-
             $uploadPath = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'] . $time . '.' . $this->file->extension;
             if ($this->file->saveAs($uploadPath)) {
                 $this->file = $uploadPath;

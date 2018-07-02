@@ -19,60 +19,18 @@ class StudyCenterWorker
     public function import()
     {
         $row = 1;
-
         $errors = [];
         $successRecords = 0;
         $failedRecords = 0;
 
-        $findParams = [
-            'selectCols' => 'code',
-            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
-            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
-            'resultFormat' => 'array',
-            'resultCount' => 'all',
-        ];
-        // get all district code list
-        $districtModel = \common\models\location\District::getDitsrictList($findParams);
-        if ($districtModel == NULL) {
-            return [
-                'errors' => ['District List not found.'],
-                'failedRecords' => 0,
-                'successRecords' => 0
-            ];
-        }
-
-        // get all Regional center code list
-        $regionalCenterModel = \common\models\RegionalCenter::getRegionalCenterList($findParams);
-        if ($regionalCenterModel == NULL) {
-            return [
-                'errors' => ['Regional Center List not found.'],
-                'failedRecords' => 0,
-                'successRecords' => 0
-            ];
-        }
-
-        // get all  center code list
-        $courseModel = \common\models\Course::getCoursesList($findParams);
-        if ($courseModel == NULL) {
-            return [
-                'errors' => ['Courses List not found.'],
-                'failedRecords' => 0,
-                'successRecords' => 0
-            ];
-        }
-
-        // study medium list
-        $mediumModel = \common\models\Medium::getMediumList($findParams);
-        if ($mediumModel == NULL) {
-            return [
-                'errors' => ['Study Medium List not found.'],
-                'failedRecords' => 0,
-                'successRecords' => 0
-            ];
-        }
+        $districtList = $this->_districtList();
+        echo '<pre>';print_r($districtList);die;
+        $regionalList = $this->_regionalList();
+        $courseList = $this->_courseList();
+        $mediumList = $this->_mediumList();
 
         if (($handle = fopen($this->filePath, "r")) !== FALSE) {
-            while (($data = fgetcsv($handle, 1000, ",")) !== false)
+            while (($studyCenterData = fgetcsv($handle, 1000, ",")) !== false)
             {
                 $transaction = \Yii::$app->db->beginTransaction();
                 try {
@@ -82,54 +40,55 @@ class StudyCenterWorker
                         continue;
                     }
 
-                    $name = $data[5];
-                    $regionalCenterCode = $data[2];
-                    $studyCenterName = $data[5];
-                    $isScience = $data[9];
-                    $jail = $data[12];
-                    $type = $data[21];
-                    $studyCenterCode = $data[22];
-                    $seatAvailable = $data[23];
-                    $seatConsumed = $data[85];
-                    $school = $data[42];
-                    $address1 = $data[43];
-                    $address2 = $data[44];
-                    $address3 = $data[45];
-                    $districtCode = $data[46];
-                    $stateCode = $data[47];
-                    $pinCode = $data[48];
-                    $phone = $data[49];
-                    $stdCode = $data[55];
-                    $email = $data[56];
-                    $courseCode = $data[60];
-                    $studyMediumCode = $data[61];
-                    $gender = $data[62];
-                    $townName = $data[91];
+                    $name = $studyCenterData[6];
+                    $regionalCenter = (strlen($studyCenterData[3] < 2)) ? '10' . $studyCenterData[3] : '1' . $studyCenterData[3]; //$studyCenterData[2];
+                    $studyCenterName = $studyCenterData[6];
+                    $isScience = $studyCenterData[11];
+                    $jail = $studyCenterData[13];
+                    $type = $studyCenterData[22];
+                    $studyCenterCode = $studyCenterData[23];
+                    $school = $studyCenterData[43];
+                    $address1 = $studyCenterData[44];
+                    $address2 = $studyCenterData[45];
+                    $address3 = $studyCenterData[46];
+                    $district = $studyCenterData[47];
+                    $state = $studyCenterData[48];
+                    $pincode = $studyCenterData[49];
+                    $phone = $studyCenterData[50];
+                    $stdcode = $studyCenterData[56];
+                    $email = $studyCenterData[57];
+                    $courseCode = $studyCenterData[61];
+                    $studyMediumCode = $studyCenterData[62];
+                    $gender = $studyCenterData[63];
+                    $townname = $studyCenterData[92];
 
-
-
-                    if (empty($regionalCenterCode) && empty($districtCode) && empty($studyCenterCode) && empty($courseCode) && empty($studyMediumCode)) {
+                    if (empty($regionalCenter) && empty($district) && empty($studyCenterCode) && empty($courseCode) && empty($studyMediumCode)) {
                         $errors[] = "Regional Center Code,District Code,Study Center Code , Course Code , Study Medium Code cannot be blank ";
                         $failedRecords++;
                         continue;
                     }
                     // check  if district exist or not in districtModel List
-                    if (!in_array($districtCode, $districtModel)) {
-                        $errors[] = "District code : {$districtCode} doesn\'t exist.";
+                    if (empty(array_search($district, $districtList))) {
+                        $errors[] = "District code : {$district} doesn\'t exist.";
                         $failedRecords++;
                         continue;
                     }
                     // check  if regional center code exist or not in regional center model List
-                    if (!in_array($regionalCenterCode, $regionalCenterModel)) {
-                        $errors[] = "Regional Center code : {$regionalCenterCode} doesn\'t exist.";
+                    if (empty(array_search($regionalCenter, $regionalList))) {
+                        $errors[] = "Regional Center code : {$regionalCenter} doesn\'t exist.";
                         $failedRecords++;
                         continue;
                     }
 
+                    $districtCode = array_search($district, $districtList);
+                    $stateCode = substr((string) $districtCode, 0, -2);
+                    $countryCode = substr((string) $stateCode, 0, -2);
+                    $regionalCenterCode = array_search($regionalCenter, $regionalList);
+
                     // check  if regional center code exist or not in regional center model List
                     $studyMediumCode = explode(',', $studyMediumCode);
                     foreach ($studyMediumCode as $mediumCode) {
-                        if (!in_array($mediumCode, $mediumModel)) {
+                        if (!in_array($mediumCode, $mediumList)) {
                             $errors[] = "Study Medium  code : {$mediumCode} doesn\'t exist.";
                             $failedRecords++;
                             continue;
@@ -138,8 +97,8 @@ class StudyCenterWorker
                     // check if course center code exist or not in courses model
                     $courseCode = explode(',', $courseCode);
                     foreach ($courseCode as $course) {
-                        if (!in_array($course, $courseModel)) {
-                            $errors[] = "Study Medium  code : {$course} doesn\'t exist.";
+                        if (!in_array($course, $courseList)) {
+                            $errors[] = "Couse code : {$course} doesn\'t exist.";
                             $failedRecords++;
                             continue;
                         }
@@ -156,13 +115,10 @@ class StudyCenterWorker
                         $studyCenterModel->code = $studyCenterCode;
                     }
 
-                    $countryCode = substr($districtCode, 0, 3);
-                    $stateCode = substr($countryCode, 0, 2);
-
                     $studyCenterModel->regional_center_code = $regionalCenterCode;
-                    $studyCenterModel->country_code = 91; //$countryCode;
-                    $studyCenterModel->state_code = 9196; //$stateCode;
-                    $studyCenterModel->district_code = 9112501; //$districtCode;
+                    $studyCenterModel->country_code = $countryCode;
+                    $studyCenterModel->state_code = $stateCode;
+                    $studyCenterModel->district_code = $districtCode;
                     $studyCenterModel->name = $name;
                     $studyCenterModel->is_science = $isScience;
                     $studyCenterModel->jail = $jail;
@@ -171,13 +127,12 @@ class StudyCenterWorker
                     $studyCenterModel->address1 = $address1;
                     $studyCenterModel->address2 = $address2;
                     $studyCenterModel->address3 = $address3;
-                    $studyCenterModel->pincode = $pinCode;
+                    $studyCenterModel->pincode = $pincode;
                     $studyCenterModel->phone_no = $phone;
-                    $studyCenterModel->std_code = $stdCode;
+                    $studyCenterModel->std_code = $stdcode;
                     $studyCenterModel->email = $email;
                     $studyCenterModel->gender_for = $gender;
-                    $studyCenterModel->town_name = $townName;
-
+                    $studyCenterModel->town_name = $townname;
                     if ($studyCenterModel->save()) {
 
                         // save into study center course table
@@ -187,21 +142,8 @@ class StudyCenterWorker
                         }
 
                         // save into study medium table
-
                         $studyCenterMediumModel = new \common\models\StudyCenterMedium();
                         if (!$studyCenterMediumModel->saveStudyCenterMedium($studyCenterCode, $studyMediumCode)) {
-                            $transaction->rollBack();
-                        }
-
-                        // save into study center seat
-                        $studyCenterSeatModel = new \common\models\StudyCenterSeat();
-                        $seatArrtributes['studyCenterCode'] = $studyCenterCode;
-                        $seatArrtributes['streamCode'] = NULL;
-                        $seatArrtributes['seatsAvailable'] = $seatAvailable;
-                        $seatArrtributes['seatsConsumed'] = $seatConsumed;
-                        $seatArrtributes['academicYearCode'] = NULL;
-                        $seatArrtributes['blockCode'] = NULL;
-                        if (!$studyCenterSeatModel->saveStudyCenterSeat($studyCenterCode, $seatArrtributes)) {
                             $transaction->rollBack();
                         }
                     }
@@ -210,19 +152,121 @@ class StudyCenterWorker
                     $successRecords++;
                 }
                 catch (Exception $ex) {
-                    $errors[] = "error raise during saving due to following reason : {$ex->getMessage()}.";
+                    $errors[] = "Error raise during saving due to following reason : {$ex->getMessage()}.";
                     $failedRecords++;
                     $transaction->rollback();
                 }
             }
         }
-
-
         return [
             'errors' => $errors,
             'failedRecords' => $failedRecords,
             'successRecords' => $successRecords
         ];
+    }
+
+    private function _districtList()
+    {
+        $params = [
+            'selectCols' => 'code',
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultFormat' => 'array',
+            'resultCount' => 'all',
+        ];
+        // get all district code list
+        $districtModel = \common\models\location\District::getDitsrictList($params);
+        if ($districtModel == NULL) {
+            return [
+                'errors' => ['District List not found.'],
+                'failedRecords' => 0,
+                'successRecords' => 0
+            ];
+        }
+
+        $districtList = [];
+        foreach ($districtModel as $district) {
+            $districtList[$district['code']] = substr((string) $district['code'], -2);
+        }
+        return $districtList;
+    }
+
+    private function _regionalList()
+    {
+        $params = [
+            'selectCols' => 'code',
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultFormat' => 'array',
+            'resultCount' => 'all',
+        ];
+
+        // get all Regional center code list
+        $regionalCenterModel = \common\models\RegionalCenter::getRegionalCenterList($params);
+        if ($regionalCenterModel == NULL) {
+            return [
+                'errors' => ['Regional Center List not found.'],
+                'failedRecords' => 0,
+                'successRecords' => 0
+            ];
+        }
+
+        $regionalList = [];
+        foreach ($regionalCenterModel as $regional) {
+            $regionalList[$regional['code']] = $regional['name'];
+        }
+        return $regionalList;
+    }
+
+    private function _courseList()
+    {
+        $params = [
+            'selectCols' => 'code',
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultFormat' => 'array',
+            'resultCount' => 'all',
+        ];
+        // get all  center code list
+        $courseModel = \common\models\Course::getCoursesList($params);
+        if ($courseModel == NULL) {
+            return [
+                'errors' => ['Courses List not found.'],
+                'failedRecords' => 0,
+                'successRecords' => 0
+            ];
+        }
+        $courseList = [];
+        foreach ($courseModel as $course) {
+            $courseList[$course['code']] = $course['name'];
+        }
+        return $courseList;
+    }
+
+    private function _mediumList()
+    {
+        $params = [
+            'selectCols' => 'code',
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultFormat' => 'array',
+            'resultCount' => 'all',
+        ];
+
+        // study medium list
+        $mediumModel = \common\models\Medium::getMediumList($findParams);
+        if ($mediumModel == NULL) {
+            return [
+                'errors' => ['Study Medium List not found.'],
+                'failedRecords' => 0,
+                'successRecords' => 0
+            ];
+        }
+        $mediumList = [];
+        foreach ($mediumModel as $medium) {
+            $mediumList[$medium['code']] = $medium['name'];
+        }
+        return $mediumList;
     }
 
 }

@@ -32,7 +32,7 @@ class StudyCenterController extends AdminController
     {
         set_time_limit(-1);
         $results = [];
-        $model = new \app\modules\admin\models\ImportForm;
+        $model = new \frontend\modules\admin\models\ImportForm();
         if (Yii::$app->request->isPost) {
             if ($model->upload()) {
                 $studyCenterWorker = new \common\components\workers\StudyCenterWorker($model->file);

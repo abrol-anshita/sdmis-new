@@ -9,9 +9,9 @@ namespace frontend\modules\admin\controllers\common;
  */
 class StudentController extends \frontend\modules\admin\controllers\AdminController
 {
-    public function actionIndex($type=NULL)
+    public function actionIndex($type = NULL)
     {
-        
+
         if (isset($type) && !empty($type) && !in_array($type, [\common\models\Student::TYPE_PAID, \common\models\Student::TYPE_UNPAID])) {
             throw new \components\exceptions\AppException('Invalid type');
         }
@@ -29,9 +29,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         catch (Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
-    
     }
-    
+
     public function actionDashboard()
     {
         $model = new \common\models\search\StudentSearch;
@@ -42,7 +41,5 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                     'dataProvider' => $dataProvider
         ]);
     }
-
-   
 
 }

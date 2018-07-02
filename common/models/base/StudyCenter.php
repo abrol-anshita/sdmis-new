@@ -7,7 +7,8 @@ use Yii;
 /**
  * This is the model class for table "study_center".
  *
- * @property int $code
+ * @property int $id
+ * @property string $code
  * @property string $guid
  * @property int $regional_center_code
  * @property int $country_code
@@ -58,20 +59,20 @@ class StudyCenter extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['code', 'name'], 'required'],
-            [['code', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
+            [['code'], 'required'],
+            [['regional_center_code', 'country_code', 'state_code', 'district_code', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['is_science', 'jail', 'gender_for'], 'string'],
+            [['code', 'pincode', 'std_code'], 'string', 'max' => 6],
             [['guid'], 'string', 'max' => 36],
             [['name', 'town_name'], 'string', 'max' => 100],
             [['type'], 'string', 'max' => 20],
             [['school'], 'string', 'max' => 150],
             [['address1', 'address2', 'address3'], 'string', 'max' => 255],
-            [['pincode', 'std_code'], 'string', 'max' => 6],
             [['phone_no'], 'string', 'max' => 15],
             [['email'], 'string', 'max' => 50],
+            [['code'], 'unique'],
             [['name'], 'unique'],
             [['guid'], 'unique'],
-            [['code'], 'unique'],
             [['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['country_code' => 'code']],
             [['district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['district_code' => 'code']],
             [['regional_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_center_code' => 'code']],
@@ -85,6 +86,7 @@ class StudyCenter extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
+            'id' => Yii::t('app', 'ID'),
             'code' => Yii::t('app', 'Code'),
             'guid' => Yii::t('app', 'Guid'),
             'regional_center_code' => Yii::t('app', 'Regional Center Code'),
@@ -151,7 +153,7 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getStudyCenterCourses()
     {
-        return $this->hasMany(StudyCenterCourse::className(), ['study_center_code' => 'code']);
+        return $this->hasMany(StudyCenterCourse::className(), ['study_center_id' => 'id']);
     }
 
     /**
@@ -159,7 +161,7 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getStudyCenterMedia()
     {
-        return $this->hasMany(StudyCenterMedium::className(), ['study_center_code' => 'code']);
+        return $this->hasMany(StudyCenterMedium::className(), ['study_center_id' => 'id']);
     }
 
     /**
@@ -167,6 +169,6 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getStudyCenterSeats()
     {
-        return $this->hasMany(StudyCenterSeat::className(), ['study_center_code' => 'code']);
+        return $this->hasMany(StudyCenterSeat::className(), ['study_center_id' => 'id']);
     }
 }
