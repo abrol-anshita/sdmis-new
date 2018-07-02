@@ -5,8 +5,6 @@ namespace frontend\controllers;
 use Yii;
 use yii\base\InvalidParamException;
 use yii\web\BadRequestHttpException;
-use yii\web\Controller;
-use yii\filters\VerbFilter;
 use yii\filters\AccessControl;
 
 /**
@@ -14,38 +12,31 @@ use yii\filters\AccessControl;
  *
  * @author Pawan Kumar
  */
-class AuthController extends Controller
+class AuthController extends AppController
 {
-
     /**
      * {@inheritdoc}
      */
     public function behaviors()
     {
-        return [
-            'access' => [
-                'class' => AccessControl::className(),
-                'only' => ['logout', 'signup'],
-                'rules' => [
-                    [
-                        'actions' => ['signup'],
-                        'allow' => true,
-                        'roles' => ['?'],
+        return \yii\helpers\ArrayHelper::merge(parent::behaviors(), [
+                    'access' => [
+                        'class' => \components\behaviors\AccessControl::className(),
+                        'only' => ['logout', 'signup'],
+                        'rules' => [
+                            [
+                                'actions' => ['signup'],
+                                'allow' => true,
+                                'roles' => ['?'],
+                            ],
+                            [
+                                'actions' => ['logout'],
+                                'allow' => true,
+                                'roles' => ['@'],
+                            ],
+                        ],
                     ],
-                    [
-                        'actions' => ['logout'],
-                        'allow' => true,
-                        'roles' => ['@'],
-                    ],
-                ],
-            ],
-            'verbs' => [
-                'class' => VerbFilter::className(),
-                'actions' => [
-                    'logout' => ['post'],
-                ],
-            ],
-        ];
+        ]);
     }
 
     /**
@@ -105,7 +96,6 @@ class AuthController extends Controller
     public function actionLogout()
     {
         Yii::$app->student->logout();
-
         return $this->goHome();
     }
 

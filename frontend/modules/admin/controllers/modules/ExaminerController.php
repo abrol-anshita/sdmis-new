@@ -15,7 +15,8 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasExaminerUser()) {
+        if (!Yii::$app->user->hasExaminerUser() 
+                || (\yii\helpers\ArrayHelper::isIn($action->id, ['verify-paper', 'verified-all']) && Yii::$app->user->hasAdminUser())) {
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
 

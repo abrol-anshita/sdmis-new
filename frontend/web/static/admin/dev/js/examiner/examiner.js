@@ -17,7 +17,7 @@ var ExaminerController = (function ($) {
                 
                 $.ajax({
                     type: 'POST',
-                    url: baseHttpPath+'/examiner/index',
+                    url: baseHttpPath+'/modules/examiner/index',
                     dataType: 'json',
                     data: {date:date, action: action, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
@@ -103,18 +103,19 @@ ExaminerController.Summary = (function ($) {
             }
             
             if (action == 'download-all' || action === 'delete-all') {
-                $.redirect(baseHttpPath + '/examiner/download-all', {ids: ids, _csrf: yii.getCsrfToken()});
+                $.redirect(baseHttpPath + '/modules/examiner/download-all', {ids: ids, _csrf: yii.getCsrfToken()});
                 return;
             }
 
             $.ajax({
                 type: 'POST',
-                url: baseHttpPath + '/examiner/' + action,
+                url: baseHttpPath + '/modules/examiner/' + action,
                 dataType: 'json',
                 data: {ids: ids, _csrf: yii.getCsrfToken()},
                 success: function (data, textStatus, jqXHR) {
                     if (data.success == "1") {
                         if (data.status == "1") {
+                            window.location =  window.location;
                         }
                     }
                 },
