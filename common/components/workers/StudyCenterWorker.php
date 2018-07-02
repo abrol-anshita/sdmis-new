@@ -39,8 +39,8 @@ class StudyCenterWorker
                         continue;
                     }
 
-                    $name = $studyCenterData[5];
-                    $regionalCenter = (strlen($studyCenterData[2] < 2)) ? '10' . $studyCenterData[3] : '1' . $studyCenterData[3]; //$studyCenterData[2];
+                   
+                    $regionalCenter = (strlen($studyCenterData[2] < 2)) ? '10' . $studyCenterData[2] : '1' . $studyCenterData[2]; //$studyCenterData[2];
                     $studyCenterName = $studyCenterData[5];
                     $isScience = $studyCenterData[10];
                     $jail = $studyCenterData[12];
@@ -118,7 +118,7 @@ class StudyCenterWorker
                     $studyCenterModel->country_code = $countryCode;
                     $studyCenterModel->state_code = $stateCode;
                     $studyCenterModel->district_code = $districtCode;
-                    $studyCenterModel->name = $name;
+                    $studyCenterModel->name = $studyCenterName;
                     $studyCenterModel->is_science = $isScience;
                     $studyCenterModel->jail = $jail;
                     $studyCenterModel->type = $type;
@@ -136,13 +136,13 @@ class StudyCenterWorker
 
                         // save into study center course table
                         $studyCenterCourseModel = new \common\models\StudyCenterCourse;
-                        if (!$studyCenterCourseModel->saveStudyCenterCode($studyCenterCode, $courseCode)) {
+                        if (!$studyCenterCourseModel->saveStudyCenterCode($studyCenterModel->id, $courseCode)) {
                             $transaction->rollBack();
                         }
 
                         // save into study medium table
                         $studyCenterMediumModel = new \common\models\StudyCenterMedium();
-                        if (!$studyCenterMediumModel->saveStudyCenterMedium($studyCenterCode, $studyMediumCode)) {
+                        if (!$studyCenterMediumModel->saveStudyCenterMedium($studyCenterModel->id, $studyMediumCode)) {
                             $transaction->rollBack();
                         }
                     }

@@ -13,14 +13,14 @@ use common\models\base\StudyCenterMedium as BaseStudyCenterMedium;
 class StudyCenterMedium extends BaseStudyCenterMedium
 {
 
-    public function saveStudyCenterMedium($studyCenterCode, $studyMediumArr)
+    public function saveStudyCenterMedium($studyCenterId, $studyMediumArr)
     {
         try {
-            StudyCenterMedium::deleteAll('study_center_code =:studyCenterCode', [':studyCenterCode' => $studyCenterCode]);
+            StudyCenterMedium::deleteAll('study_center_id =:studyCenterId', [':studyCenterId' => $studyCenterId]);
             foreach ($studyMediumArr as $medium) {
                 $model = new StudyCenterMedium;
                 $model->isNewRecord = TRUE;
-                $model->study_center_code = $studyCenterCode;
+                $model->study_center_id = $studyCenterId;
                 $model->study_medium_code = $medium;
                 $model->save();
             }

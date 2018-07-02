@@ -20,15 +20,15 @@ class StudyCenterCourse extends BaseStudyCenterCourse
         ];
     }
 
-    public function saveStudyCenterCode($studyCenterCode, $courseArr)
+    public function saveStudyCenterCode($studyCenterId, $courseArr)
     {
         try {
-            StudyCenterCourse::deleteAll('study_center_code =:studyCenterCode', [':studyCenterCode' => $studyCenterCode]);
+            StudyCenterCourse::deleteAll('study_center_id =:studyCenterId', [':studyCenterId' => $studyCenterId]);
             foreach ($courseArr as $course) {
                 $model = new StudyCenterCourse;
                 $model->isNewRecord = TRUE;
                 $model->course_code = $course;
-                $model->study_center_code = $studyCenterCode;
+                $model->study_center_id = $studyCenterId;
                 $model->save();
             }
             return TRUE;
