@@ -47,9 +47,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                     [
                                         'attribute' => 'created_on',
                                         'label' => 'Date',
-                                        'value' => function ($data) {
-                                            return (isset($data->created_on)) ? date('Y-m-d',$data->created_on) : '-';
-                                        }
+                                       'format' => ['date', 'php:Y-m-d']
                                     ],
                                     [
                                         'attribute' => 'stream_code',

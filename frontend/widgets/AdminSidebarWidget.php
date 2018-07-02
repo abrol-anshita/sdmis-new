@@ -99,17 +99,17 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-recycle',
-                        'url' => Url::toRoute(['student/index']),
+                        'url' => Url::toRoute(['student/dashboard']),
                         'name' => 'Dashboard',
                     ],
                     [
                         'icon' => 'fa fa fa-key',
-                        'url' => Url::toRoute(['student/registration','type'=>  \common\models\Student::TYPE_PAID]),
+                        'url' => Url::toRoute(['student/index','type'=>  \common\models\Student::TYPE_PAID]),
                         'name' => 'Paid Summary'
                     ],
                     [
                         'icon' => 'fa fa fa-key',
-                        'url' => Url::toRoute(['student/registration','type'=>  \common\models\Student::TYPE_UNPAID]),
+                        'url' => Url::toRoute(['student/index','type'=>  \common\models\Student::TYPE_UNPAID]),
                         'name' => 'Unpaid Summary'
                     ]
                 ]

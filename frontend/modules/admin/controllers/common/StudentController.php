@@ -9,19 +9,9 @@ namespace frontend\modules\admin\controllers\common;
  */
 class StudentController extends \frontend\modules\admin\controllers\AdminController
 {
-    public function actionIndex()
+    public function actionIndex($type=NULL)
     {
-        $model = new \common\models\search\StudentSearch;
-        $dataProvider = $model->search(\Yii::$app->request->queryParams);
-
-        return $this->render('index', [
-                    'searchModel' => $model,
-                    'dataProvider' => $dataProvider
-        ]);
-    }
-    
-    public function actionRegistration($type = NULL)
-    {
+        
         if (isset($type) && !empty($type) && !in_array($type, [\common\models\Student::TYPE_PAID, \common\models\Student::TYPE_UNPAID])) {
             throw new \components\exceptions\AppException('Invalid type');
         }
@@ -39,6 +29,20 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         catch (Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
+    
     }
+    
+    public function actionDashboard()
+    {
+        $model = new \common\models\search\StudentSearch;
+        $dataProvider = $model->search(\Yii::$app->request->queryParams);
+
+        return $this->render('dashboard', [
+                    'searchModel' => $model,
+                    'dataProvider' => $dataProvider
+        ]);
+    }
+
+   
 
 }
