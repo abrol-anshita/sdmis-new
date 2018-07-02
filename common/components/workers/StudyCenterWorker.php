@@ -220,7 +220,7 @@ class StudyCenterWorker
     private function _courseList()
     {
         $params = [
-            'selectCols' => ['code', 'name'],
+            'selectCols' => ['code'],
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultFormat' => 'array',
@@ -235,17 +235,14 @@ class StudyCenterWorker
                 'successRecords' => 0
             ];
         }
-        $courseList = [];
-        foreach ($courseModel as $course) {
-            $courseList[$course['code']] = $course['name'];
-        }
+        $courseList = \yii\helpers\ArrayHelper::getColumn($courseModel,'code'); 
         return $courseList;
     }
 
     private function _mediumList()
     {
         $params = [
-            'selectCols' => ['name', 'code'],
+            'selectCols' => ['code'],
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultFormat' => 'array',
@@ -261,10 +258,7 @@ class StudyCenterWorker
                 'successRecords' => 0
             ];
         }
-        $mediumList = [];
-        foreach ($mediumModel as $medium) {
-            $mediumList[$medium['code']] = $medium['name'];
-        }
+        $mediumList = \yii\helpers\ArrayHelper::getColumn($mediumModel, 'code');
         return $mediumList;
     }
 

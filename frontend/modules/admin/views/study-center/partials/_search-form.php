@@ -10,37 +10,37 @@ $form = \yii\bootstrap\ActiveForm::begin([
 <div class="filters-wrapper">
     <ul>
         <li>
-            <div class="cog-select">
-                <?=
-                        $form->field($model, 'country', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList($countryDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Country']
-                        )->label(false)
-                ?>
-            </div>
+
+            <?=
+                    $form->field($model, 'country', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList($countryDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Country']
+                    )->label(false)
+            ?>
+
         </li>
         <li>
-            <div class="cog-select">
-                <?=
-                        $form->field($model, 'state', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select State']
-                        )->label(false)
-                ?>
-            </div>
+
+            <?=
+                    $form->field($model, 'state', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select State']
+                    )->label(false)
+            ?>
+
         </li>
         <li>
-            <div class="cog-select">
-                <?=
-                        $form->field($model, 'district', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select District']
-                        )->label(false)
-                ?>
-            </div>
+
+            <?=
+                    $form->field($model, 'district', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select District']
+                    )->label(false)
+            ?>
+
         </li>
         <li>
             <?=
@@ -50,81 +50,81 @@ $form = \yii\bootstrap\ActiveForm::begin([
             ?>
         </li>
         <li>
-            <div class="cog-select">
-                <?=
-                        $form->field($model, 'regionalCenter', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
-                        )->label(false)
-                ?>
-            </div>
+
+            <?=
+                    $form->field($model, 'regionalCenter', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
+                    )->label(false)
+            ?>
+
         </li>
         <li>
-            <div class="cog-select">
-                <?=
-                        $form->field($model, 'studyMedium', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Study Medium']
-                        )->label(false)
-                ?>
-            </div>
+
+            <?=
+                    $form->field($model, 'studyMedium', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Study Medium']
+                    )->label(false)
+            ?>
+
         </li>
         <li>
-            <div class="cog-select">
-                <?=
-                        $form->field($model, 'gender', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Gender']
-                        )->label(false)
-                ?>
-            </div>
+
+            <?=
+                    $form->field($model, 'gender', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Gender']
+                    )->label(false)
+            ?>
+
         </li>
         <li>
-            <div class="cog-select">
-                <?=
-                        $form->field($model, 'isArmy', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Army']
-                        )->label(false)
-                ?>
-            </div>
+
+            <?=
+                    $form->field($model, 'isArmy', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Army']
+                    )->label(false)
+            ?>
+
         </li>
         <li>
-            <div class="cog-select">
-                <?=
-                        $form->field($model, 'jail', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Jail']
-                        )->label(false)
-                ?>
-            </div>
+
+            <?=
+                    $form->field($model, 'jail', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Jail']
+                    )->label(false)
+            ?>
+
         </li>
         <li>
-            <div class="cog-select">
-                <?=
-                        $form->field($model, 'is_science', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Science']
-                        )->label(false)
-                ?>
-            </div>
+
+            <?=
+                    $form->field($model, 'is_science', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Science']
+                    )->label(false)
+            ?>
+
         </li>
         <li>
-            <div class="cog-select">
-                <?=
-                        $form->field($model, 'physically_disabled', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Physically Disabled'  ]
-                        )->label(false)
-                ?>
-            </div>
+
+            <?=
+                    $form->field($model, 'physically_disabled', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Physically Disabled']
+                    )->label(false)
+            ?>
+
         </li>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>

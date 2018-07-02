@@ -55,6 +55,10 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                             'nextPageLabel' => 'Next',
                                         ],
                                         'columns' => [
+                                              [
+                                                'header' => 'S.no',
+                                                'class' => 'yii\grid\SerialColumn'
+                                               ],
                                             [
                                                 'attribute' => 'code',
                                             ],
@@ -62,27 +66,37 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'attribute' => 'country_code',
                                                 'header'=>'Country',
                                                 'value'=>function($model){
-                                                 return ($model->countryCode->name);
+                                                 return isset($model->country_code) ? $model->countryCode->name : '-';
                                                 }
                                             ],
                                             [
                                                 'attribute' => 'state_code',
                                                 'header'=>'State',
                                                 'value'=>function($model){
-                                                 return ($model->stateCode->name);
+                                                return isset($model->state_code) ? $model->stateCode->name : '-';
+                                                
                                                 }
                                             ],
                                                      [
                                                 'attribute' => 'district_code',
                                                 'header'=>'District',
                                                 'value'=>function($model){
-                                                 return ($model->districtCode->name);
+                                                return isset($model->district_code) ? $model->districtCode->name : '-';
+                                             
                                                 }
                                             ],
                                             [
                                                 'attribute' => 'name',
+                                                'header'=>'Regional Center',
                                                 'value' => function ($model) {
-                                                    return strtoupper($model->name);
+                                                    return isset($model->name) ? strtoupper($model->name) :'-';
+                                                },
+                                            ],
+                                            [
+                                                'attribute' => 'gender_for',
+                                                'header'=>'Gender',
+                                                'value' => function ($model) {
+                                                    return isset($model->gender_for) ? $model->gender_for :'-';
                                                 },
                                             ],
                                             [
@@ -99,8 +113,16 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'value' => function ($model) {
                                                     return ($model->jail=='Y') ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
                                                 },
-                                            ],            
-                                            
+                                            ], 
+                                            [
+                                                'attribute' => 'address1'
+                                            ],
+                                            [
+                                                'attribute' => 'address2'
+                                            ],
+                                            [
+                                                'attribute' => 'address3'
+                                            ],
                                             [
                                                 'header' => 'ACTION',
                                                 'class' => 'yii\grid\ActionColumn',

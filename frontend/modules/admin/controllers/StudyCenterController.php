@@ -17,7 +17,7 @@ class StudyCenterController extends AdminController
     {
         $searchModel = new \common\models\StudyCenterSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-
+       
         return $this->render('index', [
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider,
