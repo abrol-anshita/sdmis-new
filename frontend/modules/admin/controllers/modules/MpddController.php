@@ -24,8 +24,9 @@ class MpddController extends \frontend\modules\admin\controllers\AdminController
     
     public function actionIndex()
     {
-        $searchModel = new StudentSearch;
-        $dataProvider = $searchModel->searchForVerifier(\Yii::$app->request->queryParams);
+        $searchModel = new \common\models\search\StudentSearch();
+        $searchModel->type = \common\models\Student::TYPE_PAID;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('index', [
                     'searchModel' => $searchModel,

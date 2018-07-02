@@ -237,12 +237,36 @@ class AdminSidebarWidget extends Widget
     
     private function accountantMenu()
     {
-        return $this->menu = [];
+        return $this->menu = [
+            'student' => [
+                'icon' => 'fa fa-users',
+                'url' => '',
+                'name' => 'Students',
+                'children' => [
+                    [
+                        'icon' => 'fa fa fa-key',
+                        'url' => Url::toRoute(['/admin/modules/accountant/index', 'type' => \common\models\Student::TYPE_PAID]),
+                        'name' => 'Paid Summary'
+                    ],
+                    [
+                        'icon' => 'fa fa fa-key',
+                        'url' => Url::toRoute(['/admin/modules/accountant/index', 'type' => \common\models\Student::TYPE_UNPAID]),
+                        'name' => 'Unpaid Summary'
+                    ]
+                ]
+            ],
+        ];
     }
 
     private function mpddMenu()
     {
-        return $this->menu = [];
+        return $this->menu = [
+            'studymaterial' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/admin/modules/mpdd/index']),
+                'name' => 'Study Material Dispatch'
+            ],
+        ];
     }
 
     public function run()

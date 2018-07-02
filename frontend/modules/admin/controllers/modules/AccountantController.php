@@ -21,12 +21,18 @@ class AccountantController extends \frontend\modules\admin\controllers\AdminCont
         return parent::beforeAction($action);
     }
 
-    public function actionIndex()
+    public function actionIndex($type=NULL)
     {
-        $searchModel = new StudentSearch;
-        $dataProvider = $searchModel->searchForVerifier(\Yii::$app->request->queryParams);
+        if (isset($type) && !empty($type) && !in_array($type, [\common\models\Student::TYPE_PAID, \common\models\Student::TYPE_UNPAID])) {
+            throw new \components\exceptions\AppException('Invalid type');
+        }
+
+        $searchModel = new \common\models\search\StudentSearch;
+        $searchModel->type = $type;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('index', [
+                    'type' => $type,
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider
         ]);
