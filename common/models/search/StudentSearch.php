@@ -83,7 +83,7 @@ class StudentSearch extends \common\models\Student
 
         $query->orderBy(['student.created_on' => SORT_DESC]);
 
-        echo $query->createCommand()->rawSql;die;
+        
         return $dataProvider;
     }
     
