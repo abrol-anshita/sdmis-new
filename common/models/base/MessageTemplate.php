@@ -7,7 +7,7 @@ use Yii;
 /**
  * This is the model class for table "message_template".
  *
- * @property int $code
+ * @property int $id
  * @property string $guid
  * @property string $title
  * @property string $type
@@ -38,14 +38,13 @@ class MessageTemplate extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['code', 'title'], 'required'],
-            [['code', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
+            [['title'], 'required'],
             [['type', 'template'], 'string'],
+            [['is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['guid'], 'string', 'max' => 36],
             [['title'], 'string', 'max' => 100],
             [['title'], 'unique'],
             [['guid'], 'unique'],
-            [['code'], 'unique'],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
         ];
@@ -57,7 +56,7 @@ class MessageTemplate extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'code' => Yii::t('app', 'Code'),
+            'id' => Yii::t('app', 'ID'),
             'guid' => Yii::t('app', 'Guid'),
             'title' => Yii::t('app', 'Title'),
             'type' => Yii::t('app', 'Type'),
