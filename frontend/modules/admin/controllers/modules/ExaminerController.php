@@ -106,7 +106,7 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
     public function actionUploadSecondaryExam()
     {
         if(!\common\models\ExamOnDemand::findByConfirmDate(date('Y-m-d'), ['existOnly' => TRUE])) {
-            $this->setErrorMessage("Sorry, No exam found on any exam center.");
+            $this->setErrorMessage("Sorry, You can not upload exam paper(s) because today has no exam on any exam center(s).");
             return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/summary']));
         }
         
@@ -145,7 +145,7 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
     public function actionUploadSeniorSecondaryExam()
     {
         if(!\common\models\ExamOnDemand::findByConfirmDate(date('Y-m-d'), ['existOnly' => TRUE])) {
-            $this->setErrorMessage("Sorry, No exam found on any exam center.");
+            $this->setErrorMessage("Sorry, You can not upload exam paper(s) because today has no exam on any exam center(s).");
             return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/summary']));
         }
         
