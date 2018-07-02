@@ -22,6 +22,8 @@ use Yii;
  * @property User $createdBy
  * @property User $modifiedBy
  * @property State $stateCode
+ * @property Regional[] $regionals
+ * @property Student[] $students
  * @property StudyCenter[] $studyCenters
  */
 class District extends \yii\db\ActiveRecord
@@ -94,6 +96,22 @@ class District extends \yii\db\ActiveRecord
     public function getStateCode()
     {
         return $this->hasOne(State::className(), ['code' => 'state_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getRegionals()
+    {
+        return $this->hasMany(Regional::className(), ['district_code' => 'code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudents()
+    {
+        return $this->hasMany(Student::className(), ['district_code' => 'code']);
     }
 
     /**
