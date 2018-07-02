@@ -18,7 +18,7 @@ class SubjectSearch extends Subject
     public function rules()
     {
         return [
-            [['code', 'course_code'], 'integer'],
+            [['code', 'course_code', 'is_practical', 'on_demand'], 'integer'],
             [['name'], 'safe'],
         ];
     }
@@ -51,7 +51,9 @@ class SubjectSearch extends Subject
         
         $query->andFilterWhere([
             'code' => $this->code,
-            'course_code' => $this->course_code
+            'course_code' => $this->course_code,
+            'is_practical' => $this->is_practical,
+            'on_demand' => $this->on_demand
         ]);
         $query->andFilterWhere(['like', 'subject.name', $this->name]);
         $query->orderBy(['subject.created_on' => SORT_DESC]);

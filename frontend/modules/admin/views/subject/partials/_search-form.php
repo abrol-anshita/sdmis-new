@@ -31,6 +31,24 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 ])->label(FALSE)
             ?>
         </li>
+        <li>
+            <?=
+               $form->field($model, 'is_practical', [
+                   'template' => "{label}\n{input}\n{hint}\n{error}",
+               ])
+               ->dropDownList([0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Is Practical']
+               )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+               $form->field($model, 'on_demand', [
+                   'template' => "{label}\n{input}\n{hint}\n{error}",
+               ])
+               ->dropDownList([0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'On Demand']
+               )->label(FALSE);
+            ?>
+        </li>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>

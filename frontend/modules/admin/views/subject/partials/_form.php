@@ -50,7 +50,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        ['1' => 'Yes', '0' => 'No'], ['class' => 'chzn-select']
+                        ['0' => 'No', '1' => 'Yes'], ['class' => 'chzn-select']
                 )->label('Is Practical');
         ?>
     </div>
@@ -63,7 +63,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        ['1' => 'Yes', '0' => 'No'], ['class' => 'chzn-select']
+                        ['0' => 'No', '1' => 'Yes'], ['class' => 'chzn-select']
                 )->label('On Demand');
         ?>
     </div>
