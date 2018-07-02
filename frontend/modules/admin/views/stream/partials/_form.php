@@ -35,16 +35,7 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <div class="row">
-    <div class="col-md-4 col-sm-4 col-xs-12">
-        <?=
-        $form->field($model, 'reference_code')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Reference Code'
-        ]);
-        ?>
-    </div>
-    <div class="col-md-4 col-sm-4 col-xs-12">
+    <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
         $form->field($model, 'enrolment_code')->textInput([
             'autofocus' => false,
@@ -53,7 +44,7 @@ $form = ActiveForm::begin([
         ]);
         ?>
     </div>
-    <div class="col-md-4 col-sm-4 col-xs-12">
+    <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'is_active', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",

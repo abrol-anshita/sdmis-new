@@ -67,7 +67,7 @@ class StudentSubject extends BaseStudentSubject
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
     }
     
-    public function getStudentSubject($studentId)
+    public static function getStudentSubject($studentId)
     {
         $studentSubject =  self::find()
                 ->select('student_subject.*, subject.name')
@@ -86,7 +86,7 @@ class StudentSubject extends BaseStudentSubject
         return $list;
     }
     
-    public function getStudentPracticalSubject($studentId)
+    public static function getStudentPracticalSubject($studentId)
     {
         $studentSubject =  self::find()
                 ->select('student_subject.*, subject.name')

@@ -41,7 +41,8 @@ class Subject extends \yii\db\ActiveRecord
     {
         return [
             [['guid', 'name', 'code', 'course_code'], 'required'],
-            [['is_practical', 'is_active', 'is_deleted', 'on_demand', 'created_on', 'created_by', 'modified_on', 'modified_by', 'code', 'course_code'], 'integer'],
+            [['is_practical', 'is_active', 'is_deleted', 'on_demand', 'created_on', 'created_by', 'modified_on', 'modified_by',
+                'code', 'course_code', 'is_science', 'is_pilot'], 'integer'],
             [['guid'], 'string', 'max' => 40],
             [['name'], 'string', 'max' => 100],
             [['guid', 'code'], 'unique'],

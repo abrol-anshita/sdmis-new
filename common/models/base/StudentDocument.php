@@ -21,6 +21,10 @@ use Yii;
  */
 class StudentDocument extends \yii\db\ActiveRecord
 {
+    public static function primaryKey()
+    {
+        return ['student_id', 'media_id', 'type'];
+    }
     /**
      * {@inheritdoc}
      */

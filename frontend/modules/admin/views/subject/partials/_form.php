@@ -69,6 +69,29 @@ $form = ActiveForm::begin([
     </div>
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
+                $form->field($model, 'is_science', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        ['0' => 'No', '1' => 'Yes'], ['class' => 'chzn-select']
+                )->label('Is Science');
+        ?>
+    </div>
+</div>
+<div class="row">
+
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'is_pilot', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        ['0' => 'No', '1' => 'Yes'], ['class' => 'chzn-select']
+                )->label('Is Pilot');
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
                 $form->field($model, 'is_active', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
