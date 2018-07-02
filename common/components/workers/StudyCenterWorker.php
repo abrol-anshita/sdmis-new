@@ -24,13 +24,10 @@ class StudyCenterWorker
         $failedRecords = 0;
 
         $districtList = $this->_districtList();
-        
         $regionalList = $this->_regionalList();
-       
         $courseList = $this->_courseList();
-         echo '<pre>';print_r($courseList);die;
         $mediumList = $this->_mediumList();
-
+        
         if (($handle = fopen($this->filePath, "r")) !== FALSE) {
             while (($studyCenterData = fgetcsv($handle, 1000, ",")) !== false)
             {
@@ -42,27 +39,27 @@ class StudyCenterWorker
                         continue;
                     }
 
-                    $name = $studyCenterData[6];
-                    $regionalCenter = (strlen($studyCenterData[3] < 2)) ? '10' . $studyCenterData[3] : '1' . $studyCenterData[3]; //$studyCenterData[2];
-                    $studyCenterName = $studyCenterData[6];
-                    $isScience = $studyCenterData[11];
-                    $jail = $studyCenterData[13];
-                    $type = $studyCenterData[22];
-                    $studyCenterCode = $studyCenterData[23];
-                    $school = $studyCenterData[43];
-                    $address1 = $studyCenterData[44];
-                    $address2 = $studyCenterData[45];
-                    $address3 = $studyCenterData[46];
-                    $district = $studyCenterData[47];
-                    $state = $studyCenterData[48];
-                    $pincode = $studyCenterData[49];
-                    $phone = $studyCenterData[50];
-                    $stdcode = $studyCenterData[56];
-                    $email = $studyCenterData[57];
-                    $courseCode = $studyCenterData[61];
-                    $studyMediumCode = $studyCenterData[62];
-                    $gender = $studyCenterData[63];
-                    $townname = $studyCenterData[92];
+                    $name = $studyCenterData[5];
+                    $regionalCenter = (strlen($studyCenterData[2] < 2)) ? '10' . $studyCenterData[3] : '1' . $studyCenterData[3]; //$studyCenterData[2];
+                    $studyCenterName = $studyCenterData[5];
+                    $isScience = $studyCenterData[10];
+                    $jail = $studyCenterData[12];
+                    $type = $studyCenterData[21];
+                    $studyCenterCode = $studyCenterData[22];
+                    $school = $studyCenterData[42];
+                    $address1 = $studyCenterData[43];
+                    $address2 = $studyCenterData[44];
+                    $address3 = $studyCenterData[45];
+                    $district = $studyCenterData[46];
+                    $state = $studyCenterData[47];
+                    $pincode = $studyCenterData[48];
+                    $phone = $studyCenterData[49];
+                    $stdcode = $studyCenterData[55];
+                    $email = $studyCenterData[56];
+                    $courseCode = $studyCenterData[60];
+                    $studyMediumCode = $studyCenterData[61];
+                    $gender = $studyCenterData[62];
+                    $townname = $studyCenterData[91];
 
                     if (empty($regionalCenter) && empty($district) && empty($studyCenterCode) && empty($courseCode) && empty($studyMediumCode)) {
                         $errors[] = "Regional Center Code,District Code,Study Center Code , Course Code , Study Medium Code cannot be blank ";
@@ -170,7 +167,7 @@ class StudyCenterWorker
     private function _districtList()
     {
         $params = [
-            'selectCols' => 'code',
+            'selectCols' => ['code', 'name'],
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultFormat' => 'array',
@@ -188,7 +185,7 @@ class StudyCenterWorker
 
         $districtList = [];
         foreach ($districtModel as $district) {
-            $districtList[$district['code']] = substr((string) $district['code'], -2);
+            $districtList[$district['code']] = $district['name']; //substr((string) $district['code'], -2);
         }
         return $districtList;
     }
@@ -196,7 +193,7 @@ class StudyCenterWorker
     private function _regionalList()
     {
         $params = [
-            'selectCols' => ['code','name'],
+            'selectCols' => ['code', 'name'],
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultFormat' => 'array',
@@ -223,7 +220,7 @@ class StudyCenterWorker
     private function _courseList()
     {
         $params = [
-            'selectCols' => ['code','name'],
+            'selectCols' => ['code', 'name'],
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultFormat' => 'array',
@@ -248,7 +245,7 @@ class StudyCenterWorker
     private function _mediumList()
     {
         $params = [
-            'selectCols' => ['name','code'],
+            'selectCols' => ['name', 'code'],
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultFormat' => 'array',
@@ -256,7 +253,7 @@ class StudyCenterWorker
         ];
 
         // study medium list
-        $mediumModel = \common\models\Medium::getMediumList($findParams);
+        $mediumModel = \common\models\Medium::getMediumList($params);
         if ($mediumModel == NULL) {
             return [
                 'errors' => ['Study Medium List not found.'],
