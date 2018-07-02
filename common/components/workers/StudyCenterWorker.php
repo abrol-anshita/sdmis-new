@@ -32,7 +32,7 @@ class StudyCenterWorker
             'resultCount' => 'all',
         ];
         // get all district code list
-        $districtModel = [991112]; //\common\models\location\District::getDitsrictList($findParams);
+        $districtModel = \common\models\location\District::getDitsrictList($findParams);
         if ($districtModel == NULL) {
             return [
                 'errors' => ['District List not found.'],
@@ -42,7 +42,7 @@ class StudyCenterWorker
         }
 
         // get all Regional center code list
-        $regionalCenterModel = [16]; //\common\models\RegionalCenter::getRegionalCenterList($findParams);
+        $regionalCenterModel = \common\models\RegionalCenter::getRegionalCenterList($findParams);
         if ($regionalCenterModel == NULL) {
             return [
                 'errors' => ['Regional Center List not found.'],
@@ -52,7 +52,7 @@ class StudyCenterWorker
         }
 
         // get all  center code list
-        $courseModel = [1001]; //\common\models\Course::getCoursesList($findParams);
+        $courseModel = \common\models\Course::getCoursesList($findParams);
         if ($courseModel == NULL) {
             return [
                 'errors' => ['Courses List not found.'],
@@ -62,7 +62,7 @@ class StudyCenterWorker
         }
 
         // study medium list
-        $mediumModel = [2, 3]; //\common\models\Medium::getMediumList($findParams);
+        $mediumModel = \common\models\Medium::getMediumList($findParams);
         if ($mediumModel == NULL) {
             return [
                 'errors' => ['Study Medium List not found.'],

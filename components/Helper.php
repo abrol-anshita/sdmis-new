@@ -367,5 +367,16 @@ class Helper
 
         return $the_ip;
     }
+    
+    public static function getArrayAsKeyVal($arr, $removeField = false)
+    {
+        $retArr = [];
+        foreach($arr as $val) {
+            if($removeField && $removeField == $val) continue;
+            $retArr[$val] = $val;
+        }
+
+        return $retArr;
+    }
 
 }

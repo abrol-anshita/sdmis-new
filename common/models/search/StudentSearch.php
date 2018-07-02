@@ -66,10 +66,24 @@ class StudentSearch extends \common\models\Student
             $paystatus = ($this->type == Student::TYPE_PAID) ? 1 : 0;
             $query->andFilterWhere(['student.pay_status' => $paystatus]);
         }
+        
+        $query->andFilterWhere([
+            'academic_year_code' => $this->academic_year_code,
+            'course_code' => $this->course_code,
+            'stream_code' => $this->stream_code,
+            'block_code' => $this->block_code,
+            'state_code' => $this->state_code,
+        ]);
 
-        $query->andFilterWhere(['like', 'student.name', $this->name]);
+        $query->andFilterWhere(['or',
+            ['like', 'student.name', $this->name],
+            ['like', 'student.enrollment_no', $this->enrollment_no],
+            ['like', 'student.email', $this->email]
+        ]);
+
         $query->orderBy(['student.created_on' => SORT_DESC]);
 
+        echo $query->createCommand()->rawSql;die;
         return $dataProvider;
     }
     

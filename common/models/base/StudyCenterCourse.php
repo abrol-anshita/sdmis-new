@@ -10,6 +10,7 @@ use Yii;
  * @property int $study_center_code
  * @property int $course_code
  *
+ * @property Course $courseCode
  * @property StudyCenter $studyCenterCode
  */
 class StudyCenterCourse extends \yii\db\ActiveRecord
@@ -29,6 +30,7 @@ class StudyCenterCourse extends \yii\db\ActiveRecord
     {
         return [
             [['study_center_code', 'course_code'], 'integer'],
+            [['course_code'], 'exist', 'skipOnError' => true, 'targetClass' => Course::className(), 'targetAttribute' => ['course_code' => 'code']],
             [['study_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_code' => 'code']],
         ];
     }
@@ -42,6 +44,14 @@ class StudyCenterCourse extends \yii\db\ActiveRecord
             'study_center_code' => Yii::t('app', 'Study Center Code'),
             'course_code' => Yii::t('app', 'Course Code'),
         ];
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCourseCode()
+    {
+        return $this->hasOne(Course::className(), ['code' => 'course_code']);
     }
 
     /**

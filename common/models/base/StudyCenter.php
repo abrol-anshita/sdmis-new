@@ -7,13 +7,13 @@ use Yii;
 /**
  * This is the model class for table "study_center".
  *
+ * @property int $code
  * @property string $guid
- * @property string $regional_center_code
+ * @property int $regional_center_code
  * @property int $country_code
  * @property int $state_code
  * @property int $district_code
  * @property string $name
- * @property int $code
  * @property string $is_science
  * @property string $jail
  * @property string $type
@@ -27,6 +27,8 @@ use Yii;
  * @property string $email
  * @property string $gender_for
  * @property string $town_name
+ * @property int $is_active
+ * @property int $is_deleted
  * @property int $created_by
  * @property int $modified_by
  * @property int $created_on
@@ -34,6 +36,7 @@ use Yii;
  *
  * @property Country $countryCode
  * @property District $districtCode
+ * @property Regional $regionalCenterCode
  * @property State $stateCode
  * @property StudyCenterCourse[] $studyCenterCourses
  * @property StudyCenterMedium[] $studyCenterMedia
@@ -55,15 +58,15 @@ class StudyCenter extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['country_code', 'state_code', 'district_code', 'code', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
-            [['name', 'code'], 'required'],
+            [['code', 'name'], 'required'],
+            [['code', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['is_science', 'jail', 'gender_for'], 'string'],
             [['guid'], 'string', 'max' => 36],
-            [['regional_center_code', 'pincode', 'std_code'], 'string', 'max' => 6],
             [['name', 'town_name'], 'string', 'max' => 100],
             [['type'], 'string', 'max' => 20],
             [['school'], 'string', 'max' => 150],
             [['address1', 'address2', 'address3'], 'string', 'max' => 255],
+            [['pincode', 'std_code'], 'string', 'max' => 6],
             [['phone_no'], 'string', 'max' => 15],
             [['email'], 'string', 'max' => 50],
             [['name'], 'unique'],
@@ -71,6 +74,7 @@ class StudyCenter extends \yii\db\ActiveRecord
             [['code'], 'unique'],
             [['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['country_code' => 'code']],
             [['district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['district_code' => 'code']],
+            [['regional_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_center_code' => 'code']],
             [['state_code'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['state_code' => 'code']],
         ];
     }
@@ -81,13 +85,13 @@ class StudyCenter extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
+            'code' => Yii::t('app', 'Code'),
             'guid' => Yii::t('app', 'Guid'),
             'regional_center_code' => Yii::t('app', 'Regional Center Code'),
             'country_code' => Yii::t('app', 'Country Code'),
             'state_code' => Yii::t('app', 'State Code'),
             'district_code' => Yii::t('app', 'District Code'),
             'name' => Yii::t('app', 'Name'),
-            'code' => Yii::t('app', 'Code'),
             'is_science' => Yii::t('app', 'Is Science'),
             'jail' => Yii::t('app', 'Jail'),
             'type' => Yii::t('app', 'Type'),
@@ -101,6 +105,8 @@ class StudyCenter extends \yii\db\ActiveRecord
             'email' => Yii::t('app', 'Email'),
             'gender_for' => Yii::t('app', 'Gender For'),
             'town_name' => Yii::t('app', 'Town Name'),
+            'is_active' => Yii::t('app', 'Is Active'),
+            'is_deleted' => Yii::t('app', 'Is Deleted'),
             'created_by' => Yii::t('app', 'Created By'),
             'modified_by' => Yii::t('app', 'Modified By'),
             'created_on' => Yii::t('app', 'Created On'),
@@ -122,6 +128,14 @@ class StudyCenter extends \yii\db\ActiveRecord
     public function getDistrictCode()
     {
         return $this->hasOne(District::className(), ['code' => 'district_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getRegionalCenterCode()
+    {
+        return $this->hasOne(Regional::className(), ['code' => 'regional_center_code']);
     }
 
     /**
