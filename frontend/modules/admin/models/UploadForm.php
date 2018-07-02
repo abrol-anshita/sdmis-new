@@ -10,6 +10,7 @@ namespace frontend\modules\admin\models;
 
 use Yii;
 use common\models\ExaminationPaper;
+
 /**
  * Description of UploadForm
  *
@@ -33,7 +34,7 @@ class UploadForm extends \yii\base\Model
     {
         return [
             [['course_code'], 'required'],
-            [['file'], 'file', 'extensions' => 'pdf'],
+            [['file'], 'file', 'extensions' => 'pdf', 'maxSize' => 5242880, 'tooBig'=>'The file size is too big. its size cannot exceed 5 mb.'],
             [['subject_id', 'course_code'], 'integer'],
             [['subjects'], 'safe']
         ];
@@ -44,9 +45,13 @@ class UploadForm extends \yii\base\Model
 
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-            
+
+            $courseModel = \common\models\Course::findById($this->course_code);
+            if ($courseModel === NULL) {
+                throw new \components\exceptions\AppException("Invalid course.");
+            }
+
             $this->subjects = array_keys($this->file);
-            
             foreach ($this->subjects as $subject) {
                 $this->subject_id = $subject;
                 $this->file = \yii\web\UploadedFile::getInstances($this, "file[$this->subject_id]");
@@ -65,9 +70,15 @@ class UploadForm extends \yii\base\Model
                             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                         ];
 
-                        $model = \common\models\ExaminationPaper::findBySubjectId($this->subject_id, $params);
-                        if ($model !== NULL) {
-                            $model->delete();
+                        $examinationPaperModel = \common\models\ExaminationPaper::findBySubjectId($this->subject_id, $params);
+                        if ($examinationPaperModel !== NULL) {
+                            $examinationPaperModel->delete();
+                        }
+
+
+                        $subjectModel = \common\models\Subject::findByCourseCode($courseModel['code'], ['subjectCode' => $this->subject_id]);
+                        if ($subjectModel === NULL) {
+                            throw new \components\exceptions\AppException("Invalid Subject.");
                         }
 
                         $model = new ExaminationPaper;
@@ -75,7 +86,7 @@ class UploadForm extends \yii\base\Model
                         $model->course_code = $this->course_code;
                         $model->subject_code = $this->subject_id;
                         $model->date = date('Y-m-d');
-                        $model->filename = $fileName;
+                        $model->filename = $courseModel['name'] . '-' . $subjectModel['name'] . '-' . $subjectModel['code'] . '.pdf';
                         $model->filecontent = base64_encode(file_get_contents($filePath));
                         $model->created_by = Yii::$app->user->id;
                         $model->save();

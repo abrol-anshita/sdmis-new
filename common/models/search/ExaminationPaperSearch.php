@@ -14,7 +14,6 @@ use common\models\ExaminationPaper;
  */
 class ExaminationPaperSearch extends ExaminationPaper
 {
-
     public $pagesize;
     public $search;
 
@@ -31,7 +30,7 @@ class ExaminationPaperSearch extends ExaminationPaper
     {
         $myRules = [
             [['search'], 'string'],
-            [['pagesize'], 'integer']
+            [['pagesize'], 'safe']
         ];
 
         return $myRules;
@@ -46,10 +45,13 @@ class ExaminationPaperSearch extends ExaminationPaper
      */
     public function search($params)
     {
+       
         $query = ExaminationPaper::find()
                 ->innerJoin('course', 'course.code = examination_paper.course_code')
                 ->innerJoin('subject', 'subject.code = examination_paper.subject_code');
 
+        $this->load($params);
+        
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
@@ -57,9 +59,7 @@ class ExaminationPaperSearch extends ExaminationPaper
             ],
         ]);
 
-        $this->load($params);
-
-
+  
         $query->andFilterWhere(['or',
             ['like', 'subject.name', $this->search],
             ['like', 'course.name', $this->search],

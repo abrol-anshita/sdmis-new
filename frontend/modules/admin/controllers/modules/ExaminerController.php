@@ -75,6 +75,9 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
     public function actionVerifyPaper($guid)
     {
         try {
+            if (!Yii::$app->user->hasAdminRole()) {
+                throw new \components\exceptions\AppException("Forbidden Access.");
+            }
             $model = $this->__ExamPaperModel($guid);
             $status = ($model->is_verified == ExaminationPaper::IS_VERIFIED_YES) ? ExaminationPaper::IS_VERIFIED_NO : ExaminationPaper::IS_VERIFIED_YES;
             $model->is_verified = $status;
@@ -136,29 +139,46 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
 
     public function actionUploadSeniorSecondaryExam()
     {
+        $courseCode  = 2;
         $model = new \frontend\modules\admin\models\UploadForm;
         if (Yii::$app->request->isPost) {
-            $model->course_code = 2;
+            $model->course_code = $courseCode;
             if ($model->load(Yii::$app->request->post()) && $model->save()) {
                 $this->setSuccessMessage('Senior Secondary Examination Paper uploaded successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/summary']));
             }
         }
-
+        
+           //Uploaded subject files
+        $queryParams = [
+            'date' => date('Y-m-d'),
+            'resultCount' => ModelCache::RETURN_ALL
+        ];
+        $examinationPapers = [];
+        $examinationPaperModel = ExaminationPaper::findByCourseCode($courseCode, $queryParams);
+        if ($examinationPaperModel !== NULL) {
+            foreach ($examinationPaperModel as $paper) {
+                $examinationPapers[$paper['subject_code']] = $paper['filename'];
+            }
+        }
+        
         $subjects = \common\models\Subject::getSubjectDropdown(2);
         return $this->render('senior-secondary-upload', [
                     'seniorSecondary' => TRUE,
                     'model' => $model,
-                    'subjects' => $subjects
+                    'subjects' => $subjects,
+                    'examinationPapers' => $examinationPapers
         ]);
     }
 
     public function actionDownload($guid)
     {
-        $model = ExaminationPaper::findByGuid($guid);
+        $model = ExaminationPaper::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
         if ($model == NULL) {
             throw new \components\exceptions\AppException("Invalid Request.");
         }
+
+
         $response = Yii::$app->getResponse();
         $response->setDownloadHeaders($model['filename'], 'application/pdf', false);
         $response->content = base64_decode($model['filecontent']);
@@ -190,6 +210,10 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
 
     public function actionVerifiedAll()
     {
+         if (!Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException("Forbidden Access.");
+        }
+
         $examPaperIds = Yii::$app->request->post('ids');
         if (!isset($examPaperIds) || empty($examPaperIds)) {
             throw new \components\exceptions\AppException("Invalid Request.");

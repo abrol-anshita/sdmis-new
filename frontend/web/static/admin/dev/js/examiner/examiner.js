@@ -3,6 +3,9 @@ var ExaminerController = (function ($) {
         summary: function () {
             ExaminerController.Summary.init();
         },
+        upload: function () {
+            ExaminerController.Upload.init();
+        },
         pagination: function (){
             $('.examinerDashboard').on('click', '.arrow-prev,.arrow-next', function (e) {
                 e.preventDefault();
@@ -102,7 +105,7 @@ ExaminerController.Summary = (function ($) {
                 return;
             }
             
-            if (action == 'download-all' || action === 'delete-all') {
+            if (action == 'download-all') {
                 $.redirect(baseHttpPath + '/modules/examiner/download-all', {ids: ids, _csrf: yii.getCsrfToken()});
                 return;
             }
@@ -127,6 +130,25 @@ ExaminerController.Summary = (function ($) {
                 complete: function (jqXHR, textStatus) {
                 }
             });
+        });
+    };
+    return {
+        init: function () {
+            attachEvents();
+        }
+    };
+}(jQuery));
+
+ExaminerController.Upload = (function ($) {
+    var attachEvents = function () {
+
+        $('.filepicker').on('change', function (e) {
+            var elem = $(this);
+            var name = "";
+            if (elem.val() !== "") {
+                name = elem.val().split('\\').slice(-1).join('\\');
+            }
+            $(elem).closest('.custom-upload').find('.showFile').val(name);
         });
     };
     return {

@@ -30,7 +30,9 @@ $this->registerJs('ExaminerController.summary()');
                                                 <option value="">More Options</option>
                                                 <option value="delete-all">Delete All</option>
                                                 <option value="download-all">Download All</option>
-                                                <option value="verified-all">Mark As Verified</option>
+                                                <?php if(Yii::$app->user->hasAdminUser()):?>
+                                                    <option value="verified-all">Mark As Verified</option>
+                                                <?php endif;?>
                                             </select>
                                         </div>
                                     </div>
@@ -42,10 +44,10 @@ $this->registerJs('ExaminerController.summary()');
                                         <div class="section-head--title--txt">Show</div>
                                         <div class="section-head--title--dropdown cog-select">
                                             <select class="chzn-select" name="ExaminationPaperSearch[pagesize]">
-                                                <option value="10">10</option> 
-                                                <option value="20">20</option>
-                                                <option value="50">50</option>
-                                                <option value="100">100</option>
+                                                <option value="10" <?= ($searchModel->pagesize == 10) ? 'selected="selected"' : '' ?>>10</option> 
+                                                <option value="30" <?= ($searchModel->pagesize == 30) ? 'selected="selected"' : '' ?>>30</option>
+                                                <option value="50" <?= ($searchModel->pagesize == 50 || empty($searchModel->pagesize)) ? 'selected="selected"' : '' ?>>50</option>
+                                                <option value="100" <?= ($searchModel->pagesize == 100) ? 'selected="selected"' : '' ?>>100</option>
                                             </select>
                                         </div>
                                         <div class="section-head--title--txt section-head--title--res-hide480">entries</div>
@@ -117,7 +119,7 @@ $this->registerJs('ExaminerController.summary()');
                                                         return Html::a("<span class='badge badge-success'><span class='title'>Verified</span></span>", "javascript:;", ['title' => 'Verified']);
                                                     }
                                                     else {
-                                                        return Html::a("<span class='badge badge-danger'><span class='title'>Pending</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateExamPaper', 'title' => 'Pending', 'data-url' => yii\helpers\Url::toRoute(['examiner/verify-paper', 'guid' => $model->guid])]);
+                                                        return Html::a("<span class='badge badge-danger'><span class='title'>Pending</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => (Yii::$app->user->hasAdminUser() ? 'updateExamPaper' : '' ), 'title' => 'Pending', 'data-url' => yii\helpers\Url::toRoute(['modules/examiner/verify-paper', 'guid' => $model->guid])]);
                                                     }
                                                 },
                                             ],

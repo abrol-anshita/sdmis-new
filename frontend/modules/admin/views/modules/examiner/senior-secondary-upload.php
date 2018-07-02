@@ -3,6 +3,8 @@
 use yii\widgets\ActiveForm;
 
 $this->title = 'Examiner - Upload Paper';
+
+$this->registerJs('ExaminerController.upload()');
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -28,8 +30,23 @@ $this->title = 'Examiner - Upload Paper';
                                 <?= yii\bootstrap\Html::hiddenInput('course_code', $model->course_code); ?>
                                 <div class="row">
                                     <?php foreach ($subjects as $subjectId => $name): ?>
-                                        <div class="col-md-6 col-sm-12">
-                                            <?= $form->field($model, "file[$subjectId]")->fileInput()->label(ucfirst($name)) ?>
+                                       <div class="col-md-12 col-sm-12 col-xs-12">
+                                            <div class="row">
+                                                <div class="col-md-6 col-sm-12">
+                                                    <?=
+                                                    $form->field($model, "file[$subjectId]", [
+                                                        'template' => "{label}\n<div class='custom-upload'><input class='showFile'  type='text' placeholder='Upload only pdf file...' readonly='readonly' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i>Browse… 
+                                                {input}</span></label></div>\n{error}",
+                                                    ])->fileInput(['class' => 'hide filepicker',])->label(ucfirst($name))
+                                                    ?>
+                                                </div>
+                                                <div class="col-md-6 col-sm-12">
+                                                    <label>&nbsp;</label>
+                                                    <?php if (\yii\helpers\ArrayHelper::keyExists($subjectId, $examinationPapers)): ?>
+                                                        <p><?= $examinationPapers[$subjectId] ?></p>
+                                                    <?php endif; ?>
+                                                </div>
+                                            </div>
                                         </div>
                                     <?php endforeach; ?>
                                 </div>
