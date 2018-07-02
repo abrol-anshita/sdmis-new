@@ -7,7 +7,7 @@ use yii\grid\GridView;
 /* @var $searchModel common\models\search\FeeDetailSearch */
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
-$this->title = 'Fee Detail Manager';
+$this->title = 'Fee Detail Manager | '. \common\models\Stream::getStreamName($fee['stream_code']). '-'. \common\models\Course::getNameByCode($fee['course_code']);
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>

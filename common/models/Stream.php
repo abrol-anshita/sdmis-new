@@ -78,4 +78,14 @@ class Stream extends BaseStream
         
         return $stream;
     }
+    
+    public static function getStreamName($streamCode)
+    {
+        $data = self::getStreamDropdown();
+        if(array_key_exists($streamCode, $data)){
+            return $data[$streamCode];
+        }
+        
+        return 'Invalid Value';
+    }
 }

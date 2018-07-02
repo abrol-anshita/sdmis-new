@@ -87,7 +87,7 @@ class FeeDetail extends BaseFeeDetail
             'late_fee' => 'Late fees',
             'registration_fee_per_subject' => 'Registration fees per subject',
             'exam_fee_per_subject' => 'Exam fees per subject',
-            'additional_fee_per_subject' => 'Additional fees per subject',
+            'additional_fee_per_subject' => 'Change of subject fees',
             'practical_fee_per_subject' => 'Practical fees per subject'
         ];
     }

@@ -70,7 +70,7 @@ $form = ActiveForm::begin([
                 $form->field($model, 'subject_code', [
                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label ']])
-                ->dropDownList([], ['class' => 'chznSearchSingle chzn-search', 'multiple' => 'multiple'])
+                ->dropDownList([], ['class' => 'chzn-multi chzn-search', 'multiple' => 'multiple'])
                 ->label('Subject');
         ?>
     </div>
