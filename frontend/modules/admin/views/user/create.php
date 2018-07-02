@@ -22,7 +22,7 @@ $this->registerJs("UserController.getRole()");
 
                         <div class="tab-content">
                             <div id="addUpdateUser" class="tab-pane fade <?= (isset($tab) && $tab === 'user') ? 'active in' : (!isset($tab)) ? 'active in' : '' ?>">
-                                <?= $this->render('partials/_form.php', ['model' => $model]) ?> 
+                                <?= $this->render('partials/_form.php', ['model' => $model, 'profile' => (isset($profile) ? $profile : FALSE)]) ?> 
                             </div>
                             <?php if (\Yii::$app->user->hasAdminUser() && (isset($model->id) && $model->id > 0)): ?>
                                 <div id="userPermission" class="tab-pane fade <?= (isset($tab) && $tab === 'permission') ? 'active in' : '' ?>">
@@ -33,7 +33,7 @@ $this->registerJs("UserController.getRole()");
                     </div>
                 <?php else : ?>
                     <section class="widget__wrapper">
-                        <?= $this->render('partials/_form.php', ['model' => $model]) ?>
+                        <?= $this->render('partials/_form.php', ['model' => $model, 'profile' => (isset($profile) ? $profile : FALSE)]) ?>
                     </section>  
                 <?php endif; ?>
                 <!-- End tabbing section -->

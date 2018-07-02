@@ -74,10 +74,13 @@ class UserController extends AdminController
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('User has been updated successfully.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
+                return $this->redirect(\yii\helpers\Url::toRoute(['user/profile']));
+            }
+            else {
+               $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
         }
-        return $this->render('create', ['model' => $model]);
+        return $this->render('create', ['model' => $model, 'profile' => TRUE]);
     }
 
     public function actionDelete($guid)
