@@ -10,6 +10,10 @@ class StudentFees extends BaseStudentFees {
     const ADMISSION = 'ADMISSION';
     const E_SERVICES = 'E_SERVICEs';
     const PAID = 1;
+    const UBI = 'UBI';
+    const IDBI = 'IDBI';
+    const ICICI = 'ICICI';
+    const CSC_Wallet = 'CSC_Wallet';
 
     /**
      * @inheritdoc

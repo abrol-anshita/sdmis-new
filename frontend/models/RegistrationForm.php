@@ -530,7 +530,7 @@ class RegistrationForm extends \yii\base\Model {
                 'fromName' => 'NIOS TEAM',
                 'fromEmail' => 'admin@nios.ac.in',
                 'toName' => $student->name,
-                'toEmail' => 'insphere.nitish@gmail.com', //$student->email,
+                'toEmail' => $student->email,
                 'template' => Yii::$app->template->LoginDetailsMail($student->name, $student->email, $password),
                 'subject' => 'Login Details'
             ];

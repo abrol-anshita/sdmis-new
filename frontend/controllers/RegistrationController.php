@@ -260,20 +260,24 @@ class RegistrationController extends AppController {
         $studentDocuments = \common\models\StudentDocument::getDocuments(Yii::$app->student->identity->id);
         $fees = \common\models\StudentFees::calculateStudentFees();
         $studentFees = \common\models\StudentFees::getStudentFees();
+        Yii::$app->session->remove(Yii::$app->student->identity->id . '-' . \common\models\StudentFees::ADMISSION);
+        Yii::$app->session->remove(Yii::$app->student->identity->id . '-' . 'studentFeeId');
+        Yii::$app->session->remove('paymentMethod');
+        
         if (Yii::$app->request->isPost) {
             $postParams = Yii::$app->request->post();
-            if(empty($postParams['paymentMethod'])){
+            if (empty($postParams['paymentMethod'])) {
                 throw new \components\exceptions\AppException('Please select a payment method !!');
             }
-            Yii::$app->session->set(Yii::$app->student->identity->id.'-'. \common\models\StudentFees::ADMISSION, $studentFees['totalFees']);
-            Yii::$app->session->set(Yii::$app->student->identity->id.'-'. 'studentFeeId', $studentFees['id']);
-            if($postParams['paymentMethod'] == 2){
+            Yii::$app->session->set(Yii::$app->student->identity->id . '-' . \common\models\StudentFees::ADMISSION, $studentFees['totalFees']);
+            Yii::$app->session->set(Yii::$app->student->identity->id . '-' . 'studentFeeId', $studentFees['id']);
+            Yii::$app->session->set('paymentMethod', $postParams['paymentMethod']);
+            if ($postParams['paymentMethod'] == \common\models\StudentFees::ICICI) {
                 return $this->redirect(['payment/icici-payment']);
             }
-            if($postParams['paymentMethod'] == 1 || $postParams['paymentMethod'] == 3){
+            if ($postParams['paymentMethod'] == \common\models\StudentFees::UBI || $postParams['paymentMethod'] == \common\models\StudentFees::IDBI) {
                 return $this->redirect(['payment/payu-payment']);
             }
-            
         }
         return $this->render('_review', [
                     'subjects' => $subjects,
@@ -808,7 +812,7 @@ class RegistrationController extends AppController {
         }
     }
 
-    public function actionHallTicket(){
+    public function actionHallTicket() {
         if (empty(Yii::$app->student->identity->guid)) {
             return $this->redirect(['/auth/login']);
         }

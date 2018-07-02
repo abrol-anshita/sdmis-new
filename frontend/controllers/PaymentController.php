@@ -16,8 +16,10 @@ class PaymentController extends HomeController {
 
     public function beforeAction($action) {
         $this->enableCsrfValidation = FALSE;
-
-        $this->_setPayuConfig();
+        
+        if(\Yii::$app->session->get('paymentMethod') == 'UBI' || \Yii::$app->session->get('paymentMethod') == 'IDBI'){
+            $this->_setPayuConfig();
+        }
         $this->_setIciciConfig();
 
         $parentAction = parent::beforeAction($action);
@@ -38,7 +40,7 @@ class PaymentController extends HomeController {
         $transactionModel = new \common\models\Transaction;
         $orderId = $transactionModel->createTransactionId('PU');
         
-        $fees = Yii::$app->session->get(Yii::$app->student->identity->id.'-'. \common\models\StudentFees::ADMISSION);
+        $fees = 1;//Yii::$app->session->get(Yii::$app->student->identity->id.'-'. \common\models\StudentFees::ADMISSION);
         $studentFeesId = Yii::$app->session->get(Yii::$app->student->identity->id.'-'. 'studentFeeId');
         if (empty($fees)) {
             throw new \components\exceptions\AppException("Oops! No fees found", 404);
@@ -149,7 +151,16 @@ class PaymentController extends HomeController {
                     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                 ]);
                 $studentModel->pay_status = 1;
+                $studentModel->transaction_id = $transactionId;
                 $studentModel->save();
+                
+                $studentFeesModel = \common\models\StudentFees::findByStudentId(Yii::$app->student->identity->id, [
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                if(!empty($studentFeesModel)){
+                    $studentFeesModel->status = 1;
+                    $studentFeesModel->save();
+                }
             }
             // save into transaction log
             $transactionLogModel = new \common\models\base\TransactionLog;

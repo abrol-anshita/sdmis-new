@@ -26,20 +26,33 @@ return [
     
     'payu' => [
         'dev' => [
-            'url' => 'https://test.payu.in',
+            'url' => 'https://test.payu.in/_payment',
             'surl' => 'http://'.$domain.'/payment/payu-success',
             'furl' => 'http://'.$domain.'/payment/payu-failed',
             'merchantID' => 4991634,
-            'merchantKey' => 'gtKFFx',
-            'merchantSalt' => 'eCwWELxi'
+            'UBI' => [
+                'merchantKey' => 'gtKFFx',
+                'merchantSalt' => 'eCwWELxi'
+            ],
+            'IDBI' => [
+                'merchantKey' => 'gtKFFx',
+                'merchantSalt' => 'eCwWELxi'
+            ],
+            
         ],
         'prod' => [
-            'url' => 'https://secure.payu.in',
+            'url' => 'https://secure.payu.in/_payment',
             'surl' => 'http://'.$domain.'/payment/payu-success',
             'furl' => 'http://'.$domain.'/payment/payu-failed',
             'merchantID' => 4991634,
-            'merchantKey' => 'ypR6oB',
-            'merchantSalt' => 'DcxYFfWe'
+            'UBI' => [
+                'merchantKey' => 'J8nizU',
+                'merchantSalt' => 'jZx9FYGq'
+            ],
+            'IDBI' => [
+                'merchantKey' => 'JZ7wme',
+                'merchantSalt' => 'tbjgYrVZ'
+            ],
         ]
     ],
     'icici' => [
