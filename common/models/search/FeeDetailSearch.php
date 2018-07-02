@@ -49,6 +49,14 @@ class FeeDetailSearch extends FeeDetail
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'sort' => ['attributes' => [
+                    'amount',
+                    'fee_type_id',
+                    'created_on' => [
+                        'default' => SORT_DESC
+                    ]
+                ]
+            ]
         ]);
 
         $this->load($params);
@@ -66,8 +74,6 @@ class FeeDetailSearch extends FeeDetail
 
         $query->andFilterWhere(['like', 'fee_type_id', $this->fee_type_id])
             ->andFilterWhere(['like', 'is_active', $this->is_active]);
-        
-        $query->orderBy(['fee_detail.created_on' => SORT_DESC]);
 
         return $dataProvider;
     }

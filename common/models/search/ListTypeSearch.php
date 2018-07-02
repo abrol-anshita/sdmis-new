@@ -52,6 +52,14 @@ class ListTypeSearch extends ListType
             'query' => $query,
             'pagination' => [
                 'pageSize' => 100
+            ],
+            'sort' => ['attributes' => [
+                    'name',
+                    'type',
+                    'created_on' => [
+                        'default' => SORT_DESC
+                    ]
+                ]
             ]
         ]);
 
@@ -59,7 +67,6 @@ class ListTypeSearch extends ListType
 
         $query->andFilterWhere(['like', 'list_type.name', $this->name]);
         $query->andFilterWhere(['list_type.type' => $this->type]);
-        $query->orderBy(['created_on' => SORT_DESC]);
 
         return $dataProvider;
     }

@@ -48,6 +48,15 @@ class FeesSearch extends Fees
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'sort' => ['attributes' => [
+                    'academic_year_code',
+                    'course_code',
+                    'stream_code',
+                    'created_on' => [
+                        'default' => SORT_DESC
+                    ]
+                ]
+            ]
         ]);
 
         $this->load($params);
@@ -67,8 +76,6 @@ class FeesSearch extends Fees
             ->andFilterWhere(['like', 'stream_code', $this->stream_code])
             ->andFilterWhere(['like', 'is_active', $this->is_active])
             ->andFilterWhere(['like', 'is_deleted', $this->is_deleted]);
-        
-        $query->orderBy(['fees.created_on' => SORT_DESC]);
         return $dataProvider;
     }
 }

@@ -45,6 +45,14 @@ class BoardSearch extends Board
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'sort' => ['attributes' => [
+                    'code',
+                    'name',
+                    'created_on' => [
+                        'default' => SORT_DESC
+                    ]
+                ]
+            ]
         ]);
 
         $this->load($params);
@@ -53,7 +61,6 @@ class BoardSearch extends Board
             'code' => $this->code
         ]);
         $query->andFilterWhere(['like', 'board.name', $this->name]);
-        $query->orderBy(['board.created_on' => SORT_DESC]);
 
         return $dataProvider;
     }

@@ -46,6 +46,15 @@ class BlockDateSearch extends BlockDate
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'sort' => ['attributes' => [
+                    'stream_code',
+                    'academic_year_code',
+                    'block_code',
+                    'created_on' => [
+                        'default' => SORT_DESC
+                    ]
+                ]
+            ]
         ]);
 
         $this->load($params);
@@ -55,7 +64,6 @@ class BlockDateSearch extends BlockDate
             'academic_year_code' => $this->academic_year_code,
             'block_code' => $this->block_code
         ]);
-        $query->orderBy(['block_date.created_on' => SORT_DESC]);
 
         return $dataProvider;
     }

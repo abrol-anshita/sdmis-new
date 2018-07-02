@@ -45,6 +45,14 @@ class MediumSearch extends Medium
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'sort' => ['attributes' => [
+                    'code',
+                    'name',
+                    'created_on' => [
+                        'default' => SORT_DESC
+                    ]
+                ]
+            ]
         ]);
 
         $this->load($params);
@@ -53,7 +61,6 @@ class MediumSearch extends Medium
             'code' => $this->code
         ]);
         $query->andFilterWhere(['like', 'medium.name', $this->name]);
-        $query->orderBy(['medium.created_on' => SORT_DESC]);
 
         return $dataProvider;
     }

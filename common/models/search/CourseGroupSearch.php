@@ -45,6 +45,15 @@ class CourseGroupSearch extends CourseGroup
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'sort' => ['attributes' => [
+                    'parent_id',
+                    'course_code',
+                    'name',
+                    'created_on' => [
+                        'default' => SORT_DESC
+                    ]
+                ]
+            ]
         ]);
 
         $this->load($params);
@@ -54,7 +63,6 @@ class CourseGroupSearch extends CourseGroup
             'course_code' => $this->course_code
         ]);
         $query->andFilterWhere(['like', 'course_group.name', $this->name]);
-        $query->orderBy(['course_group.created_on' => SORT_DESC]);
 
         return $dataProvider;
     }

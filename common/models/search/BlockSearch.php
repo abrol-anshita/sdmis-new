@@ -48,6 +48,15 @@ class BlockSearch extends Block
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'sort' => ['attributes' => [
+                    'code',
+                    'stream_code',
+                    'name',
+                    'created_on' => [
+                        'default' => SORT_DESC
+                    ]
+                ]
+            ]
         ]);
 
         $this->load($params);
@@ -69,7 +78,6 @@ class BlockSearch extends Block
         ]);
 
         $query->andFilterWhere(['like', 'name', $this->name]);
-        $query->orderBy(['block.created_on' => SORT_DESC]);
 
         return $dataProvider;
     }

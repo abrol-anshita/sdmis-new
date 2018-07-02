@@ -45,6 +45,17 @@ class SubjectSearch extends Subject
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'sort' => ['attributes' => [
+                    'code',
+                    'course_code',
+                    'name',
+                    'is_practical',
+                    'on_demand',
+                    'created_on' => [
+                        'default' => SORT_DESC
+                    ]
+                ]
+            ]
         ]);
 
         $this->load($params);
@@ -56,7 +67,6 @@ class SubjectSearch extends Subject
             'on_demand' => $this->on_demand
         ]);
         $query->andFilterWhere(['like', 'subject.name', $this->name]);
-        $query->orderBy(['subject.created_on' => SORT_DESC]);
 
         return $dataProvider;
     }

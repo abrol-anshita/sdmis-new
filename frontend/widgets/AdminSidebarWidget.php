@@ -173,11 +173,11 @@ class AdminSidebarWidget extends Widget
                         'url' => '/admin/subject',
                         'name' => 'Subject'
                     ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => '/admin/course-group-subject',
-                        'name' => 'Course Group Subject'
-                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => '/admin/course-group-subject',
+//                        'name' => 'Course Group Subject'
+//                    ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => '/admin/course-medium',

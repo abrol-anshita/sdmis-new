@@ -19,7 +19,7 @@ class StreamSearch extends Stream
     {
         return [
             [['code'], 'integer'],
-            [['name'], 'safe'],
+            [['name', 'enrolment_code'], 'safe'],
         ];
     }
     /**
@@ -45,6 +45,15 @@ class StreamSearch extends Stream
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'sort' => ['attributes' => [
+                    'code',
+                    'name',
+                    'enrolment_code',
+                    'created_on' => [
+                        'default' => SORT_DESC
+                    ]
+                ]
+            ]
         ]);
 
         $this->load($params);
@@ -53,7 +62,7 @@ class StreamSearch extends Stream
             'code' => $this->code
         ]);
         $query->andFilterWhere(['like', 'stream.name', $this->name]);
-        $query->orderBy(['stream.created_on' => SORT_DESC]);
+        $query->andFilterWhere(['like', 'stream.enrolment_code', $this->enrolment_code]);
 
         return $dataProvider;
     }

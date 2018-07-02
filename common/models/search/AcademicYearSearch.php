@@ -45,6 +45,14 @@ class AcademicYearSearch extends AcademicYear
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'sort' => ['attributes' => [
+                    'code',
+                    'name',
+                    'created_on' => [
+                        'default' => SORT_DESC
+                    ]
+                ]
+            ]
         ]);
 
         $this->load($params);
@@ -53,7 +61,6 @@ class AcademicYearSearch extends AcademicYear
             'code' => $this->code
         ]);
         $query->andFilterWhere(['like', 'academic_year.name', $this->name]);
-        $query->orderBy(['academic_year.created_on' => SORT_DESC]);
 
         return $dataProvider;
     }
