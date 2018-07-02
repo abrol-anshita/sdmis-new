@@ -243,7 +243,7 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
 
         try {
             foreach ($examPaperIds as $id) {
-                $model = $this->__deleteExamPaper(NULL, $id);
+                $model = $this->__ExamPaperModel(NULL, $id);
                 $model->delete();
             }
             $this->setSuccessMessage('Examination Paper deleted successfully.');
@@ -269,5 +269,7 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
         }
         return $model;
     }
+    
+    
 
 }
