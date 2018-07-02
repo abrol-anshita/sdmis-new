@@ -1,5 +1,5 @@
 <?php
-$this->title = 'View Exam Center';
+$this->title = 'View Student Details';
 
 $subjectParams = [
     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
@@ -22,7 +22,7 @@ $studentDocuments = \common\models\StudentDocument::findByStudentId($model->id, 
 
 $this->registerJs('VerifierController.summary()');
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php', ['backUrl' => \yii\helpers\Url::toRoute(['exam-center/index'])]) ?>
+<?= $this->render('/layouts/partials/_breadcrumb.php', ['backUrl' => \yii\helpers\Url::toRoute(['modules/verifier/index'])]) ?>
 <div class="page-main-content">
     <div class="container">
         <div class="row">
@@ -41,7 +41,7 @@ $this->registerJs('VerifierController.summary()');
                                         }    
                                         ?>
                                         <li>
-                                            <figure>
+                                            <figure  data-fancybox="gallery" href="<?= $doc['cdn_path'] ?>">
                                                 <img src="<?= $doc['cdn_path'] ?>" alt="image">
                                             </figure>
                                             <div class="content-section">
@@ -61,7 +61,9 @@ $this->registerJs('VerifierController.summary()');
                                     <?php endforeach; ?>
                                 </ul>
                             <?php endif; ?>
-                            <div class="is__review-section--title"><span class="text">Basic Details</span></div> 
+                            <a href="javascript:void(0);" class="button blue small pull-right">Verify Admission</a>
+                            <div class="clearfix"></div>
+                            <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span></div> 
                             <ul class="is__review-section__list">
                                 <li>
                                     <span class="is__review-section__list--field">Reference No</span>
@@ -102,45 +104,12 @@ $this->registerJs('VerifierController.summary()');
                                     <?php  endforeach;?>
                                 <?php else: ?> 
                                     <li class="fourth vertical">
-                                        <span class="is__review-section__list--field">No Subject(s) Found.</span>
+                                        <span class="is__review-section__list--field">No subject(s) Found.</span>
                                     </li>
                                 <?php endif; ?>
                             </ul>
-                            <div class="is__review-section--title"><span class="text">Previous Subjects</span></div> 
-                            <ul class="is__review-section__list">
-                                <li class="fourth vertical">
-                                    <span class="is__review-section__list--field">Subject</span>
-                                </li>
-                                <li class="fourth vertical">
-                                    <span class="is__review-section__list--field">Toc</span>
-                                </li>
-                                <li class="fourth vertical">
-                                    <span class="is__review-section__list--field">Thory Marks</span>
-                                </li>
-                                <li class="fourth vertical">
-                                    <span class="is__review-section__list--field">Practical Marks</span>
-                                </li>
-                                <?php if (!empty($studentPrevSubjects)): ?>
-                                    <?php foreach ($studentPrevSubjects as $subject): ?>
-                                        <li class="fourth vertical">
-                                            <span class="is__review-section__list--field"><?= $subject->subjectCode->name ?>-<?= $subject->subject_code ?></span>
-                                        </li>
-                                        <li class="fourth vertical">
-                                            <span class="is__review-section__list--field"><?= $subject->is_transfer_of_credit ? 'YES' : 'NO' ?></span>
-                                        </li>
-                                        <li class="fourth vertical">
-                                            <span class="is__review-section__list--field"><?= $subject->transfer_of_credit_thory_mark  ?></span>
-                                        </li>
-                                         <li class="fourth vertical">
-                                            <span class="is__review-section__list--field"><?= $subject->transfer_of_credit_practical_mark ?></span>
-                                        </li>
-                                    <?php  endforeach;?>
-                                <?php else: ?> 
-                                    <li class="fourth vertical">
-                                        <span class="is__review-section__list--field">No Subject(s) Found.</span>
-                                    </li>
-                                <?php endif; ?>
-                            </ul>
+                            <?= $this->render('partials/_previous-subjects.php', ['studentPrevSubjects' => $studentPrevSubjects]) ?>
+                            <?= $this->render('partials/_exam-center-details', ['model' => $model]) ?>
                         </div>
                     </div>
                 </section>

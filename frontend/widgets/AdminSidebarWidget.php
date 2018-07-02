@@ -72,12 +72,12 @@ class AdminSidebarWidget extends Widget
         $this->menu = [
             'dashboard' => [
                 'icon' => 'fa fa-tachometer',
-                'url' => '/admin/examiner/index',
+                'url' => '/admin/modules/examiner/index',
                 'name' => 'Dashboard'
             ],
             'summary' => [
                 'icon' => 'fa fa-tachometer',
-                'url' => '/admin/examiner/summary',
+                'url' => '/admin/modules/examiner/summary',
                 'name' => 'Summary'
             ],
         ];

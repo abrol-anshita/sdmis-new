@@ -88,138 +88,51 @@ class ExamCenterController extends AdminController
         }
     }
     
-//    public function actionCalendar()
-//    {
-//        if (!Yii::$app->user->hasExamCenterUser()) {
-//            throw new \components\exceptions\AppException("Forbidden Access.");
-//        }
-//
-//        $model = ExamCenter::findByUserId(Yii::$app->user->id);
-//        if ($model === NULL) {
-//            throw new \components\exceptions\AppException('Invalid Request');
-//        }
-//
-//        $currentMonth = date('m-Y');
-//        $nextMonth = date('m-Y', strtotime('+1 month', time()));
-//        if (Yii::$app->request->isAjax) {
-//            $postDate = Yii::$app->request->post('date');
-//            $action = Yii::$app->request->post('action');
-//            if (empty($postDate) || empty($action)) {
-//                throw new \components\exceptions\AppException("Invalid Request.");
-//            }
-//
-//            $currentMonth = date('m-Y', strtotime($postDate));
-//            $nextMonth = ($action == 'next') ? date('m-Y', strtotime('+1 month', strtotime($postDate))) : date('m-Y', strtotime('-1 month', strtotime($postDate)));
-//        }
-//
-//        $params = [
-//            'resultCount' => ModelCache::RETURN_ALL
-//        ];
-//        $calendarExamDates = \common\models\ExamCenterCalendar::findByExamCenterCode($model['code'], $params);
-//
-//
-//        $queryParams = [$currentMonth, $nextMonth];
-//        sort($queryParams);
-//        if (Yii::$app->request->isAjax) {
-//            $calendar = $this->renderPartial('partials/_calendar.php', ['dates' => $queryParams,'calendarDates' => $calendarExamDates, 'code' => $model['code']]);
-//            return \components\Helper::outputJsonResponse(['success' => 1, 'calendar' => $calendar]);
-//        }
-//
-//        $examCenterParams = [
-//            'selectCols' => ['subject.name', 'exam_on_demand.*', 'course.name AS courseName'],
-//            'confirmDate' => date('Y-m-d'),
-//            'joinSubject' => TRUE,
-//            'joinCourse' => TRUE,
-//            'resultCount' => ModelCache::RETURN_ALL
-//        ];
-//
-//        $todayExamList = \common\models\ExamOnDemand::findByExamCenterCode($model['code'], $examCenterParams);
-//
-//        return $this->render('dashboard', ['calendarDates' => $calendarExamDates, 'dates' => $queryParams, 'todayExams' => $todayExamList, 'code' => $model['code']]);
-//    }
+    public function actionCalendar($guid)
+    {
+        $examCenterModel = $this->__validateExamCenterModel(['guid' => $guid]);
+        $currentMonth = date('m-Y');
+        $nextMonth = date('m-Y', strtotime('+1 month', time()));
+        if (Yii::$app->request->isAjax) {
+            $postDate = Yii::$app->request->post('date');
+            $action = Yii::$app->request->post('action');
+            if (empty($postDate) || empty($action)) {
+                throw new \components\exceptions\AppException("Invalid Request.");
+            }
 
-//    public function actionTodayExam()
-//    {
-//        if (!Yii::$app->user->hasExamCenterUser()) {
-//            throw new \components\exceptions\AppException("Forbidden Access.");
-//        }
-//        
-//        $postParams = Yii::$app->request->post();
-//        if (!isset($postParams['code']) || $postParams['code'] <= 0) {
-//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-//        }
-//
-//        if (!isset($postParams['date']) || $postParams['date'] <= 0) {
-//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-//        }
-//
-//
-//        $examCenterParams = [
-//            'selectCols' => ['subject.name', 'exam_on_demand.*', 'course.name AS courseName'],
-//            'confirmDate' => $postParams['date'],
-//            'joinSubject' => TRUE,
-//            'joinCourse' => TRUE,
-//            'resultCount' => ModelCache::RETURN_ALL
-//        ];
-//
-//        $todayExamList = \common\models\ExamOnDemand::findByExamCenterCode($postParams['code'], $examCenterParams);
-//        $template = $this->renderPartial('partials/_subject-list.php', ['exams' => $todayExamList]);
-//        
-//        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
-//    }
-//    
-//    public function actionExam()
-//    {
-//        if (!Yii::$app->user->hasExamCenterUser()) {
-//            throw new \components\exceptions\AppException("Forbidden Access.");
-//        }
-//
-//        $model = ExamCenter::findByUserId(Yii::$app->user->id);
-//        if ($model === NULL) {
-//            throw new \components\exceptions\AppException('Invalid Request');
-//        }
-//    }
+            $currentMonth = date('m-Y', strtotime($postDate));
+            $nextMonth = ($action == 'next') ? date('m-Y', strtotime('+1 month', strtotime($postDate))) : date('m-Y', strtotime('-1 month', strtotime($postDate)));
+        }
+
+        $params = [
+            'resultCount' => ModelCache::RETURN_ALL
+        ];
+        $calendarExamDates = \common\models\ExamCenterCalendar::findByExamCenterCode($examCenterModel['code'], $params);
+
+
+        $queryParams = [$currentMonth, $nextMonth];
+        sort($queryParams);
+        if (Yii::$app->request->isAjax) {
+            $calendar = $this->renderPartial('partials/_calendar.php', ['dates' => $queryParams, 'calendarDates' => $calendarExamDates, 'code' => $examCenterModel['code']]);
+            return \components\Helper::outputJsonResponse(['success' => 1, 'calendar' => $calendar]);
+        }
+        return $this->render('dashboard', [
+                    'calendarDates' => $calendarExamDates,
+                    'dates' => $queryParams,
+                    'code' => $examCenterModel['code']
+        ]);
+    }
 
     public function actionCreateCalendar()
     {
-//        if (!Yii::$app->user->hasAdminUser()) {
-//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-//        }
-        
         $model = new \frontend\modules\admin\models\CalenderForm;
-//        if (!Yii::$app->user->hasAdminUser() && !Yii::$app->user->hasExamCenterUser()) {
-//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-//        }
-
-//        if (Yii::$app->user->hasExamCenterUser()) {
-//            $examCenterModel = ExamCenter::findByUserId(Yii::$app->user->id);
-//            if ($examCenterModel === NULL) {
-//                throw new \components\exceptions\AppException("Sorry, You are trying to access exam center doesn't exist or deleted");
-//            }
-//            $model->exam_center_code = $examCenterModel['code'];
-//        }
-
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
-                $sessionParams = [
-                    'startMonth' => $model->start_month,
-                    'endMonth' => $model->end_month,
-                    'days' => $model->days
-                ];
-                Yii::$app->session->set('calendar', $sessionParams);
-                return $this->redirect(\yii\helpers\Url::toRoute(['exam-center/view-calendar']));
+                return $this->redirect(\yii\helpers\Url::toRoute(['exam-center/calendar']));
             }
         }
         return $this->render('calendar', ['model' => $model]);
     }
-
-    
-
-    
-
-  
-
-   
 
     /**
      *  get attendance

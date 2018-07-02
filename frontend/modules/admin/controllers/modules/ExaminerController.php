@@ -3,21 +3,22 @@
 namespace frontend\modules\admin\controllers\modules;
 
 use Yii;
-
+use common\models\ExaminationPaper;
+use common\models\caching\ModelCache;
 /**
  * Description of ExaminerController
  *
- * @author Pawan
+ * @author Pawan Kumar
  */
 class ExaminerController extends \frontend\modules\admin\controllers\AdminController
 {
-    
+
     public function beforeAction($action)
     {
         if (!Yii::$app->user->hasExaminerUser()) {
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
-        
+
         return parent::beforeAction($action);
     }
 
@@ -57,6 +58,191 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
         }
 
         return $this->render('index', ['subjects' => $subjects, 'dateList' => $queryParams, 'courseSubjects' => $courseSubjects]);
+    }
+
+    public function actionSummary()
+    {
+        $searchModel = new \common\models\search\ExaminationPaperSearch;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+
+        return $this->render('summary', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionVerifyPaper($guid)
+    {
+        try {
+            $model = $this->__ExamPaperModel($guid);
+            $status = ($model->is_verified == ExaminationPaper::IS_VERIFIED_YES) ? ExaminationPaper::IS_VERIFIED_NO : ExaminationPaper::IS_VERIFIED_YES;
+            $model->is_verified = $status;
+            $model->save(TRUE, ['is_verified']);
+
+            return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+
+    public function actionDelete($guid)
+    {
+        try {
+            $model = $this->__ExamPaperModel($guid);
+            $model->delete();
+            $this->setSuccessMessage('Examination Paper deleted successfully.');
+            return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/summary']));
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+
+    public function actionUploadSecondaryExam()
+    {
+        $courseCode = 1;
+        $model = new \frontend\modules\admin\models\UploadForm;
+        if (Yii::$app->request->isPost) {
+            $model->course_code = $courseCode;
+            if ($model->load(Yii::$app->request->post()) && $model->save()) {
+                $this->setSuccessMessage('Secondary Examination Paper uploaded successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/summary']));
+            }
+        }
+
+        //Uploaded subject files
+        $queryParams = [
+            'date' => date('Y-m-d'),
+            'resultCount' => ModelCache::RETURN_ALL
+        ];
+        $examinationPapers = [];
+        $examinationPaperModel = ExaminationPaper::findByCourseCode($courseCode, $queryParams);
+        if ($examinationPaperModel !== NULL) {
+            foreach ($examinationPaperModel as $paper) {
+                $examinationPapers[$paper['subject_code']] = $paper['filename'];
+            }
+        }
+
+        $subjects = \common\models\Subject::getSubjectDropdown($courseCode);
+        return $this->render('secondary-upload', [
+                    'secondary' => TRUE,
+                    'model' => $model,
+                    'subjects' => $subjects,
+                    'examinationPapers' => $examinationPapers
+        ]);
+    }
+
+    public function actionUploadSeniorSecondaryExam()
+    {
+        $model = new \frontend\modules\admin\models\UploadForm;
+        if (Yii::$app->request->isPost) {
+            $model->course_code = 2;
+            if ($model->load(Yii::$app->request->post()) && $model->save()) {
+                $this->setSuccessMessage('Senior Secondary Examination Paper uploaded successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/summary']));
+            }
+        }
+
+        $subjects = \common\models\Subject::getSubjectDropdown(2);
+        return $this->render('senior-secondary-upload', [
+                    'seniorSecondary' => TRUE,
+                    'model' => $model,
+                    'subjects' => $subjects
+        ]);
+    }
+
+    public function actionDownload($guid)
+    {
+        $model = ExaminationPaper::findByGuid($guid);
+        if ($model == NULL) {
+            throw new \components\exceptions\AppException("Invalid Request.");
+        }
+        $response = Yii::$app->getResponse();
+        $response->setDownloadHeaders($model['filename'], 'application/pdf', false);
+        $response->content = base64_decode($model['filecontent']);
+    }
+
+    public function actionDownloadAll()
+    {
+        $examPaperIds = Yii::$app->request->post('ids');
+        if (!isset($examPaperIds) || empty($examPaperIds)) {
+            throw new \components\exceptions\AppException("Invalid Request.");
+        }
+
+        $zip = new \ZipArchive();
+        $tempFile = tempnam('.', '');
+        $zip->open($tempFile, \ZipArchive::CREATE);
+
+        foreach ($examPaperIds as $id) {
+            $model = $this->__ExamPaperModel(NULL, $id);
+            $zip->addFromString(basename($model->filename), $model->filecontent);
+        }
+
+        $zip->close();
+        $filename = 'examination-' . date('d-M-Y');
+        header('Content-disposition: attachment; filename=' . $filename . '.zip');
+        header('Content-type: application/zip');
+        readfile($tempFile);
+        exit;
+    }
+
+    public function actionVerifiedAll()
+    {
+        $examPaperIds = Yii::$app->request->post('ids');
+        if (!isset($examPaperIds) || empty($examPaperIds)) {
+            throw new \components\exceptions\AppException("Invalid Request.");
+        }
+
+        try {
+
+            foreach ($examPaperIds as $id) {
+                $model = $this->__ExamPaperModel(NULL, $id);
+                $status = ($model->is_verified == ExaminationPaper::IS_VERIFIED_YES) ? ExaminationPaper::IS_VERIFIED_NO : ExaminationPaper::IS_VERIFIED_YES;
+                $model->is_verified = $status;
+                $model->save(TRUE, ['is_verified']);
+            }
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+
+    public function actionDeleteAll()
+    {
+        $examPaperIds = Yii::$app->request->post('ids');
+        if (!isset($examPaperIds) || empty($examPaperIds)) {
+            throw new \components\exceptions\AppException("Invalid Request.");
+        }
+
+        try {
+            foreach ($examPaperIds as $id) {
+                $model = $this->__deleteExamPaper(NULL, $id);
+                $model->delete();
+            }
+            $this->setSuccessMessage('Examination Paper deleted successfully.');
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/summary']));
+    }
+
+    private function __ExamPaperModel($guid = NULL, $id = NULL)
+    {
+        try {
+            $function = (!empty($guid)) ? 'findByGuid' : 'findById';
+            $param = (!empty($guid)) ? $guid : $id;
+            $model = \common\models\ExaminationPaper::{$function}($param, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+            if ($model === NULL) {
+                throw new \components\exceptions\AppException("Invalid Request.");
+            }
+        }
+        catch (Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        return $model;
     }
 
 }
