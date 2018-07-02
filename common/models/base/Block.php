@@ -40,6 +40,7 @@ class Block extends \yii\db\ActiveRecord
             [['name'], 'string', 'max' => 100],
             [['guid'], 'string', 'max' => 40],
             [['stream_code'], 'integer'],
+            [['reference_code'], 'string'],
             [['code', 'guid'], 'unique'],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
