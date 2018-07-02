@@ -228,23 +228,23 @@ class RegistrationForm extends \yii\base\Model {
                 , 'on' => self::SCENARIO_SECOND_STEP
             ],
             ['disability_certificate', 'required', 'when' => function ($model) {
-                    return $model->disability != 5;
+                    return $model->disability != 33;
                 }, 'whenClient' => "function (attribute, value) {
-                return $('#registrationform-disability').val() != '5';
+                return $('#registrationform-disability').val() != '33';
                 }"
                 , 'on' => self::SCENARIO_SECOND_STEP
             ],
             ['ex_serviceman_certificate', 'required', 'when' => function ($model) {
-                    return $model->ex_serviceman == 20;
+                    return $model->ex_serviceman == 128;
                 }, 'whenClient' => "function (attribute, value) {
-                return $('#registrationform-ex_serviceman').val() == '20';
+                return $('#registrationform-ex_serviceman').val() == '128';
                 }"
                 , 'on' => self::SCENARIO_SECOND_STEP
             ],
             ['guardian_name', 'required', 'when' => function ($model) {
-                    return $model->orphan != 16;
+                    return $model->orphan != 117;
                 }, 'whenClient' => "function (attribute, value) {
-                return $('#registrationform-orphan').val() != '16';
+                return $('#registrationform-orphan').val() != '117';
                 }"
                 , 'on' => self::SCENARIO_SECOND_STEP
             ],
