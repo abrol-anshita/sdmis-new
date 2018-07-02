@@ -105,6 +105,11 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
 
     public function actionUploadSecondaryExam()
     {
+        if(!\common\models\ExamOnDemand::findByConfirmDate(date('Y-m-d'), ['existOnly' => TRUE])) {
+            $this->setErrorMessage("Sorry, No exam found on any exam center.");
+            return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/summary']));
+        }
+        
         $courseCode = 1;
         $model = new \frontend\modules\admin\models\UploadForm;
         if (Yii::$app->request->isPost) {
@@ -139,6 +144,11 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
 
     public function actionUploadSeniorSecondaryExam()
     {
+        if(!\common\models\ExamOnDemand::findByConfirmDate(date('Y-m-d'), ['existOnly' => TRUE])) {
+            $this->setErrorMessage("Sorry, No exam found on any exam center.");
+            return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/summary']));
+        }
+        
         $courseCode  = 2;
         $model = new \frontend\modules\admin\models\UploadForm;
         if (Yii::$app->request->isPost) {
@@ -251,7 +261,7 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
-        return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/summary']));
+        return \components\Helper::outputJsonResponse(['success' => 1]);
     }
 
     private function __ExamPaperModel($guid = NULL, $id = NULL)
@@ -269,7 +279,4 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
         }
         return $model;
     }
-    
-    
-
 }

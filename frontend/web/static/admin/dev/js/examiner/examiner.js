@@ -117,17 +117,17 @@ ExaminerController.Summary = (function ($) {
                 data: {ids: ids, _csrf: yii.getCsrfToken()},
                 success: function (data, textStatus, jqXHR) {
                     if (data.success == "1") {
-                        if (data.status == "1") {
-                            window.location =  window.location;
-                        }
+                        window.location =  window.location;
                     }
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
                     $().General_ShowErrorMessage({message: jqXHR.responseText});
                 },
                 beforeSend: function (jqXHR, settings) {
+                    $().showScreenLoader();
                 },
                 complete: function (jqXHR, textStatus) {
+                    $().hideScreenLoader();
                 }
             });
         });

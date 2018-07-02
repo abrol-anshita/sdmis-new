@@ -153,6 +153,11 @@ class ExamOnDemand extends BaseExamOnDemand
         return $list;
     }
     
+    public static function findByConfirmDate($date, $params =[])
+    {
+      return self::findByParams(\yii\helpers\ArrayHelper::merge(['confirmDate' => $date], $params));  
+    }
+
     public static function findByKeys($params = [])
     {
         return self::findByParams($params);
