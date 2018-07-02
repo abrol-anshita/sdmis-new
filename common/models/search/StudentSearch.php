@@ -3,6 +3,7 @@
 namespace common\models\search;
 
 use Yii;
+use yii\base\Model;
 use common\models\Student;
 use yii\data\ActiveDataProvider;
 
@@ -35,14 +36,14 @@ class StudentSearch extends \common\models\Student
         ];
     }
 
-//    /**
-//     * @inheritdoc
-//     */
-//    public function scenarios()
-//    {
-//        // bypass scenarios() implementation in the parent class
-//        return Model::scenarios();
-//    }
+    /**
+     * @inheritdoc
+     */
+    public function scenarios()
+    {
+        // bypass scenarios() implementation in the parent class
+        return Model::scenarios();
+    }
 
     /**
      * Creates data provider instance with search query applied
@@ -66,7 +67,7 @@ class StudentSearch extends \common\models\Student
             $paystatus = ($this->type == Student::TYPE_PAID) ? 1 : 0;
             $query->andFilterWhere(['student.pay_status' => $paystatus]);
         }
-        
+
         $query->andFilterWhere([
             'academic_year_code' => $this->academic_year_code,
             'course_code' => $this->course_code,
@@ -82,8 +83,6 @@ class StudentSearch extends \common\models\Student
         ]);
 
         $query->orderBy(['student.created_on' => SORT_DESC]);
-
-        
         return $dataProvider;
     }
     

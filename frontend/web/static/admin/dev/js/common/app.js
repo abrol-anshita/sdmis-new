@@ -136,4 +136,7 @@
             selectNone: 'Deselect all' 
         }
     });
+      $(".selectdatePicker").datepicker({
+        format: 'dd-mm-yyyy'
+    });
 }(jQuery));
