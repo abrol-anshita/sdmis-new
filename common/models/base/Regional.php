@@ -9,7 +9,6 @@ use Yii;
  *
  * @property int $code
  * @property string $guid
- * @property int $user_id
  * @property string $name
  * @property int $country_code
  * @property int $state_code
@@ -22,6 +21,7 @@ use Yii;
  * @property string $email
  * @property string $alternet_email
  * @property int $is_active
+ * @property int $is_deleted
  * @property int $modified_by
  * @property int $created_by
  * @property int $modified_on
@@ -32,7 +32,8 @@ use Yii;
  * @property District $districtCode
  * @property User $modifiedBy
  * @property State $stateCode
- * @property User $user
+ * @property StudyCenter[] $studyCenters
+ * @property UserConnection[] $userConnections
  */
 class Regional extends \yii\db\ActiveRecord
 {
@@ -51,7 +52,7 @@ class Regional extends \yii\db\ActiveRecord
     {
         return [
             [['code'], 'required'],
-            [['code', 'user_id', 'country_code', 'state_code', 'district_code', 'is_active', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
+            [['code', 'country_code', 'state_code', 'district_code', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
             [['guid'], 'string', 'max' => 40],
             [['name'], 'string', 'max' => 255],
             [['designation'], 'string', 'max' => 100],
@@ -66,7 +67,6 @@ class Regional extends \yii\db\ActiveRecord
             [['district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['district_code' => 'code']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
             [['state_code'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['state_code' => 'code']],
-            [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['user_id' => 'id']],
         ];
     }
 
@@ -78,7 +78,6 @@ class Regional extends \yii\db\ActiveRecord
         return [
             'code' => Yii::t('app', 'Code'),
             'guid' => Yii::t('app', 'Guid'),
-            'user_id' => Yii::t('app', 'User ID'),
             'name' => Yii::t('app', 'Name'),
             'country_code' => Yii::t('app', 'Country Code'),
             'state_code' => Yii::t('app', 'State Code'),
@@ -91,6 +90,7 @@ class Regional extends \yii\db\ActiveRecord
             'email' => Yii::t('app', 'Email'),
             'alternet_email' => Yii::t('app', 'Alternet Email'),
             'is_active' => Yii::t('app', 'Is Active'),
+            'is_deleted' => Yii::t('app', 'Is Deleted'),
             'modified_by' => Yii::t('app', 'Modified By'),
             'created_by' => Yii::t('app', 'Created By'),
             'modified_on' => Yii::t('app', 'Modified On'),
@@ -141,8 +141,16 @@ class Regional extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getUser()
+    public function getStudyCenters()
     {
-        return $this->hasOne(User::className(), ['id' => 'user_id']);
+        return $this->hasMany(StudyCenter::className(), ['regional_center_code' => 'code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getUserConnections()
+    {
+        return $this->hasMany(UserConnection::className(), ['regional_code' => 'code']);
     }
 }

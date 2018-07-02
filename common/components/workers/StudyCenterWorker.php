@@ -24,9 +24,11 @@ class StudyCenterWorker
         $failedRecords = 0;
 
         $districtList = $this->_districtList();
-        echo '<pre>';print_r($districtList);die;
+        
         $regionalList = $this->_regionalList();
+       
         $courseList = $this->_courseList();
+         echo '<pre>';print_r($courseList);die;
         $mediumList = $this->_mediumList();
 
         if (($handle = fopen($this->filePath, "r")) !== FALSE) {
@@ -194,7 +196,7 @@ class StudyCenterWorker
     private function _regionalList()
     {
         $params = [
-            'selectCols' => 'code',
+            'selectCols' => ['code','name'],
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultFormat' => 'array',
@@ -202,7 +204,7 @@ class StudyCenterWorker
         ];
 
         // get all Regional center code list
-        $regionalCenterModel = \common\models\RegionalCenter::getRegionalCenterList($params);
+        $regionalCenterModel = \common\models\Regional::getRegionalCenterList($params);
         if ($regionalCenterModel == NULL) {
             return [
                 'errors' => ['Regional Center List not found.'],
@@ -221,7 +223,7 @@ class StudyCenterWorker
     private function _courseList()
     {
         $params = [
-            'selectCols' => 'code',
+            'selectCols' => ['code','name'],
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultFormat' => 'array',
@@ -246,7 +248,7 @@ class StudyCenterWorker
     private function _mediumList()
     {
         $params = [
-            'selectCols' => 'code',
+            'selectCols' => ['name','code'],
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultFormat' => 'array',
