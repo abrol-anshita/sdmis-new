@@ -85,6 +85,7 @@ class Country extends BaseCountry
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultCount' => 'all',
+            'orderBy' => ['country.name' => SORT_ASC]
         ];
         $countryModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = [];

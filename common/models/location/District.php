@@ -118,6 +118,7 @@ class District extends BaseDistrict
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultCount' => 'all',
+            'orderBy' => ['district.name' => SORT_ASC]
         ];
         $districtModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = [];

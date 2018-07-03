@@ -17,6 +17,9 @@ RegistrationController.CreateUpdate = (function ($) {
         validateSubject();
         getExamCenterData();
         getStudyCenterData();
+        $('#state-reset').on('click', function(){
+           location.reload(); 
+        });
         $('#BasicDetailForm').on('afterValidate', function (event, messages, errorAttributes) {
             if ($('#BasicDetailForm').find('.has-error').length) {
                 $("#accordion .collapse").each(function (index, value) {

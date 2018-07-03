@@ -397,13 +397,13 @@ class RegistrationForm extends \yii\base\Model {
         ];
     }
 
-    public function loadStateData() {
-        $this->state_code = Yii::$app->session->get('state_code');
-        $this->identity_type = Yii::$app->session->get('identity_type');
-        $this->identity_no = Yii::$app->session->get('identity_no');
-        $this->course_code = Yii::$app->session->get('course_code');
-        $this->existing_learner = Yii::$app->session->get('existing_learner');
-        $this->enrolment_no = Yii::$app->session->get('enrolment_no');
+    public function resetStateData() {
+        Yii::$app->session->remove('state_code');
+        Yii::$app->session->remove('identity_type');
+        Yii::$app->session->remove('identity_no');
+        Yii::$app->session->remove('course_code');
+        Yii::$app->session->remove('existing_learner');
+        Yii::$app->session->remove('enrolment_no');
     }
 
     public function loadBasicDetails($guid = NULL) {

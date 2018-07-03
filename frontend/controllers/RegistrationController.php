@@ -51,11 +51,10 @@ class RegistrationController extends AppController {
             return $this->redirect(['home']);
         }
         $states = \common\models\location\State::getStateDropdown();
-
-        $courses = \common\models\Course::getCoursesList();
+        
         $model = new \frontend\models\RegistrationForm;
         if (!empty(Yii::$app->session->get('course_code')) || !empty(Yii::$app->session->get('state_code'))) {
-            $model->loadStateData();
+            $model->resetStateData();
         }
         $model->stream_code = Yii::$app->session->get('stream_code');
         $model->block_code = Yii::$app->session->get('block_code');
