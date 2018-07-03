@@ -2,6 +2,7 @@
 $this->title = 'Examiner - Dashboard';
 
 $this->registerJs('ExaminerController.pagination();');
+$this->registerJs('ExaminerController.allocation();');
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -12,8 +13,13 @@ $this->registerJs('ExaminerController.pagination();');
                     <?= $this->render('/layouts/partials/flash-message.php') ?>
                     <div class="clearfix"></div>
                     <div class="examinerDashboard">
-                        <?= $this->render('partials/_calendar', ['dateList' => $dateList, 'subjects' => $subjects, 'courseSubjects' => $courseSubjects]) ?>
-                    </div> 
+                        <?= $this->render('partials/_calendar', ['dateList' => $dateList, 'calendarDates' => $calendarDates]) ?>
+                    </div>
+                    <!-- Begin list of courses view -->
+                    <div class="dateSubjectList">
+                        <?= $this->render('partials/_exam-subjects', ['courseSubjects' => $courseSubjects]) ?>
+                    </div>
+                    <!-- End list of courses view -->
                 </div>
             </div>
     </section>

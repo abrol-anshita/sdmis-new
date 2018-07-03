@@ -47,12 +47,37 @@ class ExamCenterCalendar extends BaseExamCenterCalendar {
         if (isset($params['date'])) {
             $modelAQ->andWhere($tableName . '.date =:date', [':date' => $params['date']]);
         }
+        
+        if (isset($params['inMonthYearDates'])) {
+            $modelAQ->andWhere(['IN', new \yii\db\Expression('DATE_FORMAT(`date`,"%m-%Y")'), $params['inMonthYearDates']]);
+        }
+        
+       
+        if (isset($params['monthlyDate'])) {
+            $modelAQ->andWhere(new \yii\db\Expression('MONTH('.$tableName.'.date)').'='.new \yii\db\Expression('MONTH("'.$params['date'].'")'));
+        }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
 
-    public static function findByExamCenterCode($examCenterCode, $params = []) {
+    public static function findByExamCenterCode($examCenterCode, $params = [])
+    {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['examCenterCode' => $examCenterCode], $params));
+    }
+
+    public static function findByExamDate($date, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['date' => $date], $params));
+    }
+    
+    public static function groupByMonthlyExamCalendar($dates, $params =[])
+    {
+        $params = [
+            'inMonthYearDates' => $dates,
+            'groupBy' => 'date',
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ];
+        return self::findByParams($params);
     }
 
     public static function getExamDates($code, $params = []) {

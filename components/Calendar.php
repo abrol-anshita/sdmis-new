@@ -58,11 +58,12 @@ class Calendar
             
             $date = date('Y-m-d', mktime(0, 0, 0, $month, $list_day, $year));
             $weekday = date('l', strtotime($date));
-            //echo $weekday; die;
+            
+            
             $cls = (!empty($days) && ArrayHelper::isIn(strtolower($weekday), $days)) ? "active" : "";
             $span = '';
-            if(isset($params['type']) && $params['type'] == 'examinerDashboard' && ArrayHelper::keyExists($date, $subjects)) { 
-                $span = '<span class="badge-area">'.$subjects[$date][0].'</span>';
+            if(isset($params['type']) && $params['type'] == 'examinerDashboard' && ArrayHelper::isIn($date, $params['calendarDates'])) { 
+                $cls .= ' active';
             }
             
             $seletedClass = $examCenterCode = '';

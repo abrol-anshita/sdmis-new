@@ -6,7 +6,7 @@
             $pagination = $i == 0 ? FALSE : TRUE;
             $list = explode('-', $date);
             echo '<div class="col-xs-12 col-md-12 col-lg-6">';
-            echo (new \components\Calendar)->build($list[0], $list[1], 'examinerDashboard', $subjects, [], $pagination);
+            echo (new \components\Calendar)->build($list[0], $list[1], 'examinerDashboard', $calendarDates, [], $pagination);
             echo '</div>';
             $i++;
         }

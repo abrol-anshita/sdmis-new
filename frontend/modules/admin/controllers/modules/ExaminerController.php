@@ -41,11 +41,31 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
         $queryParams = [$currentMonth, $nextMonth];
         sort($queryParams);
 
-        $courseSubjects = $subjects = [];
-        $examOnDemandModel = \common\models\ExamOnDemand::groupByMonthlyExamCalendar($queryParams);
+        $calendarDates = [];
+        $examCenterModel = \common\models\ExamCenterCalendar::groupByMonthlyExamCalendar($queryParams);
+        if ($examCenterModel !== NULL) {
+            $calendarDates = \yii\helpers\ArrayHelper::getColumn($examCenterModel, 'date');
+        }
+        
+        if (Yii::$app->request->isAjax) {
+            $calendar = $this->renderPartial('partials/_calendar.php', ['dateList' => $queryParams, 'calendarDates' => $calendarDates]);
+            return \components\Helper::outputJsonResponse(['success' => 1, 'calendar' => $calendar]);
+        }
+        
+        //Current Day Exam Subjects
+        $examOnDemandParams = [
+            'selectCols' => [
+                'exam_on_demand.*', 'subject.name', 'course.name AS courseName', 'course.code AS courseCode'
+            ],
+            'joinSubject' => TRUE,
+            'joinCourse' => TRUE,
+            'confirmDate' => date('Y-m-d'),
+            'resultCount' => ModelCache::RETURN_ALL
+        ];
+        $courseSubjects = [];
+        $examOnDemandModel = \common\models\ExamOnDemand::findByConfirmDate(date('Y-m-d'), $examOnDemandParams);
         if ($examOnDemandModel !== NULL) {
             foreach ($examOnDemandModel as $exam) {
-                $subjects[$exam['confirm_date']][] = $exam['name'];
                 $courseSubjects[$exam['courseCode']][] = [
                     'name' => $exam['name'],
                     'code' => $exam ['subject_code'],
@@ -53,12 +73,46 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
                 ];
             }
         }
-        if (Yii::$app->request->isAjax) {
-            $calendar = $this->renderPartial('partials/_calendar.php', ['dateList' => $queryParams, 'subjects' => $subjects, 'courseSubjects' => $courseSubjects]);
-            return \components\Helper::outputJsonResponse(['success' => 1, 'calendar' => $calendar]);
+
+        return $this->render('index', [
+                    'dateList' => $queryParams,
+                    'calendarDates' => $calendarDates,
+                    'courseSubjects' => $courseSubjects
+        ]);
+    }
+    
+    public function actionLoadExam()
+    {
+        $postDate = Yii::$app->request->post('date');
+        if (empty($postDate)) {
+            throw new \components\exceptions\AppException("Invalid Request.");
         }
 
-        return $this->render('index', ['subjects' => $subjects, 'dateList' => $queryParams, 'courseSubjects' => $courseSubjects]);
+        //Current Day Exam Subjects
+        $examOnDemandParams = [
+            'selectCols' => [
+                'exam_on_demand.*', 'subject.name', 'course.name AS courseName', 'course.code AS courseCode'
+            ],
+            'joinSubject' => TRUE,
+            'joinCourse' => TRUE,
+            'confirmDate' => date('Y-m-d', strtotime($postDate)),
+            'resultCount' => ModelCache::RETURN_ALL
+        ];
+        
+        $courseSubjects = [];
+        $examOnDemandModel = \common\models\ExamOnDemand::findByConfirmDate(date('Y-m-d'), $examOnDemandParams);
+        if ($examOnDemandModel !== NULL) {
+            foreach ($examOnDemandModel as $exam) {
+                $courseSubjects[$exam['courseCode']][] = [
+                    'name' => $exam['name'],
+                    'code' => $exam ['subject_code'],
+                    'date' => $exam['confirm_date']
+                ];
+            }
+        }
+
+        $template = $this->renderPartial('partials/_exam-subjects.php', ['courseSubjects' => $courseSubjects]);
+        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
     }
 
     public function actionSummary()
@@ -105,7 +159,7 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
 
     public function actionUploadSecondaryExam()
     {
-        if(!\common\models\ExamOnDemand::findByConfirmDate(date('Y-m-d'), ['existOnly' => TRUE])) {
+        if(!\common\models\ExamCenterCalendar::findByExamDate(date('Y-m-d'), ['existOnly' => TRUE])) {
             $this->setErrorMessage("Sorry, You can not upload exam paper(s) because today has no exam on any exam center(s).");
             return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/summary']));
         }
@@ -144,7 +198,7 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
 
     public function actionUploadSeniorSecondaryExam()
     {
-        if(!\common\models\ExamOnDemand::findByConfirmDate(date('Y-m-d'), ['existOnly' => TRUE])) {
+        if(!\common\models\ExamCenterCalendar::findByExamDate(date('Y-m-d'), ['existOnly' => TRUE])) {
             $this->setErrorMessage("Sorry, You can not upload exam paper(s) because today has no exam on any exam center(s).");
             return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/summary']));
         }
