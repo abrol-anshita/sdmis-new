@@ -41,7 +41,7 @@ $form = ActiveForm::begin([
                                         <div class="col-12">
                                             <?=
                                                     $form->field($model, 'previous_board', [
-                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                     ->dropDownList(\common\models\Board::getBoardDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Board'])
                                                     ->label('<span class="is__form__label--title">Select The Board From Which You Appeared</span>');
@@ -50,7 +50,7 @@ $form = ActiveForm::begin([
                                         <div class="col-12 col-lg-6 col-md-6">
                                             <?=
                                                     $form->field($model, 'previous_passing_year', [
-                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                     ->dropDownList($model->getYear(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Year'])
                                                     ->label('<span class="is__form__label--title">Year You Appeared</span>');

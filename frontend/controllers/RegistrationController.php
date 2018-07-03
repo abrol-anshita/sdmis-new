@@ -848,4 +848,24 @@ class RegistrationController extends AppController {
         }
         
     }
+    
+    public function actionCheckStudentEmail()
+    {
+        if(Yii::$app->request->isAjax){
+            $postData = Yii::$app->request->post();
+            if(empty($postData['email'])){
+                throw new \components\exceptions\AppException('Invalid Args !!');
+            }
+            $student = \common\models\Student::findByUsername($postData['email']);
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            if(!empty($student)){
+                return [
+                    'status' => 1
+                ];
+            }
+            return [
+                'status' => 0
+            ];
+        }
+    }
 }

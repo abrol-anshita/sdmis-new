@@ -409,7 +409,8 @@ RegistrationController.CreateUpdate = (function ($) {
             var name = $('#registrationform-name').val();
             var email = $('#registrationform-email').val();
             var mobile = $('#registrationform-mobile_no').val();
-
+            var existStudentEmail;
+            
             if (!name.trim() || $('#registrationform-name').closest('div.form-group').hasClass('has-error')) {
                 alert('Enter a valid Name');
                 return false;
@@ -422,6 +423,22 @@ RegistrationController.CreateUpdate = (function ($) {
 
             if (!email.trim() || $('#registrationform-email').closest('div.form-group').hasClass('has-error')) {
                 alert('Enter a valid Email');
+                return false;
+            }
+            $.ajax({
+                url: 'check-student-email',
+                method: 'post',
+                data: {email: email},
+                success: function(data){
+                    if(data.status == 1){
+                        existStudentEmail = true;
+                    }
+                },
+                async: false
+            });
+            if(existStudentEmail){
+                alert('You have already registered with this email');
+                $('#registrationform-email').val('');
                 return false;
             }
             $.ajax({
