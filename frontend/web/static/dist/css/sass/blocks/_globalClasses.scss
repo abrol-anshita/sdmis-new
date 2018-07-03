@@ -223,3 +223,64 @@
         right: 0;
     }
 }
+.page__head {
+    h3 {
+        color: $white;
+        @include font-size(25);
+        @extend .font-exBold;
+        text-transform: uppercase;
+        text-align: center;
+        @include margin-bottom(30); 
+    }
+}
+
+/* Begin Theme Colors */
+.clrs-1 {
+    background: #4f79e1 none repeat scroll 0 0;
+}
+.clrs-2 { 
+    background: #ff7379 none repeat scroll 0 0;
+}
+
+.clrg-1 {
+    background: #fbe089;
+    background: -moz-linear-gradient(-45deg, #fbe089 0%, #f58982 100%) !important;
+    background: -webkit-gradient(left top, right bottom, color-stop(0%, #fbe089), color-stop(100%, #f58982)) !important;
+    background: -webkit-linear-gradient(-45deg, #fbe089 0%, #f58982 100%) !important;
+    background: -o-linear-gradient(-45deg, #fbe089 0%, #f58982 100%) !important;
+    background: -ms-linear-gradient(-45deg, #fbe089 0%, #f58982 100%) !important;
+    background: linear-gradient(135deg, #fbe089 0%, #f58982 100%) !important;
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fbe089', endColorstr='#f58982', GradientType=1 ) !important;
+    
+}
+.clrg-2 {
+    background: #19e5db;
+    background: -moz-linear-gradient(-45deg, #19e5db 0%, #5e7cea 100%) !important;
+    background: -webkit-gradient(left top, right bottom, color-stop(0%, #19e5db), color-stop(100%, #5e7cea)) !important;
+    background: -webkit-linear-gradient(-45deg, #19e5db 0%, #5e7cea 100%) !important;
+    background: -o-linear-gradient(-45deg, #19e5db 0%, #5e7cea 100%) !important;
+    background: -ms-linear-gradient(-45deg, #19e5db 0%, #5e7cea 100%) !important;
+    background: linear-gradient(135deg, #19e5db 0%, #5e7cea 100%) !important;
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#19e5db', endColorstr='#5e7cea', GradientType=1 ) !important;
+     
+}
+.clrg-3 {
+    background: #ff7577;
+    background: -moz-linear-gradient(-45deg, #ff7577 0%, #f650a3 100%) !important;
+    background: -webkit-gradient(left top, right bottom, color-stop(0%, #ff7577), color-stop(100%, #f650a3)) !important;
+    background: -webkit-linear-gradient(-45deg, #ff7577 0%, #f650a3 100%) !important;
+    background: -o-linear-gradient(-45deg, #ff7577 0%, #f650a3 100%) !important;
+    background: -ms-linear-gradient(-45deg, #ff7577 0%, #f650a3 100%) !important;
+    background: linear-gradient(135deg, #ff7577 0%, #f650a3 100%) !important;
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ff7577', endColorstr='#f650a3', GradientType=1 ) !important;
+}
+.clrg-4 {
+    background: #43e499 !important;
+    background: -moz-linear-gradient(-45deg, #43e499 0%, #3cb3b7 100%) !important;
+    background: -webkit-gradient(left top, right bottom, color-stop(0%, #43e499), color-stop(100%, #3cb3b7)) !important;
+    background: -webkit-linear-gradient(-45deg, #43e499 0%, #3cb3b7 100%) !important;
+    background: -o-linear-gradient(-45deg, #43e499 0%, #3cb3b7 100%) !important;
+    background: -ms-linear-gradient(-45deg, #43e499 0%, #3cb3b7 100%) !important;
+    background: linear-gradient(135deg, #43e499 0%, #3cb3b7 100%) !important;
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#43e499', endColorstr='#3cb3b7', GradientType=1 ) !important;
+}
