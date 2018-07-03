@@ -1,6 +1,6 @@
 /* Begin Streams 
    ================================ */  
-.stream-wrapper {
+.stream-wrapper { 
     background: $white none repeat scroll 0 0;
     @include padding-top(30);
     @include margin(-20 0);
@@ -14,15 +14,25 @@
         position: relative;
         
         &--tile {
-            @include flexbox();
-            @include flex-direction(column,vertical);
+            @include flexbox(); 
             @include justify-content(space-between);
             flex: 0 0 calc(#{$viewportSize} / 3 - 0px);  
             border-right: 2px solid $grey;
             @include padding(30);
+            max-width: 374px;
+            
+            @media #{$media-desktop} {
+                max-width: 313px; 
+            }
+            @media #{$media-ipadPortrait} {
+                max-width: 700px;
+            }
              
             &:nth-child(3) {
                 border-right: 0 !important;
+                @media #{$media-ipadPortrait} { 
+                    width: $viewportSize;   
+                }
             }
             @media #{$media-ipadPortrait} {
                flex: 0 0 calc(#{$viewportSize} - 0px);
@@ -34,6 +44,7 @@
             }
             &--content { 
                 height: $viewportSize;
+                width: $viewportSize;
                 
                 h4 {
                     @include font-size(14);
@@ -58,22 +69,7 @@
                 }
                 
             } 
-        }
-/*        .streamFullContent {
-            position: absolute;
-            top: 0;
-            left: 0;
-            @include flexbox();
-            width: $viewportSize;
-            height: $viewportSize;
-            background: $white none repeat scroll 0 0;
-            @include transition(all 0.3s ease-in-out);
-            @include padding(30);
-            
-            @media #{$media-ipadPortrait} {
-                @include flex-direction(column,vertical); 
-            }
-        } */
+        } 
         &--fullcontent {
             display: none; 
             
@@ -81,6 +77,13 @@
                 visibility: visible;
                 opacity: 1;
                 display: block;
+                max-width: 720px;
+                @media #{$media-desktop} {
+                    max-width: 540px; 
+                }
+                @media #{$media-ipadPortrait} {
+                    max-width: 700px;
+                }
             }
             .stream-wrapper__main--tile--content {
                 @include flexbox();
@@ -107,6 +110,19 @@
             }
             .streamTileOne--full, .streamTileTwo--full, .streamTileThree--full { 
                 @include padding(30);
+
+                @media #{$media-ipadPortrait} {
+                    max-width: 699px;
+                }
+                @media #{$media-ipadSmall} {
+                    max-width: 520px;
+                }
+                @media #{$media-tablet} {
+                    max-width: calc(100vw - 20px); 
+                }
+            }
+            .data--table {
+                max-width: 720px; 
             }
         }
     }
@@ -197,6 +213,11 @@
     @include flex-direction(column,vertical);
     @include justify-content(flex-start);
     height: $viewportSize;
+    max-width: 311px;
+    
+    @media #{$media-ipadPortrait} {   
+        max-width: 640px;
+    }
 
     &__head {
         @include font-size(22);
@@ -280,7 +301,7 @@
         &.strm--back {
             position: absolute;
             right: 0;
-            top: 0;
+            top: -20px;
             background: $blue none repeat scroll 0 0;
             color: $white;
             @include font-size(14);
@@ -297,42 +318,4 @@
            }
         }
     }
-}
-
-
-/*
-.streamFullContent {
-    width: $viewportSize;  
-    background: $white none repeat scroll 0 0;
-    @include transition(all 0.3s ease-in-out);
-    @include padding(30);
-    
-    .streamOne, .streamTwo, .streamThree {
-       @include flexbox();
-       height: $viewportSize;
-       width: $viewportSize;  
-       @include justify-content(flex-start);
-    }
-    
-    .stream {
-        max-width: 475px;
-        margin-right: 30px; 
-        @media #{$media-ipadPortrait} {
-            max-width: $viewportSize !important;
-            width: $viewportSize !important;
-            height: auto;
-        }
-        
-        &__subcontent { 
-            width: $viewportSize;
-            background: $grey none repeat scroll 0 0;
-            
-            @media #{$media-ipadPortrait} { 
-                width: $viewportSize !important;
-                height: $viewportSize;
-                @include margin-top(30);
-            }
-        }
-    }
-}*/
-
+} 

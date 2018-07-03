@@ -11,16 +11,18 @@
                                 </div>
                                 <div class="stream__content">
                                     <h4>Eligibility Criteria</h4>
-                                    <table class="table table-bordered"> 
-                                        <tbody>
-                                            <tr> 
-                                                <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st July 2018 (born on or before 31.07.2004)</td> 
-                                            </tr>
-                                            <tr> 
-                                                <td>A learner who has passed class VIII and has valid proof of attaining 14 years of age can apply for registration to the Secondary Course.</td> 
-                                            </tr> 
-                                        </tbody>
-                                    </table>
+                                    <div class="data--table">
+                                        <table class="table table-bordered"> 
+                                            <tbody>
+                                                <tr> 
+                                                    <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st July 2018 (born on or before 31.07.2004)</td> 
+                                                </tr>
+                                                <tr> 
+                                                    <td>A learner who has passed class VIII and has valid proof of attaining 14 years of age can apply for registration to the Secondary Course.</td> 
+                                                </tr> 
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 </div>
                                 <div class="stream__action">
                                     <a href="javascript:;" class="readmore strm1--detail">Read More</a>
