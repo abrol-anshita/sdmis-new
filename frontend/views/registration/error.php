@@ -14,7 +14,7 @@ $this->title = $name;
         <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/icons/error.svg" alt="icon">
     </figure>
     <div class="error__theme__content">
-        <h2><?= Html::encode($this->title) ?></h2>
+        <h2><?= Html::encode($exception->statusCode) ?></h2>
         <p><?= nl2br(Html::encode($message)) ?></p>
     </div>
 </div>

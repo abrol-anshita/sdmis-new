@@ -71,6 +71,13 @@ RegistrationController.CreateUpdate = (function ($) {
         if ($('#existing__learner').hasClass('d-none')) {
             $('#enrolment__no').addClass('d-none');
         }
+        $('#registrationform-mobile_no').on('blur', function () {
+            var mobileNo = $(this).val();
+            if(mobileNo.includes('9999999999') || mobileNo.includes('8888888888') || mobileNo.includes('7777777777') || mobileNo.includes('6666666666')){
+                alert('Please enter a valid mobile No.');
+                $(this).val('');
+            }
+        });
     };
 
     function nameHint() {
@@ -89,6 +96,19 @@ RegistrationController.CreateUpdate = (function ($) {
             $('#father-middle-name').html(fatherName[1]);
             $('#father-last-name').html(fatherName.splice(2).join(' '));
         });
+        
+        $('#registrationform-father_name').on('blur', function () {
+            var name = $('#registrationform-name').val();
+            var motherName = $('#registrationform-mother_name').val();
+            if(name && name.toLowerCase() == $(this).val().toLowerCase()){
+                alert('Father\'s Name can not be same as name');
+                $(this).val('');
+            }
+            if(motherName && motherName.toLowerCase() == $(this).val().toLowerCase()){
+                alert('Father\'s Name can not be same as Mother\'s Name');
+                $(this).val('');
+            }
+        });
 
         $('#registrationform-mother_name').on('change', function () {
             var motherName = $('#registrationform-mother_name').val();
@@ -96,6 +116,27 @@ RegistrationController.CreateUpdate = (function ($) {
             $('#mother-first-name').html(motherName[0]);
             $('#mother-middle-name').html(motherName[1]);
             $('#mother-last-name').html(motherName.splice(2).join(' '));
+        });
+        
+        $('#registrationform-mother_name').on('blur', function () {
+            var name = $('#registrationform-name').val();
+            var fatherName = $('#registrationform-father_name').val();
+            if(name && name.toLowerCase() == $(this).val().toLowerCase()){
+                alert('Mother\'s Name can not be same as name');
+                $(this).val('');
+            }
+            if(fatherName && fatherName.toLowerCase() == $(this).val().toLowerCase()){
+                alert('Mother\'s Name can not be same as Father\'s Name');
+                $(this).val('');
+            }
+        });
+        
+        $('#registrationform-guardian_name').on('blur', function () {
+            var name = $('#registrationform-name').val();
+            if(name && name.toLowerCase() == $(this).val().toLowerCase()){
+                alert('Guardian\'s Name can not be same as name');
+                $(this).val('');
+            }
         });
     }
     function copyAddress() {
@@ -135,39 +176,118 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $('#registrationform-correspondence_house_no').val('');
                 $('#registrationform-correspondence_house_no').closest('div.form-group').removeClass('disabled');
-                $('#registrationform-correspondence_house_no').removeAttr("disabled");
+                $('#registrationform-correspondence_house_no').removeAttr("readonly");
 
                 $('#registrationform-correspondence_street').val('');
                 $('#registrationform-correspondence_street').closest('div.form-group').removeClass('disabled');
-                $('#registrationform-correspondence_street').removeAttr("disabled");
+                $('#registrationform-correspondence_street').removeAttr("readonly");
 
                 $('#registrationform-correspondence_village').val('');
                 $('#registrationform-correspondence_village').closest('div.form-group').removeClass('disabled');
-                $('#registrationform-correspondence_village').removeAttr("disabled");
+                $('#registrationform-correspondence_village').removeAttr("readonly");
 
                 $('#registrationform-correspondence_state').val('');
                 $('#registrationform-correspondence_state').closest('div.form-group').removeClass('disabled');
                 $("#registrationform-correspondence_state").trigger("chosen:updated");
-                $('#registrationform-correspondence_state').removeAttr("disabled");
+                $('#registrationform-correspondence_state').removeAttr("readonly");
 
                 $('#registrationform-correspondence_district').val('');
                 $('#registrationform-correspondence_district').closest('div.form-group').removeClass('disabled');
                 $("#registrationform-correspondence_district").trigger("chosen:updated");
-                $('#registrationform-correspondence_district').removeAttr("disabled");
+                $('#registrationform-correspondence_district').removeAttr("readonly");
 
                 $('#registrationform-correspondence_pin_code').val('');
                 $('#registrationform-correspondence_pin_code').closest('div.form-group').removeClass('disabled');
-                $('#registrationform-correspondence_pin_code').removeAttr("disabled");
+                $('#registrationform-correspondence_pin_code').removeAttr("readonly");
 
                 $('#registrationform-correspondence_telephone_code').val('');
                 $('#registrationform-correspondence_telephone_code').closest('div.form-group').removeClass('disabled');
-                $('#registrationform-correspondence_telephone_code').removeAttr("disabled");
+                $('#registrationform-correspondence_telephone_code').removeAttr("readonly");
 
                 $('#registrationform-correspondence_telephone_no').val('');
                 $('#registrationform-correspondence_telephone_no').closest('div.form-group').removeClass('disabled');
-                $('#registrationform-correspondence_telephone_no').removeAttr("disabled");
+                $('#registrationform-correspondence_telephone_no').removeAttr("readonly");
             }
         });
+        
+        $('#registrationform-permanent_pin_code').on('change', function(){
+            var  stateCode = $('#registrationform-permanent_state').val();
+            var elem = $(this);
+            var pincode = elem.val();
+            if(!pincode){
+                return;
+            }
+            $.ajax({
+               url: 'get-pincode',
+               method: 'post',
+               data: {stateCode: stateCode},
+               success: function(data){
+                   if(data){
+                        var array = data.split(",");
+                        var exist = false; //$.inArray( pincode.slice(0, 2), array);var n = str.startsWith("hello");
+                        $.each(array, function( index, value ) {
+                            exist = pincode.startsWith(value);
+                            if(exist){
+                                return false;
+                            }
+                        });  
+                        if(!exist){
+                            alert('Please enter valid Pincode!!')
+                            elem.val('');
+                        }   
+                   }
+               }
+            });
+        });
+        $('#registrationform-permanent_pin_code').trigger('change');
+        
+        $('#registrationform-correspondence_pin_code').on('change', function(){
+            var  stateCode = $('#registrationform-correspondence_state').val();
+            var elem = $(this);
+            var pincode = elem.val();
+            if(!pincode){
+                return;
+            }
+            $.ajax({
+               url: 'get-pincode',
+               method: 'post',
+               data: {stateCode: stateCode},
+               success: function(data){
+                   if(data){
+                        var array = data.split(",");
+                        var exist = false; //$.inArray( pincode.slice(0, 2), array);var n = str.startsWith("hello");
+                        $.each(array, function( index, value ) {
+                            exist = pincode.startsWith(value);
+                            if(exist){
+                                return false;
+                            }
+                        });  
+                        if(!exist){
+                            alert('Please enter valid Pincode!!')
+                            elem.val('');
+                        }   
+                   }
+               }
+            });
+        });
+        $('#registrationform-correspondence_pin_code').trigger('change');
+        
+        $('#registrationform-correspondence_state').on('change', function(){
+            var corresState = $('#registrationform-correspondence_state').val();
+            $('#registrationform-correspondence_pin_code').val('');
+            if (corresState) {
+                $.ajax({
+                    url: 'get-district',
+                    method: 'post',
+                    data: {state: corresState},
+                    success: function (data) {
+                        $("select#registrationform-correspondence_district").html(data);
+                        $("#registrationform-correspondence_district").trigger("chosen:updated");
+                    }
+                });
+            } 
+        });
+        
     }
 
     function uploadFile() {

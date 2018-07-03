@@ -9,8 +9,8 @@ $this->registerJs('RegistrationController.createUpdate();');
 $filled_state = Yii::$app->session->get('filled_state');
 $disableClass = '';
 $disableClassAddr = '';
-$disableClass = '';//!empty($model->email_verified) && !empty($model->mobile_verified) ? 'disabled' : '';
-$disableClassAddr = ''; //!empty($model->same_as_permanent_address) ? 'disabled' : '';
+$disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? 'disabled' : '';
+$disableClassAddr = !empty($model->same_as_permanent_address) ? 'disabled' : '';
 $courseCode = Yii::$app->student->isGuest ? Yii::$app->session->get('course_code') : Yii::$app->student->identity->course_code;
 ?>
 <?php
@@ -192,7 +192,7 @@ $form = ActiveForm::begin([
                                                 <div class="col-12 col-md-12">
                                                     <?=
                                                             $form->field($model, 'permanent_district', [
-                                                                'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                                'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                             ->dropDownList(\common\models\location\District::getDistrictDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select District'])
                                                             ->label('<span class="is__form__label--title">District</span>');
@@ -280,7 +280,7 @@ $form = ActiveForm::begin([
                                                     <?=
                                                             $form->field($model, 'correspondence_state', [
                                                                 'options' => ['class' => 'form-group ' . $disableClassAddr],
-                                                                'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                                'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                             ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT'])
                                                             ->label('<span class="is__form__label--title">State/UT</span>');
@@ -290,7 +290,7 @@ $form = ActiveForm::begin([
                                                     <?=
                                                             $form->field($model, 'correspondence_district', [
                                                                 'options' => ['class' => 'form-group ' . $disableClassAddr],
-                                                                'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                                'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                             ->dropDownList(\common\models\location\District::getDistrictDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select District'])
                                                             ->label('<span class="is__form__label--title">District</span>');
@@ -676,7 +676,7 @@ $form = ActiveForm::begin([
                         </div>
                     <?php } ?>
                     <div class="is__accordion__paging white--bg">
-                        <?= Html::button('Previous', ['class' => 'is__accordion__paging--prev ' . $disableClass, 'name' => 'button']) ?>
+                        <?= Html::a('Previous', ['index'], ['class' => 'is__accordion__paging--prev ' . $disableClass, 'name' => 'button']) ?>
                         <?= Html::submitButton('Next', ['class' => 'is__accordion__paging--next active', 'id' => 'basicSubmitButton']) ?>
                     </div>
                 </div>

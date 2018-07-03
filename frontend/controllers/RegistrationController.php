@@ -45,7 +45,7 @@ class RegistrationController extends AppController {
 
     public function actionIndex() {
         if (!empty(Yii::$app->student->identity->guid)) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action');
+            throw new \components\exceptions\AppException('You are not allowed to perform this action', 403);
         }
         if (empty(Yii::$app->session->get('stream_code'))) {
             return $this->redirect(['home']);
@@ -257,7 +257,9 @@ class RegistrationController extends AppController {
         $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters(Yii::$app->student->identity->id);
         $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters(Yii::$app->student->identity->id);
         $studentDocuments = \common\models\StudentDocument::getDocuments(Yii::$app->student->identity->id);
-        $fees = \common\models\StudentFees::calculateStudentFees();
+        if(Yii::$app->student->identity->pay_status != 1){
+            $fees = \common\models\StudentFees::calculateStudentFees();
+        }
         $studentFees = \common\models\StudentFees::getStudentFees();
         Yii::$app->session->remove(Yii::$app->student->identity->id . '-' . \common\models\StudentFees::ADMISSION);
         Yii::$app->session->remove(Yii::$app->student->identity->id . '-' . 'studentFeeId');
@@ -830,5 +832,20 @@ class RegistrationController extends AppController {
 
         return $this->render('hall-ticket', ['examOnDemandModel' => $examOnDemandModel]);
     }
-
+    
+    public function actionGetPincode()
+    {
+        if(Yii::$app->request->isAjax){
+            $postParams = Yii::$app->request->post();
+            if(empty($postParams['stateCode'])){
+                throw new \components\exceptions\AppException('Invalid Args !!');
+            }
+            $stateModel = \common\models\location\State::findByCode($postParams['stateCode']);
+            if(!empty($stateModel)){
+                return $stateModel['pincode'];
+            }
+            return '';
+        }
+        
+    }
 }

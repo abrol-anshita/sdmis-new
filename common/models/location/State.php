@@ -78,6 +78,9 @@ class State extends BaseState
         if (isset($params['status'])) {
             $modelAQ->andWhere('state.is_active = :status', [':status' => $params['status']]);
         }
+        if (isset($params['code'])) {
+            $modelAQ->andWhere('state.code = :code', [':code' => $params['code']]);
+        }
 
         if (isset($params['isDeleted'])) {
             $modelAQ->andWhere('state.is_deleted = :isDeleted', [':isDeleted' => $params['isDeleted']]);
