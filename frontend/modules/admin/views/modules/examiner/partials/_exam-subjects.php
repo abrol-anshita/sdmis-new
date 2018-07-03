@@ -31,7 +31,7 @@
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">List of courses for Secondary</span></div>
                         <ul class="is__review-section__list--d2">
-                            <li><span>No exam(s) found.</span></li>
+                            <li><span>No subject(s) found.</span></li>
                         </ul>
                     </div>
                 </div>
@@ -41,7 +41,7 @@
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">List of courses for Senior Secondary</span></div>
                         <ul class="is__review-section__list--d2">
-                            <li><span>No exam(s) found.</span></li>
+                            <li><span>No subject(s) found.</span></li>
                         </ul>
                     </div>
                 </div>
