@@ -382,7 +382,7 @@ class RegistrationController extends AppController {
 
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             $data = [];
-            if (!empty($postData['emailOtp']) && !empty($postData['emailOtpId'])) {
+            if (!empty($postData['emailOtp'])) {
                 $params = [
                     'id' => $postData['emailOtpId'],
                     'otp' => $postData['emailOtp'],
@@ -398,7 +398,7 @@ class RegistrationController extends AppController {
                 }
             }
 
-            if (!empty($postData['mobileOtp']) && !empty($postData['mobileOtpId'])) {
+            if (!empty($postData['mobileOtp'])) {
                 $params = [
                     'id' => $postData['mobileOtpId'],
                     'otp' => $postData['mobileOtp'],

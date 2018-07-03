@@ -460,28 +460,34 @@ RegistrationController.CreateUpdate = (function ($) {
                     if (data.emailValidated == 1) {
                         $('#emailOtp').closest('div.form-group').addClass('disabled');
                         $('#registrationform-email').closest('div.form-group').addClass('disabled');
-                        $('.email__alert').addClass('alert-success').removeClass('hide').html('Email OTP Validated Successfully !!');
                         $('#registrationform-email_verified').val(1);
+                        $('#resendEmail').addClass('d-none');
+                    }else{
+                        $('#emailOtp').closest('div.form-group').removeClass('has-success').addClass('has-error');
+                        $('#emailMessage').addClass('help-block-error').html('Email OTP Validated Failed !!');
                     }
 
                     if (data.mobileValidated == 1) {
                         $('#mobileOtp').closest('div.form-group').addClass('disabled');
                         $('#registrationform-mobile_no').closest('div.form-group').addClass('disabled');
-                        $('.mobile__alert').addClass('alert-success').removeClass('hide').html('Mobile OTP Validated Successfully !!');
                         $('#registrationform-mobile_verified').val(1);
+                        $('#resendMobile').addClass('d-none');
+                    }else{
+                        $('#mobileOtp').closest('div.form-group').removeClass('has-success').addClass('has-error');
+                        $('#mobileMessage').addClass('help-block-error').html('Mobile OTP Validated Failed !!');
                     }
 
-                    if (data.emailValidated == 1 && data.mobileValidated == 0) {
-                        $('#emailOtp').closest('div.form-group').addClass('disabled');
-                        $('#registrationform-email').closest('div.form-group').addClass('disabled');
-                        $('.email__alert').addClass('alert-success').removeClass('hide').html('Email OTP Validated Successfully !!');
-                        $('#registrationform-email_verified').val(1);
-                    } else if (data.emailValidated == 0 && data.mobileValidated == 1) {
-                        $('#mobileOtp').closest('div.form-group').addClass('disabled');
-                        $('#registrationform-mobile_no').closest('div.form-group').addClass('disabled');
-                        $('.mobile__alert').addClass('alert-success').removeClass('hide').html('Mobile OTP Validated Successfully !!');
-                        $('#registrationform-mobile_verified').val(1);
-                    }
+//                    if (data.emailValidated == 1 && data.mobileValidated == 0) {
+//                        $('#emailOtp').closest('div.form-group').addClass('disabled');
+//                        $('#registrationform-email').closest('div.form-group').addClass('disabled');
+//                        $('.email__alert').addClass('alert-success').removeClass('hide').html('Email OTP Validated Successfully !!');
+//                        $('#registrationform-email_verified').val(1);
+//                    } else if (data.emailValidated == 0 && data.mobileValidated == 1) {
+//                        $('#mobileOtp').closest('div.form-group').addClass('disabled');
+//                        $('#registrationform-mobile_no').closest('div.form-group').addClass('disabled');
+//                        $('.mobile__alert').addClass('alert-success').removeClass('hide').html('Mobile OTP Validated Successfully !!');
+//                        $('#registrationform-mobile_verified').val(1);
+//                    }
 
                     if ($('#emailOtp').closest('div.form-group').hasClass('disabled') && $('#mobileOtp').closest('div.form-group').hasClass('disabled')) {
                         $("#otpModal").modal('hide');
@@ -513,9 +519,15 @@ RegistrationController.CreateUpdate = (function ($) {
                     if (data.status == 1) {
                         if (data.emailOtpId) {
                             $('#ShowModal').data('email', data.emailOtpId);
+                            $('#emailOtp').closest('div.form-group').removeClass('has-error').addClass('has-success');
+                            $('#emailOtp').val('');
+                            $('#emailMessage').removeClass('help-block-error').html('OTP has been resended successfully');
                         }
                         if (data.mobileOtpId) {
                             $('#ShowModal').data('mobile', data.mobileOtpId);
+                            $('#mobileOtp').closest('div.form-group').removeClass('has-error').addClass('has-success');
+                            $('#mobileOtp').val('');
+                            $('#mobileMessage').removeClass('help-block-error').html('OTP has been resended successfully');
                         }
                     }
                     if (data.status == 0) {

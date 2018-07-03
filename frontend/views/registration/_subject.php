@@ -390,20 +390,14 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="row">
                                             <div class="col-12 col-md-6">
-                                                <div class="form-group">
-                                                    <label class="is__form__label is__form__label__with-info">
-                                                        <span class="is__form__label--title">Upload Failed Marksheet</span> 
-                                                    </label>
-                                                    <div class="custom-upload">
-                                                        <input id="previous_marksheet" type="text" class="form-control is__form__field" placeholder="Upload you file" />
-                                                        <label>
-                                                            <span class="custom-upload--button"><i class="fa fa-upload"></i>
-                                                                Browse… 
-                                                                <?= $form->field($model, 'previous_marksheet')->fileInput(['class' => 'd-none'])->label(FALSE); ?>                                                        </span>
-                                                        </label>
-                                                    </div>
-                                                    <span class="upload-info">(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span>
-                                                </div>
+                                                <?=
+                                                        $form->field($model, 'previous_marksheet', [
+                                                        'template' => "{label}\n <div class='custom-upload'><input id='previous_marksheet' type='text' class='form-control is__form__field inputUpload' placeholder='Upload you file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
+                                                        )
+                                                        ->fileInput(['class' => 'd-none upload',])
+                                                        ->label('<span class="is__form__label--title">Upload Failed Marksheet</span>')
+                                                ?>
                                             </div>
                                         </div>
                                     </div>
