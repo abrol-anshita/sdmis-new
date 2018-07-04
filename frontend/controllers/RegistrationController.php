@@ -119,7 +119,7 @@ class RegistrationController extends AppController {
             $model->correspondence_certificate = UploadedFile::getInstance($model, 'correspondence_certificate');
             $model->other_certificate = UploadedFile::getInstance($model, 'other_certificate');
             $model->x_certificate = UploadedFile::getInstance($model, 'x_certificate');
-
+            
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();
                 return $this->redirect(['optional-detail']);

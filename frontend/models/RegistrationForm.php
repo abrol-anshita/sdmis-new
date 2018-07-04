@@ -469,7 +469,7 @@ class RegistrationForm extends \yii\base\Model {
 
     public function validateBasicDetail() {
         $student = \common\models\Student::findByUsername($this->email);
-        if (!empty($student)) {
+        if (Yii::$app->student->isGuest && !empty($student)) {
             throw new \components\exceptions\AppException('This email is alteady registered !!', 501);
         }
 
@@ -477,7 +477,7 @@ class RegistrationForm extends \yii\base\Model {
                     'countOnly' => 1,
                     'resultCount' => 'all'
         ]);
-        if($studentCount >= 3){
+        if(Yii::$app->student->isGuest && $studentCount >= 3){
             throw new \components\exceptions\AppException('You can register only 3 time with a single mobile No.!!', 501);
         }
 
