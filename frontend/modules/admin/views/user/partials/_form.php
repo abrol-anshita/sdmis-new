@@ -101,8 +101,8 @@ $form = ActiveForm::begin([
                         $form->field($model, 'regional_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select']
-                        )->label('Regional');
+                        ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Exam Center']
+                        )->label('Regional Center');
                 ?>
             </div>
         </div>
@@ -112,7 +112,7 @@ $form = ActiveForm::begin([
                         $form->field($model, 'exam_center_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(common\models\ExamCenter::getExamCenterDropdown(), ['class' => 'chzn-select']
+                        ->dropDownList(common\models\ExamCenter::getExamCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Exam Center']
                         )->label('Exam Center');
                 ?>
             </div>

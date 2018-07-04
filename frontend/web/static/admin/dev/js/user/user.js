@@ -14,7 +14,7 @@ var UserController = (function ($) {
                     $('.regional').addClass('hide');
                     $('.examCenter').removeClass('hide');
                     $(".regional").val('').trigger("chosen:updated");
-                } else if (roleId == '4') {
+                } else if (roleId == '4' || roleId == '9' || roleId == '10' ) {
                     $('.examCenter').addClass('hide');
                     $('.regional').removeClass('hide');
                     $(".examCenter").val('').trigger("chosen:updated");

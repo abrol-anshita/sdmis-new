@@ -40,6 +40,12 @@ class UserForm extends \yii\base\Model
             [['firstname', 'lastname', 'username', 'email', 'status', 'role_id'], 'required'],
             [['password', 'verifypassword', ], 'required', 'on' => self::SCENARIO_USER_INSERT],
             [['id', 'exam_center_code','regional_code', 'role_id'], 'integer'],
+            ['regional_code', 'required', 'when' => function ($model) {
+                    return ($model->role_id == '4' || $model->role_id == '9' || $model->role_id == '10');
+            }],
+            ['exam_center_code', 'required', 'when' => function ($model) {
+                    return $model->role_id == '3';
+            }],
             [['guid'], 'string', 'max' => 39],
             [['firstname', 'lastname'], 'string', 'max' => 255],
             ['username', 'string', 'min' => 5, 'max' => 15],
@@ -57,6 +63,14 @@ class UserForm extends \yii\base\Model
             $this->addError('role_id', 'Oops! You have selected invalid Role.');
         }
         return parent::beforeValidate();
+    }
+    
+    public function attributeLabels()
+    {
+        return [
+            'regional_code' => 'Regional Center',
+            'exam_center_code' => 'Exam Center',
+        ];
     }
 
     public function save()

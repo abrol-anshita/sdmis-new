@@ -29,13 +29,15 @@ class AdminSidebarWidget extends Widget
         else if (Yii::$app->user->hasExaminerUser()) {
             $this->examinerMenu();
         }
-        
-        // menu fot accountant
+        else if (Yii::$app->user->hasVerifierUser()) {
+            $this->verifierMenu();
+        }
+        else if (Yii::$app->user->hasMakerUser()) {
+            $this->makerMenu();
+        }
         else if (Yii::$app->user->hasAccountantUser()) {
             $this->accountantMenu();
         }
-
-        // menu fot mpdd
         else if (Yii::$app->user->hasMPDDUser()) {
             $this->mpddMenu();
         }
@@ -265,6 +267,28 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/admin/modules/mpdd/index']),
                 'name' => 'Study Material Dispatch'
+            ],
+        ];
+    }
+    
+    private function makerMenu()
+    {
+        return $this->menu = [
+            'studymaterial' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/admin/modules/maker/index']),
+                'name' => 'Summary'
+            ],
+        ];
+    }
+
+    private function verifierMenu()
+    {
+        return $this->menu = [
+            'studymaterial' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/admin/modules/verifier/index']),
+                'name' => 'Summary'
             ],
         ];
     }

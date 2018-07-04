@@ -21,6 +21,7 @@ class Role extends BaseRole
     const ROLE_ACCOUNTANT = 7;
     const ROLE_MPDD = 8;
     const ROLE_VERIFIER = 9;
+    const ROLE_MAKER = 10;
     
     const RESERVED_ROLE = [
         'SuperAdmin', 'Admin', 'RegionalCenter', 'OnDemand', 'ExamCenter', 'Examiner', 'Accountant', 'MPDD'
@@ -126,7 +127,9 @@ class Role extends BaseRole
             self::ROLE_ONDEMAND => 'On Demand',
             self::ROLE_EXAMINER =>  'Examiner',
             self::ROLE_ACCOUNTANT => 'Accountant',
-            self::ROLE_MPDD => 'MPDD'
+            self::ROLE_MPDD => 'MPDD',
+            self::ROLE_VERIFIER => 'Rc Verifier',
+            self::ROLE_MAKER => 'RC Maker',
         ];
     }
 
