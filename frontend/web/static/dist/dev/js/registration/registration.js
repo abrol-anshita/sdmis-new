@@ -436,11 +436,11 @@ RegistrationController.CreateUpdate = (function ($) {
                 },
                 async: false
             });
-            if(existStudentEmail){
-                alert('You have already registered with this email');
-                $('#registrationform-email').val('');
-                return false;
-            }
+//            if(existStudentEmail){
+//                alert('You have already registered with this email');
+//                $('#registrationform-email').val('');
+//                return false;
+//            }
             $.ajax({
                 url: 'send-otp',
                 method: 'post',

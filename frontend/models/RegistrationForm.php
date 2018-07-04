@@ -189,6 +189,11 @@ class RegistrationForm extends \yii\base\Model {
                 }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'passport';
                 }"],
+            [['identity_no'], 'match', 'pattern' => '/^[2-9]\d{11}$/', 'when' => function($model) {
+                    return $model->identity_type == 'aadhar';
+                }, 'whenClient' => "function (attribute, value) {
+                    return $('#registrationform-identity_type').val() === 'aadhar';
+                }"],
             // Second Step validation
             [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender',
             'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code',
@@ -238,9 +243,9 @@ class RegistrationForm extends \yii\base\Model {
                 , 'on' => self::SCENARIO_SECOND_STEP
             ],
             ['ex_serviceman_certificate', 'required', 'when' => function ($model) {
-                    return $model->ex_serviceman == 128;
+                    return $model->ex_serviceman == 129;
                 }, 'whenClient' => "function (attribute, value) {
-                return $('#registrationform-ex_serviceman').val() == '128';
+                return $('#registrationform-ex_serviceman').val() == '129';
                 }"
                 , 'on' => self::SCENARIO_SECOND_STEP
             ],
@@ -462,6 +467,16 @@ class RegistrationForm extends \yii\base\Model {
         $this->x_board = $studentModel['x_board'];
         $this->pursuing_pilot_licence = $studentModel['persuing_pilot_licence'];
         $this->previous_qualification = $studentModel['previous_qualification_id'];
+    }
+    
+    public function validateBasicDetail()
+    {
+        $student = \common\models\Student::findByUsername($this->email);
+        if(!empty($student)){
+            throw new \components\exceptions\AppException('This email is alteady registered !!', 501);
+        }
+        
+        return true;
     }
 
     public function postBasicDetails() {
