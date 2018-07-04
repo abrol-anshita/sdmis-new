@@ -36,7 +36,7 @@ class MakerController extends \frontend\modules\admin\controllers\AdminControlle
         if ($model === NULL) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        return $this->render('verify-document', ['model' => $model]);
+        return $this->render('edit', ['model' => $model]);
     }
     
     

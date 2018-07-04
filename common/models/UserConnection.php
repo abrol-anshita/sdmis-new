@@ -50,7 +50,6 @@ class UserConnection extends BaseUserConnection
     public function saveConnection($data)
     {
         try {
-
             $model = new UserConnection;
             $model->isNewRecord = TRUE;
             $model->setAttributes($data);
@@ -63,7 +62,7 @@ class UserConnection extends BaseUserConnection
         }
         return FALSE;
     }
-    
+
     public static function findByUserId($userId, $params=[])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['userId' => $userId], $params));

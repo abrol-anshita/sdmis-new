@@ -1,0 +1,40 @@
+<div class="is__review-section--title"><span class="text">Previous Subjects</span></div> 
+<div class="table__structure">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Subject</th>
+                    <th>Toc</th>
+                    <th>Thory Marks</th>
+                    <th>Practical Marks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php if (!empty($studentPrevSubjects)): ?>
+                    <?php
+                    $i = 1;
+                    foreach ($studentPrevSubjects as $subject):
+                        ?>
+                        <tr>
+                            <td><?= $i ?></td>
+                            <td><?= $subject->subjectCode->name ?>-<?= $subject->subject_code ?></td>
+                            <td><?= $subject->is_transfer_of_credit ? 'YES' : 'NO' ?></td>
+                            <td><?= $subject->transfer_of_credit_thory_mark ?></td>
+                            <td><?= $subject->transfer_of_credit_practical_mark ?></td>
+                        </tr>
+                        <?php
+                        $i++;
+                    endforeach;
+                    ?>
+                <?php else: ?> 
+                    <tr>
+                        <td colspan="4">No previous subject(s) Found.</td>
+                    </tr>
+                <?php endif; ?>
+
+            </tbody>
+        </table>
+    </div>
+</div>

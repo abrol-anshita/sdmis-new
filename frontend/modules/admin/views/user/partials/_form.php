@@ -95,18 +95,18 @@ $form = ActiveForm::begin([
                 ?>
             </div>
         </div>
-        <div class="col-md-6 col-sm-6 col-xs-12 regional hide">
+        <div class="col-md-6 col-sm-6 col-xs-12 regional <?= (isset($model->regional_code) && !empty($model->regional_code)) ? '' : 'hide' ?>">
             <div class="cog-select">
                 <?=
                         $form->field($model, 'regional_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Exam Center']
+                        ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
                         )->label('Regional Center');
                 ?>
             </div>
         </div>
-        <div class="col-md-6 col-sm-6 col-xs-12 examCenter hide">
+        <div class="col-md-6 col-sm-6 col-xs-12 examCenter <?= (isset($model->exam_center_code) && !empty($model->exam_center_code)) ? '' : 'hide' ?>">
             <div class="cog-select">
                 <?=
                         $form->field($model, 'exam_center_code', [

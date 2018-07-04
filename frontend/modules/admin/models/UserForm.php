@@ -28,7 +28,6 @@ class UserForm extends \yii\base\Model
     public $exam_center_code;
     public $regional_code;
     
-    const SCENARIO_USER_INSERT = 'insert';
     const SCENARIO_USER_UPDATE = 'update';
     
     /**
@@ -38,14 +37,23 @@ class UserForm extends \yii\base\Model
     {
         return [
             [['firstname', 'lastname', 'username', 'email', 'status', 'role_id'], 'required'],
-            [['password', 'verifypassword', ], 'required', 'on' => self::SCENARIO_USER_INSERT],
+            [['password', 'verifypassword', ], 'required', 'except' => self::SCENARIO_USER_UPDATE],
             [['id', 'exam_center_code','regional_code', 'role_id'], 'integer'],
             ['regional_code', 'required', 'when' => function ($model) {
-                    return ($model->role_id == '4' || $model->role_id == '9' || $model->role_id == '10');
-            }],
+                    return ($model->role_id == '4' || $model->role_id == '9' || $model->role_id == '10') ? TRUE : FALSE;
+            },
+            'whenClient' => "function (attribute, value) {
+                return ($('#userform-regional_code').val() == '4' 
+                || $('#userform-regional_code').val() == '9'
+                || $('#userform-regional_code').val() == '10');
+            }"
+            ],
             ['exam_center_code', 'required', 'when' => function ($model) {
-                    return $model->role_id == '3';
-            }],
+                return ($model->role_id == '3') ? TRUE : FALSE;
+            }, 
+            'whenClient' => "function (attribute, value) {
+                return ($('#userform-role_id').val() == '3');
+            }"],
             [['guid'], 'string', 'max' => 39],
             [['firstname', 'lastname'], 'string', 'max' => 255],
             ['username', 'string', 'min' => 5, 'max' => 15],
@@ -95,12 +103,19 @@ class UserForm extends \yii\base\Model
                 return FALSE;
             }
             
+            //Delete Attach Role Before adding new Role
+            \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
+            
             if ($this->role_id == \common\models\Role::ROLE_REGIONALCENTER) {
                (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'regional_code' => $this->regional_code]); 
             }
             
             if($this->role_id == \common\models\Role::ROLE_EXAMCENTER) {
                 (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'exam_center_code' => $this->exam_center_code]); 
+            }
+            
+            if ($this->role_id == \common\models\Role::ROLE_VERIFIER || $this->role_id == \common\models\Role::ROLE_MAKER) {
+               (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'regional_code' => $this->regional_code]); 
             }
 
             $transaction->commit();

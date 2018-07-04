@@ -37,6 +37,7 @@ class UserController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = new \frontend\modules\admin\models\UserForm;
+        
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('User has been added successfully.');
@@ -53,9 +54,19 @@ class UserController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $userModel = $this->findByModel($guid);
-
         $model = new \frontend\modules\admin\models\UserForm;
+        $model->setScenario(\frontend\modules\admin\models\UserForm::SCENARIO_USER_UPDATE);
         $model->attributes = $userModel->attributes;
+        // Bind User Role Also
+        $params = [
+            'selectCols' => 'regional_code', 'exam_center_code',
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ];
+        $userConnectionModel = \common\models\UserConnection::findByUserId($userModel->id, $params);
+        if($userConnectionModel !== NULL) {
+            $model->attributes = $userConnectionModel->attributes;
+        }
+        
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('User has been updated successfully.');
