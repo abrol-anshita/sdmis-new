@@ -849,22 +849,30 @@ class RegistrationController extends AppController {
         
     }
     
-    public function actionCheckStudentEmail()
+    public function actionCheckStudentData()
     {
         if(Yii::$app->request->isAjax){
             $postData = Yii::$app->request->post();
-            if(empty($postData['email'])){
+            if(empty($postData['email']) || empty($postData['mobile'])){
                 throw new \components\exceptions\AppException('Invalid Args !!');
             }
             $student = \common\models\Student::findByUsername($postData['email']);
+            $studentCount = \common\models\Student::findByMobileNo($postData['mobile'], [
+                'countOnly' => 1,
+                'resultCount' => 'all'
+            ]);
+            $data = [];
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             if(!empty($student)){
-                return [
-                    'status' => 1
+                $data = [
+                    'existEmail' => 1,
+                    'mobileCount' => $studentCount 
                 ];
+                return $data;
             }
-            return [
-                'status' => 0
+            return $data = [
+                'existEmail' => 0,
+                'mobileCount' => $studentCount
             ];
         }
     }

@@ -215,15 +215,13 @@ class RegistrationForm extends \yii\base\Model {
             [['permanent_house_no', 'permanent_street', 'permanent_village', 'correspondence_house_no', 'correspondence_street', 'correspondence_village'], 'string', 'max' => 255],
             [['permanent_state', 'permanent_district', 'correspondence_state', 'correspondence_district', 'permanent_telephone_code', 'permanent_telephone_no', 'correspondence_telephone_code', 'correspondence_telephone_no'], 'integer'],
             [['permanent_telephone_code', 'correspondence_telephone_code'], 'match', 'pattern' => '/^\d{3,6}$/'],
-            [['permanent_pin_code', 'correspondence_pin_code', ], 'string', 'length' => [6, 6]],
-            [['permanent_pin_code', 'correspondence_pin_code', ], 'match', 'pattern' => '/^[1-9][0-9]*$/'],
+            [['permanent_pin_code', 'correspondence_pin_code',], 'string', 'length' => [6, 6]],
+            [['permanent_pin_code', 'correspondence_pin_code',], 'match', 'pattern' => '/^[1-9][0-9]*$/'],
             [['permanent_telephone_no', 'correspondence_telephone_no'], 'match', 'pattern' => '/^\d{5,8}$/'],
-            
             [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'photo', 'identity_document',
             'signature', 'email_verified', 'mobile_verified'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
             [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification'
-                , 'part_admission', 'email_verified', 'mobile_verified'], 'required', 'on' => self::SCENARIO_SECOND_STEP_UPDATE],
-            
+            , 'part_admission', 'email_verified', 'mobile_verified'], 'required', 'on' => self::SCENARIO_SECOND_STEP_UPDATE],
             [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission'], 'integer'],
             [['category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'photo', 'identity_document',
             'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate', 'x_certificate'],
@@ -351,7 +349,7 @@ class RegistrationForm extends \yii\base\Model {
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'guardian_name', 'photo', 'identity_document',
             'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
             'x_passing_year', 'x_roll_number', 'x_certificate', 'x_board', 'pursuing_pilot_licence'];
-        
+
         $scenarios[self::SCENARIO_SECOND_STEP_UPDATE] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
@@ -468,14 +466,21 @@ class RegistrationForm extends \yii\base\Model {
         $this->pursuing_pilot_licence = $studentModel['persuing_pilot_licence'];
         $this->previous_qualification = $studentModel['previous_qualification_id'];
     }
-    
-    public function validateBasicDetail()
-    {
+
+    public function validateBasicDetail() {
         $student = \common\models\Student::findByUsername($this->email);
-        if(!empty($student)){
+        if (!empty($student)) {
             throw new \components\exceptions\AppException('This email is alteady registered !!', 501);
         }
-        
+
+        $studentCount = \common\models\Student::findByMobileNo($this->mobile_no, [
+                    'countOnly' => 1,
+                    'resultCount' => 'all'
+        ]);
+        if($studentCount >= 3){
+            throw new \components\exceptions\AppException('You can register only 3 time with a single mobile No.!!', 501);
+        }
+
         return true;
     }
 
@@ -555,7 +560,7 @@ class RegistrationForm extends \yii\base\Model {
             $result = Yii::$app->sendgrid->sendEmail($emailParams);
         }
         $result = $student->save();
-        if($result){
+        if ($result) {
             $this->UploadFiles($student->id);
         }
         if (Yii::$app->student->isGuest) {
@@ -1144,18 +1149,18 @@ class RegistrationForm extends \yii\base\Model {
                     $studentSubject2->save();
                 }
             }
-            if(!empty($this->previous_marksheet)){
+            if (!empty($this->previous_marksheet)) {
                 $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
                 $extension = $this->previous_marksheet->extension;
-                $fileName = time() . '_' . $this->previous_marksheet->baseName ;
-                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                $fileName = time() . '_' . $this->previous_marksheet->baseName;
+                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
                 //saving the file to temporary folder
                 if ($this->previous_marksheet->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
-                    if(!empty($result['media'])){
+                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
+                    if (!empty($result['media'])) {
                         $mediaId = $result['media']['orig'];
                         $val = \common\models\StudentDocument::SaveDocument($student->id, \common\models\StudentDocument::PREV_CERTIFICATE, $mediaId);
-                        if($val){
+                        if ($val) {
                             $response[] = ['Saved Xth certificate file.'];
                         }
                     }
@@ -1350,23 +1355,22 @@ class RegistrationForm extends \yii\base\Model {
         }
     }
 
-    public function UploadFiles($studentId) 
-    {
+    public function UploadFiles($studentId) {
         $response = [];
         if (\Yii::$app->request->isPost) {
             $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
-            
+
             if (!empty($this->category_certificate)) {
                 $extension = $this->category_certificate->extension;
-                $fileName = time() . '_' . $this->category_certificate->baseName ;
-                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                $fileName = time() . '_' . $this->category_certificate->baseName;
+                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
                 //saving the file to temporary folder
                 if ($this->category_certificate->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
-                    if(!empty($result['media'])){
+                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
+                    if (!empty($result['media'])) {
                         $mediaId = $result['media']['orig'];
                         $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::CATEGORY_CERTIFICATE, $mediaId);
-                        if($val){
+                        if ($val) {
                             $response[] = ['Saved category certificate file.'];
                         }
                     }
@@ -1376,15 +1380,15 @@ class RegistrationForm extends \yii\base\Model {
             }
             if (!empty($this->disability_certificate)) {
                 $extension = $this->disability_certificate->extension;
-                $fileName = time() . '_' . $this->disability_certificate->baseName ;
-                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                $fileName = time() . '_' . $this->disability_certificate->baseName;
+                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
                 //saving the file to temporary folder
                 if ($this->disability_certificate->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
-                    if(!empty($result['media'])){
+                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
+                    if (!empty($result['media'])) {
                         $mediaId = $result['media']['orig'];
                         $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::DISABILITY_CERTIFICATE, $mediaId);
-                        if($val){
+                        if ($val) {
                             $response[] = ['Saved disability certificate file.'];
                         }
                     }
@@ -1394,15 +1398,15 @@ class RegistrationForm extends \yii\base\Model {
             }
             if (!empty($this->ex_serviceman_certificate)) {
                 $extension = $this->ex_serviceman_certificate->extension;
-                $fileName = time() . '_' . $this->ex_serviceman_certificate->baseName ;
-                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                $fileName = time() . '_' . $this->ex_serviceman_certificate->baseName;
+                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
                 //saving the file to temporary folder
                 if ($this->ex_serviceman_certificate->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
-                    if(!empty($result['media'])){
+                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
+                    if (!empty($result['media'])) {
                         $mediaId = $result['media']['orig'];
                         $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE, $mediaId);
-                        if($val){
+                        if ($val) {
                             $response[] = ['Saved ex serviceman certificate file.'];
                         }
                     }
@@ -1412,15 +1416,15 @@ class RegistrationForm extends \yii\base\Model {
             }
             if (!empty($this->photo)) {
                 $extension = $this->photo->extension;
-                $fileName = time() . '_' . $this->photo->baseName ;
-                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                $fileName = time() . '_' . $this->photo->baseName;
+                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
                 //saving the file to temporary folder
                 if ($this->photo->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
-                    if(!empty($result['media'])){
+                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
+                    if (!empty($result['media'])) {
                         $mediaId = $result['media']['orig'];
                         $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::PHOTO, $mediaId);
-                        if($val){
+                        if ($val) {
                             $response[] = ['Saved photo file.'];
                         }
                     }
@@ -1430,15 +1434,15 @@ class RegistrationForm extends \yii\base\Model {
             }
             if (!empty($this->identity_document)) {
                 $extension = $this->identity_document->extension;
-                $fileName = time() . '_' . $this->identity_document->baseName ;
-                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                $fileName = time() . '_' . $this->identity_document->baseName;
+                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
                 //saving the file to temporary folder
                 if ($this->identity_document->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
-                    if(!empty($result['media'])){
+                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
+                    if (!empty($result['media'])) {
                         $mediaId = $result['media']['orig'];
                         $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::IDENTITY_DOCUMENT, $mediaId);
-                        if($val){
+                        if ($val) {
                             $response[] = ['Saved identity document file.'];
                         }
                     }
@@ -1448,15 +1452,15 @@ class RegistrationForm extends \yii\base\Model {
             }
             if (!empty($this->signature)) {
                 $extension = $this->signature->extension;
-                $fileName = time() . '_' . $this->signature->baseName ;
-                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                $fileName = time() . '_' . $this->signature->baseName;
+                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
                 //saving the file to temporary folder
                 if ($this->signature->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
-                    if(!empty($result['media'])){
+                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
+                    if (!empty($result['media'])) {
                         $mediaId = $result['media']['orig'];
                         $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::SIGNATURE, $mediaId);
-                        if($val){
+                        if ($val) {
                             $response[] = ['Saved signature file.'];
                         }
                     }
@@ -1466,15 +1470,15 @@ class RegistrationForm extends \yii\base\Model {
             }
             if (!empty($this->birth_certificate)) {
                 $extension = $this->birth_certificate->extension;
-                $fileName = time() . '_' . $this->birth_certificate->baseName ;
-                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                $fileName = time() . '_' . $this->birth_certificate->baseName;
+                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
                 //saving the file to temporary folder
                 if ($this->birth_certificate->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
-                    if(!empty($result['media'])){
+                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
+                    if (!empty($result['media'])) {
                         $mediaId = $result['media']['orig'];
                         $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::BIRTH_CERTIFICATE, $mediaId);
-                        if($val){
+                        if ($val) {
                             $response[] = ['Saved birth certificate file.'];
                         }
                     }
@@ -1482,18 +1486,18 @@ class RegistrationForm extends \yii\base\Model {
                     $response[] = ['Unable to save birth certificate file.'];
                 }
             }
-            
+
             if (!empty($this->previous_qualification_certificate)) {
                 $extension = $this->previous_qualification_certificate->extension;
-                $fileName = time() . '_' . $this->previous_qualification_certificate->baseName ;
-                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                $fileName = time() . '_' . $this->previous_qualification_certificate->baseName;
+                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
                 //saving the file to temporary folder
                 if ($this->previous_qualification_certificate->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
-                    if(!empty($result['media'])){
+                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
+                    if (!empty($result['media'])) {
                         $mediaId = $result['media']['orig'];
                         $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE, $mediaId);
-                        if($val){
+                        if ($val) {
                             $response[] = ['Saved previous qualification certificate file.'];
                         }
                     }
@@ -1503,15 +1507,15 @@ class RegistrationForm extends \yii\base\Model {
             }
             if (!empty($this->correspondence_certificate)) {
                 $extension = $this->correspondence_certificate->extension;
-                $fileName = time() . '_' . $this->correspondence_certificate->baseName ;
-                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                $fileName = time() . '_' . $this->correspondence_certificate->baseName;
+                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
                 //saving the file to temporary folder
                 if ($this->correspondence_certificate->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
-                    if(!empty($result['media'])){
+                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
+                    if (!empty($result['media'])) {
                         $mediaId = $result['media']['orig'];
                         $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE, $mediaId);
-                        if($val){
+                        if ($val) {
                             $response[] = ['Saved correspondence certificate file.'];
                         }
                     }
@@ -1521,15 +1525,15 @@ class RegistrationForm extends \yii\base\Model {
             }
             if (!empty($this->other_certificate)) {
                 $extension = $this->other_certificate->extension;
-                $fileName = time() . '_' . $this->other_certificate->baseName ;
-                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                $fileName = time() . '_' . $this->other_certificate->baseName;
+                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
                 //saving the file to temporary folder
                 if ($this->other_certificate->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
-                    if(!empty($result['media'])){
+                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
+                    if (!empty($result['media'])) {
                         $mediaId = $result['media']['orig'];
                         $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::OTHER_CERTIFICATE, $mediaId);
-                        if($val){
+                        if ($val) {
                             $response[] = ['Saved other certificate file.'];
                         }
                     }
@@ -1539,15 +1543,15 @@ class RegistrationForm extends \yii\base\Model {
             }
             if (!empty($this->x_certificate)) {
                 $extension = $this->x_certificate->extension;
-                $fileName = time() . '_' . $this->x_certificate->baseName ;
-                $filePath = $uploadDir . '/' . $fileName.'.'.$extension;
+                $fileName = time() . '_' . $this->x_certificate->baseName;
+                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
                 //saving the file to temporary folder
                 if ($this->x_certificate->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName.'.'.$extension, $extension);
-                    if(!empty($result['media'])){
+                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
+                    if (!empty($result['media'])) {
                         $mediaId = $result['media']['orig'];
                         $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::X_CERTIFICATE, $mediaId);
-                        if($val){
+                        if ($val) {
                             $response[] = ['Saved Xth certificate file.'];
                         }
                     }
@@ -1560,14 +1564,13 @@ class RegistrationForm extends \yii\base\Model {
         return $response;
     }
 
-    private function saveOnS3($fileName, $extension) 
-    {
+    private function saveOnS3($fileName, $extension) {
         $options = [
             'ProcessLocalFile' => true,
             'RenameFile' => true
         ];
         $filePath = \Yii::getAlias('@webroot') . \Yii::$app->params['upload.baseHttpPath.relative'] . '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . $fileName;
-        
+
         $model = new \common\models\Media;
         $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
 //        var_dump($filePath);die;

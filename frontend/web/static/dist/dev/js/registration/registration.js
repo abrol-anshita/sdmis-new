@@ -410,6 +410,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var email = $('#registrationform-email').val();
             var mobile = $('#registrationform-mobile_no').val();
             var existStudentEmail;
+            var mobileCount;
             
             if (!name.trim() || $('#registrationform-name').closest('div.form-group').hasClass('has-error')) {
                 alert('Enter a valid Name');
@@ -426,21 +427,27 @@ RegistrationController.CreateUpdate = (function ($) {
                 return false;
             }
             $.ajax({
-                url: 'check-student-email',
+                url: 'check-student-data',
                 method: 'post',
-                data: {email: email},
+                data: {email: email, mobile: mobile},
                 success: function(data){
-                    if(data.status == 1){
+                    if(data.existEmail == 1){
                         existStudentEmail = true;
                     }
+                    mobileCount = data.mobileCount;
                 },
                 async: false
             });
-//            if(existStudentEmail){
-//                alert('You have already registered with this email');
-//                $('#registrationform-email').val('');
-//                return false;
-//            }
+            if(existStudentEmail){
+                alert('You have already registered with this email');
+                $('#registrationform-email').val('');
+                return false;
+            }
+            if(mobileCount >= 3){
+                alert('You can register only 3 time with a single mobile No.');
+                $('#registrationform-mobile_no ').val('');
+                return false;
+            }
             $.ajax({
                 url: 'send-otp',
                 method: 'post',

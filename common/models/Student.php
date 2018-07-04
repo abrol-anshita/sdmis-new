@@ -160,6 +160,9 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['emailId'])) {
             $modelAQ->andWhere($tableName . '.email =:emailId', [':emailId' => $params['emailId']]);
         }
+        if (isset($params['mobileNo'])) {
+            $modelAQ->andWhere($tableName . '.mobile_no =:mobileNo', [':mobileNo' => $params['mobileNo']]);
+        }
         
         if (isset($params['enrollmentNumber'])) {
             $modelAQ->andWhere($tableName . '.enrollment_no =:enrollmentNumber', [':enrollmentNumber' => $params['enrollmentNumber']]);
@@ -181,5 +184,10 @@ class Student extends BaseStudent implements IdentityInterface
     public static function findByUsername($username, $params = [])
     {
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['emailId' => $username], $params));
+    }
+    
+    public static function findByMobileNo($mobileNo, $params = [])
+    {
+        return Student::findByParams(\yii\helpers\ArrayHelper::merge(['mobileNo' => $mobileNo], $params));
     }
 }
