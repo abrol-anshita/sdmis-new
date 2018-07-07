@@ -59,6 +59,8 @@ class MakerController extends \frontend\modules\admin\controllers\AdminControlle
             return FALSE;
         }
         
+        $studentCenterModel = \common\models\StudyCenter::findById($id);
+        
         
         
     }

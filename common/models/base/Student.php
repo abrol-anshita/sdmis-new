@@ -13,10 +13,10 @@ use Yii;
  * @property int $stream_code
  * @property int $block_code
  * @property int $course_code
+ * @property int $study_center_id
  * @property string $identity_type
  * @property string $identity_no
  * @property int $existing_learner
- * @property int $study_center_code
  * @property string $auth_key
  * @property string $api_auth_token
  * @property string $password_hash
@@ -97,6 +97,8 @@ use Yii;
  * @property int $created_on
  *
  * @property ExamOnDemand[] $examOnDemands
+ * @property Notification[] $notifications
+ * @property Notification[] $notifications0
  * @property AcademicYear $academicYearCode
  * @property Block $blockCode
  * @property Country $countryCode
@@ -105,10 +107,12 @@ use Yii;
  * @property Medium $mediumCode
  * @property State $stateCode
  * @property Stream $streamCode
+ * @property StudyCenter $studyCenter
  * @property StudentDocument[] $studentDocuments
- * @property StudentFees[] $studentFees
- * @property StudentFees[] $studentFees0
- * @property StudentFees[] $studentFees1
+ * @property StudentFee[] $studentFees
+ * @property StudentFee[] $studentFees0
+ * @property StudentFee[] $studentFees1
+ * @property StudentStudyCenter[] $studentStudyCenters
  * @property StudentSubject[] $studentSubjects
  * @property Transaction[] $transactions
  */
@@ -128,7 +132,7 @@ class Student extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['academic_year_code', 'stream_code', 'block_code', 'course_code', 'existing_learner', 'study_center_code', 'country_code', 'state_code', 'district_code', 'medium_code', 'cros_country_code', 'cros_state_code', 'cros_district_code', 'cros_pincode', 'same_as_permanent_address', 'social_class_id', 'is_exserviceman', 'disability_id', 'disadvantage_group_id', 'orphan_id', 'mother_tongue_id', 'nationality_id', 'religion_id', 'previous_qualification_id', 'part_admission', 'father_educational_qualification_id', 'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id', 'annual_family_income_id', 'economically_backward_class_id', 'previous_board', 'x_board', 'is_enrolled_in_science', 'is_email_verified', 'is_mobile_verified', 'exam_center', 'exam_center_country', 'exam_center_state', 'exam_center_district', 'study_center_country', 'study_center_state', 'study_center_district', 'form_step', 'pay_status', 'transaction_id', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
+            [['academic_year_code', 'stream_code', 'block_code', 'course_code', 'study_center_id', 'existing_learner', 'country_code', 'state_code', 'district_code', 'medium_code', 'cros_country_code', 'cros_state_code', 'cros_district_code', 'cros_pincode', 'same_as_permanent_address', 'social_class_id', 'is_exserviceman', 'disability_id', 'disadvantage_group_id', 'orphan_id', 'mother_tongue_id', 'nationality_id', 'religion_id', 'previous_qualification_id', 'part_admission', 'father_educational_qualification_id', 'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id', 'annual_family_income_id', 'economically_backward_class_id', 'previous_board', 'x_board', 'is_enrolled_in_science', 'is_email_verified', 'is_mobile_verified', 'exam_center', 'exam_center_country', 'exam_center_state', 'exam_center_district', 'study_center_country', 'study_center_state', 'study_center_district', 'form_step', 'pay_status', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
             [['date_of_birth'], 'safe'],
             [['gender'], 'string'],
             [['guid'], 'string', 'max' => 40],
@@ -147,6 +151,7 @@ class Student extends \yii\db\ActiveRecord
             [['medium_code'], 'exist', 'skipOnError' => true, 'targetClass' => Medium::className(), 'targetAttribute' => ['medium_code' => 'code']],
             [['state_code'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['state_code' => 'code']],
             [['stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Stream::className(), 'targetAttribute' => ['stream_code' => 'code']],
+            [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
         ];
     }
 
@@ -162,10 +167,10 @@ class Student extends \yii\db\ActiveRecord
             'stream_code' => Yii::t('app', 'Stream Code'),
             'block_code' => Yii::t('app', 'Block Code'),
             'course_code' => Yii::t('app', 'Course Code'),
+            'study_center_id' => Yii::t('app', 'Study Center ID'),
             'identity_type' => Yii::t('app', 'Identity Type'),
             'identity_no' => Yii::t('app', 'Identity No'),
             'existing_learner' => Yii::t('app', 'Existing Learner'),
-            'study_center_code' => Yii::t('app', 'Study Center Code'),
             'auth_key' => Yii::t('app', 'Auth Key'),
             'api_auth_token' => Yii::t('app', 'Api Auth Token'),
             'password_hash' => Yii::t('app', 'Password Hash'),
@@ -258,6 +263,22 @@ class Student extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
+    public function getNotifications()
+    {
+        return $this->hasMany(Notification::className(), ['student_created_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getNotifications0()
+    {
+        return $this->hasMany(Notification::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
     public function getAcademicYearCode()
     {
         return $this->hasOne(AcademicYear::className(), ['code' => 'academic_year_code']);
@@ -322,6 +343,14 @@ class Student extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
+    public function getStudyCenter()
+    {
+        return $this->hasOne(StudyCenter::className(), ['id' => 'study_center_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
     public function getStudentDocuments()
     {
         return $this->hasMany(StudentDocument::className(), ['student_id' => 'id']);
@@ -332,7 +361,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentFees()
     {
-        return $this->hasMany(StudentFees::className(), ['created_by' => 'id']);
+        return $this->hasMany(StudentFee::className(), ['created_by' => 'id']);
     }
 
     /**
@@ -340,7 +369,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentFees0()
     {
-        return $this->hasMany(StudentFees::className(), ['modified_by' => 'id']);
+        return $this->hasMany(StudentFee::className(), ['modified_by' => 'id']);
     }
 
     /**
@@ -348,7 +377,15 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentFees1()
     {
-        return $this->hasMany(StudentFees::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentFee::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentStudyCenters()
+    {
+        return $this->hasMany(StudentStudyCenter::className(), ['student_id' => 'id']);
     }
 
     /**

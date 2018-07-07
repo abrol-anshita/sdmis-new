@@ -40,6 +40,7 @@ class StudyCenter extends BaseStudyCenter {
         if (isset($params['id'])) {
             $modelAQ->andWhere(self::tableName() . '.id =:id', [':id' => $params['id']]);
         }
+        
         if (isset($params['code'])) {
             $modelAQ->andWhere(self::tableName() . '.code =:code', [':code' => $params['code']]);
         }
