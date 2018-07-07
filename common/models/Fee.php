@@ -3,29 +3,15 @@
 namespace common\models;
 
 use Yii;
-use common\models\base\Fees as BaseFees;
+use common\models\base\Fee as BaseFee;
+
 
 /**
- * This is the model class for table "fees".
+ * Description of Fee
  *
- * @property int $id
- * @property string $guid
- * @property int $academic_year_code
- * @property int $stream_code
- * @property int $course_code
- * @property int $is_active
- * @property int $is_deleted
- * @property int $created_on
- * @property int $created_by
- * @property int $modified_on
- * @property int $modified_by
- *
- * @property FeeDetail[] $feeDetails
- * @property Course $courseCode
- * @property AcademicYear $sessionCode
- * @property Stream $streamCode
+ * @author Pawan Kumar
  */
-class Fees extends BaseFees
+class Fee extends BaseFee
 {
     /**
      * @inheritdoc

@@ -3,9 +3,9 @@
 namespace common\models;
 
 use Yii;
-use common\models\base\StudentFees as BaseStudentFees;
+use common\models\base\StudentFee as BaseStudentFee;
 
-class StudentFees extends BaseStudentFees {
+class StudentFee extends BaseStudentFees {
 
     const ADMISSION = 'ADMISSION';
     const E_SERVICES = 'E_SERVICEs';

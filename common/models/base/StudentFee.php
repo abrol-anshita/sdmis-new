@@ -5,7 +5,7 @@ namespace common\models\base;
 use Yii;
 
 /**
- * This is the model class for table "student_fees".
+ * This is the model class for table "student_fee".
  *
  * @property int $id
  * @property int $student_id
@@ -18,21 +18,21 @@ use Yii;
  * @property int $modified_on
  * @property int $modified_by
  *
- * @property StudentFeeDetail[] $studentFeeDetails
- * @property Student $cteatedBy
+ * @property Student $createdBy
  * @property Student $modifiedBy
  * @property Stream $streamCode
  * @property Student $student
+ * @property StudentFeeDetail[] $studentFeeDetails
  * @property Transaction[] $transactions
  */
-class StudentFees extends \yii\db\ActiveRecord
+class StudentFee extends \yii\db\ActiveRecord
 {
     /**
      * {@inheritdoc}
      */
     public static function tableName()
     {
-        return 'student_fees';
+        return 'student_fee';
     }
 
     /**
@@ -57,31 +57,23 @@ class StudentFees extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'student_id' => 'Student ID',
-            'stream_code' => 'Stream Code',
-            'module' => 'Module',
-            'total_fee' => 'Total Fee',
-            'status' => 'Status',
-            'created_on' => 'Created On',
-            'created_by' => 'Cteated By',
-            'modified_on' => 'Modified On',
-            'modified_by' => 'Modified By',
+            'id' => Yii::t('app', 'ID'),
+            'student_id' => Yii::t('app', 'Student ID'),
+            'stream_code' => Yii::t('app', 'Stream Code'),
+            'module' => Yii::t('app', 'Module'),
+            'total_fee' => Yii::t('app', 'Total Fee'),
+            'status' => Yii::t('app', 'Status'),
+            'created_on' => Yii::t('app', 'Created On'),
+            'created_by' => Yii::t('app', 'Created By'),
+            'modified_on' => Yii::t('app', 'Modified On'),
+            'modified_by' => Yii::t('app', 'Modified By'),
         ];
     }
 
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getStudentFeeDetails()
-    {
-        return $this->hasMany(StudentFeeDetail::className(), ['student_fees_id' => 'id']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getCteatedBy()
+    public function getCreatedBy()
     {
         return $this->hasOne(Student::className(), ['id' => 'created_by']);
     }
@@ -108,6 +100,14 @@ class StudentFees extends \yii\db\ActiveRecord
     public function getStudent()
     {
         return $this->hasOne(Student::className(), ['id' => 'student_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentFeeDetails()
+    {
+        return $this->hasMany(StudentFeeDetail::className(), ['student_fees_id' => 'id']);
     }
 
     /**
