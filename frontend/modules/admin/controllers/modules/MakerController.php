@@ -58,11 +58,13 @@ class MakerController extends \frontend\modules\admin\controllers\AdminControlle
         if ($studentModel == NULL) {
             return FALSE;
         }
+
+        $studentCenterModel = \common\models\StudyCenter::findById($studentModel['study_center_id']);
+        if ($studentCenterModel == NULL) {
+            return FALSE;
+        }
         
-        $studentCenterModel = \common\models\StudyCenter::findById($id);
-        
-        
-        
+    //    $unqiueEnrollment = $studentCenterModel['']
     }
 
     private function _genesrateEnrollmentNo($id, $study_center_id) {
