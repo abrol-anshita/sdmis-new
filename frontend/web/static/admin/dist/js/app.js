@@ -139,15 +139,7 @@ function generate(layout) {
         }
     });
 }
-$(".page__sidebar-standaloneNav").niceScroll({
-    cursorwidth: '10px',
-    zindex: 999,
-    cursorcolor: "#3c9cc9",
-    cursoropacitymin: 0.4,
-    cursorborder:'none',
-    autohidemode: 'leave',
-    cursorborderradius: '0px'
-});
+
 if ($(window).width() > 992) {
     $(".table__structure-scrollable .scrolling, .scrollingEvent, .category__list ul").niceScroll({
         cursorwidth: '6px',
@@ -156,6 +148,15 @@ if ($(window).width() > 992) {
         cursoropacitymin:0.4,
         preventmultitouchscrolling: false,
         autohidemode:'leave'
+    });
+    $(".page__sidebar-standaloneNav").niceScroll({
+        cursorwidth: '10px',
+        zindex: 999,
+        cursorcolor: "#3c9cc9",
+        cursoropacitymin: 0.4,
+        cursorborder: 'none',
+        autohidemode: 'leave',
+        cursorborderradius: '0px'
     });
 };
 /***********************************/

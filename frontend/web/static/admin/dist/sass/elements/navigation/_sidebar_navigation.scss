@@ -211,6 +211,10 @@
         overflow: hidden;
         max-height: calc(100vh - 120px);
         position: relative;
+        @include padding-bottom(100px);
+        @media #{$media-ipadPortrait} {
+            overflow-y: auto;
+        }
         &-listing {
             overflow: hidden;
             > li {
