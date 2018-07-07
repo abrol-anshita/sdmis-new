@@ -12,9 +12,9 @@ class m180622_081444_alter_student_tbl extends Migration
      */
     public function safeUp()
     {
-        $this->db->createCommand("ALTER TABLE `student`   
-                DROP COLUMN `last_name`, 
-                CHANGE `first_name` `name` VARCHAR(255) CHARSET latin1 COLLATE latin1_swedish_ci NULL;")->execute();
+//        $this->db->createCommand("ALTER TABLE `student`   
+//                DROP COLUMN `last_name`, 
+//                CHANGE `first_name` `name` VARCHAR(255) CHARSET latin1 COLLATE latin1_swedish_ci NULL;")->execute();
     }
 
     /**
