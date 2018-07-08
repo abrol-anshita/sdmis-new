@@ -5,15 +5,19 @@ namespace common\models;
 use Yii;
 use common\models\base\StudentFee as BaseStudentFee;
 
-class StudentFee extends BaseStudentFees {
+class StudentFee extends BaseStudentFee
+{
 
-    const ADMISSION = 'ADMISSION';
-    const E_SERVICES = 'E_SERVICEs';
-    const PAID = 1;
-    const UBI = 'UBI';
-    const IDBI = 'IDBI';
-    const ICICI = 'ICICI';
-    const CSC_Wallet = 'CSC_Wallet';
+    const MODULE_ADMISSION = 'ADMISSION';
+    const MODULE_E_SERVICES = 'E_SERVICES';
+    
+    const STATUS_PAID = 1;
+    const STATUS_UNPAID = 0;
+    
+    const PAYMENT_MODE_UBI = 'UBI';
+    const PAYMENT_MODE_IDBI = 'IDBI';
+    const PAYMENT_MODE_ICICI = 'ICICI';
+    const PAYMENT_MODE_CSC_WALLET = 'CSC_WALLET';
 
     /**
      * @inheritdoc
@@ -266,16 +270,16 @@ class StudentFee extends BaseStudentFees {
         }
         $model = self::findByStudentId(Yii::$app->student->identity->id, [
                     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
-                    'module' => self::ADMISSION,
+                    'module' => self::MODULE_ADMISSION,
         ]);
-        if (!empty($model) && $model->status == self::PAID) {
+        if (!empty($model) && $model->status == self::STATUS_PAID) {
             throw new \components\exceptions\AppException('You have already paid fees !!');
         }
         if (empty($model)) {
             $model = new StudentFees();
             $model->student_id = Yii::$app->student->identity->id;
             $model->stream_code = Yii::$app->student->identity->stream_code;
-            $model->module = self::ADMISSION;
+            $model->module = self::MODULE_ADMISSION;
             $model->created_by = Yii::$app->student->identity->id;
         }
         $model->total_fee = $feesData['totalFees'];
@@ -309,7 +313,7 @@ class StudentFee extends BaseStudentFees {
     {
         $list = [];
         $data = self::findByStudentId(Yii::$app->student->identity->id, [
-                    'module' => self::ADMISSION,
+                    'module' => self::MODULE_ADMISSION,
         ]);
         if (empty($data)) {
             return $list;

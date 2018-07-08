@@ -1,0 +1,151 @@
+<?php
+
+$this->registerJs('CommonStudentController.createUpdate();');
+
+$form = yii\bootstrap\ActiveForm::begin([
+    'method' => 'GET',
+]);
+?>
+<div class="filters-wrapper">
+    <ul>
+        <li>
+            <?=
+            $form->field($model, 'from_date')->textInput([
+                'class' => 'c9n-ippt from__date',
+                'placeholder' => 'From Date'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'to_date')->textInput([
+                'class' => 'c9n-ippt to__date',
+                'placeholder' => 'To Date'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'reference_no')->textInput([
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Reference Number'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'enrollment_no')->textInput([
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Enrollment Number'
+            ])->label(FALSE);
+            ?>
+        </li>
+         <li>
+            <?=
+            $form->field($model, 'name')->textInput([
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Student Name'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'email')->textInput([
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Email'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'mobile_no')->textInput([
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Mobile'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+         <?=
+                    $form->field($model, 'academic_year_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                    )->label(FALSE);
+            ?>               
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'state_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                    common\models\location\State::getStateDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select State']
+                    )->label(FALSE);
+            ?>
+        </li>
+         <li>
+            <?=
+                $form->field($model, 'stream_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                common\models\Stream::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
+                )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'course_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                    common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'medium_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                    common\models\Medium::getStudyMediumDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Medium']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'is_active', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                    common\models\Student::getStatusDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Status']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'is_toc', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Toc']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'is_existing_learner', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Existing Learner']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li class="action-button">
+            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
+        </li>
+    </ul>
+</div>
+<?php \yii\bootstrap\ActiveForm::end(); ?>

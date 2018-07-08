@@ -20,7 +20,7 @@ $docReasonList = \common\models\MessageTemplate::findByType(\common\models\Messa
                     <select class="chzn-select document--reason">
                         <option value="">Select Reason</option>
                         <?php foreach ($docReasonList as $doc): ?>
-                            <option value="<?= $doc['code'] ?>"><?= $doc['template'] ?></option>
+                            <option value="<?= $doc['id'] ?>"><?= $doc['template'] ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>

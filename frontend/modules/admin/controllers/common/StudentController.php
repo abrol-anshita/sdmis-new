@@ -2,6 +2,8 @@
 
 namespace frontend\modules\admin\controllers\common;
 
+use Yii;
+use common\models\caching\ModelCache;
 /**
  * Description of StudentController
  *
@@ -9,36 +11,41 @@ namespace frontend\modules\admin\controllers\common;
  */
 class StudentController extends \frontend\modules\admin\controllers\AdminController
 {
-    public function actionIndex($type = NULL)
-    {
 
-        if (isset($type) && !empty($type) && !in_array($type, [\common\models\Student::TYPE_PAID, \common\models\Student::TYPE_UNPAID])) {
-            throw new \components\exceptions\AppException('Invalid type');
-        }
+    protected $type = NULL;
+    protected $role = NULL;
+
+    public function actionIndex()
+    {
         try {
             $model = new \common\models\search\StudentSearch;
-            $model->type = $type;
+            $model->type = $this->type;
+            $model->role = $this->role;
             $dataProvider = $model->search(\Yii::$app->request->queryParams);
 
             return $this->render('index', [
-                        'type' => $type,
                         'searchModel' => $model,
+                        'type' => $this->type,
+                        'role' => $this->role,
                         'dataProvider' => $dataProvider
             ]);
         }
-        catch (Exception $ex) {
+        catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
 
-    public function actionDashboard()
+    public function actionViewDetails($guid)
     {
-        $model = new \common\models\search\StudentSearch;
-        $dataProvider = $model->search(\Yii::$app->request->queryParams);
+        $model = \common\models\Student::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
 
-        return $this->render('dashboard', [
-                    'searchModel' => $model,
-                    'dataProvider' => $dataProvider
+        return $this->render('view_details', [
+                    'model' => $model,
+                    'type' => $this->type,
+                    'role' => $this->role
         ]);
     }
 

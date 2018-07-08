@@ -9,6 +9,7 @@ use Yii;
  *
  * @property int $id
  * @property string $guid
+ * @property string $reference_no
  * @property int $academic_year_code
  * @property int $stream_code
  * @property int $block_code
@@ -136,6 +137,7 @@ class Student extends \yii\db\ActiveRecord
             [['date_of_birth'], 'safe'],
             [['gender'], 'string'],
             [['guid'], 'string', 'max' => 40],
+            [['reference_no'], 'string', 'max' => 12],
             [['identity_type', 'identity_no', 'enrollment_no', 'persuing_pilot_licence'], 'string', 'max' => 50],
             [['auth_key'], 'string', 'max' => 32],
             [['api_auth_token', 'password_hash', 'password_reset_token', 'name', 'father_name', 'mother_name', 'email', 'house_number', 'street', 'village', 'pincode', 'cros_house_number', 'cros_street', 'cros_village', 'guardian_name'], 'string', 'max' => 255],
@@ -163,6 +165,7 @@ class Student extends \yii\db\ActiveRecord
         return [
             'id' => Yii::t('app', 'ID'),
             'guid' => Yii::t('app', 'Guid'),
+            'reference_no' => Yii::t('app', 'Reference No'),
             'academic_year_code' => Yii::t('app', 'Academic Year Code'),
             'stream_code' => Yii::t('app', 'Stream Code'),
             'block_code' => Yii::t('app', 'Block Code'),

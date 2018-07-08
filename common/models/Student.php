@@ -16,6 +16,11 @@ class Student extends BaseStudent implements IdentityInterface
 
     const TYPE_PAID = 'paid';
     const TYPE_UNPAID = 'unpaid';
+    
+    const STATUS_VERIFIED = 1;
+    const STATUS_PENDING = 0;
+    const STATUS_REJECTED = 2;
+    const STATUS_DOC_REQUIRED = 3;
 
     /**
      * @inheritdoc
@@ -191,85 +196,57 @@ class Student extends BaseStudent implements IdentityInterface
     {
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['mobileNo' => $mobileNo], $params));
     }
-
     
-    public function generateEnrollmentNumber($studentId)
+    public function generateFirstStreamEnrollment($studentId)
     {
-        $model = self::findById($studentId);
-        if ($model == NULL) {
+        $studentModel = Student::findById($studentId, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+        if ($studentModel == NULL) {
             return FALSE;
         }
-        //$Region_code = str_pad($region_code, 2, "0", STR_PAD_LEFT);
-        $regionalCenterDigit = substr($model['academic_year_code'], -2);
-        $academicYearDigit = substr($model['academic_year_code'], -2);
-        $courseDigit = $model['course_code'];
-        
-        $streamId = NULL;
-        switch ($model['stream_code']) {
-            case 2:
-                $streamId = Stream::STREAM_2ID;
-                break;
 
-            case 3:
-                $streamId = Stream::STREAM_3ID;
-                break;
+        $studentCenterCode = $studentModel->studyCenter->code;
+        $academicYearCode = substr($studentModel->academic_year_code, -2);
+        $courseCode = $studentModel->course_code;
 
-            case 4:
-                $streamId = Stream::STREAM_4ID;
-                break;
-            default:
-        }
-   
-        $reference_no = $streamId . $regionalCenterDigit . $academicYearDigit . $courseDigit;
-    }
-    
-    private function _generateEnrollmentNoOtherstreams($id) {
-        $this->loadModel('Registration');
-        $this->Registration->recursive = -1;
-        $all = $this->Registration->find('first', array(
-            'conditions' => array('Registration.id' => $id),
-            'fields' => array('id', 'course_id', 'stream_id', 'created', 'region_code')));
+        $buildStr = $studentCenterCode . '' . $academicYearCode . '' . $courseCode;
 
-        $region_code = $all['Registration']['region_code'];
-        $Region_code = str_pad($region_code, 2, "0", STR_PAD_LEFT);
+        $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0) + 1, 3, 0)) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' AND study_center_id = '{$studyCenterId}' ) as mu
+                  SET s.enrollment_no = mu.newEnrollment WHERE s.id = $studentId";
 
-        $date = strtotime($all['Registration']['created']);
-        $stream_id = $all['Registration']['stream_id'];
-        switch ($stream_id) {
-            case STREAM_2_ID:
-                $stream = '92';
-                break;
 
-            case STREAM_3_ID:
-                $stream = '93';
-                break;
-
-            case STREAM_4_ID:
-                $stream = '93';
-                break;
-
-            default:
-                break;
-        }
-
-        if ($Region_code == '00' && $stream == '93') {
-            $Region_code = '08';
-        }
-
-        $admission_yr = date('y', $date);
-        $sixth = $all['Registration']['course_id'] == SECONDARY_COURSE_ID ? SECONDARY_COURSE_ID_REF_NO : SENIOR_SECONDARY_COURSE_ID_REF_NO;
-
-        $reference_no = $stream . $Region_code . $admission_yr . $sixth;
-
-        $course_id = $all['Registration']['course_id'];
-
-        $query = "UPDATE 
-                    registrations as u, (SELECT CONCAT('$reference_no', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0)) + 1, 5, 0) ) AS field from registrations where course_id = '{$course_id}' and region_code = '{$region_code}' and stream_id = '{$stream_id}' and is_existing_learner = 0) as mu
-                    SET u.enrollment_no = mu.field   
-                    where id = '{$id}';";
-
-        $this->RegionalCenter->query($query);
-        return true;
+        Yii::$app->db->createCommand($query)->execute();
+        return TRUE;
     }
 
+    public function generateOtherStreamEnrollment($studentId)
+    {
+        $studentModel = Student::findById($studentId, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+        if ($studentModel == NULL) {
+            return FALSE;
+        }
+
+        $streamCode = $studentModel->stream_code;
+        $regionalCode = (sizeof($studentModel->regional_code) > 2) ? substr($studentModel->regional_code, -2) : $studentModel->regional_code;
+        $academicYearCode = substr($studentModel->academic_year_code, -2);
+        $courseCode = $studentModel->course_code;
+
+        $buildStr = $streamCode . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
+
+
+        $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0)) + 1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' and regional_code = '{$regionalCode}' AND stream_code = '{$streamCode}' and is_existing_learner = 0) AS mu
+                    SET s.enrollment_no = mu.newEnrollment  WHERE s.id = $studentId";
+
+        Yii::$app->db->createCommand($query)->execute();
+        return TRUE;
+    }
+
+    public static function getStatusDropdown()
+    {
+        return [
+            self::STATUS_VERIFIED => 'Verified',
+            self::STATUS_PENDING => 'Pending',
+            self::STATUS_REJECTED => 'Rejected',
+            self::STATUS_DOC_REQUIRED => 'Document Required'
+        ];
+    }
 }

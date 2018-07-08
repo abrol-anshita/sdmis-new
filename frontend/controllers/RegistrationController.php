@@ -261,7 +261,7 @@ class RegistrationController extends AppController {
             $fees = \common\models\StudentFees::calculateStudentFees();
         }
         $studentFees = \common\models\StudentFees::getStudentFees();
-        Yii::$app->session->remove(Yii::$app->student->identity->id . '-' . \common\models\StudentFees::ADMISSION);
+        Yii::$app->session->remove(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_ADMISSION);
         Yii::$app->session->remove(Yii::$app->student->identity->id . '-' . 'studentFeeId');
         Yii::$app->session->remove('paymentMethod');
         
@@ -270,7 +270,7 @@ class RegistrationController extends AppController {
             if (empty($postParams['paymentMethod'])) {
                 throw new \components\exceptions\AppException('Please select a payment method !!');
             }
-            Yii::$app->session->set(Yii::$app->student->identity->id . '-' . \common\models\StudentFees::ADMISSION, $studentFees['totalFees']);
+            Yii::$app->session->set(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_ADMISSION, $studentFees['totalFees']);
             Yii::$app->session->set(Yii::$app->student->identity->id . '-' . 'studentFeeId', $studentFees['id']);
             Yii::$app->session->set('paymentMethod', $postParams['paymentMethod']);
             if ($postParams['paymentMethod'] == \common\models\StudentFees::ICICI) {

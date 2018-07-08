@@ -14,16 +14,23 @@ use yii\data\ActiveDataProvider;
  */
 class StudentSearch extends \common\models\Student
 {
+
     public $name;
+    public $email;
+    public $mobile;
+    public $state_code;
     public $course_code;
     public $stream_code;
+    public $reference_no;
+    public $medium_code;
+    public $enrollment_no;
+    public $status;
+    public $from_date;
+    public $to_date;
+    public $is_existing_learner;
+    public $is_toc;
     public $type;
-    public $admissionStatus;
-    public $bookStatus;
-    public $fromDate;
-    public $toDate;
-    public $existingLearner;
-    public $toc;
+    public $role;
 
     /**
      * @inheritdoc
@@ -31,8 +38,8 @@ class StudentSearch extends \common\models\Student
     public function rules()
     {
         return [
-            [['name'], 'string'],
-            [['course_code', 'stream_code'], 'integer']
+            [['name', 'email', 'reference_no', 'enrollment_no', 'mobile', 'from_date', 'to_date', 'role'], 'string'],
+            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status'], 'integer']
         ];
     }
 
@@ -74,21 +81,35 @@ class StudentSearch extends \common\models\Student
             'stream_code' => $this->stream_code,
             'block_code' => $this->block_code,
             'state_code' => $this->state_code,
+            'medium_code' => $this->medium_code,
+            'existing_learner' => $this->is_existing_learner,
+           
         ]);
+        
+        
+        if(isset($this->from_date)) {
+           $query->andWhere('registration_date >= :fromDate', [':fromDate' => $this->from_date]); 
+        }
+        
+        if(isset($this->to_date)) {
+           $query->andWhere('registration_date <= :toDate', [':toDate' => $this->to_date]); 
+        }
 
         $query->andFilterWhere(['or',
             ['like', 'student.name', $this->name],
             ['like', 'student.enrollment_no', $this->enrollment_no],
-            ['like', 'student.email', $this->email]
+            ['like', 'student.reference_no', $this->reference_no],
+            ['like', 'student.email', $this->email],
+            ['like', 'student.mobile_no', $this->mobile_no],
         ]);
 
         $query->orderBy(['student.created_on' => SORT_DESC]);
         return $dataProvider;
     }
-    
+
     public function searchForVerifier($params)
     {
-      
+
         $query = Student::find()
                 ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 

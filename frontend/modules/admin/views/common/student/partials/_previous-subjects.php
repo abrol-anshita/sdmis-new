@@ -1,3 +1,10 @@
+<?php
+$prevSubjectParams = [
+    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+];
+$studentPrevSubjects = \common\models\StudentPreviousSubject::findByStudentId($model->id, $prevSubjectParams);
+?>
+
 <div class="is__review-section--title"><span class="text">Previous Subjects</span></div> 
 <div class="table__structure">
     <div class="table-responsive">

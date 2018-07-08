@@ -50,7 +50,7 @@ class PaymentController extends HomeController {
             'key' => $this->payuObj->merchantKey,
             'txnid' => $orderId,
             'amount' => $fees,
-            'productinfo' => \common\models\StudentFees::ADMISSION,
+            'productinfo' => \common\models\StudentFee::MODULE_ADMISSION,
             'firstname' => Yii::$app->student->identity->name,
             'email' => Yii::$app->student->identity->email,
 //            'udf1' => $postParams['udf1'],
@@ -173,12 +173,12 @@ class PaymentController extends HomeController {
             $transaction->commit();
             $session->setFlash($message['type'], $message['message']);
             $session->remove($payuSessionKey);
-            $session->remove(Yii::$app->student->identity->id.'-'. \common\models\StudentFees::ADMISSION);
+            $session->remove(Yii::$app->student->identity->id.'-'. \common\models\StudentFee::MODULE_ADMISSION);
             $session->remove(Yii::$app->student->identity->id.'-'. 'studentFeeId');
         } catch (Exception $ex) {
             $transaction->rollBack();
             $session->remove($payuSessionKey);
-            $session->remove(Yii::$app->student->identity->id.'-'. \common\models\StudentFees::ADMISSION);
+            $session->remove(Yii::$app->student->identity->id.'-'. \common\models\StudentFee::MODULE_ADMISSION);
             $session->remove(Yii::$app->student->identity->id.'-'. 'studentFeeId');
             throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
         }
@@ -238,12 +238,12 @@ class PaymentController extends HomeController {
             $transaction->commit();
             Yii::$app->session->setFlash($message['type'], $message['message']);
             $session->remove($payuSessionKey);
-            $session->remove(Yii::$app->student->identity->id.'-'. \common\models\StudentFees::ADMISSION);
+            $session->remove(Yii::$app->student->identity->id.'-'. \common\models\StudentFee::MODULE_ADMISSION);
             $session->remove(Yii::$app->student->identity->id.'-'. 'studentFeeId');
         } catch (Exception $ex) {
             $transaction->rollBack();
             $session->remove($payuSessionKey);
-            $session->remove(Yii::$app->student->identity->id.'-'. \common\models\StudentFees::ADMISSION);
+            $session->remove(Yii::$app->student->identity->id.'-'. \common\models\StudentFee::MODULE_ADMISSION);
             $session->remove(Yii::$app->student->identity->id.'-'. 'studentFeeId');
             throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
         }
@@ -264,7 +264,7 @@ class PaymentController extends HomeController {
         $transactionModel = new \common\models\Transaction;
         $orderId = $transactionModel->createTransactionId('IC');
 
-        $fees = Yii::$app->session->get(Yii::$app->student->identity->id.'-'. \common\models\StudentFees::ADMISSION);
+        $fees = Yii::$app->session->get(Yii::$app->student->identity->id.'-'. \common\models\StudentFee::MODULE_ADMISSION);
         $studentFeesId = Yii::$app->session->get(Yii::$app->student->identity->id.'-'. 'studentFeeId');
         if (empty($fees)) {
             throw new \components\exceptions\AppException("Oops! No fees found", 404);
@@ -379,7 +379,7 @@ class PaymentController extends HomeController {
             $transaction->commit();
             Yii::$app->session->setFlash($message['type'], $message['message']);
             $session->remove($iciciSessionKey);
-            Yii::$app->session->remove(Yii::$app->student->identity->id.'-'. \common\models\StudentFees::ADMISSION);
+            Yii::$app->session->remove(Yii::$app->student->identity->id.'-'. \common\models\StudentFee::MODULE_ADMISSION);
             Yii::$app->session->remove(Yii::$app->student->identity->id.'-'. 'studentFeeId');
         } catch (Exception $ex) {
             $transaction->rollBack();
