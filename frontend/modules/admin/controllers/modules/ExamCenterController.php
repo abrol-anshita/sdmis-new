@@ -9,7 +9,7 @@ use common\models\caching\ModelCache;
 /**
  * Description of ExamCenterController
  *
- * @author Pawan
+ * @author Pawan Kumar
  */
 class ExamCenterController extends \frontend\modules\admin\controllers\AdminController
 {

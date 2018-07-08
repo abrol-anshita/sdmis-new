@@ -63,6 +63,10 @@ class ModelCache
         if (isset($params['having'])) {
             $modelAQ->having($params['having']);
         }
+        
+        if (isset($params['groupBy'])) {
+            $modelAQ->groupBy($params['groupBy']);
+        }
 
         // result format : array or object
         if (!isset($params['resultFormat']) || $params['resultFormat'] != self::RETURN_TYPE_OBJECT) {

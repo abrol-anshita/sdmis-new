@@ -12,7 +12,6 @@ use frontend\modules\admin\controllers\common\StudentController;
  */
 class VerifierController extends StudentController
 {
-
     public function beforeAction($action)
     {
         if (!Yii::$app->user->hasVerifierUser()) {
@@ -22,5 +21,4 @@ class VerifierController extends StudentController
         $this->role = \common\models\Role::ROLE_VERIFIER;
         return parent::beforeAction($action);
     }
-
 }

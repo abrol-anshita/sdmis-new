@@ -3,14 +3,12 @@
 namespace frontend\modules\admin\controllers\modules;
 
 use Yii;
-use yii\helpers\ArrayHelper;
 use frontend\modules\admin\controllers\common\StudentController;
 
 /* Description of AccountantController
  *
  * @author Ravi Sikarwar
  */
-
 class AccountantController extends StudentController
 {
 
@@ -19,7 +17,7 @@ class AccountantController extends StudentController
         if (!Yii::$app->user->hasAccountantUser()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
+
         $this->role = \common\models\Role::ROLE_ACCOUNTANT;
         if ($action->id == 'index') {
             $type = Yii::$app->request->get('type', NULL);
@@ -29,4 +27,5 @@ class AccountantController extends StudentController
         }
         return parent::beforeAction($action);
     }
+
 }

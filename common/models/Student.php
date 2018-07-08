@@ -172,6 +172,15 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['enrollmentNumber'])) {
             $modelAQ->andWhere($tableName . '.enrollment_no =:enrollmentNumber', [':enrollmentNumber' => $params['enrollmentNumber']]);
         }
+        
+        if (isset($params['streamCode'])) {
+            $modelAQ->andWhere($tableName . '.stream_code =:streamCode', [':streamCode' => $params['streamCode']]);
+        }
+        
+        if (isset($params['regionalCode'])) {
+            $modelAQ->innerJoin('study_center', 'study_center.id = student.study_center_id');
+            $modelAQ->andWhere('study_center.regional_center_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
+        }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
@@ -248,5 +257,10 @@ class Student extends BaseStudent implements IdentityInterface
             self::STATUS_REJECTED => 'Rejected',
             self::STATUS_DOC_REQUIRED => 'Document Required'
         ];
+    }
+    
+    public static function findByRegionalCode($regionalCode, $params =[])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['regionalCode' => $regionalCode], $params));
     }
 }

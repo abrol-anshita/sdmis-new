@@ -9,9 +9,7 @@ namespace frontend\modules\admin\controllers\modules;
  */
 class MakerController extends \frontend\modules\admin\controllers\common\StudentController
 {
-
     protected $role;
-
     public function beforeAction($action)
     {
         if (!Yii::$app->user->hasMakerUser()) {
@@ -21,5 +19,4 @@ class MakerController extends \frontend\modules\admin\controllers\common\Student
         $this->role = \common\models\Role::ROLE_MAKER;
         return parent::beforeAction($action);
     }
-
 }

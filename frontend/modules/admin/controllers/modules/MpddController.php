@@ -11,7 +11,6 @@ use Yii;
 
 class MpddController extends \frontend\modules\admin\controllers\AdminController
 {
-
     public function beforeAction($action)
     {
         if (!Yii::$app->user->hasMPDDUser()) {
@@ -21,5 +20,4 @@ class MpddController extends \frontend\modules\admin\controllers\AdminController
         $this->role = \common\models\Role::ROLE_MPDD;
         return parent::beforeAction($action);
     }
-
 }
