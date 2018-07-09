@@ -72,5 +72,17 @@ class HomeController extends AppController
     {
         return $this->render('main-home'); 
     }
+    public function actionSuccess()
+    {
+        return $this->render('success'); 
+    }
+    public function actionThankyou()
+    {
+        return $this->render('thankyou'); 
+    }
+    public function actionVocalHome()
+    {
+        return $this->render('vocal-home'); 
+    }
 }
 
