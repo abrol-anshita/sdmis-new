@@ -5,6 +5,8 @@ $docParams = [
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
 ];
 $studentDocuments = \common\models\StudentDocument::findByStudentId($model->id, $docParams);
+$isVerifier = Yii::$app->user->hasVerifierUser();
+
 ?>
 <section class="widget__wrapper">
     <div class="is__review-container">
@@ -25,22 +27,27 @@ $studentDocuments = \common\models\StudentDocument::findByStudentId($model->id, 
                             </figure>
                             <div class="content-section">
                                 <div class="content-section--title"><?= \common\models\StudentDocument::getTypeName($doc['type']) ?></div>
-                                <div class="content-section--action action--block" <?php if (!$update): ?> data-guid="<?= $model->guid ?>" data-mid="<?= $doc['media_id'] ?>" <?php endif ?>>
-                                    <?php if ($doc['is_approved'] && $doc['is_approved'] == \common\models\StudentDocument::IS_APPROVED_YES): ?>
-                                        <a class="approve " href="javascript:;"><i class="fa fa-check"></i>Approved</a>
-                                    <?php elseif ($doc['is_approved'] == \common\models\StudentDocument::IS_REJECTED_YES): ?>
-                                        <a class="reject" href="javascript:;"><i class="fa fa-close"></i>Rejected</a>
-                                    <?php else: ?>
-                                        <a class="approve approveDoc" href="javascript:;"><i class="fa fa-check"></i>Approve</a>
-                                        <a class="reject rejectDoc" href="javascript:;"><i class="fa fa-close"></i>Reject</a>
-                                    <?php endif; ?>
-                                </div>
+                                <?php if($isVerifier):?>
+                                    <div class="content-section--action action--block" <?php if (!$update): ?> data-guid="<?= $model->guid ?>" data-mid="<?= $doc['media_id'] ?>" <?php endif ?>>
+                                        <?php if ($doc['is_approved'] && $doc['is_approved'] == \common\models\StudentDocument::IS_APPROVED_YES): ?>
+                                            <a class="approve " href="javascript:;"><i class="fa fa-check"></i>Approved</a>
+                                        <?php elseif ($doc['is_approved'] == \common\models\StudentDocument::IS_REJECTED_YES): ?>
+                                            <a class="reject" href="javascript:;"><i class="fa fa-close"></i>Rejected</a>
+                                        <?php else: ?>
+                                            <a class="approve approveDoc" href="javascript:;"><i class="fa fa-check"></i>Approve</a>
+                                            <a class="reject rejectDoc" href="javascript:;"><i class="fa fa-close"></i>Reject</a>
+                                        <?php endif; ?>
+                                    </div>
+                                <?php endif;?>
                             </div>
                         </li>
                     <?php endforeach; ?>
                 </ul>
             <?php endif; ?>
-            <a href="javascript:void(0);" class="button blue small pull-right">Verify Admission</a>
+           
+            <?php if($isVerifier):?>
+                <a href="javascript:void(0);" class="button blue small pull-right verifyAdmission" data-guid='<?= $model->guid ?>'>Verify Admission</a>
+            <?php endif;?>
             <div class="clearfix"></div>
             <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span></div> 
             <ul class="is__review-section__list">

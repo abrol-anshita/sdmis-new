@@ -17,11 +17,12 @@ class Student extends BaseStudent implements IdentityInterface
     const TYPE_PAID = 'paid';
     const TYPE_UNPAID = 'unpaid';
     
-    const STATUS_VERIFIED = 1;
     const STATUS_PENDING = 0;
-    const STATUS_REJECTED = 2;
+    const STATUS_VERIFIED = 1;
+    const STATUS_DOC_APPROVED = 2;
     const STATUS_DOC_REQUIRED = 3;
-
+    const STATUS_REJECTED = 4;
+    
     /**
      * @inheritdoc
      */

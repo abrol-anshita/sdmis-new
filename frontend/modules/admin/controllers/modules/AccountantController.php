@@ -3,6 +3,7 @@
 namespace frontend\modules\admin\controllers\modules;
 
 use Yii;
+use yii\helpers\ArrayHelper;
 use frontend\modules\admin\controllers\common\StudentController;
 
 /* Description of AccountantController
@@ -21,7 +22,7 @@ class AccountantController extends StudentController
         $this->role = \common\models\Role::ROLE_ACCOUNTANT;
         if ($action->id == 'index') {
             $type = Yii::$app->request->get('type', NULL);
-            if (!empty($type) && !\ArrayHelper::isIn($type, [\common\models\Student::TYPE_PAID, \common\models\Student::TYPE_UNPAID])) {
+            if (!empty($type) && !ArrayHelper::isIn($type, [\common\models\Student::TYPE_PAID, \common\models\Student::TYPE_UNPAID])) {
                 throw new \components\exceptions\AppException('Invalid type');
             }
         }

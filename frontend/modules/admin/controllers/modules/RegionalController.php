@@ -11,22 +11,20 @@ use Yii;
 class RegionalController extends \frontend\modules\admin\controllers\AdminController
 {
 
-    private $regionalCenterCode = 1;
+    private $regionalCenterCode;
 
     public function beforeAction($action)
     {
-//        if (!Yii::$app->user->hasRegionalCenterUser()) {
-//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-//        }
+        if (!Yii::$app->user->hasRegionalCenterUser()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
 
-//        $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-//        if ($userConnection == NULL && empty($userConnection['regional_code'])) {
-//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-//        }
+        $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+        if ($userConnection == NULL && empty($userConnection['regional_code'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
 
-        //$this->regionalCenterCode = $userConnection['regional_code'];
-
-
+        $this->regionalCenterCode = $userConnection['regional_code'];
         return parent::beforeAction($action);
     }
 
