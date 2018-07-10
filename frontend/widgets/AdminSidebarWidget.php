@@ -116,6 +116,16 @@ class AdminSidebarWidget extends Widget
                     ]
                 ]
             ],
+            'regional' => [
+                'icon' => 'fa fa-users',
+                'url' => '/admin/regional/index',
+                'name' => 'Regional Center'
+            ],
+            'examcenter' => [
+                'icon' => 'fa fa-users',
+                'url' => '/admin/exam-center/index',
+                'name' => 'Exam Center'
+            ],
             'user' => [
                 'icon' => 'fa fa-users',
                 'url' => '',

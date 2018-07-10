@@ -21,10 +21,11 @@ class AccountantController extends StudentController
 
         $this->role = \common\models\Role::ROLE_ACCOUNTANT;
         if ($action->id == 'index') {
-            $type = Yii::$app->request->get('type', NULL);
-            if (!empty($type) && !ArrayHelper::isIn($type, [\common\models\Student::TYPE_PAID, \common\models\Student::TYPE_UNPAID])) {
+            $this->type = Yii::$app->request->get('type', NULL);
+            if (!empty($this->type) && !ArrayHelper::isIn($this->type, [\common\models\Student::TYPE_PAID, \common\models\Student::TYPE_UNPAID])) {
                 throw new \components\exceptions\AppException('Invalid type');
             }
+             
         }
         return parent::beforeAction($action);
     }

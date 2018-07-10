@@ -72,6 +72,10 @@ class UserController extends AdminController
                 $this->setSuccessMessage('User has been updated successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
             }
+            else {
+                print "<pre>";
+                print_r($model->errors);die;
+            }
         }
         return $this->render('create', ['model' => $model]);
     }

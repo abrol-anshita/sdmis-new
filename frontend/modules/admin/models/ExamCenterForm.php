@@ -15,11 +15,10 @@ use common\models\caching\ModelCache;
 class ExamCenterForm extends \yii\base\Model
 {
 
-    public $id;
+    public $code;
     public $guid;
     public $name;
     public $regional_code;
-    public $code;
     public $address;
     public $address1;
     public $address2;
@@ -39,10 +38,9 @@ class ExamCenterForm extends \yii\base\Model
     {
         return [
             [['name', 'code', 'address', 'regional_code', 'country_code', 'state_code', 'pincode', 'seats_available'], 'required'],
-            [['id','regional_code', 'country_code', 'state_code', 'district_code', 'pincode', 'seats_available', 'is_active', 'modified_by', 'created_by'], 'integer'],
+            [['regional_code', 'country_code', 'state_code', 'district_code', 'pincode', 'seats_available', 'is_active', 'modified_by', 'created_by'], 'integer'],
             [['name', 'address', 'address1', 'address2'], 'string'],
             [['guid'], 'string', 'max' => 36],
-            [['code'], 'string', 'max' => 20],
          ];
     }
 
@@ -51,8 +49,8 @@ class ExamCenterForm extends \yii\base\Model
 
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-            if ($this->id > 0) {
-                $model = ExamCenter::findByIdAndGuid($this->id, $this->guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+            if ($this->code > 0) {
+                $model = ExamCenter::findByCode($this->code, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
                 if ($model === NULL) {
                     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
                 }

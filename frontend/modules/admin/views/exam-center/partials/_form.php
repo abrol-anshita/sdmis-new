@@ -5,7 +5,7 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
 $stateList = $districtList = [];
-if ($model->id > 0) {
+if ($model->code > 0) {
     $stateList = \common\models\location\State::getStateDropdown(['countryCode' => $model->country_code]);
     $districtList = \common\models\location\District::getDistrictDropdown(['stateCode' => $model->state_code]);
 }
@@ -38,7 +38,7 @@ $form = ActiveForm::begin([
             'autofocus' => false,
             'class' => 'c9n-ippt',
             'placeholder' => 'Code',
-            'disabled' => ($model->code > 0) ? TRUE : FALSE
+            'disabled' => ($model->code > 0) ? 'disabled' : ''
         ]);
         ?>
     </div>

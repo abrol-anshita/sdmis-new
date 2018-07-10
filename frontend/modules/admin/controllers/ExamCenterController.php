@@ -51,10 +51,11 @@ class ExamCenterController extends AdminController
     
     public function actionEdit($guid)
     {
-        $examCenterModel = $this->__validateExamCenterModel(['guid' => $guid]);
+        $examCenterModel = $this->__validateExamCenterModel(['guid' => $guid], TRUE);
         $model = new ExamCenterForm;
-        $model->attributes = $examCenterModel;
+        $model->attributes = $examCenterModel->attributes;
         if (Yii::$app->request->isPost) {
+            $examCenterModel->setAttributes($examCenterModel->attributes);
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Exam Center updated successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['exam-center/index']));
@@ -119,7 +120,8 @@ class ExamCenterController extends AdminController
         return $this->render('dashboard', [
                     'calendarDates' => $calendarExamDates,
                     'dates' => $queryParams,
-                    'code' => $examCenterModel['code']
+                    'code' => $examCenterModel['code'],
+                    'examCenterModel' => $examCenterModel
         ]);
     }
 
@@ -128,7 +130,8 @@ class ExamCenterController extends AdminController
         $model = new \frontend\modules\admin\models\CalenderForm;
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
-                return $this->redirect(\yii\helpers\Url::toRoute(['exam-center/calendar']));
+                $this->setSuccessMessage('Exam Center calendar date created successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['exam-center/index']));
             }
         }
         return $this->render('calendar', ['model' => $model]);
