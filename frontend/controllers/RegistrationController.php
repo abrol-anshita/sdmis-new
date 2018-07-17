@@ -818,6 +818,7 @@ class RegistrationController extends AppController {
             return $this->redirect(['/auth/login']);
         }
 
+        $this->layout = false;
         $queryParams = [];
         $queryParams['resultCount'] = ModelCache::RETURN_ALL;
         $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;

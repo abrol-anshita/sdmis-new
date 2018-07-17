@@ -39,7 +39,7 @@ img.sign {
       <td width="100%"  valign="top" align="left"><table style="width:100%;" cellspacing="0" cellpadding="0">
           <tr>
             <td style="width:20%;" valign="middle" align="left"></td>
-            <td style="width:80%;" valign="middle" align="left"><img align="center" src="<?= Yii::getAlias('@webroot') ?>/static/dist/pdf/images/nios-logo-hall-ticket.png" style="margin-left:10mm;"
+            <td style="width:80%;" valign="middle" align="left"><img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/nios-logo-hall-ticket.png" style="margin-left:10mm;"
               /></td>
           </tr>
         </table></td>
@@ -109,17 +109,17 @@ img.sign {
                   <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $student->courseCode->name; ?></td>
                 </tr>
                 <tr>
-                  <td valign="top" colspan="3"  align="left"><div style="text-align:center; padding-top:4mm;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img align="center" src="<?= Yii::getAlias('@webroot') ?>/static/dist/pdf/images/qr-code-big.png" /></div></td>
+                  <td valign="top" colspan="3"  align="left"><div style="text-align:center; padding-top:4mm;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/qr-code-big.png" /></div></td>
                 </tr>
               </table></td>
             <td style="width:1%; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left"></td>
             <td style="width:18%;  padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; color:#000;" align="center" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
-                  <td align="center" style="text-align:center; border:1mm #e3e3e3 solid;" width="100%"><img src="<?= Yii::getAlias('@webroot') ?>/static/dist/pdf/images/signature-blank.jpg" class="icone" ></td>
+                  <td align="center" style="text-align:center; border:1mm #e3e3e3 solid;" width="100%"><img src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/signature-blank.jpg" class="icone" ></td>
                 </tr>
                 <?php if(empty($student->existing_learner)): ?>
                 <tr>
-                  <td align="center" style="text-align:center; border-left:1mm #e3e3e3 solid; padding-top:1mm; padding-bottom:1mm; border-right:1mm #e3e3e3 solid; border-bottom:1mm #e3e3e3 solid" width="100%"><img src="<?= Yii::getAlias('@webroot') ?>/static/dist/pdf/images/signature-blank.jpg"></td>
+                  <td align="center" style="text-align:center; border-left:1mm #e3e3e3 solid; padding-top:1mm; padding-bottom:1mm; border-right:1mm #e3e3e3 solid; border-bottom:1mm #e3e3e3 solid" width="100%"><img src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/signature-blank.jpg"></td>
                 </tr>
                 <?php endif; ?>
               </table></td>
