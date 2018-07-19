@@ -833,6 +833,15 @@ class RegistrationController extends AppController {
 
         return $this->render('hall-ticket', ['examOnDemandModel' => $examOnDemandModel]);
     }
+
+    public function actionIdCard() {
+        if (empty(Yii::$app->student->identity->guid)) {
+            return $this->redirect(['/auth/login']);
+        }
+
+        $this->layout = false;
+        return $this->render('id-card');
+    }
     
     public function actionGetPincode()
     {
