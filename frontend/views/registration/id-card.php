@@ -162,14 +162,14 @@ size:landscape;
                         <td align="left" valign="top"><div style="width:79px;">
                             <table width="100%" cellspacing="0" cellpadding="0">
                               <tr>
-                                <td align="center" style="padding-top:3px; text-align:center;"><img src="" class="icone"></td>
+                                <td align="center" style="padding-top:3px; text-align:center;"><img src="<?= $document['photo'] ?>" class="icone"></td>
                               </tr>
                               <tr>
                               <td>
                               <table width="79" cellspacing="0" cellpadding="0">
                               <tr>
                               <td width="10"></td>
-                              <td width="59" align="center" style="border:0.264583333mm #ccc dashed; text-align:center; padding:0.2mm;"><img src="" class="sign"></td>
+                              <td width="59" align="center" style="border:0.264583333mm #ccc dashed; text-align:center; padding:0.2mm;"><img src="<?= $document['signature'] ?>" class="sign"></td>
                               <td width="10"></td>
                               </tr>
                               </table>
@@ -181,7 +181,7 @@ size:landscape;
                               </tr>
                               
                               <tr>
-                                <td align="center" style="font-size:8pt;  padding-bottom:2px; font-weight:bold; color:#000;"> Joint Dir (SSS) </td>
+                                <td align="center" style="font-size:8pt;  padding-bottom:2px; font-weight:bold; color:#000;">-sd-</td>
                               </tr>
                               
                             </table>

@@ -831,7 +831,10 @@ class RegistrationController extends AppController {
 
         $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId(Yii::$app->student->identity->id, $queryParams);
 
-        return $this->render('hall-ticket', ['examOnDemandModel' => $examOnDemandModel]);
+        $option['type'] = \common\models\StudentDocument::PHOTO;
+        $photo = $this->_studentDocument($option);
+
+        return $this->render('hall-ticket', ['examOnDemandModel' => $examOnDemandModel, 'photo' => $photo]);
     }
 
     public function actionIdCard() {
@@ -839,8 +842,37 @@ class RegistrationController extends AppController {
             return $this->redirect(['/auth/login']);
         }
 
+        $document = [];
+        $option['type'] = \common\models\StudentDocument::PHOTO;
+        $document['photo'] = $this->_studentDocument($option);
+
+        $option['type'] = \common\models\StudentDocument::SIGNATURE;
+        $document['signature'] = $this->_studentDocument($option);
+
         $this->layout = false;
-        return $this->render('id-card');
+        return $this->render('id-card',[
+                'document' => $document
+            ]);
+    }
+
+    private function _studentDocument($option) {
+        $queryParams['resultCount'] = ModelCache::RETURN_ONE;
+        $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+        $queryParams['type'] = $option['type'];
+
+        $studentDocumentModel = \common\models\StudentDocument::findByStudentId(Yii::$app->student->identity->id, $queryParams);
+
+        if ($studentDocumentModel !== null) {
+            return $studentDocumentModel->media->cdn_path;
+        }
+        else {
+            if($queryParams['type'] == \common\models\StudentDocument::PHOTO) {
+                return Yii::$app->params['staticHttpPath']."/dist/pdf/images/student-img-blank.jpg";
+            }
+            if($queryParams['type'] == \common\models\StudentDocument::SIGNATURE) {
+                return Yii::$app->params['staticHttpPath']."/dist/pdf/images/signature-blank.jpg";
+            }
+        }
     }
     
     public function actionGetPincode()

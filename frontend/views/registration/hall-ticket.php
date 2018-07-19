@@ -60,7 +60,7 @@ size:landscape;
                 <tr>
                   <td valign="top" style="width:21%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:11pt; font-weight:bold;">Exam Center</td>
                   <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:11pt; font-weight:bold;"> :</td>
-                  <td valign="top"  style="width:75%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:11pt; line-height:140%;"> <?= "examCenter"; ?></td>
+                  <td valign="top"  style="width:75%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:11pt; line-height:140%;"></td>
                 </tr>
               </table></td>
             <td style="width:1%; background:#fff;" valign="top" align="left"></td>
@@ -124,7 +124,7 @@ size:landscape;
             <td style="width:1%; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left"></td>
             <td style="width:18%;  padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; color:#000;" align="center" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
-                  <td align="center" style="text-align:center; border:1mm #e3e3e3 solid;" width="100%"><img src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/signature-blank.jpg" class="icone" ></td>
+                  <td align="center" style="text-align:center; border:1mm #e3e3e3 solid;" width="100%"><img src="<?= $photo?>" class="icone" ></td>
                 </tr>
                 <?php if(empty(Yii::$app->student->identity->existing_learner)): ?>
                 <tr>
@@ -138,18 +138,33 @@ size:landscape;
     <tr>
       <td style="padding-top:5mm; padding-bottom:4mm"><table  cellspacing="0" style="width:100%;  border: solid 0.264583333mm #000000;">
           <tr>
-            <td align="center"  style="width:20%; font-size:11pt; font-weight:bold; padding:2mm; text-align:center;">Subject Code</td>
-            <td align="center" style="width:60%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Name</td>
-            <td align="center" style="width:20%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold; text-align:center;">Exam Dates</td>
+
+            <td align="center"  style="width:30%; font-size:11pt; font-weight:bold; padding:2mm; text-align:center;">Exam Center</td>
+            <td align="center" style="width:20%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Code</td>
+            <td align="center" style="width:20%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Name</td>
+            <td align="center" style="width:30%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold; text-align:center;">Exam Dates</td>
           </tr>
           <?php 
+            $rebook = [];
             foreach ($examOnDemandModel as $key => $model):
+
               $date = (!empty($model->confirm_date)) ? date('d-F-Y', strtotime($model->confirm_date)) : 'Not-Confirmed';
+
+            $rebookText = (in_array($model->subject_code, $rebook)) ? ' (Re-appear)' : '';
+
+            if((!empty($model->confirm_date))) {
+              $rebook[$model->subject_code] = $model->subject_code;
+              $date = date('d-F-Y', strtotime($model->confirm_date));
+            }
+            else {
+              $date =  'Not-Confirmed';
+            }
           ?>
           <tr>
-            <td align="center" style="  font-size:11pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $model->subject_code; ?></td>
+            <td align="center" style="  font-size:11pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $model->examCenterCode->name; ?></td>
+            <td align="left" style="border-top: solid 0.264583333mm #000000; font-size:11pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $model->subject_code; ?></td>
             <td align="left" style="border-top: solid 0.264583333mm #000000; font-size:11pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $model->subjectCode->name; ?></td>
-            <td align="center" style="border-top: solid 0.264583333mm #000000; font-size:11pt;  text-align:center; padding:2mm; border-left: solid 0.264583333mm #000000; "><?= $date; ?></td>
+            <td align="center" style="border-top: solid 0.264583333mm #000000; font-size:11pt;  text-align:center; padding:2mm; border-left: solid 0.264583333mm #000000; "><?= $date.$rebookText; ?></td>
           </tr>
           <?php endforeach; ?>
         </table></td>
