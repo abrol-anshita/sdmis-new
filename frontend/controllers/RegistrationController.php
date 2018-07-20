@@ -12,21 +12,52 @@ use yii\web\UploadedFile;
  *
  * @author Pawan Kumar
  */
-class RegistrationController extends AppController {
-
-    public function actions() {
-        return [
-            'error' => [
-                'class' => 'yii\web\ErrorAction',
+class RegistrationController extends AppController 
+{
+    private $studentId = 0;
+    private $_studentModel = NULL;
+    
+    public function behaviors()
+    {
+        $controllerBehaviors = [
+            'ajax' => [
+                'class' => \components\filters\AjaxFilter::className(),
+                'only' => ['get-district', 'send-otp', 'validate-otp', 're-send-otp', 'get-board-detail', 'get-state', 'get-pincode', 'get-exam-center', 'submit-study-center', 'remove-study-center', 'check-study-center-status', 'check-student-data']
+            ],
+            'access' => [
+                'class' => \components\behaviors\AccessControl::className(),
+                'only' => ['home', 'basic-detail', 'study-center', 'document-upload', 'review'],
+                'rules' => [
+                    [
+                        'actions' => ['home', 'basic-detail'],
+                        'allow' => true,
+                        'roles' => ['?'],
+                    ],
+                    [
+                        'actions' => ['basic-detail', 'study-center', 'document-upload', 'review'],
+                        'allow' => true,
+                        'roles' => ['@'],
+                    ],
+                ],
             ],
         ];
-    }
 
-    public function actionError() {
-        $exception = Yii::$app->errorHandler->exception;
-        if ($exception !== null) {
-            return $this->render('error', ['exception' => $exception]);
+        return \yii\helpers\ArrayHelper::merge($controllerBehaviors, parent::behaviors());
+    }
+    
+    public function beforeAction($action)
+    {
+        $parentAction = parent::beforeAction($action);
+        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 1 && $action->id !== 'review') {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 401);
         }
+
+        if (!Yii::$app->student->isGuest) {
+            $this->studentId = Yii::$app->student->identity->id;
+            $this->_studentModel = Yii::$app->student->identity;
+        }
+
+        return $parentAction;
     }
 
     public function actionHome() {
@@ -44,7 +75,7 @@ class RegistrationController extends AppController {
     }
 
     public function actionIndex() {
-        if (!empty(Yii::$app->student->identity->guid)) {
+        if (!empty($this->_studentModel->guid)) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action', 403);
         }
         if (empty(Yii::$app->session->get('stream_code'))) {
@@ -88,7 +119,7 @@ class RegistrationController extends AppController {
             return $this->redirect(['index']);
         }
         $model = new \frontend\models\RegistrationForm;
-        if (!empty(Yii::$app->student->identity->guid)) {
+        if (!empty($this->_studentModel->guid)) {
             $model->loadBasicDetails();
             $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP_UPDATE;
         } else {
@@ -130,13 +161,13 @@ class RegistrationController extends AppController {
     }
 
     public function actionOptionalDetail() {
-        if (empty(Yii::$app->student->identity->guid)) {
+        if (empty($this->_studentModel->guid)) {
             return $this->redirect(['/auth/login']);
         }
-        if (Yii::$app->student->identity->form_step < 1) {
+        if ($this->_studentModel->form_step < 1) {
             return $this->redirect(['basic-detail']);
         }
-        $StudentGuid = Yii::$app->student->identity->guid;
+        $StudentGuid = $this->_studentModel->guid;
         if (empty($StudentGuid)) {
             return $this->redirect(['/auth/login']);
         }
@@ -158,13 +189,13 @@ class RegistrationController extends AppController {
     }
 
     public function actionSubject() {
-        if (empty(Yii::$app->student->identity->guid)) {
+        if (empty($this->_studentModel->guid)) {
             return $this->redirect(['/auth/login']);
         }
-        if (Yii::$app->student->identity->form_step < 2) {
+        if ($this->_studentModel->form_step < 2) {
             return $this->redirect(['optional-detail']);
         }
-        $StudentGuid = Yii::$app->student->identity->guid;
+        $StudentGuid = $this->_studentModel->guid;
         if (empty($StudentGuid)) {
             return $this->redirect(['optional-detail']);
         }
@@ -186,7 +217,7 @@ class RegistrationController extends AppController {
     }
 
     public function actionResolve() {
-        if (Yii::$app->student->identity->stream_code >= 3) {
+        if ($this->_studentModel->stream_code >= 3) {
             return $this->redirect(['exam-center']);
         } else {
             return $this->redirect(['study-center']);
@@ -194,16 +225,16 @@ class RegistrationController extends AppController {
     }
 
     public function actionExamCenter() {
-        if (empty(Yii::$app->student->identity->guid)) {
+        if (empty($this->_studentModel->guid)) {
             return $this->redirect(['/auth/login']);
         }
-        if (Yii::$app->student->identity->stream_code < 3) {
+        if ($this->_studentModel->stream_code < 3) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
-        if (Yii::$app->student->identity->form_step < 3) {
+        if ($this->_studentModel->form_step < 3) {
             return $this->redirect(['subject']);
         }
-        $StudentGuid = Yii::$app->student->identity->guid;
+        $StudentGuid = $this->_studentModel->guid;
 
         $model = new \frontend\models\RegistrationForm;
         $model->loadExamCenter();
@@ -220,14 +251,14 @@ class RegistrationController extends AppController {
     }
 
     public function actionStudyCenter() {
-        if (empty(Yii::$app->student->identity->guid)) {
+        if (empty($this->_studentModel->guid)) {
             return $this->redirect(['/auth/login']);
         }
 
-        if (Yii::$app->student->identity->stream_code > 2) {
+        if ($this->_studentModel->stream_code > 2) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
-        if (Yii::$app->student->identity->form_step < 3) {
+        if ($this->_studentModel->form_step < 3) {
             return $this->redirect(['subject']);
         }
 
@@ -246,23 +277,23 @@ class RegistrationController extends AppController {
     }
 
     public function actionReview() {
-        if (empty(Yii::$app->student->identity->guid)) {
+        if (empty($this->_studentModel->guid)) {
             return $this->redirect(['/auth/login']);
         }
 
-        if (Yii::$app->student->identity->form_step < 4) {
+        if ($this->_studentModel->form_step < 4) {
             return $this->redirect(['resolve']);
         }
-        $subjects = \common\models\StudentSubject::getStudentSubject(Yii::$app->student->identity->id);
-        $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters(Yii::$app->student->identity->id);
-        $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters(Yii::$app->student->identity->id);
-        $studentDocuments = \common\models\StudentDocument::getDocuments(Yii::$app->student->identity->id);
-        if(Yii::$app->student->identity->pay_status != 1){
+        $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
+        $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($this->studentId);
+        $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
+        $studentDocuments = \common\models\StudentDocument::getDocuments($this->studentId);
+        if($this->_studentModel->pay_status != 1){
             $fees = \common\models\StudentFees::calculateStudentFees();
         }
         $studentFees = \common\models\StudentFees::getStudentFees();
-        Yii::$app->session->remove(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_ADMISSION);
-        Yii::$app->session->remove(Yii::$app->student->identity->id . '-' . 'studentFeeId');
+        Yii::$app->session->remove($this->studentId . '-' . \common\models\StudentFee::MODULE_ADMISSION);
+        Yii::$app->session->remove($this->studentId . '-' . 'studentFeeId');
         Yii::$app->session->remove('paymentMethod');
         
         if (Yii::$app->request->isPost) {
@@ -270,8 +301,8 @@ class RegistrationController extends AppController {
             if (empty($postParams['paymentMethod'])) {
                 throw new \components\exceptions\AppException('Please select a payment method !!');
             }
-            Yii::$app->session->set(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_ADMISSION, $studentFees['totalFees']);
-            Yii::$app->session->set(Yii::$app->student->identity->id . '-' . 'studentFeeId', $studentFees['id']);
+            Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_ADMISSION, $studentFees['totalFees']);
+            Yii::$app->session->set($this->studentId . '-' . 'studentFeeId', $studentFees['id']);
             Yii::$app->session->set('paymentMethod', $postParams['paymentMethod']);
             if ($postParams['paymentMethod'] == \common\models\StudentFees::ICICI) {
                 return $this->redirect(['payment/icici-payment']);
@@ -342,15 +373,25 @@ class RegistrationController extends AppController {
         if (array_key_exists('email', $params) && !empty($params['email'])) {
             $emailOtp = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::EMAIL_OTP);
             //send email
+            $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
+                        'service' => \common\models\MessageTemplate::SERVICE_OTP
+            ]);
+            $templateParams = [
+                'name' => $params['name'],
+                'otp' => $emailOtp[1],
+                'staticPath' => Yii::$app->params['staticHttpPath'],
+                'siteUrl' => \yii\helpers\Url::base(TRUE),
+                'content' => $templateModel['template']
+            ];
             $emailParams = [
                 'fromName' => 'NIOS TEAM',
                 'fromEmail' => 'admin@nios.ac.in',
                 'toName' => $params['name'],
                 'toEmail' => $params['email'],
-                'template' => Yii::$app->template->OtpSmsMessage($emailOtp[1]),
+                'template' => !empty($templateModel['template']) ? Yii::$app->template->GenerateTemplate($templateParams) : Yii::$app->template->OtpSmsMessage($emailOtp[1]),
                 'subject' => 'OTP for verification'
             ];
-            $result = Yii::$app->sendgrid->sendEmail($emailParams);
+            Yii::$app->sendgrid->sendEmail($emailParams);
         }
         if (array_key_exists('mobile', $params) && !empty($params['mobile'])) {
             $mobileOtp = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP);
@@ -360,11 +401,6 @@ class RegistrationController extends AppController {
             $smsModel->type = \components\Sms::API_SMSBUSINESS;
             $smsModel->send($params['mobile'], $message);
         }
-
-
-
-        //Send email
-        //Send SMS
 
         return [
             'status' => 1,
@@ -574,8 +610,8 @@ class RegistrationController extends AppController {
 
     public function actionGetMainSubject() {
         $appliedSubjects = [];
-        $subjects = \common\models\StudentSubject::getStudentSubject(Yii::$app->student->identity->id);
-        $appliedSubjects = \yii\helpers\ArrayHelper::getColumn(\common\models\ExamOnDemand::findByStudentId(Yii::$app->student->identity->id, [
+        $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
+        $appliedSubjects = \yii\helpers\ArrayHelper::getColumn(\common\models\ExamOnDemand::findByStudentId($this->studentId, [
                             'resultCount' => 'all'
                         ]), 'subject_code');
         $list = [];
@@ -606,7 +642,7 @@ class RegistrationController extends AppController {
         $model = new \common\models\ExamOnDemand;
         $model->exam_center_code = $postData['centerId'];
         $model->subject_code = $postData['subjectCode'];
-        $model->student_id = Yii::$app->student->identity->id;
+        $model->student_id = $this->studentId;
         $model->proposed_date = date('Y-m-d', strtotime($postData['date']));
         if ($model->save()) {
             return [
@@ -631,7 +667,7 @@ class RegistrationController extends AppController {
                     'examCenterCode' => $postData['centerId'],
                     'subjectCode' => $postData['subjectCode'],
                     'proposeDate' => $postData['date'],
-                    'studentId' => \Yii::$app->student->identity->id,
+                    'studentId' => $this->studentId,
                     'resultFormat' => 'object'
         ]);
         if (!empty($model) && $model->delete()) {
@@ -649,12 +685,12 @@ class RegistrationController extends AppController {
     public function actionCheckExamCenterStatus() {
         if (Yii::$app->request->isAjax) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            $subjects = \common\models\StudentSubject::findByStudentId(Yii::$app->student->identity->id, [
+            $subjects = \common\models\StudentSubject::findByStudentId($this->studentId, [
                         'resultCount' => 'all'
             ]);
             $subjects = \yii\helpers\ArrayHelper::getColumn($subjects, 'subject_code');
 
-            $examSubjects = \common\models\ExamOnDemand::findByStudentId(Yii::$app->student->identity->id, [
+            $examSubjects = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
                         'resultCount' => 'all'
             ]);
             $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
@@ -707,14 +743,14 @@ class RegistrationController extends AppController {
             if (empty($postData) && empty($postData['code']) && empty($postData['pref'])) {
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
             }
-            $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId(Yii::$app->student->identity->id, [
+            $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId($this->studentId, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
                         'studyCenterCode' => $postData['code']
             ]);
             $studyCenterSeat = \common\models\StudyCenterSeat::find()->where([
                         'study_center_code' => $postData['code'],
-                        'stream_code' => Yii::$app->student->identity->stream_code,
-                        'block_code' => Yii::$app->student->identity->block_code
+                        'stream_code' => $this->_studentModel->stream_code,
+                        'block_code' => $this->_studentModel->block_code
                     ])->one();
             if (empty($studyCenterSeat)) {
                 return [
@@ -728,7 +764,7 @@ class RegistrationController extends AppController {
                 $newPreference = 0;
             } else {
                 $studentStudyCenter = new \common\models\StudentStudyCenter;
-                $studentStudyCenter->student_id = Yii::$app->student->identity->id;
+                $studentStudyCenter->student_id = $this->studentId;
                 $studentStudyCenter->study_center_code = $postData['code'];
                 $studentStudyCenter->perference = $postData['pref'];
                 $newPreference = 1;
@@ -757,7 +793,7 @@ class RegistrationController extends AppController {
             if (empty($postData) && empty($postData['code']) && empty($postData['pref'])) {
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
             }
-            $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId(Yii::$app->student->identity->id, [
+            $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId($this->studentId, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
                         'studyCenterCode' => $postData['code']
             ]);
@@ -765,8 +801,8 @@ class RegistrationController extends AppController {
                 if ($studentStudyCenter->delete()) {
                     $studyCenterSeat = \common\models\StudyCenterSeat::find()->where([
                                 'study_center_code' => $postData['code'],
-                                'stream_code' => Yii::$app->student->identity->stream_code,
-                                'block_code' => Yii::$app->student->identity->block_code
+                                'stream_code' => $this->_studentModel->stream_code,
+                                'block_code' => $this->_studentModel->block_code
                             ])->one();
                     if (!empty($studyCenterSeat)) {
                         $studyCenterSeat->seats_consumed -= 1;
@@ -788,7 +824,7 @@ class RegistrationController extends AppController {
     public function actionCheckStudyCenterStatus() {
         if (Yii::$app->request->isAjax) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId(Yii::$app->student->identity->id, [
+            $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId($this->studentId, [
                         'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
             ]);
 
@@ -814,7 +850,7 @@ class RegistrationController extends AppController {
     }
 
     public function actionHallTicket() {
-        if (empty(Yii::$app->student->identity->guid)) {
+        if (empty($this->_studentModel->guid)) {
             return $this->redirect(['/auth/login']);
         }
 
@@ -829,7 +865,7 @@ class RegistrationController extends AppController {
         //$queryParams['is_approved'] = 1;
         //'AND' => array('not' => array('Registration.enrollment_no' => ''))
 
-        $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId(Yii::$app->student->identity->id, $queryParams);
+        $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($this->studentId, $queryParams);
 
         $option['type'] = \common\models\StudentDocument::PHOTO;
         $photo = $this->_studentDocument($option);
@@ -838,7 +874,7 @@ class RegistrationController extends AppController {
     }
 
     public function actionIdCard() {
-        if (empty(Yii::$app->student->identity->guid)) {
+        if (empty($this->_studentModel->guid)) {
             return $this->redirect(['/auth/login']);
         }
 
@@ -860,7 +896,7 @@ class RegistrationController extends AppController {
         $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $queryParams['type'] = $option['type'];
 
-        $studentDocumentModel = \common\models\StudentDocument::findByStudentId(Yii::$app->student->identity->id, $queryParams);
+        $studentDocumentModel = \common\models\StudentDocument::findByStudentId($this->studentId, $queryParams);
 
         if ($studentDocumentModel !== null) {
             return $studentDocumentModel->media->cdn_path;

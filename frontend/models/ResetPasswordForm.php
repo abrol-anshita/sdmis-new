@@ -3,7 +3,7 @@ namespace frontend\models;
 
 use yii\base\Model;
 use yii\base\InvalidParamException;
-use common\models\User;
+use common\models\Student;
 
 /**
  * Password reset form
@@ -11,11 +11,12 @@ use common\models\User;
 class ResetPasswordForm extends Model
 {
     public $password;
+    public $confirm_password;
 
     /**
-     * @var \common\models\User
+     * @var \common\models\Student
      */
-    private $_user;
+    private $_student;
 
 
     /**
@@ -30,8 +31,8 @@ class ResetPasswordForm extends Model
         if (empty($token) || !is_string($token)) {
             throw new InvalidParamException('Password reset token cannot be blank.');
         }
-        $this->_user = User::findByPasswordResetToken($token);
-        if (!$this->_user) {
+        $this->_student = Student::findByPasswordResetToken($token);
+        if (!$this->_student) {
             throw new InvalidParamException('Wrong password reset token.');
         }
         parent::__construct($config);
@@ -43,8 +44,9 @@ class ResetPasswordForm extends Model
     public function rules()
     {
         return [
-            ['password', 'required'],
+            [['password', 'confirm_password'], 'required'],
             ['password', 'string', 'min' => 6],
+            ['confirm_password', 'compare', 'compareAttribute' => 'password'],
         ];
     }
 
@@ -55,10 +57,10 @@ class ResetPasswordForm extends Model
      */
     public function resetPassword()
     {
-        $user = $this->_user;
-        $user->setPassword($this->password);
-        $user->removePasswordResetToken();
+        $student = $this->_student;
+        $student->setPassword($this->password);
+        $student->removePasswordResetToken();
 
-        return $user->save(false);
+        return $student->save(false);
     }
 }

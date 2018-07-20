@@ -12,7 +12,7 @@
                             <div class="form-group">
                                 <label class="is__form__label is__form__label__with-info is__form__label__with-info--widthAuto">
                                     <span class="is__form__label--title">Email OTP</span>
-                                    <span id="resendEmail" data-type="1" class="resend__otp is__form__label--additonal-txt cursor--pointer">Resend Email OTP</span>
+                                    <span id="resendEmail" data-type="1" class="resend__otp is__form__label--additonal-txt cursor--pointer d-none">Resend Email OTP</span>
                                 </label>
                                 <input id="emailOtp" type="text" class="form-control is__form__field" placeholder="Enter email OTP" aria-required="true">
                                 <p id="emailMessage" class="help-block"></p>
@@ -22,10 +22,15 @@
                             <div class="form-group">
                                 <label class="is__form__label is__form__label__with-info is__form__label__with-info--widthAuto">
                                     <span class="is__form__label--title">Mobile OTP</span>
-                                    <span id="resendMobile" data-type="2" class="resend__otp is__form__label--additonal-txt cursor--pointer">Resend Mobile OTP</span>
+                                    <span id="resendMobile" data-type="2" class="resend__otp is__form__label--additonal-txt cursor--pointer d-none">Resend Mobile OTP</span>
                                 </label>
                                 <input id="mobileOtp" type="text" class="form-control is__form__field" placeholder="Enter mobile OTP" aria-required="true">
                                 <p id="mobileMessage" class="help-block"></p>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="otp-highlight">
+                                You Email / Mobile OTP will be valid for 10 minutes.
                             </div>
                         </div>
                     </div>

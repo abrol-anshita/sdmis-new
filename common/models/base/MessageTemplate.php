@@ -39,7 +39,7 @@ class MessageTemplate extends \yii\db\ActiveRecord
     {
         return [
             [['title'], 'required'],
-            [['type', 'template'], 'string'],
+            [['type', 'template', 'service'], 'string'],
             [['is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['guid'], 'string', 'max' => 36],
             [['title'], 'string', 'max' => 100],

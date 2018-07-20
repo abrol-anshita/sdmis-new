@@ -143,6 +143,23 @@ class Student extends BaseStudent implements IdentityInterface
         return Yii::$app->security->validatePassword($password, $this->password_hash);
     }
     
+    /**
+     * Finds out if password reset token is valid
+     *
+     * @param string $token password reset token
+     * @return bool
+     */
+    public static function isPasswordResetTokenValid($token)
+    {
+        if (empty($token)) {
+            return false;
+        }
+
+        $timestamp = (int) substr($token, strrpos($token, '_') + 1);
+        $expire = Yii::$app->params['user.passwordResetTokenExpire'];
+        return $timestamp + $expire >= time();
+    }
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();

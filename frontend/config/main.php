@@ -26,7 +26,7 @@ return [
             ],
         ],
         'errorHandler' => [
-            'errorAction' => 'registration/error',
+            'errorAction' => 'app/error',
         ],
         'defaultRoute' => 'registration/home',
         'urlManager' => [

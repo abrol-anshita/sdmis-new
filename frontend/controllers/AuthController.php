@@ -22,15 +22,15 @@ class AuthController extends AppController
         return \yii\helpers\ArrayHelper::merge(parent::behaviors(), [
                     'access' => [
                         'class' => \components\behaviors\AccessControl::className(),
-                        'only' => ['logout', 'signup'],
+                        'only' => ['login', 'logout', 'change-password'],
                         'rules' => [
                             [
-                                'actions' => ['signup'],
+                                'actions' => ['login'],
                                 'allow' => true,
                                 'roles' => ['?'],
                             ],
                             [
-                                'actions' => ['logout'],
+                                'actions' => ['logout', 'change-password'],
                                 'allow' => true,
                                 'roles' => ['@'],
                             ],
@@ -106,11 +106,10 @@ class AuthController extends AppController
      */
     public function actionRequestPasswordReset()
     {
-        $model = new PasswordResetRequestForm();
+        $model = new \frontend\models\PasswordResetRequestForm();
         if ($model->load(Yii::$app->request->post()) && $model->validate()) {
             if ($model->sendEmail()) {
                 Yii::$app->session->setFlash('success', 'Check your email for further instructions.');
-
                 return $this->goHome();
             }
             else {
@@ -133,7 +132,7 @@ class AuthController extends AppController
     public function actionResetPassword($token)
     {
         try {
-            $model = new ResetPasswordForm($token);
+            $model = new \frontend\models\ResetPasswordForm($token);
         }
         catch (InvalidParamException $e) {
             throw new BadRequestHttpException($e->getMessage());
@@ -147,6 +146,24 @@ class AuthController extends AppController
 
         return $this->render('resetPassword', [
                     'model' => $model,
+        ]);
+    }
+    
+    public function actionChangePassword()
+    {
+        $model = new \frontend\models\ChangePasswordForm();
+        if(Yii::$app->request->isPost){
+            $model->load(Yii::$app->request->post());
+            if($model->validate()){
+                $result = $model->resetPassword();
+                if($result){
+                    Yii::$app->session->setFlash('success', 'Password has been changed successfully');
+                    return $this->redirect(['/home/dashboard']);
+                }
+            }
+        }
+        return $this->render('_change-password', [
+            'model' => $model,
         ]);
     }
 

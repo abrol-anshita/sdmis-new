@@ -34,6 +34,8 @@ use yii\helpers\Url;
                                 <div class="title"><?= Yii::$app->student->identity->name; ?></div>
                             </div>
                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                <?= Html::a('<span class="fa fa-home"></span> Dashboard', ['/home/dashboard']) ?>
+                                <?= Html::a('<span class="fa fa-key"></span> Change Password', ['/auth/change-password']) ?>
                                 <?= Html::a('<span class="fa fa-sign-out"></span> Logout', ['/auth/logout'], ['data-method' => 'POST', 'data-params' => []]) ?>
                             </div>
                             <?php } ?>

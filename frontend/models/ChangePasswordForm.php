@@ -1,0 +1,77 @@
+<?php
+namespace frontend\models;
+
+use Yii;
+use yii\base\Model;
+use common\models\Student;
+
+/**
+ * Password reset form
+ */
+class ChangePasswordForm extends Model
+{
+    public $current_password;
+    public $new_password;
+    public $confirm_new_password;
+
+    /**
+     * @var \common\models\User
+     */
+    private $_student;
+
+
+    /**
+     * {@inheritdoc}
+     */
+    public function rules()
+    {
+        return [
+            [['current_password', 'new_password', 'confirm_new_password'], 'required'],
+            ['confirm_new_password', 'compare', 'compareAttribute' => 'new_password'],
+            ['current_password', 'validatePassword'],
+            ['new_password', 'string', 'min' => 6],
+        ];
+    }
+
+    /**
+     * Validates the password.
+     * This method serves as the inline validation for password.
+     *
+     * @param string $attribute the attribute currently being validated
+     * @param array $params the additional name-value pairs given in the rule
+     */
+    public function validatePassword($attribute, $params)
+    {
+        if (!$this->hasErrors()) {
+            $student = $this->getStudent();
+            if (!$student || !$student->validatePassword($this->current_password)) {
+                $this->addError($attribute, 'Incorrect Current Password.');
+            }
+        }
+    }
+    
+    /**
+     * Resets password.
+     *
+     * @return bool if password was reset.
+     */
+    public function resetPassword()
+    {
+        $student = $this->getStudent();
+        $student->setPassword($this->new_password);
+        return $student->save(false);
+    }
+    
+    /**
+     * Finds student by [[username number]]
+     *
+     * @return student|null
+     */
+    protected function getStudent()
+    {
+        if ($this->_student === null) {
+            $this->_student = Student::findIdentity(Yii::$app->student->identity->id);
+        }
+        return $this->_student;
+    }
+}

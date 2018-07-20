@@ -458,6 +458,12 @@ RegistrationController.CreateUpdate = (function ($) {
                         $('#ShowModal').data('email', data.emailOtpId);
                         $('#ShowModal').data('mobile', data.mobileOtpId);
                         $("#otpModal").modal();
+                        setTimeout(function() {
+                            $("#resendEmail").removeClass('d-none');
+                        }, 300000);
+                        setTimeout(function() {
+                            $("#resendMobile").removeClass('d-none');
+                        }, 300000);
                     }
 
                     if (data.status == 0) {

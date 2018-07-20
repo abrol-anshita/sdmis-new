@@ -29,10 +29,10 @@ class SendGridComponent extends \yii\base\Component {
             $email->setSubject($params['subject']);
             if (is_array($params['toEmail']) && count($params['toEmail']) > 0) {
                 $email->addTos($params['toEmail']);
-                $email->addContent("text/plain", $params['template']);
+                $email->addContent("text/html", $params['template']);
             } else {
                 $email->addTo($params['toEmail'], $params['toName']);
-                $email->addContent("text/plain", $params['template']);
+                $email->addContent("text/html", $params['template']);
             }
             $response = $sendgrid->send($email);
             return TRUE;

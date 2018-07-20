@@ -9,7 +9,7 @@ use yii\bootstrap\ActiveForm;
 $this->title = 'Login';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
-<?php $form = ActiveForm::begin(['id' => 'login-form', 'options'=>['class'=> 'login__main']]); ?>
+<?php $form = ActiveForm::begin(['id' => 'login-form', 'options'=>['class'=> 'login__main', 'autocomplete' => 'off']]); ?>
 <div class="login__content is__form">
     <form class="login__content-form">
         <h3 class="login__content-form-title">Login to your account</h3>
@@ -34,6 +34,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     <span for="RememberMe">Remember Me</span>
                 </label>
             </div>
+            <?= \yii\bootstrap\Html::a('Reset Password', ['/auth/request-password-reset']); ?>
         </div>
         <?= Html::submitButton('Login', ['class' => 'button blue button--small button--block button--radius', 'name' => 'login-button']) ?>
     </form>

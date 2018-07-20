@@ -11,6 +11,15 @@ class MessageTemplate extends BaseMessageTemplate
     const TEMPLATE_EMAIL = 'EMAIL';
     const TEMPLATE_SMS = 'SMS';
     const TEMPLATE_DOC_REASON = 'DOC';
+    const SERVICE_OTP = 'otp';
+    const SERVICE_LOGIN_DETAIL = 'login_detail';
+    const SERVICE_RESET_PASSWORD = 'reset_password';
+    const SERVICE_PAYMENT_SUCCESS = 'payment_success';
+    const SERVICE_ENROLLMENT_GENERATION = 'enrollment_generation';
+    const SERVICE_BOOK_SENT = 'book_sent';
+    const SERVICE_REGISTRATION_REJECT = 'registration_reject';
+    const SERVICE_DOCUMENT_REQUIRED = 'document_required';
+    const SERVICE_SHORT_FEE = 'short_fee';
 
     /**
      * @inheritdoc
@@ -51,6 +60,9 @@ class MessageTemplate extends BaseMessageTemplate
         
         if (isset($params['type'])) {
             $modelAQ->andWhere($tableName . '.type =:type', [':type' => $params['type']]);
+        }
+        if (isset($params['service'])) {
+            $modelAQ->andWhere($tableName . '.service =:service', [':service' => $params['service']]);
         }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);

@@ -16,17 +16,10 @@ class TemplateComponent extends \yii\base\Component
 
     public function buildTemplate($params = [])
     {
-        //replace template var with value
-        $token = [
-            'username' => 'abc',
-            'firstname' => 'abc',
-            'password' => 'abc',
-        ];
         $pattern = '{{%s}}';
-        foreach ($token as $key => $val) {
+        foreach ($params as $key => $val) {
             $varMap[sprintf($pattern, $key)] = $val;
         }
-
         $this->templateContent = strtr($params['content'], $varMap);
     }
     
@@ -49,6 +42,14 @@ class TemplateComponent extends \yii\base\Component
                 . 'Username: '.$username.'  '
                 . 'Password: '.$password.'  ';
         
+        return $this->templateContent;
+    }
+    public function GenerateTemplate($params = [])
+    {
+        if(empty($params)){
+            return '';
+        }
+        self::buildTemplate($params);
         return $this->templateContent;
     }
 

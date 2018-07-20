@@ -17,9 +17,9 @@ return [
     
     'paginationLimit' => 50,
     
-    'amazons3.key' => 'AKIAJZL7HJBJ7AD24HYDDQ',
-    'amazons3.secret' => 'qG8MUZt9g3qbjNM0w0DDF5Jbc1gTQXeuryCHIqD5a2',
-    'amazons3.bucket' => 'redox-uat',
+    'amazons3.key' => 'AKIAIXM4YCPKQI23TCWA',//'AKIAJZL7HJBJ7AD24HYDDQ',
+    'amazons3.secret' => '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',//'qG8MUZt9g3qbjNM0w0DDF5Jbc1gTQXeuryCHIqD5a2',
+    'amazons3.bucket' => 'nios-vocational', //'redox-uat',
     'amazons3.region' => 'ap-south-1',
     
     'paper.downloading.time' => '08:00 PM',
@@ -83,4 +83,5 @@ return [
     'sendGrid.apiKeyNIOS' => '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',
    
     'otp.enabled.api' => 'sendGrid.apiKey1',
+    'user.passwordResetTokenExpire' => 3600,
 ];

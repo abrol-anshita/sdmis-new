@@ -21,7 +21,7 @@ class OtpLogs extends BaseOtpLogs {
     const MOBILE_OTP = 2;
     const VERIFIED = 1;
     const NOT_VERIFIED = 0;
-    const VALIDATION_TIME = 5;
+    const VALIDATION_TIME = 10;
 
     /**
      * @inheritdoc

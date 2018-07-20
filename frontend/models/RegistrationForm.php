@@ -549,21 +549,36 @@ class RegistrationForm extends \yii\base\Model {
             $password = Yii::$app->security->generateRandomString(8);
             $student->setPassword($password);
             $student->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(); //Yii::$app->security->generateRandomString(6)
-            $emailParams = [
-                'fromName' => 'NIOS TEAM',
-                'fromEmail' => 'admin@nios.ac.in',
-                'toName' => $student->name,
-                'toEmail' => $student->email,
-                'template' => Yii::$app->template->LoginDetailsMail($student->name, $student->email, $password),
-                'subject' => 'Login Details'
-            ];
-            $result = Yii::$app->sendgrid->sendEmail($emailParams);
+            
         }
         $result = $student->save();
         if ($result) {
             $this->UploadFiles($student->id);
         }
-        if (Yii::$app->student->isGuest) {
+        if ($result && Yii::$app->student->isGuest) {
+            $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
+                        'service' => \common\models\MessageTemplate::SERVICE_LOGIN_DETAIL
+            ]);
+            if(!empty($templateModel)){
+                $templateParams = [
+                    'name' => $student->name,
+                    'username' => $student->email,
+                    'password' => $password,
+                    'staticPath' => Yii::$app->params['staticHttpPath'],
+                    'siteUrl' => \yii\helpers\Url::base(TRUE),
+                    'content' => $templateModel['template']
+                ];
+                $emailParams = [
+                    'fromName' => 'NIOS TEAM',
+                    'fromEmail' => 'admin@nios.ac.in',
+                    'toName' => $student->name,
+                    'toEmail' => $student->email,
+                    'template' => !empty($templateModel['template']) ? Yii::$app->template->GenerateTemplate($templateParams) : Yii::$app->template->LoginDetailsMail($student->name, $student->email, $password),
+                    'subject' => 'Login Details'
+                ];
+                $result = Yii::$app->sendgrid->sendEmail($emailParams);
+            }
+            
             return Yii::$app->student->login($student, 3600 * 60 * 60);
         }
         return true;
