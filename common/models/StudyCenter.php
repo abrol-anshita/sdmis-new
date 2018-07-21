@@ -48,10 +48,35 @@ class StudyCenter extends BaseStudyCenter {
         if (isset($params['guid'])) {
             $modelAQ->andWhere(self::tableName() . '.guid =:guid', [':guid' => $params['guid']]);
         }
+        
         if (isset($params['regionalCenterCode'])) {
             $modelAQ->andWhere(self::tableName() . '.regional_center_code =:regionalCenterCode', [':regionalCenterCode' => $params['regionalCenterCode']]);
         }
-
+        
+        if (isset($params['joinWithStudyCenterSeat']) && in_array($params['joinWithStudyCenterSeat'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithStudyCenterSeat']}('study_center_seat', 'study_center.id = study_center_seat.study_center_id');
+        }
+        if (isset($params['districtCode'])) {
+            $modelAQ->andWhere(self::tableName() . '.district_code =:districtCode', [':districtCode' => $params['districtCode']]);
+        }
+        if (isset($params['streamCode'])) {
+            $modelAQ->andWhere('study_center_seat.stream_code =:streamCode', [':streamCode' => $params['streamCode']]);
+        }
+        if (isset($params['blockCode'])) {
+            $modelAQ->andWhere('study_center_seat.block_code=:blockCode', [':blockCode' => $params['blockCode']]);
+        }
+        if (isset($params['academicYearCode'])) {
+            $modelAQ->andWhere('study_center_seat.academic_year_code=:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
+        }
+        
+        if (isset($params['countryCode'])) {
+            $modelAQ->andWhere(self::tableName() . '.country_code =:countryCode', [':countryCode' => $params['countryCode']]);
+        }
+        
+        if (isset($params['stateCode'])) {
+            $modelAQ->andWhere(self::tableName() . '.state_code =:stateCode', [':stateCode' => $params['stateCode']]);
+        }
+        
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
 
@@ -66,18 +91,60 @@ class StudyCenter extends BaseStudyCenter {
     public static function findByCode($code, $params = []) {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
     }
+    public static function buildStudyCenterData($params = []) 
+    {
+        $data =  self::findByParams($params);
+        if(empty($data)){
+            return [];
+        }
+        
+        foreach($data as $key => $value){
+            
+            $seats = \common\models\StudyCenterSeat::find()->where('study_center_id=:studyCnterId', [':studyCnterId' => $value['id']])->asArray()->one();
+            $mediums = \common\models\StudyCenterMedium::find()->where('study_center_id=:studyCnterId', [':studyCnterId' => $value['id']])->asArray()->all();
+            $courses = \common\models\StudyCenterCourse::find()->where('study_center_id=:studyCnterId', [':studyCnterId' => $value['id']])->asArray()->all();
+            
+            $data[$key]['seat']['total'] = 0;
+            $data[$key]['seat']['consumed'] = 0;
+            $data[$key]['medium'] = '';
+            $data[$key]['course'] = '';
+//            print"<pre>";print_r($data);die;
+            if(!empty($seats)){
+                $data[$key]['seat']['total'] = $seats['seats_available'];
+                $data[$key]['seat']['consumed'] = $seats['seats_consumed'];
+            }
+            
+            if(!empty($mediums)){
+                foreach ($mediums as $medium) {
+                    $data[$key]['medium'] .= \common\models\Medium::getName($medium['study_medium_code']). ', ';
+                }
+            }
+            
+            if(!empty($courses)){
+                foreach ($courses as $course) {
+                    $data[$key]['course'] .= \common\models\Course::getNameByCode($course['course_code']). ', ';
+                }
+            }
+        }
+//        print"<pre>";print_r($data);die;
+        return $data;
+        
+    }
 
-    public static function findByRegionalCenterCode($regionalCenterCode, $params = []) {
-        $data = self::find()
-                ->select('study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed')
-                ->leftJoin('study_center_seat', 'study_center.code = study_center_seat.study_center_code')
-                ->where('study_center.regional_center_code=:regionalCenterCode', [':regionalCenterCode' => $regionalCenterCode])
-                ->andWhere('study_center_seat.stream_code=:streamCode', [':streamCode' => Yii::$app->student->identity->stream_code])
-                ->andWhere('study_center_seat.block_code=:blockCode', [':blockCode' => Yii::$app->student->identity->block_code])
-                ->andWhere('study_center_seat.academic_year_code=:academicYearCode', [':academicYearCode' => Yii::$app->student->identity->academic_year_code])
-                ->orderBy(['study_center.name' => SORT_ASC])
-                ->asArray()
-                ->all();
+    public static function findByRegionalCenterCode($districtCode, $params = []) 
+    {
+        $params = [
+            'selectCols' => 'study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed',
+            'joinWithStudyCenterSeat' => 'leftJoin',
+            'isActive' => 1,
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'districtCode' => $districtCode,
+            'streamCode' => Yii::$app->student->identity->stream_code,
+            'blockCode' => Yii::$app->student->identity->block_code,
+            'academicYearCode' => Yii::$app->student->identity->academic_year_code,
+            'orderBy' => ['study_center.name' => SORT_ASC],
+        ];
+        $data = self::findByParams($params);
 
         foreach ($data as $key => $value) {
             $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId(Yii::$app->student->identity->id, [

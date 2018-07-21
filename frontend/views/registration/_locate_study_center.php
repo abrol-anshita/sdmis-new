@@ -1,0 +1,95 @@
+<?php
+/* @var $this yii\web\View */
+/* @var $form yii\bootstrap\ActiveForm */
+/* @var $model \common\models\LoginForm */
+
+use yii\helpers\Html;
+use yii\bootstrap\ActiveForm;
+
+$this->title = 'Locate (AI) (Study centre)';
+$this->params['breadcrumbs'][] = $this->title;
+$this->registerJs('RegistrationController.createUpdate();');
+?>
+<?php $form = ActiveForm::begin(['id' => 'login-form', 'options'=>['class'=> 'login__main', 'autocomplete' => 'off']]); ?>
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="is__accordion">
+                <div id="accordion">
+                    <div class="card">
+                        <div class="card-header is__accordion__header is__accordion__header--noIcon">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    <span class="is__accordion__header--icon"><i class="fa fa-map-marker"></i></span>
+                                    <span class="is__accordion__header--title"><?= $this->title; ?></span>
+                                </button>
+                            </h5>
+                        </div>
+                        <div class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
+                            <div class="card-body">
+                                <div class="is__form white--bg">
+                                    <div class="row">
+                                        <div class="col-12 col-md-4">
+                                            <?=
+                                                    $form->field($model, 'country_code', [
+                                                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
+                                                        'options' => ['class' => 'form-group'],
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->dropDownList(\common\models\location\Country::getCountryDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Country'])
+                                                    ->label('<span class="is__form__label--title">Country</span>');
+                                            ?>
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <?=
+                                                    $form->field($model, 'state_code', [
+                                                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
+                                                        'options' => ['class' => 'form-group'],
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT'])
+                                                    ->label('<span class="is__form__label--title">State/UT</span>');
+                                            ?>
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <?=
+                                                    $form->field($model, 'district_code', [
+                                                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
+                                                        'options' => ['class' => 'form-group'],
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->dropDownList(\common\models\location\District::getDistrictDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select District'])
+                                                    ->label('<span class="is__form__label--title">District</span>');
+                                            ?>
+          
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <?=
+                                                    $form->field($model, 'code', [
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'AI Code'])
+                                                    ->label('<span class="is__form__label--title">AI Code</span>
+                                                <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>');
+                                            ?>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12"> 
+                                            <div class="is__button__container is__button__container--right">
+                                                <?= Html::a('Reset', [''], ['class' => 'button button--right-res-full button--small button--radius blue', 'name' => 'button', 'id' => 'state-reset']) ?>
+                                                <?= Html::submitButton('Submit', ['class' => 'button button--right-res-full button--small button--radius blue', 'name' => 'button']) ?>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <?php if(!empty($studyCenterData)): ?>
+                                            <?= $this->render('partials/_study-center-detail', ['studyCenterData' => $studyCenterData]) ?>
+                                        <?php endif ?>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<?php ActiveForm::end(); ?>

@@ -15,7 +15,16 @@ use Yii;
  * @author Pawan
  */
 class AppController extends \yii\web\Controller
-{ 
+{
+    public function actions()
+    {
+        return [
+            'error' => [
+                'class' => 'yii\web\ErrorAction',
+            ],
+        ];
+    }
+    
     public function setSuccessMessage($message)
     {
         Yii::$app->session->setFlash('success', $message);

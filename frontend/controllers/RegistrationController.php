@@ -12,13 +12,12 @@ use yii\web\UploadedFile;
  *
  * @author Pawan Kumar
  */
-class RegistrationController extends AppController 
-{
+class RegistrationController extends AppController {
+
     private $studentId = 0;
     private $_studentModel = NULL;
-    
-    public function behaviors()
-    {
+
+    public function behaviors() {
         $controllerBehaviors = [
             'ajax' => [
                 'class' => \components\filters\AjaxFilter::className(),
@@ -44,9 +43,8 @@ class RegistrationController extends AppController
 
         return \yii\helpers\ArrayHelper::merge($controllerBehaviors, parent::behaviors());
     }
-    
-    public function beforeAction($action)
-    {
+
+    public function beforeAction($action) {
         $parentAction = parent::beforeAction($action);
         if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 1 && $action->id !== 'review') {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 401);
@@ -81,8 +79,7 @@ class RegistrationController extends AppController
         if (empty(Yii::$app->session->get('stream_code'))) {
             return $this->redirect(['home']);
         }
-        $states = \common\models\location\State::getStateDropdown();
-        
+
         $model = new \frontend\models\RegistrationForm;
         if (!empty(Yii::$app->session->get('course_code')) || !empty(Yii::$app->session->get('state_code'))) {
             $model->resetStateData();
@@ -93,10 +90,18 @@ class RegistrationController extends AppController
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             if ($model->validate()) {
+
                 if (Yii::$app->session->get('stream_code') < 3) {
                     $model->existing_learner = 0;
                     $model->enrolment_no = '';
                 }
+
+                if (Yii::$app->session->get('stream_code') == 3 && $model->course_code == 2) {
+                    Yii::$app->session->set('stream_code', 4);
+                } else if (Yii::$app->session->get('stream_code') == 4 && $model->course_code == 1) {
+                    Yii::$app->session->set('stream_code', 3);
+                }
+
                 Yii::$app->session->set('state_code', $model->state_code);
                 Yii::$app->session->set('identity_type', $model->identity_type);
                 Yii::$app->session->set('identity_no', $model->identity_no);
@@ -108,7 +113,7 @@ class RegistrationController extends AppController
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        return $this->render('index', ['model' => $model, 'states' => $states]);
+        return $this->render('index', ['model' => $model]);
     }
 
     public function actionBasicDetail() {
@@ -134,7 +139,6 @@ class RegistrationController extends AppController
             $model->enrolment_no = Yii::$app->session->get('enrolment_no');
             $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP;
         }
-
         if (Yii::$app->request->isPost) {
 
             $model->load(Yii::$app->request->post());
@@ -150,7 +154,7 @@ class RegistrationController extends AppController
             $model->correspondence_certificate = UploadedFile::getInstance($model, 'correspondence_certificate');
             $model->other_certificate = UploadedFile::getInstance($model, 'other_certificate');
             $model->x_certificate = UploadedFile::getInstance($model, 'x_certificate');
-            
+
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();
                 return $this->redirect(['optional-detail']);
@@ -288,14 +292,14 @@ class RegistrationController extends AppController
         $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($this->studentId);
         $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
         $studentDocuments = \common\models\StudentDocument::getDocuments($this->studentId);
-        if($this->_studentModel->pay_status != 1){
+        if ($this->_studentModel->pay_status != 1) {
             $fees = \common\models\StudentFees::calculateStudentFees();
         }
         $studentFees = \common\models\StudentFees::getStudentFees();
         Yii::$app->session->remove($this->studentId . '-' . \common\models\StudentFee::MODULE_ADMISSION);
         Yii::$app->session->remove($this->studentId . '-' . 'studentFeeId');
         Yii::$app->session->remove('paymentMethod');
-        
+
         if (Yii::$app->request->isPost) {
             $postParams = Yii::$app->request->post();
             if (empty($postParams['paymentMethod'])) {
@@ -886,9 +890,9 @@ class RegistrationController extends AppController
         $document['signature'] = $this->_studentDocument($option);
 
         $this->layout = false;
-        return $this->render('id-card',[
-                'document' => $document
-            ]);
+        return $this->render('id-card', [
+                    'document' => $document
+        ]);
     }
 
     private function _studentDocument($option) {
@@ -900,51 +904,47 @@ class RegistrationController extends AppController
 
         if ($studentDocumentModel !== null) {
             return $studentDocumentModel->media->cdn_path;
-        }
-        else {
-            if($queryParams['type'] == \common\models\StudentDocument::PHOTO) {
-                return Yii::$app->params['staticHttpPath']."/dist/pdf/images/student-img-blank.jpg";
+        } else {
+            if ($queryParams['type'] == \common\models\StudentDocument::PHOTO) {
+                return Yii::$app->params['staticHttpPath'] . "/dist/pdf/images/student-img-blank.jpg";
             }
-            if($queryParams['type'] == \common\models\StudentDocument::SIGNATURE) {
-                return Yii::$app->params['staticHttpPath']."/dist/pdf/images/signature-blank.jpg";
+            if ($queryParams['type'] == \common\models\StudentDocument::SIGNATURE) {
+                return Yii::$app->params['staticHttpPath'] . "/dist/pdf/images/signature-blank.jpg";
             }
         }
     }
-    
-    public function actionGetPincode()
-    {
-        if(Yii::$app->request->isAjax){
+
+    public function actionGetPincode() {
+        if (Yii::$app->request->isAjax) {
             $postParams = Yii::$app->request->post();
-            if(empty($postParams['stateCode'])){
+            if (empty($postParams['stateCode'])) {
                 throw new \components\exceptions\AppException('Invalid Args !!');
             }
             $stateModel = \common\models\location\State::findByCode($postParams['stateCode']);
-            if(!empty($stateModel)){
+            if (!empty($stateModel)) {
                 return $stateModel['pincode'];
             }
             return '';
         }
-        
     }
-    
-    public function actionCheckStudentData()
-    {
-        if(Yii::$app->request->isAjax){
+
+    public function actionCheckStudentData() {
+        if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
-            if(empty($postData['email']) || empty($postData['mobile'])){
+            if (empty($postData['email']) || empty($postData['mobile'])) {
                 throw new \components\exceptions\AppException('Invalid Args !!');
             }
             $student = \common\models\Student::findByUsername($postData['email']);
             $studentCount = \common\models\Student::findByMobileNo($postData['mobile'], [
-                'countOnly' => 1,
-                'resultCount' => 'all'
+                        'countOnly' => 1,
+                        'resultCount' => 'all'
             ]);
             $data = [];
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            if(!empty($student)){
+            if (!empty($student)) {
                 $data = [
                     'existEmail' => 1,
-                    'mobileCount' => $studentCount 
+                    'mobileCount' => $studentCount
                 ];
                 return $data;
             }
@@ -954,4 +954,38 @@ class RegistrationController extends AppController
             ];
         }
     }
+
+    public function actionLocateStudyCenter() {
+        $studyCenterData = [];
+        $model = new \common\models\StudyCenter;
+        $model->scenario = \common\models\StudyCenter::SCENARIO_LOCATE_AI;
+        if (Yii::$app->request->isPost) {
+            $model->load(Yii::$app->request->post());
+            $params = [
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            ];
+            if($model->country_code){
+                $params['countryCode'] = $model->country_code;
+            }
+            if(!empty($model->state_code)){
+                $params['stateCode'] = $model->state_code;
+            }
+            if(!empty($model->district_code)){
+                $params['districtCode'] = $model->district_code;
+            }
+            if(!empty($model->code)){
+                $params['code'] = $model->code;
+            }
+            $studyCenterData = \common\models\StudyCenter::buildStudyCenterData($params);
+            return $this->render('_locate_study_center', [
+                        'model' => $model,
+                        'studyCenterData' => $studyCenterData
+            ]);
+        }
+        return $this->render('_locate_study_center', [
+                    'model' => $model,
+                    'studyCenterData' => $studyCenterData
+        ]);
+    }
+
 }
