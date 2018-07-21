@@ -129,7 +129,7 @@ class Student extends BaseStudent implements IdentityInterface
             return null;
         }
 
-        return static::findOne(['password_reset_token' => $token, 'status' => caching\ModelCache::IS_ACTIVE_YES]);
+        return static::findOne(['password_reset_token' => $token, 'is_active' => caching\ModelCache::IS_ACTIVE_YES]);
     }
     
      /**
