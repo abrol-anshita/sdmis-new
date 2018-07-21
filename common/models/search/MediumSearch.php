@@ -45,13 +45,8 @@ class MediumSearch extends Medium
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
-            'sort' => ['attributes' => [
-                    'code',
-                    'name',
-                    'created_on' => [
-                        'default' => SORT_DESC
-                    ]
-                ]
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
             ]
         ]);
 

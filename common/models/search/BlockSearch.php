@@ -45,17 +45,10 @@ class BlockSearch extends Block
                 ->where('block.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
         // add conditions that should always apply here
-
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
-            'sort' => ['attributes' => [
-                    'code',
-                    'stream_code',
-                    'name',
-                    'created_on' => [
-                        'default' => SORT_DESC
-                    ]
-                ]
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
             ]
         ]);
 

@@ -39,7 +39,7 @@ $form = ActiveForm::begin([
             $form->field($model, 'block_code', [
                 'template' => "{label}\n{input}\n{hint}\n{error}",
             ])
-            ->dropDownList(common\models\Block::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Block']
+            ->dropDownList(common\models\Block::getBlockDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Block']
             )->label('Block');
         ?>
     </div>
@@ -48,7 +48,7 @@ $form = ActiveForm::begin([
             $form->field($model, 'academic_year_code', [
                 'template' => "{label}\n{input}\n{hint}\n{error}",
             ])
-            ->dropDownList(common\models\AcademicYear::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+            ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
             )->label('Academic Year');
         ?>
     </div>

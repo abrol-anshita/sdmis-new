@@ -1,11 +1,12 @@
 <?php
+$searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
     'id' => 'BlockForm',
     'action' => \yii\helpers\Url::toRoute(['block/index']),
     'method' => 'GET',
 ]);
 ?>
-<div class="filters-wrapper">
+<div class="filters-wrapper" <?= (isset($searchParams['BlockSearch']) && !empty($searchParams['BlockSearch'])) ? "style='display:block;'": "" ?>>
     <ul>
         <li>
             <?=

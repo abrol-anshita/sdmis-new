@@ -1,11 +1,12 @@
 <?php
+$searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
     'id' => 'AcademicYearForm',
     'action' => \yii\helpers\Url::toRoute(['academic-year/index']),
     'method' => 'GET',
 ]);
 ?>
-<div class="filters-wrapper">
+<div class="filters-wrapper" <?= (isset($searchParams['AcademicYearSearch']) && !empty($searchParams['AcademicYearSearch'])) ? "style='display:block;'": "" ?>>
     <ul>
         <li>
             <?=

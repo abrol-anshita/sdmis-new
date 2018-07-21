@@ -51,17 +51,10 @@ class ListTypeSearch extends ListType
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
-                'pageSize' => 100
-            ],
-            'sort' => ['attributes' => [
-                    'name',
-                    'type',
-                    'created_on' => [
-                        'default' => SORT_DESC
-                    ]
-                ]
+                'pageSize' => Yii::$app->params['paginationLimit']
             ]
         ]);
+        
 
         $this->load($params);
 

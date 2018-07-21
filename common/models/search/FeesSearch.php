@@ -48,14 +48,8 @@ class FeesSearch extends Fees
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
-            'sort' => ['attributes' => [
-                    'academic_year_code',
-                    'course_code',
-                    'stream_code',
-                    'created_on' => [
-                        'default' => SORT_DESC
-                    ]
-                ]
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
             ]
         ]);
 

@@ -19,7 +19,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 <div class="section-head">
                                     <div class="section-head--title"><?= $this->title?></div>
                                     <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter">Advance Search <i class="icon fa fa-angle-down"></i></div>
+                                        <div class="section-head__optionSets--filter" style="flex: none;">Search <i class="icon fa fa-angle-down"></i></div>
                                         <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['academic-year/save']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
@@ -44,19 +44,27 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 'columns' => [
                                     [
                                         'attribute' => 'code',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
                                         'attribute' => 'name',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
                                         'attribute' => 'from_date',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
                                         'attribute' => 'to_date',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
                                         'attribute' => 'is_active',
-                                        'header' => 'Status',
+                                        'label' => 'Status',
                                         'format' => 'raw',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],

@@ -45,16 +45,8 @@ class SubjectSearch extends Subject
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
-            'sort' => ['attributes' => [
-                    'code',
-                    'course_code',
-                    'name',
-                    'is_practical',
-                    'on_demand',
-                    'created_on' => [
-                        'default' => SORT_DESC
-                    ]
-                ]
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
             ]
         ]);
 

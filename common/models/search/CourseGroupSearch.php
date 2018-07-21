@@ -45,14 +45,8 @@ class CourseGroupSearch extends CourseGroup
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
-            'sort' => ['attributes' => [
-                    'parent_id',
-                    'course_code',
-                    'name',
-                    'created_on' => [
-                        'default' => SORT_DESC
-                    ]
-                ]
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
             ]
         ]);
 

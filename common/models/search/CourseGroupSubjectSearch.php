@@ -43,6 +43,9 @@ class CourseGroupSubjectSearch extends CourseGroupSubject
         
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
+            ]
         ]);
 
         $this->load($params);

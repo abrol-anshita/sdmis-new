@@ -22,7 +22,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 <div class="section-head">
                                     <div class="section-head--title"><?= $this->title?></div>
                                     <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter">Advance Search <i class="icon fa fa-angle-down"></i></div>
+                                        <div class="section-head__optionSets--filter" style="flex:none;">Search <i class="icon fa fa-angle-down"></i></div>
                                         <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['block/save']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
@@ -38,7 +38,6 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 'dataProvider' => $dataProvider,
                                 'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
                                 'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
-                                'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
                                 'pager' => [
                                     'prevPageLabel' => 'Previous',
@@ -47,23 +46,31 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 'columns' => [
                                     [
                                         'attribute' => 'code',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
                                         'attribute' => 'stream_code',
                                         'label' => 'Stream',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($data) {
                                             return (isset($data->stream->name)) ? $data->stream->name : '';
                                         }
                                     ],
                                     [
                                         'attribute' => 'name',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
                                         'attribute' => 'reference_code',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
                                         'attribute' => 'is_active',
-                                        'header' => 'Status',
+                                        'label' => 'Status',
                                         'format' => 'raw',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],

@@ -47,6 +47,9 @@ class ExamCenterSearch extends \common\models\ExamCenter
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
+            ]
         ]);
 
         $this->load($params);

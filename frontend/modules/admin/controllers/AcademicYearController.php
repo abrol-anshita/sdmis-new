@@ -25,7 +25,7 @@ class AcademicYearController extends AdminController
 
     public function actionIndex()
     {
-        $searchModel = new \common\models\search\AcademicYearSearch();
+        $searchModel = new \common\models\search\AcademicYearSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('index', [

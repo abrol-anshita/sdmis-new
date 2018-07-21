@@ -49,6 +49,9 @@ class RegionalSearch extends Regional
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
+            ]
         ]);
 
         $this->load($params);

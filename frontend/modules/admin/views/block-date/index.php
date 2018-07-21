@@ -22,7 +22,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 <div class="section-head">
                                     <div class="section-head--title"><?= $this->title?></div>
                                     <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter">Advance Search <i class="icon fa fa-angle-down"></i></div>
+                                        <div class="section-head__optionSets--filter" style='flex:none;'>Search <i class="icon fa fa-angle-down"></i></div>
                                         <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['block-date/save']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
@@ -38,7 +38,6 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 'dataProvider' => $dataProvider,
                                 'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
                                 'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
-                                'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
                                 'pager' => [
                                     'prevPageLabel' => 'Previous',
@@ -49,6 +48,8 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                     [
                                         'attribute' => 'stream_code',
                                         'label' => 'Stream',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($data) {
                                             return (isset($data->streamCode->name)) ? $data->streamCode->name : '';
                                         }
@@ -56,6 +57,8 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                     [
                                         'attribute' => 'block_code',
                                         'label' => 'Block',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($data) {
                                             return (isset($data->blockCode->name)) ? $data->blockCode->name : '';
                                         }
@@ -63,22 +66,30 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                     [
                                         'attribute' => 'academic_year_code',
                                         'label' => 'Academic Year',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($data) {
                                             return (isset($data->academicYearCode->name)) ? $data->academicYearCode->name : '';
                                         }
                                     ],
                                     [
-                                        'attribute' => 'start_date'
+                                        'attribute' => 'start_date',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
-                                        'attribute' => 'end_date'
+                                        'attribute' => 'end_date',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                     ],
-                                            [
-                                        'attribute' => 'extension_date'
+                                    [
+                                        'attribute' => 'extension_date',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
                                         'attribute' => 'is_active',
-                                        'header' => 'Status',
+                                        'label' => 'Status',
                                         'format' => 'raw',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],

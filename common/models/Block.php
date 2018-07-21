@@ -89,7 +89,7 @@ class Block extends BaseBlock
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['name' => $name], $params));
     }
     
-    public static function getStreamDropdown()
+    public static function getBlockDropdown()
     {
         $blocks = self::findByParams([
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,

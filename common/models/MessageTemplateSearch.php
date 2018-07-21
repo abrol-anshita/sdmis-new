@@ -50,6 +50,9 @@ class MessageTemplateSearch extends MessageTemplate
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
+            ]
         ]);
 
         $this->load($params);

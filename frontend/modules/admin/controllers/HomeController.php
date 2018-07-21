@@ -13,4 +13,8 @@ class HomeController extends AdminController
     {
        return $this->render('index.php');
     }
+    public function actionDashboard()
+    {
+        $academicYearModel = \common\models\AcademicYear::findOne();
+    }
 }

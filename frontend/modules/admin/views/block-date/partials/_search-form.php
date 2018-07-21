@@ -1,11 +1,12 @@
 <?php
+$searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'BlockDateForm',
             'action' => \yii\helpers\Url::toRoute(['block-date/index']),
             'method' => 'GET',
         ]);
 ?>
-<div class="filters-wrapper">
+<div class="filters-wrapper" <?= (isset($searchParams['BlockDateSearch']) && !empty($searchParams['BlockDateSearch'])) ? "style='display:block;'": "" ?>>
     <ul>
         <li>
             <?=
@@ -21,7 +22,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 $form->field($model, 'block_code', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList(common\models\Block::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Block']
+                ->dropDownList(common\models\Block::getBlockDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Block']
                 )->label(FALSE);
             ?>
         </li>
@@ -30,7 +31,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 $form->field($model, 'academic_year_code', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList(common\models\AcademicYear::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
                 )->label(FALSE);
             ?>
         </li>
