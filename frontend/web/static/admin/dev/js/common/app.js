@@ -1,4 +1,43 @@
 (function ($) {
+    $.fn.confirmMessage = function (options) {
+        var defaults = {
+            message: 'Do You Want to delete this record?',
+            title: 'Confirm',
+        };
+        var opts = $.extend({}, defaults, options);
+        return this.each(function () {
+            var elem = $(this);
+            $(elem).on('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var url = $(this).attr('href');
+                if (typeof url === "undefined" || url === "") {
+                    return;
+                }
+                bootbox.confirm({
+                    title: opts.title,
+                    message: opts.message,
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button small blue'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button small grey'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result === true) {
+                            window.location = url;
+                        }
+                    }
+                });
+            });
+        });
+
+    };
     $.fn.General_ShowNotification = function (options) {
         var defaults = {
             message: '',
@@ -139,4 +178,6 @@
       $(".selectdatePicker").datepicker({
         format: 'dd-mm-yyyy'
     });
+    
+    $('.deleteRecord').confirmMessage();
 }(jQuery));

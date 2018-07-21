@@ -19,7 +19,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 <div class="section-head">
                                     <div class="section-head--title">USER MANAGER</div>
                                     <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
+                                        <div class="section-head__optionSets--filter" style="flex: none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                         <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['user/create']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
@@ -35,35 +35,44 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'dataProvider' => $dataProvider,
                                         'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
                                         'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
-                                        'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [
                                             'prevPageLabel' => 'Previous',
                                             'nextPageLabel' => 'Next',
                                         ],
                                         'columns' => [
+                                            ['class' => 'yii\grid\SerialColumn'],
                                             [
-                                                'header' => 'Name',
+                                                'attribute' => 'firstname',
+                                                'label' => 'Name',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                    return $model->firstname.' '.$model->lastname;
                                                 },
                                             ],
                                             [
                                                 'attribute' => 'username',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                             ],
                                             [
                                                 'attribute' => 'email',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                             ],
                                             [
                                                 'attribute' => 'role_id',
-                                                'header' => 'Role',
+                                                'label' => 'Role',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                    return $model->role->name;
                                                 },
                                             ],
                                             [
                                                 'attribute' => 'status',
-                                                'header' => 'Status',
+                                                'label' => 'Status',
                                                 'format' => 'raw',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
@@ -90,10 +99,10 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                     'delete' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['user/delete', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Delete'),
-                                                                    'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
-                                                                    'data-method' => 'post',
+//                                                                    'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
+//                                                                    'data-method' => 'post',
                                                                     'data-pjax' => '0',
-                                                                    'class' => 'delete'
+                                                                    'class' => 'delete deleteRecord'
                                                         ]);
                                                     },
                                                 ],

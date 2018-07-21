@@ -15,6 +15,9 @@ use common\models\User;
 class UserSearch extends User
 {
     public $search;
+    public $email;
+    public $role_id;
+    public $status;
 
     /**
      * @inheritdoc
@@ -27,11 +30,10 @@ class UserSearch extends User
 
     public function rules()
     {
-        $baseRules = parent::rules();
-        $myRules = [
-            [['search'], 'string'],
+        return [
+            [['search', 'email'], 'string'],
+            [['role_id', 'status'], 'integer'],
         ];
-        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
     }
 
     /**
@@ -55,12 +57,16 @@ class UserSearch extends User
         ]);
 
         $this->load($params);
+        $query->andFilterWhere([
+            'status' => $this->status,
+            'role_id' => $this->role_id,
+            'email' => $this->email
+        ]);
 
         $query->andFilterWhere(['or',
             ['like', 'user.firstname', $this->search],
             ['like', 'user.lastname', $this->search],
-            ['like', 'user.username', $this->search],
-            ['like', 'user.email', $this->search]
+            ['like', 'user.username', $this->search]
         ]);
         $query->orderBy(['user.created_on' => SORT_DESC]);
 
