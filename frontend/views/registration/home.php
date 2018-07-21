@@ -239,7 +239,7 @@ Round the Year - For Stream 3 & 4</td>
                     </div>
                 </div>
                 <div class="stream-wrapper__links">
-                    <a href="javascript:;">Locate (AI) (Study centre)</a>
+                    <a href="<?= \yii\helpers\Url::toRoute(['/registration/locate-study-center'])?>">Locate (AI) (Study centre)</a>
                     <a href="javascript:;">List of Regional Centre</a>
                 </div>
             </div>

@@ -4,6 +4,7 @@ namespace common\models;
 
 use Yii;
 use common\models\base\StudyCenter as BaseStudyCenter;
+use common\components\caching\base\Cache as BaseCache;
 
 /**
  * Description of StudyCenter
@@ -93,40 +94,46 @@ class StudyCenter extends BaseStudyCenter {
     }
     public static function buildStudyCenterData($params = []) 
     {
-        $data =  self::findByParams($params);
-        if(empty($data)){
-            return [];
-        }
+        $cache = new BaseCache();
+        $cache->key = self::className() . '-' . md5(base64_encode(serialize($params)));
         
-        foreach($data as $key => $value){
-            
-            $seats = \common\models\StudyCenterSeat::find()->where('study_center_id=:studyCnterId', [':studyCnterId' => $value['id']])->asArray()->one();
-            $mediums = \common\models\StudyCenterMedium::find()->where('study_center_id=:studyCnterId', [':studyCnterId' => $value['id']])->asArray()->all();
-            $courses = \common\models\StudyCenterCourse::find()->where('study_center_id=:studyCnterId', [':studyCnterId' => $value['id']])->asArray()->all();
-            
-            $data[$key]['seat']['total'] = 0;
-            $data[$key]['seat']['consumed'] = 0;
-            $data[$key]['medium'] = '';
-            $data[$key]['course'] = '';
-//            print"<pre>";print_r($data);die;
-            if(!empty($seats)){
-                $data[$key]['seat']['total'] = $seats['seats_available'];
-                $data[$key]['seat']['consumed'] = $seats['seats_consumed'];
+        if (!$cache->exists()) {
+            $data =  self::findByParams($params);
+            if(empty($data)){
+                return [];
             }
-            
-            if(!empty($mediums)){
-                foreach ($mediums as $medium) {
-                    $data[$key]['medium'] .= \common\models\Medium::getName($medium['study_medium_code']). ', ';
+
+            foreach($data as $key => $value){
+                $seats = \common\models\StudyCenterSeat::find()->where('study_center_id=:studyCnterId', [':studyCnterId' => $value['id']])->asArray()->one();
+                $mediums = \common\models\StudyCenterMedium::find()->where('study_center_id=:studyCnterId', [':studyCnterId' => $value['id']])->asArray()->all();
+                $courses = \common\models\StudyCenterCourse::find()->where('study_center_id=:studyCnterId', [':studyCnterId' => $value['id']])->asArray()->all();
+
+                $data[$key]['seat']['total'] = 0;
+                $data[$key]['seat']['consumed'] = 0;
+                $data[$key]['medium'] = '';
+                $data[$key]['course'] = '';
+                if(!empty($seats)){
+                    $data[$key]['seat']['total'] = $seats['seats_available'];
+                    $data[$key]['seat']['consumed'] = $seats['seats_consumed'];
+                }
+
+                if(!empty($mediums)){
+                    foreach ($mediums as $medium) {
+                        $data[$key]['medium'] .= \common\models\Medium::getName($medium['study_medium_code']). ', ';
+                    }
+                }
+
+                if(!empty($courses)){
+                    foreach ($courses as $course) {
+                        $data[$key]['course'] .= \common\models\Course::getNameByCode($course['course_code']). ', ';
+                    }
                 }
             }
-            
-            if(!empty($courses)){
-                foreach ($courses as $course) {
-                    $data[$key]['course'] .= \common\models\Course::getNameByCode($course['course_code']). ', ';
-                }
-            }
+            $cache->set(base64_encode(serialize($data)));
         }
-//        print"<pre>";print_r($data);die;
+        else {
+            $data = unserialize(base64_decode($cache->get()));
+        }
         return $data;
         
     }
