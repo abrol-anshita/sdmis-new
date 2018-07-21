@@ -224,6 +224,66 @@ Round the Year - For Stream 3 & 4</td>
                     <a href="javascript:;">List of Regional Centre</a>
                 </div>
             </div>
+            <div class="col-12">
+                <div class="studycenter__main">
+                    <div class="studycenter__main-head">
+                        Locate (AI) (Study centre)
+                        <span>Showing Total 4 Records</span>
+                    </div>
+                    <div class="studycenter__main-content">
+                        <div class="studycenter__main-content--tile">
+                            <div class="ai-data">
+                                Vidya Niketan Public School
+                                <span class="ai-code">270343</span>
+                            </div>
+                            <div class="ai-address">
+                                Nanakpura,(in Front Of Community Centre),
+                            </div>
+                            <div class="ai-otherinfo">
+                                <span class="ai-pincode"><strong>Pincode</strong> 110021</span>
+                                <span class="ai-total-seats"><strong>Total Seats</strong> 300</span>
+                                <span class="ai-balancs-seats"><strong>Balance Seats</strong> 300</span>
+                                <span class="ai-course"><strong>Course</strong> Secondary , Senior Secondary</span>
+                                <span class="ai-gender"><strong>Gender</strong> Both</span> 
+                                <span class="ai-science-only"><strong>Gender</strong> Both</span> 
+                            </div>
+                        </div>
+                        <div class="studycenter__main-content--tile">
+                            <div class="ai-data">
+                                Vidya Niketan Public School
+                                <span class="ai-code">270343</span>
+                            </div>
+                            <div class="ai-address">
+                                Nanakpura,(in Front Of Community Centre),
+                            </div>
+                            <div class="ai-otherinfo">
+                                <span class="ai-pincode"><strong>Pincode</strong> 110021</span>
+                                <span class="ai-total-seats"><strong>Total Seats</strong> 300</span>
+                                <span class="ai-balancs-seats"><strong>Balance Seats</strong> 300</span>
+                                <span class="ai-course"><strong>Course</strong> Secondary , Senior Secondary</span>
+                                <span class="ai-gender"><strong>Gender</strong> Both</span>  
+                            </div>
+                        </div>
+                        <div class="studycenter__main-content--tile">
+                            <div class="ai-data">
+                                Vidya Niketan Public School
+                                <span class="ai-code">270343</span>
+                            </div>
+                            <div class="ai-address">
+                                Nanakpura,(in Front Of Community Centre),
+                            </div>
+                            <div class="ai-otherinfo">
+                                <span class="ai-pincode"><strong>Pincode</strong> 110021</span>
+                                <span class="ai-total-seats"><strong>Total Seats</strong> 300</span>
+                                <span class="ai-balancs-seats"><strong>Balance Seats</strong> 300</span>
+                                <span class="ai-course"><strong>Course</strong> Secondary , Senior Secondary</span>
+                                <span class="ai-gender"><strong>Gender</strong> Both</span> 
+                                <span class="ai-science-only"><strong>Gender</strong> Both</span> 
+                            </div>
+                        </div>
+                    </div>   
+                </div>
+            </div>
         </div>
     </div>
     <div class="stream-wrapper__other">

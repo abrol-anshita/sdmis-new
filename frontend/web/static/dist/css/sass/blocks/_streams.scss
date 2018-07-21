@@ -283,11 +283,17 @@
                 @include border-radius(5px); 
                 @include padding(10); 
                 @include transition(all 0.3s ease-in-out);
-
+                border: 0;
+                width: $viewportSize;
+                cursor: pointer;
+                
                 &:hover, &:focus {
                     background: $blue none repeat scroll 0 0;
                 }
             }
+        }
+        form {
+            width: $viewportSize;
         }
     }
 }
@@ -319,3 +325,20 @@
         }
     }
 } 
+.btn-register {
+    @include font-size(22);
+    @extend .font-exBold;
+    color: $white;
+    background: #272b30 none repeat scroll 0 0;
+    @include border-radius(5px); 
+    @include padding(10); 
+    @include transition(all 0.3s ease-in-out);
+    border: 0;
+    width: $viewportSize;
+    cursor: pointer;
+    @include margin-top(15);
+
+    &:hover, &:focus {
+        background: $blue none repeat scroll 0 0;
+    }
+}
