@@ -30,7 +30,7 @@ $this->title = 'Dashboard';
                                             foreach ($totalStudentModel as $course => $student): ?>
                                                 <tr>
                                                     <td><?= $i++; ?></td>
-                                                    <td><a href="<?= \yii\helpers\Url::toRoute(['dashboard/study-center', 'code' => $course]) ?>" class="link-blue"><?= $student['name'] ?></a></td>
+                                                    <td><a href="<?= \yii\helpers\Url::toRoute(['modules/regional/study-center', 'code' => $course]) ?>" class="link-blue"><?= $student['name'] ?></a></td>
                                                     <td><?= $student['total'] ?></td>
                                                     <td><?= isset($student['paid']) ? $student['paid'] : 0 ?></td>
                                                     <td><?= isset($student['unpaid']) ? $student['unpaid'] : 0 ?></td>

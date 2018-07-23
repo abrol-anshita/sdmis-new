@@ -20,7 +20,7 @@ $this->registerJs("HomeController.srSecondaryDashboard(".$srSecondary['graph']['
                                             <span class="counter"><?= $totalStudents ?></span>
                                             <div class="title__wrap">
                                                 <span class="title">Total Students</span>
-                                                <a href="javascript:;" class="link">View all</a>
+                                                <a href="javascript:;" class="link hide">View all</a>
                                             </div>
                                         </div>
                                     </div>
@@ -32,7 +32,7 @@ $this->registerJs("HomeController.srSecondaryDashboard(".$srSecondary['graph']['
                                             <span class="counter"> <?= $totalUnpaidStudents ?></span>
                                             <div class="title__wrap">
                                                 <span class="title">Unpaid Students</span>
-                                                <a href="javascript:;" class="link">View all</a>
+                                                <a href="javascript:;" class="link hide">View all</a>
                                             </div>
                                         </div>
                                     </div>
@@ -44,7 +44,7 @@ $this->registerJs("HomeController.srSecondaryDashboard(".$srSecondary['graph']['
                                             <span class="counter"><?= $totalPaidStudents ?></span>
                                             <div class="title__wrap">
                                                 <span class="title">Paid Students</span>
-                                                <a href="javascript:;" class="link">View all</a>
+                                                <a href="javascript:;" class="link hide">View all</a>
                                             </div>
                                         </div>
                                     </div>

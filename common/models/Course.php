@@ -65,7 +65,7 @@ class Course extends BaseCourse
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
 
-    public static function findByCode($code, $params)
+    public static function findByCode($code, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
     }

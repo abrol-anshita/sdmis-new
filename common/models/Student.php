@@ -305,11 +305,11 @@ class Student extends BaseStudent implements IdentityInterface
     
     public static function getApplicationStatusNameById($id)
     {
-        $array = self::getStatusDropdown();
-        if(array_key_exists($id, $array)){
-            return $array[$id];
+        $statusList = self::getStatusDropdown();
+        if(\yii\helpers\ArrayHelper::keyExists($id, $statusList)){
+            return $statusList[$id];
         }
-        return 'Invalid Value';
+        return FALSE;
     }
     
     public static function getPaymentStatus($status = NULL)
@@ -349,7 +349,7 @@ class Student extends BaseStudent implements IdentityInterface
      public static function getStudentGroupByCourse($params = [])
     {
         $queryParams = [
-            'selectCols' => [new \yii\db\Expression("COUNT('id') AS total"), 'pay_status', 'course_code', 'course.name'],
+            'selectCols' => [new \yii\db\Expression("COUNT('id') AS total"), 'pay_status', 'application_status', 'course_code', 'course.name'],
             'joinCourse' => 'innerJoin',
             'groupBy' => 'course_code, pay_status',
             'resultCount' => caching\ModelCache::RETURN_ALL
@@ -361,7 +361,7 @@ class Student extends BaseStudent implements IdentityInterface
     public static function getStudentStudyCenter($courseCode, $params = [])
     {
         $queryParams = [
-            'selectCols' => [new \yii\db\Expression("COUNT('id') AS total"), 'pay_status', 'study_center_id', 'study_center.name'],
+            'selectCols' => [new \yii\db\Expression("COUNT('id') AS total"), 'pay_status', 'application_status', 'study_center_id', 'study_center.name'],
             'joinStudyCenter' => 'innerJoin',
             'groupBy' => 'study_center_id, pay_status',
             'courseCode' => $courseCode,

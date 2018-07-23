@@ -60,7 +60,6 @@ class RegionalController extends \frontend\modules\admin\controllers\AdminContro
             throw new \components\exceptions\AppException("Sorry, You are trying to access course doesn't exists or deleted.");
         }
 
-
         $list = [];
         $totalStudentModel = \common\models\Student::getStudentStudyCenter($courseModel['code']);
         if ($totalStudentModel !== NULL) {
