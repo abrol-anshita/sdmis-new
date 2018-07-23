@@ -20,28 +20,49 @@ class AdminSidebarWidget extends Widget
        
         parent::init();
         
-        if (Yii::$app->user->hasAdminUser()) {
+        if (Yii::$app->user->hasAdminRole()) {
             $this->adminMenu();
         }
-        else if (Yii::$app->user->hasExamCenterUser()) {
+        else if (Yii::$app->user->hasExamCenterRole()) {
             $this->examCenterMenu();
         }
-        else if (Yii::$app->user->hasExaminerUser()) {
+        else if (Yii::$app->user->hasExaminerRole()) {
             $this->examinerMenu();
         }
-        else if (Yii::$app->user->hasVerifierUser()) {
+        else if (Yii::$app->user->hasVerifierRole()) {
             $this->verifierMenu();
         }
-        else if (Yii::$app->user->hasMakerUser()) {
+        else if (Yii::$app->user->hasMakerRole()) {
             $this->makerMenu();
         }
-        else if (Yii::$app->user->hasAccountantUser()) {
+        else if (Yii::$app->user->hasAccountantRole()) {
             $this->accountantMenu();
         }
-        else if (Yii::$app->user->hasMPDDUser()) {
+        else if (Yii::$app->user->hasMPDDRole()) {
             $this->mpddMenu();
         }
+        else if (Yii::$app->user->hasRegionalCenterRole()) {
+            $this->regionalCenterMenu();
+        }
     }
+    
+     public function regionalCenterMenu()
+    {
+        $this->menu = [
+            'dashboard' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => '/admin/home/index',
+                'name' => 'Dashboard'
+            ],
+            'summary' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => '/admin/modules/regional/index',
+                'name' => 'Summary'
+            ]
+        ];
+    }
+
+    
     
     public function examCenterMenu()
     {
@@ -106,12 +127,12 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa fa-key',
-                        'url' => Url::toRoute(['student/index','type'=>  \common\models\Student::TYPE_PAID]),
+                        'url' => Url::toRoute(['student/index']),
                         'name' => 'Paid Summary'
                     ],
                     [
                         'icon' => 'fa fa fa-key',
-                        'url' => Url::toRoute(['student/index','type'=>  \common\models\Student::TYPE_UNPAID]),
+                        'url' => Url::toRoute(['student/index']),
                         'name' => 'Unpaid Summary'
                     ]
                 ]
@@ -284,10 +305,15 @@ class AdminSidebarWidget extends Widget
     private function makerMenu()
     {
         return $this->menu = [
-            'studymaterial' => [
+             'home' => [
                 'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/admin/home/index']),
+                'name' => 'Dashboard'
+            ],
+            'student' => [
+                'icon' => 'fa fa-graduation-cap',
                 'url' => Url::toRoute(['/admin/modules/maker/index']),
-                'name' => 'Summary'
+                'name' => 'Student Summary'
             ],
         ];
     }
@@ -295,10 +321,15 @@ class AdminSidebarWidget extends Widget
     private function verifierMenu()
     {
         return $this->menu = [
-            'studymaterial' => [
+            'home' => [
                 'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/admin/home/index']),
+                'name' => 'Dashboard'
+            ],
+            'student' => [
+                'icon' => 'fa fa-graduation-cap',
                 'url' => Url::toRoute(['/admin/modules/verifier/index']),
-                'name' => 'Summary'
+                'name' => 'Student Summary'
             ],
         ];
     }

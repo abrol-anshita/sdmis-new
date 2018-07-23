@@ -2,17 +2,17 @@
 
 namespace frontend\modules\admin\controllers\modules;
 
+use Yii;
 /**
  * Description of MakerController
  *
  * @author Pawan Kumar
  */
-class MakerController extends \frontend\modules\admin\controllers\common\StudentController
+class MakerController extends VerifierController
 {
-    protected $role;
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasMakerUser()) {
+        if (!Yii::$app->user->hasMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 

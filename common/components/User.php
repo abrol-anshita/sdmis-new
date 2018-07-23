@@ -18,7 +18,7 @@ class User extends \yii\web\User
 
     public function hasModulePermission($module)
     {
-        if ($this->hasSuperAdminUser()) {
+        if ($this->hasSuperAdminRole()) {
             return TRUE;
         }
 
@@ -35,81 +35,64 @@ class User extends \yii\web\User
         return ArrayHelper::isIn($module, $this->_userModules);
     }
 
-    public function hasAdminUser()
+    public function hasAdminRole()
     {
-        if ($this->hasSuperAdminUser()) {
+        if ($this->hasSuperAdminRole()) {
             return TRUE;
         }
         return ($this->getIdentity()->role_id === Role::ROLE_ADMIN) ? TRUE : FALSE;
     }
 
-    public function hasExamCenterUser()
+    public function hasExamCenterRole()
     {
-        if ($this->hasSuperAdminUser()) {
+        if ($this->hasSuperAdminRole()) {
             return TRUE;
         }
         return ($this->getIdentity()->role_id == Role::ROLE_EXAMCENTER) ? TRUE : FALSE;
     }
 
-    public function hasSuperAdminUser()
+    public function hasSuperAdminRole()
     {
         return ($this->getIdentity()->role_id == Role::ROLE_SUPERADMIN) ? TRUE : FALSE;
     }
 
-    public function hasExaminerUser()
+    public function hasExaminerRole()
     {
-        if ($this->hasSuperAdminUser()) {
-            return TRUE;
-        }
         return ($this->getIdentity()->role_id == Role::ROLE_EXAMINER) ? TRUE : FALSE;
     }
 
-    public function hasRegionalCenterUser()
+    public function hasRegionalCenterRole()
     {
-        if ($this->hasSuperAdminUser()) {
-            return TRUE;
-        }
         return ($this->getIdentity()->role_id == Role::ROLE_REGIONALCENTER) ? TRUE : FALSE;
     }
 
-    public function hasMPDDUser()
+    public function hasMPDDRole()
     {
-        if ($this->hasSuperAdminUser()) {
-            return TRUE;
-        }
         return ($this->getIdentity()->role_id == Role::ROLE_MPDD) ? TRUE : FALSE;
     }
 
-    public function hasAccountantUser()
+    public function hasAccountantRole()
     {
-        if ($this->hasSuperAdminUser()) {
-            return TRUE;
-        }
         return ($this->getIdentity()->role_id == Role::ROLE_ACCOUNTANT) ? TRUE : FALSE;
     }
 
-    public function hasOnDemandUser()
+    public function hasOnDemandRole()
     {
-        if ($this->hasSuperAdminUser()) {
-            return TRUE;
-        }
         return ($this->getIdentity()->role_id == Role::ROLE_ONDEMAND) ? TRUE : FALSE;
     }
     
-    public function hasVerifierUser()
+    public function hasVerifierRole()
     {
-        if ($this->hasSuperAdminUser()) {
-            return TRUE;
-        }
         return ($this->getIdentity()->role_id == Role::ROLE_VERIFIER) ? TRUE : FALSE;
     }
     
-    public function hasMakerUser()
+    public function hasMakerRole()
     {
-        if ($this->hasSuperAdminUser()) {
-            return TRUE;
-        }
         return ($this->getIdentity()->role_id == Role::ROLE_MAKER) ? TRUE : FALSE;
+    }
+    public function hasStudyCenterRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_STUDYCENTER) ? TRUE : FALSE;
     }
 
 }

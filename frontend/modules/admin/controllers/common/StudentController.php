@@ -14,6 +14,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
 
     protected $type = NULL;
     protected $role = NULL;
+    protected $regionalCode = NULL;
+    protected $studyCenterId = NULL;
 
     public function actionIndex()
     {
@@ -21,6 +23,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             $model = new \common\models\search\StudentSearch;
             $model->type = $this->type;
             $model->role = $this->role;
+            $model->regional_code = $this->regionalCode;
+            $model->study_center_id = $this->studyCenterId;
             $dataProvider = $model->search(\Yii::$app->request->queryParams);
 
             return $this->render('index', [

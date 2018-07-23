@@ -150,9 +150,9 @@
         });
     }
     ;
-    $('.section-head__optionSets--filter').on('click', function () {
-        $(this).parents('.table__structure__head').find('.filters-wrapper').slideToggle();
-    });
+//    $('.section-head__optionSets--filter').on('click', function () {
+//        $(this).parents('.table__structure__head').find('.filters-wrapper').slideToggle();
+//    });
 
     // single search toggle
     var singleSearch = $(".search__single");
@@ -180,4 +180,13 @@
     });
     
     $('.deleteRecord').confirmMessage();
+    
+       // Nice scrolling issue fixed.
+    $('.section-head__optionSets--filter').on('click', function () {
+        $(".table__structure-scrollable .scrolling").getNiceScroll().hide();
+        $(this).parents('.table__structure__head').find('.filters-wrapper').slideToggle();
+        setTimeout(function () {
+            $(".table__structure-scrollable .scrolling").getNiceScroll().resize().show();
+        }, 500);
+    });
 }(jQuery));

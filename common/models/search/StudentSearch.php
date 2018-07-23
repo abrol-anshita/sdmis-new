@@ -31,6 +31,8 @@ class StudentSearch extends \common\models\Student
     public $is_toc;
     public $type;
     public $role;
+    public $regional_code;
+    public $study_center_id;
 
     /**
      * @inheritdoc
@@ -39,7 +41,7 @@ class StudentSearch extends \common\models\Student
     {
         return [
             [['name', 'email', 'reference_no', 'enrollment_no', 'mobile', 'from_date', 'to_date', 'role'], 'string'],
-            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status'], 'integer']
+            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id'], 'integer']
         ];
     }
 
@@ -81,6 +83,11 @@ class StudentSearch extends \common\models\Student
             $paystatus = ($this->type == Student::TYPE_PAID) ? 1 : 0;
             $query->andFilterWhere(['student.pay_status' => $paystatus]);
         }
+        
+        if (isset($this->regional_code) && !empty($this->regional_code)) {
+            $query->innerJoin('study_center', 'study_center.id = student.study_center_id');
+            $query->andWhere('study_center.regional_center_code =:regionalCode', [':regionalCode' => $this->regional_code]);
+        }
 
         $query->andFilterWhere([
             'academic_year_code' => $this->academic_year_code,
@@ -90,6 +97,7 @@ class StudentSearch extends \common\models\Student
             'state_code' => $this->state_code,
             'medium_code' => $this->medium_code,
             'existing_learner' => $this->is_existing_learner,
+            //'application_status' => $this->application_status
            
         ]);
         

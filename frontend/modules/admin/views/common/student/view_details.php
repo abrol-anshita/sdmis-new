@@ -1,12 +1,13 @@
 <?php
+use common\models\Student;
 $docParams = [
     'selectCols' => ['student_document.*', 'media.cdn_path'],
     'joinMedia' => TRUE,
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
 ];
 $studentDocuments = \common\models\StudentDocument::findByStudentId($model->id, $docParams);
-$isVerifier = Yii::$app->user->hasVerifierUser();
-
+$isVerifier = Yii::$app->user->hasVerifierRole();
+$isMaker = Yii::$app->user->hasMakerRole();
 ?>
 <section class="widget__wrapper">
     <div class="is__review-container">
@@ -27,7 +28,7 @@ $isVerifier = Yii::$app->user->hasVerifierUser();
                             </figure>
                             <div class="content-section">
                                 <div class="content-section--title"><?= \common\models\StudentDocument::getTypeName($doc['type']) ?></div>
-                                <?php if($isVerifier):?>
+                                <?php if ($isVerifier || $isMaker): ?>
                                     <div class="content-section--action action--block" <?php if (!$update): ?> data-guid="<?= $model->guid ?>" data-mid="<?= $doc['media_id'] ?>" <?php endif ?>>
                                         <?php if ($doc['is_approved'] && $doc['is_approved'] == \common\models\StudentDocument::IS_APPROVED_YES): ?>
                                             <a class="approve " href="javascript:;"><i class="fa fa-check"></i>Approved</a>
@@ -38,16 +39,25 @@ $isVerifier = Yii::$app->user->hasVerifierUser();
                                             <a class="reject rejectDoc" href="javascript:;"><i class="fa fa-close"></i>Reject</a>
                                         <?php endif; ?>
                                     </div>
-                                <?php endif;?>
+                                <?php endif; ?>
                             </div>
                         </li>
                     <?php endforeach; ?>
                 </ul>
             <?php endif; ?>
            
-            <?php if($isVerifier):?>
-                <a href="javascript:void(0);" class="button blue small pull-right verifyAdmission" data-guid='<?= $model->guid ?>'>Verify Admission</a>
-            <?php endif;?>
+           <?php if ($isVerifier || $isMaker): ?>
+                <?php if ($model->application_status == Student::APPLICATION_STATUS_VERIFIED && !$isMaker): ?>
+                    <a href="javascript:void(0);" class="button blue small pull-right">Admission Verified</a>
+                <?php elseif ($model->application_status == Student::APPLICATION_STATUS_APPROVED): ?>
+                    <a href="javascript:void(0);" class="button blue small pull-right">Admission Confirmed</a>
+                <?php elseif (\yii\helpers\ArrayHelper::isIn($model->application_status, [Student::APPLICATION_STATUS_REJECTED, Student::APPLICATION_STATUS_DOC_REQUIRED])): ?>
+                    <a href="javascript:void(0);" class="button red small pull-right">Admission Rejected</a>
+                <?php else: ?>
+                    <a href="javascript:void(0);" class="button blue small pull-right verifyAdmission" data-guid='<?= $model->guid ?>'> <?= !empty($isMaker) ? 'Confirm Admission' : 'Verify Admission' ?></a>
+                    <a href="javascript:void(0);" class="button red small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</a>
+                <?php endif; ?>
+            <?php endif; ?>
             <div class="clearfix"></div>
             <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span></div> 
             <ul class="is__review-section__list">
@@ -61,11 +71,19 @@ $isVerifier = Yii::$app->user->hasVerifierUser();
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Email</span>
-                    <span class="is__review-section__list--detail"><?= $model->email ?></span>
+                    <span class="is__review-section__list--detail">
+                         <?php
+                        if (!empty($model->email)) {
+                            $emailArr = explode('@', $model->email);
+                            $maskData = \components\Helper::mask($emailArr[0], 0, (strlen($emailArr[0]) - 3));
+                            echo $maskData . '@' . $emailArr[1];
+                        }
+                        ?>
+                    </span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Mobile</span>
-                    <span class="is__review-section__list--detail"><?= $model->mobile_no ?></span>
+                    <span class="is__review-section__list--detail"><?= \components\Helper::mask($model->mobile_no, 0, 7) ?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Name Of Candidate</span>

@@ -54,27 +54,28 @@ class UserController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $userModel = $this->findByModel($guid);
+       
         $model = new \frontend\modules\admin\models\UserForm;
         $model->setScenario(\frontend\modules\admin\models\UserForm::SCENARIO_USER_UPDATE);
-        $model->attributes = $userModel->attributes;
+
         // Bind User Role Also
         $params = [
-            'selectCols' => 'regional_code', 'exam_center_code',
+            'selectCols' => ['regional_code', 'exam_center_code'],
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ];
         $userConnectionModel = \common\models\UserConnection::findByUserId($userModel->id, $params);
         if($userConnectionModel !== NULL) {
             $model->attributes = $userConnectionModel->attributes;
         }
-        
+        $model->attributes = $userModel->attributes;
+
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('User has been updated successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
             }
             else {
-                print "<pre>";
-                print_r($model->errors);die;
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
         }
         return $this->render('create', ['model' => $model]);
@@ -117,7 +118,7 @@ class UserController extends AdminController
             return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException($ex->getMessage());
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
 
@@ -129,7 +130,7 @@ class UserController extends AdminController
         $model = $this->findByModel($guid);
 
         if ($model->id === Yii::$app->user->id) {
-            throw new \yii\web\HttpException("Sorry, you can not deactive self account.");
+            throw new \components\exceptions\AppException("Sorry, you can not deactive self account.");
         }
         try {
 
@@ -141,7 +142,7 @@ class UserController extends AdminController
             return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $returnStatus]);
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException($ex->getMessage());
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
     

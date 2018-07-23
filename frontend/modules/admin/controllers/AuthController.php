@@ -46,10 +46,10 @@ class AuthController extends AdminController
 
         $model = new LoginForm;
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
-            if (Yii::$app->user->hasExaminerUser()) {
+            if (Yii::$app->user->hasExaminerRole()) {
                 return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/index']));
             }
-            if (Yii::$app->user->hasExamCenterUser()) {
+            if (Yii::$app->user->hasExamCenterRole()) {
                 return $this->redirect(\yii\helpers\Url::toRoute(['modules/exam-center/index']));
             }
             return $this->redirect(\Yii::$app->homeUrl);

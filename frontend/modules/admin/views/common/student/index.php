@@ -38,7 +38,8 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                 [
                                     'attribute' => 'registration_date',
                                     'label' => 'Date',
-                                    'enableSorting' => TRUE,
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
                                         return \components\Helper::convertNetworkTimeZone($model->created_on, 'd-m-Y', Yii::$app->timeZone, 'UTC');
                                     }
@@ -46,20 +47,28 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                 [
                                     'attribute' => 'reference_no',
                                     'label' => 'Reference No',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
                                 ],
                                 [
                                     'attribute' => 'name',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
                                 ],
                                 [
                                     'attribute' => 'state_code',
                                     'label' => 'State',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        return $model->stateCode->name;
+                                        return  isset($model->stateCode->name) ? $model->stateCode->name : '';
                                     }
                                 ],
-                                         [
+                                [
                                     'attribute' => 'stream_code',
                                     'label' => 'Stream',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
                                         return $model->streamCode->name;
                                     }
@@ -67,6 +76,8 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                 [
                                     'attribute' => 'course_code',
                                     'label' => 'Course',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
                                         return $model->courseCode->name;
                                     }
@@ -74,6 +85,8 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                 [
                                     'attribute' => 'medium_code',
                                     'label' => 'Medium',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
                                         return $model->medium_code;
                                     }
@@ -81,16 +94,22 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                 [
                                     'attribute' => 'enrollment_no',
                                     'label' => 'Enrollment',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
                                 ],
                                 [
                                     'attribute' => 'email',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
                                 ],
                                 [
                                     'attribute' => 'mobile_no',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
                                 ],
                                 [
                                     'attribute' => 'is_active',
-                                    'header' => 'Status',
+                                    'label' => 'Status',
                                     'format' => 'raw',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
@@ -107,7 +126,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                     'template' => '{update}',
                                     'buttons' => [
                                         'update' => function ($url, $model, $key) use($actionUrl) {
-                                            return Html::a('<i class="fa fa-bandcamp"></i>', (isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ), [
+                                            return Html::a('<i class="fa fa-eye"></i>', (isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ), [
                                                         'title' => Yii::t('yii', 'view Details'),
                                                         'class' => 'update'
                                             ]);

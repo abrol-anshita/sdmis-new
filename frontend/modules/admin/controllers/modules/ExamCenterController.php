@@ -17,7 +17,7 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasExamCenterUser()) {
+        if (!Yii::$app->user->hasExamCenterRole()) {
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
 
@@ -79,7 +79,7 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
 
     public function actionTodayExam()
     {
-        if (!Yii::$app->user->hasExamCenterUser()) {
+        if (!Yii::$app->user->hasExamCenterRole()) {
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
 

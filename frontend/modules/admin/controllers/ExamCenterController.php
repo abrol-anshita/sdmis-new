@@ -18,7 +18,7 @@ class ExamCenterController extends AdminController
 
     public function actionIndex()
     {
-        if (!Yii::$app->user->hasAdminUser()) {
+        if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $searchModel = new ExamCenterSearch();
@@ -32,7 +32,7 @@ class ExamCenterController extends AdminController
 
     public function actionCreate()
     {
-        if (!Yii::$app->user->hasAdminUser()) {
+        if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -74,7 +74,7 @@ class ExamCenterController extends AdminController
     
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasAdminUser()) {
+        if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -143,7 +143,7 @@ class ExamCenterController extends AdminController
     public function actionAttendance()
     {   
         $this->layout = false;
-        if (!Yii::$app->user->hasExamCenterUser()) {
+        if (!Yii::$app->user->hasExamCenterRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -180,7 +180,7 @@ class ExamCenterController extends AdminController
      */
     public function actionPracticalAttendance($pdf = NULL, $start = NULL, $end = NULL)
     {
-        if (!Yii::$app->user->hasExamCenterUser()) {
+        if (!Yii::$app->user->hasExamCenterRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 

@@ -3,6 +3,7 @@
 namespace frontend\modules\admin\controllers\modules;
 
 use Yii;
+use common\models\caching\ModelCache;
 use frontend\modules\admin\controllers\common\StudentController;
 
 /**
@@ -14,11 +15,21 @@ class VerifierController extends StudentController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasVerifierUser()) {
+        if (!Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
-        $this->role = \common\models\Role::ROLE_VERIFIER;
+        if (Yii::$app->user->hasVerifierRole()) {
+            $this->role = \common\models\Role::ROLE_VERIFIER;
+        }
+        
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+        if ($userConnectionModel == NULL) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $this->regionalCode = $userConnectionModel['regional_code'];
+
         return parent::beforeAction($action);
     }
 
@@ -83,10 +94,67 @@ class VerifierController extends StudentController
         if ($model === NULL) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        
+        if (Yii::$app->user->identity->role_id === \common\models\Role::ROLE_VERIFIER) {
+            if ($model->application_status == \common\models\Student::APPLICATION_STATUS_VERIFIED) {
+                throw new \components\exceptions\AppException('Oops! Admission is already verified.');
+            }
+            $model->application_status = \common\models\Student::APPLICATION_STATUS_VERIFIED;
+        }
+        
+        if (Yii::$app->user->identity->role_id === \common\models\Role::ROLE_MAKER) {
+            if ($model->application_status == \common\models\Student::APPLICATION_STATUS_APPROVED) {
+                throw new \components\exceptions\AppException('Oops! Admission is already approved.');
+            }
+            $model->application_status = \common\models\Student::APPLICATION_STATUS_APPROVED;
+        }
+
 
         try {
-            $model->is_active = $postParams['status'];
-            $model->save(TRUE, ['is_active']);
+            $result = $model->save(TRUE, ['application_status']);
+            if($result && $model->application_status == \common\models\Student::APPLICATION_STATUS_APPROVED){
+               // \common\models\Student::generateEnrollmentNumber($model->id);
+               // \common\models\Student::sendEnrollmentSuccessEmail($model->id);
+            }
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+    
+    public function actionRejectAdmission()
+    {
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+
+        if (!isset($postParams['type']) || empty($postParams['type'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+
+        $model = \common\models\Student::findByGuid($postParams['studentGuid'], ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        if ($model->application_status == $postParams['type']) {
+            throw new \components\exceptions\AppException('Oops! Admission is already rejected.');
+        }
+
+        try {
+            $model->application_status = $postParams['type'];
+            $result = $model->save(TRUE, ['application_status']);
+
+//            if ($result && $model->application_status == \common\models\Student::APPLICATION_STATUS_REJECTED) {
+//                \common\models\Student::sendRejectEmail($model->id);
+//            }
+//
+//            if ($result && $model->application_status == \common\models\Student::APPLICATION_STATUS_DOC_REQUIRED) {
+//                \common\models\Student::sendDocumentRejectEmail($model->id);
+//            }
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());

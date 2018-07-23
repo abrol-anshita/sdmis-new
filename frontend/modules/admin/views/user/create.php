@@ -1,4 +1,5 @@
 <?php
+
 $this->title = (isset($model->id) && $model->id > 0) ? "Edit User" : "Create User";
 $this->registerJs("UserController.permission()");
 $this->registerJs("UserController.getRole()");
@@ -15,7 +16,7 @@ $this->registerJs("UserController.getRole()");
 
                         <ul class="nav nav-tabs">
                             <li class="<?= (isset($tab) && $tab === 'user') ? 'active' : ((!isset($tab)) ? 'active' : '') ?>"><a data-toggle="tab" href="#addUpdateUser"><?= (isset($model->id) && $model->id > 0) ? "Edit" : "Create" ?> User</a></li>
-                            <?php if (\Yii::$app->user->hasAdminUser()): ?>
+                            <?php if (\Yii::$app->user->hasAdminRole()): ?>
                                 <li class="<?= (isset($tab) && $tab === 'permission') ? 'active' : '' ?>"><a data-toggle="tab" href="#userPermission">Permission</a></li>
                             <?php endif;?>
                         </ul>
@@ -24,7 +25,7 @@ $this->registerJs("UserController.getRole()");
                             <div id="addUpdateUser" class="tab-pane fade <?= (isset($tab) && $tab === 'user') ? 'active in' : (!isset($tab)) ? 'active in' : '' ?>">
                                 <?= $this->render('partials/_form.php', ['model' => $model, 'profile' => (isset($profile) ? $profile : FALSE)]) ?> 
                             </div>
-                            <?php if (\Yii::$app->user->hasAdminUser() && (isset($model->id) && $model->id > 0)): ?>
+                            <?php if (\Yii::$app->user->hasAdminRole() && (isset($model->id) && $model->id > 0)): ?>
                                 <div id="userPermission" class="tab-pane fade <?= (isset($tab) && $tab === 'permission') ? 'active in' : '' ?>">
                                     <?= $this->render('partials/_permission.php', ['model' => $model]) ?>
                                 </div>

@@ -82,7 +82,7 @@ $form = ActiveForm::begin([
         ?>
     </div>
 </div>
-<?php if (\Yii::$app->user->hasAdminUser()): ?>
+<?php if (\Yii::$app->user->hasAdminRole()): ?>
     <div class="row">
         <div class="col-md-6 col-sm-6 col-xs-12">
             <div class="cog-select">

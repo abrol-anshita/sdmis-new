@@ -22,11 +22,13 @@
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/multi-select/js/multi-select.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath']?>/dist/plugins/jquery.redirect/jquery.redirect.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/fancybox/dist/jquery.fancybox.min.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/highcharts/highcharts.js"></script>
 <!--    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/jquery-cropper/dist/cropper.js"></script> Cropper.js is required 
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/jquery-cropper/dist/jquery-cropper.js"></script>-->
  
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/js/app.js"></script>
     
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/common/home.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/common/status.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/common/app.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dev/js/common/yii.js"></script>

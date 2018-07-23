@@ -12,13 +12,6 @@ use Yii;
 class Helper
 {
 
-    /**
-     * Download file from remote server and save on local server
-     * @param type $downloadFilePath
-     * @param type $saveFilePath
-     * @return boolean
-     * @throws \Exception
-     */
     public static function DownloadRemoteFile($downloadFilePath, $saveFilePath)
     {
         try {
@@ -367,16 +360,43 @@ class Helper
 
         return $the_ip;
     }
-    
+
     public static function getArrayAsKeyVal($arr, $removeField = false)
     {
         $retArr = [];
-        foreach($arr as $val) {
-            if($removeField && $removeField == $val) continue;
+        foreach ($arr as $val) {
+            if ($removeField && $removeField == $val)
+                continue;
             $retArr[$val] = $val;
         }
 
         return $retArr;
+    }
+
+    public static function getDaysDates($days, $format = 'Y-m-d')
+    {
+        $m = date("m");
+        $de = date("d");
+        $y = date("Y");
+        $dateArray = array();
+        for ($i = 0; $i <= $days - 1; $i++) {
+            $dateArray[] = date($format, mktime(0, 0, 0, $m, ($de - $i), $y));
+        }
+        return array_reverse($dateArray);
+    }
+
+    public static function mask($str, $start = 0, $length = null)
+    {
+        $mask = preg_replace("/\S/", "*", $str);
+        if (is_null($length)) {
+            $mask = substr($mask, $start);
+            $str = substr_replace($str, $mask, $start);
+        }
+        else {
+            $mask = substr($mask, $start, $length);
+            $str = substr_replace($str, $mask, $start, $length);
+        }
+        return $str;
     }
 
 }

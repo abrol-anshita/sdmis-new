@@ -3,6 +3,57 @@ var VerifierController = (function ($) {
         summary: function () {
             VerifierController.Summary.init();
         },
+        verifyAdmission: function () {
+            $('.verifyAdmission').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var guid = elem.data('guid');
+                var term = elem.html();
+                if (typeof guid === 'undefined' || guid === '') {
+                    return;
+                }
+
+                bootbox.confirm({
+                    title: "Confirm",
+                    message: "Do you really want to "+ term +" ?",
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button blue'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            $.ajax({
+                                type: 'POST',
+                                url: baseHttpPath + '/modules/verifier/verify-admission',
+                                dataType: 'json',
+                                data: {studentGuid: guid,  _csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                      window.location = window.location;
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    $().showScreenLoader();
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    $().hideScreenLoader();
+                                }
+                            });
+                        }
+                    }
+                });
+            });
+        },
         approveDocument: function () {
             $('.approveDoc').on('click', function (e) {
                 e.preventDefault();
@@ -15,7 +66,7 @@ var VerifierController = (function ($) {
                 if (typeof mid === 'undefined' || mid === '') {
                     return;
                 }
-                
+              
                 bootbox.confirm({
                     title: "Confirm",
                     message: "Do you really want to approve this document?",
@@ -40,6 +91,7 @@ var VerifierController = (function ($) {
                                 success: function (data, textStatus, jqXHR) {
                                     if (data.success == "1") {
                                             elem.next('.reject').remove();
+                                            elem.removeClass('approveDoc').off();
                                             elem.text('Approved');
                                     }
                                 },
@@ -74,9 +126,10 @@ var VerifierController = (function ($) {
                 $(".chzn-select").chosen({width: '100%'});
                 
                 var init = 0;
+                $('.reason').html('');
                 $('.document--reason').on('change', function () {
                     var elem = $(this);
-                    if (elem.val() > 0) {
+                    if (elem.val()) {
 
                         var message = '';
                         if (init > 0) {
@@ -91,7 +144,7 @@ var VerifierController = (function ($) {
                     elem.val('').trigger('chosen:updated');
                 });
                 
-                $('.confirmMessage').on('click', function () {
+                $('.confirmMessage').off().on('click', function () {
                     var message = $('.reason').val();
                     if (message === "undefined" || message === "") {
                         $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
@@ -109,6 +162,7 @@ var VerifierController = (function ($) {
                         success: function (data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 elem.prev('.approve').remove();
+                                elem.removeClass('rejectDoc').off();
                                 elem.text('Rejected');
                             }
                         },
@@ -126,65 +180,57 @@ var VerifierController = (function ($) {
                 });
             });
         },
-        verifyAdmission: function () {
-            $('.verifyAdmission').on('click', function () {
+        rejectAdmission: function () {
+            $('.rejectAdmission').on('click', function (e) {
+                e.preventDefault();
                 var elem = $(this);
-                var studentGuid = $(elem).data('guid');
-                if (typeof studentGuid === 'undefined' || studentGuid === '') {
+                var guid = $(elem).data('guid');
+                if (typeof guid === 'undefined' || guid === '') {
                     return;
                 }
-
+                
                 bootbox.confirm({
-                    title: "Do you want to approve or rejected admission?",
-                    message: '<form id="docForm"><div class="radio">' +
-                                '<label><input type="radio" name="status" value="2" checked>Verified</label>' +
-                                '</div>' +
-                                '<div class="radio">' +
-                                    '<label><input type="radio" name="status" value = "3">Document Required</label>' +
-                                '</div>' +
-                                '<div class="radio">' +
-                                    '<label><input type="radio" name="status" value="4">Rejected due invalid Document</label>' +
-                                '</div>' +
-                            '</form>',
+                    title: "Confirm",
+                    message: 'Do you really want to reject this admission? <form class="bootbox-form" id="rejectAdmissionForm"><div><div class="checkbox"><label><input class="bootbox-input bootbox-input-checkbox" name="contentType" value="4" type="radio">&nbsp;&nbsp;Due to Documents</label></div><div class="checkbox"><label><input class="bootbox-input bootbox-input-checkbox" value="3" name="contentType" type="radio" checked>&nbsp;&nbsp;Criteria Not Match</label></div></div></form>',
                     className: "modal__wrapper",
                     buttons: {
                         confirm: {
                             label: 'Yes',
-                            className: 'button blue'
+                            className: 'button blue small'
                         },
                         cancel: {
                             label: 'Cancel',
-                            className: 'button grey'
+                            className: 'button grey small'
                         }
                     },
                     callback: function (result) {
-                        var status = $('#docForm input[name="status"]:checked').val();
-                        $.ajax({
-                            type: 'POST',
-                            url: baseHttpPath + '/modules/verifier/verify-admission',
-                            dataType: 'json',
-                            data: {studentGuid: studentGuid, status: status, _csrf: yii.getCsrfToken()},
-                            success: function (data, textStatus, jqXHR) {
-                                if (data.success == "1") {
-                                    var message = "Admission verified successfully.";
-                                    if (status == '3' || status == '4') {
-                                        message = "Admission Rejected due to improper document.";
+                        if (result == true) {
+                            var type = $('input[name=contentType]:checked', '#rejectAdmissionForm').val();
+                            $.ajax({
+                                type: 'POST',
+                                url: baseHttpPath + '/modules/verifier/reject-admission',
+                                dataType: 'json',
+                                data: {studentGuid: guid, type: type, _csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        window.location = window.location;
                                     }
-                                    $.fn.ShowFlashMessages({type:'success', 'message' : message});
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    $().showScreenLoader();
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    $().hideScreenLoader();
                                 }
-                            },
-                            error: function (jqXHR, textStatus, errorThrown) {
-                                $().General_ShowErrorMessage({message: jqXHR.responseText});
-                            },
-                            beforeSend: function (jqXHR, settings) {
-                                $().showScreenLoader();
-                            },
-                            complete: function (jqXHR, textStatus) {
-                                $().hideScreenLoader();
-                            }
-                        });
+                            });
+                        }
                     }
                 });
+
+
             });
         }
     };
@@ -195,6 +241,7 @@ VerifierController.Summary = (function ($) {
         VerifierController.approveDocument();
         VerifierController.disApproveDocument();
         VerifierController.verifyAdmission();
+        VerifierController.rejectAdmission();
     };
     return {
         init: function () {

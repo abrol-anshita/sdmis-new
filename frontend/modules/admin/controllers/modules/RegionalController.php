@@ -15,7 +15,7 @@ class RegionalController extends \frontend\modules\admin\controllers\AdminContro
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasRegionalCenterUser()) {
+        if (!Yii::$app->user->hasRegionalCenterRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -30,26 +30,56 @@ class RegionalController extends \frontend\modules\admin\controllers\AdminContro
 
     public function actionIndex()
     {
-        //Total Student In 
-        $params = [
-            'selectCols' => [new \yii\db\Expression('COUNT(student.id) AS total, course_code, pay_status')],
-            'resultCount' => 'all'
-        ];
-
-        $totalStudents = \common\models\Student::findByRegionalCode($this->regionalCenterCode, $params);
-
-        $params['groupBy'] = 'course_code,pay_status';
-        $params['streamCode'] = \common\models\Stream::STREAM_1ID;
-        $paidUnpaidFirstStreamStudents = \common\models\Student::findByRegionalCode($this->regionalCenterCode, $params);
-
-        $params['streamCode'] = \common\models\Stream::STREAM_2ID;
-        $paidUnpaidSecondStreamStudents = \common\models\Student::findByRegionalCode($this->regionalCenterCode, $params);
-
+        $list = [];
+        $totalStudentModel = \common\models\Student::getStudentGroupByCourse();
+        if ($totalStudentModel !== NULL) {
+            foreach ($totalStudentModel as $student) {
+                $list[$student['course_code']]['name'] = $student['name'];
+                $list[$student['course_code']]['total'] = (isset($list[$student['course_code']]['total'])) ? $list[$student['course_code']]['total'] + $student['total'] : $student['total'];
+                if ($student['pay_status']) {
+                    $list[$student['course_code']]['paid'] = (isset($list[$student['course_code']]['paid'])) ? $list[$student['course_code']]['paid'] + $student['total'] : $student['total'];
+                }
+                else {
+                    $list[$student['course_code']]['unpaid'] = (isset($list[$student['course_code']]['unpaid'])) ? $list[$student['course_code']]['unpaid'] + $student['total'] : $student['total'];
+                }
+                $status = \common\models\Student::getApplicationStatusNameById($student['application_status']);
+                
+                $list[$student['course_code']][$status] = (isset($list[$student['course_code']][$status])) ? $list[$student['course_code']][$status] + $student['total'] : $student['total'];
+                
+            }
+        }
         return $this->render('index', [
-                    'totalStudents' => $totalStudents,
-                    'firstStream' => $paidUnpaidFirstStreamStudents,
-                    'secondStream' => $paidUnpaidSecondStreamStudents
+                    'totalStudentModel' => $list
         ]);
     }
 
+    public function actionStudyCenter($code)
+    {
+        $courseModel = \common\models\Course::findByCode($code);
+        if ($courseModel === NULL) {
+            throw new \components\exceptions\AppException("Sorry, You are trying to access course doesn't exists or deleted.");
+        }
+
+
+        $list = [];
+        $totalStudentModel = \common\models\Student::getStudentStudyCenter($courseModel['code']);
+        if ($totalStudentModel !== NULL) {
+            foreach ($totalStudentModel as $student) {
+                $list[$student['study_center_id']]['name'] = $student['name'];
+                $list[$student['study_center_id']]['total'] = (isset($list[$student['study_center_id']]['total'])) ? $list[$student['study_center_id']]['total'] + $student['total'] : $student['total'];
+                if ($student['pay_status']) {
+                    $list[$student['study_center_id']]['paid'] = (isset($list[$student['study_center_id']]['paid'])) ? $list[$student['study_center_id']]['paid'] + $student['total'] : $student['total'];
+                }
+                else {
+                    $list[$student['study_center_id']]['unpaid'] = (isset($list[$student['study_center_id']]['unpaid'])) ? $list[$student['study_center_id']]['unpaid'] + $student['total'] : $student['total'];
+                }
+                $status = \common\models\Student::getApplicationStatusNameById($student['application_status']);
+                $list[$student['study_center_id']][$status] = (isset($list[$student['study_center_id']][$status])) ? $list[$student['study_center_id']][$status] + $student['total'] : $student['total'];
+            }
+        }
+
+        return $this->render('study-center', [
+                    'totalStudentModel' => $list
+        ]);
+    }
 }

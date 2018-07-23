@@ -14,14 +14,14 @@ use common\models\base\Student as BaseStudent;
 class Student extends BaseStudent implements IdentityInterface
 {
 
-    const TYPE_PAID = 'paid';
-    const TYPE_UNPAID = 'unpaid';
+    const PAY_STATUS_PAID = 1;
+    const PAY_STATUS_UNPAID = 0;
     
-    const STATUS_PENDING = 0;
-    const STATUS_VERIFIED = 1;
-    const STATUS_DOC_APPROVED = 2;
-    const STATUS_DOC_REQUIRED = 3;
-    const STATUS_REJECTED = 4;
+    const APPLICATION_STATUS_PENDING = 1;
+    const APPLICATION_STATUS_APPROVED = 2;
+    const APPLICATION_STATUS_REJECTED = 3;
+    const APPLICATION_STATUS_DOC_REQUIRED = 4;
+    const APPLICATION_STATUS_VERIFIED = 5;
     
     /**
      * @inheritdoc
@@ -195,9 +195,21 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName . '.stream_code =:streamCode', [':streamCode' => $params['streamCode']]);
         }
         
+        if (isset($params['payStatus'])) {
+            $modelAQ->andWhere($tableName . '.pay_status =:payStatus', [':payStatus' => $params['payStatus']]);
+        }
+        
+        if (isset($params['joinStudyCenter'])) {
+            $modelAQ->{$params['joinStudyCenter']}('study_center', 'study_center.id = student.study_center_id');
+        }
+        
         if (isset($params['regionalCode'])) {
             $modelAQ->innerJoin('study_center', 'study_center.id = student.study_center_id');
             $modelAQ->andWhere('study_center.regional_center_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
+        }
+        
+        if (isset($params['joinCourse'])) {
+            $modelAQ->{$params['joinCourse']}('course', 'course.code = student.course_code');
         }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
@@ -270,15 +282,58 @@ class Student extends BaseStudent implements IdentityInterface
     public static function getStatusDropdown()
     {
         return [
-            self::STATUS_VERIFIED => 'Verified',
-            self::STATUS_PENDING => 'Pending',
-            self::STATUS_REJECTED => 'Rejected',
-            self::STATUS_DOC_REQUIRED => 'Document Required'
+            self::APPLICATION_STATUS_APPROVED => 'Approved',
+            self::APPLICATION_STATUS_VERIFIED => 'Verified',
+            self::APPLICATION_STATUS_PENDING => 'Pending',
+            self::APPLICATION_STATUS_REJECTED => 'Rejected',
+            self::APPLICATION_STATUS_DOC_REQUIRED => 'Document Required'
         ];
     }
     
     public static function findByRegionalCode($regionalCode, $params =[])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['regionalCode' => $regionalCode], $params));
+    }
+    
+    public static function getTotalStudents($params =[])
+    {
+        $queryParams = [
+            'selectCols' => [new \yii\db\Expression("COUNT(student.id) AS total")]
+        ];
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
+    
+    public static function getStudentGraphData($params =[])
+    {
+        $queryParams = [
+            'selectCols' => [new \yii\db\Expression("COUNT(student.id) AS total, FROM_UNIXTIME(student.created_on, '%Y-%m-%d') AS createdDate")]
+        ];
+        
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
+    
+     public static function getStudentGroupByCourse($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [new \yii\db\Expression("COUNT('id') AS total"), 'pay_status', 'course_code', 'course.name'],
+            'joinCourse' => 'innerJoin',
+            'groupBy' => 'course_code, pay_status',
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
+
+    public static function getStudentStudyCenter($courseCode, $params = [])
+    {
+        $queryParams = [
+            'selectCols' => [new \yii\db\Expression("COUNT('id') AS total"), 'pay_status', 'study_center_id', 'study_center.name'],
+            'joinStudyCenter' => 'innerJoin',
+            'groupBy' => 'study_center_id, pay_status',
+            'courseCode' => $courseCode,
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
     }
 }
