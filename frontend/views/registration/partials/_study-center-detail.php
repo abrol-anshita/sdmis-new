@@ -4,16 +4,25 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 
 ?>
-
+<div class="studycenter__main-content">
 <?php foreach($studyCenterData as $value): ?>
-    AI Code: <?= $value['code']?>                       
-    Name: <?= $value['name']?>                       
-    Address: <?= $value['address1']?>, <?= $value['address2']?>,  <?= $value['address3']?>                      
-    Pincode: <?= $value['pincode']?>                   
-    Total Seats: <?= $value['seat']['total']?>                   
-    Balance Seats: <?= $value['seat']['consumed']?>                   
-    Course: <?= $value['course'] ?>                   
-    Study Medium: <?= $value['medium'] ?>                   
-    Gender: <?= $value['gender_for'] ?>                   
-    Science Only: <?= $value['is_science'] == 'N' ? 'No' : 'Yes' ?>                   
+    <div class="studycenter__main-content--tile">
+        <div class="ai-data">
+            <?= $value['name']?>
+            <span class="ai-code"><?= $value['code']?></span>
+        </div>
+        <div class="ai-address">
+            <?= $value['address1']?>, <?= $value['address2']?>,  <?= $value['address3']?>
+        </div>
+        <div class="ai-otherinfo">
+            <span class="ai-pincode"><strong>Pincode</strong> <?= $value['pincode']?></span>
+            <span class="ai-total-seats"><strong>Total Seats</strong> <?= $value['seat']['total']?></span>
+            <span class="ai-balancs-seats"><strong>Balance Seats</strong> <?=  $value['seat']['total'] - $value['seat']['consumed']?></span>
+            <span class="ai-course"><strong>Course</strong> <?= $value['course'] ?></span>
+            <span class="ai-gender"><strong>Study Medium</strong> <?= $value['medium'] ?></span> 
+            <span class="ai-gender"><strong>Gender</strong> <?= $value['gender_for'] ?></span> 
+            <span class="ai-science-only"><strong>Science Only</strong> <?= $value['is_science'] == 'N' ? 'No' : 'Yes' ?></span> 
+        </div>
+    </div>                   
 <?php endforeach;?>
+</div>

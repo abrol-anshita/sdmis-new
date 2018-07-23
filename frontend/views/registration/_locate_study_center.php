@@ -78,7 +78,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="row">
+                                    <div class="row studycenter__main">
                                         <?php if(!empty($studyCenterData)): ?>
                                             <?= $this->render('partials/_study-center-detail', ['studyCenterData' => $studyCenterData]) ?>
                                         <?php endif ?>

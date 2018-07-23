@@ -10,7 +10,7 @@ use yii\helpers\Url;
         <div class="row">
             <div class="col-12">
                 <div class="header__main">
-                    <a class="header__main--logo">
+                    <a href="<?= Yii::$app->homeUrl; ?>" class="header__main--logo">
                         <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main.png" alt="NIOS logo" class="img-fluid" />
                     </a>
                     <div class="header__main__rs">

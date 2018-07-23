@@ -34,7 +34,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     <span for="RememberMe">Remember Me</span>
                 </label>
             </div>
-            <?= \yii\bootstrap\Html::a('Reset Password', ['/auth/request-password-reset']); ?>
+            <?= \yii\bootstrap\Html::a('Reset Password', ['/auth/request-password-reset'], ['class' => 'section__inline']); ?>
         </div>
         <?= Html::submitButton('Login', ['class' => 'button blue button--small button--block button--radius', 'name' => 'login-button']) ?>
     </form>
