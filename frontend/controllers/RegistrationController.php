@@ -59,6 +59,8 @@ class RegistrationController extends AppController {
     }
 
     public function actionHome() {
+        Yii::$app->session->remove('stream_code');
+        Yii::$app->session->remove('block_code');
         if (Yii::$app->request->post()) {
             $data = Yii::$app->request->post();
             if (!empty($data['stream'])) {

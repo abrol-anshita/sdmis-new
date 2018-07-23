@@ -33,7 +33,7 @@ return [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
-                '' => 'home/index',
+                '' => 'registration/home',
                 'auth' => 'auth/login',
             ],
         ],
