@@ -27,14 +27,14 @@ $this->params['breadcrumbs'][] = $this->title;
                 ->passwordInput(['placeholder' => 'Password', 'class' => 'form-control is__form__field'])
                 ->label('<label class="is__form__label">Password</label>');
         ?>
-        <div class="form-group">
+        <div class="form-group section__inline">
             <div class="checkbox pull-left field-RememberMe">
                 <label>
                     <input id="same_as_permanent_address" name="LoginForm[rememberMe]" value="1" type="checkbox">
                     <span for="RememberMe">Remember Me</span>
                 </label>
             </div>
-            <?= \yii\bootstrap\Html::a('Reset Password', ['/auth/request-password-reset'], ['class' => 'section__inline']); ?>
+            <?= \yii\bootstrap\Html::a('Reset Password', ['/auth/request-password-reset']); ?>
         </div>
         <?= Html::submitButton('Login', ['class' => 'button blue button--small button--block button--radius', 'name' => 'login-button']) ?>
     </form>

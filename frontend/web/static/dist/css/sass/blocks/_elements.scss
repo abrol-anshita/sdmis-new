@@ -249,8 +249,26 @@
                 @include flexbox(); 
                 @include justify-content(space-between);
                 
+                @media #{$media-ipadPortrait} {
+                    @include flex-wrap(wrap);
+                }
                 span {
                     text-align: center; 
+                    @media #{$media-ipadPortrait} { 
+                        flex: 1 0 calc(100% / 3);
+                        @include margin-bottom(20);
+                        max-width: calc(100% / 3);
+                    }
+                    @media #{$media-ipadSmall} { 
+                        flex: 1 0 calc(100% / 2);
+                        @include margin-bottom(20);
+                        max-width: calc(100% / 2);
+                    }
+                    @media #{$media-tablet} { 
+                        flex: 1 0 calc(100% / 1);
+                        @include margin-bottom(20);
+                        max-width: calc(100% / 1);
+                    }
                     strong {
                         display: block;
                     } 
