@@ -84,5 +84,27 @@ class Notification extends BaseNotification
         }
         return FALSE;
     }
+    
+    public static function getStudentDocumentComments($studentId = NULL)
+    {
+        $data = [];
+        if(empty($studentId)){
+            return $data;
+        }
+        
+        $params = [
+            'studentId' => $studentId,
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ];
+        $modelData = self::findByParams($params);
+        if(empty($modelData)){
+            return $data;
+        }
+        foreach ($modelData as $value){
+            $data[$value['student_document_id']] = $value['message'];
+        }
+        
+        return $data;
+    }
 
 }

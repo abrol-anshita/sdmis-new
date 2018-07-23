@@ -52,8 +52,8 @@ class StudentStudyCenter extends BaseStudentStudyCenter
             $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
         }
 
-        if (isset($params['studyCenterCode'])) {
-            $modelAQ->andWhere($tableName . '.study_center_code =:studyCenterCode', [':studyCenterCode' => $params['studyCenterCode']]);
+        if (isset($params['studyCenterId'])) {
+            $modelAQ->andWhere($tableName . '.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
         }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
@@ -68,7 +68,7 @@ class StudentStudyCenter extends BaseStudentStudyCenter
     {
         $data =  self::find()
                 ->select('student_study_center.*, study_center.code, study_center.name, study_center.address1, study_center.address2, study_center.address3')
-                ->leftJoin('study_center', 'student_study_center.study_center_code = study_center.code')
+                ->leftJoin('study_center', 'student_study_center.study_center_id = study_center.id')
                 ->where('student_study_center.student_id=:studentId', [':studentId' => $studentId])
                 ->orderBy(['student_study_center.perference' => SORT_ASC])
                 ->asArray()

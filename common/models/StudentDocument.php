@@ -135,4 +135,32 @@ class StudentDocument extends BaseStudentDocument
         }
         return 'Invalid Value';
     }
+    
+    public static function getStudentDocumentComment($studentId = NULL)
+    {
+        $data = [];
+        if(empty($studentId)){
+           return $data;
+        }
+
+        $studentModel = self::findByStudentId($studentId, [
+           'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ]);
+        
+        if(empty($studentModel)){
+           return $data;
+        }
+
+        $comments = \common\models\Notification::getStudentDocumentComments($studentId);
+        
+        foreach($studentModel as $value){
+            if(array_key_exists($value['id'], $comments)){
+                $data[$value['type']] = $comments[$value['id']];
+            }else{
+                $data[$value['type']] = '';
+            }
+        }
+        
+        return $data;
+    }
 }

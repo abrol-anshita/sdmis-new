@@ -211,6 +211,14 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['joinCourse'])) {
             $modelAQ->{$params['joinCourse']}('course', 'course.code = student.course_code');
         }
+        
+        if (isset($params['referenceNo'])) {
+            $modelAQ->andWhere($tableName . '.reference_no =:referenceNo', [':referenceNo' => $params['referenceNo']]);
+        }
+        
+        if (isset($params['enrolmentNo'])) {
+            $modelAQ->andWhere($tableName . '.enrollment_no =:enrolmentNo', [':enrolmentNo' => $params['enrolmentNo']]);
+        }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
@@ -228,6 +236,11 @@ class Student extends BaseStudent implements IdentityInterface
     public static function findByUsername($username, $params = [])
     {
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['emailId' => $username], $params));
+    }
+    
+    public static function findByKeys($params = [])
+    {
+        return Student::findByParams($params);
     }
     
 
@@ -288,6 +301,15 @@ class Student extends BaseStudent implements IdentityInterface
             self::APPLICATION_STATUS_REJECTED => 'Rejected',
             self::APPLICATION_STATUS_DOC_REQUIRED => 'Document Required'
         ];
+    }
+    
+    public static function getApplicationStatusNameById($id)
+    {
+        $array = self::getStatusDropdown();
+        if(array_key_exists($id, $array)){
+            return $array[$id];
+        }
+        return 'Invalid Value';
     }
     
     public static function findByRegionalCode($regionalCode, $params =[])

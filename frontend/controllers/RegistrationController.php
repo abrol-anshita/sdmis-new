@@ -987,5 +987,42 @@ class RegistrationController extends AppController {
                     'studyCenterData' => $studyCenterData
         ]);
     }
+    
+    public function actionCheckAdmissionStatus()
+    {
+        $model = new \frontend\models\CheckStatus();
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
+            if(!empty($model->email) || !empty($model->reference_no)){
+                $params = [];$studentData = [];
+                if($model->reference_no){
+                    $params['referenceNo'] = $model->reference_no;
+                }
+                if($model->reference_no){
+                    $params['emailId'] = $model->email;
+                }
+                if($model->enrollment_no){
+                    $params['enrollmentNo'] = $model->enrollment_no;
+                }
+                $studentModel = \common\models\Student::findByKeys($model->email, $params);
+                $studentData['applicationStatus'] = \common\models\Student::getApplicationStatusNameById($studentModel['application_status']);
+                $studentData['applicationRcComment'] = $studentModel['application_status'] == 1 ? 'Verification is in process' : '';
+                $studentData['documentComments'] = \common\models\StudentDocument::getStudentDocumentComment($studentModel['id']);
+                
+                $subjects = \common\models\StudentSubject::getStudentSubject($studentModel['id']);
+                $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($studentModel['id']);
+                $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($studentModel['id']);
+                return $this->render('partials/_application-status', [
+                            'studentData' => $studentData,
+                            'studentModel' => $studentModel,
+                            'subjects' => $subjects,
+                            'studentStudyCentes' => $studentStudyCentes,
+                            'studentExamCentes' => $studentExamCentes
+                ]);
+            }
+        }
+        return $this->render('_check_admission_statys', [
+            'model' => $model
+        ]);
+    }
 
 }
