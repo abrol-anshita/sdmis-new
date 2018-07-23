@@ -14,6 +14,11 @@ class HomeController extends AppController
         return $this->render('index');
     }
     
+    public function actionDashboard()
+    {
+        return $this->render('dashboard');
+    }
+    
     public function actionFirst()
     {
         return $this->render('first');

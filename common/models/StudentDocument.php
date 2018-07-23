@@ -136,6 +136,17 @@ class StudentDocument extends BaseStudentDocument
         return 'Invalid Value';
     }
     
+    public static function getDocumentCount($studentId)
+    {
+        $count = self::findByStudentId($studentId, [
+            'countOnly' => 1
+        ]);
+        if(!empty($count) && $count > 0){
+            return $count;
+        }
+        return 0;
+    }
+    
     public static function getStudentDocumentComment($studentId = NULL)
     {
         $data = [];

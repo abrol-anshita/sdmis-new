@@ -33,7 +33,7 @@ class RegistrationController extends AppController {
                         'roles' => ['?'],
                     ],
                     [
-                        'actions' => ['basic-detail', 'study-center', 'document-upload', 'review'],
+                        'actions' => ['basic-detail', 'optional-detail', 'subject', 'exam-center', 'study-center', 'document-upload', 'review'],
                         'allow' => true,
                         'roles' => ['@'],
                     ],
@@ -75,9 +75,6 @@ class RegistrationController extends AppController {
     }
 
     public function actionIndex() {
-        if (!empty($this->_studentModel->guid)) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action', 403);
-        }
         if (empty(Yii::$app->session->get('stream_code'))) {
             return $this->redirect(['home']);
         }
@@ -167,9 +164,6 @@ class RegistrationController extends AppController {
     }
 
     public function actionOptionalDetail() {
-        if (empty($this->_studentModel->guid)) {
-            return $this->redirect(['/auth/login']);
-        }
         if ($this->_studentModel->form_step < 1) {
             return $this->redirect(['basic-detail']);
         }
@@ -195,9 +189,6 @@ class RegistrationController extends AppController {
     }
 
     public function actionSubject() {
-        if (empty($this->_studentModel->guid)) {
-            return $this->redirect(['/auth/login']);
-        }
         if ($this->_studentModel->form_step < 2) {
             return $this->redirect(['optional-detail']);
         }
@@ -231,9 +222,6 @@ class RegistrationController extends AppController {
     }
 
     public function actionExamCenter() {
-        if (empty($this->_studentModel->guid)) {
-            return $this->redirect(['/auth/login']);
-        }
         if ($this->_studentModel->stream_code < 3) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
@@ -257,10 +245,6 @@ class RegistrationController extends AppController {
     }
 
     public function actionStudyCenter() {
-        if (empty($this->_studentModel->guid)) {
-            return $this->redirect(['/auth/login']);
-        }
-
         if ($this->_studentModel->stream_code > 2) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
@@ -283,10 +267,6 @@ class RegistrationController extends AppController {
     }
 
     public function actionReview() {
-        if (empty($this->_studentModel->guid)) {
-            return $this->redirect(['/auth/login']);
-        }
-
         if ($this->_studentModel->form_step < 4) {
             return $this->redirect(['resolve']);
         }

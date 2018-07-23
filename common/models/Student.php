@@ -312,6 +312,18 @@ class Student extends BaseStudent implements IdentityInterface
         return 'Invalid Value';
     }
     
+    public static function getPaymentStatus($status = NULL)
+    {
+        $paymentStatus = [
+            self::PAY_STATUS_PAID => 'Paid',
+            self::PAY_STATUS_UNPAID => 'Payment Pending'
+        ];
+        if ($status !== NULL) {
+            return $paymentStatus[$status];
+        }
+        return $paymentStatus;
+    }
+    
     public static function findByRegionalCode($regionalCode, $params =[])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['regionalCode' => $regionalCode], $params));
