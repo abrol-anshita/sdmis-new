@@ -4,6 +4,7 @@ namespace common\models;
 
 use Yii;
 use common\models\base\Subject as BaseSubject;
+use common\components\caching\base\Cache as BaseCache;
 
 /**
  * Description of Subject
@@ -75,20 +76,29 @@ class Subject extends BaseSubject
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['courseCode' => $courseCode], $params));
     }
 
-    public static function getSubjectDropdown($course = NULL)
+    public static function getSubjectDropdown($courseCode = NULL)
     {
-        $subjects = self::findByParams([
+        $params = [
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
             'status' => caching\ModelCache::IS_ACTIVE_YES,
-            'resultCount' => caching\ModelCache::RETURN_ALL,
-            'courseCode' => $course
-        ]);
-        
-        $subjectArr = [];
-        foreach($subjects as $list) {
-            $subjectArr[$list['code']] = $list['name']. '-'.$list['code'];
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+        if(!empty($courseCode)){
+            $params['courseCode'] = $courseCode;
         }
+        $cache = new BaseCache();
+        $cache->key = self::className() . '-' . md5(base64_encode(serialize($params)));
         
+        if (!$cache->exists()) {
+            $subjects = self::findByParams($params);
+            $subjectArr = [];
+            foreach($subjects as $list) {
+                $subjectArr[$list['code']] = $list['name']. '-'.$list['code'];
+            }
+            $cache->set(base64_encode(serialize($subjectArr)));
+	}else {
+            $subjectArr = unserialize(base64_decode($cache->get()));
+	}
         return $subjectArr;
     }
     
