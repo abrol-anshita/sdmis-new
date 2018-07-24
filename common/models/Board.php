@@ -4,6 +4,7 @@ namespace common\models;
 
 use Yii;
 use common\models\base\Board as BaseBoard;
+use common\components\caching\base\Cache as BaseCache;
 
 /**
  * Description of Board
@@ -28,6 +29,16 @@ class Board extends BaseBoard
             ],
             \components\behaviors\GuidBehavior::className()
         ];
+    }
+    
+    public function afterSave($insert, $changedAttributes) 
+    {
+        $cache = new BaseCache();
+        $cache->key = self::className();
+        if ($cache->exists()) {
+            $cache->delete();
+	}
+        return parent::afterSave($insert, $changedAttributes);
     }
     
     private static function findByParams($params = [])
@@ -71,18 +82,24 @@ class Board extends BaseBoard
     
     public static function getBoardDropdown($code = NULL)
     {
-        $boards = self::findByParams([
-            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
-            'status' => caching\ModelCache::IS_ACTIVE_YES,
-            'resultCount' => caching\ModelCache::RETURN_ALL,
-            'code' => $code,
-        ]);
-        
-        $board = [];
-        foreach($boards as $list) {
-            $board[$list['code']] = $list['name'];
-        }
-        
+        $cache = new BaseCache();
+	$cache->key = self::className();
+        if (!$cache->exists()) {
+            $boards = self::findByParams([
+                'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+                'status' => caching\ModelCache::IS_ACTIVE_YES,
+                'resultCount' => caching\ModelCache::RETURN_ALL,
+                'code' => $code,
+            ]);
+
+            $board = [];
+            foreach($boards as $list) {
+                $board[$list['code']] = $list['name'];
+            }
+            $cache->set(base64_encode(serialize($board)));
+	}else {
+		$board = unserialize(base64_decode($cache->get()));
+	}
         return $board;
     }
     

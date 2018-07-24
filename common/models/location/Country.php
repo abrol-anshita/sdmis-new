@@ -4,6 +4,7 @@ namespace common\models\location;
 
 use Yii;
 use common\models\base\Country AS BaseCountry;
+use common\components\caching\base\Cache as BaseCache;
 
 /**
  * Description of Country
@@ -35,7 +36,17 @@ class Country extends BaseCountry
         ];
     }
     
-    public function attributeLabels()
+    public function afterSave($insert, $changedAttributes) 
+    {
+        $cache = new BaseCache();
+        $cache->key = self::className();
+        if ($cache->exists()) {
+            $cache->delete();
+	}
+        return parent::afterSave($insert, $changedAttributes);
+    }
+
+        public function attributeLabels()
     {
         $baseAttr = parent::attributeLabels();
         $myArrs = [
@@ -78,21 +89,28 @@ class Country extends BaseCountry
 
     public static function getCountryDropdown($params = [])
     {
-        $queryParams = [
-            'selectCols' => [
-                'country.code', 'country.name'
-            ],
-            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
-            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
-            'resultCount' => 'all',
-            'orderBy' => ['country.name' => SORT_ASC]
-        ];
-        $countryModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
-        $list = [];
-        if ($countryModel !== NULL) {
-            foreach ($countryModel as $country) {
-                $list[$country['code']] = $country['name'];
+        $cache = new BaseCache();
+        $cache->key = self::className();
+        if (!$cache->exists()) {
+            $queryParams = [
+                'selectCols' => [
+                    'country.code', 'country.name'
+                ],
+                'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+                'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+                'resultCount' => 'all',
+                'orderBy' => ['country.name' => SORT_ASC]
+            ];
+            $countryModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+            $list = [];
+            if ($countryModel !== NULL) {
+                foreach ($countryModel as $country) {
+                    $list[$country['code']] = $country['name'];
+                }
             }
+            $cache->set(base64_encode(serialize($list)));
+        }else {
+            $list = unserialize(base64_decode($cache->get()));
         }
         return $list;
     }

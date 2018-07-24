@@ -4,6 +4,7 @@ namespace common\models\location;
 
 use Yii;
 use common\models\base\State AS BaseState;
+use common\components\caching\base\Cache as BaseCache;
 
 /**
  * Description of State
@@ -34,7 +35,7 @@ class State extends BaseState
             \components\behaviors\GuidBehavior::className()
         ];
     }
-    
+      
     public function attributeLabels()
     {
         $baseAttr = parent::attributeLabels();
@@ -111,15 +112,23 @@ class State extends BaseState
             'resultCount' => 'all',
             'orderBy' => ['state.name' => SORT_ASC]
         ];
-        $stateModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
-        $list = [];
-        if ($stateModel !== NULL) {
-            foreach ($stateModel as $state) {
-                $list[$state['code']] = $state['name'];
+        $queryParams = \yii\helpers\ArrayHelper::merge($queryParams, $params);
+        $cache = new BaseCache();
+        $cache->key = self::className(). '-' . md5(base64_encode(serialize($queryParams)));
+        if (!$cache->exists()) {
+            $stateModel = self::findByParams($queryParams);
+            $list = [];
+            if ($stateModel !== NULL) {
+                foreach ($stateModel as $state) {
+                    $list[$state['code']] = $state['name'];
+                }
             }
+            $cache->set(base64_encode(serialize($list)));
+        }else {
+            $list = unserialize(base64_decode($cache->get()));
         }
-       
         return $list;
+        
     }
     
     public static function getName($code, $params = [])

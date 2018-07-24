@@ -10,7 +10,7 @@ $this->title = 'Locate (AI) (Study centre)';
 $this->params['breadcrumbs'][] = $this->title;
 $this->registerJs('RegistrationController.createUpdate();');
 ?>
-<?php $form = ActiveForm::begin(['id' => 'login-form', 'options'=>['class'=> 'login__main', 'autocomplete' => 'off']]); ?>
+<?php $form = ActiveForm::begin(['id' => 'locate-ai-form', 'options'=>['autocomplete' => 'off']]); ?>
 <div class="container">
     <div class="row">
         <div class="col-12">

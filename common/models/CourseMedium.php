@@ -4,6 +4,7 @@ namespace common\models;
 
 use Yii;
 use common\models\base\CourseMedium as BaseCourseMedium;
+use common\components\caching\base\Cache as BaseCache;
 
 /**
  * This is the model class for table "course_medium".
@@ -59,6 +60,13 @@ class CourseMedium extends BaseCourseMedium
         if (isset($params['mediumCode'])) {
             $modelAQ->andWhere($tableName.'.medium_code =:mediumCode', [':mediumCode' => $params['mediumCode']]);
         }
+        
+        if(isset($params['joinWithMedium']) && in_array($params['joinWithMedium'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithMedium']}('medium', 'medium.code = course_medium.medium_code');
+        }
+        if(isset($params['isActive'])) {
+            $modelAQ->andWhere($tableName.'.is_active =:isActive', [':isActive' => $params['isActive']]);
+        }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
@@ -80,20 +88,30 @@ class CourseMedium extends BaseCourseMedium
     
     public static function getMediumDropdown($courseCode = NULL)
     {
-        
-        $mediumModel =  self::find()
-                ->select('course_medium.*, medium.code, medium.name')
-                ->leftJoin('medium', 'medium.code = course_medium.medium_code')
-                ->where('course_medium.course_code=:courseCode', [':courseCode' => $courseCode])
-                ->orderBy(['medium.name' => SORT_ASC])
-                ->asArray()
-                ->all();
-        $list = [];
-        if ($mediumModel !== NULL) {
-            foreach ($mediumModel as $value) {
-                $list[$value['code']] = $value['name'];
-            }
+        $params = [
+            'selectCols' => 'course_medium.*, medium.code, medium.name',
+            'joinWithMedium' => 'leftJoin',
+            'isActive' => 1,
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'orderBy' => ['medium.name' => SORT_ASC],
+        ];
+        if(isset($courseCode)){
+            $params ['courseCode'] = $courseCode;
         }
+        $cache = new BaseCache();
+        $cache->key = self::className() . '-' . md5(base64_encode(serialize($params)));
+        if (!$cache->exists()) {
+            $mediumModel = self::findByParams($params);
+            $list = [];
+            if ($mediumModel !== NULL) {
+                foreach ($mediumModel as $value) {
+                    $list[$value['code']] = $value['name'];
+                }
+            }
+            $cache->set(base64_encode(serialize($list)));
+	}else {
+            $list = unserialize(base64_decode($cache->get()));
+	}
        
         return $list;
        

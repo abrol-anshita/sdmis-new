@@ -4,7 +4,7 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 
 ?>
-<div class="studycenter__main-content">
+<div class="studycenter__main-content fullwidth">
 <?php foreach($studyCenterData as $value): ?>
     <div class="studycenter__main-content--tile">
         <div class="ai-data">

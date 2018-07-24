@@ -3,7 +3,6 @@ $params = [
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
 ];
 $docReasonList = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_DOC_REASON, $params);
-
 ?>
 <div id="notificationModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel">
     <div class="modal-dialog" role="document">
@@ -19,9 +18,11 @@ $docReasonList = \common\models\MessageTemplate::findByType(\common\models\Messa
                 <div class="form-group">
                     <select class="chzn-select document--reason">
                         <option value="">Select Reason</option>
-                        <?php foreach ($docReasonList as $doc): ?>
-                            <option value="<?= $doc['id'] ?>"><?= $doc['template'] ?></option>
-                        <?php endforeach; ?>
+                        <?php if(!empty($docReasonList)): ?>
+                            <?php foreach ($docReasonList as $doc): ?>
+                                <option value="<?= $doc['guid'] ?>"><?= $doc['template'] ?></option>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
                     </select>
                 </div>
                 <div class="form-group">
