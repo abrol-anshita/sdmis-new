@@ -54,11 +54,6 @@ class Course extends BaseCourse
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
-    
-    public static function findById($id, $params = [])
-    {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
-    }
 
     public static function findByGuid($guid, $params = [])
     {

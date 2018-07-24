@@ -30,7 +30,7 @@ $this->registerJs('ExaminerController.summary()');
                                                 <option value="">More Options</option>
                                                 <option value="delete-all">Delete All</option>
                                                 <option value="download-all">Download All</option>
-                                                <?php if(Yii::$app->user->hasAdminUser()):?>
+                                                <?php if(Yii::$app->user->hasAdminRole()):?>
                                                     <option value="verified-all">Mark As Verified</option>
                                                 <?php endif;?>
                                             </select>
@@ -114,7 +114,7 @@ $this->registerJs('ExaminerController.summary()');
                                                 'format' => 'raw',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
-                                                'visible' => \Yii::$app->user->hasAdminUser(),
+                                                'visible' => \Yii::$app->user->hasAdminRole(),
                                                 'value' => function ($model) {
                                                     if ($model->is_verified) {
                                                         return Html::a("<span class='badge badge-success'><span class='title'>Verified</span></span>", "javascript:;", ['title' => 'Verified']);

@@ -15,8 +15,8 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasExaminerUser() 
-                || (\yii\helpers\ArrayHelper::isIn($action->id, ['verify-paper', 'verified-all']) && Yii::$app->user->hasAdminUser())) {
+        if (!Yii::$app->user->hasExaminerRole() 
+                || (\yii\helpers\ArrayHelper::isIn($action->id, ['verify-paper', 'verified-all']) && Yii::$app->user->hasAdminRole())) {
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
 
@@ -261,7 +261,7 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
 
         foreach ($examPaperIds as $id) {
             $model = $this->__ExamPaperModel(NULL, $id);
-            $zip->addFromString(basename($model->filename), $model->filecontent);
+            $zip->addFromString(basename($model->filename), (string) $model->filecontent);
         }
 
         $zip->close();

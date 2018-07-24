@@ -46,7 +46,7 @@ class UploadForm extends \yii\base\Model
         $transaction = \Yii::$app->db->beginTransaction();
         try {
 
-            $courseModel = \common\models\Course::findById($this->course_code);
+            $courseModel = \common\models\Course::findByCode($this->course_code);
             if ($courseModel === NULL) {
                 throw new \components\exceptions\AppException("Invalid course.");
             }
@@ -76,7 +76,7 @@ class UploadForm extends \yii\base\Model
                         }
 
 
-                        $subjectModel = \common\models\Subject::findByCourseCode($courseModel['code'], ['subjectCode' => $this->subject_id]);
+                        $subjectModel = \common\models\Subject::findByCourseCode($courseModel['code'], ['code' => $this->subject_id]);
                         if ($subjectModel === NULL) {
                             throw new \components\exceptions\AppException("Invalid Subject.");
                         }

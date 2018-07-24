@@ -30,7 +30,7 @@ $this->registerJs('ExaminerController.summary()');
                                                 <option value="">More Options</option>
                                                 <option value="delete-all">Delete All</option>
                                                 <option value="download-all">Download All</option>
-                                                <?php if(Yii::$app->user->hasAdminUser()):?>
+                                                <?php if(Yii::$app->user->hasAdminRole()):?>
                                                     <option value="verified-all">Mark As Verified</option>
                                                 <?php endif;?>
                                             </select>
@@ -119,7 +119,7 @@ $this->registerJs('ExaminerController.summary()');
                                                         return Html::a("<span class='badge badge-success'><span class='title'>Verified</span></span>", "javascript:;", ['title' => 'Verified']);
                                                     }
                                                     else {
-                                                        return Html::a("<span class='badge badge-danger'><span class='title'>Pending</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => (Yii::$app->user->hasAdminUser() ? 'updateExamPaper' : '' ), 'title' => 'Pending', 'data-url' => yii\helpers\Url::toRoute(['modules/examiner/verify-paper', 'guid' => $model->guid])]);
+                                                        return Html::a("<span class='badge badge-danger'><span class='title'>Pending</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => (Yii::$app->user->hasAdminRole() ? 'updateExamPaper' : '' ), 'title' => 'Pending', 'data-url' => yii\helpers\Url::toRoute(['modules/examiner/verify-paper', 'guid' => $model->guid])]);
                                                     }
                                                 },
                                             ],
@@ -129,7 +129,7 @@ $this->registerJs('ExaminerController.summary()');
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                   return '<a href="'.yii\helpers\Url::toRoute(['modules/examiner/download', 'guid' => $model->guid]).'"><i class="fa fa-cloud-download"></i></a>';
+                                                   return '<a href="'.yii\helpers\Url::toRoute(['modules/examiner/download', 'guid' => $model->guid]).'" data-pjax=0><i class="fa fa-cloud-download"></i></a>';
                                                 },
                                             ],
                                             [
