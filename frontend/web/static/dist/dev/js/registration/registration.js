@@ -801,7 +801,41 @@ RegistrationController.CreateUpdate = (function ($) {
             max_selected_options: 5,
             width: '100%'
         });
+        
+        $('.prev_toc').on('change', function () {
+            var toc = $(this).val();
+            if (toc == 0) {
+                return;
+            }
+            var id = $(this).attr('id');
+            
+            var subjectCode = $('#registrationform-previous_subject' + id.match(/\d+/)).val();
+            if(!subjectCode || subjectCode === 'undefined' || subjectCode == ''){
+                return;
+            }
+            $('.main__subject').each(function () {
+                var arr = $(this).val();
+                if (arr) {
+                    if (typeof arr !== 'undefined' && arr.length > 0 && arr.contains(subjectCode)) {
+                        alert('You have already selected this under main subject');
+                        $('#' + id).val('');
+                        $('#' + id).trigger("chosen:updated");
+                    }
+                }
 
+            });
+
+            $('.main__subject_single').each(function () {
+                var arr = $(this).val();
+                if (arr) {
+                    if (subjectCode == arr) {
+                        alert('You have already selected this under main subject');
+                        $('#' + id).val('');
+                        $('#' + id).trigger("chosen:updated");
+                    }
+                }
+            });
+        });
 //        $('.multi__subject').on('change', function () {
 //            var elem = $(this);
 //            var subjects = $(this).val();
@@ -831,6 +865,22 @@ RegistrationController.CreateUpdate = (function ($) {
 //            $(elem).searchableOptionList({});
 //            alert(subjects);
 //        });
+        function checkSubject(subjectCode) {
+            var result = "";
+            $.ajax({
+                url:'check-subject',
+                method: 'post',
+                data: {subjectCode: subjectCode},
+                async: false,  
+                success:function(data) {
+                    if(data.status === 1){
+                        result = data.isPractical;
+                    }
+                }
+           });
+           return result;
+        }
+        
         $('#SubjectDetailForm').on('beforeSubmit', function () {
             var tocCount = 0;
             var subjectCount = 0;
@@ -868,6 +918,32 @@ RegistrationController.CreateUpdate = (function ($) {
                 }
             });
             if (existName) {
+                return false;
+            }
+            var isPractical = false;
+            $('.prev__subject').each(function (index) {
+                index += 1;
+                var subjectCode = $(this).val();
+                var subjectName = $(this).find(":selected").text();
+                var id = $(this).attr('id');
+                
+                if(subjectCode === 'undefined' || subjectCode === ''){
+                    return;
+                }
+                if($('#registrationform-previous_toc' + id.match(/\d+/)).val() != 1){
+                    return;
+                }
+                
+                var result = checkSubject(subjectCode);
+                if(result === true && $('#registrationform-previous_practical' + id.match(/\d+/)).val() == ''){
+                    alert('Please fill practical marks for ' + subjectName);
+                    isPractical = result;
+                }
+                if (isPractical) {
+                    return false;
+                }
+            });
+            if (isPractical) {
                 return false;
             }
             $('.main__subject').each(function () {

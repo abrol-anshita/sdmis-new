@@ -21,7 +21,7 @@ class RegistrationController extends AppController {
         $controllerBehaviors = [
             'ajax' => [
                 'class' => \components\filters\AjaxFilter::className(),
-                'only' => ['get-district', 'send-otp', 'validate-otp', 're-send-otp', 'get-board-detail', 'get-state', 'get-pincode', 'get-exam-center', 'submit-study-center', 'remove-study-center', 'check-study-center-status', 'check-student-data']
+                'only' => ['get-district', 'send-otp', 'validate-otp', 're-send-otp', 'get-board-detail', 'get-state', 'get-pincode', 'get-exam-center', 'submit-study-center', 'remove-study-center', 'check-study-center-status', 'check-student-data', 'check-subject']
             ],
             'access' => [
                 'class' => \components\behaviors\AccessControl::className(),
@@ -1005,6 +1005,29 @@ class RegistrationController extends AppController {
         return $this->render('_check_admission_statys', [
             'model' => $model
         ]);
+    }
+    
+    public function actionCheckSubject() {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            if (empty($postData['subjectCode'])) {
+                throw new \components\exceptions\AppException('Invalid Args supplied !!');
+            }
+
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $subjectDetail = \common\models\Subject::findByCode($postData['subjectCode']);
+            if (!empty($subjectDetail)) {
+                return [
+                    'status' => 1,
+                    'isPractical' => $subjectDetail['is_practical'] ? true : false
+                ];
+            }
+
+            return [
+                'status' => 0,
+                'isPractical' => false,
+            ];
+        }
     }
 
 }

@@ -791,15 +791,16 @@ class RegistrationForm extends \yii\base\Model {
             $student->form_step = 3;
         }
         if ($student->save()) {
-            if (!empty($this->previous_subject1)) {
-                $params = [
-                    'subjectCode' => $this->previous_subject1,
+            $params = [
+                    'resultCount' => 'all',
                     'resultFormat' => 'object'
-                ];
-                $previousSubject1 = \common\models\StudentPreviousSubject::findByStudentId($student->id, $params);
-                if (empty($previousSubject1)) {
-                    $previousSubject1 = new \common\models\StudentPreviousSubject;
-                }
+            ];
+            $previousSubject = \common\models\StudentPreviousSubject::findByStudentId($student->id, $params);
+            foreach ($previousSubject as  $value) {
+                $value->delete();
+            }
+            if (!empty($this->previous_subject1)) {
+                $previousSubject1 = new \common\models\StudentPreviousSubject;
                 $previousSubject1->student_id = $student->id;
                 $previousSubject1->subject_code = $this->previous_subject1;
                 $previousSubject1->subject_name = \common\models\Subject::getName($this->previous_subject1);
@@ -810,14 +811,7 @@ class RegistrationForm extends \yii\base\Model {
             }
 
             if (!empty($this->previous_subject2)) {
-                $params = [
-                    'subjectCode' => $this->previous_subject2,
-                    'resultFormat' => 'object'
-                ];
-                $previousSubject2 = \common\models\StudentPreviousSubject::findByStudentId($student->id, $params);
-                if (empty($previousSubject2)) {
-                    $previousSubject2 = new \common\models\StudentPreviousSubject;
-                }
+                $previousSubject2 = new \common\models\StudentPreviousSubject;
                 $previousSubject2->student_id = $student->id;
                 $previousSubject2->subject_code = $this->previous_subject2;
                 $previousSubject2->subject_name = \common\models\Subject::getName($this->previous_subject2);
@@ -828,14 +822,7 @@ class RegistrationForm extends \yii\base\Model {
             }
 
             if (!empty($this->previous_subject3)) {
-                $params = [
-                    'subjectCode' => $this->previous_subject3,
-                    'resultFormat' => 'object'
-                ];
-                $previousSubject3 = \common\models\StudentPreviousSubject::findByStudentId($student->id, $params);
-                if (empty($previousSubject3)) {
-                    $previousSubject3 = new \common\models\StudentPreviousSubject;
-                }
+                $previousSubject3 = new \common\models\StudentPreviousSubject;
                 $previousSubject3->student_id = $student->id;
                 $previousSubject3->subject_code = $this->previous_subject3;
                 $previousSubject3->subject_name = \common\models\Subject::getName($this->previous_subject3);
@@ -846,14 +833,7 @@ class RegistrationForm extends \yii\base\Model {
             }
 
             if (!empty($this->previous_subject4)) {
-                $params = [
-                    'subjectCode' => $this->previous_subject4,
-                    'resultFormat' => 'object'
-                ];
-                $previousSubject4 = \common\models\StudentPreviousSubject::findByStudentId($student->id, $params);
-                if (empty($previousSubject4)) {
-                    $previousSubject4 = new \common\models\StudentPreviousSubject;
-                }
+                $previousSubject4 = new \common\models\StudentPreviousSubject;
                 $previousSubject4->student_id = $student->id;
                 $previousSubject4->subject_code = $this->previous_subject4;
                 $previousSubject4->subject_name = \common\models\Subject::getName($this->previous_subject4);
@@ -864,14 +844,7 @@ class RegistrationForm extends \yii\base\Model {
             }
 
             if (!empty($this->previous_subject5)) {
-                $params = [
-                    'subjectCode' => $this->previous_subject5,
-                    'resultFormat' => 'object'
-                ];
-                $previousSubject5 = \common\models\StudentPreviousSubject::findByStudentId($student->id, $params);
-                if (empty($previousSubject5)) {
-                    $previousSubject5 = new \common\models\StudentPreviousSubject;
-                }
+                $previousSubject5 = new \common\models\StudentPreviousSubject;
                 $previousSubject5->student_id = $student->id;
                 $previousSubject5->subject_code = $this->previous_subject5;
                 $previousSubject5->subject_name = \common\models\Subject::getName($this->previous_subject5);
@@ -882,14 +855,7 @@ class RegistrationForm extends \yii\base\Model {
             }
 
             if (!empty($this->previous_subject6)) {
-                $params = [
-                    'subjectCode' => $this->previous_subject6,
-                    'resultFormat' => 'object'
-                ];
-                $previousSubject6 = \common\models\StudentPreviousSubject::findByStudentId($student->id, $params);
-                if (empty($previousSubject6)) {
-                    $previousSubject6 = new \common\models\StudentPreviousSubject;
-                }
+                $previousSubject6 = new \common\models\StudentPreviousSubject;
                 $previousSubject6->student_id = $student->id;
                 $previousSubject6->subject_code = $this->previous_subject6;
                 $previousSubject6->subject_name = \common\models\Subject::getName($this->previous_subject6);
@@ -900,14 +866,7 @@ class RegistrationForm extends \yii\base\Model {
             }
 
             if (!empty($this->previous_subject7)) {
-                $params = [
-                    'subjectCode' => $this->previous_subject7,
-                    'resultFormat' => 'object'
-                ];
-                $previousSubject7 = \common\models\StudentPreviousSubject::findByStudentId($student->id, $params);
-                if (empty($previousSubject7)) {
-                    $previousSubject7 = new \common\models\StudentPreviousSubject;
-                }
+                $previousSubject7 = new \common\models\StudentPreviousSubject;
                 $previousSubject7->student_id = $student->id;
                 $previousSubject7->subject_code = $this->previous_subject7;
                 $previousSubject7->subject_name = \common\models\Subject::getName($this->previous_subject7);
@@ -1250,7 +1209,7 @@ class RegistrationForm extends \yii\base\Model {
         if (!empty($this->previous_toc7)) {
             $tocCount[] = $this->previous_subject7;
         }
-
+        
         if (Yii::$app->student->identity->course_code === \common\models\Course::SECONDARY) {
             if (!empty($this->previous_group_aa)) {
                 foreach ($this->previous_group_aa as $key => $value) {
@@ -1310,7 +1269,69 @@ class RegistrationForm extends \yii\base\Model {
                 throw new \components\exceptions\AppException('You have to apply in atleast one pilot subject');
             }
         }
+        if(!empty($this->previous_subject1) && !empty($this->previous_toc1)){
+            $result = $this->checkIsPractical($this->previous_subject1);
+            if($result && empty($this->previous_practical1)){
+                 throw new \components\exceptions\AppException('Please fill Practical marks for Practical TOC Subject '
+                         . \common\models\Subject::getName($this->previous_subject1));
+            }
+        }
+        if(!empty($this->previous_subject2) && !empty($this->previous_toc2)){
+            $result = $this->checkIsPractical($this->previous_subject2);
+            if($result && empty($this->previous_practical2)){
+                 throw new \components\exceptions\AppException('Please fill Practical marks for Practical TOC Subject '
+                         . \common\models\Subject::getName($this->previous_subject2));
+            }
+        }
+        if(!empty($this->previous_subject3) && !empty($this->previous_toc3)){
+            $result = $this->checkIsPractical($this->previous_subject3);
+            if($result && empty($this->previous_practical3)){
+                 throw new \components\exceptions\AppException('Please fill Practical marks for Practical TOC Subject '
+                         . \common\models\Subject::getName($this->previous_subject3));
+            }
+        }
+        if(!empty($this->previous_subject4) && !empty($this->previous_toc4)){
+            $result = $this->checkIsPractical($this->previous_subject4);
+            if($result && empty($this->previous_practical4)){
+                 throw new \components\exceptions\AppException('Please fill Practical marks for Practical TOC Subject '
+                         . \common\models\Subject::getName($this->previous_subject4));
+            }
+        }
+        if(!empty($this->previous_subject5) && !empty($this->previous_toc5)){
+            $result = $this->checkIsPractical($this->previous_subject5);
+            if($result && empty($this->previous_practical5)){
+                 throw new \components\exceptions\AppException('Please fill Practical marks for Practical TOC Subject '
+                         . \common\models\Subject::getName($this->previous_subject5));
+            }
+        }
+        if(!empty($this->previous_subject6) && !empty($this->previous_toc6)){
+            $result = $this->checkIsPractical($this->previous_subject6);
+            if($result && empty($this->previous_practical6)){
+                 throw new \components\exceptions\AppException('Please fill Practical marks for Practical TOC Subject '
+                         . \common\models\Subject::getName($this->previous_subject6));
+            }
+        }
+        if(!empty($this->previous_subject7) && !empty($this->previous_toc7)){
+            $result = $this->checkIsPractical($this->previous_subject7);
+            if($result && empty($this->previous_practical7)){
+                 throw new \components\exceptions\AppException('Please fill Practical marks for Practical TOC Subject '
+                         . \common\models\Subject::getName($this->previous_subject7));
+            }
+        }
+        
         return true;
+    }
+    
+    private function checkIsPractical($subjectCode = NULL)
+    {
+        $subjectDetail = \common\models\Subject::findByCode($subjectCode);
+        if(empty($subjectDetail)){
+            return false;
+        }
+        if(!empty($subjectDetail) && $subjectDetail['is_practical'] == 1){
+            return true;
+        }
+        return false;
     }
 
     public function loadStudyCenter() {
