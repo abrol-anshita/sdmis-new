@@ -44,7 +44,7 @@ $form = ActiveForm::begin([
                                         <div class="col-12 col-md-4">
                                             <?=
                                                     $form->field($model, 'exam_center_country', [
-                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label']])
                                                     ->dropDownList(\common\models\location\Country::getCountryDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Country'])
                                                     ->label('<span class="is__form__label--title">Country</span>');
@@ -53,7 +53,7 @@ $form = ActiveForm::begin([
                                         <div class="col-12 col-md-4">
                                             <?=
                                                     $form->field($model, 'exam_center_state', [
-                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label']])
                                                     ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT'])
                                                     ->label('<span class="is__form__label--title">State/UT</span>');
@@ -62,7 +62,7 @@ $form = ActiveForm::begin([
                                         <div class="col-12 col-md-4">
                                             <?=
                                                     $form->field($model, 'exam_center_district', [
-                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label']])
                                                     ->dropDownList(\common\models\location\District::getDistrictDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select District'])
                                                     ->label('<span class="is__form__label--title">District</span>');
@@ -71,7 +71,7 @@ $form = ActiveForm::begin([
                                         <div class="col-12 col-md-4">
                                             <?=
                                                     $form->field($model, 'exam_center', [
-                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label']])
                                                     ->dropDownList(\common\models\ExamCenter::getExamCenterDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Exam Center'])
                                                     ->label('<span class="is__form__label--title">Exam Center</span>');

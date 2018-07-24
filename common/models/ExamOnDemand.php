@@ -134,7 +134,7 @@ class ExamOnDemand extends BaseExamOnDemand
         return self::findByParams($params);
     }
     
-    public function getStudentExamDates($centerCode)
+    public static function getStudentExamDates($centerCode)
     {
         $data =  self::find()
                 ->select('exam_on_demand.*, subject.name')

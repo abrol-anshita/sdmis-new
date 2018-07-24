@@ -774,19 +774,10 @@ class RegistrationController extends AppController {
             }
             $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId($this->studentId, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
-                        'studyCenterCode' => $postData['code']
+                        'studyCenterId' => $postData['code']
             ]);
             if (!empty($studentStudyCenter)) {
                 if ($studentStudyCenter->delete()) {
-                    $studyCenterSeat = \common\models\StudyCenterSeat::find()->where([
-                                'study_center_code' => $postData['code'],
-                                'stream_code' => $this->_studentModel->stream_code,
-                                'block_code' => $this->_studentModel->block_code
-                            ])->one();
-                    if (!empty($studyCenterSeat)) {
-                        $studyCenterSeat->seats_consumed -= 1;
-                        $studyCenterSeat->save();
-                    }
                     return [
                         'status' => 1,
                         'message' => 'Preference deleted successfully'
