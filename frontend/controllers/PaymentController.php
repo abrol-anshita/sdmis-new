@@ -40,7 +40,7 @@ class PaymentController extends HomeController {
         $transactionModel = new \common\models\Transaction;
         $orderId = $transactionModel->createTransactionId('PU');
         
-        $fees = 1;//Yii::$app->session->get(Yii::$app->student->identity->id.'-'. \common\models\StudentFees::ADMISSION);
+        $fees = Yii::$app->session->get(Yii::$app->student->identity->id.'-'. \common\models\StudentFee::MODULE_ADMISSION);
         $studentFeesId = Yii::$app->session->get(Yii::$app->student->identity->id.'-'. 'studentFeeId');
         if (empty($fees)) {
             throw new \components\exceptions\AppException("Oops! No fees found", 404);

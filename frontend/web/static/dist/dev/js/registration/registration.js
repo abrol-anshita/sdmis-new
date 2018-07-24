@@ -1298,7 +1298,7 @@ RegistrationController.CreateUpdate = (function ($) {
                         ajaxSent = true;
                         $('#StudyCenterForm').submit();
                     } else {
-                        alert('You have to select all 3 preference !!');
+                        alert('You have to select atleast one preference !!');
                     }
                 }
             });

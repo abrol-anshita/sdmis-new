@@ -155,7 +155,7 @@ class StudyCenter extends BaseStudyCenter {
 
         foreach ($data as $key => $value) {
             $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId(Yii::$app->student->identity->id, [
-                        'studyCenterCode' => $value['code'],
+                        'studyCenterId' => $value['id'],
             ]);
             if(!empty($studentStudyCenter)){
                 $data[$key]['perference'] = $studentStudyCenter['perference'];

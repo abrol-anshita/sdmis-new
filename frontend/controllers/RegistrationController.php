@@ -275,9 +275,9 @@ class RegistrationController extends AppController {
         $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
         $studentDocuments = \common\models\StudentDocument::getDocuments($this->studentId);
         if ($this->_studentModel->pay_status != 1) {
-            $fees = \common\models\StudentFees::calculateStudentFees();
+            $fees = \common\models\StudentFee::calculateStudentFees();
         }
-        $studentFees = \common\models\StudentFees::getStudentFees();
+        $studentFees = \common\models\StudentFee::getStudentFees();
         Yii::$app->session->remove($this->studentId . '-' . \common\models\StudentFee::MODULE_ADMISSION);
         Yii::$app->session->remove($this->studentId . '-' . 'studentFeeId');
         Yii::$app->session->remove('paymentMethod');
@@ -290,10 +290,10 @@ class RegistrationController extends AppController {
             Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_ADMISSION, $studentFees['totalFees']);
             Yii::$app->session->set($this->studentId . '-' . 'studentFeeId', $studentFees['id']);
             Yii::$app->session->set('paymentMethod', $postParams['paymentMethod']);
-            if ($postParams['paymentMethod'] == \common\models\StudentFees::ICICI) {
+            if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
                 return $this->redirect(['payment/icici-payment']);
             }
-            if ($postParams['paymentMethod'] == \common\models\StudentFees::UBI || $postParams['paymentMethod'] == \common\models\StudentFees::IDBI) {
+            if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_UBI || $postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_IDBI) {
                 return $this->redirect(['payment/payu-payment']);
             }
         }
@@ -698,17 +698,10 @@ class RegistrationController extends AppController {
         if (Yii::$app->request->isAjax) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             $postData = Yii::$app->request->post();
-            if (empty($postData) && empty($postData['disrtict'])) {
+            if (empty($postData) && empty($postData['district'])) {
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
             }
-            $district = \common\models\location\District::findByCode($postData['district']);
-            if (empty($district['region_code'])) {
-                return [
-                    'status' => 0,
-                    'message' => 'No study centers found for this district'
-                ];
-            }
-            $studyCenters = \common\models\StudyCenter::findByRegionalCenterCode($district['region_code']);
+            $studyCenters = \common\models\StudyCenter::findByRegionalCenterCode($postData['district']);
             if (!empty($studyCenters)) {
                 return [
                     'status' => 1,
@@ -731,10 +724,10 @@ class RegistrationController extends AppController {
             }
             $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId($this->studentId, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
-                        'studyCenterCode' => $postData['code']
+                        'studyCenterId' => $postData['code']
             ]);
             $studyCenterSeat = \common\models\StudyCenterSeat::find()->where([
-                        'study_center_code' => $postData['code'],
+                        'study_center_id' => $postData['code'],
                         'stream_code' => $this->_studentModel->stream_code,
                         'block_code' => $this->_studentModel->block_code
                     ])->one();
@@ -751,14 +744,14 @@ class RegistrationController extends AppController {
             } else {
                 $studentStudyCenter = new \common\models\StudentStudyCenter;
                 $studentStudyCenter->student_id = $this->studentId;
-                $studentStudyCenter->study_center_code = $postData['code'];
+                $studentStudyCenter->study_center_id = $postData['code'];
                 $studentStudyCenter->perference = $postData['pref'];
                 $newPreference = 1;
             }
             if ($studyCenterSeat->seats_consumed < $studyCenterSeat->seats_available && $studentStudyCenter->save()) {
                 if ($newPreference) {
                     $studyCenterSeat->seats_consumed += 1;
-                    $studyCenterSeat->save();
+//                    $studyCenterSeat->save();
                 }
                 return [
                     'status' => 1,
@@ -820,7 +813,7 @@ class RegistrationController extends AppController {
                 foreach ($studentStudyCenter as $key => $value) {
                     $count += 1;
                 }
-                if ($count == 3) {
+                if ($count >= 1) {
                     return [
                         'status' => 1
                     ];

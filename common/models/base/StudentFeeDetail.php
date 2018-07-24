@@ -40,7 +40,7 @@ class StudentFeeDetail extends \yii\db\ActiveRecord
             [['student_fees_id', 'no_of_unit', 'created_on', 'modified_on'], 'integer'],
             [['component_amount', 'unit_rate'], 'number'],
             [['component_type'], 'string', 'max' => 255],
-            [['student_fees_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudentFees::className(), 'targetAttribute' => ['student_fees_id' => 'id']],
+            [['student_fees_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudentFee::className(), 'targetAttribute' => ['student_fees_id' => 'id']],
         ];
     }
 
@@ -65,6 +65,6 @@ class StudentFeeDetail extends \yii\db\ActiveRecord
      */
     public function getStudentFees()
     {
-        return $this->hasOne(StudentFees::className(), ['id' => 'student_fees_id']);
+        return $this->hasOne(StudentFee::className(), ['id' => 'student_fees_id']);
     }
 }

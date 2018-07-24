@@ -36,15 +36,17 @@
             <div class="is__preference__list-view--rs">
                 <ul>
                     <li class="label">Preference</li>
-                    <li id="<?= $value['code']. '_1_'. $key ?>" class="select_center_preference <?php if($value['perference'] == 1) {echo 'active';} ?>" data-code="<?= $value['code'] ?>" data-pref="1">
-                        <a href="javascript:;">1</a>
-                    </li>
-                    <li id="<?= $value['code']. '_2_'. $key ?>" class="select_center_preference <?php if($value['perference'] == 2) {echo 'active';} ?>" data-code="<?= $value['code'] ?>" data-pref="2">
-                        <a href="javascript:;">2</a>
-                    </li>
-                    <li id="<?= $value['code']. '_3_'. $key ?>" class="select_center_preference <?php if($value['perference'] == 3) {echo 'active';} ?>" data-code="<?= $value['code'] ?>" data-pref="3">
-                        <a href="javascript:;">3</a>
-                    </li>
+                    <?php if($value['seats_available'] -  $value['seats_consumed'] > 0){ ?>
+                        <li id="<?= $value['id']. '_1_'. $key ?>" class="select_center_preference <?php if($value['perference'] == 1) {echo 'active';} ?>" data-code="<?= $value['id'] ?>" data-pref="1">
+                            <a href="javascript:;">1</a>
+                        </li>
+                        <li id="<?= $value['id']. '_2_'. $key ?>" class="select_center_preference <?php if($value['perference'] == 2) {echo 'active';} ?>" data-code="<?= $value['id'] ?>" data-pref="2">
+                            <a href="javascript:;">2</a>
+                        </li>
+                        <li id="<?= $value['id']. '_3_'. $key ?>" class="select_center_preference <?php if($value['perference'] == 3) {echo 'active';} ?>" data-code="<?= $value['id'] ?>" data-pref="3">
+                            <a href="javascript:;">3</a>
+                        </li>
+                    <?php }?>
                 </ul>
             </div>
         </div>

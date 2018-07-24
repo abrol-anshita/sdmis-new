@@ -382,7 +382,7 @@ $form = ActiveForm::begin([
                             <li class="is__form is__form__check-inc">
                                 <div class="radio pull-left">
                                     <label>
-                                        <input name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFees::UBI ?>" type="radio" checked>
+                                        <input name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio" checked>
                                         <span for="exampleRadios1">UBI</span>
                                     </label>
                                 </div>
@@ -390,7 +390,7 @@ $form = ActiveForm::begin([
                             <li class="is__form is__form__check-inc">
                                 <div class="radio pull-left">
                                     <label>
-                                        <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFees::IDBI ?>" type="radio">
+                                        <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
                                         <span for="exampleRadios2">IDBI</span>
                                     </label>
                                 </div>
@@ -398,7 +398,7 @@ $form = ActiveForm::begin([
                             <li class="is__form is__form__check-inc">
                                 <div class="radio pull-left">
                                     <label>
-                                        <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFees::ICICI ?>" type="radio">
+                                        <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_ICICI ?>" type="radio">
                                         <span for="exampleRadios2">ICICI</span>
                                     </label>
                                 </div>
@@ -406,7 +406,7 @@ $form = ActiveForm::begin([
                             <li class="is__form is__form__check-inc">
                                 <div class="radio pull-left">
                                     <label>
-                                        <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFees::CSC_Wallet ?>" type="radio">
+                                        <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET ?>" type="radio">
                                         <span for="exampleRadios2">CSC Wallet</span>
                                     </label>
                                 </div>

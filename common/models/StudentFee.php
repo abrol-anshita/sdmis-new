@@ -76,7 +76,7 @@ class StudentFee extends BaseStudentFee
     }
 
     public static function calculateStudentFees() {
-        $fees = \common\models\Fees::findByKeys([
+        $fees = \common\models\Fee::findByKeys([
                     'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(),
                     'streamCode' => Yii::$app->student->identity->stream_code,
                     'courseCode' => Yii::$app->student->identity->course_code
@@ -276,7 +276,7 @@ class StudentFee extends BaseStudentFee
             throw new \components\exceptions\AppException('You have already paid fees !!');
         }
         if (empty($model)) {
-            $model = new StudentFees();
+            $model = new StudentFee();
             $model->student_id = Yii::$app->student->identity->id;
             $model->stream_code = Yii::$app->student->identity->stream_code;
             $model->module = self::MODULE_ADMISSION;
