@@ -14,6 +14,7 @@ use Yii;
  * @property int $stream_code
  * @property int $block_code
  * @property int $course_code
+ * @property int $regional_code
  * @property int $study_center_id
  * @property string $identity_type
  * @property string $identity_no
@@ -108,6 +109,7 @@ use Yii;
  * @property Course $courseCode
  * @property District $districtCode
  * @property Medium $mediumCode
+ * @property Regional $regionalCode
  * @property State $stateCode
  * @property Stream $streamCode
  * @property StudyCenter $studyCenter
@@ -135,7 +137,7 @@ class Student extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['academic_year_code', 'stream_code', 'block_code', 'course_code', 'study_center_id', 'existing_learner', 'country_code', 'state_code', 'district_code', 'medium_code', 'cros_country_code', 'cros_state_code', 'cros_district_code', 'cros_pincode', 'same_as_permanent_address', 'social_class_id', 'is_exserviceman', 'disability_id', 'disadvantage_group_id', 'orphan_id', 'mother_tongue_id', 'nationality_id', 'religion_id', 'previous_qualification_id', 'part_admission', 'father_educational_qualification_id', 'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id', 'annual_family_income_id', 'economically_backward_class_id', 'previous_board', 'x_board', 'is_enrolled_in_science', 'is_email_verified', 'is_mobile_verified', 'exam_center', 'exam_center_country', 'exam_center_state', 'exam_center_district', 'study_center_country', 'study_center_state', 'study_center_district', 'form_step', 'pay_status', 'application_status', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on', 'application_status'], 'integer'],
+            [['academic_year_code', 'stream_code', 'block_code', 'course_code', 'regional_code', 'study_center_id', 'existing_learner', 'country_code', 'state_code', 'district_code', 'medium_code', 'cros_country_code', 'cros_state_code', 'cros_district_code', 'cros_pincode', 'same_as_permanent_address', 'social_class_id', 'is_exserviceman', 'disability_id', 'disadvantage_group_id', 'orphan_id', 'mother_tongue_id', 'nationality_id', 'religion_id', 'previous_qualification_id', 'part_admission', 'father_educational_qualification_id', 'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id', 'annual_family_income_id', 'economically_backward_class_id', 'previous_board', 'x_board', 'is_enrolled_in_science', 'is_email_verified', 'is_mobile_verified', 'exam_center', 'exam_center_country', 'exam_center_state', 'exam_center_district', 'study_center_country', 'study_center_state', 'study_center_district', 'form_step', 'pay_status', 'application_status', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
             [['date_of_birth', 'registration_date'], 'safe'],
             [['gender'], 'string'],
             [['guid'], 'string', 'max' => 40],
@@ -153,6 +155,7 @@ class Student extends \yii\db\ActiveRecord
             [['course_code'], 'exist', 'skipOnError' => true, 'targetClass' => Course::className(), 'targetAttribute' => ['course_code' => 'code']],
             [['district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['district_code' => 'code']],
             [['medium_code'], 'exist', 'skipOnError' => true, 'targetClass' => Medium::className(), 'targetAttribute' => ['medium_code' => 'code']],
+            [['regional_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_code' => 'code']],
             [['state_code'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['state_code' => 'code']],
             [['stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Stream::className(), 'targetAttribute' => ['stream_code' => 'code']],
             [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
@@ -172,6 +175,7 @@ class Student extends \yii\db\ActiveRecord
             'stream_code' => Yii::t('app', 'Stream Code'),
             'block_code' => Yii::t('app', 'Block Code'),
             'course_code' => Yii::t('app', 'Course Code'),
+            'regional_code' => Yii::t('app', 'Regional Code'),
             'study_center_id' => Yii::t('app', 'Study Center ID'),
             'identity_type' => Yii::t('app', 'Identity Type'),
             'identity_no' => Yii::t('app', 'Identity No'),
@@ -329,6 +333,14 @@ class Student extends \yii\db\ActiveRecord
     public function getMediumCode()
     {
         return $this->hasOne(Medium::className(), ['code' => 'medium_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getRegionalCode()
+    {
+        return $this->hasOne(Regional::className(), ['code' => 'regional_code']);
     }
 
     /**

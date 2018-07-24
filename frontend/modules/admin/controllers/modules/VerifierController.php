@@ -109,15 +109,21 @@ class VerifierController extends StudentController
             $model->application_status = \common\models\Student::APPLICATION_STATUS_APPROVED;
         }
 
+        $transaction = \Yii::$app->db->beginTransaction();
 
         try {
-            $result = $model->save(TRUE, ['application_status']);
-            if($result && $model->application_status == \common\models\Student::APPLICATION_STATUS_APPROVED){
-               // \common\models\Student::generateEnrollmentNumber($model->id);
-               // \common\models\Student::sendEnrollmentSuccessEmail($model->id);
+            if ($model->save(TRUE, ['application_status']) && $model->application_status == \common\models\Student::APPLICATION_STATUS_APPROVED) {
+                if (empty($model->enrollment_no) && $model->stream_code === \common\models\Stream::STREAM_1ID) {
+                    (new \common\models\Student)->generateFirstStreamEnrollment($model->id);
+                }
+                else {
+                    (new \common\models\Student)->generateOtherStreamEnrollment($model->id);
+                }
             }
+            $transaction->commit();
         }
         catch (\Exception $ex) {
+            $transaction->rollBack();
             throw new \components\exceptions\AppException($ex->getMessage());
         }
 

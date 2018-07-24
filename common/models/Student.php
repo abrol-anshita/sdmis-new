@@ -219,6 +219,10 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['enrolmentNo'])) {
             $modelAQ->andWhere($tableName . '.enrollment_no =:enrolmentNo', [':enrolmentNo' => $params['enrolmentNo']]);
         }
+        
+        if (isset($params['inStreamCode'])) {
+            $modelAQ->andWhere(['IN', $tableName.'.stream_code', $params['inStreamCode']]);
+        }
 
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
@@ -251,6 +255,7 @@ class Student extends BaseStudent implements IdentityInterface
     
     public function generateFirstStreamEnrollment($studentId)
     {
+ 
         $studentModel = Student::findById($studentId, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
         if ($studentModel == NULL) {
             return FALSE;
@@ -262,7 +267,7 @@ class Student extends BaseStudent implements IdentityInterface
 
         $buildStr = $studentCenterCode . '' . $academicYearCode . '' . $courseCode;
 
-        $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0) + 1, 3, 0)) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' AND study_center_id = '{$studyCenterId}' ) as mu
+        $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0) + 1, 3, 0)) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' AND study_center_id = '{$studentModel->studyCenter->id}' ) as mu
                   SET s.enrollment_no = mu.newEnrollment WHERE s.id = $studentId";
 
 
@@ -285,7 +290,7 @@ class Student extends BaseStudent implements IdentityInterface
         $buildStr = $streamCode . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
 
 
-        $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0)) + 1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' and regional_code = '{$regionalCode}' AND stream_code = '{$streamCode}' and is_existing_learner = 0) AS mu
+        $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0)) + 1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' and regional_code = '{$regionalCode}' AND stream_code = '{$streamCode}' and existing_learner = 0) AS mu
                     SET s.enrollment_no = mu.newEnrollment  WHERE s.id = $studentId";
 
         Yii::$app->db->createCommand($query)->execute();

@@ -33,6 +33,7 @@ class StudentSearch extends \common\models\Student
     public $role;
     public $regional_code;
     public $study_center_id;
+    public $onDemand = FALSE;
 
     /**
      * @inheritdoc
@@ -87,6 +88,10 @@ class StudentSearch extends \common\models\Student
         if (isset($this->regional_code) && !empty($this->regional_code)) {
             $query->innerJoin('study_center', 'study_center.id = student.study_center_id');
             $query->andWhere('study_center.regional_center_code =:regionalCode', [':regionalCode' => $this->regional_code]);
+        }
+        
+        if ($this->onDemand) {
+            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_3ID, \common\models\Stream::STREAM_4ID]]);
         }
 
         $query->andFilterWhere([

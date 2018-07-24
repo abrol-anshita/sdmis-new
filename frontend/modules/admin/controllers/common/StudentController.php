@@ -16,6 +16,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
     protected $role = NULL;
     protected $regionalCode = NULL;
     protected $studyCenterId = NULL;
+    protected $onDemand = FALSE;
 
     public function actionIndex()
     {
@@ -25,6 +26,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             $model->role = $this->role;
             $model->regional_code = $this->regionalCode;
             $model->study_center_id = $this->studyCenterId;
+            $model->onDemand = $this->onDemand;
             $dataProvider = $model->search(\Yii::$app->request->queryParams);
 
             return $this->render('index', [

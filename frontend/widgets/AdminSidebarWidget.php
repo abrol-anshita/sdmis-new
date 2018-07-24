@@ -44,9 +44,28 @@ class AdminSidebarWidget extends Widget
         else if (Yii::$app->user->hasRegionalCenterRole()) {
             $this->regionalCenterMenu();
         }
+        else if (Yii::$app->user->hasOnDemandRole()) {
+            $this->onDemandMenu();
+        }
     }
     
-     public function regionalCenterMenu()
+    public function onDemandMenu()
+    {
+        $this->menu = [
+            'dashboard' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => '/admin/home/index',
+                'name' => 'Dashboard'
+            ],
+            'summary' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => '/admin/modules/on-demand/index',
+                'name' => 'Student Summary'
+            ]
+        ];
+    }
+    
+    public function regionalCenterMenu()
     {
         $this->menu = [
             'dashboard' => [

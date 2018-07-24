@@ -24,6 +24,13 @@ class HomeController extends AdminController
             }
             $params['regionalCode'] = $userConnectionModel['regional_code'];
         }
+        
+        if (Yii::$app->user->hasOnDemandRole()) {
+            $params['inStreamCode'] = [
+                \common\models\Stream::STREAM_3ID,
+                \common\models\Stream::STREAM_4ID
+            ];
+        }
 
         if (Yii::$app->user->hasStudyCenterRole()) {
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
