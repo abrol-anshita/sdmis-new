@@ -188,7 +188,7 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
             }
         }
 
-        $subjects = \common\models\Subject::getSubjectDropdown($courseCode);
+        $subjects = \common\models\Subject::getSubjectDropdown($courseCode,['onDemand' => \common\models\Subject::IS_ON_DEMAND_YES]);
         return $this->render('secondary-upload', [
                     'secondary' => TRUE,
                     'model' => $model,
@@ -227,7 +227,7 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
             }
         }
         
-        $subjects = \common\models\Subject::getSubjectDropdown(2);
+        $subjects = \common\models\Subject::getSubjectDropdown($courseCode,['onDemand' => \common\models\Subject::IS_ON_DEMAND_YES]);
         return $this->render('senior-secondary-upload', [
                     'seniorSecondary' => TRUE,
                     'model' => $model,

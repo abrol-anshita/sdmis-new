@@ -16,6 +16,8 @@ class Subject extends BaseSubject
 
     const IS_PRACTICAL_NO = 0;
     const IS_PRACTICAL_YES = 1;
+    const IS_ON_DEMAND_NO = 0;
+    const IS_ON_DEMAND_YES = 1;
 
     /**
      * @inheritdoc
@@ -58,6 +60,10 @@ class Subject extends BaseSubject
             $modelAQ->andWhere($tableName.'.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
         }
 
+        if(isset($params['onDemand'])){
+            $modelAQ->andWhere($tableName.'.on_demand =:onDemand', [':onDemand' => $params['onDemand']]);
+        }
+
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
     
@@ -76,7 +82,7 @@ class Subject extends BaseSubject
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['courseCode' => $courseCode], $params));
     }
 
-    public static function getSubjectDropdown($courseCode = NULL)
+    public static function getSubjectDropdown($courseCode = NULL, $options = [])
     {
         $params = [
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
@@ -85,6 +91,9 @@ class Subject extends BaseSubject
         ];
         if(!empty($courseCode)){
             $params['courseCode'] = $courseCode;
+        }
+        if(isset($options['onDemand'])){
+            $params['onDemand'] = $options['onDemand'];
         }
         $cache = new BaseCache();
         $cache->key = self::className() . '-' . md5(base64_encode(serialize($params)));

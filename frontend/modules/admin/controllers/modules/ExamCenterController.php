@@ -116,15 +116,18 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
         ]);
     }
     
-    public function actionDownload($id)
+    public function actionDownload($subjectCode)
     {
-        
         $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'h:i A', Yii::$app->timeZone, 'UTC');
         if($networkCurrentTime < Yii::$app->params['paper.downloading.time']) {
             return $this->redirect(\yii\helpers\Url::toRoute(['modules/exam-center/summary']));
         }
         
-        $model = \common\models\ExamOnDemand::findById($id, ['examCenterCode' => $this->examCenterCode]);
+        $params = [
+            'confirmDate' => date('Y-m-d'),
+            'subjectCode' => $subjectCode
+        ];
+        $model = \common\models\ExamOnDemand::findByExamCenterCode($this->examCenterCode, $params);
         if ($model == NULL) {
             throw new \components\exceptions\AppException("Invalid Request.");
         }
@@ -133,12 +136,12 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
             'date' => date('Y-m-d'),
             'isVerified' => \common\models\ExaminationPaper::IS_VERIFIED_YES
         ];
-        $paperModel = \common\models\ExaminationPaper::findBySubjectId($model['subject_code'], $queryParams);
+        $paperModel = \common\models\ExaminationPaper::findBySubjectId($subjectCode, $queryParams);
         if ($paperModel == NULL) {
             throw new \components\exceptions\AppException("Invalid Request.");
         }
 
-        $this->logDownloadPapers($model['id']);
+        $this->logDownloadPapers($paperModel['id']);
         $response = Yii::$app->getResponse();
         $response->setDownloadHeaders($paperModel['filename'], 'application/pdf', FALSE);
         $response->content = base64_decode($paperModel['filecontent']);

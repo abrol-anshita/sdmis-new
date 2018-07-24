@@ -22,7 +22,7 @@ return [
     'amazons3.bucket' => 'nios-vocational', //'redox-uat',
     'amazons3.region' => 'ap-south-1',
     
-    'paper.downloading.time' => '08:00 PM',
+    'paper.downloading.time' => '06:00 PM',
     
     'payu' => [
         'dev' => [

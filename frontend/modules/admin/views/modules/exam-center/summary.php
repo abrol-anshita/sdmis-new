@@ -31,7 +31,9 @@ $this->registerJs('ExamCenterController.moreActionPerform()');
                                         <div class="section-head__optionSets--dropdown cog-select">
                                             <select class="chzn-select moreActionPerform">
                                                 <option value="">More Options</option>
-                                                <option value="download-all">Download All</option>
+                                                <?php if($showDownload): ?>
+                                                    <option value="download-all">Download All</option>
+                                                <?php endif; ?>
                                             </select>
                                         </div>
                                     </div>
@@ -57,7 +59,7 @@ $this->registerJs('ExamCenterController.moreActionPerform()');
                                         'class' => 'yii\grid\CheckboxColumn',
                                         'name' => 'id',
                                         'checkboxOptions' => function($model, $key, $index, $widget) {
-                                            return ['class' => 'checkboxMessages', 'value' => $model->id, 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']];
+                                            return ['class' => 'checkboxMessages', 'value' => $model->subject_code, 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']];
                                         },
                                         'header' => Html::checkBox('id_all', false, [
                                             'class' => 'select-on-check-all',
@@ -92,7 +94,7 @@ $this->registerJs('ExamCenterController.moreActionPerform()');
                                         'visible' => $showDownload,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
-                                            return '<a href="' . yii\helpers\Url::toRoute(['modules/exam-center/download', 'id' => $model->id]) . '"><i class="fa fa-cloud-download"></i></a>';
+                                            return '<a href="' . yii\helpers\Url::toRoute(['modules/exam-center/download', 'subjectCode' => $model->subject_code]) . '"><i class="fa fa-cloud-download"></i></a>';
                                         },
                                     ],
                                 ],
