@@ -15,8 +15,9 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasExaminerRole() 
-                || (\yii\helpers\ArrayHelper::isIn($action->id, ['verify-paper', 'verified-all']) && Yii::$app->user->hasAdminRole())) {
+        if (!Yii::$app->user->hasExaminerRole())
+
+            if(!\yii\helpers\ArrayHelper::isIn($action->id, ['verify-paper', 'verified-all', 'summary', 'download', 'download-all']) && Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
 
@@ -129,9 +130,9 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
     public function actionVerifyPaper($guid)
     {
         try {
-            if (!Yii::$app->user->hasAdminRole()) {
+            /*if (!Yii::$app->user->hasAdminRole()) {
                 throw new \components\exceptions\AppException("Forbidden Access.");
-            }
+            }*/
             $model = $this->__ExamPaperModel($guid);
             $status = ($model->is_verified == ExaminationPaper::IS_VERIFIED_YES) ? ExaminationPaper::IS_VERIFIED_NO : ExaminationPaper::IS_VERIFIED_YES;
             $model->is_verified = $status;
@@ -274,9 +275,9 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
 
     public function actionVerifiedAll()
     {
-         if (!Yii::$app->user->hasAdminRole()) {
+        /*if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException("Forbidden Access.");
-        }
+        }*/
 
         $examPaperIds = Yii::$app->request->post('ids');
         if (!isset($examPaperIds) || empty($examPaperIds)) {

@@ -23,16 +23,18 @@ $this->registerJs('ExaminerController.summary()');
                                     <div class="section-head--title section-head--title-only">Examination Papers</div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--addButton">
+                                        <?php if(Yii::$app->user->hasExaminerRole()):?>
                                             <a href="<?= yii\helpers\Url::toRoute(['modules/examiner/upload-secondary-exam']) ?>">Upload</a>
+                                        <?php endif;?>
                                         </div>
                                         <div class="section-head__optionSets--dropdown cog-select">
                                             <select class="chzn-select moreActionPerform">
                                                 <option value="">More Options</option>
-                                                <option value="delete-all">Delete All</option>
-                                                <option value="download-all">Download All</option>
-                                                <?php if(Yii::$app->user->hasAdminRole()):?>
-                                                    <option value="verified-all">Mark As Verified</option>
+                                                <?php if(Yii::$app->user->hasExaminerRole()):?>
+                                                    <option value="delete-all">Delete All</option>
                                                 <?php endif;?>
+                                                <option value="download-all">Download All</option>
+                                                <option value="verified-all">Mark As Verified</option>
                                             </select>
                                         </div>
                                     </div>
@@ -119,7 +121,7 @@ $this->registerJs('ExaminerController.summary()');
                                                         return Html::a("<span class='badge badge-success'><span class='title'>Verified</span></span>", "javascript:;", ['title' => 'Verified']);
                                                     }
                                                     else {
-                                                        return Html::a("<span class='badge badge-danger'><span class='title'>Pending</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => (Yii::$app->user->hasAdminRole() ? 'updateExamPaper' : '' ), 'title' => 'Pending', 'data-url' => yii\helpers\Url::toRoute(['modules/examiner/verify-paper', 'guid' => $model->guid])]);
+                                                        return Html::a("<span class='badge badge-danger'><span class='title'>Pending</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateExamPaper', 'title' => 'Pending', 'data-url' => yii\helpers\Url::toRoute(['modules/examiner/verify-paper', 'guid' => $model->guid])]);
                                                     }
                                                 },
                                             ],
@@ -138,13 +140,13 @@ $this->registerJs('ExaminerController.summary()');
                                                 'template' => '{delete}',
                                                 'buttons' => [
                                                     'delete' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['modules/examiner/delete', 'guid' => $model->guid]), [
+                                                        return (Yii::$app->user->hasExaminerRole()) ? Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['modules/examiner/delete', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Delete'),
                                                                     'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
                                                                     'data-method' => 'post',
                                                                     'data-pjax' => '0',
                                                                     'class' => 'delete'
-                                                        ]);
+                                                        ]) : '';
                                                     },
                                                 ],
                                                 'headerOptions' => [
