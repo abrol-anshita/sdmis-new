@@ -40,7 +40,7 @@ class FeeDetail extends \yii\db\ActiveRecord
             [['is_active', 'is_deleted'], 'integer'],
             [['amount', 'no_of_days'], 'number'],
             [['fee_type_id'], 'string'],
-            [['fee_id'], 'exist', 'skipOnError' => true, 'targetClass' => Fees::className(), 'targetAttribute' => ['fee_id' => 'id']],
+            [['fee_id'], 'exist', 'skipOnError' => true, 'targetClass' => Fee::className(), 'targetAttribute' => ['fee_id' => 'id']],
             
             ['no_of_days', 'required', 'when' => function ($model) {
                 return $model->fee_type_id == 'late_fee';
@@ -112,6 +112,6 @@ class FeeDetail extends \yii\db\ActiveRecord
      */
     public function getFee()
     {
-        return $this->hasOne(Fees::className(), ['id' => 'fee_id']);
+        return $this->hasOne(Fee::className(), ['id' => 'fee_id']);
     }
 }

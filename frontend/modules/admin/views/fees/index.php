@@ -50,7 +50,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'attribute' => 'academic_year_code',
                                         'label' => 'Academic Year',
                                         'value' => function ($data) {
-                                            return (isset($data->sessionCode->name)) ? $data->sessionCode->name : '';
+                                            return (isset($data->academicYearCode->name)) ? $data->academicYearCode->name : '';
                                         }
                                     ],
                                     [

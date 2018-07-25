@@ -30,7 +30,7 @@ class FeeDetailController extends AdminController
         $searchModel = new FeeDetailSearch();
         $searchModel->fee_id = $feeId;
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $fee = \common\models\Fees::findById($feeId);
+        $fee = \common\models\Fee::findById($feeId);
         $model = new FeeDetail;
         return $this->render('index', [
             'searchModel' => $searchModel,

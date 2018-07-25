@@ -3,7 +3,7 @@
 namespace frontend\modules\admin\controllers;
 
 use Yii;
-use common\models\Fees;
+use common\models\Fee;
 use common\models\search\FeesSearch;
 use common\models\caching\ModelCache;
 use common\models\Permission;
@@ -42,7 +42,7 @@ class FeesController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($guid !== NULL) {
-            $model = Fees::findByGuid($guid, [
+            $model = Fee::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             
@@ -52,7 +52,7 @@ class FeesController extends AdminController
             $model->modified_by = Yii::$app->user->id;
         }
         else {
-            $model = new Fees;
+            $model = new Fee;
             $model->created_by = Yii::$app->user->id;
             $model->modified_by = Yii::$app->user->id;
         }        
@@ -60,7 +60,7 @@ class FeesController extends AdminController
         if (Yii::$app->request->isPost) {
             $postParms = Yii::$app->request->post();
             if ($model->load($postParms) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage('Fees saved successfully.');
+                $this->setSuccessMessage('Fee saved successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['fees/index']));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -74,7 +74,7 @@ class FeesController extends AdminController
         if (!Yii::$app->user->hasModulePermission(Permission::DELETE_FEES)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        $model = Fees::findByGuid($guid, [
+        $model = Fee::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
 
@@ -101,7 +101,7 @@ class FeesController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
-            $model = Fees::findByGuid($guid, [
+            $model = Fee::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             

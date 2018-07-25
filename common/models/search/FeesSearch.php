@@ -5,12 +5,12 @@ namespace common\models\search;
 use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use common\models\Fees;
+use common\models\Fee;
 
 /**
  * FeesSearch represents the model behind the search form of `common\models\Fees`.
  */
-class FeesSearch extends Fees
+class FeesSearch extends Fee
 {
     /**
      * @inheritdoc
@@ -41,8 +41,8 @@ class FeesSearch extends Fees
      */
     public function search($params)
     {
-        $query = Fees::find()
-                ->where('fees.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
+        $query = Fee::find()
+                ->where('fee.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
         // add conditions that should always apply here
 

@@ -89,7 +89,11 @@ class StudentFee extends BaseStudentFee
         $feeDetail = \common\models\FeeDetail::findByFeeId($fees['id'], [
                     'resultCount' => 'all'
         ]);
-
+        
+        if (empty($feeDetail)) {
+            throw new \components\exceptions\AppException('Fees Detail data Not found !!');
+        }
+        
         $subjects = \common\models\StudentSubject::getStudentSubject(Yii::$app->student->identity->id);
         $practicalSubjects = \common\models\StudentSubject::getStudentPracticalSubject(Yii::$app->student->identity->id);
 
@@ -114,10 +118,11 @@ class StudentFee extends BaseStudentFee
         $practicalSubjectsCount = count($practicalSubjects);
         $changeSubjectCount = count(array_diff_key($subjects, $previousSubjects));
         $additionalSubjectCount = $mainSubjectsCount - 5;
+//        print"<pre>";var_dump($changeSubjectCount, $practicalSubjectsCount);die;
         $list = [];
         $totalFees = 0;
         if (Yii::$app->student->identity->stream_code == 1) {
-            if (Yii::$app->student->identity->part_admission == 22) {
+            if (Yii::$app->student->identity->part_admission == 131) {
                 foreach ($feeDetail as $value) {
                     if ($value['fee_type_id'] == 'part_admission_registration_fee_per_subject') {
                         $list[$value['fee_type_id']][] = $amount = ($value['amount'] * $mainSubjectsCount);
@@ -148,6 +153,7 @@ class StudentFee extends BaseStudentFee
                     }
                 }
                 $list['totalFees'] = $totalFees;
+//                print"<pre>";print_r($list);die;
                 return self::addFees($list);
             } else {
                 foreach ($feeDetail as $value) {
@@ -215,6 +221,7 @@ class StudentFee extends BaseStudentFee
                     }
                 }
                 $list['totalFees'] = $totalFees;
+//                print"<pre>";var_dump($additionalSubjectCount, $list);die;
                 return self::addFees($list);
             }
         } elseif (Yii::$app->student->identity->stream_code == 2 || Yii::$app->student->identity->stream_code == 3 || Yii::$app->student->identity->stream_code == 4) {
@@ -260,6 +267,7 @@ class StudentFee extends BaseStudentFee
                 }
             }
             $list['totalFees'] = $totalFees;
+//            print"<pre>";print_r($list);die;
             return self::addFees($list);
         }
     }
