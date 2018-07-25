@@ -77,11 +77,11 @@ class StudentSearch extends \common\models\Student
         $this->load($params);
 
         if (isset($this->role) && $this->role == \common\models\Role::ROLE_MPDD) {
-            $query->andFilterWhere(['student.pay_status' => Student::TYPE_PAID]);
+            $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
         }
 
         if (isset($this->role) && $this->role == \common\models\Role::ROLE_ACCOUNTANT) {
-            $paystatus = ($this->type == Student::TYPE_PAID) ? 1 : 0;
+            $paystatus = ($this->type == Student::PAY_STATUS_PAID) ? 1 : 0;
             $query->andFilterWhere(['student.pay_status' => $paystatus]);
         }
         

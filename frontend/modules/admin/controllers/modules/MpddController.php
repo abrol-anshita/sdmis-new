@@ -3,17 +3,19 @@
 namespace frontend\modules\admin\controllers\modules;
 
 use Yii;
+use common\models\caching\ModelCache;
+use frontend\modules\admin\controllers\common\StudentController;
 
 /* Description of MpddController
  *
  * @author Ravi Sikarwar
  */
 
-class MpddController extends \frontend\modules\admin\controllers\AdminController
+class MpddController extends StudentController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasMPDDUser()) {
+        if (!Yii::$app->user->hasMPDDRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
