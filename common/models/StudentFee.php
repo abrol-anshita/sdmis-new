@@ -74,10 +74,40 @@ class StudentFee extends BaseStudentFee
     public static function findByStudentId($studentId, $params = []) {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
     }
-
+    
+    public static function calculateLateDays()
+    {
+        $days = 0;
+        $blockDateModel = \common\models\BlockDate::findByBlockCode(Yii::$app->student->identity->block_code, [
+            'streamCode' => Yii::$app->student->identity->stream_code,
+            'academicYearCode' => Yii::$app->student->identity->academic_year_code,
+        ]);
+        
+        if(empty($blockDateModel)){
+            throw new \components\exceptions\AppException('Block date data not found');
+        }
+        
+        $currentDateTimestamp = time();
+        $endDateTimestamp = strtotime($blockDateModel['end_date']);
+        
+        $endDate = date('Y-m-d H:i:s',$endDateTimestamp);
+        $currentDate = date('Y-m-d H:i:s',$currentDateTimestamp);
+        
+        $earlier = new \DateTime($endDate);
+        $later = new \DateTime($currentDate);
+        
+        if($later < $earlier){
+            return $days;
+        }
+        
+        $days = (int)$later->diff($earlier)->format("%a");
+        
+        return $days;
+    }
+    
     public static function calculateStudentFees() {
         $fees = \common\models\Fee::findByKeys([
-                    'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(),
+                    'academicYearCode' => Yii::$app->student->identity->academic_year_code,
                     'streamCode' => Yii::$app->student->identity->stream_code,
                     'courseCode' => Yii::$app->student->identity->course_code
         ]);
@@ -111,16 +141,18 @@ class StudentFee extends BaseStudentFee
         if (empty($subjects)) {
             throw new \components\exceptions\AppException('Subjects Not found !!');
         }
-//        print"<pre>";var_dump($subjects, $previousSubjects);die;
+//        print"<pre>";var_dump($feeDetail);die;
         $mainSubjectsCount = count($subjects);
         $previousSubjectsCount = count($previousSubjects);
         $previousTocSubjectsCount = count($previousTocSubjects);
         $practicalSubjectsCount = count($practicalSubjects);
         $changeSubjectCount = count(array_diff_key($subjects, $previousSubjects));
         $additionalSubjectCount = $mainSubjectsCount - 5;
-//        print"<pre>";var_dump($changeSubjectCount, $practicalSubjectsCount);die;
+        $lateDays = self::calculateLateDays();
+//        print"<pre>";var_dump($feeDetail, $lateDays);die;
         $list = [];
         $totalFees = 0;
+        $lateFees = 0;
         if (Yii::$app->student->identity->stream_code == 1) {
             if (Yii::$app->student->identity->part_admission == 131) {
                 foreach ($feeDetail as $value) {
@@ -150,6 +182,16 @@ class StudentFee extends BaseStudentFee
                         $list[$value['fee_type_id']][] = $value['amount'];
                         $list[$value['fee_type_id']][] = 1;
                         $totalFees += $amount;
+                    }
+                    
+                    if ($value['fee_type_id'] == 'late_fee' && $lateDays > 0 && $lateDays <= $value['no_of_days']) {
+                        if($lateFees === 0){
+                            $list[$value['fee_type_id']][] = $amount = $value['amount'];
+                            $list[$value['fee_type_id']][] = $value['amount'];
+                            $list[$value['fee_type_id']][] = 1;
+                            $totalFees += $amount;
+                            $lateFees = $amount;
+                        }
                     }
                 }
                 $list['totalFees'] = $totalFees;
@@ -218,6 +260,15 @@ class StudentFee extends BaseStudentFee
                         $list[$value['fee_type_id']][] = $value['amount'];
                         $list[$value['fee_type_id']][] = 1;
                         $totalFees += $amount;
+                    }
+                    if ($value['fee_type_id'] == 'late_fee' && $lateDays > 0 && $lateDays <= $value['no_of_days']) {
+                        if($lateFees === 0){
+                            $list[$value['fee_type_id']][] = $amount = $value['amount'];
+                            $list[$value['fee_type_id']][] = $value['amount'];
+                            $list[$value['fee_type_id']][] = 1;
+                            $totalFees += $amount;
+                            $lateFees = $amount;
+                        }
                     }
                 }
                 $list['totalFees'] = $totalFees;
