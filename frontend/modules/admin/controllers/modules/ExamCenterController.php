@@ -220,6 +220,11 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
     public function actionAttendance()
     {
         $this->layout = false;
+
+        if (!Yii::$app->user->hasExamCenterRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $params['joinUserConnection'] = true;
         $params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $examCenterModel = \common\models\ExamCenter::findByUserId(Yii::$app->user->id, $params);
@@ -230,7 +235,7 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
 
         $params = [];
         $params['date'] = date('Y-m-d');
-        $examCenterCalendar = \common\models\ExamCenterCalendar::findByExamCenterCode($examCenterModel->code, $params);
+        $examCenterCalendar = \common\models\ExamCenterCalendar::findByExamCenterCode($this->examCenterCode, $params);
 
         if ($examCenterCalendar === NULL) {
             throw new \components\exceptions\AppException(Yii::t('app', 'There is no exam for you today!'));
@@ -247,15 +252,62 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
         ]);
     }
 
-    public function actionAttendanceGetData($page = NULL)
+    /**
+     *  get practical attendance
+     */
+    public function actionPracticalAttendance($pdf = NULL, $start = NULL, $end = NULL)
     {
-        $offset = ($page == 0) ? $page : ($page * ExamCenter::ATTENDANCE_RECORD_LIMIT);
+        if (!Yii::$app->user->hasExamCenterRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        if(isset($pdf) && !empty($pdf)) {
+
+            $this->layout = false;
+            if(empty($start) || empty($end)) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'From and To date are required!'));
+            }
+            else if(strtotime($start) > strtotime($end)) {
+                
+                throw new \components\exceptions\AppException(Yii::t('app', 'From never large to date!'));
+            }
+            else if(strtotime($end) > time()) {
+                throw new \components\exceptions\AppException(Yii::t('app', "You can't download future dates attendance!"));
+            }
+
+            // exam-center detail
+            $params = [];
+            $params['joinUserConnection'] = true;
+            $params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+            $examCenterModel = \common\models\ExamCenter::findByUserId(Yii::$app->user->id, $params);
+
+            if ($examCenterModel === NULL) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+            }
+
+            $examCenterName = $this->__generateExamCenterName($examCenterModel);
+            return $this->render('attendance', [
+                'examCenterModel' => $examCenterModel,
+                'examCenterName' => $examCenterName,
+                'isPractical' => $pdf,
+                'startDate' => $start,
+                'toDate' => $end
+            ]);
+
+        }
+
+        return $this->render('practical-attendance');
+    }
+
+    public function actionAttendanceGetData($page = NULL, $practical = NULL, $startDate = NULL, $toDate = NULL)
+    {
+        $offset =  ($page == 0) ? $page : ($page * ExamCenter::ATTENDANCE_RECORD_LIMIT);
 
         $params = [];
         $params['joinUserConnection'] = true;
         $params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
-        $examCenterModel = \common\models\ExamCenter::findByUserId(Yii::$app->user->id, $params);
-
+        $examCenterModel = ExamCenter::findByUserId(Yii::$app->user->id, $params);
+        
         $queryParams = [];
         $queryParams['resultCount'] = ModelCache::RETURN_ALL;
         $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
@@ -263,24 +315,36 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
         $queryParams['joinSubject'] = 'subject';
         $queryParams['joinCourse'] = 'course';
         $queryParams['examCenterCode'] = $examCenterModel->code;
-        $queryParams['confirmDate'] = date('Y-m-d');
         $queryParams['offset'] = $offset;
         $queryParams['limit'] = ExamCenter::ATTENDANCE_RECORD_LIMIT;
         $queryParams['orderBy'] = ['subject.code' => SORT_ASC, 'course.code' => SORT_ASC, 'student.id' => SORT_ASC];
+        //$queryParams['is_paid'] = ACTIVE;
+        //$queryParams['Registration.is_approved'] = ACTIVE;
+        //$queryParams['AND']['not']['enrollment_no'] = '';
+
+        if(isset($practical) && $practical == \common\models\Subject::IS_PRACTICAL_YES) {
+            $queryParams['subjectIsPractical'] = \common\models\Subject::IS_PRACTICAL_YES;
+            $queryParams['confirmFromDate'] = $startDate;
+            $queryParams['confirmToDate'] = $toDate;
+        }
+        else {
+            $queryParams['confirmDate'] = date('Y-m-d');
+        }        
 
         $examOnDemandModel = \common\models\ExamOnDemand::findByExamCenterCode($examCenterModel->code, $queryParams);
 
-        if (empty($examOnDemandModel) || $examOnDemandModel === NULL) {
+        if(empty($examOnDemandModel) || $examOnDemandModel === NULL) {
             return \components\Helper::outputJsonResponse(['success' => 0]);
         }
 
         $success = 1;
-        $htmlTemplate = $this->renderAjax('partials/_attendance_summary.php', ['examOnDemandModel' => $examOnDemandModel, 'offset' => $offset]);
-        return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);
+        $htmlTemplate = $this->renderAjax('partials/_attendance_summary.php', [ 'examOnDemandModel' => $examOnDemandModel, 'offset' => $offset]);
+        return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);        
     }
 
     private function __generateExamCenterName($model)
     {
+
         $address1 = (!empty($model->address1)) ? ($model->address1 . ', ') : '';
         $address2 = (!empty($model->address2)) ? ($model->address2 . ', ') : '';
         $address3 = (!empty($model->address3)) ? ($model->address3 . ', ') : '';

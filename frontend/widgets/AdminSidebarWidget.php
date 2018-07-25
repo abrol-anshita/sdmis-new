@@ -103,7 +103,7 @@ class AdminSidebarWidget extends Widget
             ],
             'practical-attendance' => [
                 'icon' => 'fa fa-file',
-                'url' => '/admin/exam-center/practical-attendance',
+                'url' => '/admin/modules/exam-center/practical-attendance',
                 'name' => 'Practical Attendance'
             ],
         ];

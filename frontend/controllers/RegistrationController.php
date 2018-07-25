@@ -872,10 +872,10 @@ class RegistrationController extends AppController {
             return $studentDocumentModel->media->cdn_path;
         } else {
             if ($queryParams['type'] == \common\models\StudentDocument::PHOTO) {
-                return Yii::$app->params['staticHttpPath'] . "/dist/pdf/images/student-img-blank.jpg";
+                return \Yii::$app->params['student.default.photo'];
             }
             if ($queryParams['type'] == \common\models\StudentDocument::SIGNATURE) {
-                return Yii::$app->params['staticHttpPath'] . "/dist/pdf/images/signature-blank.jpg";
+                return Yii::$app->params['student.default.signature'];
             }
         }
     }

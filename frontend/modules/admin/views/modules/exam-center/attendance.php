@@ -37,7 +37,7 @@ margin:10mm 5mm;
         <table style="width: 100%;">
             <tr>
                 
-                <td style="text-align: center;    width: 100%"><img src="/static/pdf/images/nios-logo-hall-ticket.png"  /></td>
+                <td style="text-align: center;    width: 100%"><img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-logo-hall-ticket.png"  /></td>
                 
             </tr>
         </table>
@@ -56,8 +56,11 @@ margin:10mm 5mm;
                 </tr>
               </table></td>
             <td style="width:1%; background:#fff;" valign="top" align="left"></td>
-            <td style="width:28%; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e;" valign="middle">Attendance Sheet
-              <span style="font-weight:bold; font-size:13pt;"><?= date('d-F-Y'); ?></span></td>
+            <td style="width:28%; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e;" valign="middle">
+              <?= (isset($isPractical) && !empty($isPractical)) ? 'Practical' : ''; ?> Attendance Sheet
+              <span style="font-weight:bold; font-size:13pt;">
+              <?= (isset($isPractical) && !empty($isPractical)) ? '('.$startDate .' - '.$toDate.')' : date('d-F-Y'); ?>
+              </span></td>
           </tr>
         </table></td>
     </tr>
@@ -78,7 +81,7 @@ margin:10mm 5mm;
     
       
     
-    <table  cellspacing="0" cellpadding="0" style="width: 100%; border: solid 0.264583333mm #000000;" align="center" class="data">
+    <table  cellspacing="0" cellpadding="0" style="width: 100%; border: solid 0.264583333mm #000000;" align="center" class="data" data-practical="<?= isset($isPractical) ? $isPractical : '' ?>" data-start="<?= isset($startDate) ? $startDate : '' ?>" data-to="<?= isset($toDate) ? $toDate : '' ?>">
         
         <tbody>
 
@@ -89,7 +92,9 @@ margin:10mm 5mm;
              <td valign="middle" align="center" style="width:10%; border-left: solid 0.264583333mm #000000; font-size:10.5pt;  font-weight:bold;  font-weight:bold; text-align:center;">Medium</td>
              <td valign="middle" align="center" style="width:10%; border-left: solid 0.264583333mm #000000; font-size:10.5pt;  font-weight:bold;  font-weight:bold; text-align:center;">Subject Code <br/> & Name</td>
              <td valign="middle" align="center" style="width:15%; border-left: solid 0.264583333mm #000000; font-size:10.5pt;  font-weight:bold;  font-weight:bold; text-align:center;">Photograph</td>
-             <td valign="middle" align="center" style="width:10%; border-left: solid 0.264583333mm #000000; font-size:10.5pt;  font-weight:bold; font-weight:bold; text-align:center;">AB No.</td>
+             <td valign="middle" align="center" style="width:10%; border-left: solid 0.264583333mm #000000; font-size:10.5pt;  font-weight:bold; font-weight:bold; text-align:center;">
+              <?= (isset($isPractical) && !empty($isPractical)) ? 'Marks' : 'AB No.'; ?>
+             </td>
              <td valign="middle" align="center" style="width:15%; border-left: solid 0.264583333mm #000000; font-size:10.5pt;  font-weight:bold; font-weight:bold; text-align:center;">Signature</td>
           </tr>
 
@@ -104,18 +109,22 @@ margin:10mm 5mm;
 <script type="text/javascript">
 $(document).ready(function(){
 
-  loading(0);
+  var practical = parseInt($('table.data').data('practical'));
+  var startDate = $('table.data').data('start');
+  var toDate = $('table.data').data('to');
 
-  function loading(count = 0) {
+  loading(0, practical, startDate, toDate);  
+
+  function loading(count = 0, practical = 0, startDate = 0, toDate = 0) {
     $.ajax({
-        url: '/admin/exam-center/attendance-get-data?page='+count,
+        url: '/admin/modules/exam-center/attendance-get-data?page='+count+'&practical='+practical+'&startDate='+startDate+'&toDate='+toDate,
         type: "GET",
         dataType: 'html',
         success: function (data) {
           var obj = $.parseJSON(data);
           if(obj.success == '1') {
             $("table.data").append(obj.template);
-            loading(1);
+            loading(count+1, practical, startDate, toDate);
           }
           else {
             $('.loading').html('');

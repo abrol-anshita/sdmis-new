@@ -174,4 +174,24 @@ class StudentDocument extends BaseStudentDocument
         
         return $data;
     }
+
+    public static function getStudentPhotoForAttendance($studentId = NULL)
+    {
+        $data = [];
+        if(empty($studentId)){
+           return $data;
+        }
+
+        $studentModel = self::findByStudentId($studentId, [
+           'resultCount' => \common\models\caching\ModelCache::RETURN_ONE,
+           'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+           'type' => self::PHOTO
+        ]);
+        
+        if(empty($studentModel)){
+           return \Yii::$app->params['student.default.photo'];
+        }
+
+        return $studentModel->media->cdn_path;
+    }
 }
