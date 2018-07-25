@@ -149,8 +149,8 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
 
     public function actionDownloadAll()
     {
-        $examOnDemandIds = Yii::$app->request->post('ids');
-        if (!isset($examOnDemandIds) || empty($examOnDemandIds)) {
+        $subjectCodes = Yii::$app->request->post('ids');
+        if (!isset($subjectCodes) || empty($subjectCodes)) {
             throw new \components\exceptions\AppException("Invalid Request.");
         }
         
@@ -163,8 +163,13 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
         $tempFile = tempnam('.', '');
         $zip->open($tempFile, \ZipArchive::CREATE);
 
-        foreach ($examOnDemandIds as $id) {
-            $model = \common\models\ExamOnDemand::findById($id, ['examCenterCode' => $this->examCenterCode]);
+        foreach ($subjectCodes as $subjectCode) {
+
+            $params = [
+                'confirmDate' => date('Y-m-d'),
+                'subjectCode' => $subjectCode
+            ];
+            $model = \common\models\ExamOnDemand::findByExamCenterCode($this->examCenterCode, $params);
             if ($model == NULL) {
                 throw new \components\exceptions\AppException("Invalid Request.");
             }
@@ -174,12 +179,12 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
                 'isVerified' => \common\models\ExaminationPaper::IS_VERIFIED_YES
             ];
 
-            $paperModel = \common\models\ExaminationPaper::findBySubjectId($model['subject_code'], $queryParams);
+            $paperModel = \common\models\ExaminationPaper::findBySubjectId($subjectCode, $queryParams);
             if ($paperModel == NULL) {
                 throw new \components\exceptions\AppException("Invalid Request.");
             }
             $this->logDownloadPapers($paperModel['id']);
-            $zip->addFromString(basename($paperModel['filename']), $paperModel['filecontent']);
+            $zip->addFromString(basename($paperModel['filename']), base64_decode($paperModel['filecontent']));
         }
 
         $zip->close();

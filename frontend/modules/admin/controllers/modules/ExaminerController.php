@@ -262,7 +262,7 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
 
         foreach ($examPaperIds as $id) {
             $model = $this->__ExamPaperModel(NULL, $id);
-            $zip->addFromString(basename($model->filename), (string) $model->filecontent);
+            $zip->addFromString(basename($model->filename), base64_decode($model->filecontent));
         }
 
         $zip->close();

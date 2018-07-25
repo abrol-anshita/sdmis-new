@@ -53,7 +53,7 @@ class ExamOnDemandSearch extends ExamOnDemand
                 ->select(['exam_on_demand.*', 'COUNT(exam_on_demand.student_id) AS totalStudent'])
                 ->innerJoin('subject', 'subject.code = exam_on_demand.subject_code')
                 ->innerJoin('examination_paper', 'examination_paper.subject_code = exam_on_demand.subject_code')
-                ->groupBy('exam_on_demand.confirm_date');
+                ->groupBy('exam_on_demand.subject_code', 'exam_on_demand.confirm_date');
 
 
         $dataProvider = new ActiveDataProvider([
