@@ -69,7 +69,7 @@ class User extends BaseUser implements IdentityInterface
         $myRules = [
             ['status', 'default', 'value' => self::STATUS_ACTIVE],
             ['status', 'in', 'range' => [self::STATUS_ACTIVE, self::STATUS_INACTIVE]],
-            ['username', 'string', 'min' => 5, 'max' => 50],
+            ['username', 'string', 'min' => 4, 'max' => 50],
             [['username'], 'match', 'pattern' => '/[' . self::USERNAME_REGEX . ']/', 'not' => true, 'message' => 'Username contains invalid characters. Only alphanumeric - _ are allowed.'],
             ['username', 'filter', 'filter' => function($value) {
                     return preg_replace("/[" . self::USERNAME_REGEX . "]/", '', $value);
