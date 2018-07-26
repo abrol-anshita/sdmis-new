@@ -91,5 +91,8 @@ return [
         'email' => [
             'class' => 'components\EmailComponent',
         ],
+        'amazons3' => [
+            'class' => 'components\AmazonS3'
+        ],
     ]
 ];

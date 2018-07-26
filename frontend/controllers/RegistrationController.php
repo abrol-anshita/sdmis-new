@@ -125,7 +125,7 @@ class RegistrationController extends AppController {
         $model = new \frontend\models\RegistrationForm;
         if (!empty($this->_studentModel->guid)) {
             $model->loadBasicDetails();
-            $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP_UPDATE;
+//            $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP_UPDATE;
         } else {
             $model->permanent_state = Yii::$app->session->get('state_code');
             $model->stream_code = Yii::$app->session->get('stream_code');
@@ -136,23 +136,12 @@ class RegistrationController extends AppController {
             $model->course_code = Yii::$app->session->get('course_code');
             $model->existing_learner = Yii::$app->session->get('existing_learner');
             $model->enrolment_no = Yii::$app->session->get('enrolment_no');
-            $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP;
+            
         }
+        $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP;
         if (Yii::$app->request->isPost) {
 
             $model->load(Yii::$app->request->post());
-
-            $model->category_certificate = UploadedFile::getInstance($model, 'category_certificate');
-            $model->disability_certificate = UploadedFile::getInstance($model, 'disability_certificate');
-            $model->ex_serviceman_certificate = UploadedFile::getInstance($model, 'ex_serviceman_certificate');
-            $model->photo = UploadedFile::getInstance($model, 'photo');
-            $model->identity_document = UploadedFile::getInstance($model, 'identity_document');
-            $model->signature = UploadedFile::getInstance($model, 'signature');
-            $model->birth_certificate = UploadedFile::getInstance($model, 'birth_certificate');
-            $model->previous_qualification_certificate = UploadedFile::getInstance($model, 'previous_qualification_certificate');
-            $model->correspondence_certificate = UploadedFile::getInstance($model, 'correspondence_certificate');
-            $model->other_certificate = UploadedFile::getInstance($model, 'other_certificate');
-            $model->x_certificate = UploadedFile::getInstance($model, 'x_certificate');
 
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();
@@ -237,7 +226,7 @@ class RegistrationController extends AppController {
             $model->load(Yii::$app->request->post());
             if ($model->validate()) {
                 $model->postExamCenter();
-                return $this->redirect(['review']);
+                return $this->redirect(['document-upload']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
@@ -259,16 +248,52 @@ class RegistrationController extends AppController {
             $model->load(Yii::$app->request->post());
             if ($model->validate()) {
                 $model->postStudyCenter();
-                return $this->redirect(['review']);
+                return $this->redirect(['document-upload']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
         return $this->render('_study-center', ['model' => $model]);
     }
-
-    public function actionReview() {
+    
+    public function actionDocumentUpload()
+    {
         if ($this->_studentModel->form_step < 4) {
             return $this->redirect(['resolve']);
+        }
+        
+        $model = new \frontend\models\RegistrationForm;
+        $model->loadUploads();
+        $model->scenario = \frontend\models\RegistrationForm::SCENARIO_DOCUMENT_UPLOAD;
+        
+        if (Yii::$app->request->isPost) {
+            $model->load(Yii::$app->request->post());
+            
+            $model->category_certificate = UploadedFile::getInstance($model, 'category_certificate');
+            $model->disability_certificate = UploadedFile::getInstance($model, 'disability_certificate');
+            $model->ex_serviceman_certificate = UploadedFile::getInstance($model, 'ex_serviceman_certificate');
+            $model->photo = UploadedFile::getInstance($model, 'photo');
+            $model->identity_document = UploadedFile::getInstance($model, 'identity_document');
+            $model->signature = UploadedFile::getInstance($model, 'signature');
+            $model->birth_certificate = UploadedFile::getInstance($model, 'birth_certificate');
+            $model->previous_qualification_certificate = UploadedFile::getInstance($model, 'previous_qualification_certificate');
+            $model->correspondence_certificate = UploadedFile::getInstance($model, 'correspondence_certificate');
+            $model->other_certificate = UploadedFile::getInstance($model, 'other_certificate');
+            $model->x_certificate = UploadedFile::getInstance($model, 'x_certificate');
+            $model->previous_marksheet = UploadedFile::getInstance($model, 'previous_marksheet');
+            
+            if ($model->validate() && $model->UploadFiles()) {
+                $model->postDocumentUpload();
+                return $this->redirect(['review']);
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        return $this->render('_document-upload', [
+            'model' => $model
+        ]);
+    }
+    public function actionReview() {
+        if ($this->_studentModel->form_step < 5) {
+            return $this->redirect(['document-upload']);
         }
         $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($this->studentId);

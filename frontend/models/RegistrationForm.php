@@ -144,14 +144,27 @@ class RegistrationForm extends \yii\base\Model {
     public $study_center_country;
     public $study_center_state;
     public $study_center_district;
+    
+    public $isCategoryUpload;
+    public $isDisabilityUpload;
+    public $isExServicemanUpload;
+    public $isPhotoUpload;
+    public $isIdentityUpload;
+    public $isSignatureUpload;
+    public $isBirthCertificateUpload;
+    public $isPreviousQualUpload;
+    public $isCorrespondenceCertiUpload;
+    public $isOtherCertiUpload;
+    public $isXCertiUpload;
+    public $isPrevMarksheetUpload;
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
-    const SCENARIO_SECOND_STEP_UPDATE = 'secondStepUpdate';
     const SCENARIO_THIRD_STEP = 'thirdStep';
     const SCENARIO_FOURTH_STEP = 'fourthStep';
     const SCENARIO_FIFTH_STEP = 'fifthStep';
     const SCENARIO_SIXTH_STEP = 'sixthStep';
+    const SCENARIO_DOCUMENT_UPLOAD = 'documentUpload';
 
     public function rules() {
         return [
@@ -198,9 +211,7 @@ class RegistrationForm extends \yii\base\Model {
             [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender',
             'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
-            [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender',
-            'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code',
-            'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code'], 'required', 'on' => self::SCENARIO_SECOND_STEP_UPDATE],
+
             [['email'], 'email'],
             [['mobile_no'], 'string', 'max' => 10],
             [['aadhaar_no'], 'string', 'max' => 12],
@@ -218,34 +229,75 @@ class RegistrationForm extends \yii\base\Model {
             [['permanent_pin_code', 'correspondence_pin_code',], 'string', 'length' => [6, 6]],
             [['permanent_pin_code', 'correspondence_pin_code',], 'match', 'pattern' => '/^[1-9][0-9]*$/'],
             [['permanent_telephone_no', 'correspondence_telephone_no'], 'match', 'pattern' => '/^\d{5,8}$/'],
-            [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'photo', 'identity_document',
-            'signature', 'email_verified', 'mobile_verified'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
-            [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification'
-            , 'part_admission', 'email_verified', 'mobile_verified'], 'required', 'on' => self::SCENARIO_SECOND_STEP_UPDATE],
+            [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 
+                'email_verified', 'mobile_verified'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
+            
+//            [['photo', 'identity_document', 'signature', 'x_certificate'], 'required', 'on' => self::SCENARIO_DOCUMENT_UPLOAD],
+            
             [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission'], 'integer'],
             [['category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'photo', 'identity_document',
             'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate', 'x_certificate'],
                 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
+            
+            [['isCategoryUpload', 'isDisabilityUpload', 'isExServicemanUpload', 'isPhotoUpload', 'isIdentityUpload', 
+                'isSignatureUpload', 'isBirthCertificateUpload', 'isPreviousQualUpload', 'isCorrespondenceCertiUpload', 
+                'isOtherCertiUpload', 'isXCertiUpload', 'isPrevMarksheetUpload'], 'integer'],
+                        
             ['category_certificate', 'required', 'when' => function ($model) {
-                    return $model->category != '1';
+                    return $model->isCategoryUpload === 0;
                 }, 'whenClient' => "function (attribute, value) {
-                return $('#registrationform-category').val() != '1';
+                return $('#registrationform-iscategoryupload').val() === '0';
                 }"
-                , 'on' => self::SCENARIO_SECOND_STEP
+                , 'on' => self::SCENARIO_DOCUMENT_UPLOAD
             ],
             ['disability_certificate', 'required', 'when' => function ($model) {
-                    return $model->disability != 33;
+                    return $model->isDisabilityUpload === 0;
                 }, 'whenClient' => "function (attribute, value) {
-                return $('#registrationform-disability').val() != '33';
+                return $('#registrationform-isdisabilityupload').val() === '0';
                 }"
-                , 'on' => self::SCENARIO_SECOND_STEP
+                , 'on' => self::SCENARIO_DOCUMENT_UPLOAD
             ],
             ['ex_serviceman_certificate', 'required', 'when' => function ($model) {
-                    return $model->ex_serviceman == 129;
+                    return $model->isExServicemanUpload === 0;
                 }, 'whenClient' => "function (attribute, value) {
-                return $('#registrationform-ex_serviceman').val() == '129';
+                return $('#registrationform-isexservicemanupload').val() === '0';
                 }"
-                , 'on' => self::SCENARIO_SECOND_STEP
+                , 'on' => self::SCENARIO_DOCUMENT_UPLOAD
+            ],
+            ['photo', 'required', 'when' => function ($model) {
+                    return $model->isPhotoUpload === 0;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-isphotoupload').val() === '0';
+                }"
+                , 'on' => self::SCENARIO_DOCUMENT_UPLOAD
+            ],
+            ['identity_document', 'required', 'when' => function ($model) {
+                    return $model->isIdentityUpload === 0;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-isidentityupload').val() === '0';
+                }"
+                , 'on' => self::SCENARIO_DOCUMENT_UPLOAD
+            ],
+            ['signature', 'required', 'when' => function ($model) {
+                    return $model->isSignatureUpload === 0;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-issignatureupload').val() === '0';
+                }"
+                , 'on' => self::SCENARIO_DOCUMENT_UPLOAD
+            ],
+            ['x_certificate', 'required', 'when' => function ($model) {
+                    return $model->isXCertiUpload === 0;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-isxcertiupload').val() === '0';
+                }"
+                , 'on' => self::SCENARIO_DOCUMENT_UPLOAD
+            ],
+            ['previous_marksheet', 'required', 'when' => function ($model) {
+                    return $model->isPrevMarksheetUpload === 0;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-isprevmarksheetupload').val() === '0';
+                }"
+                , 'on' => self::SCENARIO_DOCUMENT_UPLOAD
             ],
             ['guardian_name', 'required', 'when' => function ($model) {
                     return $model->orphan != 117;
@@ -256,7 +308,7 @@ class RegistrationForm extends \yii\base\Model {
             ],
             [['x_passing_year', 'x_roll_number'], 'string'],
             [['pursuing_pilot_licence', 'x_board'], 'integer'],
-            [['x_passing_year', 'x_roll_number', 'x_certificate', 'x_board'], 'required', 'when' => function ($model) {
+            [['x_passing_year', 'x_roll_number', 'x_board'], 'required', 'when' => function ($model) {
                     return $model->course_code == 2;
                 }, 'whenClient' => "function (attribute, value) {
                 return $('#registrationform-course_code').val() == '2';
@@ -338,7 +390,7 @@ class RegistrationForm extends \yii\base\Model {
             [['study_center_country', 'study_center_state', 'study_center_district'], 'required', 'on' => self::SCENARIO_SIXTH_STEP],
         ];
     }
-
+    
     public function scenarios() {
         $scenarios = parent::scenarios();
         $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no'];
@@ -346,16 +398,8 @@ class RegistrationForm extends \yii\base\Model {
         $scenarios[self::SCENARIO_SECOND_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
-            'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'guardian_name', 'photo', 'identity_document',
-            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
-            'x_passing_year', 'x_roll_number', 'x_certificate', 'x_board', 'pursuing_pilot_licence'];
-
-        $scenarios[self::SCENARIO_SECOND_STEP_UPDATE] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
-            'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
-            'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
-            'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'guardian_name', 'photo', 'identity_document',
-            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
-            'x_passing_year', 'x_roll_number', 'x_certificate', 'x_board', 'pursuing_pilot_licence'];
+            'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
+            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence'];
 
         $scenarios[self::SCENARIO_THIRD_STEP] = ['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
             , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
@@ -367,11 +411,17 @@ class RegistrationForm extends \yii\base\Model {
             'previous_other_subject4', 'previous_other_subject5', 'previous_other_subject6', 'previous_other_subject7'
             , 'previous_theory1', 'previous_theory2', 'previous_theory3', 'previous_theory4', 'previous_theory5', 'previous_theory6', 'previous_theory7',
             'previous_practical1', 'previous_practical2', 'previous_practical3', 'previous_practical4', 'previous_practical5', 'previous_practical6', 'previous_practical7',
-            'ss_group_aa', 'ss_group_ab', 'ss_group_b', 'ss_group_c', 'ss_group_d', 'ss_group_e', 'ss_group_f', 'ss_pilot', 'previous_marksheet'];
+            'ss_group_aa', 'ss_group_ab', 'ss_group_b', 'ss_group_c', 'ss_group_d', 'ss_group_e', 'ss_group_f', 'ss_pilot'];
 
         $scenarios[self::SCENARIO_FIFTH_STEP] = ['exam_center_country', 'exam_center_state', 'exam_center_district', 'exam_center'];
 
         $scenarios[self::SCENARIO_SIXTH_STEP] = ['study_center_country', 'study_center_state', 'study_center_district'];
+        
+        $scenarios[self::SCENARIO_DOCUMENT_UPLOAD] = ['category_certificate', 'isCategoryUpload', 'disability_certificate', 'ex_serviceman_certificate', 'photo', 'identity_document',
+            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate', 'x_certificate', 'previous_marksheet',
+            'isCategoryUpload', 'isDisabilityUpload', 'isExServicemanUpload', 'isPhotoUpload', 'isIdentityUpload', 
+                'isSignatureUpload', 'isBirthCertificateUpload', 'isPreviousQualUpload', 'isCorrespondenceCertiUpload', 
+                'isOtherCertiUpload', 'isXCertiUpload', 'isPrevMarksheetUpload'];
 
         return $scenarios;
     }
@@ -1123,25 +1173,7 @@ class RegistrationForm extends \yii\base\Model {
                     $studentSubject2->save();
                 }
             }
-            if (!empty($this->previous_marksheet)) {
-                $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
-                $extension = $this->previous_marksheet->extension;
-                $fileName = time() . '_' . $this->previous_marksheet->baseName;
-                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
-                //saving the file to temporary folder
-                if ($this->previous_marksheet->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
-                    if (!empty($result['media'])) {
-                        $mediaId = $result['media']['orig'];
-                        $val = \common\models\StudentDocument::SaveDocument($student->id, \common\models\StudentDocument::PREV_CERTIFICATE, $mediaId);
-                        if ($val) {
-                            $response[] = ['Saved Xth certificate file.'];
-                        }
-                    }
-                } else {
-                    $response[] = ['Unable to save Xth certificate file.'];
-                }
-            }
+            
         }
     }
 
@@ -1391,7 +1423,9 @@ class RegistrationForm extends \yii\base\Model {
         }
     }
 
-    public function UploadFiles($studentId) {
+    public function UploadFiles() 
+    {
+        $studentId = Yii::$app->student->identity->id;
         $response = [];
         if (\Yii::$app->request->isPost) {
             $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
@@ -1595,9 +1629,122 @@ class RegistrationForm extends \yii\base\Model {
                     $response[] = ['Unable to save Xth certificate file.'];
                 }
             }
+            
+            if (!empty($this->previous_marksheet)) {
+                $extension = $this->previous_marksheet->extension;
+                $fileName = time() . '_' . $this->previous_marksheet->baseName;
+                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
+                //saving the file to temporary folder
+                if ($this->previous_marksheet->saveAs($filePath)) {
+                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
+                    if (!empty($result['media'])) {
+                        $mediaId = $result['media']['orig'];
+                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::PREV_CERTIFICATE, $mediaId);
+                        if ($val) {
+                            $response[] = ['Saved Xth certificate file.'];
+                        }
+                    }
+                } else {
+                    $response[] = ['Unable to save Xth certificate file.'];
+                }
+            }
         }
 
-        return $response;
+        return true;
+    }
+    
+    public function loadUploads()
+    {
+        $studentDocument = \common\models\StudentDocument::findByStudentId(Yii::$app->student->identity->id, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ]);
+        $studentPrevToc = \common\models\StudentPreviousSubject::findByStudentId(Yii::$app->student->identity->id, [
+            'isToc' => 1,
+            'existOnly' => 1
+            
+        ]);
+//        var_dump($studentPrevSubjeect);die;
+        $docs = \yii\helpers\ArrayHelper::getColumn($studentDocument, 'type');
+        
+        if( Yii::$app->student->identity->social_class_id != 1 && 
+                in_array(\common\models\StudentDocument::CATEGORY_CERTIFICATE, $docs)){
+            $this->isCategoryUpload = 1;
+        }else if(Yii::$app->student->identity->social_class_id != 1){
+            $this->isCategoryUpload = 0;
+        }else{
+            $this->isCategoryUpload = 1;
+        }
+//        var_dump(Yii::$app->student->identity->disability_id);die;
+        if( Yii::$app->student->identity->disability_id != 33 && 
+                in_array(\common\models\StudentDocument::DISABILITY_CERTIFICATE, $docs)){
+            $this->isDisabilityUpload = 1;
+        }else if(Yii::$app->student->identity->disability_id != 33){
+            $this->isDisabilityUpload = 0;
+        }else{
+            $this->isDisabilityUpload = 1;
+        }
+        
+        if( Yii::$app->student->identity->is_exserviceman == 129 && 
+                in_array(\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE, $docs)){
+            $this->isExServicemanUpload = 1;
+        }else if(Yii::$app->student->identity->is_exserviceman == 129){
+            $this->isExServicemanUpload = 0;
+        }else{
+            $this->isExServicemanUpload = 1;
+        }
+        
+        if( in_array(\common\models\StudentDocument::PHOTO, $docs)){
+            $this->isPhotoUpload = 1;
+        }else{
+            $this->isPhotoUpload = 0;
+        }
+        
+        if( in_array(\common\models\StudentDocument::IDENTITY_DOCUMENT, $docs)){
+            $this->isIdentityUpload = 1;
+        }else{
+            $this->isIdentityUpload = 0;
+        }
+        
+        if( in_array(\common\models\StudentDocument::SIGNATURE, $docs)){
+            $this->isSignatureUpload = 1;
+        }else{
+            $this->isSignatureUpload = 0;
+        }
+        
+        if( Yii::$app->student->identity->course_code == 2 && 
+                in_array(\common\models\StudentDocument::X_CERTIFICATE, $docs)){
+            $this->isXCertiUpload = 1;
+        }else if(Yii::$app->student->identity->course_code == 2){
+            $this->isXCertiUpload = 0;
+        }else{
+            $this->isXCertiUpload = 1;
+        }
+        
+        if($studentPrevToc && 
+                in_array(\common\models\StudentDocument::PREV_CERTIFICATE, $docs)){
+            $this->isPrevMarksheetUpload = 1;
+        }else if($studentPrevToc){
+            $this->isPrevMarksheetUpload = 0;
+        }else{
+            $this->isPrevMarksheetUpload = 1;
+        }
+        
+        
+    }
+    
+    public function postDocumentUpload() 
+    {
+        $StudentGuid = Yii::$app->student->identity->guid;
+        if (!empty($StudentGuid)) {
+            $student = \common\models\Student::findByGuid($StudentGuid, [
+                        'resultFormat' => 'object'
+            ]);
+            if (Yii::$app->student->identity->form_step < 5) {
+                $student->form_step = 5;
+//                $student->is_document_uploaded = 1;
+            }
+            $student->save();
+        }
     }
 
     private function saveOnS3($fileName, $extension) {

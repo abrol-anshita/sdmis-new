@@ -89,10 +89,25 @@
             </li>
         <?php } ?>
         <?php
+        $docClass = '';
+        if (!empty($doc)) {
+            $docClass = 'selected';
+        } elseif (!Yii::$app->student->isGuest && Yii::$app->student->identity->form_step >= 5) {
+            $docClass = 'completed';
+        }
+        ?>
+        <li class="<?= $docClass; ?>">
+            <a>
+                <span class="is__steps--icon"><i class="fa fa-file"></i></span>
+                <span class="is__steps--title">Document Upload</span>
+                <span class="is__steps--abbr">DU</span>
+            </a>
+        </li>
+        <?php
         $reviewClass = '';
         if (!empty($review)) {
             $reviewClass = 'selected';
-        } elseif (!Yii::$app->student->isGuest && Yii::$app->student->identity->form_step >= 4) {
+        } elseif (!Yii::$app->student->isGuest && Yii::$app->student->identity->form_step >= 5) {
             $reviewClass = 'completed';
         }
         ?>

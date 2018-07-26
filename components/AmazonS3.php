@@ -1,7 +1,8 @@
 <?php
 
 namespace components;
- 
+
+use Yii;
 use yii\base\Component;
 use Aws\S3\S3Client;
 use Aws\S3\Exception\S3Exception;
@@ -28,18 +29,13 @@ class AmazonS3 extends Component
     
     public function init()
     {
-        $awsSettingModel = \common\models\AwsSetting::findById(\common\models\AwsSetting::AWS_SETTING_ID);
-        if($awsSettingModel === NULL || empty($awsSettingModel)) {
-            throw new \yii\web\HttpException(500, "Amazons3 Access Key and Token is Missing");
-        }
+        $this->amazons3Key = Yii::$app->params['amazons3.key'];//$awsSettingModel['access_key_id'];
+        $this->amazons3Secret = Yii::$app->params['amazons3.secret'];//$awsSettingModel['secret_access_key'];
+        $this->amazons3Region = Yii::$app->params['amazons3.region'];//$awsSettingModel['region'];
         
-        $this->amazons3Key = $awsSettingModel['access_key_id'];
-        $this->amazons3Secret = $awsSettingModel['secret_access_key'];
-        $this->amazons3Region = $awsSettingModel['region'];
-        
-        $bucketName = $awsSettingModel['bucket_name'];
+        $bucketName = Yii::$app->params['amazons3.bucket'];//$awsSettingModel['bucket_name'];
         if ($this->directory && !empty($this->dirName)) {
-            $bucketName = $awsSettingModel['bucket_name'] . '/' . $this->dirName;
+            $bucketName = Yii::$app->params['amazons3.bucket'] . '/' . $this->dirName;
         }
         
         $this->amazons3Bucket = $bucketName;
