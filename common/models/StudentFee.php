@@ -148,13 +148,14 @@ class StudentFee extends BaseStudentFee
         $practicalSubjectsCount = count($practicalSubjects);
         $changeSubjectCount = count(array_diff_key($subjects, $previousSubjects));
         $additionalSubjectCount = $mainSubjectsCount - 5;
+        $totalSubjectCount = $mainSubjectsCount + $previousTocSubjectsCount;
         $lateDays = self::calculateLateDays();
-//        print"<pre>";var_dump($feeDetail, $lateDays);die;
+//        print"<pre>";var_dump($totalSubjectCount);die;
         $list = [];
         $totalFees = 0;
         $lateFees = 0;
         if (Yii::$app->student->identity->stream_code == 1) {
-            if (Yii::$app->student->identity->part_admission == 131) {
+            if (Yii::$app->student->identity->part_admission == 131 || $totalSubjectCount < 5) {
                 foreach ($feeDetail as $value) {
                     if ($value['fee_type_id'] == 'part_admission_registration_fee_per_subject') {
                         $list[$value['fee_type_id']][] = $amount = ($value['amount'] * $mainSubjectsCount);

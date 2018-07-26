@@ -267,7 +267,7 @@ class RegistrationController extends AppController {
         
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
-            
+            $model->loadUploads();
             $model->category_certificate = UploadedFile::getInstance($model, 'category_certificate');
             $model->disability_certificate = UploadedFile::getInstance($model, 'disability_certificate');
             $model->ex_serviceman_certificate = UploadedFile::getInstance($model, 'ex_serviceman_certificate');
