@@ -42,6 +42,59 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         }
     }
 
+    public function actionExport()
+    {
+        try {
+            $model = new \common\models\search\StudentSearch;
+            $model->type = $this->type;
+            $model->role = $this->role;
+            $model->regional_code = $this->regionalCode;
+            $model->study_center_id = $this->studyCenterId;
+            $model->onDemand = $this->onDemand;
+            $records = $model->search(\Yii::$app->request->queryParams, TRUE);
+            
+            $output = "";
+            $filename = "student_".time().'.csv';
+            if($this->role == \common\models\Role::ROLE_MPDD) {
+                $headerFields = ['REGION','ENROL','ENROL_N','NAME','FNAME','MNAME','GNAME','ADD1','ADD2','ADD3','STATE','DISTT','PIN','COURSE','MEDIUM','AINO1','Subject1','Subject2','Subject3','Subject4','Subject5','AddSubject1','AddSubject2','DownDate'];
+                
+                for ($f = 0; $f < count($headerFields); $f++):
+                    $output .= '"' . $headerFields[$f] . '",';
+                endfor;
+                $output .="\r\n";
+                
+                $i = 1;
+                $ids = '';
+                foreach($records as $data) {
+
+                    $ids .=  "'". $data->id. "', ";
+                    //$output .= '"'.$i.'",';
+                    //$output .= '"'.$data->classSection->alias.'",';
+
+
+                    //$output .= "\r\n";
+                    $i++;
+                }
+                
+                $ids = rtrim($ids, ", ");
+                if(!empty($ids)) {
+                    \common\models\Student::updateAll(['publisher_download_date' => date('Y-m-d')], "id IN ({$ids})");
+                }
+
+                $filename = 'publisher_' . time() . '.csv';
+            }
+
+            header('Content0-type: text/csv');
+            header('Content-Disposition: attachment; filename='.$filename);
+            echo $output;
+            Yii::$app->end();
+        }
+        catch (\Exception $ex) { 
+            print_r($ex->getTraceAsString()); die;
+            //throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+
     public function actionViewDetails($guid)
     {
         $model = \common\models\Student::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);

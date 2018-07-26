@@ -62,7 +62,7 @@ class StudentSearch extends \common\models\Student
      *
      * @return ActiveDataProvider
      */
-    public function search($params)
+    public function search($params, $isArray = false)
     {
         $query = Student::find()
                 ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
@@ -124,6 +124,11 @@ class StudentSearch extends \common\models\Student
         ]);
 
         $query->orderBy(['student.created_on' => SORT_DESC]);
+
+        if(isset($isArray) && !empty($isArray)) {
+            return $query->all();
+        }
+
         return $dataProvider;
     }
 

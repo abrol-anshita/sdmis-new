@@ -49,12 +49,19 @@ var MpddController = (function ($) {
                 });
             });
         },
+        exportStudents: function(){
+            $('.exportStudent').click(function(){
+                var querystring = window.location.search;
+                window.location = '/admin/modules/mpdd/export'+querystring;
+            });
+        }
     };
 }(jQuery));
 
 MpddController.Summary = (function ($) {
     var attachEvents = function () {
         MpddController.sendBooks();
+        MpddController.exportStudents();
     };
     return {
         init: function () {

@@ -146,6 +146,11 @@ $form = yii\bootstrap\ActiveForm::begin([
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
+        <?php if(Yii::$app->user->identity->role_id == \common\models\Role::ROLE_MPDD): ?>
+        <li class="action-button">
+            <a href="javascript:;" class="button blue small exportStudent">Export</a>
+        </li>
+        <?php endif; ?>
     </ul>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>

@@ -113,7 +113,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                     'label' => 'Book Status',
                                     'format' => 'raw',
                                     'filter' => false,
-                                    'visible' => ($role == \common\models\Role::ROLE_MPDD) ? true : flase,
+                                    'visible' => ($role == \common\models\Role::ROLE_MPDD) ? TRUE : FALSE,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
                                         if ($model->is_books_sent) {
@@ -147,12 +147,12 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                             ]);
                                         },
                                         'bookStatus' => function ($url, $model, $key) {
-                                            return Html::a('<i class="fa fa-book"></i>', 'javascript:;', [
+                                            return (Yii::$app->user->identity->role_id == \common\models\Role::ROLE_MPDD) ? Html::a('<i class="fa fa-book"></i>', 'javascript:;', [
                                                         'title' => Yii::t('yii', 'Update Books Status'),
                                                         'data-pjax' => '0',
                                                         'data-url' => Url::toRoute(['modules/mpdd/update-book-status', 'guid' => $model->guid]),
                                                         'class' => 'icons__edit bookStatusClass',
-                                            ]);
+                                            ]) : '';
                                         },
                                     ],
                                     'headerOptions' => [
