@@ -1,5 +1,6 @@
 <?php
 $this->title = 'Student Manager';
+$this->registerJs('MpddController.summary();');
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -18,3 +19,4 @@ $this->title = 'Student Manager';
         </div>
     </section>
 </div>
+<div id="ShowModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="ShowModal"></div>

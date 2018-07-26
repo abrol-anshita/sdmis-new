@@ -2,6 +2,7 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use \yii\helpers\Url;
 
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 ?>
@@ -108,6 +109,20 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                     'sortLinkOptions' => ['class' => 'sort'],
                                 ],
                                 [
+                                    'attribute' => 'is_books_sent',
+                                    'label' => 'Book Status',
+                                    'format' => 'raw',
+                                    'filter' => false,
+                                    'visible' => ($role == \common\models\Role::ROLE_MPDD) ? true : flase,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        if ($model->is_books_sent) {
+                                            return '<div class="check-status"><i class="fa fa-check green__color"></i></div>';
+                                        }
+                                        return '<div class="check-status"><i class="fa fa-close red__color"></i></div>';
+                                    },
+                                ],
+                                [
                                     'attribute' => 'is_active',
                                     'label' => 'Status',
                                     'format' => 'raw',
@@ -123,14 +138,22 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                 [
                                     'header' => 'Action',
                                     'class' => 'yii\grid\ActionColumn',
-                                    'template' => '{update}',
+                                    'template' => '{update} {bookStatus}',
                                     'buttons' => [
                                         'update' => function ($url, $model, $key) use($actionUrl) {
                                             return Html::a('<i class="fa fa-eye"></i>', (isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ), [
                                                         'title' => Yii::t('yii', 'view Details'),
                                                         'class' => 'update'
                                             ]);
-                                        }
+                                        },
+                                        'bookStatus' => function ($url, $model, $key) {
+                                            return Html::a('<i class="fa fa-book"></i>', 'javascript:;', [
+                                                        'title' => Yii::t('yii', 'Update Books Status'),
+                                                        'data-pjax' => '0',
+                                                        'data-url' => Url::toRoute(['modules/mpdd/update-book-status', 'guid' => $model->guid]),
+                                                        'class' => 'icons__edit bookStatusClass',
+                                            ]);
+                                        },
                                     ],
                                     'headerOptions' => [
                                         'width' => '15%',
