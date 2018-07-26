@@ -78,4 +78,23 @@ class StudentStudyCenter extends BaseStudentStudyCenter
         }
         return [];
     }
+    
+    public static function checkStudyCenterSeats($studentId = NULL)
+    {
+        $model = self::findByStudentId($studentId, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+        ]);
+//        print"<pre>";print_r($model);die;
+        if(empty($model)){
+            throw new \components\exceptions\AppException('Please fill the study center preference!!');
+        }
+        
+        foreach ($model as $key => $value) {
+            $studyCenterSeat = \common\models\StudyCenterSeat::findByStudyCenterId($value['study_center_id']);
+            if($studyCenterSeat['seats_available'] <= $studyCenterSeat['seats_consumed']){
+                throw new \components\exceptions\AppException('Seats in selected study center ('. \common\models\StudyCenter::getName($value['study_center_id']). ') has been filled. Please change your study center Preference', 501);
+            }
+        }
+        return true;
+    }
 }

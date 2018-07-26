@@ -214,5 +214,33 @@ class Transaction extends BaseTransaction
         }
         return TRUE;
     }
+    
+    public static function getStudentTransactions($studentId)
+    {
+        $data = self::find()->where(['student_id' => $studentId, 'status' => self::TYPE_STATUS_PAID])->one();
+        if(empty($data)){
+            throw new \components\exceptions\AppException('No paid data found !!');
+        }
+        return $data;
+    }
+    
+    public static function getTypeDropdown()
+    {
+        return [
+            self::TYPE_PAYU => 'PayU',
+            self::TYPE_ICICI => 'ICICI'
+        ];
+    }
+    
+    public static function getStatusDropdown()
+    {
+        return [
+            self::TYPE_STATUS_PAID => 'PAID',
+            self::TYPE_STATUS_FAILED => 'FAILED',
+            self::TYPE_STATUS_PENDING => 'PENDING',
+            self::TYPE_STATUS_FOR_APPROVAL => 'APPROVAL',
+            self::TYPE_STATUS_FOR_CREATED => 'CREATED'
+        ];
+    }
 
 }

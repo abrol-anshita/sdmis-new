@@ -175,6 +175,18 @@ class PaymentController extends HomeController {
             $session->remove($payuSessionKey);
             $session->remove(Yii::$app->student->identity->id.'-'. \common\models\StudentFee::MODULE_ADMISSION);
             $session->remove(Yii::$app->student->identity->id.'-'. 'studentFeeId');
+            
+            $result = \common\models\StudentStudyCenter::checkStudyCenterSeats(Yii::$app->student->identity->id);
+            if (!empty($result)) {
+                $studentModel->study_center_id = (int) $result;
+                $res = $studentModel->save();
+                if ($res) {
+                    \common\models\StudyCenterSeat::calculateSeats($studentModel->study_center_id);
+                    \common\models\Student::generateReferenceNumber(Yii::$app->student->identity->id);
+                    \common\models\Student::sendPaymentSuccessEmail(Yii::$app->student->identity->id);
+                }
+            }
+            
         } catch (Exception $ex) {
             $transaction->rollBack();
             $session->remove($payuSessionKey);

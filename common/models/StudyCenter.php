@@ -165,5 +165,14 @@ class StudyCenter extends BaseStudyCenter {
         }
         return $data;
     }
+    
+    public static function getName($id)
+    {
+        $data = self::findById($id);
+        if(empty($data)){
+            return 'Invalid Id';
+        }
+        return $data['name'];
+    }
 
 }

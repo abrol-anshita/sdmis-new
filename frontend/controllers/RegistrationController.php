@@ -47,7 +47,7 @@ class RegistrationController extends AppController {
     public function beforeAction($action) {
         $parentAction = parent::beforeAction($action);
         if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 1 && $action->id !== 'review') {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 401);
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
 
         if (!Yii::$app->student->isGuest) {
@@ -311,6 +311,9 @@ class RegistrationController extends AppController {
             $postParams = Yii::$app->request->post();
             if (empty($postParams['paymentMethod'])) {
                 throw new \components\exceptions\AppException('Please select a payment method !!');
+            }
+            if($this->_studentModel->stream_code < 3){
+                \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId);
             }
             Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_ADMISSION, $studentFees['totalFees']);
             Yii::$app->session->set($this->studentId . '-' . 'studentFeeId', $studentFees['id']);
