@@ -47,6 +47,25 @@ class AdminSidebarWidget extends Widget
         else if (Yii::$app->user->hasOnDemandRole()) {
             $this->onDemandMenu();
         }
+        else if (Yii::$app->user->hasOnDemandCheckerRole()) {
+            $this->onDemandCheckerMenu();
+        }
+    }
+    
+    public function onDemandCheckerMenu()
+    {
+        $this->menu = [
+            'dashboard' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => '/admin/home/index',
+                'name' => 'Dashboard'
+            ],
+            'summary' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => '/admin/ondemand/checker/index',
+                'name' => 'Student Summary'
+            ]
+        ];
     }
     
     public function onDemandMenu()

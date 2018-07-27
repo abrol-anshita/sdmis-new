@@ -94,5 +94,14 @@ class User extends \yii\web\User
     {
         return ($this->getIdentity()->role_id == Role::ROLE_STUDYCENTER) ? TRUE : FALSE;
     }
-
+    
+    public function hasOnDemandCheckerRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_ONDEMAND_CHECKER) ? TRUE : FALSE;
+    }
+    
+    public function hasOnDemandMakerRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_ONDEMAND_MAKER) ? TRUE : FALSE;
+    }
 }
