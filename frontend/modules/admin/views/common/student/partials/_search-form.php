@@ -143,6 +143,18 @@ $form = yii\bootstrap\ActiveForm::begin([
                     )->label(FALSE);
             ?>
         </li>
+        <?php if(Yii::$app->user->identity->role_id == \common\models\Role::ROLE_MPDD): ?>
+        <li>
+            <?=
+                    $form->field($model, 'is_books_sent', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Book Sent']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <?php endif; ?>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>

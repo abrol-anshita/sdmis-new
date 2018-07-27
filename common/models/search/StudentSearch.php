@@ -34,6 +34,8 @@ class StudentSearch extends \common\models\Student
     public $regional_code;
     public $study_center_id;
     public $onDemand = FALSE;
+    public $publisher_download_date;
+    public $is_books_sent;
 
     /**
      * @inheritdoc
@@ -41,8 +43,8 @@ class StudentSearch extends \common\models\Student
     public function rules()
     {
         return [
-            [['name', 'email', 'reference_no', 'enrollment_no', 'mobile', 'from_date', 'to_date', 'role'], 'string'],
-            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id'], 'integer']
+            [['name', 'email', 'reference_no', 'enrollment_no', 'mobile', 'from_date', 'to_date', 'role', 'publisher_download_date'], 'string'],
+            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent'], 'integer']
         ];
     }
 
@@ -77,7 +79,9 @@ class StudentSearch extends \common\models\Student
         $this->load($params);
 
         if (isset($this->role) && $this->role == \common\models\Role::ROLE_MPDD) {
+            $query->innerJoin('student_study_center', 'student.id = student_study_center.student_id');
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
+            $query->andFilterWhere(['student_study_center.perference' => 1]);
         }
 
         if (isset($this->role) && $this->role == \common\models\Role::ROLE_ACCOUNTANT) {
@@ -102,6 +106,7 @@ class StudentSearch extends \common\models\Student
             'state_code' => $this->state_code,
             'medium_code' => $this->medium_code,
             'existing_learner' => $this->is_existing_learner,
+            'is_books_sent' => $this->is_books_sent,
             //'application_status' => $this->application_status
            
         ]);

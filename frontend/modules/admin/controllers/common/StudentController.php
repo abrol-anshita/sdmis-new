@@ -67,12 +67,40 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 $ids = '';
                 foreach($records as $data) {
 
-                    $ids .=  "'". $data->id. "', ";
-                    //$output .= '"'.$i.'",';
-                    //$output .= '"'.$data->classSection->alias.'",';
+                    $subjects = \common\models\StudentSubject::getStudentSubject($data->id);
+                    $studyCenter = (isset($data->studyCenter->name)) ? $data->studyCenter->name : '';
 
+                    if (empty($data->publisher_download_date)) {
+                        $ids .=  "'". $data->id. "', ";
+                    }
+                    
+                    $output .= '"'.$data->regional_code.'",';
+                    $output .= '"'.$data->reference_no.'",';
+                    $output .= '"'.$data->enrollment_no.'",';
+                    $output .= '"'.$data->name.'",';
+                    $output .= '"'.$data->father_name.'",';
+                    $output .= '"'.$data->mother_name.'",';
+                    $output .= '"",';
+                    $output .= '"'.$data->house_number.'",';
+                    $output .= '"'.$data->street.'",';
+                    $output .= '"'.$data->village.'",';
+                    $output .= '"'.$data->stateCode->name.'",';
+                    $output .= '"'.$data->districtCode->name.'",';
+                    $output .= '"'.$data->pincode.'",';
+                    $output .= '"'.$data->courseCode->name.'",';
+                    $output .= '"'.$data->mediumCode->name.'",';
+                    $output .= '"'.$studyCenter.'",';
 
-                    //$output .= "\r\n";
+                    foreach ($subjects as $key => $subject) {
+                        $output .= '"'.$subject.'",';
+                    }
+
+                    for ($i=count($subjects); $i < 7; $i++) { 
+                        $output .= '"",';
+                    }
+                    
+                    $output .= '"'.date('d-m-Y').'",';
+                    $output .= "\r\n";
                     $i++;
                 }
                 
