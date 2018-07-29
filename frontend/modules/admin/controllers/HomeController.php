@@ -25,7 +25,7 @@ class HomeController extends AdminController
             $params['regionalCode'] = $userConnectionModel['regional_code'];
         }
         
-        if (Yii::$app->user->hasOnDemandRole()) {
+        if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
             $params['inStreamCode'] = [
                 \common\models\Stream::STREAM_3ID,
                 \common\models\Stream::STREAM_4ID

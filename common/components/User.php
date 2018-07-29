@@ -76,9 +76,9 @@ class User extends \yii\web\User
         return ($this->getIdentity()->role_id == Role::ROLE_ACCOUNTANT) ? TRUE : FALSE;
     }
 
-    public function hasOnDemandRole()
+    public function hasSudAdminRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_ONDEMAND) ? TRUE : FALSE;
+        return ($this->getIdentity()->role_id == Role::ROLE_SUBADMIN) ? TRUE : FALSE;
     }
     
     public function hasVerifierRole()

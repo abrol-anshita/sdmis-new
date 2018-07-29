@@ -16,7 +16,7 @@ class Role extends BaseRole
     const ROLE_ADMIN = 2;
     const ROLE_EXAMCENTER = 3;
     const ROLE_REGIONALCENTER = 4;
-    const ROLE_ONDEMAND = 5;
+    const ROLE_SUBADMIN = 5;
     const ROLE_EXAMINER = 6;
     const ROLE_ACCOUNTANT = 7;
     const ROLE_MPDD = 8;
@@ -127,7 +127,7 @@ class Role extends BaseRole
         return [
             self::ROLE_EXAMCENTER => 'Exam Center',
             self::ROLE_REGIONALCENTER =>'Regional Center',
-            self::ROLE_ONDEMAND => 'On Demand',
+            self::ROLE_SUBADMIN => 'Sub Admin',
             self::ROLE_EXAMINER =>  'Examiner',
             self::ROLE_ACCOUNTANT => 'Accountant',
             self::ROLE_MPDD => 'MPDD',
