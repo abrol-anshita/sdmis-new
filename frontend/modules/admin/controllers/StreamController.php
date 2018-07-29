@@ -39,30 +39,19 @@ class StreamController extends AdminController
         if (!Yii::$app->user->hasModulePermission(Permission::ADD_STREAM)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if($guid !== NULL) {
-            $model = Stream::findByGuid($guid, [
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            
-            if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid Stream!");
-            }
+        
+        if ($guid !== NULL) {
+            $model = $this->findByModel($guid);
             $model->modified_by = Yii::$app->user->id;
-            $code = $model->code;
         }
         else {
             $model = new Stream;
             $model->created_by = Yii::$app->user->id;
             $model->modified_by = Yii::$app->user->id;
-        }        
-        
+        }
+
         if (Yii::$app->request->isPost) {
-            $postParms = Yii::$app->request->post();
-            if($guid !== NULL) {
-                $postParms['Stream']['code'] = $code;
-            }
-            
-            if ($model->load($postParms) && $model->validate() && $model->save()) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Stream saved successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['stream/index']));
             }
@@ -122,4 +111,17 @@ class StreamController extends AdminController
             throw new \yii\web\HttpException("Invalid request.");
         }
     }
+    
+    private function findByModel($guid)
+    {
+        $model = Stream::findByGuid($guid, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException("Invalid Stream!");
+        }
+        return $model;
+    }
+
 }

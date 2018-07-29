@@ -33,15 +33,12 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 <div class="section-head">
                                     <div class="section-head--title"><?= $this->title ?></div>
                                     <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
+                                        <div class="section-head__optionSets--filter" style="flex: none"></div>
                                         <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['message-template/add']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
                                     </div>
                                 </div>
-                                <!-------filtering view-------->
-                                
-                                <!----------------------------->
                             </div>
                             <?php Pjax::begin(['id' => 'MessageTemplateList']); ?>
                             <?php
@@ -59,22 +56,26 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                             'nextPageLabel' => 'Next',
                                         ],
                                         'columns' => [
+                                             ['class' => 'yii\grid\SerialColumn'],
                                             [
-                                                'attribute'=>'code'
-                                            ],
-                                            [
-                                                'attribute'=>'type'
+                                                'attribute'=>'type',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                             ],
                                             [
                                                 'attribute' => 'title',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return strtoupper($model->title);
                                                 },
                                             ],
                                             [
                                                 'attribute' => 'status',
-                                                'header' => 'STATUS',
+                                                'label' => 'Status',
                                                 'format' => 'html',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($data) {
                                                     return (($data->is_active) == 1) ? "<div class='check-status'><span class='badge badge-success'>Active</span><i class='fa fa-spin fa-spinner hide'></i></div>" : "<div class='check-status'><span class='badge badge-danger'>Inactive</span><i class='fa fa-spin fa-spinner hide'></i></div>";
                                                 },
@@ -92,7 +93,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'filter' => array('1' => 'Active', '0' => 'Inactive'),
                                             ],
                                             [
-                                                'header' => 'ACTION',
+                                                'header' => 'Action',
                                                 'class' => 'yii\grid\ActionColumn',
                                                 'template' => '{update} {delete}',
                                                 'buttons' => [

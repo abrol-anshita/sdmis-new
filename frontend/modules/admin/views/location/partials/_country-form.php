@@ -3,9 +3,8 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
-use yii\helpers\ArrayHelper;
 
-$hide = (isset($model->id) && ($model->id) > 0 ) ? 'hide' : '';
+$hide = (isset($model->code) && ($model->code) > 0 ) ? 'hide' : '';
 ?>
 <?php
 $form = ActiveForm::begin([

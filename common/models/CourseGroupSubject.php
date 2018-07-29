@@ -52,7 +52,7 @@ class CourseGroupSubject extends BaseCourseGroupSubject
         }
 
         if (isset($params['id'])) {
-            $modelAQ->andWhere($tableName.'.course_group_id =:id', [':id' => $params['id']]);
+            $modelAQ->andWhere($tableName.'.id =:id', [':id' => $params['id']]);
         }
         
         if (isset($params['courseGroupId'])) {

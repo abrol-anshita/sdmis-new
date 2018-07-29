@@ -1,18 +1,19 @@
 <?php
+$searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
     'id' => 'SubjectSearchForm',
     'action' => \yii\helpers\Url::toRoute(['subject/index']),
     'method' => 'GET',
 ]);
 ?>
-<div class="filters-wrapper">
+<div class="filters-wrapper"  <?= (isset($searchParams['SubjectSearch']) && !empty($searchParams['SubjectSearch'])) ? "style='display:block;'": "" ?>>
     <ul>
         <li>
             <?=
                 $form->field($model, 'code')->textInput([
                     'class' => 'c9n-ippt',
                     'placeholder' => 'Code'
-                ])->label(FALSE);;
+                ])->label(FALSE);
             ?>
         </li>
         <li>

@@ -8,7 +8,9 @@ use common\models\search\CourseMediumSearch;
 use common\models\caching\ModelCache;
 
 /**
- * CourseMediumController implements the CRUD actions for CourseMedium model.
+ * Description of CourseMediumController
+ *
+ * @author Pawan Kumar
  */
 class CourseMediumController extends AdminController
 {
@@ -30,15 +32,7 @@ class CourseMediumController extends AdminController
     public function actionSave($courseCode = NULL, $mediumCode = NULL)
     {
         if($courseCode !== NULL && $mediumCode !== NULL) {
-            $model = CourseMedium::findByKeys([
-                'courseCode' => $courseCode,
-                'mediumCode' => $mediumCode,
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            
-            if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid Course or Medium!");
-            }
+            $model = $this->findByModel($courseCode, $mediumCode);
             $model->modified_by = Yii::$app->user->id;
         }
         else {
@@ -48,8 +42,7 @@ class CourseMediumController extends AdminController
         }        
         
         if (Yii::$app->request->isPost) {
-            $postParms = Yii::$app->request->post();
-            if ($model->load($postParms) && $model->validate() && $model->save()) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Course Medium saved successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['course-medium/index']));
             }
@@ -59,20 +52,11 @@ class CourseMediumController extends AdminController
         return $this->render('save', ['model' => $model]);
     }
 
-    public function actionDelete($courseCode = NULL, $mediumCode = NULL)
+    public function actionDelete($courseCode, $mediumCode)
     {
-        
-        $model = CourseMedium::findByKeys([
-                'courseCode' => $courseCode,
-                'mediumCode' => $mediumCode,
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-
-        if ($model === NULL) {
-            throw new \yii\web\HttpException("Invalid course or Medium!");
-        }
-            
         try {
+            
+            $model = $this->findByModel($courseCode, $mediumCode);
             $model->is_deleted = ModelCache::IS_DELETED_YES;
             $model->modified_by = Yii::$app->user->id;
             $model->save(TRUE, ['is_deleted', 'modified_by']);
@@ -81,23 +65,15 @@ class CourseMediumController extends AdminController
             return $this->redirect(\yii\helpers\Url::toRoute(['course-medium/index']));
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException($ex->getMessage());
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
 
     public function actionStatus($courseCode = NULL, $mediumCode = NULL)
     {
         try {
-            $model = CourseMedium::findByKeys([
-                'courseCode' => $courseCode,
-                'mediumCode' => $mediumCode,
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
             
-            if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid course or Medium!");
-            }
-            
+            $model = $this->findByModel($courseCode, $mediumCode);
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $model->is_active = $status;
             $model->save(TRUE, ['is_active']);
@@ -105,7 +81,21 @@ class CourseMediumController extends AdminController
             return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException("Invalid request.");
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
+    }
+    
+    private function findByModel($courseCode, $mediumCode)
+    {
+        $model = CourseMedium::findByKeys([
+                'courseCode' => $courseCode,
+                'mediumCode' => $mediumCode,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException("Oops! You are trying to access course medium doesn't exist or deleted.");
+        }
+        return $model;
     }
 }

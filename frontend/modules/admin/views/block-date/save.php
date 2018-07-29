@@ -1,5 +1,5 @@
 <?php
-$this->title = (isset($model->code) && $model->code > 0) ? "Update Block Date" : "Create Block Date";
+$this->title = (isset($model->stream_code) && $model->stream_code > 0) ? "Update Block Date" : "Create Block Date";
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">

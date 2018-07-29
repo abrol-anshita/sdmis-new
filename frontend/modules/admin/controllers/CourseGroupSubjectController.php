@@ -38,19 +38,11 @@ class CourseGroupSubjectController extends AdminController
         if (!Yii::$app->user->hasModulePermission(Permission::ADD_COURSE_GROUP_SUBJECT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if($id !== NULL) {
-            $model = CourseGroupSubject::findById($id, [
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            
-            if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid Course Group Subject!");
-            }
+        $model = new CourseGroupSubject;
+        if ((int) $id > 0) {
+            $model = $this->findByModel($id);
         }
-        else {
-            $model = new CourseGroupSubject;
-        }        
-        
+
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Course Group Subject saved successfully.');
@@ -58,7 +50,7 @@ class CourseGroupSubjectController extends AdminController
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        
+
         return $this->render('save', ['model' => $model]);
     }
 
@@ -67,23 +59,28 @@ class CourseGroupSubjectController extends AdminController
         if (!Yii::$app->user->hasModulePermission(Permission::DELETE_COURSE_GROUP_SUBJECT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        $model = CourseGroupSubject::findById($id, [
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-        ]);
 
-        if ($model === NULL) {
-            throw new \yii\web\HttpException("Invalid Course Group Subject!");
-        }
-            
         try {
+            $model = $this->findByModel($id);
             $model->delete();
-
             $this->setSuccessMessage('Course Group Subject deleted successfully.');
             return $this->redirect(\yii\helpers\Url::toRoute(['course-group-subject/index']));
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException($ex->getMessage());
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
+    }
+
+    private function findByModel($id)
+    {
+        $model = CourseGroupSubject::findById($id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException("Oops! You are trying to access course group subject doesn't exist or deleted.");
+        }
+        return $model;
     }
 
 }

@@ -2,7 +2,7 @@
 
 use \yii\helpers\Url;
 
-$title = (isset($model->id) && $model->id > 0) ? 'Edit District' : 'Create District';
+$title = (isset($model->code) && $model->code > 0) ? 'Edit District' : 'Create District';
 $this->title = $title;
 ?>
 <div class="page__bar">
@@ -10,7 +10,7 @@ $this->title = $title;
         <div class="row">
             <div class="col-md-12 col-sm-12 col-xs-12">
                 <div class="section">
-                    <h2 class="section__heading"> <?= strtoupper($title) ?></h2>
+                    <h2 class="section__heading"> <?= $title ?></h2>
                 </div>
             </div>
         </div>

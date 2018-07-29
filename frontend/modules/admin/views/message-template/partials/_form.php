@@ -3,7 +3,6 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
-use yii\helpers\ArrayHelper;
 
 ?>
 <?php
@@ -16,16 +15,8 @@ $form = ActiveForm::begin([
         ]);
 ?>
 <div class="row">
-    <div class="col-md-6 col-xs-12">
-        <?=
-        $form->field($model, 'code')->textInput([
-            'autofocus' => true,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Code'
-        ])->label('Code')
-        ?>
-    </div>
-    <div class="col-md-6 col-xs-12">
+
+    <div class="col-md-12 col-xs-12">
         <?=
         $form->field($model, 'title')->textInput([
             'autofocus' => true,

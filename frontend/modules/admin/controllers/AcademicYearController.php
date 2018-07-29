@@ -82,7 +82,7 @@ class AcademicYearController extends AdminController
         ]);
 
         if ($model === NULL) {
-            throw new \yii\web\HttpException("Invalid Academic Year!");
+            throw new \components\exceptions\AppException("Invalid Academic Year!");
         }
             
         try {
@@ -94,7 +94,7 @@ class AcademicYearController extends AdminController
             return $this->redirect(\yii\helpers\Url::toRoute(['academic-year/index']));
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException($ex->getMessage());
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
 
@@ -103,13 +103,14 @@ class AcademicYearController extends AdminController
         if (!Yii::$app->user->hasModulePermission(Permission::EDIT_ACADEMIC_YEAR)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        
         try {
             $model = AcademicYear::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             
             if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid Academic Year!");
+                throw new \components\exceptions\AppException("Invalid Academic Year!");
             }
             
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
@@ -119,7 +120,7 @@ class AcademicYearController extends AdminController
             return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException("Invalid request.");
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
 }

@@ -40,8 +40,8 @@ $form = ActiveForm::begin([
         $form->field($model, 'enrolment_code')->textInput([
             'autofocus' => false,
             'class' => 'c9n-ippt',
-            'placeholder' => 'Enrolment Code'
-        ]);
+            'placeholder' => 'Enrollment Code'
+        ])->label('Enrollment Code');
         ?>
     </div>
     <div class="col-md-6 col-sm-6 col-xs-12">
@@ -56,7 +56,7 @@ $form = ActiveForm::begin([
     </div>
     <div class="col-md-12 col-sm-12 col-xs-12">
         <?=
-        $form->field($model, 'description')->textInput([
+        $form->field($model, 'description')->textarea([
             'autofocus' => false,
             'class' => 'c9n-ippt',
             'placeholder' => 'Description'

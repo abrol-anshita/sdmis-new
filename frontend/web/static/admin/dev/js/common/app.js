@@ -1,7 +1,7 @@
 (function ($) {
     $.fn.confirmMessage = function (options) {
         var defaults = {
-            message: 'Do You Want to delete this record?',
+            message: 'Are you sure to delete this record?',
             title: 'Confirm',
         };
         var opts = $.extend({}, defaults, options);

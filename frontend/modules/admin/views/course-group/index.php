@@ -18,7 +18,7 @@ $this->title = 'Course Group Manager';
                                 <div class="section-head">
                                     <div class="section-head--title"><?= $this->title?></div>
                                     <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter">Advance Search <i class="icon fa fa-angle-down"></i></div>
+                                        <div class="section-head__optionSets--filter" style="flex:none">Search <i class="icon fa fa-angle-down"></i></div>
                                         <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['course-group/save']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
@@ -34,8 +34,8 @@ $this->title = 'Course Group Manager';
                                 'dataProvider' => $dataProvider,
                                 'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
                                 'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
-                                'filterSelector' => "input[name='SubjectSearch[name]'],input[name='SubjectSearch[type]']",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
+                                'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                 'pager' => [
                                     'prevPageLabel' => 'Previous',
                                     'nextPageLabel' => 'Next',
@@ -44,6 +44,8 @@ $this->title = 'Course Group Manager';
                                     [
                                         'attribute' => 'course_code',
                                         'label' => 'Course',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($data) {
                                             return (isset($data->course->name)) ? $data->course->name : '';
                                         }
@@ -58,6 +60,8 @@ $this->title = 'Course Group Manager';
                                     [
                                         'attribute' => 'name',
                                         'label' => 'Name',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($data) {
                                             return $data->course->name.' - '. $data->name;
                                         }
@@ -66,7 +70,7 @@ $this->title = 'Course Group Manager';
                                     
                                     [
                                         'attribute' => 'is_active',
-                                        'header' => 'Status',
+                                        'label' => 'Status',
                                         'format' => 'raw',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
@@ -93,10 +97,7 @@ $this->title = 'Course Group Manager';
                                             'delete' => function ($url, $model, $key) {
                                                 return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['course-group/delete', 'guid' => $model->guid]), [
                                                     'title' => Yii::t('yii', 'Delete'),
-                                                    'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
-                                                    'data-method' => 'post',
-                                                    'data-pjax' => '0',
-                                                    'class' => 'delete',
+                                                    'class' => 'delete deleteRecord',
                                                 ]);
                                             },
                                         ],

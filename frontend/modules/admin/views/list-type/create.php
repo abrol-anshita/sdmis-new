@@ -1,5 +1,5 @@
 <?php
-$this->title = "Create List";
+$this->title = ($model->id > 0)? "Update List" : "Create List";
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">

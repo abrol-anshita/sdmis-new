@@ -19,7 +19,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 <div class="section-head">
                                     <div class="section-head--title"><?= $this->title?></div>
                                     <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
+                                        <div class="section-head__optionSets--filter" style="flex: none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                         <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['subject/save']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
@@ -37,6 +37,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                                 'filterSelector' => "input[name='SubjectSearch[name]'],input[name='SubjectSearch[type]']",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
+                                'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                 'pager' => [
                                     'prevPageLabel' => 'Previous',
                                     'nextPageLabel' => 'Next',
@@ -44,21 +45,27 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 'columns' => [
                                     [
                                         'attribute' => 'code',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
                                         'attribute' => 'course_code',
                                         'label' => 'Course',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($data) {
                                             return (isset($data->course->name)) ? $data->course->name : '';
                                         }
                                     ],
                                     [
                                         'attribute' => 'name',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     
                                     [
                                         'attribute' => 'is_practical',
-                                        'header' => 'Practical',
+                                        'label' => 'Practical',
                                         'format' => 'raw',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
@@ -68,7 +75,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                     ],
                                     [
                                         'attribute' => 'on_demand',
-                                        'header' => 'On Demand',
+                                        'label' => 'On Demand',
                                         'format' => 'raw',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
@@ -78,7 +85,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                     ],
                                     [
                                         'attribute' => 'is_active',
-                                        'header' => 'Status',
+                                        'label' => 'Status',
                                         'format' => 'raw',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],

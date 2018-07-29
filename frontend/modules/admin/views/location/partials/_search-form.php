@@ -1,4 +1,6 @@
 <?php
+$searchParams = Yii::$app->request->queryParams;
+ 
 $countryDropDownList = common\models\location\Country::getCountryDropdown();
 $stateDropDownList = common\models\location\State::getStateDropdown();
 $form = \yii\bootstrap\ActiveForm::begin([
@@ -7,7 +9,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             'method' => 'GET',
         ]);
 ?>
-<div class="filters-wrapper">
+<div class="filters-wrapper" <?= (isset($searchParams['CountrySearch']) || isset($searchParams['DistrictSearch']) || isset($searchParams['StateSearch'])) ? "style='display:block'" : "" ?>>
     <ul>
         <?php if (isset($showCountry)): ?>
             <li>

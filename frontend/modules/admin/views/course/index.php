@@ -19,7 +19,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 <div class="section-head">
                                     <div class="section-head--title"><?= $this->title?></div>
                                     <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter">Advance Search <i class="icon fa fa-angle-down"></i></div>
+                                        <div class="section-head__optionSets--filter" style="flex: none;">Search <i class="icon fa fa-angle-down"></i></div>
                                         <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['course/save']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
@@ -35,8 +35,8 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 'dataProvider' => $dataProvider,
                                 'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
                                 'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
-                                'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
+                                'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                 'pager' => [
                                     'prevPageLabel' => 'Previous',
                                     'nextPageLabel' => 'Next',
@@ -44,19 +44,27 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 'columns' => [
                                     [
                                         'attribute' => 'code',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
                                         'attribute' => 'name',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
                                         'attribute' => 'maximum_subjects',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
                                         'attribute' => 'part_admission_maximum_subjects',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
                                         'attribute' => 'is_active',
-                                        'header' => 'Status',
+                                        'label' => 'Status',
                                         'format' => 'raw',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
@@ -83,10 +91,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                             'delete' => function ($url, $model, $key) {
                                                 return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['course/delete', 'guid' => $model->guid]), [
                                                     'title' => Yii::t('yii', 'Delete'),
-                                                    'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
-                                                    'data-method' => 'post',
-                                                    'data-pjax' => '0',
-                                                    'class' => 'delete',
+                                                    'class' => 'delete deleteRecord',
                                                 ]);
                                             },
                                         ],

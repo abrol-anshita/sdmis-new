@@ -86,7 +86,7 @@ LocationController.CreateUpdate = (function ($) {
   
 
     var deleteRecord = function () {
-        $('.deleteRecord').on('click', function (e) {
+        $('.deleteLocRecord').on('click', function (e) {
             e.preventDefault();
             var elem = $(this);
             var url = elem.data('url');

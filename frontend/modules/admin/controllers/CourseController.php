@@ -38,29 +38,19 @@ class CourseController extends AdminController
         if (!Yii::$app->user->hasModulePermission(Permission::ADD_COURSE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if($guid !== NULL) {
-            $model = Course::findByGuid($guid, [
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            
-            if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid course!");
-            }
+        
+        if ($guid !== NULL) {
+            $model = $this->findByModel($guid);
             $model->modified_by = Yii::$app->user->id;
-            $code = $model->code;
         }
         else {
             $model = new Course;
             $model->created_by = Yii::$app->user->id;
             $model->modified_by = Yii::$app->user->id;
-        }        
-        
+        }
+
         if (Yii::$app->request->isPost) {
-            $postParms = Yii::$app->request->post();
-            if($guid !== NULL) {
-                $postParms['Course']['code'] = $code;
-            }
-            if ($model->load($postParms) && $model->validate() && $model->save()) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Course saved successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['course/index']));
             }
@@ -75,15 +65,9 @@ class CourseController extends AdminController
         if (!Yii::$app->user->hasModulePermission(Permission::DELETE_COURSE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        $model = Course::findByGuid($guid, [
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-        ]);
 
-        if ($model === NULL) {
-            throw new \yii\web\HttpException("Invalid course!");
-        }
-            
         try {
+            $model = $this->findByModel($guid);
             $model->is_deleted = ModelCache::IS_DELETED_YES;
             $model->modified_by = Yii::$app->user->id;
             $model->save(TRUE, ['is_deleted', 'modified_by']);
@@ -92,7 +76,7 @@ class CourseController extends AdminController
             return $this->redirect(\yii\helpers\Url::toRoute(['course/index']));
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException($ex->getMessage());
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
 
@@ -101,15 +85,9 @@ class CourseController extends AdminController
         if (!Yii::$app->user->hasModulePermission(Permission::EDIT_COURSE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        
         try {
-            $model = Course::findByGuid($guid, [
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            
-            if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid course!");
-            }
-            
+            $model = $this->findByModel($guid);
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $model->is_active = $status;
             $model->save(TRUE, ['is_active']);
@@ -117,7 +95,20 @@ class CourseController extends AdminController
             return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException("Invalid request.");
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
+    
+    private function findByModel($guid)
+    {
+        $model = Course::findByGuid($guid, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException("Oops! You are trying to access course doesn't exist or deleted.");
+        }
+        return $model;
+    }
+
 }

@@ -3,9 +3,8 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
-use yii\helpers\ArrayHelper;
 
-$hide = (isset($model->id) && ($model->id) > 0 ) ? 'hide' : '';
+$hide = (isset($model->code) && ($model->code) > 0 ) ? 'hide' : '';
 $countryDropDownList = common\models\location\Country::getCountryDropdown();
 ?>
 <?php
@@ -95,7 +94,7 @@ $form = ActiveForm::begin([
     <div class="col-md-12 col-xs-12">
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
-                <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'button blue small', 'name' => 'button']) ?>
+                <?= Html::submitButton((!isset($model->code) || $model->code <= 0) ? 'Create' : 'Update', ['class' => 'button blue small', 'name' => 'button']) ?>
                 <a href="<?= Url::toRoute(['location/state']) ?>" class="button grey small">Cancel</a>            
             </div>
         </div>

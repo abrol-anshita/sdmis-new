@@ -14,6 +14,7 @@ use common\models\Permission;
  */
 class MediumController extends AdminController
 {
+
     public function beforeAction($action)
     {
         if (!Yii::$app->user->hasModulePermission(Permission::MEDIUM)) {
@@ -28,8 +29,8 @@ class MediumController extends AdminController
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('index', [
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider
         ]);
     }
 
@@ -38,35 +39,24 @@ class MediumController extends AdminController
         if (!Yii::$app->user->hasModulePermission(Permission::ADD_MEDIUM)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if($guid !== NULL) {
-            $model = Medium::findByGuid($guid, [
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            
-            if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid Medium!");
-            }
+        if ($guid !== NULL) {
+            $model = $this->findByModel($guid);
             $model->modified_by = Yii::$app->user->id;
-            $code = $model->code;
         }
         else {
             $model = new Medium;
             $model->created_by = Yii::$app->user->id;
             $model->modified_by = Yii::$app->user->id;
-        }        
-        
+        }
+
         if (Yii::$app->request->isPost) {
-            $postParms = Yii::$app->request->post();
-            if($guid !== NULL) {
-                $postParms['Medium']['code'] = $code;
-            }
-            if ($model->load($postParms) && $model->validate() && $model->save()) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Medium saved successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['medium/index']));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        
+
         return $this->render('save', ['model' => $model]);
     }
 
@@ -75,15 +65,10 @@ class MediumController extends AdminController
         if (!Yii::$app->user->hasModulePermission(Permission::DELETE_MEDIUM)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        $model = Medium::findByGuid($guid, [
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-        ]);
 
-        if ($model === NULL) {
-            throw new \yii\web\HttpException("Invalid Medium!");
-        }
-            
         try {
+
+            $model = $this->findByModel($guid);
             $model->is_deleted = ModelCache::IS_DELETED_YES;
             $model->modified_by = Yii::$app->user->id;
             $model->save(TRUE, ['is_deleted', 'modified_by']);
@@ -92,7 +77,7 @@ class MediumController extends AdminController
             return $this->redirect(\yii\helpers\Url::toRoute(['medium/index']));
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException($ex->getMessage());
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
 
@@ -102,14 +87,8 @@ class MediumController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
-            $model = Medium::findByGuid($guid, [
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            
-            if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid Medium!");
-            }
-            
+
+            $model = $this->findByModel($guid);
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $model->is_active = $status;
             $model->save(TRUE, ['is_active']);
@@ -117,7 +96,20 @@ class MediumController extends AdminController
             return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException("Invalid request.");
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
+
+    private function findByModel($guid)
+    {
+        $model = Medium::findByGuid($guid, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException("Oops! You are trying to access medium doesn't exist or deleted.");
+        }
+        return $model;
+    }
+
 }

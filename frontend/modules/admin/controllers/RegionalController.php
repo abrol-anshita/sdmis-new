@@ -14,7 +14,6 @@ use frontend\modules\admin\controllers\regional\RegionalTrait;
  */
 class RegionalController extends AdminController
 {
-    use RegionalTrait;
     
     public function actionIndex()
     {

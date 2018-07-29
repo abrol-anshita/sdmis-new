@@ -1,5 +1,5 @@
 <?php
-$this->title = (isset($model->id) && $model->id > 0) ? "Update Course" : "Create Course";
+$this->title = (isset($model->code) && $model->code > 0) ? "Update Course" : "Create Course";
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">

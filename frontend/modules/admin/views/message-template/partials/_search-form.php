@@ -3,38 +3,12 @@ $countryDropDownList = common\models\location\Country::getCountryDropdown();
 $stateDropDownList = common\models\location\State::getStateDropdown();
 $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'SearchForm',
-            'action' => $url,
+            'action' => \yii\helpers\Url::toRoute(['message-template/index']),
             'method' => 'GET',
         ]);
 ?>
 <div class="filters-wrapper">
     <ul>
-        <?php if (isset($showCountry)): ?>
-            <li>
-                <div class="cog-select">
-                    <?=
-                            $form->field($model, 'country', [
-                                'template' => "{label}\n{input}\n{hint}\n{error}",
-                            ])
-                            ->dropDownList($countryDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Country']
-                            )->label(false)
-                    ?>
-                </div>
-            </li>
-        <?php endif; ?>
-        <?php if (isset($showState)): ?>
-            <li>
-                <div class="cog-select">
-                    <?=
-                            $form->field($model, 'state', [
-                                'template' => "{label}\n{input}\n{hint}\n{error}",
-                            ])
-                            ->dropDownList($stateDropDownList, ['class' => 'chzn-select']
-                            )->label(false)
-                    ?>
-                </div>
-            </li>
-        <?php endif; ?>
         <li>
             <?=
             $form->field($model, 'name')->textInput([

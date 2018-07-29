@@ -39,6 +39,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
                                 'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
+                                'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                 'pager' => [
                                     'prevPageLabel' => 'Previous',
                                     'nextPageLabel' => 'Next',
@@ -97,10 +98,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                             'delete' => function ($url, $model, $key) {
                                                 return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['block/delete', 'guid' => $model->guid]), [
                                                     'title' => Yii::t('yii', 'Delete'),
-                                                    'class' => 'delete',
-                                                    'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
-                                                    'data-method' => 'post',
-                                                    'data-pjax' => '0',
+                                                    'class' => 'delete deleteRecord',
                                                 ]);
                                             },
                                         ],

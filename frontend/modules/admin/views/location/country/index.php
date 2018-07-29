@@ -33,7 +33,7 @@ $this->registerJs('LocationController.createUpdate();');
                                 <div class="section-head">
                                     <div class="section-head--title"><?=$this->title;?></div>
                                     <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
+                                        <div class="section-head__optionSets--filter" style="flex:none"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                         <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['location/add-country']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
@@ -59,17 +59,23 @@ $this->registerJs('LocationController.createUpdate();');
                                         'columns' => [
                                             [
                                                 'attribute' => 'code',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                             ],
                                             [
                                                 'attribute' => 'name',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return strtoupper($model->name);
                                                 },
                                             ],
                                             [
                                                 'attribute' => 'status',
-                                                'header' => 'STATUS',
+                                                'label' => 'Status',
                                                 'format' => 'html',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($data) {
                                                     return (($data->is_active) == 1) ? "<div class='check-status'><span class='badge badge-success'>Active</span><i class='fa fa-spin fa-spinner hide'></i></div>" : "<div class='check-status'><span class='badge badge-danger'>Inactive</span><i class='fa fa-spin fa-spinner hide'></i></div>";
                                                 },
@@ -88,7 +94,7 @@ $this->registerJs('LocationController.createUpdate();');
                                                 'filter' => array('1' => 'Active', '0' => 'Inactive'),
                                             ],
                                             [
-                                                'header' => 'ACTION',
+                                                'header' => 'Action',
                                                 'class' => 'yii\grid\ActionColumn',
                                                 'template' => '{update} {delete}',
                                                 'buttons' => [
@@ -100,14 +106,10 @@ $this->registerJs('LocationController.createUpdate();');
                                                         ]);
                                                     },
                                                             'delete' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-trash"></i>', 'javascript:;', [
+                                                        return Html::a('<i class="fa fa-trash"></i>', 'javascript:void(0);', [
                                                                     'title' => Yii::t('yii', 'Delete'),
                                                                     'data-url' => Url::toRoute(['location/delete', 'guid' => $model->guid ,'type'=>'country']),
-                                                                    'class' => 'deleteRecord',
-                                                                    'data-method' => 'post',
-                                                                    'data-type' => 'country',
-                                                                    'data-pjax' => '0',
-                                                                    'class' => 'delete'
+                                                                    'class' => 'delete deleteLocRecord'
                                                         ]);
                                                     },
                                                         ],

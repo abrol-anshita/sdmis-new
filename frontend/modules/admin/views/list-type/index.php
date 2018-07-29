@@ -19,9 +19,9 @@ $listTypeArr = \common\models\ListType::getTypeList();
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                                 <div class="section-head">
-                                    <div class="section-head--title">LIST TYPE MANAGER</div>
+                                    <div class="section-head--title"><?= $this->title ?></div>
                                     <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
+                                        <div class="section-head__optionSets--filter" style="flex: none">Search <i class="icon fa fa-angle-down"></i></div>
                                         <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['list-type/create']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
@@ -46,17 +46,21 @@ $listTypeArr = \common\models\ListType::getTypeList();
                                         'columns' => [
                                             [
                                                 'attribute' => 'name',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                             ],
                                             [
                                                 'attribute' => 'type',
                                                 'format' => 'html',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($data) use($listTypeArr) {
                                                     return $listTypeArr[$data->type];
                                                 },
                                             ],
                                             [
                                                 'attribute' => 'is_active',
-                                                'header' => 'Status',
+                                                'label' => 'Status',
                                                 'format' => 'raw',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
@@ -83,10 +87,7 @@ $listTypeArr = \common\models\ListType::getTypeList();
                                                     'delete' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['list-type/delete', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Delete'),
-                                                                    'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
-                                                                    'data-method' => 'post',
-                                                                    'data-pjax' => '0',
-                                                                    'class' => 'delete'
+                                                                    'class' => 'delete deleteRecord'
                                                         ]);
                                                     },
                                                 ],

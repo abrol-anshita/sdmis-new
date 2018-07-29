@@ -38,15 +38,8 @@ class BoardController extends AdminController
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
         if($guid !== NULL) {
-            $model = Board::findByGuid($guid, [
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            
-            if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid Board!");
-            }
+            $model = $this->findByModel($guid);
             $model->modified_by = Yii::$app->user->id;
-            $code = $model->code;
         }
         else {
             $model = new Board;
@@ -55,11 +48,7 @@ class BoardController extends AdminController
         }        
         
         if (Yii::$app->request->isPost) {
-            $postParms = Yii::$app->request->post();
-            if($guid !== NULL) {
-                $postParms['Board']['code'] = $code;
-            }
-            if ($model->load($postParms) && $model->validate() && $model->save()) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Board saved successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['board/index']));
             }
@@ -74,15 +63,9 @@ class BoardController extends AdminController
         if(!Yii::$app->user->hasModulePermission(\common\models\Permission::DELETE_BOARD)) {
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
-        $model = Board::findByGuid($guid, [
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-        ]);
-
-        if ($model === NULL) {
-            throw new \yii\web\HttpException("Invalid board!");
-        }
             
         try {
+            $model = $this->findByModel($guid);
             $model->is_deleted = ModelCache::IS_DELETED_YES;
             $model->modified_by = Yii::$app->user->id;
             $model->save(TRUE, ['is_deleted', 'modified_by']);
@@ -91,7 +74,7 @@ class BoardController extends AdminController
             return $this->redirect(\yii\helpers\Url::toRoute(['board/index']));
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException($ex->getMessage());
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
 
@@ -101,14 +84,7 @@ class BoardController extends AdminController
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
         try {
-            $model = Board::findByGuid($guid, [
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            
-            if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid Board!");
-            }
-            
+            $model = $this->findByModel($guid);
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $model->is_active = $status;
             $model->save(TRUE, ['is_active']);
@@ -116,7 +92,20 @@ class BoardController extends AdminController
             return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException("Invalid request.");
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
+    
+    private function findByModel($guid)
+    {
+        $model = Board::findByGuid($guid, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException("Oops! You are trying to access board doesn't exist or deleted.");
+        }
+        return $model;
+    }
+
 }

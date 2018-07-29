@@ -39,16 +39,7 @@ class BlockDateController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($streamCode !== NULL && $blockCode !== NULL && $academicYearCode !== NULL) {
-            $model = BlockDate::findByKeys([
-                'streamCode' => $streamCode,
-                'blockCode' => $blockCode,
-                'academicYearCode' => $academicYearCode,
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            
-            if ($model === NULL) {
-                throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
-            }
+            $model = $this->findByModel($streamCode, $blockCode, $academicYearCode);
             $model->modified_by = Yii::$app->user->id;
         }
         else {
@@ -58,8 +49,7 @@ class BlockDateController extends AdminController
         }        
         
         if (Yii::$app->request->isPost) {
-            $postParms = Yii::$app->request->post();
-            if ($model->load($postParms) && $model->validate() && $model->save()) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('BLock Date saved successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['block-date/index']));
             }
@@ -74,18 +64,9 @@ class BlockDateController extends AdminController
         if (!Yii::$app->user->hasModulePermission(Permission::DELETE_BLOCK_DATE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        $model = BlockDate::findByKeys([
-                'streamCode' => $streamCode,
-                'blockCode' => $blockCode,
-                'academicYearCode' => $academicYearCode,
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-        ]);
 
-        if ($model === NULL) {
-            throw new \yii\web\HttpException("Invalid Block Date!");
-        }
-            
         try {
+            $model = $this->findByModel($streamCode, $blockCode, $academicYearCode);
             $model->is_deleted = ModelCache::IS_DELETED_YES;
             $model->modified_by = Yii::$app->user->id;
             $model->save(TRUE, ['is_deleted', 'modified_by']);
@@ -94,7 +75,7 @@ class BlockDateController extends AdminController
             return $this->redirect(\yii\helpers\Url::toRoute(['block-date/index']));
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException($ex->getMessage());
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
 
@@ -104,17 +85,7 @@ class BlockDateController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
-            $model = BlockDate::findByKeys([
-                'streamCode' => $streamCode,
-                'blockCode' => $blockCode,
-                'academicYearCode' => $academicYearCode,
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            
-            if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid Block Date!");
-            }
-            
+            $model = $this->findByModel($streamCode, $blockCode, $academicYearCode);
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $model->is_active = $status;
             $model->save(TRUE, ['is_active']);
@@ -122,26 +93,41 @@ class BlockDateController extends AdminController
             return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException("Invalid request.");
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
-    
-    public function actionGetBlock($streamCode = NULL)
+
+    public function actionGetBlock($streamCode)
     {
-        if(empty($streamCode)){
-            throw new \components\exceptions\AppException('Stream Can\'t be null');
-        }
         $params = [
-            'resultCount' => 'all'
+            'resultCount' => ModelCache::RETURN_ALL
         ];
-        $blocks = \common\models\Block::findByStreamCode($streamCode, $params);		
+        $blocks = \common\models\Block::findByStreamCode($streamCode, $params);
         if (!empty($blocks)) {
             echo "<option value=''>Select Block</option>";
-            foreach($blocks as $block) {
-                    echo "<option value='".$block['code']."'>".$block['name']."</option>";
+            foreach ($blocks as $block) {
+                echo "<option value='" . $block['code'] . "'>" . $block['name'] . "</option>";
             }
-        } else {
+        }
+        else {
             echo "<option value=''>Select Block</option>";
         }
     }
+
+    private function findByModel($streamCode, $blockCode = NULL, $academicYearCode = NULL)
+    {
+        $model = BlockDate::findByKeys([
+                    'streamCode' => $streamCode,
+                    'blockCode' => $blockCode,
+                    'academicYearCode' => $academicYearCode,
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException("Oops! You trying to access block date doesn't exist or deleted.");
+        }
+        
+        return $model;
+    }
+
 }

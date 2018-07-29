@@ -1,11 +1,12 @@
 <?php
+$searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
     'id' => 'CourseGroupSearchForm',
     'action' => \yii\helpers\Url::toRoute(['course-group/index']),
     'method' => 'GET',
 ]);
 ?>
-<div class="filters-wrapper">
+<div class="filters-wrapper" <?= (isset($searchParams['CourseGroupSearch']) && !empty($searchParams['CourseGroupSearch'])) ? "style='display:block;'": "" ?>>
     <ul>
         <li>
             <?=

@@ -12,12 +12,6 @@ use frontend\modules\admin\controllers\AdminController;
  */
 class LocationController extends AdminController
 {
-
-    public function actionIndex()
-    {
-        $this->render('index');
-    }
-
     /**
      * List country 
      * @return type
@@ -256,7 +250,7 @@ class LocationController extends AdminController
             return $model;
         }
         else {
-            throw new \components\exceptions\AppException('Oops! Look like you trying to access model doesn\'t exist.');
+            throw new \components\exceptions\AppException("Oops! Look like you trying to access country doesn't exist or deleted.");
         }
     }
 
@@ -272,7 +266,7 @@ class LocationController extends AdminController
             return $model;
         }
         else {
-            throw new \components\exceptions\AppException('Oops! Look like you trying to access model doesn\'t exist.');
+            throw new \components\exceptions\AppException("Oops! Look like you trying to access state doesn't exist or deleted.");
         }
     }
 
@@ -288,7 +282,7 @@ class LocationController extends AdminController
             return $model;
         }
         else {
-            throw new \components\exceptions\AppException('Oops! Look like you trying to access model doesn\'t exist.');
+            throw new \components\exceptions\AppException("Oops! Look like you trying to access district doesn't exist or deleted.");
         }
     }
 
@@ -308,7 +302,7 @@ class LocationController extends AdminController
                 $model = $this->findDistrictModel($guid, $params);
                 break;
             default:
-                throw new \components\exceptions\AppException('Oops! Look like you trying to access model doesn\'t exist.');
+                throw new \components\exceptions\AppException("Oops! Look like you trying to access entity/model doesn't exist or deleted.");
                 break;
         }
         return $model;

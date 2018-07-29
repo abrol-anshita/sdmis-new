@@ -153,32 +153,21 @@ class AdminSidebarWidget extends Widget
                 'url' => '/admin/home/index',
                 'name' => 'Dashboard'
             ],
-            'registration' => [
+            'student' => [
                 'icon' => 'fa fa-users',
-                'url' => '',
-                'name' => 'Students',
-                'children' => [
-                    [
-                        'icon' => 'fa fa-recycle',
-                        'url' => Url::toRoute(['student/dashboard']),
-                        'name' => 'Dashboard',
-                    ],
-                    [
-                        'icon' => 'fa fa fa-key',
-                        'url' => Url::toRoute(['student/index']),
-                        'name' => 'Paid Summary'
-                    ],
-                    [
-                        'icon' => 'fa fa fa-key',
-                        'url' => Url::toRoute(['student/index']),
-                        'name' => 'Unpaid Summary'
-                    ]
-                ]
+                'url' => '/admin/student/index',
+                'name' => 'Student Manager',
+        
             ],
             'regional' => [
                 'icon' => 'fa fa-users',
                 'url' => '/admin/regional/index',
                 'name' => 'Regional Center'
+            ],
+            'study-center' => [
+                'icon' => 'fa fa-users',
+                'url' => '/admin/study-center/index',
+                'name' => 'Study Center'
             ],
             'examcenter' => [
                 'icon' => 'fa fa-users',
