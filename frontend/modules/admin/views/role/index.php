@@ -1,6 +1,5 @@
 <?php
-$this->title = 'Role';
-
+$this->title = 'Role Manager';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -10,21 +9,20 @@ $this->title = 'Role';
                 <div class="col-md-12 col-sm-12 col-xs-12 flash_message-ajax">
                     <?= $this->render('/layouts/partials/flash-message.php') ?>
                     <section class="widget__wrapper">
-                        <?= $this->render('partials/_form.php',['model' => $model]) ?>
+                        <?php // $this->render('partials/_form.php',['model' => $model]) ?>
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                                 <div class="section-head">
-                                    <div class="section-head--title">ROLE MANAGER</div>
+                                    <div class="section-head--title"><?= $this->title ?></div>
                                 </div>
                             </div>
                             <!-- start -->
-                            <div class="table-responsive scrolling">
+                            <div class="table-responsive">
                                 <table class="table">
                                     <thead>
                                         <tr>
                                             <th>#</th>
                                             <th>Role Name</th>
-                                            <th class="scrolling__element head">Action</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -33,11 +31,6 @@ $this->title = 'Role';
                                                 <tr>
                                                     <td><?= $i ?></td>
                                                     <td><?= $role['name'] ?></td>
-                                                    <td class="scrolling__element">
-                                                        <?php if (!\yii\helpers\ArrayHelper::isIn($role['name'], \common\models\Role::RESERVED_ROLE)): ?>
-                                                            <a href="<?= yii\helpers\Url::toRoute(['role/delete', 'guid' => $role['guid']]) ?>" class="delete"><i class="fa fa-trash"></i></a>
-                                                        <?php endif; ?>
-                                                    </td>
                                                 </tr>
                                             <?php $i++; endforeach; ?>
                                         <?php else: ?>

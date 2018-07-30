@@ -45,9 +45,6 @@ class User extends \yii\web\User
 
     public function hasExamCenterRole()
     {
-        if ($this->hasSuperAdminRole()) {
-            return TRUE;
-        }
         return ($this->getIdentity()->role_id == Role::ROLE_EXAMCENTER) ? TRUE : FALSE;
     }
 

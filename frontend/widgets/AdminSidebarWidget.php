@@ -57,12 +57,12 @@ class AdminSidebarWidget extends Widget
         $this->menu = [
             'dashboard' => [
                 'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['home/index']),
+                'url' => Url::toRoute(['/admin/home/index']),
                 'name' => 'Dashboard'
             ],
             'summary' => [
                 'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['ondemand/checker/index']),
+                'url' => Url::toRoute(['/admin/ondemand/checker/index']),
                 'name' => 'Student Summary'
             ]
         ];
@@ -73,12 +73,12 @@ class AdminSidebarWidget extends Widget
         $this->menu = [
             'dashboard' => [
                 'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['home/index']),
+                'url' => Url::toRoute(['/admin/home/index']),
                 'name' => 'Dashboard'
             ],
             'summary' => [
                 'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['modules/on-demand/index']),
+                'url' => Url::toRoute(['/admin/modules/on-demand/index']),
                 'name' => 'Student Summary'
             ]
         ];
@@ -89,12 +89,12 @@ class AdminSidebarWidget extends Widget
         $this->menu = [
             'dashboard' => [
                 'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['home/index']),
+                'url' => Url::toRoute(['/admin/home/index']),
                 'name' => 'Dashboard'
             ],
             'summary' => [
                 'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['modules/regional/index']),
+                'url' => Url::toRoute(['/admin/modules/regional/index']),
                 'name' => 'Summary'
             ]
         ];
@@ -105,22 +105,22 @@ class AdminSidebarWidget extends Widget
         $this->menu = [
             'dashboard' => [
                 'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['modules/exam-center/index']),
+                'url' => Url::toRoute(['/admin/modules/exam-center/index']),
                 'name' => 'Dashboard'
             ],
             'summary' => [
                 'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['modules/exam-center/summary']),
+                'url' => Url::toRoute(['/admin/modules/exam-center/summary']),
                 'name' => 'Summary'
             ],
             'attendance' => [
                 'icon' => 'fa fa-file',
-                'url' => Url::toRoute(['modules/exam-center/attendance']),
+                'url' => Url::toRoute(['/admin/modules/exam-center/attendance']),
                 'name' => 'Attendance'
             ],
             'practical-attendance' => [
                 'icon' => 'fa fa-file',
-                'url' => Url::toRoute(['modules/exam-center/practical-attendance']),
+                'url' => Url::toRoute(['/admin/modules/exam-center/practical-attendance']),
                 'name' => 'Practical Attendance'
             ],
         ];
@@ -131,12 +131,12 @@ class AdminSidebarWidget extends Widget
         $this->menu = [
             'dashboard' => [
                 'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['modules/examiner/index']),
+                'url' => Url::toRoute(['/admin/modules/examiner/index']),
                 'name' => 'Dashboard'
             ],
             'summary' => [
                 'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['modules/examiner/summary']),
+                'url' => Url::toRoute(['/admin/modules/examiner/summary']),
                 'name' => 'Summary'
             ],
         ];
@@ -147,27 +147,27 @@ class AdminSidebarWidget extends Widget
         $this->menu = [
             'dashboard' => [
                 'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['home/index']),
+                'url' => Url::toRoute(['/admin/home/index']),
                 'name' => 'Dashboard'
             ],
             'student' => [
                 'icon' => 'fa fa-graduation-cap',
-                'url' => Url::toRoute(['student/index']),
+                'url' => Url::toRoute(['/admin/student/index']),
                 'name' => 'Student Manager',
             ],
             'regional' => [
                 'icon' => 'fa fa-ravelry',
-                'url' => Url::toRoute(['regional/index']),
+                'url' => Url::toRoute(['/admin/regional/index']),
                 'name' => 'Regional Center'
             ],
             'study-center' => [
                 'icon' => 'fa fa-snowflake-o',
-                'url' => Url::toRoute(['study-center/index']),
+                'url' => Url::toRoute(['/admin/study-center/index']),
                 'name' => 'Study Center'
             ],
             'examcenter' => [
                 'icon' => 'fa fa-server',
-                'url' => Url::toRoute(['exam-center/index']),
+                'url' => Url::toRoute(['/admin/exam-center/index']),
                 'name' => 'Exam Center'
             ],
             'user' => [
@@ -177,12 +177,12 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-recycle',
-                        'url' => Url::toRoute(['user/index']),
+                        'url' => Url::toRoute(['/admin/user/index']),
                         'name' => 'Summary',
                     ],
                     [
                         'icon' => 'fa fa fa-key',
-                        'url' => Url::toRoute(['role']),
+                        'url' => Url::toRoute(['/admin/role']),
                         'name' => 'User Groups'
                     ]
                 ]
@@ -194,17 +194,17 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['location/country']),
+                        'url' => Url::toRoute(['/admin/location/country']),
                         'name' => 'Country',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['location/state']),
+                        'url' => Url::toRoute(['/admin/location/state']),
                         'name' => 'State',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['location/district']),
+                        'url' => Url::toRoute(['/admin/location/district']),
                         'name' => 'District',
                     ],
                 ]
@@ -216,37 +216,37 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['course']),
+                        'url' => Url::toRoute(['/admin/course']),
                         'name' => 'Course'
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['course-group']),
+                        'url' => Url::toRoute(['/admin/course-group']),
                         'name' => 'Course Group'
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['admin/subject']),
+                        'url' => Url::toRoute(['/admin/subject']),
                         'name' => 'Subject'
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['course-group-subject']),
+                        'url' => Url::toRoute(['/admin/course-group-subject']),
                         'name' => 'Course Group Subject'
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['course-medium']),
+                        'url' => Url::toRoute(['/admin/course-medium']),
                         'name' => 'Course Medium'
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['board']),
+                        'url' => Url::toRoute(['/admin/board']),
                         'name' => 'Board'
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['medium']),
+                        'url' => Url::toRoute(['/admin/medium']),
                         'name' => 'Medium'
                     ]
                 ]
@@ -258,27 +258,27 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['academic-year']),
+                        'url' => Url::toRoute(['/admin/academic-year']),
                         'name' => 'Academic Year'
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['stream']),
+                        'url' => Url::toRoute(['/admin/stream']),
                         'name' => 'Stream'
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['block']),
+                        'url' => Url::toRoute(['/admin/block']),
                         'name' => 'Block'
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['block-date']),
+                        'url' => Url::toRoute(['/admin/block-date']),
                         'name' => 'Block Date'
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['list-type']),
+                        'url' => Url::toRoute(['/admin/list-type']),
                         'name' => 'List Type'
                     ],
                 ]
@@ -291,20 +291,8 @@ class AdminSidebarWidget extends Widget
         return $this->menu = [
             'student' => [
                 'icon' => 'fa fa-users',
-                'url' => '',
-                'name' => 'Students',
-                'children' => [
-                    [
-                        'icon' => 'fa fa fa-key',
-                        'url' => Url::toRoute(['modules/accountant/index', 'type' => \common\models\Student::TYPE_PAID]),
-                        'name' => 'Paid Summary'
-                    ],
-                    [
-                        'icon' => 'fa fa fa-key',
-                        'url' => Url::toRoute(['modules/accountant/index', 'type' => \common\models\Student::TYPE_UNPAID]),
-                        'name' => 'Unpaid Summary'
-                    ]
-                ]
+                'url' => Url::toRoute(['/admin/modules/accountant/index']),
+                'name' => 'Student Summary',
             ],
         ];
     }
@@ -314,7 +302,7 @@ class AdminSidebarWidget extends Widget
         return $this->menu = [
             'studymaterial' => [
                 'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['modules/mpdd/index']),
+                'url' => Url::toRoute(['/admin/modules/mpdd/index']),
                 'name' => 'Study Material Dispatch'
             ],
         ];
@@ -325,12 +313,12 @@ class AdminSidebarWidget extends Widget
         return $this->menu = [
              'home' => [
                 'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['home/index']),
+                'url' => Url::toRoute(['/admin/home/index']),
                 'name' => 'Dashboard'
             ],
             'student' => [
                 'icon' => 'fa fa-graduation-cap',
-                'url' => Url::toRoute(['modules/maker/index']),
+                'url' => Url::toRoute(['/admin/modules/maker/index']),
                 'name' => 'Student Summary'
             ],
         ];
@@ -341,12 +329,12 @@ class AdminSidebarWidget extends Widget
         return $this->menu = [
             'home' => [
                 'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['home/index']),
+                'url' => Url::toRoute(['/admin/home/index']),
                 'name' => 'Dashboard'
             ],
             'student' => [
                 'icon' => 'fa fa-graduation-cap',
-                'url' => Url::toRoute(['modules/verifier/index']),
+                'url' => Url::toRoute(['/admin/modules/verifier/index']),
                 'name' => 'Student Summary'
             ],
         ];
