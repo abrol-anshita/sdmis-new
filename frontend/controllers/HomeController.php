@@ -2,6 +2,7 @@
 
 namespace frontend\controllers;
 
+use Yii;
 /**
  * Description of HomeController
  *
@@ -9,6 +10,34 @@ namespace frontend\controllers;
  */
 class HomeController extends AppController
 {
+    private $studentId = 0;
+    private $_studentModel = NULL;
+    /**
+     * {@inheritdoc}
+     */
+    public function behaviors()
+    {
+        return \yii\helpers\ArrayHelper::merge(parent::behaviors(), [
+                    'access' => [
+                        'class' => \components\behaviors\AccessControl::className(),
+                        'rules' => [
+                            [
+                                'allow' => true,
+                                'roles' => ['@'],
+                            ],
+                        ],
+                    ],
+        ]);
+    }
+    
+    public function beforeAction($action) {
+        $parentAction = parent::beforeAction($action);
+        if (!Yii::$app->student->isGuest) {
+            $this->studentId = Yii::$app->student->identity->id;
+            $this->_studentModel = Yii::$app->student->identity;
+        }
+        return $parentAction;
+    }
     public function actionIndex()
     {
         return $this->render('index');
@@ -17,6 +46,23 @@ class HomeController extends AppController
     public function actionDashboard()
     {
         return $this->render('dashboard');
+    }
+    
+    public function actionPrintForm()
+    {
+        $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
+        $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($this->studentId);
+        $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
+        $studentDocuments = \yii\helpers\ArrayHelper::map(\common\models\StudentDocument::getDocuments($this->studentId), 'type', 'cdn_path');
+        $studentFees = \common\models\StudentFee::getStudentFees();
+        return $this->renderAjax('_print-form', [
+                    'subjects' => $subjects,
+                    'studentStudyCentes' => $studentStudyCentes,
+                    'studentExamCentes' => $studentExamCentes,
+                    'studentDocuments' => $studentDocuments,
+                    'studentFees' => $studentFees
+        ]);
+        
     }
     
     public function actionFirst()

@@ -115,7 +115,7 @@ $form = ActiveForm::begin([
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Date of Birth</span>
-                                <span class="is__review-section__list--detail"><?= date('d-M-Y', strtotime(Yii::$app->student->identity->date_of_birth)); ?> </span>
+                                <span class="is__review-section__list--detail"><?= date('d-m-Y', strtotime(Yii::$app->student->identity->date_of_birth)); ?> </span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Aadhaar No</span>

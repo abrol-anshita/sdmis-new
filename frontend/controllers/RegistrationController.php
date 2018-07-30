@@ -888,7 +888,7 @@ class RegistrationController extends AppController {
                     'document' => $document
         ]);
     }
-
+    
     private function _studentDocument($option) {
         $queryParams['resultCount'] = ModelCache::RETURN_ONE;
         $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
