@@ -62,6 +62,10 @@ class Transaction extends BaseTransaction
             $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
         }
 
+        if (isset($params['type'])) {
+            $modelAQ->andWhere($tableName . '.type =:type', [':type' => $params['type']]);
+        }
+
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
         }
@@ -70,12 +74,25 @@ class Transaction extends BaseTransaction
             $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
         }
 
+        if (isset($params['fromDate'])) {
+            $modelAQ->andWhere(['>=', $tableName.'.created_on', strtotime($params['fromDate'])]);
+        }
+
+        if (isset($params['toDate'])) {
+            $modelAQ->andWhere(['<=', $tableName.'.created_on', strtotime($params['toDate'])]);
+        }
+
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
 
     public static function findById($id, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+
+    public static function findByType($type, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['type' => $type], $params));
     }
 
     public function createTransactionId($perfix)

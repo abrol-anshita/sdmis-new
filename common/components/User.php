@@ -101,4 +101,9 @@ class User extends \yii\web\User
     {
         return ($this->getIdentity()->role_id == Role::ROLE_ONDEMAND_MAKER) ? TRUE : FALSE;
     }
+
+    public function hasCSCWalletMisRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_CSCWALLETMIS) ? TRUE : FALSE;
+    }
 }

@@ -50,6 +50,9 @@ class AdminSidebarWidget extends Widget
         else if (Yii::$app->user->hasOnDemandCheckerRole()) {
             $this->onDemandCheckerMenu();
         }
+        else if (Yii::$app->user->hasCSCWalletMisRole()) {
+            $this->cscWalletMisMenu();
+        }
     }
     
     public function onDemandCheckerMenu()
@@ -336,6 +339,17 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-graduation-cap',
                 'url' => Url::toRoute(['/admin/modules/verifier/index']),
                 'name' => 'Student Summary'
+            ],
+        ];
+    }
+
+    private function cscWalletMisMenu()
+    {
+        return $this->menu = [
+            'studymaterial' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/admin/modules/csc-wallet/index']),
+                'name' => 'MIS CSC Wallet'
             ],
         ];
     }
