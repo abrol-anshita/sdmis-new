@@ -18,6 +18,11 @@
             <td align="center" style="padding:8px;"><table cellpadding="0" cellspacing="0">
                     <tr>
                         <td style="width:780px; border:solid 0.264583333mm #000000;"><table width="100%" cellpadding="0" cellspacing="0">
+                                <tr class="printBt">
+                                    <td style="width:780px; padding-bottom:15px; padding-top:15px;" align="right">
+                                    <a href="javascript:window.print()"  style=" padding:8px 22px; background:#1b4ea2; letter-spacing:1px; text-decoration:None; font-size:16px; font-weight:500; color:#fff;">Print</a>
+                                    </td>
+                                </tr>
                                 <tr>
                                     <td valign="top" style="border-bottom:solid 0.264583333mm #000000; padding-bottom:4px;" align="center">
                                         <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main.png" class="logotop" ></td>
@@ -428,9 +433,6 @@
                 </table></td>
         </tr>
     </table>
-    <div class="buttonSection" style="width:100%; text-align:center;">
-        <a href="javascript:;" class="print" onclick="myFunction()">Print</a>
-    </div>
     <script>
         function myFunction() {
             window.print();

@@ -141,7 +141,7 @@ class StudyCenter extends BaseStudyCenter {
     public static function findByRegionalCenterCode($districtCode, $params = []) 
     {
         $params = [
-            'selectCols' => 'study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed',
+            'selectCols' => 'study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed, study_center_seat.preference1',
             'joinWithStudyCenterSeat' => 'leftJoin',
             'isActive' => 1,
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,

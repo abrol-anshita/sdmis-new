@@ -445,10 +445,10 @@ class Student extends BaseStudent implements IdentityInterface
             'name' => $student->name,
             'referenceNo' => $student->reference_no,
             'stream' => \common\models\Stream::getStreamName($student->stream_code),
-            'transactionId' => $transaction->transaction_id,
-            'amount' => $transaction->amount,
-            'mode' => $transaction->type,
-            'date' => date('d-m-Y H:i:s', $transaction->created_on),
+            'transactionId' => $transaction['transaction_id'],
+            'amount' => $transaction['amount'],
+            'mode' => $transaction['payment_mode'],
+            'date' => date('d-m-Y H:i:s', $transaction['created_on']),
             'staticPath' => Yii::$app->params['staticHttpPath'],
             'content' => $templateModel['template']
         ];

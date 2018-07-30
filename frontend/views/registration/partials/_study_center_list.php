@@ -36,7 +36,7 @@
             <div class="is__preference__list-view--rs">
                 <ul>
                     <li class="label">Preference</li>
-                    <?php if($value['seats_available'] -  $value['seats_consumed'] > 0){ ?>
+                    <?php if($value['seats_available'] -  ($value['seats_consumed'] + $value['preference1']) > 0){ ?>
                         <li id="<?= $value['id']. '_1_'. $key ?>" class="select_center_preference <?php if($value['perference'] == 1) {echo 'active';} ?>" data-code="<?= $value['id'] ?>" data-pref="1">
                             <a href="javascript:;">1</a>
                         </li>

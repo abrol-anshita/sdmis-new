@@ -51,7 +51,7 @@ img {
 
 .mainWrap {border:1px #333 solid;} 
 .page-break	{ display: block; page-break-before: always; }
-
+.printBt { display:none;}
 
 
 

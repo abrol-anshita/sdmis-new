@@ -234,14 +234,36 @@ class Transaction extends BaseTransaction
     
     public static function getStudentTransactions($studentId)
     {
-        $data = self::find()->where(['student_id' => $studentId, 'status' => self::TYPE_STATUS_PAID])->one();
+        $data = self::find()->where(['student_id' => $studentId, 'status' => self::TYPE_STATUS_PAID])->asArray()->one();
         if(empty($data)){
             throw new \components\exceptions\AppException('No paid data found !!');
         }
+        $responseMode = \yii\helpers\Json::decode($data['response']);
+        $data['payment_mode'] = self::getPaymentModeName($responseMode['mode']);
         return $data;
     }
     
-    public static function getTypeDropdown()
+    public static function getPaymentModeName($mode)
+    {
+        $data = self::getPaymentMode();
+        if(array_key_exists($mode, $data)){
+            return $data[$mode];
+        }
+        return '';
+    }
+
+    public static function getPaymentMode()
+    {
+        return [
+            'DC' => 'Debit Card',
+            'CC' => 'Credit card',
+            'NB' => 'Net Banking',
+            'EMI' => 'EMI',
+            'CASH' => 'Cash Card'
+        ];
+    }
+
+        public static function getTypeDropdown()
     {
         return [
             self::TYPE_PAYU => 'PayU',

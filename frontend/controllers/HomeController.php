@@ -68,6 +68,12 @@ class HomeController extends AppController
         
     }
     
+    public function actionPaymentReceipt()
+    {
+        $paymentDetails = \common\models\Transaction::getStudentTransactions(Yii::$app->student->identity->id);
+        return $this->renderPartial('payment-receipt', ['paymentDetails' => $paymentDetails]);
+    }
+    
     public function actionFirst()
     {
         return $this->render('first');
