@@ -83,18 +83,37 @@ class StudentStudyCenter extends BaseStudentStudyCenter
     {
         $model = self::findByStudentId($studentId, [
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'orderBy' => ['student_study_center.perference' => SORT_ASC]
         ]);
-//        print"<pre>";print_r($model);die;
+        
         if(empty($model)){
             throw new \components\exceptions\AppException('Please fill the study center preference!!');
         }
         
         foreach ($model as $key => $value) {
             $studyCenterSeat = \common\models\StudyCenterSeat::findByStudyCenterId($value['study_center_id']);
-            if($studyCenterSeat['seats_available'] <= $studyCenterSeat['seats_consumed']){
+            if($studyCenterSeat['seats_available'] <= ($studyCenterSeat['seats_consumed'] + $studyCenterSeat['preference1'])){
                 throw new \components\exceptions\AppException('Seats in selected study center ('. \common\models\StudyCenter::getName($value['study_center_id']). ') has been filled. Please change your study center Preference', 501);
             }
         }
         return true;
+    }
+    public static function getStudentStudyCenter($studentId = NULL)
+    {
+        $model = self::findByStudentId($studentId, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'orderBy' => ['student_study_center.perference' => SORT_ASC]
+        ]);
+        
+        if(empty($model)){
+            throw new \components\exceptions\AppException('Please fill the study center preference!!');
+        }
+        
+        foreach ($model as $key => $value) {
+            $studyCenterSeat = \common\models\StudyCenterSeat::findByStudyCenterId($value['study_center_id']);
+            if($studyCenterSeat['seats_available'] > ($studyCenterSeat['seats_consumed'] + $studyCenterSeat['preference1'])){
+                return $value['study_center_id'];
+            }
+        }
     }
 }

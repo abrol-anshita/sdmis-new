@@ -50,6 +50,9 @@ class HomeController extends AppController
     
     public function actionPrintForm()
     {
+        if(Yii::$app->student->identity->pay_status !== 1){
+            throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
+        }
         $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($this->studentId);
         $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);

@@ -38,7 +38,7 @@ class StudyCenterSeat extends \yii\db\ActiveRecord
         return [
             [['study_center_id'], 'integer'],
             [['stream_code', 'block_code'], 'string', 'max' => 6],
-            [['seats_available', 'seats_consumed'], 'number'],
+            [['seats_available', 'seats_consumed', 'preference1', 'preference2', 'preference3'], 'number'],
             [['academic_year_code'], 'string', 'max' => 4],
             [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'code']],
         ];

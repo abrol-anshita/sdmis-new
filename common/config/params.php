@@ -74,7 +74,7 @@ return [
     ],
     
     'icici.enabled.payment.gateway' => 'dev',
-    'payu.enabled.payment.gateway' => 'dev',
+    'payu.enabled.payment.gateway' => 'prod',
     'template' => [
         'keywords' => [
             '{{username}}', '{{date}}', '{{age}}', '{{password}}', '{{firstname}}', '{{lastname}}'

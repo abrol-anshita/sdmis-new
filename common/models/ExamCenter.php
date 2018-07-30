@@ -115,5 +115,16 @@ class ExamCenter extends BaseExamCenter
        
         return $list;
     }
+    
+    public static function getRegionalCode($examCenterCode)
+    {
+        $data = self::findByCode($examCenterCode);
+        
+        if(empty($data)){
+            throw new \components\exceptions\AppException('Exam center not found');
+        }
+        
+        return $data['regional_code'];
+    }
 
 }

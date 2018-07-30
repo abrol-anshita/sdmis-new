@@ -83,8 +83,8 @@ class StudyCenterSeat extends BaseStudyCenterSeat
         if (empty($seatModel)) {
             return;
         }
-        $seatModel->seats_consumed += 1;
-        $seatModel->save(false);
+        $seatModel->preference1 += 1;
+        $seatModel->save();
     }
     
     

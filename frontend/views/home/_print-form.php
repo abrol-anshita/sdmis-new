@@ -429,7 +429,7 @@
         </tr>
     </table>
     <div class="buttonSection" style="width:100%; text-align:center;">
-        <a href="javascript:;" class="print">Print</a>
+        <a href="javascript:;" class="print" onclick="myFunction()">Print</a>
     </div>
     <script>
         function myFunction() {

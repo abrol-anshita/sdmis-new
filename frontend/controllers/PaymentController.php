@@ -154,7 +154,7 @@ class PaymentController extends HomeController {
                 $studentModel->transaction_id = $transactionId;
                 $studentModel->save();
                 
-                $studentFeesModel = \common\models\StudentFees::findByStudentId(Yii::$app->student->identity->id, [
+                $studentFeesModel = \common\models\StudentFee::findByStudentId(Yii::$app->student->identity->id, [
                     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                 ]);
                 if(!empty($studentFeesModel)){
@@ -176,16 +176,22 @@ class PaymentController extends HomeController {
             $session->remove(Yii::$app->student->identity->id.'-'. \common\models\StudentFee::MODULE_ADMISSION);
             $session->remove(Yii::$app->student->identity->id.'-'. 'studentFeeId');
             
-            $result = \common\models\StudentStudyCenter::checkStudyCenterSeats(Yii::$app->student->identity->id);
-            if (!empty($result)) {
-                $studentModel->study_center_id = (int) $result;
-                $res = $studentModel->save();
-                if ($res) {
-                    \common\models\StudyCenterSeat::calculateSeats($studentModel->study_center_id);
-                    \common\models\Student::generateReferenceNumber(Yii::$app->student->identity->id);
-                    \common\models\Student::sendPaymentSuccessEmail(Yii::$app->student->identity->id);
+            if(Yii::$app->student->identity->stream_code < 3){
+                $result = \common\models\StudentStudyCenter::getStudentStudyCenter(Yii::$app->student->identity->id);
+                if (!empty($result)) {
+                    $studentModel->study_center_id = (int) $result;
+                    $res = $studentModel->save();
+                    if ($res) {
+                        \common\models\StudyCenterSeat::calculateSeats($studentModel->study_center_id);
+                        \common\models\Student::generateReferenceNumber(Yii::$app->student->identity->id);
+                        \common\models\Student::sendPaymentSuccessEmail(Yii::$app->student->identity->id);
+                    }
                 }
+            }else{
+                \common\models\Student::generateReferenceNumber(Yii::$app->student->identity->id);
+                \common\models\Student::sendPaymentSuccessEmail(Yii::$app->student->identity->id);
             }
+            
             
         } catch (Exception $ex) {
             $transaction->rollBack();
@@ -194,7 +200,7 @@ class PaymentController extends HomeController {
             $session->remove(Yii::$app->student->identity->id.'-'. 'studentFeeId');
             throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
         }
-
+        
         return $this->render('thank-you', ['transactionId' => $transactionId]);
     }
 

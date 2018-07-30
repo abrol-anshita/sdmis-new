@@ -92,4 +92,17 @@ class Stream extends BaseStream
         
         return 'Invalid Value';
     }
+    
+    public static function getStreamReference($streamCode)
+    {
+        if($streamCode === 1){
+            return 'A';
+        }elseif ($streamCode === 2) {
+            return 'B';
+        }elseif ($streamCode === 3) {
+            return 'C';
+        }elseif ($streamCode === 4) {
+            return 'D';
+        }
+    }
 }

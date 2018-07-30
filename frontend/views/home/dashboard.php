@@ -47,7 +47,7 @@
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <li>Application Status : <?= \common\models\Student::getApplicationStatusNameById(Yii::$app->student->identity->application_status); ?></li>
+                                                <li>Status : <?= \common\models\Student::getApplicationStatusNameById(Yii::$app->student->identity->application_status); ?></li>
                                             </ul>
                                             <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/review']) ?>"><span class="fa fa-eye"></span>Review Form</a>
                                         </div>
