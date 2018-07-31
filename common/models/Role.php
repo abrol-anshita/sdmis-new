@@ -86,7 +86,7 @@ class Role extends BaseRole
             $modelAQ->andWhere(self::tableName() . ".id !=".self::ROLE_SUPERADMIN);
         }
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
     public static function getRoles($params =[])

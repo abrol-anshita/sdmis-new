@@ -22,7 +22,7 @@ class SeatsAvailable extends BaseSeatsAvailable
         else {
             $modelAQ->select('seats_available.*');
         }
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
 }

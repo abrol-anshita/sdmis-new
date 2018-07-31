@@ -87,7 +87,7 @@ class State extends BaseState
             $modelAQ->andWhere('state.is_deleted = :isDeleted', [':isDeleted' => $params['isDeleted']]);
         }
 
-        return (new \common\models\caching\ModelCache())->getOrSetByParams($modelAQ, $params);
+        return (new \common\models\caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
    
@@ -101,6 +101,36 @@ class State extends BaseState
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
     }
 
+//    public static function getStateDropdown($params = [])
+//    {
+//        $queryParams = [
+//            'selectCols' => [
+//                'state.code', 'state.name'
+//            ],
+//            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+//            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+//            'resultCount' => 'all',
+//            'orderBy' => ['state.name' => SORT_ASC]
+//        ];
+//        $queryParams = \yii\helpers\ArrayHelper::merge($queryParams, $params);
+//        $cache = new BaseCache();
+//        $cache->key = self::className(). '-' . md5(base64_encode(serialize($queryParams)));
+//        if (!$cache->exists()) {
+//            $stateModel = self::findByParams($queryParams);
+//            $list = [];
+//            if ($stateModel !== NULL) {
+//                foreach ($stateModel as $state) {
+//                    $list[$state['code']] = $state['name'];
+//                }
+//            }
+//            $cache->set(base64_encode(serialize($list)));
+//        }else {
+//            $list = unserialize(base64_decode($cache->get()));
+//        }
+//        return $list;
+//        
+//    }
+    
     public static function getStateDropdown($params = [])
     {
         $queryParams = [
@@ -110,27 +140,20 @@ class State extends BaseState
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultCount' => 'all',
-            'orderBy' => ['state.name' => SORT_ASC]
+            'orderBy' => ['state.name' => SORT_ASC],
+            'forceCache' => TRUE,
         ];
-        $queryParams = \yii\helpers\ArrayHelper::merge($queryParams, $params);
-        $cache = new BaseCache();
-        $cache->key = self::className(). '-' . md5(base64_encode(serialize($queryParams)));
-        if (!$cache->exists()) {
-            $stateModel = self::findByParams($queryParams);
-            $list = [];
-            if ($stateModel !== NULL) {
-                foreach ($stateModel as $state) {
-                    $list[$state['code']] = $state['name'];
-                }
+        $stateModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if ($stateModel !== NULL) {
+            foreach ($stateModel as $state) {
+                $list[$state['code']] = $state['name'];
             }
-            $cache->set(base64_encode(serialize($list)));
-        }else {
-            $list = unserialize(base64_decode($cache->get()));
         }
-        return $list;
         
+        return $list;
     }
-    
+
     public static function getName($code, $params = [])
     {
         $data = self::findByCode($code, $params);

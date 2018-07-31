@@ -224,7 +224,7 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere(['IN', $tableName.'.stream_code', $params['inStreamCode']]);
         }
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
     public static function findById($id, $params = [])

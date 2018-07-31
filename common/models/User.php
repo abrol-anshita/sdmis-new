@@ -336,7 +336,7 @@ class User extends BaseUser implements IdentityInterface
             $modelAQ->andWhere('user.username =:username', [':username' => $params['username']]);
         }
         
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
     /**

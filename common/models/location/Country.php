@@ -79,40 +79,62 @@ class Country extends BaseCountry
             $modelAQ->andWhere('country.is_deleted = :isDeleted', [':isDeleted' => $params['isDeleted']]);
         }
 
-        return (new \common\models\caching\ModelCache())->getOrSetByParams($modelAQ, $params);
+        return (new \common\models\caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
     public static function findByGuid($guid, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
-
+    
     public static function getCountryDropdown($params = [])
     {
-        $cache = new BaseCache();
-        $cache->key = self::className();
-        if (!$cache->exists()) {
-            $queryParams = [
-                'selectCols' => [
-                    'country.code', 'country.name'
-                ],
-                'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
-                'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
-                'resultCount' => 'all',
-                'orderBy' => ['country.name' => SORT_ASC]
-            ];
-            $countryModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
-            $list = [];
-            if ($countryModel !== NULL) {
-                foreach ($countryModel as $country) {
-                    $list[$country['code']] = $country['name'];
-                }
+        $queryParams = [
+            'selectCols' => [
+                'country.code', 'country.name'
+            ],
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => 'all',
+            'orderBy' => ['country.name' => SORT_ASC],
+            'forceCache' => TRUE,
+        ];
+        $countryModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if ($countryModel !== NULL) {
+            foreach ($countryModel as $country) {
+                $list[$country['code']] = $country['name'];
             }
-            $cache->set(base64_encode(serialize($list)));
-        }else {
-            $list = unserialize(base64_decode($cache->get()));
         }
         return $list;
     }
+
+//    public static function getCountryDropdown($params = [])
+//    {
+//        $cache = new BaseCache();
+//        $cache->key = self::className();
+//        if (!$cache->exists()) {
+//            $queryParams = [
+//                'selectCols' => [
+//                    'country.code', 'country.name'
+//                ],
+//                'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+//                'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+//                'resultCount' => 'all',
+//                'orderBy' => ['country.name' => SORT_ASC]
+//            ];
+//            $countryModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+//            $list = [];
+//            if ($countryModel !== NULL) {
+//                foreach ($countryModel as $country) {
+//                    $list[$country['code']] = $country['name'];
+//                }
+//            }
+//            $cache->set(base64_encode(serialize($list)));
+//        }else {
+//            $list = unserialize(base64_decode($cache->get()));
+//        }
+//        return $list;
+//    }
 
 }

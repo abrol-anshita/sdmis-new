@@ -64,7 +64,7 @@ class Subject extends BaseSubject
             $modelAQ->andWhere($tableName.'.on_demand =:onDemand', [':onDemand' => $params['onDemand']]);
         }
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
     public static function findByCode($code, $params = [])

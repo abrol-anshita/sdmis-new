@@ -56,7 +56,7 @@ class StudentStudyCenter extends BaseStudentStudyCenter
             $modelAQ->andWhere($tableName . '.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
         }
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
     public static function findByStudentId($studentId, $params = [])

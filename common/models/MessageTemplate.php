@@ -65,7 +65,7 @@ class MessageTemplate extends BaseMessageTemplate
             $modelAQ->andWhere($tableName . '.service =:service', [':service' => $params['service']]);
         }
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
     public static function findById($id, $params = [])

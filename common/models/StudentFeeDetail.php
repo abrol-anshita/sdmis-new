@@ -39,7 +39,7 @@ class StudentFeeDetail extends BaseStudentFeeDetail
             $modelAQ->andWhere($tableName.'.student_fees_id =:studentFeesId', [':studentFeesId' => $params['studentFeesId']]);
         }
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
     public static function findByStudentFeesId($studentFeesId, $params = [])

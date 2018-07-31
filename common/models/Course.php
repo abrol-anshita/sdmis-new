@@ -52,7 +52,7 @@ class Course extends BaseCourse
             $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
         }
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
     public static function findByGuid($guid, $params = [])

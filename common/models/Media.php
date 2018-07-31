@@ -145,6 +145,6 @@ class Media extends BaseMedia
             $modelAQ->andFilterWhere(['LIKE', 'caption', $params['search']]);
         }
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 }

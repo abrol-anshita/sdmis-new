@@ -57,7 +57,7 @@ class ExamCenterCalendar extends BaseExamCenterCalendar {
             $modelAQ->andWhere(new \yii\db\Expression('MONTH('.$tableName.'.date)').'='.new \yii\db\Expression('MONTH("'.$params['date'].'")'));
         }
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
     public static function findByExamCenterCode($examCenterCode, $params = [])

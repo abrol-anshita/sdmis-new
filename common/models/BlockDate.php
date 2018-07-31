@@ -67,7 +67,7 @@ class BlockDate extends BaseBlockDate
             $modelAQ->andWhere($tableName.'.academic_year_code =:academic_year_code', [':academic_year_code' => $params['academicYearCode']]);
         }
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
     public static function findByStreamCode($streamCode, $params = [])

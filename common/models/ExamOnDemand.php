@@ -96,7 +96,7 @@ class ExamOnDemand extends BaseExamOnDemand
         
         //echo $modelAQ->createCommand()->rawSql; die;
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
     public static function findByExamCenterCode($examCenterCode, $params =[])

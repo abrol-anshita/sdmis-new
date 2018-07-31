@@ -3,13 +3,13 @@
 namespace common\models\caching;
 
 use Yii;
-
+use common\components\caching\base\Cache as BaseCache;
 /**
  * Description of ModelCache
  *
  * @author Pawan Kumar
  */
-class ModelCache
+class ModelCache extends BaseCache
 {
     const RETURN_TYPE_OBJECT = 'object';
     const RETURN_ALL = 'all';
@@ -22,6 +22,31 @@ class ModelCache
     const IS_DELETED_NO = 0;
 
     public $enableCaching = FALSE;
+    
+    public function __construct($className, $params, $enableCaching = false)
+    {
+        //generating a new key for the cache
+        $name = (new \ReflectionClass($className))->getShortName();
+        $this->key = $name . '__' . md5(base64_encode(serialize($params)));
+
+        //only enable caching for frontend sites
+        if (Yii::$app->id == 'app-frontend') {
+            $this->enableCaching = Yii::$app->request->isGet;
+
+            //force enable cache
+            $this->enableCaching = $enableCaching === true ? $enableCaching : $this->enableCaching;
+        }
+
+        if (isset($params['forceCache']) && $params['forceCache']) {
+            $this->enableCaching = true;
+        }
+
+        if ($this->enableCaching && !empty($params['cacheTime']) && $params['cacheTime'] > 0) {
+            $this->cachePeriod = (int) $params['cacheTime'];
+        }
+
+        parent::__construct();
+    }
 
     public function getOrSetByParams($modelAQ, $params = [])
     {  
@@ -81,6 +106,10 @@ class ModelCache
 
         if (isset($params['countOnly']) && $params['countOnly']) {
             $returnAllOrOne = 'count';
+        }
+        
+        if(isset($params['forceCache']) && $params['forceCache'] === FALSE) {
+            $this->enableCaching = false;
         }
 
         return $this->getOrSet($modelAQ, $returnAllOrOne);

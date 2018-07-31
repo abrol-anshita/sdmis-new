@@ -44,7 +44,7 @@ class UserConnection extends BaseUserConnection
         }
 
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
     public function saveConnection($data)

@@ -106,7 +106,7 @@ class Permission extends BasePermission
             $modelAQ->andWhere(self::tableName() . '.permission_name =:name', [':name' => $params['name']]);
         }
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
     public static function getPermissionName($name)

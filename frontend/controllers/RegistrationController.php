@@ -50,12 +50,7 @@ class RegistrationController extends AppController {
                 ['review', 'hall-ticket', 'id-card'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
-
-        if (!Yii::$app->student->isGuest) {
-            $this->studentId = Yii::$app->student->identity->id;
-            $this->_studentModel = Yii::$app->student->identity;
-        }
-
+        
         return $parentAction;
     }
 

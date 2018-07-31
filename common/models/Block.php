@@ -70,8 +70,9 @@ class Block extends BaseBlock
         if (isset($params['joinBlockDate'])) {
             $modelAQ->innerJoin('block_date', 'block_date.block_code = block.code');
         }
-//        print_r($modelAQ->createCommand()->getRawSql());die;
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+
     }
     
     public static function findByCode($code, $params = [])

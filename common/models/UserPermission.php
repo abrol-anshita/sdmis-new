@@ -34,7 +34,7 @@ class UserPermission extends BaseUserPermission
             $modelAQ->andWhere(self::tableName() . '.permission_name =:permissionName', [':permissionName' => $params['permissionName']]);
         }
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
     public static function findByUserId($userId, $params =[])

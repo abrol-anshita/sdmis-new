@@ -62,7 +62,7 @@ class Notification extends BaseNotification
             $modelAQ->andWhere('notification.student_created_by =:studentCreatedBy', [':studentCreatedBy' => $params['studentCreatedBy']]);
         }
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
     public static function findById($id, $params = [])

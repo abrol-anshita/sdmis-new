@@ -68,7 +68,7 @@ class CourseMedium extends BaseCourseMedium
             $modelAQ->andWhere($tableName.'.is_active =:isActive', [':isActive' => $params['isActive']]);
         }
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
     public static function findByCourseCode($courseCode, $params = [])

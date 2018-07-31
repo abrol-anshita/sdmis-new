@@ -64,7 +64,7 @@ class OtpLogs extends BaseOtpLogs {
             $modelAQ->andWhere($tableName . '.is_verified =:isVerified', [':isVerified' => $params['isVerified']]);
         }
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
     public static function findByOtpIdAndOtp($params = []) {

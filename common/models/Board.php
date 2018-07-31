@@ -62,7 +62,7 @@ class Board extends BaseBoard
         }
         $modelAQ->orderBy(['board.name' => (isset($params['sort']) ? $params['sort'] : SORT_ASC)]);
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
     public static function findById($id, $params = [])

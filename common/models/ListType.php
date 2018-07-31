@@ -75,7 +75,7 @@ class ListType extends BaseListType
             $modelAQ->andWhere('list_type.type =:type', [':type' => $params['type']]);
         }
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
     public static function findById($id, $params = [])

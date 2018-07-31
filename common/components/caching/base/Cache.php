@@ -7,7 +7,7 @@ use Yii;
 /**
  * Description of Cache
  *
- * @author Azam
+ * @author Pawan Kumar
  */
 class Cache extends \yii\base\Component
 {
@@ -17,31 +17,31 @@ class Cache extends \yii\base\Component
     const CACHE_300_SECS = 300;
     const CACHE_1000_SECS = 1000;
 
-    private $cache;
-    protected $cachePeriod = self::CACHE_300_SECS; // 5 min
     public $key;
+    private $cache;
+    protected $cachePeriod = self::CACHE_300_SECS; // 5 min    
     protected $enableCaching = false;
     
     public function init()
     {
         $this->cache = Yii::$app->cache;
-        
         parent::init();
     }
     
-    public function setCachePeriod($cachePeriod = self::CACHE_120_SECS)
+    public function setCachePeriod($cachePeriod = self::CACHE_1000_SECS)
     {
         $this->cachePeriod = $cachePeriod;
-        
         return $this;
     }
     
     private function setCache($key, $data, $cachePeriodInSecs = 0)
     {
         $cachePeriod = ($cachePeriodInSecs == 0) ? $this->cachePeriod : $cachePeriodInSecs;
-        return $this->cache->set($key, $data, $cachePeriod);
+        $this->cache->set($key, $data);
+        $this->cache->expire($key, $cachePeriod);
+        return TRUE;
     }
-    
+
     private function getCache($key)
     {
         return $this->cache->get($key);
@@ -54,7 +54,7 @@ class Cache extends \yii\base\Component
     
     private function deleteCache($key)
     {
-        return $this->cache->delete($key);
+        return $this->cache->unlink($key);
     }
     
     public function exists()
@@ -75,5 +75,15 @@ class Cache extends \yii\base\Component
     public function delete()
     {
         return $this->deleteCache($this->key);
+    }
+    
+    public function getKeys($pattern = '*')
+    {
+        return $this->cache->keys($pattern);
+    }
+    
+    public function persist()
+    {
+        return $this->cache->persist($this->key);
     }
 }

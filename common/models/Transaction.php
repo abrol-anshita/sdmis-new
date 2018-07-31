@@ -74,6 +74,7 @@ class Transaction extends BaseTransaction
             $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
         }
 
+
         if (isset($params['fromDate'])) {
             $modelAQ->andWhere(['>=', $tableName.'.created_on', strtotime($params['fromDate'])]);
         }
@@ -82,7 +83,9 @@ class Transaction extends BaseTransaction
             $modelAQ->andWhere(['<=', $tableName.'.created_on', strtotime($params['toDate'])]);
         }
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+
     }
 
     public static function findById($id, $params = [])
