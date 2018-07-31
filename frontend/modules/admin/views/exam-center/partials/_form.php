@@ -37,8 +37,7 @@ $form = ActiveForm::begin([
         $form->field($model, 'code')->textInput([
             'autofocus' => false,
             'class' => 'c9n-ippt',
-            'placeholder' => 'Code',
-            'disabled' => ($model->code > 0) ? 'disabled' : ''
+            'placeholder' => 'Code'
         ]);
         ?>
     </div>
