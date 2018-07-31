@@ -60,10 +60,10 @@ size:landscape;
                       <tr>
                         <td style="width: 15%;" valign="middle" height="53" align="center"><img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/nios-logo.png" /></td>
                         <td style="width: 70%;" valign="middle" height="53" align="left"><div style="color:#32327f; font-size:10pt; text-align:center; font-weight:bold;">National Institute of Open Schooling</div>
-                          <div style="color:#d92600; font-size:8.5pt; text-align:center; font-weight:bold;">Academic Year 2018-19 (<?= "stream" ?>)</div>
+                          <div style="color:#d92600; font-size:8.5pt; text-align:center; font-weight:bold;">Academic Year 2018-19 (<?= "stream ". Yii::$app->student->identity->stream_code ?>)</div>
                           <div style="color:#000000; font-size:8.5pt; text-align:center; font-weight:bold; padding-top:0.5pt; text-transform:uppercase">Student Identity Card</div></td>
                         <td style="width: 15%; font-size:22pt; background:#e7e5e5; font-weight:bold; font-family:Arial, Helvetica, sans-serif; color:#000;" valign="middle" height="53" align="center">
-                          <?= (empty(Yii::$app->student->identity->disability_id) || Yii::$app->student->identity->disability_id == 33) ? 'G' : 'D' ?>
+                          <?= (Yii::$app->student->identity->disability_id == 33) ? 'G' : 'D' ?>
                         </td>
                       </tr>
                     </table></td>
@@ -130,7 +130,7 @@ size:landscape;
                                 <td valign="top" align="left"><div style="width:100px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= Yii::$app->student->identity->courseCode->name ?></strong></div></td>
                                 <td valign="top" align="left"><div style="width:41px; font-size: 8.5pt; color:#000000;">Region</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" align="left"><div style="width:80px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= 'regional_center_id';  ?></strong></div></td>
+                                <td valign="top" align="left"><div style="width:80px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= Yii::$app->student->identity->regionalCode->name;  ?></strong></div></td>
                               </tr>
                               <tr>
                                 <td valign="top" colspan="6"><div style="height:1mm"></div></td>
@@ -138,7 +138,7 @@ size:landscape;
                               <tr>
                                 <td valign="top" colspan="6"><div style="height:1mm"></div></td>
                               </tr>
-                              <tr>
+<!--                              <tr>
                                 <td valign="top" align="left"><div style="width:49px; font-size: 8.5pt; color:#000000;">Subject</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
                                 <td valign="top" colspan="4" align="left"><div style="width:231px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;">
@@ -148,7 +148,7 @@ size:landscape;
                                     }*/
                                   ?>
                                 </strong></div></td>
-                              </tr>
+                              </tr>-->
                               <tr>
                                 <td valign="top" colspan="6"><div style="height:1mm"></div></td>
                               </tr>
@@ -194,7 +194,7 @@ size:landscape;
                 <tr>
                   <td align="center" valign="middle" class="blueColor" style="width:100%; height:30px;  font-size:8pt; color:#fff;">
                   <?php //if(!empty($studyCenter)): ?>
-                  Study Center : 'studyCenter'
+                  Study Center : <?= Yii::$app->student->identity->studyCenter->name; ?>
                   <?php //endif; ?>
                   </td>
                 </tr>

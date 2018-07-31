@@ -46,7 +46,8 @@ class RegistrationController extends AppController {
 
     public function beforeAction($action) {
         $parentAction = parent::beforeAction($action);
-        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 1 && $action->id !== 'review') {
+        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 1 && !in_array($action->id, 
+                ['review', 'hall-ticket', 'id-card'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
 
@@ -851,7 +852,10 @@ class RegistrationController extends AppController {
         if (empty($this->_studentModel->guid)) {
             return $this->redirect(['/auth/login']);
         }
-
+        if($this->_studentModel->stream_code < 3 || $this->_studentModel->pay_status !== \common\models\Student::PAY_STATUS_PAID ||
+                $this->_studentModel->application_status !== \common\models\Student::APPLICATION_STATUS_APPROVED){
+            throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
+        }
         $this->layout = false;
         $queryParams = [];
         $queryParams['resultCount'] = ModelCache::RETURN_ALL;
@@ -875,6 +879,10 @@ class RegistrationController extends AppController {
         if (empty($this->_studentModel->guid)) {
             return $this->redirect(['/auth/login']);
         }
+        if($this->_studentModel->stream_code >= 3 || $this->_studentModel->pay_status !== \common\models\Student::PAY_STATUS_PAID ||
+                $this->_studentModel->application_status !== \common\models\Student::APPLICATION_STATUS_APPROVED){
+            throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
+        }
 
         $document = [];
         $option['type'] = \common\models\StudentDocument::PHOTO;
@@ -882,10 +890,11 @@ class RegistrationController extends AppController {
 
         $option['type'] = \common\models\StudentDocument::SIGNATURE;
         $document['signature'] = $this->_studentDocument($option);
-
+        $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         $this->layout = false;
         return $this->render('id-card', [
-                    'document' => $document
+                    'document' => $document,
+                    'subjects' => $subjects
         ]);
     }
     

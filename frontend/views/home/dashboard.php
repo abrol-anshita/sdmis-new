@@ -100,10 +100,10 @@
                                                 <?php if(Yii::$app->student->identity->pay_status === \common\models\Student::PAY_STATUS_PAID ): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/print-form'])?>" target="_blank">Admission Form</a></li>
                                                 <?php endif;  ?>
-                                                <?php if(Yii::$app->student->identity->application_status === \common\models\Student::APPLICATION_STATUS_APPROVED ): ?>
+                                                <?php if(Yii::$app->student->identity->stream_code <= 2 && Yii::$app->student->identity->application_status === \common\models\Student::APPLICATION_STATUS_APPROVED ): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/id-card'])?>" target="_blank">I Card</a></li>
                                                 <?php endif;  ?>
-                                                <?php if(Yii::$app->student->identity->application_status === \common\models\Student::APPLICATION_STATUS_APPROVED ): ?>
+                                                <?php if(Yii::$app->student->identity->stream_code >= 3 && Yii::$app->student->identity->application_status === \common\models\Student::APPLICATION_STATUS_APPROVED ): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/hall-ticket'])?>" target="_blank">Hall Ticket</a></li>
                                                 <?php endif;  ?>
                                             </ul>
