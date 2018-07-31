@@ -54,8 +54,8 @@ $this->title = "Import Manager";
                                     <div class="alert <?= (count($results['errors']) > 0) ? 'alert-danger' : 'alert-success' ?> alert-dismissible fade in" role="alert">
                                         <button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>
                                         <?php if (count($results['errors']) > 0): ?> 
-                                            <?php foreach ($results['errors'] as $error): ?>
-                                                <p><?= $error ?></p>
+                                            <?php foreach ($results['errors'] as $key => $error): ?>
+                                                <p><?= ++$key.' '. $error ?></p>
                                             <?php endforeach; ?>
                                         <?php else: ?>
                                             <p>File imported successfully.</p>

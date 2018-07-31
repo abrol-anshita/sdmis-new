@@ -49,15 +49,15 @@ class StudyCenterSeat extends BaseStudyCenterSeat
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCenterId' => $studyCenterId], $params));
     }
     
-    public function saveStudyCenterSeat($studyCenterCode, $seatArr)
+    public function saveStudyCenterSeat($studyCenterId, $seatArr)
     {
 
         try {
-            StudyCenterSeat::deleteAll('study_center_code =:studyCenterCode', [':studyCenterCode' => $studyCenterCode]);
+            StudyCenterSeat::deleteAll('study_center_id =:studyCenterId', [':studyCenterId' => $studyCenterId]);
 
             $model = new StudyCenterSeat;
             $model->isNewRecord = TRUE;
-            $model->study_center_code = $studyCenterCode;
+            $model->study_center_id = studyCenterId;
             $model->stream_code = $seatArr['streamCode'];
             $model->block_code = $seatArr['blockCode'];
             $model->seats_available = $seatArr['seatsAvailable'];
