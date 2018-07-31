@@ -105,8 +105,13 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         </tbody>
                                     </table>
                                 </div>
+                                <h4>Important Section</h4>
+                                <div class="is__button--left">
+                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-1/block-1_Important_Instructions.pdf" target="_blank" class="button blue">Important Insturctions</a>
+                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-1/block-1-nios-admission.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
                             </div>
                         </div> 
+                    </div> 
                     </div> 
                     <div class="stream-wrapper__main--tile">
                         <div class="stream-wrapper__main--tile--content streamTileTwo">
@@ -163,8 +168,13 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         </tbody>
                                     </table>
                                 </div>
+                                <h4>Important Section</h4>
+                                <div class="is__button--left">
+                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-2/block-2_Important_Instructions.pdf" target="_blank" class="button blue">Important Insturctions</a>
+                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-2/block-2-nios-admission.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
                             </div>
                         </div>
+                    </div>
                     </div>
                     <div class="stream-wrapper__main--tile">
                         <div class="stream-wrapper__main--tile--content streamTileThree">
@@ -193,6 +203,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             </tbody>
                                         </table> 
                                     </div>
+                                   
                                 </div>
                                 <div class="stream__action">
                                     <a href="javascript:;" class="readmore strm3--detail">Read More</a>
@@ -207,28 +218,33 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 <a href="javascript:;" class="strm--back">Back</a>
                                 <h4>Important Information - On Line Admission</h4>
                                 <div class="data--table">
-                                        <table class="table table-bordered"> 
-                                            <tbody>
-                                                <tr> 
-                                                    <td><strong>Study Material - </strong> Either download from the website or send the requisition to NIOS</td> 
-                                                </tr>
-                                                <tr> 
-                                                    <td><strong>Personal Contact Programme (PCP) - </strong>No Personal Contact Programme (PCP)</td> 
-                                                </tr>
-                                                <tr>
-                                                    <td><strong>Tutor Marked Assignment (TMA) - </strong>No TMA</td>
-                                                </tr>
-                                                <tr>
-                                                    <td><strong>Practicals - </strong>No Practicals</td>
-                                                </tr>
-                                                <tr>
-                                                    <td><strong>Practical Exam - </strong>At the Identified Study Centre to be notified during theory paper - For Stream 3 & 4
-Round the Year - For Stream 3 & 4</td>
-                                                </tr>
+                                    <table class="table table-bordered"> 
+                                        <tbody>
+                                            <tr> 
+                                                <td><strong>Study Material - </strong> Either download from the website or send the requisition to NIOS</td> 
+                                            </tr>
+                                            <tr> 
+                                                <td><strong>Personal Contact Programme (PCP) - </strong>No Personal Contact Programme (PCP)</td> 
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Tutor Marked Assignment (TMA) - </strong>No TMA</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Practicals - </strong>No Practicals</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Practical Exam - </strong>At the Identified Study Centre to be notified during theory paper - For Stream 3 & 4
+                                                    Round the Year - For Stream 3 & 4</td>
+                                            </tr>
 
-                                            </tbody>
-                                        </table> 
-                                    </div>
+                                        </tbody>
+                                    </table> 
+                                </div>
+                                <h4>Important Section</h4>
+                                <div class="is__button--left">
+                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-3/block-1_Important_Instructions.pdf" target="_blank" class="button blue">Important Insturctions</a>
+                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-3/block-1-nios-admission.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
+                                </div>
                             </div>
                         </div>   
                     </div> 
@@ -266,7 +282,20 @@ Round the Year - For Stream 3 & 4</td>
 
                                 <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion" style="">
                                     <div class="card-body">
-                                         sdfasd
+                                        <ul class="listview__numerical">
+                                            <li>
+                                                <div class="count">1</div>
+                                                <div class="content">There is no Agencies/Cybercafe/any other institutions recognised by NIOS for Doing Online Admission.</div>
+                                            </li>
+                                            <li>
+                                                <div class="count">2</div>
+                                                <div class="content">You can take Admission yourself on the Internet without involving any middle man and without paying any extra amount to such middle man. You can take up help of your friends or family members in filling the online application form. You may visit your nearest Accredited Institution (AI) (Study Centre)/ <a href="http://locator.csccloud.in/" target="_blank">CSC (Common Service Centre)/Facilitation centre</a> or NIOS Regional Centre for Online Registration.</div>
+                                            </li>
+                                            <li>
+                                                <div class="count">3</div>
+                                                <div class="content">The Study Material will be delivered to you at your address provided by you during the Registration free of cost. Do not accept any VPP Parcel from anybody.</div>
+                                            </li> 
+                                        </ul>
                                     </div>
                                 </div>
                             </div>
@@ -281,9 +310,15 @@ Round the Year - For Stream 3 & 4</td>
 
                                 <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion" style="">
                                     <div class="card-body">
-                                         sdfasd
+                                        <div class="otherlinks__wrapper">
+                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus.pdf" target="_blank">Academic Course Prospectus 2018-19</a>
+                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/grouping-of-subject-at-sr-sec-level.pdf" target="_blank">Grouping of Subject at Sr. Sec. level</a>
+                                            <a href="javascript:;" target="_blank">Fees at a Glance</a> 
+                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS-Admission.pdf" target="_blank">Procedure for Online Admission</a> 
+                                            <a href="javascript:;" target="_blank">List of Regional Centre</a>
                                     </div>
                                 </div>
+                            </div>
                             </div>
                              
                         </div>

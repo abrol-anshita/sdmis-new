@@ -308,3 +308,67 @@
     margin-bottom: 1rem;
     margin-left: 0px;
 }
+
+/* Theme Listing Designs */
+
+.listview {
+    &__numerical {
+        li {
+            font-family: $primary-fonts-regular;
+            @include font-size(16);
+            @include flexbox();
+            @include margin-bottom(15);
+              
+            .count {
+                min-width: 30px; 
+                font-weight: bold;
+            }
+            a {
+                color: $blue;
+                font-weight: bold;
+            }
+        }
+    }
+}
+
+
+/* Links Wrapper Section */
+.otherlinks { 
+    &__wrapper {
+        @include margin(0 -15 30 -15);
+        @include flexbox(); 
+        @include justify-content(left); 
+        flex-wrap: wrap;
+        @media #{$media-tablet} { 
+            @include flex-direction(column,vertical); 
+            @include margin(0 0 30 0);
+        }
+         
+        a {
+            color: $zblack;
+            @include font-size(16);
+            font-family: $primary-fonts-regular;
+            width: calc(100% / 3 - 30px);
+            @include margin(0 15 15 15);
+            background: $light-grey none repeat scroll 0 0;
+            text-align: center;
+            @include padding(15); 
+            
+
+            @media #{$media-tablet} {  
+                @include margin(7 0);
+            }
+            @media #{$media-ipadSmall} {  
+                width: calc(100% / 2 - 30px);
+            }
+            @media #{$media-tablet} {  
+                width: calc(100% / 1 - 0px); 
+            }
+             
+            &:hover {
+                background: $darkBlue2 none repeat scroll 0 0;
+                color: $white;
+            }
+        }
+    }
+} 
