@@ -35,7 +35,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     <a href="javascript:;" class="readmore strm1--detail">Read More</a>
                                     <?php $form = ActiveForm::begin([ 'id' => 'SelectStreamForm' ]); ?>
                                         <input hidden="true" name="stream"  value="1" type="text" />
-                                        <input hidden="true" name="block" value="1" type="text" />
+                                        <input hidden="true" name="block" value="<?= \common\models\Block::getActiveBlock(1); ?>" type="text" />
                                         <?= Html::submitButton('Register', ['class' => 'btn-register']) ?>
                                     <?php ActiveForm::end(); ?>
                                 </div>
@@ -123,7 +123,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     <a href="javascript:;" class="readmore strm2--detail">Read More</a>
                                     <?php $form = ActiveForm::begin([ 'id' => 'stream2' ]); ?>
                                         <input hidden="true" name="stream"  value="2" type="text" />
-                                        <input hidden="true" name="block" value="1" type="text" />
+                                        <input hidden="true" name="block" value="<?= \common\models\Block::getActiveBlock(2); ?>" type="text" />
                                         <?= Html::submitButton('Register', ['class' => 'btn-register']) ?>
                                     <?php ActiveForm::end(); ?>
                                 </div>

@@ -67,10 +67,10 @@ class Block extends BaseBlock
             $modelAQ->andWhere($tableName.'.stream_code =:streamCode', [':streamCode' => $params['streamCode']]);
         }
         
-        if (isset($params['streamCode'])) {
-            $modelAQ->andWhere($tableName.'.stream_code =:streamCode', [':streamCode' => $params['streamCode']]);
+        if (isset($params['joinBlockDate'])) {
+            $modelAQ->innerJoin('block_date', 'block_date.block_code = block.code');
         }
-
+//        print_r($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
     }
     
@@ -108,5 +108,26 @@ class Block extends BaseBlock
     public static function findByStreamCode($streamCode, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['streamCode' => $streamCode], $params));
+    }
+    
+    public static function getActiveBlock($streamCode)
+    {
+        $params = [
+            'selectCols' => ['block.*', 'block_date.*'],
+            'joinBlockDate' => true,
+            'streamCode' => $streamCode,
+        ];
+        $blockData = self::findByParams($params);
+        
+        if(empty($blockData)){
+            return;
+        }
+        $currentDateTime = Date('Y-m-d H:i:s');
+        $startDateTime =  Date('Y-m-d 00:00:00', strtotime($blockData['start_date']));
+        $endDateTime = Date('Y-m-d 24:00:00', strtotime($blockData['end_date']));
+        if($currentDateTime > $startDateTime && $currentDateTime < $endDateTime){
+            return $blockData['code'];
+        }
+        return;
     }
 }

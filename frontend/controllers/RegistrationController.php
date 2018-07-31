@@ -60,6 +60,7 @@ class RegistrationController extends AppController {
     }
 
     public function actionHome() {
+//        \common\models\Block::getActiveBlock(2);die;
         Yii::$app->session->remove('stream_code');
         Yii::$app->session->remove('block_code');
         if (Yii::$app->request->post()) {
@@ -76,7 +77,7 @@ class RegistrationController extends AppController {
     }
 
     public function actionIndex() {
-        if (empty(Yii::$app->session->get('stream_code'))) {
+        if (empty(Yii::$app->session->get('stream_code')) || empty(Yii::$app->session->get('block_code'))) {
             return $this->redirect(['home']);
         }
 
