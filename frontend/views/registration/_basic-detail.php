@@ -119,17 +119,19 @@ $form = ActiveForm::begin([
                                                 <span class="is__form__label--info" data-toggle="tooltip" title="Email should be a valid email and unique. It would be used for further updates"><i class="fa fa-question-circle-o"></i></span>');
                                             ?>
                                         </div>
-                                        <?= $form->field($model, 'email_verified')->hiddenInput()->label(false); ?>
-                                        <?= $form->field($model, 'mobile_verified')->hiddenInput()->label(false); ?>
-                                    </div>
-                                    <?php if (!$model->email_verified || !$model->mobile_verified) { ?>
-                                        <div class="row">
+                                        <?php if (!$model->email_verified || !$model->mobile_verified) { ?>
+                                        <div class="row vocalBtnAdjust">
                                             <div class="col-12">
                                                 <?= Html::button('Generate OTP', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'GenerateOTP']) ?>
                                                 <div class="clearfix"></div> 
                                             </div>
                                         </div>  
                                     <?php } ?>
+                                        <?= $form->field($model, 'email_verified')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'mobile_verified')->hiddenInput()->label(false); ?>
+                                        
+                                    </div>
+                                    
                                 </div>
                             </div>
                         </div>             
