@@ -371,4 +371,55 @@
             }
         }
     }
-} 
+}
+
+
+/* Document Upload with data */
+.document__withdata {
+    @include flexbox();  
+    @include justify-content(space-between);
+    @include margin-bottom(20); 
+    flex-wrap: wrap;
+    @media #{$media-ipadPortrait} { 
+        @include padding-bottom(18);
+        border-bottom: 2px solid $grey;
+    }
+    > div {
+        flex: 0 0 calc(100% / 2 - 0px);
+        @media #{$media-ipadPortrait} {  
+            flex: 0 0 calc(100% / 1 - 0px);  
+        }
+    }
+    .document__data {
+        @include flexbox();  
+        @include justify-content(flex-start);
+        @include padding(0 20);
+        flex-wrap: wrap;
+        @media #{$media-ipadPortrait} {  
+            @include padding(0); 
+        }
+        &--image {
+            width: 120px;
+            @media #{$media-phone} {  
+                width: $viewportSize;
+                @include margin-bottom(20); 
+            }
+            figure {
+                img {
+                    object-fit: cover;
+                    width: 100px;
+                    height: 100px;
+                }
+            }
+        }
+        &--content {
+            width: calc(100% - 120px);
+            @media #{$media-phone} {   
+                width: $viewportSize;
+            }
+        }
+        h4 {
+            @include margin-bottom(10);
+        }
+    }     
+}
