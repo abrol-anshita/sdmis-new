@@ -134,4 +134,204 @@ class HomeController extends AdminController
             'graphData' => $graphData
         ];
     }
+    
+    public function actionRegistrationDashboard()
+    {
+        $params = [];
+        if (Yii::$app->user->hasRegionalCenterRole()) {
+
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnectionModel == NULL) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            $params['regionalCode'] = $userConnectionModel['regional_code'];
+        }
+
+        $totalStudents = \common\models\Student::getTotalStudents($params);
+
+        $params['payStatus'] = \common\models\Student::PAY_STATUS_UNPAID;
+        $totalUnpaidStudents = \common\models\Student::getTotalStudents($params);
+        
+        $params['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
+        $totalPaidStudents = \common\models\Student::getTotalStudents($params);
+        
+        $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
+        $totalApprovedStudents = \common\models\Student::getTotalStudents($params);
+        
+        unset($params['payStatus']);
+        unset($params['applicationStatus']);
+        
+        // For Stream 1 and Secondary
+        $params['streamCode'] = \common\models\Stream::STREAM_1ID;
+
+        $params['courseCode'] = \common\models\Course::SECONDARY;
+        $totalStreamOneSecStudents = \common\models\Student::getTotalStudents($params);
+
+        $params['payStatus'] = \common\models\Student::PAY_STATUS_UNPAID;
+        $totalStreamOneSecUnpaidStudents = \common\models\Student::getTotalStudents($params);
+        
+        $params['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
+        $totalStreamOneSecPaidStudents = \common\models\Student::getTotalStudents($params);
+                
+        $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
+        $totalStreamOneSecApprovedStudents = \common\models\Student::getTotalStudents($params);
+        
+        unset($params['payStatus']);
+        unset($params['applicationStatus']);
+
+        // For Stream 1 and Senior Secondary
+        $params['courseCode'] = \common\models\Course::SENIOR_SECONDARY;
+        $totalStreamOneSrStudents = \common\models\Student::getTotalStudents($params);
+
+        $params['payStatus'] = \common\models\Student::PAY_STATUS_UNPAID;
+        $totalStreamOneSrUnpaidStudents = \common\models\Student::getTotalStudents($params);
+        
+        $params['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
+        $totalStreamOneSrPaidStudents = \common\models\Student::getTotalStudents($params);
+                
+        $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
+        $totalStreamOneSrApprovedStudents = \common\models\Student::getTotalStudents($params);
+        
+        unset($params['payStatus']);
+        unset($params['applicationStatus']);
+
+
+        // For Stream 2 and Secondary
+        $params['streamCode'] = \common\models\Stream::STREAM_2ID;
+
+        $params['courseCode'] = \common\models\Course::SECONDARY;
+        $totalStreamTwoSecStudents = \common\models\Student::getTotalStudents($params);
+
+        $params['payStatus'] = \common\models\Student::PAY_STATUS_UNPAID;
+        $totalStreamTwoSecUnpaidStudents = \common\models\Student::getTotalStudents($params);
+        
+        $params['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
+        $totalStreamTwoSecPaidStudents = \common\models\Student::getTotalStudents($params);
+                
+        $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
+        $totalStreamTwoSecApprovedStudents = \common\models\Student::getTotalStudents($params);
+        
+        unset($params['payStatus']);
+        unset($params['applicationStatus']);
+
+        // For Stream 2 and Senior Secondary
+        $params['courseCode'] = \common\models\Course::SENIOR_SECONDARY;
+        $totalStreamTwoSrStudents = \common\models\Student::getTotalStudents($params);
+
+        $params['payStatus'] = \common\models\Student::PAY_STATUS_UNPAID;
+        $totalStreamTwoSrUnpaidStudents = \common\models\Student::getTotalStudents($params);
+        
+        $params['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
+        $totalStreamTwoSrPaidStudents = \common\models\Student::getTotalStudents($params);
+                
+        $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
+        $totalStreamTwoSrApprovedStudents = \common\models\Student::getTotalStudents($params);
+        
+        unset($params['payStatus']);
+        unset($params['applicationStatus']);
+        unset($params['streamCode']);
+
+        // For OnDemand and Secondary
+        $params['inStreamCode'] = [
+                \common\models\Stream::STREAM_3ID,
+                \common\models\Stream::STREAM_4ID
+            ];
+
+        $params['courseCode'] = \common\models\Course::SECONDARY;
+        $totalOnDemandSecStudents = \common\models\Student::getTotalStudents($params);
+
+        $params['payStatus'] = \common\models\Student::PAY_STATUS_UNPAID;
+        $totalOnDemandSecUnpaidStudents = \common\models\Student::getTotalStudents($params);
+        
+        $params['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
+        $totalOnDemandSecPaidStudents = \common\models\Student::getTotalStudents($params);
+                
+        $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
+        $totalOnDemandSecApprovedStudents = \common\models\Student::getTotalStudents($params);
+        
+        unset($params['payStatus']);
+        unset($params['applicationStatus']);
+
+        // For OnDemand and Senior Secondary
+        $params['courseCode'] = \common\models\Course::SENIOR_SECONDARY;
+        $totalOnDemandSrStudents = \common\models\Student::getTotalStudents($params);
+
+        $params['payStatus'] = \common\models\Student::PAY_STATUS_UNPAID;
+        $totalOnDemandSrUnpaidStudents = \common\models\Student::getTotalStudents($params);
+        
+        $params['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
+        $totalOnDemandSrPaidStudents = \common\models\Student::getTotalStudents($params);
+                
+        $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
+        $totalOnDemandSrApprovedStudents = \common\models\Student::getTotalStudents($params); 
+        
+        return $this->render('registration-dashboard.php', [
+                    'counters' => [
+                        'totalStudents' => $totalStudents['total'],
+                        'totalUnpaidStudents' => $totalUnpaidStudents['total'],
+                        'totalPaidStudents' => $totalPaidStudents['total'],
+                        'totalApprovedStudents' => $totalApprovedStudents['total'],
+                        'stream-1' => [
+                            'secondary' => [
+                                'total' => $totalStreamOneSecStudents['total'],
+                                'unpaid' => $totalStreamOneSecUnpaidStudents['total'],
+                                'paid' => $totalStreamOneSecPaidStudents['total'],
+                                'approved' => $totalStreamOneSecApprovedStudents['total'],
+                            ],
+                            'srSecondary' => [
+                                'total' => $totalStreamOneSrStudents['total'],
+                                'unpaid' => $totalStreamOneSrUnpaidStudents['total'],
+                                'paid' => $totalStreamOneSrPaidStudents['total'],
+                                'approved' => $totalStreamOneSrApprovedStudents['total'],
+                            ],
+                            'subTotal' => [
+                                'total' => (int)$totalStreamOneSecStudents['total'] + (int)$totalStreamOneSrStudents['total'],
+                                'unpaid' => (int)$totalStreamOneSecUnpaidStudents['total'] + (int)$totalStreamOneSrUnpaidStudents['total'],
+                                'paid' => (int)$totalStreamOneSecPaidStudents['total'] + (int)$totalStreamOneSrPaidStudents['total'],
+                                'approved' => (int)$totalStreamOneSecApprovedStudents['total'] + (int)$totalStreamOneSrApprovedStudents['total'],
+                            ]
+                        ],
+                        'stream-2' => [
+                            'secondary' => [
+                                'total' => $totalStreamTwoSecStudents['total'],
+                                'unpaid' => $totalStreamTwoSecUnpaidStudents['total'],
+                                'paid' => $totalStreamTwoSecPaidStudents['total'],
+                                'approved' => $totalStreamTwoSecApprovedStudents['total'],
+                            ],
+                            'srSecondary' => [
+                                'total' => $totalStreamTwoSrStudents['total'],
+                                'unpaid' => $totalStreamTwoSrUnpaidStudents['total'],
+                                'paid' => $totalStreamTwoSrPaidStudents['total'],
+                                'approved' => $totalStreamTwoSrApprovedStudents['total'],
+                            ],
+                            'subTotal' => [
+                                'total' => (int)$totalStreamTwoSecStudents['total'] + (int)$totalStreamTwoSrStudents['total'],
+                                'unpaid' => (int)$totalStreamTwoSecUnpaidStudents['total'] + (int)$totalStreamTwoSrUnpaidStudents['total'],
+                                'paid' => (int)$totalStreamTwoSecPaidStudents['total'] + (int)$totalStreamTwoSrPaidStudents['total'],
+                                'approved' => (int)$totalStreamTwoSecApprovedStudents['total'] + (int)$totalStreamTwoSrApprovedStudents['total'],
+                            ]
+                        ],
+                        'on-demand' => [
+                            'secondary' => [
+                                'total' => $totalOnDemandSecStudents['total'],
+                                'unpaid' => $totalOnDemandSecUnpaidStudents['total'],
+                                'paid' => $totalOnDemandSecPaidStudents['total'],
+                                'approved' => $totalOnDemandSecApprovedStudents['total'],
+                            ],
+                            'srSecondary' => [
+                                'total' => $totalOnDemandSrStudents['total'],
+                                'unpaid' => $totalOnDemandSrUnpaidStudents['total'],
+                                'paid' => $totalOnDemandSrPaidStudents['total'],
+                                'approved' => $totalOnDemandSrApprovedStudents['total'],
+                            ],
+                            'subTotal' => [
+                                'total' => (int)$totalOnDemandSecStudents['total'] + (int)$totalOnDemandSrStudents['total'],
+                                'unpaid' => (int)$totalOnDemandSecUnpaidStudents['total'] + (int)$totalOnDemandSrUnpaidStudents['total'],
+                                'paid' => (int)$totalOnDemandSecPaidStudents['total'] + (int)$totalOnDemandSrPaidStudents['total'],
+                                'approved' => (int)$totalOnDemandSecApprovedStudents['total'] + (int)$totalOnDemandSrApprovedStudents['total'],
+                            ]
+                        ]
+                    ]
+                ]);
+    }
 }
