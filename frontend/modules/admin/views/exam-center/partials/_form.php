@@ -47,7 +47,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        \common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select country', 'prompt' => 'Select Country']
+                        \common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Country']
                 )->label('Regional');
         ?>
     </div>
