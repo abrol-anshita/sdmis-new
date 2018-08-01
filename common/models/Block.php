@@ -119,7 +119,6 @@ class Block extends BaseBlock
             'streamCode' => $streamCode,
         ];
         $blockData = self::findByParams($params);
-        
         if(empty($blockData)){
             return;
         }

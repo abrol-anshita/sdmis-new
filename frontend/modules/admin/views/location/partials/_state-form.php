@@ -22,7 +22,7 @@ $form = ActiveForm::begin([
                 $form->field($model, 'country_code', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList($countryDropDownList, ['class' => 'chzn-select']
+                ->dropDownList($countryDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Country']
                 )->label('Country')
         ?>
     </div>

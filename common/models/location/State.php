@@ -91,6 +91,13 @@ class State extends BaseState
         if (isset($params['isDeleted'])) {
             $modelAQ->andWhere('state.is_deleted = :isDeleted', [':isDeleted' => $params['isDeleted']]);
         }
+        if (isset($params['isStudyCenterState'])) {
+            $modelAQ->andWhere('state.is_study_center_state = :isStudyCenterState', [':isStudyCenterState' => $params['isStudyCenterState']]);
+        }
+        
+        if (isset($params['isAadhaarState'])) {
+            $modelAQ->andWhere('state.is_aadhaar_state = :isAadhaarState', [':isAadhaarState' => $params['isAadhaarState']]);
+        }
 
         return (new \common\models\caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

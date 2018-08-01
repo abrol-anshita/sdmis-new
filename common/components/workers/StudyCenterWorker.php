@@ -54,7 +54,7 @@ class StudyCenterWorker
                     $address3 = $studyCenterData[11];
                     $state = (strlen($studyCenterData[13]) < 2) ? '910'.$studyCenterData[13] : '91'.$studyCenterData[13];
                     $district = (strlen($studyCenterData[12]) < 2) ? $state.'0'.$studyCenterData[12] :$state.$studyCenterData[12];
-                    echo $district. '<br/>';
+                    echo $studyCenterData[13].'---  '.$studyCenterData[12].'---  '. $state. '---  '. $district. '<br/>';
                     $pincode = $studyCenterData[14];
                     $phone = $studyCenterData[61];
                     $stdcode = $studyCenterData[67];

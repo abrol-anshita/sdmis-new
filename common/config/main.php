@@ -8,7 +8,10 @@ return [
     'timeZone' => 'Asia/Kolkata',
     'components' => [
         'cache' => [
-            'class' => 'yii\caching\FileCache',
+            'class' => 'yii\redis\Connection',
+             'hostname' => 'localhost',
+                'port' => 6379,
+                'database' => 0,
         ],
         'user' => [
             'class' => 'common\components\User',

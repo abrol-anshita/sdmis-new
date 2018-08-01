@@ -603,7 +603,7 @@ class RegistrationForm extends \yii\base\Model {
         }
         $result = $student->save();
         if ($result) {
-            $this->UploadFiles($student->id);
+//            $this->UploadFiles($student->id);
         }
         if ($result && Yii::$app->student->isGuest) {
             $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
