@@ -14,7 +14,6 @@ use common\models\caching\ModelCache;
  */
 class ExamCenterForm extends \yii\base\Model
 {
-
     public $code;
     public $guid;
     public $name;
@@ -49,8 +48,8 @@ class ExamCenterForm extends \yii\base\Model
 
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-            if ($this->code > 0) {
-                $model = ExamCenter::findByCode($this->code, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+            if ($this->guid > 0) {
+                $model = ExamCenter::findByGuid($this->guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
                 if ($model === NULL) {
                     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
                 }
