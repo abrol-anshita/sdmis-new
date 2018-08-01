@@ -4,7 +4,6 @@ namespace common\models\location;
 
 use Yii;
 use common\models\base\District AS BaseDistrict;
-use common\components\caching\base\Cache as BaseCache;
 
 /**
  * Description of District
@@ -50,11 +49,6 @@ class District extends BaseDistrict
     
     public function afterSave($insert, $changedAttributes) 
     {
-        $cache = new BaseCache();
-        $cache->key = self::className();
-        if ($cache->exists()) {
-            $cache->delete();
-	}
         return parent::afterSave($insert, $changedAttributes);
     }
     
@@ -126,28 +120,16 @@ class District extends BaseDistrict
             'selectCols' => [
                 'district.code', 'district.name'
             ],
+            'forceCache' => TRUE,
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
-            'resultCount' => 'all',
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             'orderBy' => ['district.name' => SORT_ASC]
         ];
-        $queryParams = \yii\helpers\ArrayHelper::merge($queryParams, $params);
-        $cache = new BaseCache();
         
-	$cache->key = self::className(). '-' . md5(base64_encode(serialize($queryParams)));
-	if (!$cache->exists()) {
-            $districtModel = self::findByParams($queryParams);
-            $list = [];
-            if ($districtModel !== NULL) {
-                foreach ($districtModel as $district) {
-                    $list[$district['code']] = $district['name'];
-                }
-            }
-            $cache->set(base64_encode(serialize($list)));
-	}else {
-            $list = unserialize(base64_decode($cache->get()));
-	}
-	return $list;
+        $districtModel = self::findByParams( \yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = \yii\helpers\ArrayHelper::map($districtModel, 'code', 'name');
+        return $list;
     }
     
     public static function getName($code, $params = [])

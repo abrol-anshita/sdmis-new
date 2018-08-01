@@ -4,7 +4,6 @@ namespace common\models;
 
 use Yii;
 use common\models\base\Subject as BaseSubject;
-use common\components\caching\base\Cache as BaseCache;
 
 /**
  * Description of Subject
@@ -85,6 +84,7 @@ class Subject extends BaseSubject
     public static function getSubjectDropdown($courseCode = NULL, $options = [])
     {
         $params = [
+            'forceCache' => TRUE,
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
             'status' => caching\ModelCache::IS_ACTIVE_YES,
             'resultCount' => caching\ModelCache::RETURN_ALL
@@ -95,19 +95,11 @@ class Subject extends BaseSubject
         if(isset($options['onDemand'])){
             $params['onDemand'] = $options['onDemand'];
         }
-        $cache = new BaseCache();
-        $cache->key = self::className() . '-' . md5(base64_encode(serialize($params)));
-        
-        if (!$cache->exists()) {
-            $subjects = self::findByParams($params);
-            $subjectArr = [];
-            foreach($subjects as $list) {
-                $subjectArr[$list['code']] = $list['name']. '-'.$list['code'];
-            }
-            $cache->set(base64_encode(serialize($subjectArr)));
-	}else {
-            $subjectArr = unserialize(base64_decode($cache->get()));
-	}
+        $subjects = self::findByParams($params);
+        $subjectArr = [];
+        foreach($subjects as $list) {
+            $subjectArr[$list['code']] = $list['name']. '-'.$list['code'];
+        }
         return $subjectArr;
     }
     

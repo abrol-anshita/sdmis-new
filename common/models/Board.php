@@ -33,11 +33,6 @@ class Board extends BaseBoard
     
     public function afterSave($insert, $changedAttributes) 
     {
-        $cache = new BaseCache();
-        $cache->key = self::className();
-        if ($cache->exists()) {
-            $cache->delete();
-	}
         return parent::afterSave($insert, $changedAttributes);
     }
     
@@ -82,27 +77,21 @@ class Board extends BaseBoard
     
     public static function getBoardDropdown($code = NULL)
     {
-        $cache = new BaseCache();
-	$cache->key = self::className();
-        if (!$cache->exists()) {
-            $boards = self::findByParams([
-                'isDeleted' => caching\ModelCache::IS_DELETED_NO,
-                'status' => caching\ModelCache::IS_ACTIVE_YES,
-                'resultCount' => caching\ModelCache::RETURN_ALL,
-                'code' => $code,
-            ]);
+        $boards = self::findByParams([
+                    'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+                    'status' => caching\ModelCache::IS_ACTIVE_YES,
+                    'resultCount' => caching\ModelCache::RETURN_ALL,
+                    'code' => $code,
+                    'forceCache' => TRUE
+        ]);
 
-            $board = [];
-            foreach($boards as $list) {
-                $board[$list['code']] = $list['name'];
-            }
-            $cache->set(base64_encode(serialize($board)));
-	}else {
-		$board = unserialize(base64_decode($cache->get()));
-	}
+        $board = [];
+        foreach ($boards as $list) {
+            $board[$list['code']] = $list['name'];
+        }
         return $board;
     }
-    
+
     public static function getName($code, $params = [])
     {
         $data = self::findByCode($code);

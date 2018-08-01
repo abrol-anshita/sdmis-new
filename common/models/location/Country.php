@@ -4,7 +4,6 @@ namespace common\models\location;
 
 use Yii;
 use common\models\base\Country AS BaseCountry;
-use common\components\caching\base\Cache as BaseCache;
 
 /**
  * Description of Country
@@ -38,11 +37,6 @@ class Country extends BaseCountry
     
     public function afterSave($insert, $changedAttributes) 
     {
-        $cache = new BaseCache();
-        $cache->key = self::className();
-        if ($cache->exists()) {
-            $cache->delete();
-	}
         return parent::afterSave($insert, $changedAttributes);
     }
 
@@ -100,12 +94,7 @@ class Country extends BaseCountry
             'forceCache' => TRUE,
         ];
         $countryModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
-        $list = [];
-        if ($countryModel !== NULL) {
-            foreach ($countryModel as $country) {
-                $list[$country['code']] = $country['name'];
-            }
-        }
+        $list = \yii\helpers\ArrayHelper::map($countryModel, 'code', 'name');
         return $list;
     }
 

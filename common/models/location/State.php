@@ -56,6 +56,12 @@ class State extends BaseState
         }
         return parent::beforeSave($insert);
     }
+    
+    public function afterSave($insert, $changedAttributes)
+    {
+        Yii::$app->cache->removeModelCache(self::className());
+        return parent::afterSave($insert, $changedAttributes);
+    }
 
     private static function findByParams($params = [])
     {
@@ -68,7 +74,6 @@ class State extends BaseState
             $modelAQ->select('state.*');
         }
 
-        
         if (isset($params['guid'])) {
             $modelAQ->andWhere('state.guid =:guid', [':guid' => $params['guid']]);
         }
@@ -100,36 +105,6 @@ class State extends BaseState
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
     }
-
-//    public static function getStateDropdown($params = [])
-//    {
-//        $queryParams = [
-//            'selectCols' => [
-//                'state.code', 'state.name'
-//            ],
-//            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
-//            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
-//            'resultCount' => 'all',
-//            'orderBy' => ['state.name' => SORT_ASC]
-//        ];
-//        $queryParams = \yii\helpers\ArrayHelper::merge($queryParams, $params);
-//        $cache = new BaseCache();
-//        $cache->key = self::className(). '-' . md5(base64_encode(serialize($queryParams)));
-//        if (!$cache->exists()) {
-//            $stateModel = self::findByParams($queryParams);
-//            $list = [];
-//            if ($stateModel !== NULL) {
-//                foreach ($stateModel as $state) {
-//                    $list[$state['code']] = $state['name'];
-//                }
-//            }
-//            $cache->set(base64_encode(serialize($list)));
-//        }else {
-//            $list = unserialize(base64_decode($cache->get()));
-//        }
-//        return $list;
-//        
-//    }
     
     public static function getStateDropdown($params = [])
     {
@@ -144,13 +119,7 @@ class State extends BaseState
             'forceCache' => TRUE,
         ];
         $stateModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
-        $list = [];
-        if ($stateModel !== NULL) {
-            foreach ($stateModel as $state) {
-                $list[$state['code']] = $state['name'];
-            }
-        }
-        
+        $list = \yii\helpers\ArrayHelper::map($stateModel, 'code', 'name');
         return $list;
     }
 

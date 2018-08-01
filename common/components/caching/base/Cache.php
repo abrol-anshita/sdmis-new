@@ -52,9 +52,9 @@ class Cache extends \yii\base\Component
         return $this->cache->exists($key);
     }
     
-    private function deleteCache($key)
+    private function deleteCache()
     {
-        return $this->cache->unlink($key);
+        return $this->cache->unlink($this->key);
     }
     
     public function exists()
@@ -86,4 +86,18 @@ class Cache extends \yii\base\Component
     {
         return $this->cache->persist($this->key);
     }
+    
+    public function removeModelCache($className)
+    {
+        $name = (new \ReflectionClass($className))->getShortName();
+        $cacheList = $this->getKeys($name . "__*");
+        if (!empty($cacheList)) {
+            foreach ($cacheList as $key) {
+                $this->key = $key;
+                $this->delete();
+            }
+        }
+        return TRUE;
+    }
+
 }

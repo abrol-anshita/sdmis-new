@@ -4,7 +4,6 @@ namespace common\models;
 
 use Yii;
 use common\models\base\ListType as BaseListType;
-use common\components\caching\base\Cache as BaseCache;
 
 /**
  * Description of ListType
@@ -126,26 +125,14 @@ class ListType extends BaseListType
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'type' => $type,
-            'resultCount' => 'all',
+            'forceCache' => TRUE,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
         ];
-        $queryParams = \yii\helpers\ArrayHelper::merge($queryParams, $params);
-        $cache = new BaseCache();
-        $cache->key = self::className() . '-' . md5(base64_encode(serialize($queryParams)));
-        if (!$cache->exists()) {
-            $listModel = self::findByParams($queryParams);
-            $list = [];
-            if ($listModel !== NULL) {
-                foreach ($listModel as $value) {
-                    $list[$value['id']] = $value['name'];
-                }
-            }
-            $cache->set(base64_encode(serialize($list)));
-	}else {
-            $list = unserialize(base64_decode($cache->get()));
-	}
+        $listModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = \yii\helpers\ArrayHelper::map($listModel, 'id', 'name');
         return $list;
     }
-    
+
     public static function getDisabilityDropdown($params = [])
     {
         $queryParams = [

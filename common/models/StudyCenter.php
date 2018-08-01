@@ -4,7 +4,6 @@ namespace common\models;
 
 use Yii;
 use common\models\base\StudyCenter as BaseStudyCenter;
-use common\components\caching\base\Cache as BaseCache;
 
 /**
  * Description of StudyCenter

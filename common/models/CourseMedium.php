@@ -94,26 +94,22 @@ class CourseMedium extends BaseCourseMedium
             'isActive' => 1,
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             'orderBy' => ['medium.name' => SORT_ASC],
+            'forceCache' => TRUE
         ];
-        if(isset($courseCode)){
+
+        if (isset($courseCode)) {
             $params ['courseCode'] = $courseCode;
         }
-        $cache = new BaseCache();
-        $cache->key = self::className() . '-' . md5(base64_encode(serialize($params)));
-        if (!$cache->exists()) {
-            $mediumModel = self::findByParams($params);
-            $list = [];
-            if ($mediumModel !== NULL) {
-                foreach ($mediumModel as $value) {
-                    $list[$value['code']] = $value['name'];
-                }
+
+        $mediumModel = self::findByParams($params);
+        $list = [];
+        if ($mediumModel !== NULL) {
+            foreach ($mediumModel as $value) {
+                $list[$value['code']] = $value['name'];
             }
-            $cache->set(base64_encode(serialize($list)));
-	}else {
-            $list = unserialize(base64_decode($cache->get()));
-	}
-       
+        }
+
         return $list;
-       
     }
+
 }
