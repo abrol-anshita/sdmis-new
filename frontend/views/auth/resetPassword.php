@@ -22,14 +22,14 @@ $this->params['breadcrumbs'][] = $this->title;
                 $form->field($model, 'password', [
                     'template' => "{label}\n <div class='input-icon'><i class='fa fa-key'></i>{input} </div> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->passwordInput(['placeholder' => 'Current Password', 'class' => 'form-control is__form__field'])
+                ->passwordInput(['placeholder' => 'New Password', 'class' => 'form-control is__form__field'])
                 ->label('<label class="is__form__label">New Password</label>');
         ?>
         <?=
                 $form->field($model, 'confirm_password', [
                     'template' => "{label}\n <div class='input-icon'><i class='fa fa-key'></i>{input} </div> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->passwordInput(['placeholder' => 'Current Password', 'class' => 'form-control is__form__field'])
+                ->passwordInput(['placeholder' => 'Confirm New Password', 'class' => 'form-control is__form__field'])
                 ->label('<label class="is__form__label">Confirm New Password</label>');
         ?>
         <?= Html::submitButton('Submit', ['class' => 'button blue button--small button--block button--radius', 'name' => 'login-button']) ?>

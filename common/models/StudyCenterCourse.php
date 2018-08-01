@@ -16,7 +16,7 @@ class StudyCenterCourse extends BaseStudyCenterCourse
     public static function primaryKey()
     {
         return [
-            'course_code', 'study_center_code'
+            'course_code', 'study_center_id'
         ];
     }
 

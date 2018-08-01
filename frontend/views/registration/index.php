@@ -45,7 +45,9 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'state_code', [
                                                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State']
+                                                    ->dropDownList(\common\models\location\State::getStateDropdown([
+                                                        'isPermanent' => 1
+                                                    ]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State']
                                                     )->label('<span class="is__form__label--title">State/UT</span>');
                                             ?>
                                         </div>

@@ -34,14 +34,15 @@ class StudyCenterWorker
 //                $transaction = \Yii::$app->db->beginTransaction();
                 try {
 
-                    if ($row == 1) { // skip first column name row
+//                    if ($row == 1) { // skip first column name row
                         $row++;
-                        continue;
-                    }
-                    $studyCenterData[2] = filter_var($studyCenterData[2], FILTER_SANITIZE_NUMBER_INT);
+//                        continue;
+//                    }
+                    
 //                    print"<pre>";
 //                    print_r($studyCenterData);die;
                     
+                    $id = $studyCenterData[0];
                     $regionalCenter = (strlen($studyCenterData[26]) < 2) ? '10' . $studyCenterData[26] : '1' . $studyCenterData[26]; //$studyCenterData[2];
                     $studyCenterName = empty($studyCenterData[15]) ? 'Name '.$row : $studyCenterData[15];
                     $isScience = $studyCenterData[17] == 1 ? 'Y' : 'N';
@@ -52,9 +53,9 @@ class StudyCenterWorker
                     $address1 = $studyCenterData[9];
                     $address2 = $studyCenterData[10];
                     $address3 = $studyCenterData[11];
-                    $state = (strlen($studyCenterData[13]) < 2) ? '910'.$studyCenterData[13] : '91'.$studyCenterData[13];
-                    $district = (strlen($studyCenterData[12]) < 2) ? $state.'0'.$studyCenterData[12] :$state.$studyCenterData[12];
-                    echo $studyCenterData[13].'---  '.$studyCenterData[12].'---  '. $state. '---  '. $district. '<br/>';
+                    $state = \common\models\location\State::getStateCodeByName($studyCenterData[129]);
+                    $district = \common\models\location\District::getDistrictCodeByName($studyCenterData[130]);
+//                    echo $row.'- '.$state. '---  '. $district. '<br/>';die;
                     $pincode = $studyCenterData[14];
                     $phone = $studyCenterData[61];
                     $stdcode = $studyCenterData[67];
@@ -77,25 +78,25 @@ class StudyCenterWorker
                     $seats = $studyCenterData[20];
                     $townname = $studyCenterData[97];
 
-                    if (empty($regionalCenter) && empty($district) && empty($studyCenterCode) && empty($courseCode)) {
-                        $errors[] = "Regional Center Code,District Code,Study Center Code , Course Code , Study Medium Code cannot be blank ";
-                        $failedRecords++;
-                        continue;
-                    }
-//                    print"<pre>";
-//                    print_r($regionalList);die;
-                    // check  if district exist or not in districtModel List
-                    if (empty(array_key_exists($district, $districtList))) {
-                        $errors[] = "District code : {$district} doesn\'t exist.";
-                        $failedRecords++;
-                        continue;
-                    }
-                    // check  if regional center code exist or not in regional center model List
-                    if (empty(array_key_exists($regionalCenter, $regionalList))) {
-                        $errors[] = "Regional Center code : {$regionalCenter} doesn\'t exist.";
-                        $failedRecords++;
-                        continue;
-                    }
+//                    if (empty($regionalCenter) && empty($district) && empty($studyCenterCode) && empty($courseCode)) {
+//                        $errors[] = "Regional Center Code,District Code,Study Center Code , Course Code , Study Medium Code cannot be blank ";
+//                        $failedRecords++;
+//                        continue;
+//                    }
+////                    print"<pre>";
+////                    print_r($regionalList);die;
+//                    // check  if district exist or not in districtModel List
+//                    if (empty(array_key_exists($district, $districtList))) {
+//                        $errors[] = "District code : {$district} doesn\'t exist.";
+//                        $failedRecords++;
+//                        continue;
+//                    }
+//                    // check  if regional center code exist or not in regional center model List
+//                    if (empty(array_key_exists($regionalCenter, $regionalList))) {
+//                        $errors[] = "Regional Center code : {$regionalCenter} doesn\'t exist.";
+//                        $failedRecords++;
+//                        continue;
+//                    }
 
 //                    $districtCode = array_search($district, $districtList);
 //                    $stateCode = substr((string) $districtCode, 0, -2);
@@ -125,13 +126,16 @@ class StudyCenterWorker
                     $params = [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
                     ];
-                    $studyCenterModel = \common\models\StudyCenter::findByCode($studyCenterCode, $params);
+                    $studyCenterModel = \common\models\StudyCenter::findByCode($studyCenterCode, [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                    ]);
                     if ($studyCenterModel === NULL) {
                         $studyCenterModel = new \common\models\StudyCenter;
                         $studyCenterModel->isNewRecord = TRUE;
                         $studyCenterModel->code = $studyCenterCode;
                     }
-
+                    
+//                    $studyCenterModel->id = $id;
                     $studyCenterModel->regional_center_code = $regionalCenter;
                     $studyCenterModel->country_code = 91;
                     $studyCenterModel->state_code = $state;
@@ -156,16 +160,16 @@ class StudyCenterWorker
 //                        print_r($studyCenterModel->getErrors());die;
 //                    }
 //                    if ($studyCenterModel->save()) {
-
+//                    
                         // save into study center course table
 //                        $studyCenterCourseModel = new \common\models\StudyCenterCourse;
 //                        if (!$studyCenterCourseModel->saveStudyCenterCode($studyCenterModel->id, $courseCode)) {
-//                            $transaction->rollBack();
+////                            $transaction->rollBack();
 //                        }
 //                        
 //                        $studyCenterSeatModel = new \common\models\StudyCenterSeat;
 //                        if (!$studyCenterSeatModel->saveStudyCenterSeat($studyCenterModel->id, $seats)) {
-//                            $transaction->rollBack();
+////                            $transaction->rollBack();
 //                        }
 
                         // save into study medium table
@@ -184,7 +188,7 @@ class StudyCenterWorker
 //                    $transaction->rollback();
                 }
             }
-        }die;
+        }
         return [
             'errors' => $errors,
             'failedRecords' => $failedRecords,

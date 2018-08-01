@@ -30,7 +30,8 @@ class StudyCenterController extends AdminController
      */
     public function actionImport()
     {
-        set_time_limit(-1);
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
         $results = [];
         $model = new \frontend\modules\admin\models\ImportForm();
         if (Yii::$app->request->isPost) {

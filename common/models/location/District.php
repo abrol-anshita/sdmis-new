@@ -143,5 +143,15 @@ class District extends BaseDistrict
         }
         return 'Invalid Value';
     }
+    
+    public static function getDistrictCodeByName($name)
+    {
+        $data = self::find()->where('name LIKE :query')
+                ->addParams([':query'=> '%'.$name.'%'])->one();
+        if(!empty($data)){
+            return $data['code'];
+        }
+        return '';
+    }
 
 }

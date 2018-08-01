@@ -120,18 +120,18 @@ $form = ActiveForm::begin([
                                             ?>
                                         </div>
                                         <?php if (!$model->email_verified || !$model->mobile_verified) { ?>
-                                        <div class="row vocalBtnAdjust">
-                                            <div class="col-12">
-                                                <?= Html::button('Generate OTP', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'GenerateOTP']) ?>
-                                                <div class="clearfix"></div> 
-                                            </div>
-                                        </div>  
-                                    <?php } ?>
+                                            <div class="row vocalBtnAdjust">
+                                                <div class="col-12">
+                                                    <?= Html::button('Generate OTP', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'GenerateOTP']) ?>
+                                                    <div class="clearfix"></div> 
+                                                </div>
+                                            </div>  
+                                        <?php } ?>
                                         <?= $form->field($model, 'email_verified')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'mobile_verified')->hiddenInput()->label(false); ?>
-                                        
+
                                     </div>
-                                    
+
                                 </div>
                             </div>
                         </div>             
@@ -187,7 +187,9 @@ $form = ActiveForm::begin([
                                                                 'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                                 'options' => ['class' => 'form-group disabled'],
                                                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                            ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT'])
+                                                            ->dropDownList(\common\models\location\State::getStateDropdown([
+                                                                        'isPermanent' => 1
+                                                                    ]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT'])
                                                             ->label('<span class="is__form__label--title">State/UT</span>');
                                                     ?>
                                                 </div>
@@ -284,7 +286,9 @@ $form = ActiveForm::begin([
                                                                 'options' => ['class' => 'form-group ' . $disableClassAddr],
                                                                 'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                            ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT'])
+                                                            ->dropDownList(\common\models\location\State::getStateDropdown([
+                                                                        'isPermanent' => 1
+                                                                    ]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT'])
                                                             ->label('<span class="is__form__label--title">State/UT</span>');
                                                     ?>
                                                 </div>

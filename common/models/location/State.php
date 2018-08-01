@@ -94,6 +94,9 @@ class State extends BaseState
         if (isset($params['isStudyCenterState'])) {
             $modelAQ->andWhere('state.is_study_center_state = :isStudyCenterState', [':isStudyCenterState' => $params['isStudyCenterState']]);
         }
+        if (isset($params['isPermanent'])) {
+            $modelAQ->andWhere('state.is_permanent = :isPermanent', [':isPermanent' => $params['isPermanent']]);
+        }
         
         if (isset($params['isAadhaarState'])) {
             $modelAQ->andWhere('state.is_aadhaar_state = :isAadhaarState', [':isAadhaarState' => $params['isAadhaarState']]);
@@ -140,6 +143,16 @@ class State extends BaseState
             return $data['name'];
         }
         return 'Invalid Value';
+    }
+    
+    public static function getStateCodeByName($name)
+    {
+        $data = self::find()->where('name LIKE :query')
+                ->addParams([':query'=> '%'.$name.'%'])->one();
+        if(!empty($data)){
+            return $data['code'];
+        }
+        return '';
     }
 
 }

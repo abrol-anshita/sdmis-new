@@ -49,21 +49,45 @@ class StudyCenterSeat extends BaseStudyCenterSeat
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCenterId' => $studyCenterId], $params));
     }
     
-    public function saveStudyCenterSeat($studyCenterId, $seatArr)
+    public function saveStudyCenterSeat($studyCenterId, $seats)
     {
 
         try {
             StudyCenterSeat::deleteAll('study_center_id =:studyCenterId', [':studyCenterId' => $studyCenterId]);
-
-            $model = new StudyCenterSeat;
-            $model->isNewRecord = TRUE;
-            $model->study_center_id = studyCenterId;
-            $model->stream_code = $seatArr['streamCode'];
-            $model->block_code = $seatArr['blockCode'];
-            $model->seats_available = $seatArr['seatsAvailable'];
-            $model->seats_consumed = $seatArr['seatsConsumed'];
-            $model->academic_year_code = $seatArr['academicYearCode'];
-            $model->save();
+            $seatArr = [ 
+                [
+                    'streamCode' => 1,
+                    'blockCode' => 1,
+                    'seatsAvailable' => $seats,
+                    'seatsConsumed' => 0,
+                    'academicYearCode' => '2018'
+                ],
+                [
+                    'streamCode' => 1,
+                    'blockCode' => 2,
+                    'seatsAvailable' => $seats,
+                    'seatsConsumed' => 0,
+                    'academicYearCode' => '2018'
+                ],
+                [
+                    'streamCode' => 2,
+                    'blockCode' => 3,
+                    'seatsAvailable' => $seats,
+                    'seatsConsumed' => 0,
+                    'academicYearCode' => '2018'
+                ],
+            ];
+            foreach($seatArr as $value){
+                $model = new StudyCenterSeat;
+                $model->isNewRecord = TRUE;
+                $model->study_center_id = $studyCenterId;
+                $model->stream_code = $value['streamCode'];
+                $model->block_code = $value['blockCode'];
+                $model->seats_available = $value['seatsAvailable'];
+                $model->seats_consumed = $value['seatsConsumed'];
+                $model->academic_year_code = $value['academicYearCode'];
+                $model->save();
+            }
             return TRUE;
         }
         catch (\Exception $ex) {
