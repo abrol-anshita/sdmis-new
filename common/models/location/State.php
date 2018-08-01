@@ -127,6 +127,9 @@ class State extends BaseState
         ];
         $stateModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = \yii\helpers\ArrayHelper::map($stateModel, 'code', 'name');
+        if(array_key_exists(9137, $list)){
+            unset($list[9137]);
+        }
         return $list;
     }
 
