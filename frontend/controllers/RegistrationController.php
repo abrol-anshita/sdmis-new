@@ -264,7 +264,8 @@ class RegistrationController extends AppController {
         $model = new \frontend\models\RegistrationForm;
         $model->loadUploads();
         $model->scenario = \frontend\models\RegistrationForm::SCENARIO_DOCUMENT_UPLOAD;
-        
+        $studentDocuments = \yii\helpers\ArrayHelper::map(\common\models\StudentDocument::getDocuments($this->studentId), 'type', 'cdn_path');
+        $documentComments = \common\models\StudentDocument::getStudentDocumentComment($this->studentId);
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             $model->loadUploads();
@@ -288,7 +289,9 @@ class RegistrationController extends AppController {
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
         return $this->render('_document-upload', [
-            'model' => $model
+            'model' => $model,
+            'studentDocuments' => $studentDocuments,
+            'documentComments' => $documentComments
         ]);
     }
     public function actionReview() {
