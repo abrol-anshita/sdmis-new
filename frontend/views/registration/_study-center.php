@@ -67,7 +67,9 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'study_center_district', [
                                                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label']])
-                                                    ->dropDownList(\common\models\location\District::getDistrictDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select District'])
+                                                    ->dropDownList(\common\models\location\District::getDistrictDropdown([
+                                                                'isStudyCenterDistrict' => 1
+                                                            ]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select District'])
                                                     ->label('<span class="is__form__label--title">District</span>');
                                             ?>
                                         </div>

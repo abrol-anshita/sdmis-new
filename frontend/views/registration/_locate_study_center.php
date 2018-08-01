@@ -57,7 +57,9 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                         'options' => ['class' => 'form-group'],
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\location\District::getDistrictDropdown(), ['id' => 'registrationform-study_center_district', 'class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select District'])
+                                                    ->dropDownList(\common\models\location\District::getDistrictDropdown([
+                                                                'isStudyCenterDistrict' => 1
+                                                            ]), ['id' => 'registrationform-study_center_district', 'class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select District'])
                                                     ->label('<span class="is__form__label--title">District</span>');
                                             ?>
           

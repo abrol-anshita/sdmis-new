@@ -93,6 +93,9 @@ class District extends BaseDistrict
         if (isset($params['isDeleted'])) {
             $modelAQ->andWhere('district.is_deleted = :isDeleted', [':isDeleted' => $params['isDeleted']]);
         }
+        if (isset($params['isStudyCenterDistrict'])) {
+            $modelAQ->andWhere('district.is_study_center_district = :isStudyCenterDistrict', [':isStudyCenterDistrict' => $params['isStudyCenterDistrict']]);
+        }
 
         return (new \common\models\caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

@@ -57,7 +57,7 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    <div class="col-md-4 col-sm-4 col-xs-12">
         <?=
                 $form->field($model, 'is_aadhaar_state', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -67,7 +67,7 @@ $form = ActiveForm::begin([
                 )->label('Aadhaar State')
         ?>
     </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    <div class="col-md-4 col-sm-4 col-xs-12">
         <?=
                 $form->field($model, 'is_study_center_state', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -75,6 +75,16 @@ $form = ActiveForm::begin([
                 ->dropDownList(
                         ['1' => 'YES', '0' => 'NO'], ['class' => 'chzn-select']
                 )->label('Study Center State')
+        ?>
+    </div>
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+                $form->field($model, 'is_permanent', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        ['1' => 'YES', '0' => 'NO'], ['class' => 'chzn-select']
+                )->label('Show In Permanent')
         ?>
     </div>
 </div>

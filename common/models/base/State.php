@@ -42,7 +42,7 @@ class State extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['country_code', 'code', 'is_aadhaar_state', 'is_study_center_state', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
+            [['country_code', 'is_permanent', 'code', 'is_aadhaar_state', 'is_study_center_state', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['name', 'code'], 'required'],
             [['guid'], 'string', 'max' => 36],
             [['name', 'pincode'], 'string', 'max' => 100],
