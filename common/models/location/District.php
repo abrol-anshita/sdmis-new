@@ -94,7 +94,7 @@ class District extends BaseDistrict
             $modelAQ->andWhere('district.is_deleted = :isDeleted', [':isDeleted' => $params['isDeleted']]);
         }
 
-        return (new \common\models\caching\ModelCache())->getOrSetByParams($modelAQ, $params);
+        return (new \common\models\caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
    
