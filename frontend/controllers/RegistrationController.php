@@ -524,6 +524,12 @@ class RegistrationController extends AppController {
             $params = [
                 'countryCode' => $postData['country']
             ];
+            if(!empty($postData['showStudyCenter']) && $postData['showStudyCenter'] == 1){
+                $params = [
+                    'isStudyCenterState' => 1
+                ]; 
+            }
+            
             $states = \common\models\location\State::getStateDropdown($params);
             $str = '';
             if (!empty($states)) {

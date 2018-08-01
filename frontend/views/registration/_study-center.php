@@ -47,7 +47,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'study_center_country', [
                                                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label']])
-                                                    ->dropDownList(\common\models\location\Country::getCountryDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Country'])
+                                                    ->dropDownList(\common\models\location\Country::getCountryDropdown(), ['class' => 'chzn-search chznSearchSingle showStudyCenter', 'prompt' => 'Select Country'])
                                                     ->label('<span class="is__form__label--title">Country</span>');
                                             ?>
                                         </div>
@@ -56,7 +56,9 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'study_center_state', [
                                                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label']])
-                                                    ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT'])
+                                                    ->dropDownList(\common\models\location\State::getStateDropdown([
+                                                                'isStudyCenterState' => 1
+                                                            ]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT'])
                                                     ->label('<span class="is__form__label--title">State/UT</span>');
                                             ?>
                                         </div>

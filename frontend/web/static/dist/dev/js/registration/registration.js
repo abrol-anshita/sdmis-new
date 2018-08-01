@@ -1171,6 +1171,10 @@ RegistrationController.CreateUpdate = (function ($) {
     function getStudyCenterData() {
         $('#registrationform-study_center_country').on('change', function () {
             var country = $(this).val();
+            var showStudyCenter = 0;
+            if($(this).hasClass('showStudyCenter')){
+                showStudyCenter = 1; 
+            }
             if (!country) {
                 $('#registrationform-study_center_state').html('');
                 $('#registrationform-study_center_state').trigger('chosen:updated');
@@ -1182,7 +1186,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'get-state',
                 method: 'post',
-                data: {country: country},
+                data: {country: country, showStudyCenter: showStudyCenter},
                 success: function (data) {
                     $('select#registrationform-study_center_state').html(data);
                     $('#registrationform-study_center_state').trigger('chosen:updated');
