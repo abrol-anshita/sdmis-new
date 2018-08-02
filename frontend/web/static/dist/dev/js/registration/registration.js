@@ -891,7 +891,6 @@ RegistrationController.CreateUpdate = (function ($) {
                         return false;
                     }
                 });
-                return false;
             }
             $('.prev_toc').each(function () {
                 if ($(this).val() == 1) {

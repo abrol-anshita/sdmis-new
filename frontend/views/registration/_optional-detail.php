@@ -52,7 +52,7 @@ $form = ActiveForm::begin([
                                                 $form->field($model, 'mother_tongue', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::MOTHER_TONUGE), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Tongue'])
+                                                ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::MOTHER_TONUGE), ['class' => 'chzn-search chznSearchSingle'])
                                                 ->label('<span class="is__form__label--title">Mother Tongue</span>');
                                             ?>
                                         </div>

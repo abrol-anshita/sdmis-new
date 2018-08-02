@@ -117,7 +117,7 @@ class StudentStudyCenter extends BaseStudentStudyCenter
         }
     }
     
-    public static function chackStudyCenterData()
+    public static function checkStudyCenterData()
     {
         if(empty(Yii::$app->student->identity->study_center_district)){
             return true;

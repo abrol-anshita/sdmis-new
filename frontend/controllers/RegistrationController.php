@@ -248,6 +248,7 @@ class RegistrationController extends AppController {
             $model->load(Yii::$app->request->post());
             if ($model->validate()) {
                 $model->postStudyCenter();
+                \common\models\StudentStudyCenter::checkStudyCenterData();
                 return $this->redirect(['document-upload']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -319,7 +320,7 @@ class RegistrationController extends AppController {
                 \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId);
             }
             if ($this->_studentModel->stream_code < 3) {
-                \common\models\StudentStudyCenter::chackStudyCenterData();
+                \common\models\StudentStudyCenter::checkStudyCenterData();
             }
             Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_ADMISSION, $studentFees['totalFees']);
             Yii::$app->session->set($this->studentId . '-' . 'studentFeeId', $studentFees['id']);
