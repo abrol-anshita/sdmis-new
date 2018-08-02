@@ -138,8 +138,15 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                 [
                                     'header' => 'Action',
                                     'class' => 'yii\grid\ActionColumn',
-                                    'template' => '{update} {bookStatus}',
+                                    'template' => '{shortFee}{update} {bookStatus}',
                                     'buttons' => [
+                                        'shortFee' => function ($url, $model, $key) {
+                                            return Html::a('Short Fee', yii\helpers\Url::toRoute(['add-short-fee', 'guid' => $model->guid]), [
+                                                        'title' => Yii::t('yii', 'view Details'),
+                                                        'class' => 'update',
+                                                        'target' => '_blank'
+                                            ]);
+                                        },
                                         'update' => function ($url, $model, $key) use($actionUrl) {
                                             return Html::a('<i class="fa fa-eye"></i>', (isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ), [
                                                         'title' => Yii::t('yii', 'view Details'),

@@ -137,6 +137,38 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         ]);
     }
     
+    public function actionAddShortFee($guid)
+    {
+        $student = \common\models\Student::findByGuid($guid);
+        if(empty($student)){
+            throw new \components\exceptions\AppException('Student not found');
+        }
+        $model = new \frontend\modules\admin\models\ShortFee;
+        $model->student_id = $student['id'];
+        $model->stream_code = $student['stream_code'];
+        
+        $studentFeeModel = \common\models\StudentFee::findByStudentId($student['id'], [
+            'payStatus' => 0,
+            'module' => \common\models\StudentFee::MODULE_SHORT_FEE
+        ]);
+        
+        if(!empty($studentFeeModel)){
+            $model->amount = $studentFeeModel['total_fee'];
+        }
+        
+        if (Yii::$app->request->isPost) {
+            $postParms = Yii::$app->request->post();
+            if ($model->load($postParms) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('Short fee Added successfully.');
+                return $this->redirect(['student/index']);
+            }
+        }
+        return $this->render('short_fee', [
+            'model' => $model,
+            'saved' => 0,
+        ]);
+    }
+    
    
 
 }
