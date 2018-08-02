@@ -9,6 +9,8 @@ class StudentFee extends BaseStudentFee
 {
 
     const MODULE_ADMISSION = 'ADMISSION';
+    const MODULE_REGISTRATION = 'REGISTRATION';
+    const MODULE_SHORT_FEE = 'SHORT_FEE';
     const MODULE_E_SERVICES = 'E_SERVICES';
     
     const STATUS_PAID = 1;
@@ -330,7 +332,7 @@ class StudentFee extends BaseStudentFee
         }
         $model = self::findByStudentId(Yii::$app->student->identity->id, [
                     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
-                    'module' => self::MODULE_ADMISSION,
+                    'module' => self::MODULE_REGISTRATION,
         ]);
         if (!empty($model) && $model->status == self::STATUS_PAID) {
             throw new \components\exceptions\AppException('You have already paid fees !!');
@@ -339,7 +341,7 @@ class StudentFee extends BaseStudentFee
             $model = new StudentFee();
             $model->student_id = Yii::$app->student->identity->id;
             $model->stream_code = Yii::$app->student->identity->stream_code;
-            $model->module = self::MODULE_ADMISSION;
+            $model->module = self::MODULE_REGISTRATION;
             $model->created_by = Yii::$app->student->identity->id;
         }
         $model->total_fee = $feesData['totalFees'];
@@ -373,7 +375,7 @@ class StudentFee extends BaseStudentFee
     {
         $list = [];
         $data = self::findByStudentId(Yii::$app->student->identity->id, [
-                    'module' => self::MODULE_ADMISSION,
+                    'module' => self::MODULE_REGISTRATION,
         ]);
         if (empty($data)) {
             return $list;

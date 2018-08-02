@@ -307,7 +307,7 @@ class RegistrationController extends AppController {
             $fees = \common\models\StudentFee::calculateStudentFees();
         }
         $studentFees = \common\models\StudentFee::getStudentFees();
-        Yii::$app->session->remove($this->studentId . '-' . \common\models\StudentFee::MODULE_ADMISSION);
+        Yii::$app->session->remove($this->studentId . '-' . \common\models\StudentFee::MODULE_REGISTRATION);
         Yii::$app->session->remove($this->studentId . '-' . 'studentFeeId');
         Yii::$app->session->remove('paymentMethod');
 
@@ -322,7 +322,7 @@ class RegistrationController extends AppController {
             if ($this->_studentModel->stream_code < 3) {
                 \common\models\StudentStudyCenter::checkStudyCenterData();
             }
-            Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_ADMISSION, $studentFees['totalFees']);
+            Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_REGISTRATION, $studentFees['totalFees']);
             Yii::$app->session->set($this->studentId . '-' . 'studentFeeId', $studentFees['id']);
             Yii::$app->session->set('paymentMethod', $postParams['paymentMethod']);
             if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
