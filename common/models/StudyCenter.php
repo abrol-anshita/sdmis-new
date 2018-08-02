@@ -77,6 +77,15 @@ class StudyCenter extends BaseStudyCenter {
             $modelAQ->andWhere(self::tableName() . '.state_code =:stateCode', [':stateCode' => $params['stateCode']]);
         }
         
+        if (isset($params['isActive'])) {
+            $modelAQ->andWhere(self::tableName() . '.is_active =:isActive', [':isActive' => $params['isActive']]);
+        }
+        
+        if (isset($params['isJail'])) {
+            $modelAQ->andWhere(self::tableName() . '.jail =:isJail', [':isJail' => $params['isJail']]);
+        }
+        
+//        var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -143,6 +152,7 @@ class StudyCenter extends BaseStudyCenter {
             'selectCols' => 'study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed, study_center_seat.preference1',
             'joinWithStudyCenterSeat' => 'leftJoin',
             'isActive' => 1,
+            'isJail' => 'N',
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             'districtCode' => $districtCode,
             'streamCode' => Yii::$app->student->identity->stream_code,
@@ -150,6 +160,8 @@ class StudyCenter extends BaseStudyCenter {
             'academicYearCode' => Yii::$app->student->identity->academic_year_code,
             'orderBy' => ['study_center.name' => SORT_ASC],
         ];
+        
+        
         $data = self::findByParams($params);
 
         foreach ($data as $key => $value) {

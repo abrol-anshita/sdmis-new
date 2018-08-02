@@ -130,36 +130,37 @@ class StudyCenterWorker
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                     ]);
                     if ($studyCenterModel === NULL) {
+                        continue;
                         $studyCenterModel = new \common\models\StudyCenter;
                         $studyCenterModel->isNewRecord = TRUE;
                         $studyCenterModel->code = $studyCenterCode;
                     }
                     
 //                    $studyCenterModel->id = $id;
-                    $studyCenterModel->regional_center_code = $regionalCenter;
-                    $studyCenterModel->country_code = 91;
-                    $studyCenterModel->state_code = $state;
-                    $studyCenterModel->district_code = $district;
-                    $studyCenterModel->name = $studyCenterName;
-                    $studyCenterModel->is_science = $isScience;
-                    $studyCenterModel->jail = $jail;
-                    $studyCenterModel->type = $type;
-                    $studyCenterModel->school = $school;
-                    $studyCenterModel->address1 = $address1;
-                    $studyCenterModel->address2 = $address2;
-                    $studyCenterModel->address3 = $address3;
-                    $studyCenterModel->pincode = $pincode;
-                    $studyCenterModel->phone_no = $phone;
-                    $studyCenterModel->std_code = $stdcode;
-                    $studyCenterModel->email = $email;
-                    $studyCenterModel->gender_for = $gender;
-                    $studyCenterModel->town_name = $townname;
-//                    if($studyCenterModel->validate()){
-//                        print"<pre>";print_r($studyCenterModel);die;
-//                    }else{
-//                        print_r($studyCenterModel->getErrors());die;
-//                    }
-//                    if ($studyCenterModel->save()) {
+//                    $studyCenterModel->regional_center_code = $regionalCenter;
+//                    $studyCenterModel->country_code = 91;
+//                    $studyCenterModel->state_code = $state;
+//                    $studyCenterModel->district_code = $district;
+//                    $studyCenterModel->name = $studyCenterName;
+//                    $studyCenterModel->is_science = $isScience;
+//                    $studyCenterModel->jail = $jail;
+//                    $studyCenterModel->type = $type;
+//                    $studyCenterModel->school = $school;
+//                    $studyCenterModel->address1 = $address1;
+//                    $studyCenterModel->address2 = $address2;
+//                    $studyCenterModel->address3 = $address3;
+//                    $studyCenterModel->pincode = $pincode;
+//                    $studyCenterModel->phone_no = $phone;
+//                    $studyCenterModel->std_code = $stdcode;
+//                    $studyCenterModel->email = $email;
+//                    $studyCenterModel->gender_for = $gender;
+//                    $studyCenterModel->town_name = $townname;
+                    if($studyCenterModel->validate()){
+                        print"<pre>";print_r($studyCenterModel);die;
+                    }else{
+                        print_r($studyCenterModel->getErrors());die;
+                    }
+                    if ($studyCenterModel->save()) {
 //                    
                         // save into study center course table
 //                        $studyCenterCourseModel = new \common\models\StudyCenterCourse;
@@ -177,7 +178,7 @@ class StudyCenterWorker
 //                        if (!$studyCenterMediumModel->saveStudyCenterMedium($studyCenterModel->id, $studyMediumCode)) {
 //                            $transaction->rollBack();
 //                        }
-//                    }
+                    }
 
 //                    $transaction->commit();
                     $successRecords++;
