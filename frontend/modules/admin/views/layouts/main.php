@@ -30,7 +30,7 @@ use yii\helpers\Html;
         <meta name="msapplication-TileImage" content="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/ms-icon-144x144.png">
         <meta name="theme-color" content="#ffffff">
         <?php if (isset(\Yii::$app->params['applicationEnv']) && \Yii::$app->params['applicationEnv'] === 'PROD'): ?>
-            <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/deploy/app.min.css?rel=1525227481523" />
+            <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/deploy/app.min.css?rel=<?= Yii::$app->params['cacheBustingTimestamp']?>" />
         <?php else: ?>
             <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/css/vendor.css" />
             <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/css/default.css" media="screen" />

@@ -68,6 +68,7 @@ class StudyCenter extends BaseStudyCenter {
         if (isset($params['joinWithStudyCenterMedium']) && in_array($params['joinWithStudyCenterMedium'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
             $modelAQ->{$params['joinWithStudyCenterMedium']}('study_center_medium', 'study_center.id = study_center_medium.study_center_id');
         }
+
         
         if (isset($params['medium'])) {
             $modelAQ->andWhere('study_center_medium' . '.study_medium_code =:medium', [':medium' => $params['medium']]);
@@ -133,57 +134,60 @@ class StudyCenter extends BaseStudyCenter {
     public static function findByCode($code, $params = []) {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
     }
-    public static function buildStudyCenterData($params = []) 
+    public static function buildStudyCenterData($params = [])
     {
         $params['forceCache'] = true;
-        $data =  self::findByParams($params);
-        if(empty($data)){
+        $data = self::findByParams($params);
+        if (empty($data)) {
             return [];
         }
 
-        foreach($data as $key => $value){
-            $seats = \common\models\StudyCenterSeat::find()->where('study_center_id=:studyCnterId', [':studyCnterId' => $value['id']])->asArray()->one();
-            $mediums = \common\models\StudyCenterMedium::find()->where('study_center_id=:studyCnterId', [':studyCnterId' => $value['id']])->asArray()->all();
-            $courses = \common\models\StudyCenterCourse::find()->where('study_center_id=:studyCnterId', [':studyCnterId' => $value['id']])->asArray()->all();
+        foreach ($data as $key => $value) {
+        
+            $seats = \common\models\StudyCenterSeat::findByStudyCenterId($value['id'], [
+                        'forceCache' => TRUE
+                        
+            ]);
+            $mediums = \common\models\StudyCenterMedium::findByStudyCenterId($value['id'], [
+                        'forceCache' => TRUE,
+                        'resultCount' => caching\ModelCache::RETURN_ALL
+            ]);
+
+            $courses = \common\models\StudyCenterCourse::findByStudyCenterId($value['id'], [
+                        'forceCache' => TRUE,
+                        'resultCount' => caching\ModelCache::RETURN_ALL
+            ]);
 
             $data[$key]['seat']['total'] = 0;
             $data[$key]['seat']['consumed'] = 0;
             $data[$key]['medium'] = '';
             $data[$key]['course'] = '';
-            if(!empty($seats)){
+            if (!empty($seats)) {
                 $data[$key]['seat']['total'] = $seats['seats_available'];
                 $data[$key]['seat']['consumed'] = $seats['seats_consumed'];
             }
 
-            if(!empty($mediums)){
+            if (!empty($mediums)) {
                 foreach ($mediums as $medium) {
-                    $data[$key]['medium'] .= \common\models\Medium::getName($medium['study_medium_code']). ', ';
+                    $data[$key]['medium'] .= \common\models\Medium::getName($medium['study_medium_code']) . ', ';
                 }
             }
 
-            if(!empty($courses)){
+            if (!empty($courses)) {
                 foreach ($courses as $course) {
-                    $data[$key]['course'] .= \common\models\Course::getNameByCode($course['course_code']). ', ';
+                    $data[$key]['course'] .= \common\models\Course::getNameByCode($course['course_code']) . ', ';
                 }
             }
         }
         return $data;
-        
     }
 
-    public static function findByDistrictCode($districtCode, $params = []) 
+    public static function findByRegionalCenterCode($districtCode, $params = [])
     {
-        $params = [
+        $queryParams = [
             'selectCols' => 'study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed, study_center_seat.preference1',
             'joinWithStudyCenterSeat' => 'leftJoin',
-            'joinWithStudyCenterCourse' => 'innerJoin',
-            'joinWithStudyCenterMedium' => 'innerJoin',
             'isActive' => 1,
-            'isJail' => 'N',
-            'isArmy' => 0,
-            'isDisabled' => 0,
-            'course' => Yii::$app->student->identity->course_code,
-            'medium' => Yii::$app->student->identity->medium_code,
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             'districtCode' => $districtCode,
             'streamCode' => Yii::$app->student->identity->stream_code,
@@ -191,37 +195,23 @@ class StudyCenter extends BaseStudyCenter {
             'academicYearCode' => Yii::$app->student->identity->academic_year_code,
             'orderBy' => ['study_center.name' => SORT_ASC],
         ];
-        
-        if(Yii::$app->student->identity->disability_id !== 33){
-            $params['isDisabled'] = 1;
-        }
-        
-        if(Yii::$app->student->identity->gender == 'male'){
-            $params['genderFor'] = 'GIRL';
-        }
-        if(Yii::$app->student->identity->gender == 'female' || Yii::$app->student->identity->gender == 'transgender'){
-            $params['genderFor'] = 'BOY';
-        }
-        
-        if(\common\models\StudentSubject::checkScienceSubject(Yii::$app->student->identity->id)){
-            $params['isScience'] = 'Y';
-        }
-        
-        $data = self::findByParams($params);
+
+        $data = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
 
         foreach ($data as $key => $value) {
             $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId(Yii::$app->student->identity->id, [
                         'studyCenterId' => $value['id'],
             ]);
-            if(!empty($studentStudyCenter)){
+            if (!empty($studentStudyCenter)) {
                 $data[$key]['perference'] = $studentStudyCenter['perference'];
-            }else{
+            }
+            else {
                 $data[$key]['perference'] = NULL;
             }
         }
         return $data;
     }
-    
+
     public static function getName($id)
     {
         $data = self::findById($id);

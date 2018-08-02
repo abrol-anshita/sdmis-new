@@ -4,24 +4,11 @@ namespace common\models;
 
 use Yii;
 use common\models\base\CourseMedium as BaseCourseMedium;
-use common\components\caching\base\Cache as BaseCache;
 
 /**
- * This is the model class for table "course_medium".
+ * Description of CourseMedium
  *
- * @property int $course_code
- * @property int $medium_code
- * @property int $is_active
- * @property int $is_deleted
- * @property int $created_on
- * @property int $created_by
- * @property int $modified_on
- * @property int $modified_by
- *
- * @property Course $courseCode
- * @property User $createdBy
- * @property Medium $mediumCode
- * @property User $modifiedBy
+ * @author Pawan Kumar
  */
 class CourseMedium extends BaseCourseMedium
 {
@@ -39,6 +26,12 @@ class CourseMedium extends BaseCourseMedium
                 ],
             ]
         ];
+    }
+    
+    public function afterSave($insert, $changedAttributes)
+    {
+        Yii::$app->cache->removeModelCache(self::className());
+        return parent::afterSave($insert, $changedAttributes);
     }
     
     private static function findByParams($params = [])

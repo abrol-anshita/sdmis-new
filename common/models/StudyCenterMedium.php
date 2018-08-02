@@ -12,6 +12,39 @@ use common\models\base\StudyCenterMedium as BaseStudyCenterMedium;
  */
 class StudyCenterMedium extends BaseStudyCenterMedium
 {
+    
+    public function afterSave($insert, $changedAttributes)
+    {
+        Yii::$app->cache->removeModelCache(self::className());
+        return parent::afterSave($insert, $changedAttributes);
+    }
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName . '.*');
+        }
+
+        if (isset($params['studyCenterId'])) {
+            $modelAQ->andWhere($tableName . '.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
+        }
+
+        if (isset($params['studyMediumCode'])) {
+            $modelAQ->andWhere($tableName . '.study_medium_code =:studyMediumCode', [':studyMediumCode' => $params['studyMediumCode']]);
+        }
+
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+    
+    public static function findByStudyCenterId($studyCenterId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCenterId' => $studyCenterId], $params));
+    }
 
     public function saveStudyCenterMedium($studyCenterId, $studyMediumArr)
     {

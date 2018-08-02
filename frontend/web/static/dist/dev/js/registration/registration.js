@@ -30,10 +30,10 @@ RegistrationController.CreateUpdate = (function ($) {
             }
         });
         var courseCode = $(".date_of_birth").data('course');
-        var initialDate;
-        if (courseCode && courseCode == 1) {
+        var initialDate = '';
+        if (courseCode && courseCode == "1") {
             initialDate = '07-31-2004';
-        } else if (courseCode && courseCode == 2) {
+        } else if (courseCode && courseCode == "2") {
             initialDate = '07-31-2003';
         } else {
             initialDate = '07-31-2003';
@@ -232,7 +232,7 @@ RegistrationController.CreateUpdate = (function ($) {
                             }
                         });  
                         if(!exist){
-                            alert('Please enter valid Pincode!!')
+                            alert('Please enter valid Pincode!!');
                             elem.val('');
                         }   
                    }
@@ -263,7 +263,7 @@ RegistrationController.CreateUpdate = (function ($) {
                             }
                         });  
                         if(!exist){
-                            alert('Please enter valid Pincode!!')
+                            alert('Please enter valid Pincode!!');
                             elem.val('');
                         }   
                    }
@@ -572,25 +572,25 @@ RegistrationController.CreateUpdate = (function ($) {
     }
     function checkForm() {
         $('#addressBlock').on('click', function (e) {
-            if ($('#registrationform-email_verified').val() != 1 || $('#registrationform-mobile_verified').val() != 1) {
+            if ($('#registrationform-email_verified').val() !== 1 || $('#registrationform-mobile_verified').val() !== 1) {
                 e.preventDefault();
                 e.stopPropagation();
             }
         });
         $('#otherBlock').on('click', function (e) {
-            if ($('#registrationform-email_verified').val() != 1 || $('#registrationform-mobile_verified').val() != 1) {
+            if ($('#registrationform-email_verified').val() !== 1 || $('#registrationform-mobile_verified').val() !== 1) {
                 e.preventDefault();
                 e.stopPropagation();
             }
         });
         $('#basicSubmitButton').on('click', function (e) {
-            if ($('#registrationform-email_verified').val() != 1 || $('#registrationform-mobile_verified').val() != 1) {
+            if ($('#registrationform-email_verified').val() !== 1 || $('#registrationform-mobile_verified').val() !== 1) {
                 e.preventDefault();
                 e.stopPropagation();
             }
         });
         $('#xBlock').on('click', function (e) {
-            if ($('#registrationform-email_verified').val() != 1 || $('#registrationform-mobile_verified').val() != 1) {
+            if ($('#registrationform-email_verified').val() !== 1 || $('#registrationform-mobile_verified').val() !== 1) {
                 e.preventDefault();
                 e.stopPropagation();
             }
@@ -633,7 +633,7 @@ RegistrationController.CreateUpdate = (function ($) {
                         for (let i = 1; i <= 7; i++) {
                             if (eligibleForToc) {
 //                                if ($('#registrationform-previous_toc' + i).closest('div.form-group').hasClass('disabled')) {
-                                $('#registrationform-previous_toc' + i).closest('div.form-group').removeClass('disabled')
+                                $('#registrationform-previous_toc' + i).closest('div.form-group').removeClass('disabled');
 //                                }
 //                                if (i > board.toc_subjects_limit) {
 //                                    $('#registrationform-previous_toc' + i).closest('div.form-group').addClass('disabled');
@@ -931,7 +931,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 if(subjectCode === 'undefined' || subjectCode === ''){
                     return;
                 }
-                if($('#registrationform-previous_toc' + id.match(/\d+/)).val() != 1){
+                if($('#registrationform-previous_toc' + id.match(/\d+/)).val() !== 1){
                     return;
                 }
                 
@@ -1038,7 +1038,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var examCenter = $('#registrationform-exam_center').val();
             var params = {
                 examCenterId: examCenter
-            }
+            };
             Object.assign(params, options);
             $.ajax({
                 url: 'get-exam-center-calendar',

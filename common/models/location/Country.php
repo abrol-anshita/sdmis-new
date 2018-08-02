@@ -35,8 +35,9 @@ class Country extends BaseCountry
         ];
     }
     
-    public function afterSave($insert, $changedAttributes) 
+    public function afterSave($insert, $changedAttributes)
     {
+        Yii::$app->cache->removeModelCache(self::className());
         return parent::afterSave($insert, $changedAttributes);
     }
 
@@ -97,33 +98,4 @@ class Country extends BaseCountry
         $list = \yii\helpers\ArrayHelper::map($countryModel, 'code', 'name');
         return $list;
     }
-
-//    public static function getCountryDropdown($params = [])
-//    {
-//        $cache = new BaseCache();
-//        $cache->key = self::className();
-//        if (!$cache->exists()) {
-//            $queryParams = [
-//                'selectCols' => [
-//                    'country.code', 'country.name'
-//                ],
-//                'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
-//                'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
-//                'resultCount' => 'all',
-//                'orderBy' => ['country.name' => SORT_ASC]
-//            ];
-//            $countryModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
-//            $list = [];
-//            if ($countryModel !== NULL) {
-//                foreach ($countryModel as $country) {
-//                    $list[$country['code']] = $country['name'];
-//                }
-//            }
-//            $cache->set(base64_encode(serialize($list)));
-//        }else {
-//            $list = unserialize(base64_decode($cache->get()));
-//        }
-//        return $list;
-//    }
-
 }

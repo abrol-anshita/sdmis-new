@@ -117,20 +117,18 @@ class ModelCache extends BaseCache
 
     public function getOrSet($modelAQ, $returnAllOrOne = 'all')
     {
-//        if ($this->enableCaching) {
-//            if (!$this->exists()) {
-//                $data = $modelAQ->{$returnAllOrOne}();
-//                $this->set(base64_encode(serialize($data)));
-//            }
-//            else {
-//                $data = unserialize(base64_decode($this->get()));
-//            }
-//        }
-//        else {
-//            $data = $modelAQ->{$returnAllOrOne}();
-//        }
-
-        $data = $modelAQ->{$returnAllOrOne}();
+        if ($this->enableCaching) {
+            if (!$this->exists()) {
+                $data = $modelAQ->{$returnAllOrOne}();
+                $this->set(base64_encode(serialize($data)));
+            }
+            else {
+                $data = unserialize(base64_decode($this->get()));
+            }
+        }
+        else {
+            $data = $modelAQ->{$returnAllOrOne}();
+        }
         return $data;
     }
 

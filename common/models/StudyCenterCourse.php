@@ -19,6 +19,40 @@ class StudyCenterCourse extends BaseStudyCenterCourse
             'course_code', 'study_center_id'
         ];
     }
+    
+    public function afterSave($insert, $changedAttributes)
+    {
+        Yii::$app->cache->removeModelCache(self::className());
+        return parent::afterSave($insert, $changedAttributes);
+    }
+
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName . '.*');
+        }
+
+        if (isset($params['studyCenterId'])) {
+            $modelAQ->andWhere($tableName . '.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
+        }
+
+        if (isset($params['courseCode'])) {
+            $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
+        }
+
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+
+    public static function findByStudyCenterId($studyCenterId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCenterId' => $studyCenterId], $params));
+    }
 
     public function saveStudyCenterCode($studyCenterId, $courseArr)
     {

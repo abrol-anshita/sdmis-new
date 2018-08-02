@@ -12,6 +12,12 @@ use common\models\base\StudyCenterSeat as BaseStudyCenterSeat;
  */
 class StudyCenterSeat extends BaseStudyCenterSeat
 {
+    public function afterSave($insert, $changedAttributes)
+    {
+        Yii::$app->cache->removeModelCache(self::className());
+        return parent::afterSave($insert, $changedAttributes);
+    }
+
     private static function findByParams($params = []) 
     {
         $modelAQ = self::find();

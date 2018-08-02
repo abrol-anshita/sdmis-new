@@ -15,6 +15,9 @@ return [
     'upload.deletelocalfile.afterUploadToS3' => true,
     'upload.uploadToS3' => FALSE,
     
+    'applicationEnv' => 'PROD',
+    'cacheBustingTimestamp' => '1532147806469',
+    
     'paginationLimit' => 50,
     
     'amazons3.key' => 'AKIAIXM4YCPKQI23TCWA',//'AKIAJZL7HJBJ7AD24HYDDQ',

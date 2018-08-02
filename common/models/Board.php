@@ -4,7 +4,6 @@ namespace common\models;
 
 use Yii;
 use common\models\base\Board as BaseBoard;
-use common\components\caching\base\Cache as BaseCache;
 
 /**
  * Description of Board
@@ -31,8 +30,9 @@ class Board extends BaseBoard
         ];
     }
     
-    public function afterSave($insert, $changedAttributes) 
+    public function afterSave($insert, $changedAttributes)
     {
+        Yii::$app->cache->removeModelCache(self::className());
         return parent::afterSave($insert, $changedAttributes);
     }
     
