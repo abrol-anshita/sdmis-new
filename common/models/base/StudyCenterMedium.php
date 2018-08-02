@@ -31,7 +31,7 @@ class StudyCenterMedium extends \yii\db\ActiveRecord
         return [
             [['study_center_id', 'study_medium_code'], 'integer'],
             [['study_medium_code'], 'exist', 'skipOnError' => true, 'targetClass' => Medium::className(), 'targetAttribute' => ['study_medium_code' => 'code']],
-            [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'code']],
+            [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
         ];
     }
 

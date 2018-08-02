@@ -104,4 +104,14 @@ class Medium extends BaseMedium
         }
         return 'Invalid Value';
     }
+    
+    public static function getMediumCodeByName($mediumName)
+    {
+        $data = self::find()->where('name LIKE :query')
+                ->addParams([':query'=> '%'.$mediumName.'%'])->one();
+        if(!empty($data)){
+            return $data['code'];
+        }
+        return '';
+    }
 }
