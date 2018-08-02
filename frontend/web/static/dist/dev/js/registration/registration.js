@@ -448,12 +448,14 @@ RegistrationController.CreateUpdate = (function ($) {
                 $('#registrationform-mobile_no ').val('');
                 return false;
             }
+            $('#globalLoader').removeClass('hide');
             $.ajax({
                 url: 'send-otp',
                 method: 'post',
                 data: {name: name, email: email, mobile: mobile},
                 success: function (data) {
                     if (data.status == 1) {
+                        $('#globalLoader').addClass('hide');
                         $('#ShowModal').html(data.modal);
                         $('#ShowModal').data('email', data.emailOtpId);
                         $('#ShowModal').data('mobile', data.mobileOtpId);

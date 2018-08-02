@@ -131,8 +131,28 @@ class StudentStudyCenter extends BaseStudentStudyCenter
         $studyCenterIds = \yii\helpers\ArrayHelper::getColumn($studyCenter, 'id');
         foreach ($studentData as $key => $value) {
             if(!in_array($value['study_center_id'], $studyCenterIds)){
+                self::clearData(Yii::$app->student->identity->id);
                 throw new \components\exceptions\AppException('There are some discrepencies in study center section. Please fill the study center section properly !!');
             }
+        }
+    }
+    
+    public static function clearData($studentId = NULL)
+    {
+        if($studentId === NULL){
+            return;
+        }
+        
+        $studentData = self::findByStudentId($studentId, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($studentData)){
+            return;
+        }
+        foreach ($studentData as $key => $value) {
+            $value->delete();
         }
     }
 }

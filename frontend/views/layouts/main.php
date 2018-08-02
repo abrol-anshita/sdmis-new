@@ -39,6 +39,15 @@ use yii\helpers\Html;
         <?= $this->render('partials/_header.php') ?>
         <div class="clearfix"></div>
         <div class="page-bodySection">
+            <div id="globalLoader" class="hide">
+                <div class="loading__spinner"> 
+                    <div class="loader"> 
+                        <span><img width="24" height="24" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/loading.svg"></span> 
+                        <span class="text">Please wait ...</span> 
+                    </div> 
+                </div>
+                <div class="loading__spinner-overlay"></div>
+            </div>
             <?= $content ?>
         </div>
         <div id="uploadImageModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel"></div>
