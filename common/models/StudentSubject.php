@@ -105,4 +105,26 @@ class StudentSubject extends BaseStudentSubject
        
         return $list;
     }
+    
+    public static function checkScienceSubject($studentId = NULL)
+    {
+        if($studentId === NULL){
+            return false;
+        }
+        
+        $subjects =  self::find()
+                ->select('student_subject.*, subject.name')
+                ->leftJoin('subject', 'subject.code = student_subject.subject_code')
+                ->where('student_subject.student_id=:studentId', [':studentId' => $studentId])
+                ->andWhere('subject.is_science=:isScience', [':isScience' => 1])
+                ->orderBy(['subject.name' => SORT_ASC])
+                ->asArray()
+                ->all();
+        
+        if(empty($subjects)){
+            return false;
+        }
+        
+        return true;
+    }
 }

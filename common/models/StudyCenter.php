@@ -56,6 +56,23 @@ class StudyCenter extends BaseStudyCenter {
         if (isset($params['joinWithStudyCenterSeat']) && in_array($params['joinWithStudyCenterSeat'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
             $modelAQ->{$params['joinWithStudyCenterSeat']}('study_center_seat', 'study_center.id = study_center_seat.study_center_id');
         }
+        
+        if (isset($params['joinWithStudyCenterCourse']) && in_array($params['joinWithStudyCenterCourse'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithStudyCenterCourse']}('study_center_course', 'study_center.id = study_center_course.study_center_id');
+        }
+        
+        if (isset($params['course'])) {
+            $modelAQ->andWhere('study_center_course' . '.course_code =:course', [':course' => $params['course']]);
+        }
+        
+        if (isset($params['joinWithStudyCenterMedium']) && in_array($params['joinWithStudyCenterMedium'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithStudyCenterMedium']}('study_center_medium', 'study_center.id = study_center_medium.study_center_id');
+        }
+        
+        if (isset($params['medium'])) {
+            $modelAQ->andWhere('study_center_medium' . '.study_medium_code =:medium', [':medium' => $params['medium']]);
+        }
+        
         if (isset($params['districtCode'])) {
             $modelAQ->andWhere(self::tableName() . '.district_code =:districtCode', [':districtCode' => $params['districtCode']]);
         }
@@ -83,6 +100,22 @@ class StudyCenter extends BaseStudyCenter {
         
         if (isset($params['isJail'])) {
             $modelAQ->andWhere(self::tableName() . '.jail =:isJail', [':isJail' => $params['isJail']]);
+        }
+        
+        if (isset($params['isArmy'])) {
+            $modelAQ->andWhere(self::tableName() . '.is_army =:isArmy', [':isArmy' => $params['isArmy']]);
+        }
+        
+        if (isset($params['isDisabled'])) {
+            $modelAQ->andWhere(self::tableName() . '.is_disabled =:isDisabled', [':isDisabled' => $params['isDisabled']]);
+        }
+        
+        if (isset($params['isScience'])) {
+            $modelAQ->andWhere(self::tableName() . '.is_science =:isScience', [':isScience' => $params['isScience']]);
+        }
+        
+        if (isset($params['genderFor'])) {
+            $modelAQ->andWhere(self::tableName() . '.gender_for !=:genderFor', [':genderFor' => $params['genderFor']]);
         }
         
 //        var_dump($modelAQ->createCommand()->getRawSql());die;
@@ -151,8 +184,14 @@ class StudyCenter extends BaseStudyCenter {
         $params = [
             'selectCols' => 'study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed, study_center_seat.preference1',
             'joinWithStudyCenterSeat' => 'leftJoin',
+            'joinWithStudyCenterCourse' => 'innerJoin',
+            'joinWithStudyCenterMedium' => 'innerJoin',
             'isActive' => 1,
             'isJail' => 'N',
+            'isArmy' => 0,
+            'isDisabled' => 0,
+            'course' => Yii::$app->student->identity->course_code,
+            'medium' => Yii::$app->student->identity->medium_code,
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             'districtCode' => $districtCode,
             'streamCode' => Yii::$app->student->identity->stream_code,
@@ -161,6 +200,20 @@ class StudyCenter extends BaseStudyCenter {
             'orderBy' => ['study_center.name' => SORT_ASC],
         ];
         
+        if(Yii::$app->student->identity->disability_id !== 33){
+            $params['isDisabled'] = 1;
+        }
+        
+        if(Yii::$app->student->identity->gender == 'male'){
+            $params['genderFor'] = 'GIRL';
+        }
+        if(Yii::$app->student->identity->gender == 'female' || Yii::$app->student->identity->gender == 'transgender'){
+            $params['genderFor'] = 'BOY';
+        }
+        
+        if(\common\models\StudentSubject::checkScienceSubject(Yii::$app->student->identity->id)){
+            $params['isScience'] = 'Y';
+        }
         
         $data = self::findByParams($params);
 

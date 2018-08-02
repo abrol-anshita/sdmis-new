@@ -46,6 +46,8 @@ class StudyCenterWorker
                     $regionalCenter = (strlen($studyCenterData[26]) < 2) ? '10' . $studyCenterData[26] : '1' . $studyCenterData[26]; //$studyCenterData[2];
                     $studyCenterName = empty($studyCenterData[15]) ? 'Name '.$row : $studyCenterData[15];
                     $isScience = $studyCenterData[17] == 1 ? 'Y' : 'N';
+                    $isArmy = $studyCenterData[33];
+                    $isDisabled = $studyCenterData[34];
                     $jail = $studyCenterData[35] == 1 ? 'Y' : 'N';
                     $type = $studyCenterData[7];
                     $studyCenterCode = $studyCenterData[8];
@@ -113,14 +115,14 @@ class StudyCenterWorker
 //                        }
 //                    }
                     // check if course center code exist or not in courses model
-                    $courseCode = explode(',', $courseCode);
-                    foreach ($courseCode as $course) {
-                        if (!in_array($course, $courseList)) {
-                            $errors[] = "Couse code : {$course} doesn\'t exist.";
-                            $failedRecords++;
-                            continue;
-                        }
-                    }
+//                    $courseCode = explode(',', $courseCode);
+//                    foreach ($courseCode as $course) {
+//                        if (!in_array($course, $courseList)) {
+//                            $errors[] = "Couse code : {$course} doesn\'t exist.";
+//                            $failedRecords++;
+//                            continue;
+//                        }
+//                    }
 
                     // find if study center code exist
                     $params = [
@@ -135,7 +137,8 @@ class StudyCenterWorker
                         $studyCenterModel->isNewRecord = TRUE;
                         $studyCenterModel->code = $studyCenterCode;
                     }
-                    
+                    $studyCenterModel->is_army = $isArmy;
+                    $studyCenterModel->is_disabled = $isDisabled;
 //                    $studyCenterModel->id = $id;
 //                    $studyCenterModel->regional_center_code = $regionalCenter;
 //                    $studyCenterModel->country_code = 91;
@@ -155,12 +158,12 @@ class StudyCenterWorker
 //                    $studyCenterModel->email = $email;
 //                    $studyCenterModel->gender_for = $gender;
 //                    $studyCenterModel->town_name = $townname;
-                    if($studyCenterModel->validate()){
-                        print"<pre>";print_r($studyCenterModel);die;
-                    }else{
-                        print_r($studyCenterModel->getErrors());die;
-                    }
-                    if ($studyCenterModel->save()) {
+//                    if($studyCenterModel->validate()){
+//                        print"<pre>";var_dump($isArmy,$isDisabled, $studyCenterModel);die;
+//                    }else{
+//                        print"<pre>";var_dump($studyCenterModel->getErrors());die;
+//                    }
+//                    if ($studyCenterModel->save()) {
 //                    
                         // save into study center course table
 //                        $studyCenterCourseModel = new \common\models\StudyCenterCourse;
@@ -178,7 +181,7 @@ class StudyCenterWorker
 //                        if (!$studyCenterMediumModel->saveStudyCenterMedium($studyCenterModel->id, $studyMediumCode)) {
 //                            $transaction->rollBack();
 //                        }
-                    }
+//                    }
 
 //                    $transaction->commit();
                     $successRecords++;
