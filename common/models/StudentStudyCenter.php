@@ -116,4 +116,23 @@ class StudentStudyCenter extends BaseStudentStudyCenter
             }
         }
     }
+    
+    public static function chackStudyCenterData()
+    {
+        if(empty(Yii::$app->student->identity->study_center_district)){
+            return true;
+        }
+        
+        $studentData = self::findByStudentId(Yii::$app->student->identity->id, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'orderBy' => ['student_study_center.perference' => SORT_ASC]
+        ]);
+        $studyCenter = \common\models\StudyCenter::findByDistrictCode(Yii::$app->student->identity->study_center_district);
+        $studyCenterIds = \yii\helpers\ArrayHelper::getColumn($studyCenter, 'id');
+        foreach ($studentData as $key => $value) {
+            if(!in_array($value['study_center_id'], $studyCenterIds)){
+                throw new \components\exceptions\AppException('There are some discrepencies in study center section. Please fill the study center section properly !!');
+            }
+        }
+    }
 }

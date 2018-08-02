@@ -318,6 +318,9 @@ class RegistrationController extends AppController {
             if($this->_studentModel->stream_code < 3){
                 \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId);
             }
+            if ($this->_studentModel->stream_code < 3) {
+                \common\models\StudentStudyCenter::chackStudyCenterData();
+            }
             Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_ADMISSION, $studentFees['totalFees']);
             Yii::$app->session->set($this->studentId . '-' . 'studentFeeId', $studentFees['id']);
             Yii::$app->session->set('paymentMethod', $postParams['paymentMethod']);
@@ -738,7 +741,7 @@ class RegistrationController extends AppController {
             if (empty($postData) && empty($postData['district'])) {
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
             }
-            $studyCenters = \common\models\StudyCenter::findByRegionalCenterCode($postData['district']);
+            $studyCenters = \common\models\StudyCenter::findByDistrictCode($postData['district']);
             if (!empty($studyCenters)) {
                 return [
                     'status' => 1,
@@ -785,11 +788,18 @@ class RegistrationController extends AppController {
                 $studentStudyCenter->perference = $postData['pref'];
                 $newPreference = 1;
             }
-            if ($studyCenterSeat->seats_consumed < $studyCenterSeat->seats_available && $studentStudyCenter->save()) {
-                if ($newPreference) {
-                    $studyCenterSeat->seats_consumed += 1;
-//                    $studyCenterSeat->save();
+            if($newPreference == 1){
+                $count = \common\models\StudentStudyCenter::findByStudentId($this->studentId, [
+                        'countOnly' => true,
+                ]);
+                if($count == 3){
+                    return [
+                        'status' => 0,
+                        'message' => 'You can apply in maximum of 3 Study Centers!!'
+                    ];
                 }
+            }
+            if ($studentStudyCenter->save()) {
                 return [
                     'status' => 1,
                     'message' => 'Preference saved successfully'
