@@ -83,7 +83,7 @@
         top: 0;
         left: 0;
         &.navbar-collapse {
-            max-height: none !important;
+            height: inherit !important;
             padding: 0;
             box-shadow: none;
         }
@@ -209,7 +209,7 @@
     &-standaloneNav {
         width: 100%;
         overflow: hidden;
-        max-height: calc(100vh - 120px);
+        height: calc(100vh - 120px);
         position: relative;
         @include padding-bottom(100px);
         @media #{$media-ipadPortrait} {
@@ -230,6 +230,7 @@
                     @include padding(13px 16px 12px 40px);
                     font-family:$primaryregular; 
                     overflow: hidden;
+                    z-index: 110;
 
                     i {
                         position: absolute;
@@ -264,9 +265,9 @@
                     }
                 }
                 &:hover, &:focus, &.active {
+                    background: #5e5e6b none repeat scroll 0 0;
                     >  a {
                         color: $white !important;
-                        background: #5e5e6b none repeat scroll 0 0;
                         i {
                             color: $white !important;
                         }
