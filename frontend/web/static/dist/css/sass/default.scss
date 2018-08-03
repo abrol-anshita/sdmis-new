@@ -66,6 +66,9 @@ ul li, ol li {
     min-height: calc(100vh - 230px);
     @include margin(20 0); 
 }
+.tessst {
+    overflow:hidden;
+}
 /* End Basic Coding
    ================================ */
 
@@ -95,7 +98,7 @@ ul li, ol li {
 @import 'blocks/streams';
 @import 'blocks/vocal'; 
 @import 'blocks/load_theme'; 
-@import 'blocks/fees'; 
+@import 'blocks/fees';
 
 /* Pages Includes
    ================================ */
