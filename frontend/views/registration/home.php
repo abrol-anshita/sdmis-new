@@ -313,7 +313,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <div class="otherlinks__wrapper">
                                             <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus.pdf" target="_blank">Academic Course Prospectus 2018-19</a>
                                             <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/grouping-of-subject-at-sr-sec-level.pdf" target="_blank">Grouping of Subject at Sr. Sec. level</a>
-                                            <a href="javascript:;" target="_blank">Fees at a Glance</a> 
+                                            <a href="<?= Url::toRoute(['/home/fees']); ?>" target="_blank">Fees at a Glance</a> 
                                             <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS-Admission.pdf" target="_blank">Procedure for Online Admission</a> 
                                             <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional Centre</a>
                                     </div>
