@@ -33,7 +33,7 @@ class RegistrationController extends AppController {
                         'roles' => ['?'],
                     ],
                     [
-                        'actions' => ['basic-detail', 'optional-detail', 'subject', 'exam-center', 'study-center', 'document-upload', 'review'],
+                        'actions' => ['home', 'basic-detail', 'optional-detail', 'subject', 'exam-center', 'study-center', 'document-upload', 'review'],
                         'allow' => true,
                         'roles' => ['@'],
                     ],

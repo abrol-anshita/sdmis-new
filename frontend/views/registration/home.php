@@ -36,7 +36,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     <?php $form = ActiveForm::begin([ 'id' => 'SelectStreamForm' ]); ?>
                                         <input hidden="true" name="stream"  value="1" type="text" />
                                         <input hidden="true" name="block" value="<?= \common\models\Block::getActiveBlock(1); ?>" type="text" />
-                                        <?= Html::submitButton('Register', ['class' => 'btn-register']) ?>
+                                        <?= Yii::$app->student->isGuest ? Html::submitButton('Register', ['class' => 'btn-register']) : '' ?>
                                     <?php ActiveForm::end(); ?>
                                 </div>
                             </div>
@@ -129,7 +129,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     <?php $form = ActiveForm::begin([ 'id' => 'stream2' ]); ?>
                                         <input hidden="true" name="stream"  value="2" type="text" />
                                         <input hidden="true" name="block" value="<?= \common\models\Block::getActiveBlock(2); ?>" type="text" />
-                                        <?= Html::submitButton('Register', ['class' => 'btn-register']) ?>
+                                        <?= Yii::$app->student->isGuest ? Html::submitButton('Register', ['class' => 'btn-register']): '' ?>
                                     <?php ActiveForm::end(); ?>
                                 </div>
                             </div> 
@@ -210,7 +210,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     <?php $form = ActiveForm::begin([ 'id' => 'ondemand' ]); ?>
                                         <input hidden="true" name="stream"  value="3" type="text" />
                                         <input hidden="true" name="block" value="1" type="text" />
-                                        <?= Html::submitButton('Register', ['class' => 'btn-register']) ?>
+                                        <?= Yii::$app->student->isGuest ? Html::submitButton('Register', ['class' => 'btn-register']) : '' ?>
                                     <?php ActiveForm::end(); ?>
                                 </div>
                             </div>
