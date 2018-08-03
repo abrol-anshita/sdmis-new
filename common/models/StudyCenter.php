@@ -182,7 +182,7 @@ class StudyCenter extends BaseStudyCenter {
         return $data;
     }
 
-    public static function findByRegionalCenterCode($districtCode, $params = [])
+    public static function findByDistrictCode($districtCode, $params = [])
     {
         $queryParams = [
             'selectCols' => 'study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed, study_center_seat.preference1',
