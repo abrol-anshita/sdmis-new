@@ -51,7 +51,7 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <div class="row">
-    <div class="col-md-6 col-xs-12">
+    <div class="col-md-4 col-xs-12">
         <?=
                 $form->field($model, 'is_study_center_district', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -60,8 +60,17 @@ $form = ActiveForm::begin([
                 )->label('Is Study Center District')
         ?>
     </div>
-
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+                $form->field($model, 'is_permanent', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        ['1' => 'YES', '0' => 'NO'], ['class' => 'chzn-select']
+                )->label('Show In Permanent')
+        ?>
+    </div>
+    <div class="col-md-4 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'is_active', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
