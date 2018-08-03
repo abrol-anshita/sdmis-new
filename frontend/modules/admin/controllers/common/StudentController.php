@@ -148,8 +148,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         $model->stream_code = $student['stream_code'];
         
         $studentFeeModel = \common\models\StudentFee::findByStudentId($student['id'], [
-            'payStatus' => 0,
-            'module' => \common\models\StudentFee::MODULE_SHORT_FEE
+            'module' => \common\models\StudentFee::MODULE_SHORT_FEE,
+            'payStatus' => 0
         ]);
         
         if(!empty($studentFeeModel)){
