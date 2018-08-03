@@ -138,7 +138,8 @@ RegistrationController.CreateUpdate = (function ($) {
                 $(this).val('');
             }
         });
-    }
+    };
+    
     function copyAddress() {
         var sameAddr = $('#registrationform-same_as_permanent_address').val();
         sameAddr == 1 ? $("#same_as_permanent_address").prop("checked", true) : $("#same_as_permanent_address").prop("checked", false);
@@ -388,7 +389,8 @@ RegistrationController.CreateUpdate = (function ($) {
             }
         });
         
-    }
+    };
+    
     function getDistrict() {
         var state = $('#registrationform-permanent_state').val();
         var district = $('#registrationform-permanent_district').val();
@@ -570,6 +572,8 @@ RegistrationController.CreateUpdate = (function ($) {
 
         });
     }
+  ////////////////////////////////////////////////////////////////////////////////////////////
+  
     function checkForm() {
         $('#addressBlock').on('click', function (e) {
             if ($('#registrationform-email_verified').val() !== 1 || $('#registrationform-mobile_verified').val() !== 1) {
@@ -616,12 +620,12 @@ RegistrationController.CreateUpdate = (function ($) {
                 method: 'post',
                 data: {board: boardVal},
                 success: function (data) {
-                    if (data.status == 1) {
+                    if (data.status == "1") {
                         board = data.boardDetail;
                         var currentYear = new Date().getFullYear();
                         var passingYear = $('#registrationform-previous_passing_year').val();
                         var diff = currentYear - passingYear;
-                        if (diff == 0) {
+                        if (diff == "0") {
                             eligibleForToc = true;
                         } else if (diff < board.toc_min_year_limit) {
                             eligibleForToc = true;
@@ -630,7 +634,7 @@ RegistrationController.CreateUpdate = (function ($) {
                         } else {
                             eligibleForToc = false;
                         }
-                        for (let i = 1; i <= 7; i++) {
+                        for (var i = 1; i <= 7; i++) {
                             if (eligibleForToc) {
 //                                if ($('#registrationform-previous_toc' + i).closest('div.form-group').hasClass('disabled')) {
                                 $('#registrationform-previous_toc' + i).closest('div.form-group').removeClass('disabled');
@@ -655,7 +659,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 }
             }
             return false;
-        }
+        };
         $('.prev__subject').on('change', function () {
             var subjectCode = $(this).val();
             if (!subjectCode) {
@@ -663,7 +667,7 @@ RegistrationController.CreateUpdate = (function ($) {
             }
             var id = $(this).attr('id');
             $('.prev__subject').each(function () {
-                if (id != $(this).attr('id') && $(this).val() == subjectCode) {
+                if (id !== $(this).attr('id') && $(this).val() == subjectCode) {
                     alert('You have already selected this subject');
                     $('#' + id).val('');
                     $('#' + id).trigger("chosen:updated");
@@ -806,13 +810,13 @@ RegistrationController.CreateUpdate = (function ($) {
         
         $('.prev_toc').on('change', function () {
             var toc = $(this).val();
-            if (toc == 0) {
+            if (toc == "0") {
                 return;
             }
             var id = $(this).attr('id');
             
             var subjectCode = $('#registrationform-previous_subject' + id.match(/\d+/)).val();
-            if(!subjectCode || subjectCode === 'undefined' || subjectCode == ''){
+            if(!subjectCode || subjectCode === 'undefined' || subjectCode ===''){
                 return;
             }
             $('.main__subject').each(function () {
@@ -971,6 +975,9 @@ RegistrationController.CreateUpdate = (function ($) {
             }
         });
     }
+    
+    ////////////////////////////////////CHECK////////////////////////////////////////////
+   
     function getExamCenterData() {
         $('#registrationform-exam_center_country').on('change', function () {
             var country = $(this).val();
@@ -1226,17 +1233,17 @@ RegistrationController.CreateUpdate = (function ($) {
                 method: 'post',
                 data: params,
                 success: function (data) {
-                    if (data.status == 1) {
+                    if (data.status == "1") {
                         $('#studyCenterList').html(data.studyCenterlist);
                     }
-                    if (data.status == 0) {
+                    if (data.status == "0") {
                         $('#studyCenterList').html('');
                         alert(data.message);
                     }
                 }
             });
         }
-
+      
         $('#registrationform-study_center_district').on('change', function () {
             var district = $(this).val();
             if (!district) {
@@ -1310,7 +1317,7 @@ RegistrationController.CreateUpdate = (function ($) {
             if (!ajaxSent)
                 return false;
         });
-    }
+    };  
     return {
         init: function () {
             attachEvents();
