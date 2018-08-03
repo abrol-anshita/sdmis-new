@@ -20,8 +20,15 @@ class HomeController extends AppController
         return \yii\helpers\ArrayHelper::merge(parent::behaviors(), [
                     'access' => [
                         'class' => \components\behaviors\AccessControl::className(),
+                        'only' => ['dashboard', 'print-form', 'fees', 'payment-receipt'],
                         'rules' => [
                             [
+                                'actions' => ['fees'],
+                                'allow' => true,
+                                'roles' => ['?'],
+                            ],
+                            [
+                                'actions' => ['dashboard', 'print-form', 'payment-receipt'],
                                 'allow' => true,
                                 'roles' => ['@'],
                             ],
@@ -72,6 +79,11 @@ class HomeController extends AppController
     {
         $paymentDetails = \common\models\Transaction::getStudentTransactions(Yii::$app->student->identity->id);
         return $this->renderPartial('payment-receipt', ['paymentDetails' => $paymentDetails]);
+    }
+    
+    public function actionFees()
+    {
+        return $this->render('fees'); 
     }
     
     public function actionFirst()
@@ -144,9 +156,6 @@ class HomeController extends AppController
     {
         return $this->render('vocal-home'); 
     }
-    public function actionFees()
-    {
-        return $this->render('fees'); 
-    }
+    
 }
 
