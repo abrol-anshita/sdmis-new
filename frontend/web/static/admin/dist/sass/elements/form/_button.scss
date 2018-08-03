@@ -364,26 +364,26 @@
     /* Button ? Red */
     &.red {
         color: $white;
-        border-color: $red;
-        background: none repeat scroll 0 0 $red;
+        border-color: $error;
+        background: none repeat scroll 0 0 $error;
         &:hover, &:focus, &.focus, &.disabled, &[disabled], &.button-selected {
-            color: $red;
-            border-color: $red;
+            color: $error;
+            border-color: $error;
             background: none repeat scroll 0 0 $transparent;
         }
         &.bordered {
-            color: $red;
-            border-color: $red;
+            color: $error;
+            border-color: $error;
             background: none repeat scroll 0 0 transparent;
             &:hover, &:focus, &.focus, &.disabled, &[disabled], &.button-selected {
-                color: $red;
-                border-color: $red;
+                color: $error;
+                border-color: $error;
                 background: none repeat scroll 0 0 transparent;
             }
             &:hover, &:focus, &.focus, &.disabled, &[disabled], &.button-selected {
                 color: $white;
-                border-color: $red;
-                background: none repeat scroll 0 0 $red;
+                border-color: $error;
+                background: none repeat scroll 0 0 $error;
             }
         }
     }
@@ -427,9 +427,9 @@ a.link-white {
     }
 }
 a.link-red {
-    color: $red;
+    color: $error;
     &:hover, &:focus, &.focus, &.disabled, &[disabled] {
-        color: $red;
+        color: $error;
     }
     .fa {
         padding-right:6px;

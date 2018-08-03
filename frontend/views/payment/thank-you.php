@@ -15,7 +15,7 @@ use yii\helpers\Html;
         <h2>Success</h2>
         <p>Your payment has been submitted successfully </p>
     </div>
-    <div class="error__theme__action">
+    <div class="msg__theme__action">
         <a href="<?= Yii::$app->homeUrl; ?>">Back to Home</a>
     </div>
 </div>

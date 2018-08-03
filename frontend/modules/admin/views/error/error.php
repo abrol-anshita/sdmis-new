@@ -1,5 +1,4 @@
 <?php
-
 /* @var $this yii\web\View */
 /* @var $name string */
 /* @var $message string */
@@ -13,9 +12,20 @@ $messageToDisplay = empty($exceptionMessage) ? $message : $exceptionMessage;
     <div class="container">
         <div class="row">
             <div class="col-md-12 col-xs-12">
+                <!-- Begin Error section -->
+                <div class="error__theme">
+                    <figure>
+                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/icons/error.svg" alt="icon">
+                    </figure>
+                    <div class="error__theme__content">
+                        <h2>404</h2>
+                        <p><?= nl2br($messageToDisplay) ?></p>
+                        <a class="button red" href="<?= \Yii::$app->request->getBaseUrl() ?>/<?= $this->context->module->id ?>"><i class="fa fa-home"></i> Home</a>
+                    </div>
+                </div>
+                <!-- End Error section -->
                 <div class="clearfix"></div>
-                <!-- Begin tabbing section -->
-                <div class="row">
+<!--                <div class="row">
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <h1 class="hide"><?= components\Helper::htmlEncode($this->title) ?></h1>
                         <div role="alert" class="alert alert-danger alert-dismissible fade in">
@@ -26,9 +36,9 @@ $messageToDisplay = empty($exceptionMessage) ? $message : $exceptionMessage;
                 </div>
                 <div class="row">
                     <div class="col-md-12 col-sm-12 col-xs-12">
-                        <a class="button blue" href="<?=\Yii::$app->request->getBaseUrl()?>/<?=$this->context->module->id?>"><i class="fa fa-home"></i> Home</a>
+                        <a class="button blue" href="<?= \Yii::$app->request->getBaseUrl() ?>/<?= $this->context->module->id ?>"><i class="fa fa-home"></i> Home</a>
                     </div>
-                </div>
+                </div>-->
             </div>
         </div>
     </div>

@@ -16,5 +16,9 @@ $this->title = $name;
     <div class="error__theme__content">
         <h2><?= Html::encode($exception->statusCode) ?></h2>
         <p><?= nl2br(Html::encode($message)) ?></p>
+        
+    </div>
+    <div class="error__theme__action">
+        <a href="<?= \Yii::$app->homeUrl ?>"><i class="fa fa-home"></i> Home</a>
     </div>
 </div>
