@@ -144,5 +144,9 @@ class HomeController extends AppController
     {
         return $this->render('vocal-home'); 
     }
+    public function actionFees()
+    {
+        return $this->render('fees'); 
+    }
 }
 

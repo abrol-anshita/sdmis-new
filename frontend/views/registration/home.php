@@ -87,7 +87,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     <table class="table table-bordered"> 
                                         <tbody>
                                             <tr>
-                                                <td>16th mar - 31st jul 2018</td> 
+                                                <td>16th mar - 3rd aug 2018</td> 
                                                 <td>without late fee</td> 
                                             </tr> 
                                             <tr>
@@ -256,7 +256,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                 </div>
                 <div class="stream-wrapper__links">
                     <a href="<?= \yii\helpers\Url::toRoute(['/registration/locate-study-center'])?>">Locate (AI) (Study centre)</a>
-                    <a href="javascript:;">List of Regional Centre</a>
+                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional Centre</a>
                     <a href="<?= \yii\helpers\Url::toRoute(['/registration/check-admission-status'])?>">Check Admission Status</a>
                 </div>
             </div>
@@ -315,7 +315,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/grouping-of-subject-at-sr-sec-level.pdf" target="_blank">Grouping of Subject at Sr. Sec. level</a>
                                             <a href="javascript:;" target="_blank">Fees at a Glance</a> 
                                             <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS-Admission.pdf" target="_blank">Procedure for Online Admission</a> 
-                                            <a href="javascript:;" target="_blank">List of Regional Centre</a>
+                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional Centre</a>
                                     </div>
                                 </div>
                             </div>

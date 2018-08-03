@@ -38,5 +38,42 @@
                 }
             }
         }
+        
+    }
+    &--customize {
+        thead {
+            th {
+                @extend .font-bold;
+                @include font-size(14);
+                color: $zblack;
+                border: none;
+                background: darken($white,3%) none repeat scroll 0 0;
+            }
+        }
+        tbody {
+            td {
+                @extend .font-semiBold;
+                @include font-size(14);
+                color: $black;
+                vertical-align: middle;
+            }
+        }
+        .blocked {
+            display: block;
+            @include padding(4 0);
+        }
+        .small-content {
+            @include font-size(13);
+            @extend .font-semiBold;
+        }
+        .highlight {
+            background: #f9f6f3 none repeat scroll 0 0;
+            @extend .font-bold;
+            @include font-size(14);
+            color: $zblack;
+        }
+        .highlight2 {
+            background: darken($white,6%) none repeat scroll 0 0;
+        }
     }
 }
