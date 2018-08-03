@@ -67,7 +67,14 @@ class CourseMediumController extends \yii\console\Controller
             $exisStudyCenter = \common\models\StudyCenter::findById($value['study_center_id'], [
                 'existOnly' => true
             ]);
-            if($exisStudyCenter && !empty($mediumCode)){
+            
+            $exisStudyCenterMedium = \common\models\StudyCenterMedium::findByStudyCenterId($value['study_center_id'], [
+                'existOnly' => true,
+                'studyMediumCode' => $mediumCode
+            ]);
+            
+//            var_dump($exisStudyCenterMedium);die;
+            if($exisStudyCenter && !empty($mediumCode) && !$exisStudyCenterMedium){
                 $model = new \common\models\StudyCenterMedium;
                 $model->study_center_id = $value['study_center_id'];
                 $model->study_medium_code = $mediumCode;

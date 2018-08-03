@@ -115,14 +115,14 @@ class StudyCenterWorker
 //                        }
 //                    }
                     // check if course center code exist or not in courses model
-//                    $courseCode = explode(',', $courseCode);
-//                    foreach ($courseCode as $course) {
-//                        if (!in_array($course, $courseList)) {
-//                            $errors[] = "Couse code : {$course} doesn\'t exist.";
-//                            $failedRecords++;
-//                            continue;
-//                        }
-//                    }
+                    $courseCode = explode(',', $courseCode);
+                    foreach ($courseCode as $course) {
+                        if (!in_array($course, $courseList)) {
+                            $errors[] = "Couse code : {$course} doesn\'t exist.";
+                            $failedRecords++;
+                            continue;
+                        }
+                    }
 
                     // find if study center code exist
                     $params = [
@@ -131,57 +131,60 @@ class StudyCenterWorker
                     $studyCenterModel = \common\models\StudyCenter::findByCode($studyCenterCode, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                     ]);
-                    if ($studyCenterModel === NULL) {
+                    if(!empty($studyCenterModel->id)){
                         continue;
+                    }
+                    if ($studyCenterModel === NULL) {
                         $studyCenterModel = new \common\models\StudyCenter;
                         $studyCenterModel->isNewRecord = TRUE;
                         $studyCenterModel->code = $studyCenterCode;
                     }
                     $studyCenterModel->is_army = $isArmy;
                     $studyCenterModel->is_disabled = $isDisabled;
-//                    $studyCenterModel->id = $id;
-//                    $studyCenterModel->regional_center_code = $regionalCenter;
-//                    $studyCenterModel->country_code = 91;
-//                    $studyCenterModel->state_code = $state;
-//                    $studyCenterModel->district_code = $district;
-//                    $studyCenterModel->name = $studyCenterName;
-//                    $studyCenterModel->is_science = $isScience;
-//                    $studyCenterModel->jail = $jail;
-//                    $studyCenterModel->type = $type;
-//                    $studyCenterModel->school = $school;
-//                    $studyCenterModel->address1 = $address1;
-//                    $studyCenterModel->address2 = $address2;
-//                    $studyCenterModel->address3 = $address3;
-//                    $studyCenterModel->pincode = $pincode;
-//                    $studyCenterModel->phone_no = $phone;
-//                    $studyCenterModel->std_code = $stdcode;
-//                    $studyCenterModel->email = $email;
-//                    $studyCenterModel->gender_for = $gender;
-//                    $studyCenterModel->town_name = $townname;
+                    $studyCenterModel->id = $id;
+                    $studyCenterModel->regional_center_code = $regionalCenter;
+                    $studyCenterModel->country_code = 91;
+                    $studyCenterModel->state_code = $state;
+                    $studyCenterModel->district_code = $district;
+                    $studyCenterModel->name = $studyCenterName;
+                    $studyCenterModel->is_science = $isScience;
+                    $studyCenterModel->jail = $jail;
+                    $studyCenterModel->type = $type;
+                    $studyCenterModel->school = $school;
+                    $studyCenterModel->address1 = $address1;
+                    $studyCenterModel->address2 = $address2;
+                    $studyCenterModel->address3 = $address3;
+                    $studyCenterModel->pincode = $pincode;
+                    $studyCenterModel->phone_no = $phone;
+                    $studyCenterModel->std_code = $stdcode;
+                    $studyCenterModel->email = $email;
+                    $studyCenterModel->gender_for = $gender;
+                    $studyCenterModel->town_name = $townname;
+//                    print"<pre>";var_dump($courseCode, $seats);die;
 //                    if($studyCenterModel->validate()){
 //                        print"<pre>";var_dump($isArmy,$isDisabled, $studyCenterModel);die;
 //                    }else{
 //                        print"<pre>";var_dump($studyCenterModel->getErrors());die;
 //                    }
-//                    if ($studyCenterModel->save()) {
+                    if ($studyCenterModel->save()) {
 //                    
                         // save into study center course table
-//                        $studyCenterCourseModel = new \common\models\StudyCenterCourse;
-//                        if (!$studyCenterCourseModel->saveStudyCenterCode($studyCenterModel->id, $courseCode)) {
-////                            $transaction->rollBack();
-//                        }
-//                        
-//                        $studyCenterSeatModel = new \common\models\StudyCenterSeat;
-//                        if (!$studyCenterSeatModel->saveStudyCenterSeat($studyCenterModel->id, $seats)) {
-////                            $transaction->rollBack();
-//                        }
+                        $studyCenterCourseModel = new \common\models\StudyCenterCourse;
+                        if (!$studyCenterCourseModel->saveStudyCenterCode($studyCenterModel->id, $courseCode)) {
+//                            $transaction->rollBack();
+                        }
+                        
+                        $studyCenterSeatModel = new \common\models\StudyCenterSeat;
+                        if (!$studyCenterSeatModel->saveStudyCenterSeat($studyCenterModel->id, $seats)) {
+//                            $transaction->rollBack();
+                        }
 
                         // save into study medium table
 //                        $studyCenterMediumModel = new \common\models\StudyCenterMedium();
 //                        if (!$studyCenterMediumModel->saveStudyCenterMedium($studyCenterModel->id, $studyMediumCode)) {
 //                            $transaction->rollBack();
 //                        }
-//                    }
+                    }
 
 //                    $transaction->commit();
                     $successRecords++;
