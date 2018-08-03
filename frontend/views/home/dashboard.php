@@ -92,7 +92,7 @@
                                             <ul>
                                                 <li>Dispatched</li> 
                                             </ul>
-                                            <a class="counters__wrapper__main--tile__action--item" href="javascript:;"><span class="fa fa-download"></span>Download Online</a>
+                                            <a class="counters__wrapper__main--tile__action--item" href="http://nios.ac.in/online-course-material/secondary-courses.aspx" target="_blank"><span class="fa fa-download"></span>Download Online</a>
                                         </div>
                                     </div>
                                     <div class="counters__wrapper__main--tile clr5"> 
