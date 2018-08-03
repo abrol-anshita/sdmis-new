@@ -395,22 +395,6 @@ $form = ActiveForm::begin([
                                     </label>
                                 </div>
                             </li>
-                            <li class="is__form is__form__check-inc">
-                                <div class="radio pull-left">
-                                    <label>
-                                        <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_ICICI ?>" type="radio">
-                                        <span for="exampleRadios2">ICICI</span>
-                                    </label>
-                                </div>
-                            </li>
-                            <li class="is__form is__form__check-inc">
-                                <div class="radio pull-left">
-                                    <label>
-                                        <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET ?>" type="radio">
-                                        <span for="exampleRadios2">CSC Wallet</span>
-                                    </label>
-                                </div>
-                            </li>
                         </ul>
                         <?php
                         if (Yii::$app->student->identity->pay_status != 1) { ?>

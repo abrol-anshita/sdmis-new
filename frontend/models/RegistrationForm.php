@@ -1387,6 +1387,11 @@ class RegistrationForm extends \yii\base\Model {
             $student->study_center_country = $this->study_center_country;
             $student->study_center_state = $this->study_center_state;
             $student->study_center_district = $this->study_center_district;
+            $studyCenterId = \common\models\StudentStudyCenter::getStudentStudyCenter(Yii::$app->student->identity->id);
+            if(!empty($studyCenterId)){
+                $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
+                $student->regional_code = $studyCenterModel['regional_center_code'];
+            }
             if (Yii::$app->student->identity->form_step < 4) {
                 $student->form_step = 4;
             }
