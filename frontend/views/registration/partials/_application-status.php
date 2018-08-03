@@ -78,7 +78,7 @@ $this->title = 'Admission Status';
                     </div>
 
                     <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Previous Subjects Details</span></div>
+                        <div class="is__review-section--title"><span class="text">Previous Qualification Details</span></div>
                         <ul class="is__review-section__list">
                             <li>
                                 <span class="is__review-section__list--field">Roll No</span>
@@ -95,6 +95,39 @@ $this->title = 'Admission Status';
 
                         </ul>    
                     </div>
+                    <?php if(!empty($studentPreviousSubjects)): ?>
+                        <div class="is__review-section">
+                            <div class="is__review-section--title"><span class="text">Previous Subject Details</span></div>
+                            <div class="table__structure">
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Subject</th>
+                                                <th>TOC</th>
+                                                <th>Theory Marks</th>
+                                                <th>Practical Marks</th>
+                                                <th>Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php foreach($studentPreviousSubjects as $key => $studentPrevSubject): ?>
+                                                <tr>
+                                                    <td><?= ++$key; ?></td>
+                                                    <td><?= $studentPrevSubject['subject_name']; ?></td>
+                                                    <td><?= $studentPrevSubject['is_transfer_of_credit'] == 1 ? 'Yes' : 'No'; ?></td>
+                                                    <td><?= $studentPrevSubject['transfer_of_credit_thory_mark'] ?></td>
+                                                    <td><?= $studentPrevSubject['transfer_of_credit_practical_mark'] ?></td>
+                                                    <td><?= $studentPrevSubject['transfer_of_credit_thory_mark'] + $studentPrevSubject['transfer_of_credit_practical_mark'] ?></td>
+                                                </tr>
+                                            <?php endforeach; ?>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>   
+                        </div>
+                    <?php endif; ?>
                     <?php if (!empty($subjects)) { ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Subjects</span></div>

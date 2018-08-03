@@ -1033,16 +1033,20 @@ class RegistrationController extends AppController {
                 $subjects = \common\models\StudentSubject::getStudentSubject($studentModel['id']);
                 $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($studentModel['id']);
                 $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($studentModel['id']);
+                $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($studentModel['id'], [
+                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+                ]);
                 return $this->render('partials/_application-status', [
                             'studentData' => $studentData,
                             'studentModel' => $studentModel,
                             'subjects' => $subjects,
                             'studentStudyCentes' => $studentStudyCentes,
-                            'studentExamCentes' => $studentExamCentes
+                            'studentExamCentes' => $studentExamCentes,
+                            'studentPreviousSubjects' => $studentPreviousSubjects
                 ]);
             }
         }
-        return $this->render('_check_admission_statys', [
+        return $this->render('_check_admission_status', [
             'model' => $model
         ]);
     }

@@ -23,7 +23,6 @@ class CheckStatus extends Model
         return [
             [['email', 'reference_no', 'enrollment_no'], 'trim'],
             ['email', 'email'],
-            ['email', 'required'],
             ['reference_no', 'string'],
             ['enrollment_no', 'string'],
             
