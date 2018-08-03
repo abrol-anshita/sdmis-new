@@ -58,6 +58,11 @@
                                             Payment Status
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
+                                            <?php if(\common\models\StudentFee::checkShortFee(Yii::$app->student->identity->id)): ?>
+                                                <ul> 
+                                                    <a href="<?= \yii\helpers\Url::toRoute(['/registration/short-fee'])?>"><li>Pay Short Fee</li></a>
+                                                </ul>
+                                            <?php endif; ?>
                                             <ul> 
                                                 <li><?= \common\models\Student::getPaymentStatus(Yii::$app->student->identity->pay_status) ?></li>
                                             </ul>
@@ -75,7 +80,7 @@
                                             <ul> 
                                                 <li><span class="pending--document"><?= \common\models\StudentDocument::getDocumentCount(Yii::$app->student->identity->id);?></span>Documents Uploaded</li>
                                             </ul>
-                                            <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/review']) ?>"><span class="fa fa-eye"></span>View Documents</a>
+                                            <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/document-upload']) ?>"><span class="fa fa-eye"></span>View Documents</a>
                                         </div>
                                     </div> 
                                     <div class="counters__wrapper__main--tile clr4"> 

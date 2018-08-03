@@ -396,5 +396,19 @@ class StudentFee extends BaseStudentFee
         $list['id'] = $data['id'];
         return $list;
     }
+    
+    public static function checkShortFee($studentId)
+    {
+        $data = self::findByStudentId($studentId, [
+            'module' => \common\models\StudentFee::MODULE_SHORT_FEE,
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'existOnly' => true,
+            'payStatus' => 0
+        ]);
+        if($data){
+            return true;
+        }
+        return false;
+    }
 
 }

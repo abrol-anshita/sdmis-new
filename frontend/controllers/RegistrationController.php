@@ -47,7 +47,7 @@ class RegistrationController extends AppController {
     public function beforeAction($action) {
         $parentAction = parent::beforeAction($action);
         if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 1 && !in_array($action->id, 
-                ['review', 'hall-ticket', 'id-card'])) {
+                ['review', 'hall-ticket', 'id-card', 'document-upload', 'short-fee'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         if(!Yii::$app->student->isGuest){
@@ -1068,6 +1068,39 @@ class RegistrationController extends AppController {
                 'isPractical' => false,
             ];
         }
+    }
+    
+    public function actionShortFee()
+    {
+        $shortFee = \common\models\StudentFee::findByStudentId($this->studentId, [
+            'module' => \common\models\StudentFee::MODULE_SHORT_FEE,
+            'payStatus' => 0
+        ]);
+        
+        if(empty($shortFee)){
+            throw new \components\exceptions\AppException('No Short Fee found !!', 404);
+        }
+        
+        $comments = \common\models\Notification::find()
+                ->where(['student_id' => $this->studentId])
+                ->andWhere('student_document_id IS NULL')
+                ->all();
+        if (Yii::$app->request->isPost) {
+            $postParams = Yii::$app->request->post();
+            if (empty($postParams['paymentMethod'])) {
+                throw new \components\exceptions\AppException('Please select a payment method !!');
+            }
+            Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_SHORT_FEE, $shortFee['total_fee']);
+            Yii::$app->session->set($this->studentId . '-' . 'studentFeeId', $shortFee['id']);
+            Yii::$app->session->set('paymentMethod', $postParams['paymentMethod']);
+            if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_UBI || $postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_IDBI) {
+                return $this->redirect(['payment/payu-short-fee-payment']);
+            }
+        }
+        return $this->render('_view-short-fee', [
+            'shortFee' => $shortFee,
+            'comments' => $comments
+        ]);
     }
 
 }

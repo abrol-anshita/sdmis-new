@@ -35,6 +35,8 @@ return [
             'url' => 'https://test.payu.in/_payment',
             'surl' => 'http://'.$domain.'/payment/payu-success',
             'furl' => 'http://'.$domain.'/payment/payu-failed',
+            'surlShortFee' => 'http://'.$domain.'/payment/payu-short-fee-success',
+            'furlShortFee' => 'http://'.$domain.'/payment/payu-short-fee-failed',
             'merchantID' => 4991634,
             'UBI' => [
                 'merchantKey' => 'gtKFFx',
@@ -50,6 +52,8 @@ return [
             'url' => 'https://secure.payu.in/_payment',
             'surl' => 'http://'.$domain.'/payment/payu-success',
             'furl' => 'http://'.$domain.'/payment/payu-failed',
+            'surlShortFee' => 'http://'.$domain.'/payment/payu-short-fee-success',
+            'furlShortFee' => 'http://'.$domain.'/payment/payu-short-fee-failed',
             'merchantID' => 4991634,
             'UBI' => [
                 'merchantKey' => 'J8nizU',
