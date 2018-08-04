@@ -66,5 +66,20 @@ class StudentPreviousSubject extends BaseStudentPreviousSubject
         }
         return $list;
     }
+    
+    public static function checkTocSubject()
+    {
+        $previousSubjects = self::findByStudentId(Yii::$app->student->identity->id, [
+                    'resultCount' => 'all',
+                    'isToc' => 1
+        ]);
+        if(empty($previousSubjects)){
+            return 0;
+        }
+        if(count($previousSubjects) > 0){
+            return 1;
+        }
+        return 0;
+    }
 
 }

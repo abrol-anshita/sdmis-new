@@ -316,13 +316,21 @@ class Student extends BaseStudent implements IdentityInterface
         ];
     }
     
-    public static function getApplicationStatusNameById($id)
+    public static function getApplicationStatusNameById()
     {
-        $statusList = self::getStatusDropdown();
-        if(\yii\helpers\ArrayHelper::keyExists($id, $statusList)){
-            return $statusList[$id];
+        if(Yii::$app->student->identity->pay_status == 0){
+            return 'Submission Pending';
+        }else if(Yii::$app->student->identity->application_status == self::APPLICATION_STATUS_PENDING){
+            return 'Document verification in progress';
+        }else if(Yii::$app->student->identity->application_status == self::APPLICATION_STATUS_APPROVED){
+            return 'Admission Confirmed';
+        }else if(Yii::$app->student->identity->application_status == self::APPLICATION_STATUS_VERIFIED){
+            return 'Admission Verified';
+        }else if(Yii::$app->student->identity->application_status == self::APPLICATION_STATUS_REJECTED){
+            return 'Admission Rejected';
+        }else if(Yii::$app->student->identity->application_status == self::APPLICATION_STATUS_DOC_REQUIRED){
+            return 'Admission Required';
         }
-        return FALSE;
     }
     
     public static function getPaymentStatus($status = NULL)
