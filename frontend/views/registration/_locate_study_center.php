@@ -67,7 +67,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <div class="col-12 col-md-4">
                                             <?=
                                                     $form->field($model, 'code', [
-                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                        'labelOptions' => ['class' => 'is__form__label']])
                                                     ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'AI Code'])
                                                     ->label('<span class="is__form__label--title">AI Code</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>');
@@ -83,9 +83,10 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         </div>
                                     </div>
                                     <div class="row studycenter__main">
-                                        <?php if(!empty($studyCenterData)): ?>
-                                            <?= $this->render('partials/_study-center-detail', ['studyCenterData' => $studyCenterData]) ?>
-                                        <?php endif ?>
+                                            <?= $this->render('partials/_study-center-detail', [
+                                                'studyCenterData' => $studyCenterData,
+                                                'model' => $model
+                                                    ]) ?>
                                     </div>
                                 </div>
                             </div>

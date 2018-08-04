@@ -61,7 +61,7 @@ class StudyCenter extends \yii\db\ActiveRecord
     {
         return [
             [['code'], 'required', 'on' => self::SCENARIO_DEFAULT],
-            [['country_code', 'state_code', 'district_code', 'code'], 'safe', 'on' => self::SCENARIO_LOCATE_AI],
+            [['country_code', 'state_code', 'district_code'], 'required', 'on' => self::SCENARIO_LOCATE_AI],
             [['regional_center_code', 'country_code', 'state_code', 'district_code', 'is_active', 'is_deleted', 'created_by', 
                 'modified_by', 'created_on', 'modified_on', 'is_disabled', 'is_army'], 'integer'],
             [['is_science', 'jail', 'gender_for'], 'string'],
