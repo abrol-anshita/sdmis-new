@@ -71,7 +71,7 @@ class PaymentController extends HomeController {
         //Create Order In Table while generate transaction
         $transactionData = [
             'transaction_id' => $orderId,
-            'type' => \common\models\Transaction::TYPE_PAYU,
+            'type' => \Yii::$app->session->get('paymentMethod'),
             'student_fees_id' => $studentFeesId,
             'student_id' => Yii::$app->student->identity->id,
             'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
@@ -145,7 +145,7 @@ class PaymentController extends HomeController {
         //Create Order In Table while generate transaction
         $transactionData = [
             'transaction_id' => $orderId,
-            'type' => \common\models\Transaction::TYPE_PAYU,
+            'type' => \Yii::$app->session->get('paymentMethod'),
             'student_fees_id' => $studentFeesId,
             'student_id' => Yii::$app->student->identity->id,
             'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
