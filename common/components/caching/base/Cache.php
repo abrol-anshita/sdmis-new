@@ -74,7 +74,7 @@ class Cache extends \yii\base\Component
 
     public function delete()
     {
-        return $this->deleteCache($this->key);
+        return $this->deleteCache();
     }
     
     public function getKeys($pattern = '*')
