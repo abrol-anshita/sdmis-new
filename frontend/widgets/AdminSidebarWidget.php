@@ -95,6 +95,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/admin/home/index']),
                 'name' => 'Dashboard'
             ],
+            'registraion-dashboard' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/admin/home/registration-dashboard']),
+                'name' => 'Stram Wise Counters'
+            ],
             'summary' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/admin/modules/regional/index']),
@@ -152,6 +157,11 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/admin/home/index']),
                 'name' => 'Dashboard'
+            ],
+            'registraion-dashboard' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/admin/home/registration-dashboard']),
+                'name' => 'Stram Wise Counters'
             ],
             'student' => [
                 'icon' => 'fa fa-graduation-cap',

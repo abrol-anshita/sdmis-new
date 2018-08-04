@@ -30,85 +30,30 @@ $this->title = "Registration Dashboard";
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            <tr>
-                                                <td colspan="5" class="highlight highlight--tc">Stream 1</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Secondary</td>
-                                                <td class="total">373</td>
-                                                <td>75</td>
-                                                <td>298</td>
-                                                <td class="approve"><span class="fa fa-check-circle"></span>1</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Senior Secondary</td>
-                                                <td class="total">284</td>
-                                                <td>111</td>
-                                                <td>173</td>
-                                                <td class="approve"><span class="fa fa-check-circle"></span>1</td>
-                                            </tr>
-                                            <tr>
-                                                <td class="total-count">Total</td>
-                                                <td class="total-count">657</td>
-                                                <td class="total-count">186</td>
-                                                <td class="total-count">471</td>
-                                                <td class="total-count approve"><span class="fa fa-check-circle"></span>2</td>
-                                            </tr>
-                                            <tr>
-                                                <td colspan="5" class="highlight highlight--tc">Stream 2</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Secondary</td>
-                                                <td class="total">373</td>
-                                                <td>75</td>
-                                                <td>298</td>
-                                                <td class="approve"><span class="fa fa-check-circle"></span>1</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Senior Secondary</td>
-                                                <td class="total">284</td>
-                                                <td>111</td>
-                                                <td>173</td>
-                                                <td class="approve"><span class="fa fa-check-circle"></span>1</td>
-                                            </tr>
-                                            <tr>
-                                                <td class="total-count">Total</td>
-                                                <td class="total-count">657</td>
-                                                <td class="total-count">186</td>
-                                                <td class="total-count">471</td>
-                                                <td class="total-count approve"><span class="fa fa-check-circle"></span>2</td>
-                                            </tr>
-                                            <tr>
-                                                <td colspan="5" class="highlight highlight--tc">On Demeand</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Secondary</td>
-                                                <td class="total">373</td>
-                                                <td>75</td>
-                                                <td>298</td>
-                                                <td class="approve"><span class="fa fa-check-circle"></span>1</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Senior Secondary</td>
-                                                <td class="total">284</td>
-                                                <td>111</td>
-                                                <td>173</td>
-                                                <td class="approve"><span class="fa fa-check-circle"></span>1</td>
-                                            </tr>
-                                            <tr>
-                                                <td class="total-count">Total</td>
-                                                <td class="total-count">657</td>
-                                                <td class="total-count">186</td>
-                                                <td class="total-count">471</td>
-                                                <td class="total-count approve"><span class="fa fa-check-circle"></span>2</td>
-                                            </tr>
-                                            <tr>
-                                                <td class="total-count d2">Total</td>
-                                                <td class="total-count d2">373</td>
-                                                <td class="total-count d2">75</td>
-                                                <td class="total-count d2">298</td>
-                                                <td class="total-count d2 approve"><span class="fa fa-check-circle"></span>1</td>
-                                            </tr>
+                                            <?php foreach ($counters as $key => $classWise): ?>
+                                                <?php if($key  != 'grand-total'): ?>
+                                                    <tr>
+                                                        <td colspan="5" class="highlight highlight--tc"><?= strtoupper($key) ?></td>
+                                                    </tr>
+                                                    <?php foreach ($classWise as $class => $count): ?>
+                                                        <tr>
+                                                            <td class="<?= ($class == 'total') ? 'total-count' : '' ?>"><?= strtoupper($class) ?></td>
+                                                            <td class="total <?= ($class == 'total') ? 'total-count' : '' ?>"><?= $count['total']; ?></td>
+                                                            <td class="<?= ($class == 'total') ? 'total-count' : '' ?>"><?= $count['unpaid']; ?></td>
+                                                            <td class="<?= ($class == 'total') ? 'total-count' : '' ?>"><?= $count['paid']; ?></td>
+                                                            <td class="approve <?= ($class == 'total') ? 'total-count' : '' ?>"><span class="fa fa-check-circle"></span><?= $count['approved']; ?></td>
+                                                        </tr>
+                                                    <?php endforeach; ?>
+                                                <?php else: ?>
+                                                    <tr>
+                                                        <td class="total-count d2">Grand Total</td>
+                                                        <td class="total-count d2"><?= $classWise['total']; ?></td>
+                                                        <td class="total-count d2"><?= $classWise['unpaid']; ?></td>
+                                                        <td class="total-count d2"><?= $classWise['paid']; ?></td>
+                                                        <td class="total-count d2 approve"><span class="fa fa-check-circle"></span><?= $classWise['approved']; ?></td>
+                                                    </tr>
+                                                <?php endif; ?>
+                                            <?php endforeach; ?>
                                         </tbody>
                                     </table>
                                 </div>

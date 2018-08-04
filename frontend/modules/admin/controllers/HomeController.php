@@ -27,8 +27,8 @@ class HomeController extends AdminController
         
         if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
             $params['inStreamCode'] = [
-                \common\models\Stream::STREAM_3ID,
-                \common\models\Stream::STREAM_4ID
+                \common\models\Stream::STREAM_3CODE,
+                \common\models\Stream::STREAM_4CODE
             ];
         }
 
@@ -137,6 +137,11 @@ class HomeController extends AdminController
     
     public function actionRegistrationDashboard()
     {
+        
+        if (!Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $params = [];
         if (Yii::$app->user->hasRegionalCenterRole()) {
 
@@ -233,8 +238,8 @@ class HomeController extends AdminController
 
         // For OnDemand and Secondary
         $params['inStreamCode'] = [
-                \common\models\Stream::STREAM_3ID,
-                \common\models\Stream::STREAM_4ID
+                \common\models\Stream::STREAM_3CODE,
+                \common\models\Stream::STREAM_4CODE
             ];
 
         $params['courseCode'] = \common\models\Course::SECONDARY;
@@ -267,10 +272,6 @@ class HomeController extends AdminController
         
         return $this->render('registration-dashboard.php', [
                     'counters' => [
-                        'totalStudents' => $totalStudents['total'],
-                        'totalUnpaidStudents' => $totalUnpaidStudents['total'],
-                        'totalPaidStudents' => $totalPaidStudents['total'],
-                        'totalApprovedStudents' => $totalApprovedStudents['total'],
                         'stream-1' => [
                             'secondary' => [
                                 'total' => $totalStreamOneSecStudents['total'],
@@ -278,13 +279,13 @@ class HomeController extends AdminController
                                 'paid' => $totalStreamOneSecPaidStudents['total'],
                                 'approved' => $totalStreamOneSecApprovedStudents['total'],
                             ],
-                            'srSecondary' => [
+                            'senior-secondary' => [
                                 'total' => $totalStreamOneSrStudents['total'],
                                 'unpaid' => $totalStreamOneSrUnpaidStudents['total'],
                                 'paid' => $totalStreamOneSrPaidStudents['total'],
                                 'approved' => $totalStreamOneSrApprovedStudents['total'],
                             ],
-                            'subTotal' => [
+                            'total' => [
                                 'total' => (int)$totalStreamOneSecStudents['total'] + (int)$totalStreamOneSrStudents['total'],
                                 'unpaid' => (int)$totalStreamOneSecUnpaidStudents['total'] + (int)$totalStreamOneSrUnpaidStudents['total'],
                                 'paid' => (int)$totalStreamOneSecPaidStudents['total'] + (int)$totalStreamOneSrPaidStudents['total'],
@@ -298,13 +299,13 @@ class HomeController extends AdminController
                                 'paid' => $totalStreamTwoSecPaidStudents['total'],
                                 'approved' => $totalStreamTwoSecApprovedStudents['total'],
                             ],
-                            'srSecondary' => [
+                            'senior-secondary' => [
                                 'total' => $totalStreamTwoSrStudents['total'],
                                 'unpaid' => $totalStreamTwoSrUnpaidStudents['total'],
                                 'paid' => $totalStreamTwoSrPaidStudents['total'],
                                 'approved' => $totalStreamTwoSrApprovedStudents['total'],
                             ],
-                            'subTotal' => [
+                            'total' => [
                                 'total' => (int)$totalStreamTwoSecStudents['total'] + (int)$totalStreamTwoSrStudents['total'],
                                 'unpaid' => (int)$totalStreamTwoSecUnpaidStudents['total'] + (int)$totalStreamTwoSrUnpaidStudents['total'],
                                 'paid' => (int)$totalStreamTwoSecPaidStudents['total'] + (int)$totalStreamTwoSrPaidStudents['total'],
@@ -318,18 +319,24 @@ class HomeController extends AdminController
                                 'paid' => $totalOnDemandSecPaidStudents['total'],
                                 'approved' => $totalOnDemandSecApprovedStudents['total'],
                             ],
-                            'srSecondary' => [
+                            'senior-secondary' => [
                                 'total' => $totalOnDemandSrStudents['total'],
                                 'unpaid' => $totalOnDemandSrUnpaidStudents['total'],
                                 'paid' => $totalOnDemandSrPaidStudents['total'],
                                 'approved' => $totalOnDemandSrApprovedStudents['total'],
                             ],
-                            'subTotal' => [
+                            'total' => [
                                 'total' => (int)$totalOnDemandSecStudents['total'] + (int)$totalOnDemandSrStudents['total'],
                                 'unpaid' => (int)$totalOnDemandSecUnpaidStudents['total'] + (int)$totalOnDemandSrUnpaidStudents['total'],
                                 'paid' => (int)$totalOnDemandSecPaidStudents['total'] + (int)$totalOnDemandSrPaidStudents['total'],
                                 'approved' => (int)$totalOnDemandSecApprovedStudents['total'] + (int)$totalOnDemandSrApprovedStudents['total'],
                             ]
+                        ],
+                        'grand-total' => [
+                            'total' => $totalStudents['total'],
+                            'unpaid' => $totalUnpaidStudents['total'],
+                            'paid' => $totalPaidStudents['total'],
+                            'approved' => $totalApprovedStudents['total'],
                         ]
                     ]
                 ]);
