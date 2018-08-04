@@ -59,7 +59,7 @@ class District extends BaseDistrict
             if (isset($this->state_code)) {
                 // find country code based on state code
                 $stateModel = State::findByCode($this->state_code, ['selectCols' => 'country_code', 'resultFormat' => 'array']);
-                $this->code = $stateModel['country_code'] . '' . $this->state_code . '' . $this->code;
+                $this->code = $this->state_code . '' . $this->code;
             }
         }
         return parent::beforeSave($insert);
