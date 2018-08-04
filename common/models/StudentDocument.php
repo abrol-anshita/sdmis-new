@@ -194,4 +194,23 @@ class StudentDocument extends BaseStudentDocument
 
         return $studentModel->media->cdn_path;
     }
+    
+    public static function getDocumentStatus($studentId)
+    {
+        Yii::$app->cache->executeCommand('FLUSHALL');
+        $data = \common\models\StudentDocument::getDocuments($studentId);
+        $dataStatus = \yii\helpers\ArrayHelper::map($data, 'type', 'is_approved');
+        $list = [];
+        $types = self::getType();
+        
+        foreach ($types as $key => $value) {
+            if(array_key_exists($key, $dataStatus)){
+                $list[$key] = $dataStatus[$key];
+            }else{
+                $list[$key] = '0';
+            }
+        }
+        return $list;
+        
+    }
 }

@@ -94,15 +94,13 @@ class Notification extends BaseNotification
         
         $params = [
             'studentId' => $studentId,
-            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+            'orderBy' => ['id' => SORT_DESC]
         ];
         $modelData = self::findByParams($params);
         if(empty($modelData)){
             return $data;
         }
-        foreach ($modelData as $value){
-            $data[$value['student_document_id']] = $value['message'];
-        }
+        $data[$modelData['student_document_id']] = $modelData['message'];
         
         return $data;
     }
