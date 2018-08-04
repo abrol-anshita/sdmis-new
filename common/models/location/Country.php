@@ -37,7 +37,7 @@ class Country extends BaseCountry
     
     public function afterSave($insert, $changedAttributes)
     {
-        Yii::$app->cache->removeModelCache(self::className());
+       (new \common\components\caching\base\Cache)->removeModelCache(self::className());
         return parent::afterSave($insert, $changedAttributes);
     }
 
