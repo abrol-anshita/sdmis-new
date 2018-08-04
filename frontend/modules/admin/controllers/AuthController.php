@@ -73,5 +73,34 @@ class AuthController extends AdminController
 
         return $this->goHome();
     }
+    
+    public function actionRcWiseReport() {
+        
+        $this->layout = false;
+        
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+        
+        if(isset($queryParams['stream']) && !empty($queryParams['stream'])) {
+            if($queryParams['stream'] == \common\models\Stream::STREAM_3CODE) {
+                $params['inStreamCode'] = [
+                    \common\models\Stream::STREAM_3CODE,
+                    \common\models\Stream::STREAM_4CODE
+                ];
+            }
+            else {
+                $params['streamCode'] = $queryParams['stream'];
+            }
+        }
+        
+        if(isset($queryParams['course']) && !empty($queryParams['course'])) {
+            $params['courseCode'] = $queryParams['course'];
+        }
+            
+        $records = \common\models\Student::getStudentGroupByRegion($params);
+        return $this->render('rc-wise-report.php', [
+            'records' => $records
+        ]);
+    }
 
 }
