@@ -44,4 +44,13 @@ class CheckStatus extends Model
             ],
         ];
     }
+    
+    public function validateForm()
+    {
+        if(empty($this->email) && empty($this->reference_no) && empty($this->enrollment_no)){
+            return false;
+        }
+        
+        return true;
+    }
 }

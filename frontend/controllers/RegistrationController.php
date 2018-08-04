@@ -1044,7 +1044,7 @@ class RegistrationController extends AppController {
     public function actionCheckAdmissionStatus()
     {
         $model = new \frontend\models\CheckStatus();
-        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() && $model->validateForm()) {
             if(!empty($model->email) || !empty($model->reference_no)){
                 $params = [];$studentData = [];
                 if($model->reference_no){
