@@ -341,7 +341,7 @@
         
         
         
-/*        &-scrollable {
+        /* &-scrollable {
             margin: 0px 0px 30px;
             width: $viewportSize;
             overflow: hidden;
@@ -690,7 +690,41 @@
                 }
             }
         }*/
-
+        
+        &__additioanl-design {
+            .highlight {
+                background: darken(#f9f6f3,3%) none repeat scroll 0 0;
+                font-family: $primarybold;
+                font-size: 16px;
+                &--tc {
+                    text-align: center;
+                    @media #{$media-tablet} {
+                        text-align: left;
+                    }
+                }
+            }
+            .total {
+                color: $zblack;
+                font-family: $primarybold;
+            }
+            .approve {
+                span {
+                    color: $green;
+                    margin-right: 10px;
+                }
+                color: $zblack;
+                font-family: $primarybold;
+            }
+            .total-count {
+                background: #f9f6f3 none repeat scroll 0 0;
+                color: $zblack;
+                font-family: $primarybold;
+                &.d2 {
+                    background: darken(#f9f6f3,12%) none repeat scroll 0 0;
+                }
+            }
+        }
+        
         /* Begin table secondary markup */
 
         &-grid {
