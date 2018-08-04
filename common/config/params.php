@@ -16,7 +16,7 @@ return [
     'upload.uploadToS3' => FALSE,
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '1532147806470',
+    'cacheBustingTimestamp' => '1532147806471',
     
     'paginationLimit' => 50,
     
