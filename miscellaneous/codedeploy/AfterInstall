@@ -65,4 +65,4 @@ echo "END: Composer Update:" `date +'%H:%M:%S'`
 #############################
 #Yii2 Config Files
 #############################
-aws s3 cp s3://nios-codedeploy/Config/ . --recursive
+aws s3 cp s3://nios-asg-codedeploy/Config/ . --recursive
