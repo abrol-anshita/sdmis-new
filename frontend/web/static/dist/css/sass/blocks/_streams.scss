@@ -84,6 +84,10 @@
                 @media #{$media-ipadPortrait} {
                     max-width: 700px;
                 }
+                
+                .is__button--left a + a {
+                    margin-top: 15px;
+            }
             }
             .stream-wrapper__main--tile--content {
                 @include flexbox();

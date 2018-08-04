@@ -5,6 +5,8 @@
         @include flexbox();
         @include padding-bottom(6);
         .button {
+            text-align: center;
+            
             + .button {
                 @include margin-left(15);
                 @media #{$media-tablet} {

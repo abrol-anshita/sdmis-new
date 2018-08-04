@@ -117,69 +117,6 @@ $this->registerJs('RegistrationController.createUpdate();');
                         <div class="stream-wrapper__main--tile--content streamTileTwo">
                             <div class="stream">
                                 <div class="stream__head clrg-2">
-                                    Stream 2
-                                </div>
-                                <div class="stream__content">
-                                    <h4>Instructions for learners wanting to appear in October- November, 2018 Examinations</h4>
-                                    <p>Eligibility: On-line admission is open for all those learners who had appeared in the Public Examination of Secondary/Senior Secondary Levels from any recognized Examination Board but could not clear or who were eligible but could not appear in the Public Examination of Secondary/Senior Secondary Levels from any recognized Examination Board.</p>
-                                    <p>Important Information - On Line Admission</p>
-                                </div>
-                                <div class="stream__action">
-                                    <a href="javascript:;" class="readmore strm2--detail">Read More</a>
-                                    <?php $form = ActiveForm::begin([ 'id' => 'stream2' ]); ?>
-                                        <input hidden="true" name="stream"  value="2" type="text" />
-                                        <input hidden="true" name="block" value="<?= \common\models\Block::getActiveBlock(2); ?>" type="text" />
-                                        <?= Yii::$app->student->isGuest ? Html::submitButton('Register', ['class' => 'btn-register']): '' ?>
-                                    <?php ActiveForm::end(); ?>
-                                </div>
-                            </div> 
-                            <div class="stream__subcontent">
-                                <a href="javascript:;" class="strm--back">Back</a>
-                                <h4>Instructions for learners wanting to appear in October- November, 2018 Examinations</h4>
-                                <p>Eligibility: On-line admission is open for all those learners who had appeared in the Public Examination of Secondary/Senior Secondary Levels from any recognized Examination Board but could not clear or who were eligible but could not appear in the Public Examination of Secondary/Senior Secondary Levels from any recognized Examination Board. </p>
-                                <h4>Important Information - On Line Admission</h4>
-                                <div class="data--table">
-                                    <table class="table table-bordered"> 
-                                        <tbody>
-                                            <tr>
-                                                <td><strong>Study Material</strong> Either download from the website or send the requisition to NIOS</td>  
-                                            </tr> 
-                                            <tr>
-                                                <td><strong>Personal Contact Programme (PCP)</strong> No Personal Contact Programme (PCP)</td>   
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Tutor Marked Assignment (TMA)</strong> No TMA</td>  
-                                            </tr>
-                                            <tr>  
-                                                <td><strong>Practicals</strong> No Practicals</td> 
-                                            </tr>
-                                            <tr>  
-                                                <td><strong>Practical Exam</strong> Will be conducted At the allotted AI (Study Centre) - For Stream 2<br> Forthcoming October Examination - For Stream 2</td> 
-                                            </tr>
-                                            <tr>  
-                                                <td><strong>Note : For Stream 2 the learner can take :</strong> </td> 
-                                            </tr>
-                                            <tr>
-                                                <td>any subject offered by NIOS in place of Physical Education or the subjects which are not listed in the NIOS</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Data Entry Operations in place of Informatics Practice</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <h4>Important Section</h4>
-                                <div class="is__button--left">
-                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-2/block-2_Important_Instructions.pdf" target="_blank" class="button blue">Important Insturctions</a>
-                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-2/block-2-nios-admission.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
-                            </div>
-                        </div>
-                    </div>
-                    </div>
-                    <div class="stream-wrapper__main--tile">
-                        <div class="stream-wrapper__main--tile--content streamTileThree">
-                            <div class="stream">
-                                <div class="stream__head clrg-3">
                                     On Demand
                                 </div>
                                 <div class="stream__content">
@@ -202,8 +139,64 @@ $this->registerJs('RegistrationController.createUpdate();');
 
                                             </tbody>
                                         </table> 
-                                    </div>
+                                </div>
                                    
+                                </div>
+                                <div class="stream__action">
+                                    <a href="javascript:;" class="readmore strm2--detail">Read More</a>
+                                    <?php $form = ActiveForm::begin([ 'id' => 'stream2' ]); ?>
+                                        <input hidden="true" name="stream"  value="2" type="text" />
+                                        <input hidden="true" name="block" value="<?= \common\models\Block::getActiveBlock(2); ?>" type="text" />
+                                        <?= Yii::$app->student->isGuest ? Html::submitButton('Register', ['class' => 'btn-register']): '' ?>
+                                    <?php ActiveForm::end(); ?>
+                                </div>
+                            </div> 
+                            <div class="stream__subcontent">
+                                <a href="javascript:;" class="strm--back">Back</a>
+                                <h4>Instructions for learners wanting to appear in October- November, 2018 Examinations</h4>
+                                <p>Eligibility: On-line admission is open for all those learners who had appeared in the Public Examination of Secondary/Senior Secondary Levels from any recognized Examination Board but could not clear or who were eligible but could not appear in the Public Examination of Secondary/Senior Secondary Levels from any recognized Examination Board. </p>
+                                <h4>Important Information - On Line Admission</h4>
+                                <div class="data--table">
+                                    <table class="table table-bordered"> 
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Study Material - </strong> Either download from the website or send the requisition to NIOS</td> 
+                                            </tr> 
+                                            <tr>
+                                                <td><strong>Personal Contact Programme (PCP) - </strong>No Personal Contact Programme (PCP)</td> 
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Tutor Marked Assignment (TMA) - </strong>No TMA</td>
+                                            </tr>
+                                            <tr>  
+                                                <td><strong>Practicals - </strong>No Practicals</td>
+                                            </tr>
+                                            <tr>  
+                                                <td><strong>Practical Exam - </strong>At the Identified Study Centre to be notified during theory paper - For Stream 3 & 4
+                                                    Round the Year - For Stream 3 & 4</td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <h4>Important Section</h4>
+                                <div class="is__button--left">
+                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/on-demand/ProcessFlow_On-Demand_2018.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                    
+                    <div class="stream-wrapper__main--tile">
+                        <div class="stream-wrapper__main--tile--content streamTileThree">
+                            <div class="stream">
+                                <div class="stream__head clrg-3">
+                                   NEPIA (Army Only)
+                                </div>
+                                <div class="stream__content">
+                                    <h4>(NIOS Education Project for the Indian Army)</h4>
+                                    <h5>The Aim</h5>
+                                    <p>The aim of NEPIA is to enhance Human Resource quotient of the personnel of Indian Army by enrolling them for Secondary (10th) & Senior Secondary (12th) through educational Programmes offered by NIOS. </p>
                                 </div>
                                 <div class="stream__action">
                                     <a href="javascript:;" class="readmore strm3--detail">Read More</a>
@@ -216,34 +209,127 @@ $this->registerJs('RegistrationController.createUpdate();');
                             </div>
                             <div class="stream__subcontent">
                                 <a href="javascript:;" class="strm--back">Back</a>
-                                <h4>Important Information - On Line Admission</h4>
+                                <h5>Coordination and Contact Point</h5>
+                                <div class="fees__wrapper__block"> 
+                                    <div class="table-responsive">
+                                        <table class="table table--customize table-bordered">
+                                            <thead>
+                                                <tr>
+                                                    <th>S. No.</th>
+                                                    <th>Location</th>
+                                                    <th>Army Command HQ</span></th>
+                                                    <th>NIOS Regional Centre</th> 
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr> 
+                                                    <td>1</td>
+                                                    <td>Kolkata</td>
+                                                    <td>HQ Eastern Command</td> 
+                                                    <td>Regional Centre, Kolkata </td> 
+                                                </tr>
+                                                <tr> 
+                                                    <td>2</td>
+                                                    <td>Chandimandir</td>
+                                                    <td>HQ Western Command</td> 
+                                                    <td>Regional Centre, Chandigarh</td> 
+                                                </tr>
+                                                <tr>
+                                                    <td>3</td>
+                                                    <td>Lucknow</td>
+                                                    <td>HQ Central Command</td> 
+                                                    <td>Regional Centre, Allahabad</td> 
+                                                </tr>
+                                                <tr>
+                                                    <td>4</td>
+                                                    <td>Pune</td>
+                                                    <td>HQ Southern Command</td> 
+                                                    <td>Regional Centre, Pune</td> 
+                                                </tr>
+                                                <tr>
+                                                    <td>5</td>
+                                                    <td>Udhampur</td>
+                                                    <td>HQ Northern Command</td> 
+                                                    <td>Regional Centre, Chandigarh</td> 
+                                                </tr>
+                                                <tr>
+                                                    <td>6</td>
+                                                    <td>Jaipur</td>
+                                                    <td>HQ South West Command</td> 
+                                                    <td>Regional Centre, Jaipur</td> 
+                                                </tr>
+
+                                            </tbody>
+                                        </table> 
+                                    </div>
+                                   
+                                </div>
+                                <h4>Functions of NEPIA Study Centres:</h4>
                                 <div class="data--table">
                                     <table class="table table-bordered"> 
                                         <tbody>
                                             <tr> 
-                                                <td><strong>Study Material - </strong> Either download from the website or send the requisition to NIOS</td> 
+                                                <td>NEPIA Centre will be notified as Study Centre of NIOS </td> 
                                             </tr>
                                             <tr> 
-                                                <td><strong>Personal Contact Programme (PCP) - </strong>No Personal Contact Programme (PCP)</td> 
+                                                <td>NEPIA Study Centre(s) will hold Personal Contact Programmes (PCP)</td> 
                                             </tr>
                                             <tr>
-                                                <td><strong>Tutor Marked Assignment (TMA) - </strong>No TMA</td>
+                                                <td>NEPIA Study Centre(s) will evaluate Tutor Marked Assignments (TMA)</td>
                                             </tr>
                                             <tr>
-                                                <td><strong>Practicals - </strong>No Practicals</td>
+                                                <td>NEPIA Study Centre(s) will facilitate learners for online registration for admission and online submission of examination form and fees</td>
                                             </tr>
                                             <tr>
-                                                <td><strong>Practical Exam - </strong>At the Identified Study Centre to be notified during theory paper - For Stream 3 & 4
-                                                    Round the Year - For Stream 3 & 4</td>
+                                                <td>NEPIA Study Centre(s) will Conduct Practical Examination as per NIOS instructions/guidelines</td>
                                             </tr>
 
                                         </tbody>
                                     </table> 
                                 </div>
-                                <h4>Important Section</h4>
+                                <h4>Online Admission Procedure for NEPIA</h4>
+                                <div class="data--table">
+                                    <table class="table table-bordered"> 
+                                        <tbody>
+                                            <tr> 
+                                                <td>At NEPIA Centre through online process on the portal sdmis.nios.ac.in</td> 
+                                            </tr>
+                                            <tr> 
+                                                <td>NIOS will be providing online registration portal for admission (sdmis.nios.ac.in)</td> 
+                                            </tr>
+                                            <tr>
+                                                <td>NIOS will maintain the admission database </td>
+                                            </tr> 
+                                        </tbody>
+                                    </table> 
+                            </div>
+                                <h4>Documents required to be uploaded for online Admission</h4>
+                                <div class="data--table">
+                                    <table class="table table-bordered"> 
+                                        <tbody>
+                                            <tr> 
+                                                <td>Recent colored passport size Photograph of the Army personal seeking admission in NIOS under NEPIA</td> 
+                                            </tr>
+                                            <tr> 
+                                                <td>Scanned image of the signature of the Army personal seeking admission in NIOS under NEPIA</td> 
+                                            </tr>
+                                            <tr>
+                                                <td>Date of Birth proof (copy of Aadhaar Card (with date of birth in dd/mm/yyyy format), birth certificate/original Transfer Certificate) - for Secondary (10th) </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Copy of 10th pass marksheet/certificate (for Senior Secondary (12th) </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Fee will be accepted online only. No other mode of fee payment is permitted.</td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table> 
+                                </div>
+                                <h4>For any query/clarification Please feel free to write to skp@nios.ac.in or sap@nios.ac.in</h4> 
                                 <div class="is__button--left">
-                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-3/block-1_Important_Instructions.pdf" target="_blank" class="button blue">Important Insturctions</a>
-                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-3/block-1-nios-admission.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
+                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/nepia/SOPNEPIA2018.pdf" target="_blank" class="button blue">SoP for NEPIA</a>
+                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/nepia/Process Flow - NEPIA.pdf" target="_blank" class="button orange">Process Flow - NEPIA</a>
                                 </div>
                             </div>
                         </div>   
