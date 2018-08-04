@@ -178,4 +178,28 @@ class ExamOnDemand extends BaseExamOnDemand
         }
         return [];
     }
+    
+    public static function calculateSeats($studentId)
+    {
+        $studentData = self::findByStudentId($studentId, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(!empty($studentData)){
+            foreach($studentData as $value){
+                $examCenterCalendarData = \common\models\ExamCenterCalendar::findByExamCenterCode($value->exam_center_code, [
+                    'date' => $value->proposed_date,
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                if(!empty($examCenterCalendarData)){
+                    $examCenterCalendarData->seats_consume +=1;
+                    if($examCenterCalendarData->save()){
+                        $value->confirm_date = $value->proposed_date;
+                        $value->save();
+                    }
+                }
+            }
+        }
+    }
 }

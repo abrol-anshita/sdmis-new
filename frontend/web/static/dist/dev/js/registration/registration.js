@@ -576,25 +576,25 @@ RegistrationController.CreateUpdate = (function ($) {
   
     function checkForm() {
         $('#addressBlock').on('click', function (e) {
-            if ($('#registrationform-email_verified').val() !== 1 || $('#registrationform-mobile_verified').val() !== 1) {
+            if ($('#registrationform-email_verified').val() != 1 || $('#registrationform-mobile_verified').val() != 1) {
                 e.preventDefault();
                 e.stopPropagation();
             }
         });
         $('#otherBlock').on('click', function (e) {
-            if ($('#registrationform-email_verified').val() !== 1 || $('#registrationform-mobile_verified').val() !== 1) {
+            if ($('#registrationform-email_verified').val() != 1 || $('#registrationform-mobile_verified').val() != 1) {
                 e.preventDefault();
                 e.stopPropagation();
             }
         });
         $('#basicSubmitButton').on('click', function (e) {
-            if ($('#registrationform-email_verified').val() !== 1 || $('#registrationform-mobile_verified').val() !== 1) {
+            if ($('#registrationform-email_verified').val() != 1 || $('#registrationform-mobile_verified').val() != 1) {
                 e.preventDefault();
                 e.stopPropagation();
             }
         });
         $('#xBlock').on('click', function (e) {
-            if ($('#registrationform-email_verified').val() !== 1 || $('#registrationform-mobile_verified').val() !== 1) {
+            if ($('#registrationform-email_verified').val() != 1 || $('#registrationform-mobile_verified').val() != 1) {
                 e.preventDefault();
                 e.stopPropagation();
             }
@@ -1109,6 +1109,10 @@ RegistrationController.CreateUpdate = (function ($) {
                         getCalendar({
                             nextMonth: nextMonth - 1
                         });
+                    }
+                    if(data.status == 0){
+                        $('#subjectModal').modal('hide');
+                        alert(data.message);
                     }
                 }
             });

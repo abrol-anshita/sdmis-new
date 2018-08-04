@@ -262,6 +262,7 @@ class PaymentController extends HomeController {
                     }
                 }
             }else{
+                \common\models\ExamOnDemand::calculateSeats(Yii::$app->student->identity->id);
                 \common\models\Student::generateReferenceNumber(Yii::$app->student->identity->id);
                 \common\models\Student::sendPaymentSuccessEmail(Yii::$app->student->identity->id);
             }

@@ -13,7 +13,7 @@ use common\models\base\ExamCenterCalendar as BaseExamCenterCalendar;
 class ExamCenterCalendar extends BaseExamCenterCalendar {
 
     public static function primaryKey() {
-        return ['exam_center_id', 'date'];
+        return ['exam_center_code', 'date'];
     }
 
     /**
@@ -94,7 +94,7 @@ class ExamCenterCalendar extends BaseExamCenterCalendar {
         $list = [];
         if (!empty($data)) {
             foreach ($data as $key => $value) {
-                $list[ $value['date']] =  $params['seat'] - $value['centerCount'];
+                $list[ $value['date']] =  $value['seats_available'] - $value['seats_consume'];
             }
         }
         return $list;

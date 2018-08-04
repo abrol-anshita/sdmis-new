@@ -31,7 +31,7 @@ class ExamCenterCalendar extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['exam_center_code', 'created_by', 'created_on'], 'integer'],
+            [['exam_center_code', 'created_by', 'created_on', 'seats_available', 'seats_consume'], 'integer'],
             [['date'], 'safe'],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['exam_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => ExamCenter::className(), 'targetAttribute' => ['exam_center_code' => 'code']],

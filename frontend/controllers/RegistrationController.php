@@ -664,11 +664,44 @@ class RegistrationController extends AppController {
             throw new \components\exceptions\AppException('Invalid Args supplied !!');
         }
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $proposeDate = date('Y-m-d', strtotime($postData['date']));
+        $currentDate = date('Y-m-d');
+        $currentDatePlusSixDays = date('Y-m-d', strtotime("+6 days"));
+        
+        $examCenterCalendarData = \common\models\ExamCenterCalendar::findByExamCenterCode($postData['centerId'], [
+                    'date' => $proposeDate
+                ]);
+        if(empty($examCenterCalendarData)){
+            return [
+                'status' => 0,
+                'message' => 'You can not select this date'
+            ];
+        }
+        
+        if($examCenterCalendarData['seats_available'] <= $examCenterCalendarData['seats_consume']){
+            return [
+                'status' => 0,
+                'message' => 'No seats are vacant in this date. please select some other date'
+            ];
+        }
+        
+        if($proposeDate < $currentDate){
+            return [
+                'status' => 0,
+                'message' => 'You can not select this date'
+            ];
+        }
+        if($proposeDate < $currentDatePlusSixDays){
+            return [
+                'status' => 0,
+                'message' => 'You can not select this date'
+            ];
+        }
         $model = new \common\models\ExamOnDemand;
         $model->exam_center_code = $postData['centerId'];
         $model->subject_code = $postData['subjectCode'];
         $model->student_id = $this->studentId;
-        $model->proposed_date = date('Y-m-d', strtotime($postData['date']));
+        $model->proposed_date = $proposeDate;
         if ($model->save()) {
             return [
                 'status' => 1,
