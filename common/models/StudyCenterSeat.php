@@ -108,8 +108,11 @@ class StudyCenterSeat extends BaseStudyCenterSeat
             return;
         }
         $seatModel = self::findByStudyCenterId($studyCenterId, [
-                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                    'streamCode' => Yii::$app->student->identity->stream_code,
+                    'blockCode' => Yii::$app->student->identity->block_code
         ]);
+        
         if (empty($seatModel)) {
             return;
         }
