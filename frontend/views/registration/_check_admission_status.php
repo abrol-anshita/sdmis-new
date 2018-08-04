@@ -17,7 +17,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 $form->field($model, 'email', [
                     'template' => "{label}\n <div class='input-icon'><i class='fa fa-envelope'></i>{input} </div> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->textInput(['autofocus' => true, 'placeholder' => 'Email', 'class' => 'form-control is__form__field'])
+                ->textInput(['placeholder' => 'Email', 'class' => 'form-control is__form__field'])
                 ->label('<label class="is__form__label">Email</label>');
         ?>
         <?=

@@ -168,7 +168,7 @@ class RegistrationForm extends \yii\base\Model {
 
     public function rules() {
         return [
-            [['state_code', 'course_code', 'identity_type', 'stream_code'], 'required', 'on' => self::SCENARIO_FIRST_STEP],
+            [['state_code', 'course_code', 'identity_type', 'stream_code', 'identity_no'], 'required', 'on' => self::SCENARIO_FIRST_STEP],
 //            ['identity_no', 'required', 'when' => function ($model) {
 //                    return $model->identity_type !== 'aadhar';
 //                }, 'whenClient' => "function (attribute, value) {

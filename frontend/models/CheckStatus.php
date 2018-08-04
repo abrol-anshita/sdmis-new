@@ -25,7 +25,11 @@ class CheckStatus extends Model
             ['email', 'email'],
             ['reference_no', 'string'],
             ['enrollment_no', 'string'],
-            
+            ['email', 'required', 'when' => function ($model) {
+                return $model->reference_no == NULL;
+            }, 'whenClient' => "function (attribute, value) {
+                return $('#checkstatus-reference_no').val() == '';
+            }"],
             ['email', 'exist',
                 'targetClass' => '\common\models\Student',
                 'filter' => ['is_active' => \common\models\caching\ModelCache::IS_ACTIVE_YES],
