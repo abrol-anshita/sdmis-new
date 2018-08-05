@@ -37,8 +37,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             ]);
         }
         catch (\Exception $ex) { 
-            print_r($ex->getTraceAsString()); die;
-            //throw new \components\exceptions\AppException($ex->getMessage());
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
 
@@ -129,7 +128,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         if ($model === NULL) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-
+        
+        $this->__validateAccess($model);
         return $this->render('view_details', [
                     'model' => $model,
                     'type' => $this->type,
@@ -139,36 +139,59 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
     
     public function actionAddShortFee($guid)
     {
-        $student = \common\models\Student::findByGuid($guid);
-        if(empty($student)){
-            throw new \components\exceptions\AppException("Sorry, You trying to access student doesn't exist or deleted.");
+        $model = \common\models\Student::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        $model = new \frontend\modules\admin\models\ShortFee;
-        $model->student_id = $student['id'];
-        $model->stream_code = $student['stream_code'];
-        
-        $studentFeeModel = \common\models\StudentFee::findByStudentId($student['id'], [
-            'module' => \common\models\StudentFee::MODULE_SHORT_FEE,
-            'payStatus' => 0
+
+        $this->__validateAccess($model);
+
+        $feeModel = new \frontend\modules\admin\models\ShortFee;
+        $feeModel->student_id = $model->id;
+        $feeModel->stream_code = $model->stream_code;
+
+        $studentFeeModel = \common\models\StudentFee::findByStudentId($model->id, [
+                    'module' => \common\models\StudentFee::MODULE_SHORT_FEE,
+                    'payStatus' => 0
         ]);
-        
-        if(!empty($studentFeeModel)){
-            $model->amount = $studentFeeModel['total_fee'];
+
+        if (!empty($studentFeeModel)) {
+            $feeModel->amount = $studentFeeModel['total_fee'];
         }
-        
+
         if (Yii::$app->request->isPost) {
-            $postParms = Yii::$app->request->post();
-            if ($model->load($postParms) && $model->validate() && $model->save()) {
+            if ($feeModel->load(Yii::$app->request->post()) && $feeModel->validate() && $feeModel->save()) {
                 $this->setSuccessMessage('Short fee Added successfully.');
-                return $this->redirect(['student/view-detils', 'guid' => $guid]);
+                return $this->redirect(['student/view-details', 'guid' => $guid]);
             }
         }
+
         return $this->render('short_fee', [
-            'model' => $model,
-            'saved' => 0,
+                    'model' => $feeModel,
+                    'saved' => 0,
         ]);
     }
-    
-   
+
+    private function __validateAccess($model)
+    {
+        //Validation against regional verifier and maker
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            if ($model->regional_code !== $this->regionalCode) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+        }
+
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            if ($model->regional_code !== $this->regionalCode || $model->pay_status !== \common\models\Student::PAY_STATUS_PAID) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+        }
+
+        if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
+            if (!\yii\helpers\ArrayHelper::isIn($model->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE,]) || $model->pay_status !== \common\models\Student::PAY_STATUS_PAID) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+        }
+    }
 
 }

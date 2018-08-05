@@ -122,6 +122,9 @@ class VerifierController extends StudentController
                 if (empty($model->enrollment_no) && $model->stream_code === \common\models\Stream::STREAM_1CODE) {
                     (new \common\models\Student)->assignFirstStreamEnrollment($model->id);
                 }
+                else if (empty($model->enrollment_no) && $model->stream_code === \common\models\Stream::STREAM_2CODE) {
+                    (new \common\models\Student)->assignSecondStreamEnrollment($model->id);
+                }
                 else {
                     (new \common\models\Student)->generateOtherStreamEnrollment($model->id);
                 }

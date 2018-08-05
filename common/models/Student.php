@@ -367,29 +367,103 @@ class Student extends BaseStudent implements IdentityInterface
         }
         return TRUE;
     }
+    
+    public function assignSecondStreamEnrollment($studentId)
+    {
+        $studentModel = Student::findById($studentId, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+        if ($studentModel == NULL) {
+            return FALSE;
+        }
 
+        $params = [
+            'selectCols' => [
+                'student_study_center.*', 'study_center.code'
+            ],
+            'joinStudyCenter' => TRUE,
+            'orderBy' => 'perference ASC',
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+        $allocated = FALSE;
+        $studentStudyCenterModel = StudentStudyCenter::findByStudentId($studentModel->id, $params);
+        if (!empty($studentStudyCenterModel)) {
+            foreach ($studentStudyCenterModel as $studentStudyCenter) {
+                $seatsParams = [
+                    'streamCode' => $studentModel->stream_code,
+                    'blockCode' => $studentModel->block_code,
+                    'academicYearCode' => $studentModel->academic_year_code
+                ];
+                $studyCenterSeats = StudyCenterSeat::findByStudyCenterId($studentStudyCenter['study_center_id'], $seatsParams);
+                if ($studyCenterSeats === NULL) {
+                    continue;
+                }
+                $isSheetAvailable = $studyCenterSeats['seats_available'] - $studyCenterSeats['seats_consumed'] - $studyCenterSeats['preference1'];
+                if ($isSheetAvailable <= 0) {
+                    continue;
+                }
+
+                if ($this->generateSecondStreamEnrollment($studentModel, $studentStudyCenter)) {
+                    $allocated = TRUE;
+                    break;
+                }
+            }
+        }
+        return $allocated;
+    }
+
+    public function generateSecondStreamEnrollment($studentModel, $studentStudyCenter)
+    {
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+            $streamCode = $studentModel->stream_code;
+            $regionalCode = (sizeof($studentModel->regional_code) > 2) ? substr($studentModel->regional_code, -2) : $studentModel->regional_code;
+            $academicYearCode = substr($studentModel->academic_year_code, -2);
+            $courseCode = $studentModel->course_code;
+
+            $buildStr = $streamCode . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
+            $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0)) + 1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' and regional_code = '{$regionalCode}' AND stream_code = '{$streamCode}' and existing_learner = 0) AS mu
+                    SET s.enrollment_no = mu.newEnrollment, s.study_center_id = {$studentStudyCenter['study_center_id']}  WHERE s.id = $studentModel->id";
+
+            Yii::$app->db->createCommand($query)->execute();
+            
+            StudyCenterSeat::updateAll([
+                'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
+            ], 'study_center_id := studyCenterId', [':studyCenterId' => $studentStudyCenter['study_center_id']]);
+
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            return FALSE;
+        }
+        return TRUE;
+    }
+    
     public function generateOtherStreamEnrollment($studentId)
     {
         $studentModel = Student::findById($studentId, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
         if ($studentModel == NULL) {
             return FALSE;
         }
-        //condition
-        //stream 2 assign study center
-        
 
-        $streamCode = $studentModel->stream_code;
-        $regionalCode = (sizeof($studentModel->regional_code) > 2) ? substr($studentModel->regional_code, -2) : $studentModel->regional_code;
-        $academicYearCode = substr($studentModel->academic_year_code, -2);
-        $courseCode = $studentModel->course_code;
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+            $streamCode = $studentModel->stream_code;
+            $regionalCode = (sizeof($studentModel->regional_code) > 2) ? substr($studentModel->regional_code, -2) : $studentModel->regional_code;
+            $academicYearCode = substr($studentModel->academic_year_code, -2);
+            $courseCode = $studentModel->course_code;
 
-        $buildStr = $streamCode . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
+            $buildStr = $streamCode . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
+            $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0)) + 1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' and regional_code = '{$regionalCode}' AND stream_code = '{$streamCode}' and existing_learner = 0) AS mu
+                    SET s.enrollment_no = mu.newEnrollment WHERE s.id = $studentModel->id";
 
+            Yii::$app->db->createCommand($query)->execute();
 
-        $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0)) + 1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' and regional_code = '{$regionalCode}' AND stream_code = '{$streamCode}' and existing_learner = 0) AS mu
-                    SET s.enrollment_no = mu.newEnrollment  WHERE s.id = $studentId";
-
-        Yii::$app->db->createCommand($query)->execute();
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            return FALSE;
+        }
         return TRUE;
     }
 

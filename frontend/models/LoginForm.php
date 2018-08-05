@@ -47,7 +47,12 @@ class LoginForm extends Model
         if (!$this->hasErrors()) {
             $student = $this->getStudent();
             if (!$student || !$student->validatePassword($this->password)) {
-                $this->addError($attribute, 'Incorrect username number or password.');
+                if($student && $student->is_ftl <= 0) {
+                   $this->addError($attribute, 'Your password has been reset due to technical issue with server. Please use mobile number as a password.'); 
+                }
+                else {
+                    $this->addError($attribute, 'Incorrect username number or password.');
+                }
             }
         }
     }
@@ -60,6 +65,7 @@ class LoginForm extends Model
     public function login()
     {
         if ($this->validate()) {
+            Student::updateAll(['is_ftl' => 1], 'id=:id', [':id' => $this->_student->id]);
             return Yii::$app->student->login($this->getStudent(), $this->rememberMe ? 3600 * 24 * 30 : 0);
         }
         else {
