@@ -21,7 +21,11 @@ class RegistrationController extends AppController {
         $controllerBehaviors = [
             'ajax' => [
                 'class' => \components\filters\AjaxFilter::className(),
-                'only' => ['get-district', 'send-otp', 'validate-otp', 're-send-otp', 'get-board-detail', 'get-state', 'get-pincode', 'get-exam-center', 'submit-study-center', 'remove-study-center', 'check-study-center-status', 'check-student-data', 'check-subject']
+                'only' => [
+                            'check-existing-student','get-district', 'send-otp', 'validate-otp', 're-send-otp', 
+                            'get-board-detail', 'get-state', 'get-pincode', 'get-exam-center', 'submit-study-center', 
+                            'remove-study-center', 'check-study-center-status', 'check-student-data', 'check-subject'
+                            ]
             ],
             'access' => [
                 'class' => \components\behaviors\AccessControl::className(),
@@ -33,7 +37,8 @@ class RegistrationController extends AppController {
                         'roles' => ['?'],
                     ],
                     [
-                        'actions' => ['home', 'basic-detail', 'optional-detail', 'subject', 'exam-center', 'study-center', 'document-upload', 'review'],
+                        'actions' => ['home', 'basic-detail', 'optional-detail', 'subject', 'exam-center', 'study-center',
+                            'document-upload', 'review'],
                         'allow' => true,
                         'roles' => ['@'],
                     ],
@@ -1140,6 +1145,32 @@ class RegistrationController extends AppController {
             'shortFee' => $shortFee,
             'comments' => $comments
         ]);
+    }
+    
+    public function actionCheckExistingStudent()
+    {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            if (empty($postData['enrollmentNo']) || empty($postData['enrollmentNo'])) {
+                throw new \components\exceptions\AppException('Invalid Args !!');
+            }
+            if (empty($postData['courseCode']) || empty($postData['courseCode'])) {
+                throw new \components\exceptions\AppException('Invalid Args !!');
+            }
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $student = \common\models\ExistingStudents::checkValidity($postData);
+            
+            if($student == false){
+                return [
+                    'status' => 0,
+                    'message' => 'Invalid Enrollment Number'
+                ];
+            }
+            
+            return [
+                'status' => 1
+            ];
+        }
     }
 
 }

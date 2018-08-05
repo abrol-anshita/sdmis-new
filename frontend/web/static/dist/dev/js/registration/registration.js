@@ -17,6 +17,7 @@ RegistrationController.CreateUpdate = (function ($) {
         validateSubject();
         getExamCenterData();
         getStudyCenterData();
+        checkExistingStudent();
         $('#state-reset').on('click', function(){
            location.reload(); 
         });
@@ -79,7 +80,44 @@ RegistrationController.CreateUpdate = (function ($) {
             }
         });
     };
-
+    
+    function checkExistingStudent()
+    {
+        $('#StateSelection').on('beforeSubmit', function(e){
+            var existingLearner = $('#registrationform-existing_learner').val();
+            var enrollmentNo = $('#registrationform-enrolment_no').val();
+            var courseCode = $('#registrationform-course_code').val();
+            var result = false;
+            if(existingLearner == 1){
+                if(enrollmentNo === 'undefined' || enrollmentNo === ''){
+                    alert('Please enter enrollment no.');
+                    return;
+                }
+                if(courseCode === 'undefined' || courseCode === ''){
+                    alert('Please select a course.');
+                    return;
+                }
+                
+                $.ajax({
+                    url: 'check-existing-student',
+                    method: 'post',
+                    data: {enrollmentNo: enrollmentNo, courseCode: courseCode},
+                    success: function(data){
+                        if(data.status == 1){
+                            result = true;
+                        }
+                        if(data.status == 0){
+                            alert(data.message);
+                        }
+                    },
+                    async: false
+                });
+                if(result === false){
+                    return false;
+                }
+            }
+        });
+    }
     function nameHint() {
         $('#registrationform-name').on('change', function () {
             var name = $('#registrationform-name').val();

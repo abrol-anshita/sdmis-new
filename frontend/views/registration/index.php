@@ -100,7 +100,7 @@ $form = ActiveForm::begin([
                                         <div class="col-12"> 
                                             <div class="is__button__container is__button__container--right">
                                                 <?= Html::button('Reset', ['class' => 'button button--right-res-full button--small button--radius blue', 'name' => 'button', 'id' => 'state-reset']) ?>
-                                                <?= Html::submitButton('Submit', ['class' => 'button button--right-res-full button--small button--radius blue', 'name' => 'button']) ?>
+                                                <?= Html::submitButton('Submit', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'stateButton']) ?>
                                             </div>
 
                                         </div>

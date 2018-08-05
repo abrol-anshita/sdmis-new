@@ -1,0 +1,106 @@
+<?php
+
+namespace common\models;
+
+use Yii;
+use common\models\base\ExistingStudents as BaseExistingStudents;
+
+
+class ExistingStudents extends BaseExistingStudents
+{
+
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName.'.*');
+        }
+
+        if (isset($params['enrollmentNo'])) {
+            $modelAQ->andWhere($tableName.'.ENROL_N =:enrollmentNo', [':enrollmentNo' => $params['enrollmentNo']]);
+        }
+
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+
+    public static function findByEnrollmentNo($enrollmentNo, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['enrollmentNo' => $enrollmentNo], $params));
+    }
+    
+    public static function checkValidity($params = [])
+    {
+        if($params['enrollmentNo'] == NULL){
+            return false;
+        }
+        
+        if($params['courseCode'] == NULL){
+            return false;
+        }
+        $student = self::findByEnrollmentNo($params['enrollmentNo']);
+        
+        if(empty($student)){
+            return false;
+        }
+//        print"<pre>";var_dump($student['COURSE']);die;
+        if($student['TOT_RES'] == 'RW'){
+            return false;
+        }
+        
+        if($student['COURSE']  != $params['courseCode']){
+            return false;
+        }
+        
+        $currentDate = date("Y-m-d");
+        $exam = $student['ExamValidUpto'];
+        $odes = $student['ODESValidUpto'];
+        
+        if(!empty($exam) && !empty($odes)){
+//            
+            $examMonth = substr($exam, 0, 2);
+            $examYear = substr($exam, 2, 5);
+            $odesMonth = substr($odes, 0, 2);
+            $odesYear = substr($odes, 2, 5);
+            $examDate = date("Y-m-d", mktime(0, 0, 0, $examMonth+1,0,$examYear));
+            $odesDate = date("Y-m-d", mktime(0, 0, 0, $odesMonth+1,0,$odesYear));
+//            print"<pre>";var_dump($examDate, $currentDate, $examDate < $odesDate);die;
+            $odes = $student['ODESValidUpto'];
+            if($examDate < $odesDate){
+                return false;
+            }
+            
+            if($examDate > $currentDate){
+                return false;
+            }
+            
+            return true;
+        }
+        if(!empty($exam)){
+            $examMonth = substr($exam, 0, 2);
+            $examYear = substr($exam, 2, 5);
+            $examDate = date("Y-m-d", mktime(0, 0, 0, $examMonth+1,0,$examYear));
+            if($examDate > $currentDate){
+                return false;
+            }
+            return true;
+        }
+        
+        if(!empty($odes)){
+            $odesMonth = substr($odes, 0, 2);
+            $odesYear = substr($odes, 2, 5);
+            $odesDate = date("Y-m-d", mktime(0, 0, 0, $odesMonth+1,0,$odesYear));
+            if($odesDate > $currentDate){
+                return false;
+            }
+            return true;
+        }
+        
+//        print"<pre>";var_dump($currentDate);die;
+        
+    }
+}
