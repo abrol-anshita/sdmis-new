@@ -105,7 +105,17 @@ class RegistrationController extends AppController {
                 } else if (Yii::$app->session->get('stream_code') == 4 && $model->course_code == 1) {
                     Yii::$app->session->set('stream_code', 3);
                 }
-
+                
+                if(Yii::$app->session->get('stream_code') >= 3){
+                    
+                    $blockCode = \common\models\Block::getActiveBlock(Yii::$app->session->get('stream_code'));
+                    if(empty($blockCode)){
+                        throw new \components\exceptions\AppException('Block Date not found !!');
+                    }
+                    Yii::$app->session->set('block_code', $blockCode);
+                    
+                }
+                    
                 Yii::$app->session->set('state_code', $model->state_code);
                 Yii::$app->session->set('identity_type', $model->identity_type);
                 Yii::$app->session->set('identity_no', $model->identity_no);
@@ -141,15 +151,30 @@ class RegistrationController extends AppController {
             $model->course_code = Yii::$app->session->get('course_code');
             $model->existing_learner = Yii::$app->session->get('existing_learner');
             $model->enrolment_no = Yii::$app->session->get('enrolment_no');
-            
+            if($model->existing_learner == 1){
+                $model->loadExistingData();
+            }
         }
-        $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP;
+//        print"<pre>";var_dump($model);die;
+        if($model->existing_learner == 1){
+            $model->scenario = RegistrationForm::SCENARIO_EXISTING_LEARNER;
+        } else {
+            $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP;
+        }
+        
         if (Yii::$app->request->isPost) {
 
             $model->load(Yii::$app->request->post());
-
+//            if($model->validate()){
+//                print"<pre>";var_dump($model);die;
+//            }else{
+//                print"<pre>";var_dump($model->getErrors());die;
+//            }
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();
+                if($model->existing_learner == 1){
+                    return $this->redirect(['subject']);
+                }
                 return $this->redirect(['optional-detail']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -161,6 +186,10 @@ class RegistrationController extends AppController {
         if ($this->_studentModel->form_step < 1) {
             return $this->redirect(['basic-detail']);
         }
+        if ($this->_studentModel->existing_learner == 1) {
+            return $this->redirect(['basic-detail']);
+        }
+        
         $StudentGuid = $this->_studentModel->guid;
         if (empty($StudentGuid)) {
             return $this->redirect(['/auth/login']);

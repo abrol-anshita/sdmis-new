@@ -7,8 +7,10 @@ use yii\bootstrap\ActiveForm;
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
 $filled_state = Yii::$app->session->get('filled_state');
+$disableClassEl = '';
 $disableClass = '';
 $disableClassAddr = '';
+$disableClassEl = $model->existing_learner == 1 ? 'disabled' : '';
 $disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? 'disabled' : '';
 $disableClassAddr = !empty($model->same_as_permanent_address) ? 'disabled' : '';
 $courseCode = Yii::$app->student->isGuest ? Yii::$app->session->get('course_code') : Yii::$app->student->identity->course_code;
@@ -47,6 +49,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                     $form->field($model, 'name', [
                                                         'template' => "{label}\n {input}\n <span class='aditional-text'>Display Name: First Name: <span id='first-name'></span> , Middle Name: <span id='middle-name'></span>, Last Name: <span id='last-name'></span></span>{hint}\n{error}",
+                                                        'options' => ['class' => 'form-group ' . $disableClassEl],
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                     ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Candidate\'s Full Name'])
                                                     ->label('<span class="is__form__label--title">Name of Candidate</span>
@@ -57,6 +60,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                     $form->field($model, 'father_name', [
                                                         'template' => "{label}\n {input}\n <span class='aditional-text'>Display Name: First Name: <span id='father-first-name'></span> , Middle Name: <span id='father-middle-name'></span>, Last Name: <span id='father-last-name'></span></span>{hint}\n{error}",
+                                                        'options' => ['class' => 'form-group ' . $disableClassEl],
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
                                                     ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Father\'s Name'])
                                                     ->label('<span class="is__form__label--title">Father\'s Name</span>
@@ -67,6 +71,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                     $form->field($model, 'mother_name', [
                                                         'template' => "{label}\n {input}\n <span class='aditional-text'>Display Name: First Name: <span id='mother-first-name'></span> , Middle Name: <span id='mother-middle-name'></span>, Last Name: <span id='mother-last-name'></span></span>{hint}\n{error}",
+                                                        'options' => ['class' => 'form-group ' . $disableClassEl],
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
                                                     ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Mother\'s Name'])
                                                     ->label('<span class="is__form__label--title">Mother\'s Name</span>
@@ -76,6 +81,7 @@ $form = ActiveForm::begin([
                                         <div class="col-12 col-md-4">
                                             <?=
                                                     $form->field($model, 'date_of_birth', [
+                                                        'options' => ['class' => 'form-group ' . $disableClassEl],
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
                                                     ->textInput(['maxlength' => true, 'class' => 'date_of_birth form-control is__form__field', 'placeholder' => 'dd-mm-yyyy', 'data-course' => $courseCode])
                                                     ->label('<span class="is__form__label--title">Date of Birth</span>
@@ -86,6 +92,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                     $form->field($model, 'gender', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'options' => ['class' => 'form-group ' . $disableClassEl],
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                     ->dropDownList($model->getGender(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Gender'])
                                                     ->label('<span class="is__form__label--title">Gender</span>');
@@ -94,6 +101,7 @@ $form = ActiveForm::begin([
                                         <div class="col-12 col-md-4">
                                             <?=
                                                     $form->field($model, 'aadhaar_no', [
+                                                        'options' => ['class' => 'form-group ' . $disableClassEl],
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
                                                     ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Aadhar Number'])
                                                     ->label('<span class="is__form__label--title">Aadhar Number</span>');
@@ -136,6 +144,7 @@ $form = ActiveForm::begin([
                             </div>
                         </div>             
                     </div>
+                    <?php if($model->existing_learner != 1){ ?>
                     <div class="card">
                         <div class="card-header is__accordion__header" id="headingTwo">
                             <h5 class="mb-0">
@@ -494,6 +503,7 @@ $form = ActiveForm::begin([
                                 </div>
                             </div>
                         </div>
+                    <?php } ?>
                     <?php } ?>
                     <div class="is__accordion__paging white--bg">
                         <?= Html::a('Previous', ['index'], ['class' => 'is__accordion__paging--prev ' . $disableClass, 'name' => 'button']) ?>

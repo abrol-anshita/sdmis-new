@@ -157,9 +157,11 @@ class RegistrationForm extends \yii\base\Model {
     public $isOtherCertiUpload;
     public $isXCertiUpload;
     public $isPrevMarksheetUpload;
+    public $reference_no;
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
+    const SCENARIO_EXISTING_LEARNER = 'existingLearner';
     const SCENARIO_THIRD_STEP = 'thirdStep';
     const SCENARIO_FOURTH_STEP = 'fourthStep';
     const SCENARIO_FIFTH_STEP = 'fifthStep';
@@ -211,10 +213,11 @@ class RegistrationForm extends \yii\base\Model {
             [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender',
             'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
-
+            [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender'], 'required', 'on' => self::SCENARIO_EXISTING_LEARNER],
             [['email'], 'email'],
             [['mobile_no'], 'string', 'max' => 10],
-            [['aadhaar_no'], 'string', 'max' => 12],
+            [['aadhaar_no', 'enrollment_no'], 'string', 'max' => 12],
+            [['reference_no'], 'string'],
             [['date_of_birth'], 'date', 'format' => 'php:d-m-Y'],
             [['name'], 'compare', 'compareAttribute' => 'father_name', 'operator' => '!=', 'message' => 'Name should not exactly match with Father\'s Name.'],
             [['name'], 'compare', 'compareAttribute' => 'mother_name', 'operator' => '!=', 'message' => 'Name should not exactly match with Mother\'s Name.'],
@@ -400,6 +403,11 @@ class RegistrationForm extends \yii\base\Model {
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
             'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence'];
+        $scenarios[self::SCENARIO_EXISTING_LEARNER] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
+            'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
+            'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
+            'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
+            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'reference_no'];
 
         $scenarios[self::SCENARIO_THIRD_STEP] = ['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
             , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
@@ -515,6 +523,35 @@ class RegistrationForm extends \yii\base\Model {
         $this->x_board = $studentModel['x_board'];
         $this->pursuing_pilot_licence = $studentModel['persuing_pilot_licence'];
         $this->previous_qualification = $studentModel['previous_qualification_id'];
+        $this->reference_no = $studentModel['reference_no'];
+    }
+    
+    public function loadExistingData()
+    {
+        $student = \common\models\ExistingStudents::checkValidity([
+            'enrollmentNo' => $this->enrolment_no,
+            'courseCode' => $this->course_code
+        ]);
+        
+        if(empty($student)){
+            throw new \components\exceptions\AppException('Invalid Enrollment Number !!');
+        }
+        
+        $studentData = \common\models\ExistingStudents::findByEnrollmentNo($this->enrolment_no);
+        $bdate = date('d-m-Y', strtotime($studentData['BDATE']));
+        $this->name = $studentData['NAME'];
+        $this->father_name = $studentData['FNAME'];
+        $this->mother_name = $studentData['MNAME'];
+        $this->date_of_birth = $bdate;
+        if($studentData['SEX'] == 1){
+            $this->gender = 'male';
+        }elseif ($studentData['SEX'] == 2) {
+            $this->gender = 'female';
+        }elseif ($studentData['SEX'] == 3) {
+            $this->gender = 'transgender';
+        }
+        $this->reference_no = $studentData['ENROL'];
+        $this->aadhaar_no = $studentData['AADHAAR'];
     }
 
     public function validateBasicDetail() {
@@ -594,8 +631,13 @@ class RegistrationForm extends \yii\base\Model {
         $student->x_board = $this->x_board;
         $student->persuing_pilot_licence = $this->pursuing_pilot_licence;
         $student->previous_qualification_id = $this->previous_qualification;
+        $student->reference_no = $this->reference_no;
         if (empty($student->guid)) {
-            $student->form_step = 1;
+            if($student->existing_learner == 1){
+                $student->form_step = 2;
+            }else{
+                $student->form_step = 1;
+            }
             $password = Yii::$app->security->generateRandomString(8);
             $student->setPassword($password);
             $student->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(); //Yii::$app->security->generateRandomString(6)

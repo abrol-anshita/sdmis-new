@@ -42,6 +42,14 @@ class ExistingStudents extends BaseExistingStudents
         if($params['courseCode'] == NULL){
             return false;
         }
+        $data = \common\models\Student::findByKeys([
+            'enrolmentNo' => $params['enrollmentNo'],
+            'existOnly' => true,
+        ]);
+        if($data){
+            return false;
+        }
+        
         $student = self::findByEnrollmentNo($params['enrollmentNo']);
         
         if(empty($student)){
