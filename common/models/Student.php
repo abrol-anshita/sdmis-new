@@ -265,25 +265,106 @@ class Student extends BaseStudent implements IdentityInterface
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['mobileNo' => $mobileNo], $params));
     }
     
-    public function generateFirstStreamEnrollment($studentId)
+    public function assignFirstStreamEnrollment($studentId)
     {
- 
         $studentModel = Student::findById($studentId, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
         if ($studentModel == NULL) {
             return FALSE;
         }
+        
+        $allocated = FALSE;
+        
+        $params = [
+            'selectCols' => [
+               'student_study_center.*', 'study_center.code' 
+            ],
+            'joinStudyCenter' => TRUE,
+            'orderBy' => 'perference ASC',
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+       $studentStudyCenterModel = StudentStudyCenter::findByStudentId($studentModel->id, $params);
+       if (!empty($studentStudyCenterModel)) {
+            foreach ($studentStudyCenterModel as $studentStudyCenter) {
+                $seatsParams = [
+                    'streamCode' => $studentModel->stream_code,
+                    'blockCode' => $studentModel->block_code,
+                    'academicYearCode' => $studentModel->academic_year_code
+                ];
+                $studyCenterSeats = StudyCenterSeat::findByStudyCenterId($studentStudyCenter['study_center_id'], $seatsParams);
+                if($studyCenterSeats === NULL) {
+                    continue;
+                }
+                if ($studentStudyCenter['perference'] === 1) {
+                    $isSheetAvailable = $studyCenterSeats['seats_available'] - $studyCenterSeats['seats_consumed'];
+                    if ($isSheetAvailable <= 0) {
+                        continue;
+                    }
+                    if ($this->generateFirstStreamEnrollment($studentModel, $studentStudyCenter, TRUE)) {
+                        $allocated = TRUE;
+                        break;
+                    }
+                }
+                else {
+                    $isSheetAvailable = $studyCenterSeats['seats_available'] - $studyCenterSeats['seats_consumed'] - $studyCenterSeats['preference1'];
+                    if ($isSheetAvailable <= 0) {
+                        continue;
+                    }
+                    
+                    if ($this->generateFirstStreamEnrollment($studentModel, $studentStudyCenter, FALSE)) {
+                        $allocated = TRUE;
+                        break;
+                    }
+                }
+            }
+        }
+        
+        return $allocated;
+    }
+    
+    
+    
+    public function generateFirstStreamEnrollment($studentModel, $studyCenterModel, $isFirstPreference)
+    {
+        // 1 Stream 
+        // study center seat
+        // is study center inactive or not
+        // sudy 500 : // availabe -consumed > 0 -> available for assginment
+        // after allocate : seats consumed counter + 1
+        // after allocate : prefence1 counter - 1
+        // 2 , 3 Stream
+        //  is study center inactive or not
+        //  availabe -consumed-preference1 > 0 -> available for assginment
+        //  after allocate : consumed + 1
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+            $studentCenterCode = $studyCenterModel['code'];
+            $academicYearCode = substr($studentModel->academic_year_code, -2);
+            $courseCode = $studentModel->course_code;
 
-        $studentCenterCode = $studentModel->studyCenter->code;
-        $academicYearCode = substr($studentModel->academic_year_code, -2);
-        $courseCode = $studentModel->course_code;
+            $buildStr = $studentCenterCode . '' . $academicYearCode . '' . $courseCode;
 
-        $buildStr = $studentCenterCode . '' . $academicYearCode . '' . $courseCode;
+            $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0) + 1, 3, 0)) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' AND study_center_id = '{$studyCenterModel['study_center_id']}' ) as mu
+                  SET s.enrollment_no = mu.newEnrollment, s.study_center_id = {$studyCenterModel['study_center_id']} WHERE s.id = $studentModel->id";
 
-        $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0) + 1, 3, 0)) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' AND study_center_id = '{$studentModel->studyCenter->id}' ) as mu
-                  SET s.enrollment_no = mu.newEnrollment WHERE s.id = $studentId";
+            Yii::$app->db->createCommand($query)->execute();
 
-
-        Yii::$app->db->createCommand($query)->execute();
+            if ($isFirstPreference) {
+                StudyCenterSeat::updateAll([
+                    'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
+                    'preference1' => new \yii\db\Expression('preference1-1')
+                        ], 'study_center_id := studyCenterId', [':studyCenterId' => $studyCenterModel['study_center_id']]);
+            }
+            else {
+                StudyCenterSeat::updateAll([
+                    'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
+                        ], 'study_center_id := studyCenterId', [':studyCenterId' => $studyCenterModel['study_center_id']]);
+            }
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            return FALSE;
+        }
         return TRUE;
     }
 
@@ -293,6 +374,9 @@ class Student extends BaseStudent implements IdentityInterface
         if ($studentModel == NULL) {
             return FALSE;
         }
+        //condition
+        //stream 2 assign study center
+        
 
         $streamCode = $studentModel->stream_code;
         $regionalCode = (sizeof($studentModel->regional_code) > 2) ? substr($studentModel->regional_code, -2) : $studentModel->regional_code;

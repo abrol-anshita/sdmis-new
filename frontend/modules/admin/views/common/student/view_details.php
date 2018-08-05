@@ -118,6 +118,7 @@ $isMaker = Yii::$app->user->hasMakerRole();
            
             <?= $this->render('partials/_previous-subjects.php', ['model' => $model]) ?>
             <?= $this->render('partials/_exam-center-details', ['model' => $model]) ?>
+            <a href="<?= yii\helpers\Url::toRoute(['add-short-fee', 'guid' => $model->guid])?>" class="button blue pull-right">Add Short Fee</a>
         </div>
     </div>
 </section>

@@ -102,11 +102,19 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                     'attribute' => 'email',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                       $emailArr = explode('@', $model->email);
+                                        $maskData = \components\Helper::mask($emailArr[0], 0, (strlen($emailArr[0]) - 3));
+                                        return $maskData . '@' . $emailArr[1];
+                                    },
                                 ],
                                 [
                                     'attribute' => 'mobile_no',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return components\Helper::mask($model->mobile_no, 0, 7);
+                                    },
                                 ],
                                 [
                                     'attribute' => 'is_books_sent',
@@ -138,15 +146,8 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                 [
                                     'header' => 'Action',
                                     'class' => 'yii\grid\ActionColumn',
-                                    'template' => '{shortFee}{update} {bookStatus}',
+                                    'template' => '{update} {bookStatus}',
                                     'buttons' => [
-                                        'shortFee' => function ($url, $model, $key) {
-                                            return Html::a('Short Fee', yii\helpers\Url::toRoute(['add-short-fee', 'guid' => $model->guid]), [
-                                                        'title' => Yii::t('yii', 'view Details'),
-                                                        'class' => 'update',
-                                                        'target' => '_blank'
-                                            ]);
-                                        },
                                         'update' => function ($url, $model, $key) use($actionUrl) {
                                             return Html::a('<i class="fa fa-eye"></i>', (isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ), [
                                                         'title' => Yii::t('yii', 'view Details'),

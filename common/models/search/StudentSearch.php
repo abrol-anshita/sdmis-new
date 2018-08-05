@@ -92,10 +92,16 @@ class StudentSearch extends \common\models\Student
         if (isset($this->regional_code) && !empty($this->regional_code)) {
             $query->innerJoin('study_center', 'study_center.id = student.study_center_id');
             $query->andWhere('study_center.regional_center_code =:regionalCode', [':regionalCode' => $this->regional_code]);
+
+            $paystatus = ($this->type == Student::PAY_STATUS_PAID) ? 1 : 0;
+            $query->andFilterWhere(['student.pay_status' => $paystatus]);
         }
-        
+
         if ($this->onDemand) {
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_3ID, \common\models\Stream::STREAM_4ID]]);
+        
+            $paystatus = ($this->type == Student::PAY_STATUS_PAID) ? 1 : 0;
+            $query->andFilterWhere(['student.pay_status' => $paystatus]);
         }
 
         $query->andFilterWhere([

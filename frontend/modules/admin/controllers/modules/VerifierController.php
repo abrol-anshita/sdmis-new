@@ -28,6 +28,7 @@ class VerifierController extends StudentController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
+        $this->type = \common\models\Student::TYPE_PAID;
         $this->regionalCode = $userConnectionModel['regional_code'];
 
         return parent::beforeAction($action);
@@ -95,6 +96,11 @@ class VerifierController extends StudentController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
+        //check student all document is approved or not
+        if(\common\models\StudentDocument::checkPendingOrRejectedDoc($model->id, ['existOnly' => TRUE])) {
+          throw new \components\exceptions\AppException('Sorry, All Document is not verified.');  
+        }
+        
         if (Yii::$app->user->identity->role_id === \common\models\Role::ROLE_VERIFIER) {
             if ($model->application_status == \common\models\Student::APPLICATION_STATUS_VERIFIED) {
                 throw new \components\exceptions\AppException('Oops! Admission is already verified.');
@@ -113,8 +119,8 @@ class VerifierController extends StudentController
 
         try {
             if ($model->save(TRUE, ['application_status']) && $model->application_status == \common\models\Student::APPLICATION_STATUS_APPROVED) {
-                if (empty($model->enrollment_no) && $model->stream_code === \common\models\Stream::STREAM_1ID) {
-                    (new \common\models\Student)->generateFirstStreamEnrollment($model->id);
+                if (empty($model->enrollment_no) && $model->stream_code === \common\models\Stream::STREAM_1CODE) {
+                    (new \common\models\Student)->assignFirstStreamEnrollment($model->id);
                 }
                 else {
                     (new \common\models\Student)->generateOtherStreamEnrollment($model->id);
@@ -154,13 +160,13 @@ class VerifierController extends StudentController
             $model->application_status = $postParams['type'];
             $result = $model->save(TRUE, ['application_status']);
 
-//            if ($result && $model->application_status == \common\models\Student::APPLICATION_STATUS_REJECTED) {
-//                \common\models\Student::sendRejectEmail($model->id);
-//            }
-//
-//            if ($result && $model->application_status == \common\models\Student::APPLICATION_STATUS_DOC_REQUIRED) {
-//                \common\models\Student::sendDocumentRejectEmail($model->id);
-//            }
+            if ($result && $model->application_status == \common\models\Student::APPLICATION_STATUS_REJECTED) {
+                \common\models\Student::sendRejectEmail($model->id);
+            }
+
+            if ($result && $model->application_status == \common\models\Student::APPLICATION_STATUS_DOC_REQUIRED) {
+                \common\models\Student::sendDocumentRejectEmail($model->id);
+            }
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());

@@ -55,6 +55,11 @@ class StudentStudyCenter extends BaseStudentStudyCenter
         if (isset($params['studyCenterId'])) {
             $modelAQ->andWhere($tableName . '.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
         }
+        
+        if (isset($params['joinStudyCenter'])) {
+            $modelAQ->innerJoin('study_center', 'study_center.id = student_study_centr.study_center_id');
+            $modelAQ->andWhere('study_center.is_active =:isActive', ['isActive' => caching\ModelCache::IS_ACTIVE_YES]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

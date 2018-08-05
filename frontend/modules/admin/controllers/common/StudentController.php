@@ -141,7 +141,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
     {
         $student = \common\models\Student::findByGuid($guid);
         if(empty($student)){
-            throw new \components\exceptions\AppException('Student not found');
+            throw new \components\exceptions\AppException("Sorry, You trying to access student doesn't exist or deleted.");
         }
         $model = new \frontend\modules\admin\models\ShortFee;
         $model->student_id = $student['id'];
@@ -160,7 +160,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             $postParms = Yii::$app->request->post();
             if ($model->load($postParms) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Short fee Added successfully.');
-                return $this->redirect(['student/index']);
+                return $this->redirect(['student/view-detils', 'guid' => $guid]);
             }
         }
         return $this->render('short_fee', [

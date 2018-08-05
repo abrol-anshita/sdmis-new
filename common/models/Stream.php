@@ -14,9 +14,9 @@ class Stream extends BaseStream
 {
 
     const STREAM_1ID = 1;
-    const STREAM_2ID = 2 ;
+    const STREAM_2ID = 92 ;
     const STREAM_3ID = 93;
-    const STREAM_4ID = 94;
+    const STREAM_4ID = 93;
     
     const STREAM_1CODE = 1;
     const STREAM_2CODE = 2 ;
