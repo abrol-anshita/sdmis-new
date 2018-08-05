@@ -41,7 +41,7 @@ $form = ActiveForm::begin([
                                 <div class="is__form white--bg">
                                     <div class="row">
                                         <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::CATEGORY_CERTIFICATE]) ? 'document__withdata' : 'col-md-6'?>">
-                                            <?php if($docStatus[\common\models\StudentDocument::CATEGORY_CERTIFICATE] == 0){ ?>
+                                            <?php if(in_array($docStatus[\common\models\StudentDocument::CATEGORY_CERTIFICATE], [0, 2])){ ?>
                                                 <?=
                                                     $form->field($model, 'category_certificate', [
                                                     'template' => "{label}\n <div class='custom-upload'><input id='categoryUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
@@ -67,7 +67,7 @@ $form = ActiveForm::begin([
                                             <?= $form->field($model, 'isCategoryUpload')->hiddenInput()->label(false); ?>
                                         </div>
                                         <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::DISABILITY_CERTIFICATE]) ? 'document__withdata' : 'col-md-6'?>">
-                                            <?php if($docStatus[\common\models\StudentDocument::DISABILITY_CERTIFICATE] == 0){ ?>
+                                            <?php if(in_array($docStatus[\common\models\StudentDocument::DISABILITY_CERTIFICATE], [0, 2])){ ?>
                                             <?=
                                                     $form->field($model, 'disability_certificate', [
                                                     'template' => "{label}\n <div class='custom-upload'><input id='disabilityUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
@@ -92,7 +92,7 @@ $form = ActiveForm::begin([
                                             <?= $form->field($model, 'isDisabilityUpload')->hiddenInput()->label(false); ?>
                                         </div>
                                         <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE]) ? 'document__withdata' : 'col-md-6'?>">
-                                            <?php if($docStatus[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE] == 0){ ?>    
+                                            <?php if(in_array($docStatus[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE], [0, 2])){ ?>    
                                                 <?=
                                                         $form->field($model, 'ex_serviceman_certificate', [
                                                         'template' => "{label}\n <div class='custom-upload'><input id='ex_servicemanUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
@@ -117,7 +117,7 @@ $form = ActiveForm::begin([
                                             <?= $form->field($model, 'isExServicemanUpload')->hiddenInput()->label(false); ?>
                                         </div>
                                         <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::PHOTO]) ? 'document__withdata' : 'col-md-6'?>">
-                                            <?php if($docStatus[\common\models\StudentDocument::PHOTO] == 0){ ?>
+                                            <?php if(in_array($docStatus[\common\models\StudentDocument::PHOTO], [0, 2])){ ?>
                                             <?=
                                                 $form->field($model, 'photo', [
                                                 'template' => "{label}\n <div class='custom-upload'><input id='photoUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
@@ -150,7 +150,7 @@ $form = ActiveForm::begin([
                                             <?= $form->field($model, 'isPhotoUpload')->hiddenInput()->label(false); ?>
                                         </div>
                                         <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::IDENTITY_DOCUMENT]) ? 'document__withdata' : 'col-md-6'?>">
-                                            <?php if($docStatus[\common\models\StudentDocument::IDENTITY_DOCUMENT] == 0){ ?>
+                                            <?php if(in_array($docStatus[\common\models\StudentDocument::IDENTITY_DOCUMENT], [0, 2])){ ?>
                                             <?=
                                                     $form->field($model, 'identity_document', [
                                                     'template' => "{label}\n <div class='custom-upload'><input id='identityUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
@@ -176,7 +176,7 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::SIGNATURE]) ? 
                                             'document__withdata' : 'col-md-6'?>">
-                                            <?php if($docStatus[\common\models\StudentDocument::SIGNATURE] == 0){ ?>
+                                            <?php if(in_array($docStatus[\common\models\StudentDocument::SIGNATURE], [0, 2])){?>
                                             <?=
                                                     $form->field($model, 'signature', [
                                                     'template' => "{label}\n <div class='custom-upload'><input id='signatureUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
@@ -203,7 +203,7 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12  <?= !empty($studentDocuments[\common\models\StudentDocument::BIRTH_CERTIFICATE]) ? 
                                             'document__withdata' : 'col-md-6'?>">
-                                            <?php if($docStatus[\common\models\StudentDocument::BIRTH_CERTIFICATE] == 0){ ?>
+                                            <?php if(in_array($docStatus[\common\models\StudentDocument::BIRTH_CERTIFICATE], [0, 2])){ ?>
                                             <?=
                                                     $form->field($model, 'birth_certificate', [
                                                     'template' => "{label}\n <div class='custom-upload'><input id='birthUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
@@ -230,7 +230,7 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE]) ? 
                                             'document__withdata' : 'col-md-6'?>">
-                                            <?php if($docStatus[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE] == 0){ ?>
+                                            <?php if(in_array($docStatus[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE], [0, 2])){ ?>
                                             <?=
                                                     $form->field($model, 'previous_qualification_certificate', [
                                                     'template' => "{label}\n <div class='custom-upload'><input id='previous_qualificationUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
@@ -257,7 +257,7 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE]) ? 
                                             'document__withdata' : 'col-md-6'?>">
-                                            <?php if($docStatus[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE] == 0){ ?>
+                                            <?php if(in_array($docStatus[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE], [0, 2])){ ?>
                                             <?=
                                                     $form->field($model, 'correspondence_certificate', [
                                                     'template' => "{label}\n <div class='custom-upload'><input id='correspondenceUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
@@ -284,7 +284,7 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::OTHER_CERTIFICATE]) ? 
                                             'document__withdata' : 'col-md-6'?>">
-                                            <?php if($docStatus[\common\models\StudentDocument::OTHER_CERTIFICATE] == 0){ ?>
+                                            <?php if(in_array($docStatus[\common\models\StudentDocument::OTHER_CERTIFICATE], [0, 2])){ ?>
                                             <?=
                                                     $form->field($model, 'other_certificate', [
                                                     'template' => "{label}\n <div class='custom-upload'><input id='otherUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
@@ -312,7 +312,7 @@ $form = ActiveForm::begin([
                                         <?php if (Yii::$app->student->identity->course_code == 2) { ?>
                                             <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::X_CERTIFICATE]) ? 
                                             'document__withdata' : 'col-md-6'?>">
-                                                <?php if($docStatus[\common\models\StudentDocument::X_CERTIFICATE] == 0){ ?>
+                                                <?php if(in_array($docStatus[\common\models\StudentDocument::X_CERTIFICATE], [0, 2])){ ?>
                                                 <?=
                                                         $form->field($model, 'x_certificate', [
                                                         'template' => "{label}\n <div class='custom-upload'><input id='xUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
@@ -340,7 +340,7 @@ $form = ActiveForm::begin([
                                         <?php } ?>
                                         <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::PREV_CERTIFICATE]) ? 
                                             'document__withdata' : 'col-md-6'?>">
-                                            <?php if($docStatus[\common\models\StudentDocument::PREV_CERTIFICATE] == 0){ ?>
+                                            <?php if(in_array($docStatus[\common\models\StudentDocument::PREV_CERTIFICATE], [0, 2])){ ?>
                                             <?=
                                                     $form->field($model, 'previous_marksheet', [
                                                     'template' => "{label}\n <div class='custom-upload'><input id='previous_marksheet' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
