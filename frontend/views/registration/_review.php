@@ -44,6 +44,7 @@ $form = ActiveForm::begin([
                             </li>
                         </ul>  
                     </div>
+                    <?php if (Yii::$app->student->identity->existing_learner != 1) { ?>
                     <div class="is__review-section multi">
                         <div class="is__review-section--title"><span class="text">Permanent Address Details</span> <a class="icon" href="<?= Url::toRoute(['basic-detail']) ?>"><span class="fa fa-pencil"></span></a></div>
                         <ul class="is__review-section__list">
@@ -257,7 +258,7 @@ $form = ActiveForm::begin([
                             </li>
                         </ul>    
                     </div>
-
+                    <?php } ?>
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">Previous Subjects Details</span> <a class="icon" href="<?= Url::toRoute(['subject']) ?>"><span class="fa fa-pencil"></span></a></div>
                         <ul class="is__review-section__list">
@@ -358,6 +359,7 @@ $form = ActiveForm::begin([
                         </ul>
 
                     </div>
+                    <?php if (Yii::$app->student->identity->existing_learner != 1) { ?>
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">Documents</span> <a class="icon" href="<?= Url::toRoute(['document-upload']) ?>"><span class="fa fa-pencil"></span></a></div> 
                         <ul class="is__review-section__img-wrap">
@@ -376,6 +378,7 @@ $form = ActiveForm::begin([
 
                         </ul>
                     </div>
+                    <?php } ?>
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">Payment Mode</span></div> 
                         <ul class="is__review-section__payment-mode">

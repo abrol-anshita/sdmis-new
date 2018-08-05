@@ -33,7 +33,44 @@ class ExistingStudents extends BaseExistingStudents
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['enrollmentNo' => $enrollmentNo], $params));
     }
     
-    public static function checkValidity($params = [])
+    public static function getSubjects($enrollmentNo = NULL)
+    {
+        $list = [];
+        if($enrollmentNo == NULL){
+            return $list;
+        }
+        $data = self::findByEnrollmentNo($enrollmentNo);
+        
+        if(empty($data)){
+            return $list;
+        }
+        
+        if(!empty($data['SUBJECT1'])){
+            $list[] = $data['SUBJECT1'];
+        }
+        if(!empty($data['SUBJECT2'])){
+            $list[] = $data['SUBJECT2'];
+        }
+        if(!empty($data['SUBJECT3'])){
+            $list[] = $data['SUBJECT3'];
+        }
+        if(!empty($data['SUBJECT4'])){
+            $list[] = $data['SUBJECT4'];
+        }
+        if(!empty($data['SUBJECT5'])){
+            $list[] = $data['SUBJECT5'];
+        }
+        if(!empty($data['SUBJECT6'])){
+            $list[] = $data['SUBJECT6'];
+        }
+        if(!empty($data['SUBJECT7'])){
+            $list[] = $data['SUBJECT7'];
+        }
+        
+        return $list;
+    }
+
+        public static function checkValidity($params = [])
     {
         if($params['enrollmentNo'] == NULL){
             return false;

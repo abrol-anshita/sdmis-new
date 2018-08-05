@@ -109,7 +109,25 @@ class Subject extends BaseSubject
         return $subjectArr;
     }
     
-    public static function getName($code)
+    public static function getExistingLearnerSubject($params = [])
+    {
+        $subjects = self::getSubjectDropdown($params['courseCode'],[
+            'onDemand' => 1
+        ]);
+        $studentSubjects = \common\models\ExistingStudents::getSubjects($params['enrollmentNo']);
+        $list = [];
+        if(empty($studentSubjects)){
+            return $list;
+        }
+        foreach ($studentSubjects as $value) {
+            if(array_key_exists($value, $subjects)){
+                $list[$value] = $subjects[$value];
+            }
+        }
+        return $list;
+    }
+
+        public static function getName($code)
     {
         $data = self::findByCode($code);
         if(!empty($data)){

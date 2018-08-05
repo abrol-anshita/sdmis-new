@@ -225,7 +225,6 @@ class PaymentController extends HomeController {
                     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                 ]);
                 $studentModel->pay_status = 1;
-                $studentModel->transaction_id = $transactionId;
                 $studentModel->save();
                 
                 $studentFeesModel = \common\models\StudentFee::findById($transactionModel->student_fees_id, [
@@ -263,10 +262,14 @@ class PaymentController extends HomeController {
                 }
             }else{
                 \common\models\ExamOnDemand::calculateSeats(Yii::$app->student->identity->id);
-                \common\models\Student::generateReferenceNumber(Yii::$app->student->identity->id);
                 \common\models\Student::sendPaymentSuccessEmail(Yii::$app->student->identity->id);
+                if (Yii::$app->student->identity->existing_learner == 1) {
+                    $studentModel->application_status = 2;
+                    $res = $studentModel->save();
+                }else{
+                   \common\models\Student::generateReferenceNumber(Yii::$app->student->identity->id);
+                }
             }
-            
             
         } catch (Exception $ex) {
             $transaction->rollBack();

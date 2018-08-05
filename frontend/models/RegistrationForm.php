@@ -135,6 +135,7 @@ class RegistrationForm extends \yii\base\Model {
     public $ss_group_e;
     public $ss_group_f;
     public $ss_pilot;
+    public $ondemand_subject;
     // Fifth Step
     public $exam_center;
     public $exam_center_country;
@@ -419,7 +420,7 @@ class RegistrationForm extends \yii\base\Model {
             'previous_other_subject4', 'previous_other_subject5', 'previous_other_subject6', 'previous_other_subject7'
             , 'previous_theory1', 'previous_theory2', 'previous_theory3', 'previous_theory4', 'previous_theory5', 'previous_theory6', 'previous_theory7',
             'previous_practical1', 'previous_practical2', 'previous_practical3', 'previous_practical4', 'previous_practical5', 'previous_practical6', 'previous_practical7',
-            'ss_group_aa', 'ss_group_ab', 'ss_group_b', 'ss_group_c', 'ss_group_d', 'ss_group_e', 'ss_group_f', 'ss_pilot'];
+            'ss_group_aa', 'ss_group_ab', 'ss_group_b', 'ss_group_c', 'ss_group_d', 'ss_group_e', 'ss_group_f', 'ss_pilot', 'ondemand_subject'];
 
         $scenarios[self::SCENARIO_FIFTH_STEP] = ['exam_center_country', 'exam_center_state', 'exam_center_district', 'exam_center'];
 
@@ -829,6 +830,9 @@ class RegistrationForm extends \yii\base\Model {
                 if ($value['course_group_id'] == \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_F) {
                     $data['ssCourseF'][] = $value['subject_code'];
                 }
+                if ($value['course_group_id'] == 0) {
+                    $data['ondemand_subject'][] = $value['subject_code'];
+                }
             }
         }
         if (!empty($data['sCourseAA'])) {
@@ -863,6 +867,9 @@ class RegistrationForm extends \yii\base\Model {
         }
         if (!empty($data['ssCoursePilot'])) {
             $this->ss_pilot = $data['ssCoursePilot'];
+        }
+        if (!empty($data['ondemand_subject'])) {
+            $this->ondemand_subject = $data['ondemand_subject'];
         }
     }
 
@@ -968,6 +975,28 @@ class RegistrationForm extends \yii\base\Model {
                 $previousSubject7->save();
             }
 
+            //On demand
+            $params = [
+                'resultCount' => 'all',
+                'resultFormat' => 'object',
+                'courseGroupId' => 0,
+            ];
+            $studentSubject = \common\models\StudentSubject::findByStudentId($student->id, $params);
+            if (!empty($studentSubject)) {
+                foreach ($studentSubject as $key => $val) {
+                    $val->delete();
+                }
+            }
+            if (!empty($this->ondemand_subject)) {
+                foreach ($this->ondemand_subject as $value) {
+                    $studentSubject1 = new \common\models\StudentSubject;
+                    $studentSubject1->student_id = $student->id;
+                    $studentSubject1->subject_code = $value;
+                    $studentSubject1->course_group_id = 0;
+                    $studentSubject1->save();
+                }
+            }
+            
             //Secondary Main Subjects
             $params = [
                 'resultCount' => 'all',
@@ -1298,6 +1327,11 @@ class RegistrationForm extends \yii\base\Model {
                     $mainSubjectCount[] = $value;
                 }
             }
+            if (!empty($this->ondemand_subject)) {
+                foreach ($this->ondemand_subject as $key => $value) {
+                    $mainSubjectCount[] = $value;
+                }
+            }
         }
 
         if (Yii::$app->student->identity->course_code === \common\models\Course::SENIOR_SECONDARY) {
@@ -1325,6 +1359,11 @@ class RegistrationForm extends \yii\base\Model {
             }
             if (!empty($this->ss_group_f)) {
                 $mainSubjectCount[] = $this->ss_group_f;
+            }
+            if (!empty($this->ondemand_subject)) {
+                foreach ($this->ondemand_subject as $key => $value) {
+                    $mainSubjectCount[] = $value;
+                }
             }
         }
         if (!empty(array_intersect($mainSubjectCount, $tocCount))) {
@@ -1465,7 +1504,12 @@ class RegistrationForm extends \yii\base\Model {
             $student->exam_center = $this->exam_center;
             $student->regional_code = \common\models\ExamCenter::getRegionalCode($this->exam_center);
             if (Yii::$app->student->identity->form_step < 4) {
-                $student->form_step = 4;
+                if (Yii::$app->student->identity->existing_learner == 1) {
+                    $student->form_step = 5;
+                }else{
+                    $student->form_step = 4;
+                }
+                
             }
 //            print"<pre>";print_r($student);die;
             $student->save();

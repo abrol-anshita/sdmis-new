@@ -829,6 +829,10 @@ RegistrationController.CreateUpdate = (function ($) {
             max_selected_options: 2,
             width: '100%'
         });
+        $(".s__subject_ondemand").chosen({
+            max_selected_options: 7,
+            width: '100%'
+        });
         $(".s__subject_b").chosen({
             max_selected_options: 4,
             width: '100%'

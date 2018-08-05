@@ -92,4 +92,21 @@ class CourseMediumController extends \yii\console\Controller
         echo "Import Successful of ". $counter;
         exit;
     }
+    
+    public function actionImportStudyCenter()
+    {
+        $data = (new \yii\db\Query())
+                ->select(['nccode'])
+                ->from('study_centers')
+                ->all();
+//        var_dump(count($data));die;
+        $list = [];
+        foreach ($data as $key => $value) {
+//            var_dump($value);die;
+            $studyCenter = \common\models\StudyCenter::findByCode($value['nccode']);
+            if(empty($studyCenter)){
+                echo $value['nccode']."\t";
+            }
+        }
+    }
 }

@@ -260,6 +260,9 @@ class RegistrationController extends AppController {
             $model->load(Yii::$app->request->post());
             if ($model->validate()) {
                 $model->postExamCenter();
+                if ($this->_studentModel->existing_learner == 1) {
+                    return $this->redirect(['review']);
+                }
                 return $this->redirect(['document-upload']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -294,6 +297,10 @@ class RegistrationController extends AppController {
     {
         if ($this->_studentModel->form_step < 4) {
             return $this->redirect(['resolve']);
+        }
+        
+        if ($this->_studentModel->existing_learner == 1) {
+            return $this->redirect(['exam-center']);
         }
         
         $model = new \frontend\models\RegistrationForm;
