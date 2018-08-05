@@ -38,7 +38,7 @@ class StudentController extends \yii\console\Controller
         $districts = Yii::$app->db->createCommand("select * from district")->queryAll();
         $newDistArr = \yii\helpers\ArrayHelper::map($districts, 'name', 'code');
 
-        $query = "SELECT * FROM registrations LIMIT 2";
+        $query = "SELECT * FROM registrations LIMIT 50000";
         $resultset = Yii::$app->remotedb->createCommand($query)->queryAll();
         
         foreach ($resultset as $studentData) {
@@ -140,7 +140,7 @@ class StudentController extends \yii\console\Controller
                 'previous_roll_number' => $studentData['toc_enrollment_no'],
                 'previous_board' => $studentData['toc_board_id'],
                 'existing_learner' => $studentData['is_existing_learner'],
-                'study_center_id' => $studentData['study_center_id']
+               // 'study_center_id' => $studentData['study_center_id']
             ];
             
             if (!empty($studentData['exam_center_id'])) {
