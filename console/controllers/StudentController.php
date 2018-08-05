@@ -15,40 +15,91 @@ class StudentController extends \yii\console\Controller
     {
         ini_set('memory_limit', '-1');
         
-//        $countries = Yii::$app->remotedb->createCommand("SELECT id, code FROM states")->queryAll();
-//        $countriesList = \yii\helpers\ArrayHelper::map($states, 'id', 'code');
+        $exServiceman = [128,129];
+        $partAdmission = [130, 131];
         
-        $states = Yii::$app->remotedb->createCommand("SELECT id, code FROM states")->queryAll();
-        $stateList = \yii\helpers\ArrayHelper::map($states, 'id', 'code');
+        $existRegionalCenter = Yii::$app->remotedb->createCommand("SELECT * FROM regional_centers")->queryAll(); 
+        $regionalCodeArr = \yii\helpers\ArrayHelper::map($existRegionalCenter, 'id', 'name');
+        
+        $regional = Yii::$app->db->createCommand("select * from regional")->queryAll();
+        $newRegionalCodeArr = \yii\helpers\ArrayHelper::map($regional, 'name', 'code');
+        
+        
+        $existStates = Yii::$app->remotedb->createCommand("SELECT * FROM states")->queryAll(); 
+        $existStateArr = \yii\helpers\ArrayHelper::map($existStates, 'id', 'name');
+        
+        $states = Yii::$app->db->createCommand("select * from state")->queryAll();
+        $newStatesArr = \yii\helpers\ArrayHelper::map($states, 'name', 'code');
+        
+        // District
+        $existDistricts = Yii::$app->remotedb->createCommand("SELECT * FROM districts")->queryAll(); 
+        $existDistArr = \yii\helpers\ArrayHelper::map($existDistricts, 'id', 'name');
+        
+        $districts = Yii::$app->db->createCommand("select * from district")->queryAll();
+        $newDistArr = \yii\helpers\ArrayHelper::map($districts, 'name', 'code');
 
-        $districts = Yii::$app->remotedb->createCommand("SELECT id, code FROM districts")->queryAll();
-        $districtList = \yii\helpers\ArrayHelper::map($districts, 'id', 'code');
-
-        $query = "SELECT * FROM registrations";
+        $query = "SELECT * FROM registrations LIMIT 2";
         $resultset = Yii::$app->remotedb->createCommand($query)->queryAll();
-
+        
         foreach ($resultset as $studentData) {
             
+            $regionalCode = NULL;
+            if (\yii\helpers\ArrayHelper::keyExists($studentData['regional_center_id'], $regionalCodeArr)) {
+                if (isset($newRegionalCodeArr[$regionalCodeArr[$studentData['regional_center_id']]])) {
+                    $regionalCode = $newRegionalCodeArr[$regionalCodeArr[$studentData['regional_center_id']]];
+                }
+            }
+            
+            $stateCode = NULL;
+            if (\yii\helpers\ArrayHelper::keyExists($studentData['p_state_id'], $existStateArr)) {
+                if (isset($newStatesArr[$existStateArr[$studentData['p_state_id']]])) {
+                    $stateCode = $newStatesArr[$existStateArr[$studentData['p_state_id']]];
+                }
+            }
+            
+            $districtCode = NULL;
+            if (\yii\helpers\ArrayHelper::keyExists($studentData['p_district_id'], $existDistArr)) {
+                if (isset($newDistArr[$existDistArr[$studentData['p_district_id']]])) {
+                    $districtCode = $newDistArr[$existDistArr[$studentData['p_district_id']]];
+                }
+            }
+            
+            // Cross Address 
+            $cStateCode = NULL;
+            if (\yii\helpers\ArrayHelper::keyExists($studentData['c_state_id'], $existStateArr)) {
+                if (isset($newStatesArr[$existStateArr[$studentData['c_state_id']]])) {
+                    $cStateCode = $newStatesArr[$existStateArr[$studentData['c_state_id']]];
+                }
+            }
+            
+            $cDistrictCode = NULL;
+            if (\yii\helpers\ArrayHelper::keyExists($studentData['c_district_id'], $existDistArr)) {
+                if (isset($newDistArr[$existDistArr[$studentData['c_district_id']]])) {
+                    $cDistrictCode = $newDistArr[$existDistArr[$studentData['c_district_id']]];
+                }
+            }
+            
+
             $field = [
                 'academic_year_code' => 2018,
                 'stream_code' => $studentData['stream_id'],
                 'block_code' => $studentData['block_id'],
-                'regional_code' => $studentData['region_code'],
+                'regional_code' => $regionalCode,
                 'country_code' => 91,
-                'state_code' => $stateList[$studentData['p_state_id']],
-                'district_code' => $districtList[$studentData['p_district_id']],
+                'state_code' => $stateCode,
+                'district_code' => $districtCode,
                 'std_code' => $studentData['p_stdcode'],
                 'telephone' => $studentData['p_telephone'],
                 'pincode' => $studentData['p_pincode'],
                 'cros_country_code' => 91,
-                'cros_state_code' => $stateList[$studentData['c_state_id']],
-                'cros_district_code' => $districtList[$studentData['c_district_id']],
+                'cros_state_code' => $cStateCode,
+                'cros_district_code' => $cDistrictCode,
                 'cros_std_code' => $studentData['c_stdcode'],
                 'cros_telephone' => $studentData['c_telephone'],
                 'cros_pincode' => $studentData['c_pincode'],
                 'same_as_permanent_address' => $studentData['same_as_permanent_address'],
                 'social_class_id' => $studentData['category_id'],
-                'is_exserviceman' => $studentData['is_ex_servicemen'],
+                'is_exserviceman' => $exServiceman[$studentData['is_ex_servicemen']],
                 'disability_id' => $studentData['disability_id'],
                 'disadvantage_group_id' => $studentData['disadvantaged_group_id'],
                 'orphan_id' => $studentData['orphan_id'],
@@ -66,7 +117,7 @@ class StudentController extends \yii\console\Controller
                 'annual_family_income_id' => $studentData['annual_family_income_id'],
                 'economically_backward_class_id' => $studentData['economically_backward_class_id'],
                 'persuing_pilot_licence' => $studentData['persuing_pilot_licence'],
-                'application_for' => $studentData['application_for'],
+               // 'application_for' => $studentData['application_for'],
                 'previous_year_of_passing' => $studentData['previous_year_of_passing'],
                 'x_roll_number' => $studentData['x_roll_no'],
                 'x_board' => $studentData['x_board_id'],
@@ -80,21 +131,40 @@ class StudentController extends \yii\console\Controller
                 'tracking_no' => $studentData['tracking_no'],
                 'form_step' => $studentData['form_tab'],
                 'pay_status' => $studentData['is_paid'],
-                'registration_date' => date('Y-m-d', $studentData['created_on']),
+                'registration_date' => date('Y-m-d', strtotime($studentData['created'])),
                 'is_active' => $studentData['is_active'],
                 'course_code' => $studentData['course_id'],
                 'identity_type' => $studentData['identity_type'],
-                'medium_code' => $studentData['study_medium_id']
+                'medium_code' => $studentData['study_medium_id'],
+                'x_passing_year' => $studentData['previous_year_of_passing'],
+                'previous_roll_number' => $studentData['toc_enrollment_no'],
+                'previous_board' => $studentData['toc_board_id'],
+                'existing_learner' => $studentData['is_existing_learner'],
+                'study_center_id' => $studentData['study_center_id']
             ];
             
-            $examCenter = Yii::$app->remotedb->createCommand("SELECT * FROM exam_centers where id =".$studentData['exam_center_id'])->queryOne(); 
-            if(!empty($examCenter)) {
-              $field['exam_center']  = $examCenter['exam_center_code'];
-              $field['exam_center_country']  = 91;
-              $field['exam_center_state']  = $stateList[$examCenter['state_id']];
-              $field['exam_center_district']  = $districtList[$examCenter['district_id']];
+            if (!empty($studentData['exam_center_id'])) {
+                $examCenter = Yii::$app->remotedb->createCommand("SELECT * FROM exam_centers where id =" . $studentData['exam_center_id'])->queryOne();
+                if (!empty($examCenter)) {
+                    $field['exam_center'] = $examCenter['exam_center_code'];
+                    $field['exam_center_country']  = 91;
+                    $field['exam_center_state'] = NULL;
+                    if (\yii\helpers\ArrayHelper::keyExists($examCenter['state_id'], $existStateArr)) {
+                        if (isset($newStatesArr[$existStateArr[$examCenter['state_id']]])) {
+                            $field['exam_center_state'] = $newStatesArr[$existStateArr[$examCenter['state_id']]];
+                        }
+                    }
+
+                    $field['exam_center_district'] = NULL;
+                    if (\yii\helpers\ArrayHelper::keyExists($examCenter['district_id'], $existDistArr)) {
+                        if (isset($newDistArr[$existDistArr[$examCenter['district_id']]])) {
+                            $field['exam_center_district'] = $newDistArr[$existDistArr[$examCenter['district_id']]];
+                        }
+                    }
+                }
             }
-            
+
+
             if($studentData['gender'] == 1) {
               $field['gender'] = 'male';  
             }
@@ -104,6 +174,28 @@ class StudentController extends \yii\console\Controller
             if($studentData['gender'] == 3) {
               $field['gender'] = 'transgender';  
             }
+            
+//            if(!empty($studentData['study_center_id'])) {
+//                
+//                $field['study_center_id'] = $studentData['study_center_id'];
+//                $field['study_center_country'] = 91;
+//                $field['study_center_state'] = 91;
+//                if (\yii\helpers\ArrayHelper::keyExists($examCenter['state_id'], $existStateArr)) {
+//                    if (isset($newStatesArr[$existStateArr[$examCenter['state_id']]])) {
+//                        $field['exam_center_state'] = $newStatesArr[$existStateArr[$examCenter['state_id']]];
+//                    }
+//                }
+//
+//                $field['study_center_district'] = NULL;
+//                if (\yii\helpers\ArrayHelper::keyExists($examCenter['district_id'], $existDistArr)) {
+//                    if (isset($newDistArr[$existDistArr[$examCenter['district_id']]])) {
+//                        $field['exam_center_district'] = $newDistArr[$existDistArr[$examCenter['district_id']]];
+//                    }
+//                }
+//               
+//                
+//                
+//           }
             
 ///////////////////////////// MISSING COLUMN //////////////////////////////////////////////////////////
 //            'study_center_id' => '',
