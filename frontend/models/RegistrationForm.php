@@ -634,6 +634,7 @@ class RegistrationForm extends \yii\base\Model {
         $student->previous_qualification_id = $this->previous_qualification;
         $student->reference_no = $this->reference_no;
         if (empty($student->guid)) {
+            $student->is_ftl = 1;
             if($student->existing_learner == 1){
                 $student->form_step = 2;
             }else{
