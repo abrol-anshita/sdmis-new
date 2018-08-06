@@ -13,9 +13,7 @@ class StudentController extends \yii\console\Controller
 
     public function actionResetPassword()
     {        
-        if($this->rescersive()) {
-           $this->rescersive(); 
-        }
+        $this->rescersive(); 
 
         print "done"; die;
     }
@@ -30,7 +28,8 @@ class StudentController extends \yii\console\Controller
             $student->api_auth_token = \Yii::$app->security->generateRandomString();
             $student->setPassword($student->mobile_no);
             if ($student->save()) {
-                return TRUE;
+                print 1;
+                $this->rescersive();
             }
         }
         return FALSE;
