@@ -165,11 +165,11 @@ class RegistrationController extends AppController {
         if (Yii::$app->request->isPost) {
 
             $model->load(Yii::$app->request->post());
-            if($model->validate()){
-                print"<pre>";var_dump($model);die;
-            }else{
-                print"<pre>";var_dump($model->getErrors());die;
-            }
+//            if($model->validate()){
+//                print"<pre>";var_dump($model);die;
+//            }else{
+//                print"<pre>";var_dump($model->getErrors());die;
+//            }
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();
                 if($model->existing_learner == 1){
