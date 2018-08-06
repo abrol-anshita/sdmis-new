@@ -19,7 +19,8 @@ class StudentFee extends BaseStudentFee
     const PAYMENT_MODE_UBI = 'UBI';
     const PAYMENT_MODE_IDBI = 'IDBI';
     const PAYMENT_MODE_ICICI = 'ICICI';
-    const PAYMENT_MODE_CSC_WALLET = 'CSC_WALLET';
+    const PAYMENT_MODE_HDFC = 'HDFC';
+    const PAYMENT_MODE_CSC_WALLET = 'CSC';
 
     /**
      * @inheritdoc

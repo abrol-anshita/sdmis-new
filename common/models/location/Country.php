@@ -35,11 +35,11 @@ class Country extends BaseCountry
         ];
     }
     
-    public function afterSave($insert, $changedAttributes)
-    {
-       (new \common\components\caching\base\Cache)->removeModelCache(self::className());
-        return parent::afterSave($insert, $changedAttributes);
-    }
+//    public function afterSave($insert, $changedAttributes)
+//    {
+//       (new \common\components\caching\base\Cache)->removeModelCache(self::className());
+//        return parent::afterSave($insert, $changedAttributes);
+//    }
 
         public function attributeLabels()
     {

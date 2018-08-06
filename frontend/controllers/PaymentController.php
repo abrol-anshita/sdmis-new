@@ -17,7 +17,7 @@ class PaymentController extends HomeController {
     public function beforeAction($action) {
         $this->enableCsrfValidation = FALSE;
         
-        if(\Yii::$app->session->get('paymentMethod') == 'UBI' || \Yii::$app->session->get('paymentMethod') == 'IDBI'){
+        if(\Yii::$app->session->get('paymentMethod') == 'UBI' || \Yii::$app->session->get('paymentMethod') == 'IDBI' || \Yii::$app->session->get('paymentMethod') == 'HDFC'){
             $this->_setPayuConfig();
         }
         $this->_setIciciConfig();

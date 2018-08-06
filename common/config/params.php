@@ -46,6 +46,10 @@ return [
                 'merchantKey' => 'gtKFFx',
                 'merchantSalt' => 'eCwWELxi'
             ],
+            'HDFC' => [
+                'merchantKey' => 'IewMtu',
+                'merchantSalt' => 'yJ8OC2bS'
+            ]
             
         ],
         'prod' => [
@@ -63,6 +67,10 @@ return [
                 'merchantKey' => 'JZ7wme',
                 'merchantSalt' => 'tbjgYrVZ'
             ],
+            'HDFC' => [
+                'merchantKey' => 'IewMtu',
+                'merchantSalt' => 'yJ8OC2bS'
+            ]
         ]
     ],
     'icici' => [

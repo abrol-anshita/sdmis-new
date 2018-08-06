@@ -373,7 +373,7 @@ class RegistrationController extends AppController {
             if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
                 return $this->redirect(['payment/icici-payment']);
             }
-            if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_UBI || $postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_IDBI) {
+            if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_UBI || $postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_IDBI || $postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_HDFC) {
                 return $this->redirect(['payment/payu-payment']);
             }
         }

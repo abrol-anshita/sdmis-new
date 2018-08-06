@@ -51,11 +51,11 @@ class ListType extends BaseListType
         ];
     }
     
-    public function afterSave($insert, $changedAttributes)
-    {
-        Yii::$app->cache->removeModelCache(self::className());
-        return parent::afterSave($insert, $changedAttributes);
-    }
+//    public function afterSave($insert, $changedAttributes)
+//    {
+//        Yii::$app->cache->removeModelCache(self::className());
+//        return parent::afterSave($insert, $changedAttributes);
+//    }
     
     private static function findByParams($params = [])
     {

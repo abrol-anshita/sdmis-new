@@ -398,6 +398,14 @@ $form = ActiveForm::begin([
                                     </label>
                                 </div>
                             </li>
+                            <li class="is__form is__form__check-inc">
+                                <div class="radio pull-left">
+                                    <label>
+                                        <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
+                                        <span for="exampleRadios2">HDFC</span>
+                                    </label>
+                                </div>
+                            </li>
                         </ul>
                         <?php
                         if (Yii::$app->student->identity->pay_status != 1) { ?>
