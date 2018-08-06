@@ -13,20 +13,26 @@ class StudentController extends \yii\console\Controller
 
     public function actionResetPassword()
     {
-      $studentList = \common\models\Student::find()
-              ->limit(100)
-             // ->offset()
-              ->all();
-      
-      if($studentList !== NULL) {
-        foreach($studentList as $student) {
-            $student->generateAuthKey();
-            $student->api_auth_token = \Yii::$app->security->generateRandomString();
-            $student->setPassword($student->mobile_no);
-            $student->save();
-        }  
-      }
-      print "done"; die;
+        $totalRecord = 300000;
+        for ($i = 0; $i <= $totalRecord; $i + 100) {
+            $studentList = \common\models\Student::find()
+                    ->limit(100)
+                    ->offset($i)
+                    ->all();
+
+            if ($studentList !== NULL) {
+                foreach ($studentList as $student) {
+                    $student->generateAuthKey();
+                    $student->api_auth_token = \Yii::$app->security->generateRandomString();
+                    $student->setPassword($student->mobile_no);
+                    $student->save();
+                }
+            }
+        }
+
+
+
+        print "done"; die;
     }
     
     public function actionIndex()
