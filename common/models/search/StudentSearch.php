@@ -118,11 +118,11 @@ class StudentSearch extends \common\models\Student
         ]);
         
         
-        if(isset($this->from_date)) {
+        if(isset($this->from_date) && !empty($this->from_date)) {
            $query->andWhere('registration_date >= :fromDate', [':fromDate' => $this->from_date]); 
         }
         
-        if(isset($this->to_date)) {
+        if(isset($this->to_date) && !empty($this->to_date)) {
            $query->andWhere('registration_date <= :toDate', [':toDate' => $this->to_date]); 
         }
 
@@ -137,7 +137,7 @@ class StudentSearch extends \common\models\Student
         $query->orderBy(['student.created_on' => SORT_DESC]);
 
         
-        echo $query->createCommand()->rawSql; die;
+        //echo $query->createCommand()->rawSql; die;
         if(isset($isArray) && !empty($isArray)) {
             return $query->all();
         }
