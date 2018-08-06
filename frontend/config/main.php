@@ -36,20 +36,7 @@ return [
                 '' => 'registration/home',
                 'auth' => 'auth/login',
             ],
-        ],
-        'assetManager' => [
-            'bundles' => [
-                'yii\web\JqueryAsset' => [
-                    'js' => []
-                ],
-                'yii\bootstrap\BootstrapPluginAsset' => [
-                    'js' => []
-                ],
-                'yii\bootstrap\BootstrapAsset' => [
-                    'css' => [],
-                ],
-            ],
-        ],
+        ]
     ],
     'modules' => [
         'admin' => [
