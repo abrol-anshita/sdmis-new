@@ -331,10 +331,9 @@ class StudentFee extends BaseStudentFee
         if (empty($feesData)) {
             throw new \components\exceptions\AppException('No fee data found !!');
         }
-        $model = self::findByStudentId(Yii::$app->student->identity->id, [
-                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+        $model = self::find()->where(['student_id' => Yii::$app->student->identity->id,
                     'module' => self::MODULE_REGISTRATION,
-        ]);
+        ])->one();
         if (!empty($model) && $model->status == self::STATUS_PAID) {
             throw new \components\exceptions\AppException('You have already paid fees !!');
         }
