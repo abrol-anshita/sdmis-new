@@ -27,9 +27,9 @@ return [
             'identityClass' => 'common\models\Student',
             'enableAutoLogin' => false,
             'loginUrl' => ['auth/login'],
-            'identityCookie' => [
-                'name' => '_nios-student',
-            ]
+//            'identityCookie' => [
+//                'name' => '_nios-student',
+//            ]
         ],
         'session' => [
             'class' => 'yii\web\Session',

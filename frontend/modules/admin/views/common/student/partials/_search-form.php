@@ -155,7 +155,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             ?>
         </li>
         <?php endif; ?>
-        <?php if(Yii::$app->user->isAdminRole()): ?>
+        <?php if(Yii::$app->user->hasAdminRole()): ?>
         <li>
             <?=
                     $form->field($model, 'pay_status', [
