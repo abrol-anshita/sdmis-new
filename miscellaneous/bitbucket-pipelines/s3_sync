@@ -1,0 +1,33 @@
+#!/bin/bash
+
+echo ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+echo "Syncing static files to s3 bucket"
+echo ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
+
+s3_buckets=()
+if [ "$BITBUCKET_BRANCH" == "master" ]
+then
+    s3_buckets=(nios-asg-static)
+fi
+
+for bucket in ${s3_buckets[*]}
+do
+    ##############################################
+    #   NIOS SUPER ADMIN STATIC SYNC
+    ##############################################
+
+    echo "Sync nios Admin Theme:" `date +'%H:%M:%S'`
+    aws s3 sync frontend/web/static/admin/dist/deploy/ s3://$bucket/static/admin/dist/deploy --quiet --delete --acl "public-read" --cache-control max-age=604800
+    aws s3 sync frontend/web/static/admin/dist/fonts/ s3://$bucket/static/admin/dist/fonts --quiet --delete --acl "public-read" --cache-control max-age=604800
+    aws s3 sync frontend/web/static/admin/dist/images/ s3://$bucket/static/admin/dist/images --quiet --delete --acl "public-read" --cache-control max-age=604800
+ 
+    ##############################################
+    #   NIOS FRONTEND STATIC SYNC
+    ##############################################
+
+    echo "Sync nios frontend Theme:" `date +'%H:%M:%S'`
+    aws s3 sync frontend/web/static/dist/deploy/ s3://$bucket/static/dist/deploy --quiet --delete --acl "public-read" --cache-control max-age=604800
+    aws s3 sync frontend/web/static/dist/fonts/ s3://$bucket/static/dist/fonts --quiet --delete --acl "public-read" --cache-control max-age=604800
+    aws s3 sync frontend/web/static/dist/images/ s3://$bucket/static/dist/images --quiet --delete --acl "public-read" --cache-control max-age=604800
+    aws s3 sync frontend/web/static/dist/pdf/ s3://$bucket/static/dist/pdf --quiet --delete --acl "public-read" --cache-control max-age=604800
+  done
