@@ -66,3 +66,36 @@ echo "END: Composer Update:" `date +'%H:%M:%S'`
 #Yii2 Config Files
 #############################
 aws s3 cp s3://nios-asg-codedeploy/Config/ . --recursive
+
+#############################
+#RUNNING DB MIGRATION
+#############################
+
+echo "START: DB migration"
+
+#db migration
+MIGRATION_LOCK_FILE="/tmp/migration.lock"
+LOCK_CORRECT=false
+if [ ! -f $MIGRATION_LOCK_FILE ]; then
+    
+    #create lock file and add a random number
+    RANDOM_NUMBER=$RANDOM
+    echo $RANDOM_NUMBER > $MIGRATION_LOCK_FILE
+    
+    #putting a sleep incase other process is also writing
+    sleep 2
+    
+    #check to make sure that the lock file is not written by other process
+    fileContents=`cat $MIGRATION_LOCK_FILE`
+    if [ "$fileContents" == "$RANDOM_NUMBER" ]; then
+        LOCK_CORRECT=true
+    fi
+    
+    if [ "$LOCK_CORRECT" = true ]; then
+        echo "RUNNING: DB migration"
+        php yii migrate --interactive=0
+        rm -f $MIGRATION_LOCK_FILE
+    fi
+fi
+
+echo "END: DB migration"
