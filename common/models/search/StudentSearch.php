@@ -136,6 +136,8 @@ class StudentSearch extends \common\models\Student
 
         $query->orderBy(['student.created_on' => SORT_DESC]);
 
+        
+        echo $query->createCommand()->rawSql; die;
         if(isset($isArray) && !empty($isArray)) {
             return $query->all();
         }
