@@ -93,20 +93,26 @@ class CourseMediumController extends \yii\console\Controller
         exit;
     }
     
-    public function actionImportStudyCenter()
+    public function actionStudyCenterSeat()
     {
         $data = (new \yii\db\Query())
-                ->select(['nccode'])
+                ->select(['id', 'pref1_consumption'])
                 ->from('study_centers')
                 ->all();
 //        var_dump(count($data));die;
         $list = [];
         foreach ($data as $key => $value) {
-//            var_dump($value);die;
-            $studyCenter = \common\models\StudyCenter::findByCode($value['nccode']);
-            if(empty($studyCenter)){
-                echo $value['nccode']."\t";
-            }
+            $studyCenterseat = \common\models\StudyCenterSeat::findByStudyCenterId($value['id'], [
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                'streamCode' => 1,
+                'blockCode' => 1,
+                'academicYearCode' => '2018'
+            ]);
+            if(!empty($studyCenterseat) && !empty($studyCenterseat->study_center_id)){
+                $studyCenterseat->preference1 = (int)$value['pref1_consumption'];
+                $studyCenterseat->academic_year_code = '2018';
+                $studyCenterseat->save();
+            } 
         }
     }
 }
