@@ -73,7 +73,6 @@ class CourseMediumController extends \yii\console\Controller
                 'studyMediumCode' => $mediumCode
             ]);
             
-//            var_dump($exisStudyCenterMedium);die;
             if($exisStudyCenter && !empty($mediumCode) && !$exisStudyCenterMedium){
                 $model = new \common\models\StudyCenterMedium;
                 $model->study_center_id = $value['study_center_id'];
