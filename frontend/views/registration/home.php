@@ -89,22 +89,26 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             <tr>
                                                 <td>16th mar - 3rd aug 2018</td> 
                                                 <td>without late fee</td> 
+                                                <td></td> 
                                             </tr> 
                                             <tr>
                                                 <td>1st aug - 15th aug 2018</td> 
                                                 <td>with late fee of rs 200</td> 
+                                                <td>Block - I : 16.03.2018 to 15.09.2018</td> 
                                             </tr>
                                             <tr>
                                                 <td>16 aug - 31st aug</td> 
                                                 <td>with late fee of rs 400</td> 
+                                                <td>Secondary: 14 yrs as on 31st july 2018 (born on or before 31.07.2004)</td> 
                                             </tr>
                                             <tr>
                                                 <td>1st sep - 15th sep 2018</td> 
                                                 <td>with late fee of rs 700</td> 
+                                                <td>Sr. Secondary: 15 yrs. As on 31st july, 2018 (born on or before 31.07.2004)</td> 
                                             </tr>
                                         </tbody>
                                     </table>
-                                </div>
+                                </div> 
                                 <h4>Important Section</h4>
                                 <div class="is__button--left">
                                     <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-1/block-1_Important_Instructions.pdf" target="_blank" class="button blue">Important Insturctions</a>
@@ -143,7 +147,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                    
                                 </div>
                                 <div class="stream__action">
-                                    <a href="javascript:;" class="readmore strm3--detail">Read More</a>
+                                    <a href="javascript:;" class="readmore strm2--detail">Read More</a>
                                     <?php $form = ActiveForm::begin([ 'id' => 'ondemand' ]); ?>
                                         <input hidden="true" name="stream"  value="3" type="text" />
                                         <input hidden="true" name="block" value="" type="text" />
