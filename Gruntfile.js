@@ -92,7 +92,12 @@ module.exports = function (grunt) {
                         "frontend/web/static/dist/plugins/newsbox/js/jquery.bootstrap.newsbox.min.js",
                         "frontend/web/static/dist/js/app.js",
                         "frontend/web/static/dist/dev/js/common/uploadfile.js",
-                        "frontend/web/static/dist/dev/js/registration/registration.js"
+                        "frontend/web/static/dist/dev/js/registration/registration.js",
+                        "frontend/web/static/dist/dev/js/common/yii.js", 
+                        "frontend/web/static/dist/dev/js/common/yii.gridView.js", 
+                        "frontend/web/static/dist/dev/js/common/jquery.pjax.js", 
+                        "frontend/web/static/dist/dev/js/common/yii.validation.js", 
+                        "frontend/web/static/dist/dev/js/common/yii.activeForm.js"
                     ] 
                 }
             }

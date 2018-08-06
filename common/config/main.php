@@ -52,9 +52,24 @@ return [
         ],
         'assetManager' => [
             'bundles' => [
-                'yii\web\JqueryAsset' =>falses,
-                'yii\bootstrap\BootstrapPluginAsset' => false,
-                'yii\bootstrap\BootstrapAsset' => false,
+                'yii\web\JqueryAsset' => [
+                    'js' => []
+                ],
+                'yii\web\YiiAsset' => [
+                    'js' => []
+                ],
+                'yii\widgets\ActiveFormAsset' => [
+                    'js' => []
+                ],
+                'yii\bootstrap\BootstrapPluginAsset' => [
+                    'js' => []
+                ],
+                'yii\validators\ValidationAsset' => [
+                    'js' => []
+                ],
+                'yii\bootstrap\BootstrapAsset' => [
+                    'css' => [],
+                ],
             ],
         ],
         'log' => [
