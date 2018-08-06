@@ -645,11 +645,11 @@ class RegistrationForm extends \yii\base\Model {
             $student->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(); //Yii::$app->security->generateRandomString(6)
             
         }
-        if($student->validate()){
-            print"<pre>";var_dump($student);die;
-        }else{
-            print"<pre>";var_dump($student->getErrors());die;
-        }
+//        if($student->validate()){
+//            print"<pre>";var_dump($student);die;
+//        }else{
+//            print"<pre>";var_dump($student->getErrors());die;
+//        }
         $result = $student->save();
         if ($result) {
 //            $this->UploadFiles($student->id);

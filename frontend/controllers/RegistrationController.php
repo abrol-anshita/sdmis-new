@@ -170,8 +170,7 @@ class RegistrationController extends AppController {
 //            }else{
 //                print"<pre>";var_dump($model->getErrors());die;
 //            }
-//            if ($model->validate() && $model->validateBasicDetail()) {
-            if ($model->validate()) {
+            if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();
                 if($model->existing_learner == 1){
                     return $this->redirect(['subject']);
