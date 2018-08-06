@@ -96,7 +96,7 @@ class CourseMediumController extends \yii\console\Controller
     public function actionStudyCenterSeat()
     {
         $data = (new \yii\db\Query())
-                ->select(['id', 'pref1_consumption'])
+                ->select(['id', 'pref1_consumption', 'seats_used'])
                 ->from('study_centers')
                 ->all();
 //        var_dump(count($data));die;
@@ -111,6 +111,7 @@ class CourseMediumController extends \yii\console\Controller
             if(!empty($studyCenterseat) && !empty($studyCenterseat->study_center_id)){
                 $studyCenterseat->preference1 = (int)$value['pref1_consumption'];
                 $studyCenterseat->academic_year_code = '2018';
+                $studyCenterseat->seats_consumed = (int)$value['seats_used'];
                 $studyCenterseat->save();
             } 
         }

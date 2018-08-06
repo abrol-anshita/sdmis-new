@@ -12,22 +12,7 @@ use common\models\base\StudentStudyCenter As BaseStudentStudyCenter;
  */
 class StudentStudyCenter extends BaseStudentStudyCenter  
 {
-    /**
-     * @inheritdoc
-     */
-    public function behaviors()
-    {
-        return [
-            [
-                'class' => \yii\behaviors\TimestampBehavior::className(),
-                'attributes' => [
-                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
-                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
-                ],
-            ],
-            \components\behaviors\GuidBehavior::className()
-        ];
-    }
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();

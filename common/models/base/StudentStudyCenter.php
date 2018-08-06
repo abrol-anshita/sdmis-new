@@ -7,8 +7,6 @@ use Yii;
 /**
  * This is the model class for table "student_study_center".
  *
- * @property int $id
- * @property string $guid
  * @property int $student_id
  * @property int $study_center_id
  * @property int $perference
@@ -29,6 +27,13 @@ class StudentStudyCenter extends \yii\db\ActiveRecord
     {
         return 'student_study_center';
     }
+    
+    public static function primaryKey()
+    {
+        return [
+            'student_id', 'study_center_id', 'perference'
+        ];
+    }
 
     /**
      * {@inheritdoc}
@@ -37,7 +42,6 @@ class StudentStudyCenter extends \yii\db\ActiveRecord
     {
         return [
             [['student_id', 'study_center_id', 'perference', 'modified_on', 'created_on', 'created_by', 'modified_by'], 'integer'],
-            [['guid'], 'string', 'max' => 40],
             [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
         ];
@@ -49,8 +53,6 @@ class StudentStudyCenter extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => Yii::t('app', 'ID'),
-            'guid' => Yii::t('app', 'Guid'),
             'student_id' => Yii::t('app', 'Student ID'),
             'study_center_id' => Yii::t('app', 'Study Center ID'),
             'perference' => Yii::t('app', 'Perference'),
