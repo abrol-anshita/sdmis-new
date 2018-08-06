@@ -90,6 +90,10 @@ class ExamOnDemand extends BaseExamOnDemand
             $modelAQ->andWhere(['<=', $tableName.'.confirm_date', date('Y-m-d', strtotime($params['confirmToDate']))]);
         }
         
+        if (isset($params['confirmIsNull'])) {
+            $modelAQ->andWhere([$tableName.'.confirm_date' => null]);
+        }
+        
         if (isset($params['groupBy'])) {
             $modelAQ->groupBy($params['groupBy']);
         }

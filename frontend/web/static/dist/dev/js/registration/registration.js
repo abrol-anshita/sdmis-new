@@ -18,6 +18,7 @@ RegistrationController.CreateUpdate = (function ($) {
         getExamCenterData();
         getStudyCenterData();
         checkExistingStudent();
+        chooseExamDate();
         $('#state-reset').on('click', function(){
            location.reload(); 
         });
@@ -116,6 +117,152 @@ RegistrationController.CreateUpdate = (function ($) {
                     return false;
                 }
             }
+        });
+    }
+    function chooseExamDate() {
+        
+        $('#bookexamdate-exam_center_country').on('change', function () {
+            var country = $(this).val();
+            if (!country) {
+                $('#bookexamdate-exam_center_state').html('');
+                $('#bookexamdate-exam_center_state').trigger('chosen:updated');
+
+                $('#bookexamdate-exam_center_district').html('');
+                $('#bookexamdate-exam_center_district').trigger('chosen:updated');
+
+                $('#bookexamdate-exam_center').html('');
+                $('#bookexamdate-exam_center').trigger('chosen:updated');
+                return false;
+            }
+            $.ajax({
+                url: 'get-state',
+                method: 'post',
+                data: {country: country},
+                success: function (data) {
+                    $('select#bookexamdate-exam_center_state').html(data);
+                    $('#bookexamdate-exam_center_state').trigger('chosen:updated');
+                }
+            });
+        });
+
+        $('#bookexamdate-exam_center_state').on('change', function () {
+            var state = $(this).val();
+            if (!state) {
+                $('#bookexamdate-exam_center_district').html('');
+                $('#bookexamdate-exam_center_district').trigger('chosen:updated');
+
+                $('#bookexamdate-exam_center').html('');
+                $('#bookexamdate-exam_center').trigger('chosen:updated');
+                return false;
+            }
+            $.ajax({
+                url: 'get-district',
+                method: 'post',
+                data: {state: state},
+                success: function (data) {
+                    $('select#bookexamdate-exam_center_district').html(data);
+                    $('#bookexamdate-exam_center_district').trigger('chosen:updated');
+                }
+            });
+        });
+        
+        $('#bookexamdate-exam_center_district').on('change', function () {
+            var district = $(this).val();
+            if (!district) {
+                $('#bookexamdate-exam_center').html('');
+                $('#bookexamdate-exam_center').trigger('chosen:updated');
+                return false;
+            }
+            $.ajax({
+                url: 'get-exam-center',
+                method: 'post',
+                data: {district: district},
+                success: function (data) {
+                    $('select#bookexamdate-exam_center').html(data);
+                    $('#bookexamdate-exam_center').trigger('chosen:updated');
+                }
+            });
+        });
+        
+        function getCalendar(options) {
+            var examCenter = $('#bookexamdate-exam_center').val();
+            var params = {
+                examCenterId: examCenter
+            };
+            Object.assign(params, options);
+            $.ajax({
+                url: 'get-exam-center-calendar',
+                method: 'post',
+                data: params,
+                success: function (data) {
+                    if (data.status == 1) {
+                        $('.bookdate-calendar__view').html(data.calendar);
+                    }
+                }
+            });
+        }
+
+        $('#bookexamdate-exam_center').on('change', function () {
+            var country = $('#bookexamdate-exam_center_country').val();
+            var state = $('#bookexamdate-exam_center_state').val();
+            var district = $('#bookexamdate-exam_center_district').val();
+            var examCenter = $('#bookexamdate-exam_center').val();
+
+            if (!country || !state || !district || !examCenter) {
+                //alert('Please select valid options from country, state, district and exam center');
+                return false;
+            }
+            getCalendar();
+
+        });
+        $('#bookexamdate-exam_center').trigger('change');
+        var date;
+        $('.bookdate-calendar__view').on('click', '.show__subject', function () {
+            date = $(this).data('date');
+            var subject = $('#bookexamdate-subject_code').val();
+            var centerId = $('#bookexamdate-exam_center').val();
+            if (!subject || !centerId || !date) {
+                return false;
+            }
+            
+            var result = confirm("Do you want to book this date!!");
+            if (result) {
+                $.ajax({
+                    url: 'submit-subject-confirm-date',
+                    method: 'post',
+                    data: {subjectCode: subject, centerId: centerId, date: date},
+                    success: function (data) {
+                        if (data.status == 1) {
+                            $('#subjectModal').modal('hide');
+                            var nextMonth = $('.next__month').data('id');
+                            getCalendar({
+                                nextMonth: nextMonth - 1
+                            });
+                        }
+                        if(data.status == 0){
+                            alert(data.message);
+                        }
+                    }
+                });
+            }
+        });
+        $('.bookdate-calendar__view').on('click', '.next__month', function () {
+            var nextMonth = $(this).data('id');
+            if (!nextMonth) {
+                return false;
+            }
+            getCalendar({
+                nextMonth: nextMonth
+            });
+        });
+        $('.bookdate-calendar__view').on('click', '.prev__month', function () {
+            var prevMonth = $(this).data('id');
+            if (!prevMonth) {
+                return false;
+            }
+            getCalendar({
+                prevMonth: prevMonth
+            });
         });
     }
     function nameHint() {

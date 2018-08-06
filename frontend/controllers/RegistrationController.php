@@ -1208,5 +1208,122 @@ class RegistrationController extends AppController {
             ];
         }
     }
+    
+    public function actionExamDates()
+    {
+        if ($this->_studentModel->stream_code < 3) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
+        }
+        
+        $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
+        
+        return $this->render('exam-dates', [
+            'studentExamCentes' => $studentExamCentes
+        ]);
+    }
+    
+    public function actionBookExamDate($subjectCode) {
+        if ($this->_studentModel->stream_code < 3) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
+        }
+        
+        if (!isset($subjectCode) || empty($subjectCode)) {
+            throw new \components\exceptions\AppException('Invalid Args supplied !!');
+        }
+        
+        $examOnDemandData = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
+                'subjectCode' => $subjectCode
+            ]);
+        
+        if(empty($examOnDemandData)){
+            throw new \components\exceptions\AppException('Invalid SubjectCode !!');
+        }
 
+        $model = new \frontend\models\RegistrationForm;
+        $model->loadExamCenter();
+        //echo '<pre>'; print_r($this->_studentModel);die;
+        return $this->render('book-exam-date', ['model' => $model, 'subjectCode' => $subjectCode]);
+    }
+    
+    public function actionSubmitSubjectConfirmDate() {
+        $postData = Yii::$app->request->post();
+        if (empty($postData)) {
+            throw new \components\exceptions\AppException('Invalid Args supplied !!');
+        }
+        Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $proposeDate = date('Y-m-d', strtotime($postData['date']));
+        $currentDate = date('Y-m-d');
+        $currentDatePlusSixDays = date('Y-m-d', strtotime("+6 days"));
+        
+        $examCenterCalendarData = \common\models\ExamCenterCalendar::findByExamCenterCode($postData['centerId'], [
+                    'date' => $proposeDate
+                ]);
+        
+        $examOnDemandData = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
+                'subjectCode' => $postData['subjectCode'],
+                'confirmIsNull' => true
+            ]);
+        
+        if(empty($examCenterCalendarData)){
+            return [
+                'status' => 0,
+                'message' => 'You can not select this date'
+            ];
+        }
+        
+        if(empty($examOnDemandData)){
+            return [
+                'status' => 0,
+                'message' => 'Invalid Subject'
+            ];
+        }
+        
+        if($examCenterCalendarData['seats_available'] <= $examCenterCalendarData['seats_consume']){
+            return [
+                'status' => 0,
+                'message' => 'No seats are vacant in this date. please select some other date'
+            ];
+        }
+        
+        if($proposeDate < $currentDate){
+            return [
+                'status' => 0,
+                'message' => 'You can not select this date'
+            ];
+        }
+        if($proposeDate < $currentDatePlusSixDays){
+            return [
+                'status' => 0,
+                'message' => 'You can not select this date'
+            ];
+        }
+        
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+            
+            $query = " UPDATE exam_center_calendar ecc, exam_on_demand od set ecc.seats_consume = (ecc.seats_consume + 1), od.proposed_date = '" . $proposeDate . "', od.confirm_date = '" . $proposeDate . "', od.exam_center_code = '" . $postData['centerId'] . "', od.subject_code = '" . $postData['subjectCode'] . "' WHERE ecc.exam_center_code = od.exam_center_code and ecc.seats_available > ecc.seats_consume and od.student_id = ". $this->studentId . " and od.confirm_date IS NULL and ecc.date > '".$currentDatePlusSixDays . "';";
+            
+            Yii::$app->db->createCommand($query)->execute();
+
+            $transaction->commit();
+            
+            return [
+                'status' => 1,
+                'message' => 'subject saved !!'
+            ];
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            
+            return [
+                'status' => 0,
+                'message' => 'Invalid Exception!!'
+            ];
+        }
+
+        return [
+            'status' => 0,
+            'message' => 'subject saved !!'
+        ];
+    }
 }
