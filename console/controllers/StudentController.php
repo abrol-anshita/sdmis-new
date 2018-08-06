@@ -11,6 +11,24 @@ use Yii;
 class StudentController extends \yii\console\Controller
 {
 
+    public function actionResetPassword()
+    {
+      $studentList = \common\models\Student::find()
+              ->limit(100)
+             // ->offset()
+              ->all();
+      
+      if($studentList !== NULL) {
+        foreach($studentList as $student) {
+            $student->generateAuthKey();
+            $student->api_auth_token = \Yii::$app->security->generateRandomString();
+            $student->setPassword($student->mobile_no);
+            $student->save();
+        }  
+      }
+      print "done"; die;
+    }
+    
     public function actionIndex()
     {
         ini_set('memory_limit', '-1');

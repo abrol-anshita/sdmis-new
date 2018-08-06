@@ -21,7 +21,7 @@ class DocumentController extends \yii\console\Controller
 
     public function actionIndex()
     {
-        $loop = [150000, 200000, 250000, 300000, 350000,400000, 450000,500000, 550000,
+        $loop = [550000,
             600000, 650000, 700000, 750000, 800000, 850000, 900000, 950000, 1000000,
             1050000, 1100000, 1150000, 1200000, 1350000, 1400000];
 
@@ -44,12 +44,12 @@ class DocumentController extends \yii\console\Controller
                     ];
                 }
 
-                $docList = array_chunk($mediaParams, 1000);
+                $docList = array_chunk($mediaParams, 5000);
                 foreach ($docList as $doc) {
                     Yii::$app->db->createCommand()->batchInsert('media', ['media_type', 'temp_type', 'temp_id', 'filename', 'cdn_path', 'cdn_uploaded'], $doc)->execute();
                 }
             }
-            sleep(10);
+            die('done');
         }
     }
 

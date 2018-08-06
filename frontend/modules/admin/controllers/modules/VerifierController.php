@@ -45,11 +45,7 @@ class VerifierController extends StudentController
             throw new \components\exceptions\AppException('Invalid Request.');
         }
 
-        $model = \common\models\Student::findByGuid($postParams['studentGuid']);
-        if ($model === NULL) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
-
+        $model = $this->findByModel($postParams['studentGuid']);
         $mediaModel = \common\models\Media::findById($postParams['mediaId']);
         if ($mediaModel === NULL) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -91,10 +87,7 @@ class VerifierController extends StudentController
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
 
-        $model = \common\models\Student::findByGuid($postParams['studentGuid'], ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
-        if ($model === NULL) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        $model = $this->findByModel($postParams['studentGuid']);
         
         //check student all document is approved or not
         if(\common\models\StudentDocument::checkPendingOrRejectedDoc($model->id, ['existOnly' => TRUE])) {
@@ -150,11 +143,7 @@ class VerifierController extends StudentController
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
 
-        $model = \common\models\Student::findByGuid($postParams['studentGuid'], ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
-        if ($model === NULL) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
-
+        $model = $this->findByModel($postParams['studentGuid']);
         if ($model->application_status == $postParams['type']) {
             throw new \components\exceptions\AppException('Oops! Admission is already rejected.');
         }
@@ -176,6 +165,22 @@ class VerifierController extends StudentController
         }
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+    
+    public function findByModel($guid)
+    {
+        $stdParams = [
+            'inStreamCode' => [
+                \common\models\Stream::STREAM_1CODE,
+                \common\models\Stream::STREAM_2CODE
+            ],
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ];
+        $model = \common\models\Student::findByGuid($guid, $stdParams);
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return $model;
     }
 
 }
