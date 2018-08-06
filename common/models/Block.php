@@ -122,12 +122,12 @@ class Block extends BaseBlock
         if(empty($blockData)){
             return;
         }
-        $currentDateTime = Date('Y-m-d H:i:s');
-        $startDateTime =  Date('Y-m-d 00:00:00', strtotime($blockData['start_date']));
-        $endDateTime = Date('Y-m-d 24:00:00', strtotime($blockData['end_date']));
-        if($currentDateTime > $startDateTime && $currentDateTime < $endDateTime){
+//        $currentDateTime = Date('Y-m-d H:i:s');
+//        $startDateTime =  Date('Y-m-d 00:00:00', strtotime($blockData['start_date']));
+//        $endDateTime = Date('Y-m-d 24:00:00', strtotime($blockData['end_date']));
+//        if($currentDateTime > $startDateTime && $currentDateTime < $endDateTime){
             return $blockData['code'];
-        }
-        return;
+//        }
+//        return;
     }
 }
