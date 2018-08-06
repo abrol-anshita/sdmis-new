@@ -318,9 +318,9 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
         $queryParams['offset'] = $offset;
         $queryParams['limit'] = ExamCenter::ATTENDANCE_RECORD_LIMIT;
         $queryParams['orderBy'] = ['subject.code' => SORT_ASC, 'course.code' => SORT_ASC, 'student.id' => SORT_ASC];
-        //$queryParams['is_paid'] = ACTIVE;
-        //$queryParams['Registration.is_approved'] = ACTIVE;
-        //$queryParams['AND']['not']['enrollment_no'] = '';
+        $queryParams['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
+        $queryParams['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;;
+        $queryParams['enrollmentIsNotNull'] = true;
 
         if(isset($practical) && $practical == \common\models\Subject::IS_PRACTICAL_YES) {
             $queryParams['subjectIsPractical'] = \common\models\Subject::IS_PRACTICAL_YES;
@@ -348,8 +348,8 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
         $address1 = (!empty($model->address1)) ? ($model->address1 . ', ') : '';
         $address2 = (!empty($model->address2)) ? ($model->address2 . ', ') : '';
         $address3 = (!empty($model->address3)) ? ($model->address3 . ', ') : '';
-        $district = (isset($model->district->name)) ? $model->district->name . ', ' : '';
-        $state = (isset($model->state->name)) ? $model->state->name . ', ' : '';
+        $district = (isset($model->district_code->name)) ? $model->district_code->name . ', ' : '';
+        $state = (isset($model->state_code->name)) ? $model->state_code->name . ', ' : '';
         $pincode = (isset($model->pincode)) ? ' - ' . ($model->pincode) : '';
         return $model->name . '&nbsp;&nbsp;&nbsp;' . $address1 . $address2 . $address3 . $district . $state . $pincode;
     }

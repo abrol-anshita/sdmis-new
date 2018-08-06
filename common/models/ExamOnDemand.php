@@ -67,6 +67,18 @@ class ExamOnDemand extends BaseExamOnDemand
 
         if (isset($params['joinStudent'])) {
             $modelAQ->innerJoin('student', 'student.id = exam_on_demand.student_id');
+            
+            if (isset($params['applicationStatus'])) {
+                $modelAQ->andWhere('student.application_status =:applicationStatus', [':applicationStatus' => $params['applicationStatus']]);
+            }
+            
+            if (isset($params['payStatus'])) {
+                $modelAQ->andWhere('student.pay_status =:payStatus', [':payStatus' => $params['payStatus']]);
+            }
+            
+            if (isset($params['enrollmentIsNotNull'])) {
+                $modelAQ->andWhere(['not', ['student.enrollment_no' => null]]);
+            }
         }
         
         if (isset($params['inMonthYearDates'])) {

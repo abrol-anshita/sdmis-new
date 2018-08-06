@@ -13,7 +13,7 @@ use common\models\base\ExamCenter as BaseExamCenter;
 class ExamCenter extends BaseExamCenter
 {
     const ATTENDANCE_DOWNLOAD_TIME = '10:00';
-    const ATTENDANCE_RECORD_LIMIT = 2;
+    const ATTENDANCE_RECORD_LIMIT = 100;
 
     /**
      * @inheritdoc
