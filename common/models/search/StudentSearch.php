@@ -36,6 +36,7 @@ class StudentSearch extends \common\models\Student
     public $onDemand = FALSE;
     public $publisher_download_date;
     public $is_books_sent;
+    public $pay_status;
 
     /**
      * @inheritdoc
@@ -83,6 +84,7 @@ class StudentSearch extends \common\models\Student
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
             $query->andFilterWhere(['student_study_center.perference' => 1]);
         }
+        
 
         if (isset($this->role) && $this->role == \common\models\Role::ROLE_ACCOUNTANT) {
             $paystatus = ($this->type == Student::PAY_STATUS_PAID) ? 1 : 0;
@@ -113,6 +115,7 @@ class StudentSearch extends \common\models\Student
             'medium_code' => $this->medium_code,
             'existing_learner' => $this->is_existing_learner,
             'is_books_sent' => $this->is_books_sent,
+            'pay_status' => $this->pay_status
             //'application_status' => $this->application_status
            
         ]);

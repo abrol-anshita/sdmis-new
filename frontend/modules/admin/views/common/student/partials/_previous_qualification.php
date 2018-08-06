@@ -1,3 +1,5 @@
+<?php if(!empty($model->previous_roll_number)
+        && !empty($model->previous_year_of_passing)):?>
 <div class="clearfix"></div>
 <div class="is__review-section--title has-margin-top-10"><span class="text">Previous Qualification Details</span></div> 
 <div class="table__structure">
@@ -20,3 +22,4 @@
         </table>
     </div>
 </div>
+<?php endif;?>

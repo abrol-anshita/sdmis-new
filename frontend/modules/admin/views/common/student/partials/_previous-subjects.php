@@ -5,6 +5,7 @@ $prevSubjectParams = [
 $studentPrevSubjects = \common\models\StudentPreviousSubject::findByStudentId($model->id, $prevSubjectParams);
 ?>
 
+<?php if(!empty($studentPrevSubjects)):?>
 <div class="is__review-section--title"><span class="text">Previous Subjects</span></div> 
 <div class="table__structure">
     <div class="table-responsive">
@@ -45,3 +46,4 @@ $studentPrevSubjects = \common\models\StudentPreviousSubject::findByStudentId($m
         </table>
     </div>
 </div>
+<?php endif;?>

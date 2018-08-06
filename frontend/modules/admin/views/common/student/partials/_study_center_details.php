@@ -6,11 +6,7 @@ $params = [
     'resultFormat' => common\models\caching\ModelCache::RETURN_TYPE_OBJECT
 ];
 $studentStudyCenters = \common\models\StudentStudyCenter::findByStudentId($model->id, $params);
-
-
 ?>
-
-
 <div class="clearfix"></div>
 <div class="is__review-section--title has-margin-top-10"><span class="text">Study Center Details</span></div> 
 <div class="table__structure">

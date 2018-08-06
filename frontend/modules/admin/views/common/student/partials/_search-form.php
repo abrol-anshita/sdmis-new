@@ -155,6 +155,18 @@ $form = yii\bootstrap\ActiveForm::begin([
             ?>
         </li>
         <?php endif; ?>
+        <?php if(Yii::$app->user->isAdminRole()): ?>
+        <li>
+            <?=
+                    $form->field($model, 'pay_status', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Pay Status']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <?php endif; ?>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
