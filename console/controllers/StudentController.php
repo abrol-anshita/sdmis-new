@@ -26,8 +26,11 @@ class StudentController extends \yii\console\Controller
                     $student->generateAuthKey();
                     $student->api_auth_token = \Yii::$app->security->generateRandomString();
                     $student->setPassword($student->mobile_no);
-                    if($student->save()) {
+                    if(!$student->save()) {
                         print_r($student->errors); die;
+                    }
+                    else {
+                        print 1;
                     }
                 }
             }
