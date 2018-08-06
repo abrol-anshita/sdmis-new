@@ -47,8 +47,9 @@ class LoginForm extends Model
         if (!$this->hasErrors()) {
             $student = $this->getStudent();
             if ($student && $student->is_ftl <= 0) {
-                $this->addError($attribute, 'We are improving application performace so you do not able to login and will be back shortly');
+                $this->addError($attribute, 'We are improving application performance so you do not able to login currently & will be back shortly');
             }
+            else
             if (!$student || !$student->validatePassword($this->password)) {
                 if ($student && $student->is_ftl <= 0) {
                     $this->addError($attribute, 'Your password has been reset due to technical issue with server. Please use mobile number as a password.');
