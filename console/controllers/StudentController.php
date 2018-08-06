@@ -16,6 +16,7 @@ class StudentController extends \yii\console\Controller
         $totalRecord = 300000;
         for ($i = 0; $i <= $totalRecord; $i + 100) {
             $studentList = \common\models\Student::find()
+                    ->where('password_hash IS NOT NULL')
                     ->limit(100)
                     ->offset($i)
                     ->all();
@@ -25,7 +26,9 @@ class StudentController extends \yii\console\Controller
                     $student->generateAuthKey();
                     $student->api_auth_token = \Yii::$app->security->generateRandomString();
                     $student->setPassword($student->mobile_no);
-                    $student->save();
+                    if($student->save()) {
+                        print_r($student->errors); die;
+                    }
                 }
             }
         }
