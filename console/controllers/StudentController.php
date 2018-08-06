@@ -15,7 +15,6 @@ class StudentController extends \yii\console\Controller
     {
         $studentModel = \common\models\Student::find()
                 ->where('password_hash IS NULL')
-                ->limit(1000)
                 ->all();
         if ($studentModel !== NULL) {
             foreach ($studentModel as $student) {
