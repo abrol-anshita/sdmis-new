@@ -18,9 +18,9 @@ return [
             'identityClass' => 'common\models\User',
             'enableAutoLogin' => false,
             'loginUrl' => ['admin/auth/login'],
-            'identityCookie' => [
-                'name' => '_nios-user',
-            ]
+//            'identityCookie' => [
+//                'name' => '_nios-user',
+//            ]
         ],
         'student' => [
             'class' => 'yii\web\User',
