@@ -297,9 +297,9 @@
                                         </div>
                                         <div class="fees__wrapper__block">
                                             <div class="fees__wrapper__block--title mb-2">How to Pay the Fee - <span>Fees for On-line Admission</span></div>
-                                            <div class="fees__wrapper__block--additional-text mb-2">There will be two options for the payment of fees:</div>
-                                            <div class="fees__wrapper__block--additional-text lighter mb-2">(a) The fee can be deposited On-line through Credit Card (Master or VISA)/Net Banking, or</div>
-                                            <div class="fees__wrapper__block--additional-text lighter">(b) Through Bank Draft <span class="highlight">of any Nationalised Bank of India only</span> in favour of Secretary, NIOS payable at respective Regional Centre for Stream1 (except <span class="font-semiBold">For Foreign students and students belonging to 56 & 99 APO)</span> and payable at NOIDA/DELHI for Stream 2,3 & 4 within 10 days of registration Online.</div>
+<!--                                            <div class="fees__wrapper__block--additional-text mb-2">There will be two options for the payment of fees:</div>-->
+                                            <div class="fees__wrapper__block--additional-text lighter mb-2">- The fee can be deposited On-line through Credit Card (Master or VISA)/Net Banking.</div>
+<!--                                            <div class="fees__wrapper__block--additional-text lighter">(b) Through Bank Draft <span class="highlight">of any Nationalised Bank of India only</span> in favour of Secretary, NIOS payable at respective Regional Centre for Stream1 (except <span class="font-semiBold">For Foreign students and students belonging to 56 & 99 APO)</span> and payable at NOIDA/DELHI for Stream 2,3 & 4 within 10 days of registration Online.</div>-->
                                         </div>
                                     </div>
                                 </div>
