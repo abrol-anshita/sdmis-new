@@ -17,11 +17,11 @@
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/js/app.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/common/uploadfile.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/registration/registration.js"></script>
-    <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/common/yii.js"></script>
-    <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/common/yii.validation.js"></script>
-    <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/common/yii.activeForm.js"></script>
-    <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/common/yii.gridView.js"></script>
-    <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/common/jquery.pjax.js"></script>
+    <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/common/yii.js"></script>
+    <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/common/yii.validation.js"></script>
+    <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/common/yii.activeForm.js"></script>
+    <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/common/yii.gridView.js"></script>
+    <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/common/jquery.pjax.js"></script>
 <?php endif; ?>
 <script type="text/javascript">
     var baseHttpPath = '<?= \yii\helpers\Url::base(TRUE) ?>';
