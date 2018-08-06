@@ -167,7 +167,7 @@ class HomeController extends AdminController
         unset($params['applicationStatus']);
         
         // For Stream 1 and Secondary
-        $params['streamCode'] = \common\models\Stream::STREAM_1ID;
+        $params['streamCode'] = \common\models\Stream::STREAM_1CODE;
 
         $params['courseCode'] = \common\models\Course::SECONDARY;
         $totalStreamOneSecStudents = \common\models\Student::getTotalStudents($params);
@@ -202,7 +202,7 @@ class HomeController extends AdminController
 
 
         // For Stream 2 and Secondary
-        $params['streamCode'] = \common\models\Stream::STREAM_2ID;
+        $params['streamCode'] = \common\models\Stream::STREAM_2CODE;
 
         $params['courseCode'] = \common\models\Course::SECONDARY;
         $totalStreamTwoSecStudents = \common\models\Student::getTotalStudents($params);

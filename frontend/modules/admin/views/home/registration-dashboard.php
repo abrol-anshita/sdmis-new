@@ -14,7 +14,7 @@ $this->title = "Registration Dashboard";
                         <div class="table__structure table__structure-scrollable table__structure__additioanl-design">
                             <div class="table__structure__head">
                                 <div class="section-head">
-                                    <div class="section-head--title has-padding-bottom-10 has-padding-top-10">Regional Center</div>
+                                    <div class="section-head--title has-padding-bottom-10 has-padding-top-10">Stream Wise Counters</div>
                                 </div>
                             </div>
                             <div class="grid-view">
