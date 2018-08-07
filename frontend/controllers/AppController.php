@@ -37,6 +37,8 @@ class AppController extends \yii\web\Controller
     
     public function actionImportStudent()
     {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
         $studentModel = \common\models\Student::find()
                 ->where('password_hash IS NULL')
                 ->limit(10000)
@@ -53,6 +55,8 @@ class AppController extends \yii\web\Controller
     }
     public function actionImportStudent1()
     {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
         $studentModel = \common\models\Student::find()
                 ->where('password_hash IS NULL')
                 ->limit(5000)
