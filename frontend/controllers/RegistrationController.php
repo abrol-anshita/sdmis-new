@@ -24,7 +24,8 @@ class RegistrationController extends AppController {
                 'only' => [
                             'check-existing-student','get-district', 'send-otp', 'validate-otp', 're-send-otp', 
                             'get-board-detail', 'get-state', 'get-pincode', 'get-exam-center', 'submit-study-center', 
-                            'remove-study-center', 'check-study-center-status', 'check-student-data', 'check-subject'
+                            'remove-study-center', 'check-study-center-status', 'check-student-data', 'check-subject',
+                            'get-nepia-study-center'
                             ]
             ],
             'access' => [
@@ -66,6 +67,7 @@ class RegistrationController extends AppController {
 //        \common\models\Block::getActiveBlock(2);die;
         Yii::$app->session->remove('stream_code');
         Yii::$app->session->remove('block_code');
+        Yii::$app->session->remove('is_nepia');
         if (Yii::$app->request->post()) {
             $data = Yii::$app->request->post();
             if (!empty($data['stream'])) {
@@ -73,6 +75,9 @@ class RegistrationController extends AppController {
             }
             if (!empty($data['block'])) {
                 Yii::$app->session->set('block_code', $data['block']);
+            }
+            if (!empty($data['is_nepia'])) {
+                Yii::$app->session->set('is_nepia', $data['is_nepia']);
             }
             return $this->redirect(['index']);
         }
@@ -90,6 +95,10 @@ class RegistrationController extends AppController {
         }
         $model->stream_code = Yii::$app->session->get('stream_code');
         $model->block_code = Yii::$app->session->get('block_code');
+        if(Yii::$app->session->has('is_nepia') && !empty(Yii::$app->session->get('is_nepia'))){
+            $model->is_nepia = Yii::$app->session->get('is_nepia');
+        }
+        $model->block_code = Yii::$app->session->get('block_code');
         $model->scenario = RegistrationForm::SCENARIO_FIRST_STEP;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
@@ -98,6 +107,9 @@ class RegistrationController extends AppController {
                 if (Yii::$app->session->get('stream_code') < 3) {
                     $model->existing_learner = 0;
                     $model->enrolment_no = '';
+                }
+                if (Yii::$app->session->get('is_nepia') != 1) {
+                    $model->command_id = NULL;
                 }
 
                 if (Yii::$app->session->get('stream_code') == 3 && $model->course_code == 2) {
@@ -110,7 +122,7 @@ class RegistrationController extends AppController {
                     
                     $blockCode = \common\models\Block::getActiveBlock(Yii::$app->session->get('stream_code'));
                     if(empty($blockCode)){
-                        throw new \components\exceptions\AppException('Block Date not found !!');
+                        throw new \components\exceptions\AppException('Block Date data not found !!');
                     }
                     Yii::$app->session->set('block_code', $blockCode);
                     
@@ -123,6 +135,8 @@ class RegistrationController extends AppController {
                 Yii::$app->session->set('existing_learner', $model->existing_learner);
                 Yii::$app->session->set('enrolment_no', $model->enrolment_no);
                 Yii::$app->session->set('filled_state', 1);
+                Yii::$app->session->set('is_nepia', $model->is_nepia);
+                Yii::$app->session->set('command_id', $model->command_id);
                 return $this->redirect(['basic-detail']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -151,6 +165,13 @@ class RegistrationController extends AppController {
             $model->course_code = Yii::$app->session->get('course_code');
             $model->existing_learner = Yii::$app->session->get('existing_learner');
             $model->enrolment_no = Yii::$app->session->get('enrolment_no');
+            $model->is_nepia = Yii::$app->session->get('is_nepia');
+            $model->command_id = Yii::$app->session->get('command_id');
+            if($model->is_nepia == 1){
+                $model->email_verified = 1;
+                $model->mobile_verified = 1;
+            }
+            
             if($model->existing_learner == 1){
                 $model->loadExistingData();
             }
@@ -283,9 +304,14 @@ class RegistrationController extends AppController {
         $model->scenario = RegistrationForm::SCENARIO_SIXTH_STEP;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
+            if($this->_studentModel->is_nepia == 1){
+                $model->loadNepiaData();
+            }
             if ($model->validate()) {
                 $model->postStudyCenter();
-                \common\models\StudentStudyCenter::checkStudyCenterData();
+                if($this->_studentModel->is_nepia != 1){
+                    \common\models\StudentStudyCenter::checkStudyCenterData();
+                }
                 return $this->redirect(['document-upload']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -365,7 +391,9 @@ class RegistrationController extends AppController {
                 \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId);
             }
             if ($this->_studentModel->stream_code < 3) {
-                \common\models\StudentStudyCenter::checkStudyCenterData();
+                if($this->_studentModel->is_nepia != 1){
+                    \common\models\StudentStudyCenter::checkStudyCenterData();
+                }
             }
             Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_REGISTRATION, $studentFees['totalFees']);
             Yii::$app->session->set($this->studentId . '-' . 'studentFeeId', $studentFees['id']);
@@ -819,6 +847,23 @@ class RegistrationController extends AppController {
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
             }
             $studyCenters = \common\models\StudyCenter::findByDistrictCode($postData['district']);
+            if (!empty($studyCenters)) {
+                return [
+                    'status' => 1,
+                    'studyCenterlist' => $this->renderPartial('partials/_study_center_list', ['studyCenters' => $studyCenters])
+                ];
+            }
+            return [
+                'status' => 0,
+                'message' => 'No study centers found for this district'
+            ];
+        }
+    }
+    
+    public function actionGetNepiaStudyCenter() {
+        if (Yii::$app->request->isAjax) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $studyCenters = \common\models\StudyCenter::findByCommandId($this->_studentModel->command_id);
             if (!empty($studyCenters)) {
                 return [
                     'status' => 1,

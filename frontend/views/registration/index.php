@@ -94,7 +94,19 @@ $form = ActiveForm::begin([
                                                     )->label('<span class="is__form__label--title">Course Applying For</span>');
                                             ?>
                                         </div>
+                                        <?php if($model->is_nepia == 1) { ?>
+                                            <div class="col-12 col-md-4">
+                                                <?=
+                                                        $form->field($model, 'command_id', [
+                                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                        ->dropDownList(\frontend\models\RegistrationForm::getCommandCenter(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Command']
+                                                        )->label('<span class="is__form__label--title">Command Name</span>');
+                                                ?>
+                                            </div>
+                                        <?php } ?>
                                         <?= $form->field($model, 'stream_code')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'is_nepia')->hiddenInput()->label(false); ?>
                                     </div>
                                     <div class="row">
                                         <div class="col-12"> 

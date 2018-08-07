@@ -213,8 +213,9 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 <div class="stream__action">
                                     <a href="javascript:;" class="readmore strm3--detail">Read More</a>
                                     <?php $form = ActiveForm::begin([ 'id' => 'nepia' ]); ?>
-                                        <input hidden="true" name="stream"  value="" type="text" />
-                                        <input hidden="true" name="block" value="" type="text" />
+                                        <input hidden="true" name="stream"  value="1" type="text" />
+                                        <input hidden="true" name="is_nepia"  value="1" type="text" />
+                                        <input hidden="true" name="block" value="<?= \common\models\Block::getActiveBlock(1); ?>" type="text" />
                                         <?= Yii::$app->student->isGuest ? Html::submitButton('Register', ['class' => 'btn-register']) : '' ?>
                                     <?php ActiveForm::end(); ?>
                                 </div>

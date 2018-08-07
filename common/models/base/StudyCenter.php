@@ -68,7 +68,7 @@ class StudyCenter extends \yii\db\ActiveRecord
             [['code', 'pincode', 'std_code'], 'string', 'max' => 6],
             [['guid'], 'string', 'max' => 36],
             [['name', 'town_name'], 'string', 'max' => 100],
-            [['type'], 'string', 'max' => 20],
+            [['type', 'command_id'], 'integer'],
             [['school'], 'string', 'max' => 150],
             [['address1', 'address2', 'address3'], 'string', 'max' => 255],
             [['phone_no'], 'string', 'max' => 15],

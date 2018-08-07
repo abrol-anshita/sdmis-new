@@ -1436,7 +1436,26 @@ RegistrationController.CreateUpdate = (function ($) {
                 }
             });
         }
-      
+        function getNepiaStudyCenter() {
+            $.ajax({
+                url: 'get-nepia-study-center',
+                method: 'post',
+                data: {},
+                success: function (data) {
+                    if (data.status == "1") {
+                        $('#studyCenterList').html(data.studyCenterlist);
+                    }
+                    if (data.status == "0") {
+                        $('#studyCenterList').html('');
+                        alert(data.message);
+                    }
+                }
+            });
+        }
+        var commandId = $('#studyCenterList').data('commandid');
+        if(commandId != 'undefined' && commandId != '' && commandId == 1){
+            getNepiaStudyCenter()
+        }
         $('#registrationform-study_center_district').on('change', function () {
             var district = $(this).val();
             if (!district) {
@@ -1460,6 +1479,9 @@ RegistrationController.CreateUpdate = (function ($) {
                             if (data.status == 1) {
                                 alert(data.message);
                                 getStudyCenter();
+                                if(commandId != 'undefined' && commandId != '' && commandId == 1){
+                                    getNepiaStudyCenter()
+                                }
                             }
                         }
                     });
@@ -1487,6 +1509,9 @@ RegistrationController.CreateUpdate = (function ($) {
                     if (data.status == 1) {
                         alert(data.message);
                         getStudyCenter();
+                        if(commandId != 'undefined' && commandId != '' && commandId == 1){
+                            getNepiaStudyCenter()
+                        }
                     }
                 }
             });

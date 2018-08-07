@@ -131,6 +131,10 @@ class StudyCenter extends BaseStudyCenter {
             $modelAQ->andWhere(self::tableName() . '.gender_for !=:genderFor', [':genderFor' => $params['genderFor']]);
         }
         
+        if (isset($params['commandId'])) {
+            $modelAQ->andWhere(self::tableName() . '.command_id =:commandId', [':commandId' => $params['commandId']]);
+        }
+        
 //        var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -194,14 +198,67 @@ class StudyCenter extends BaseStudyCenter {
         return $data;
     }
 
-    public static function findByDistrictCode($districtCode, $params = [])
+    public static function findByDistrictCode($districtCode, $params = []) 
+    {
+        $params = [
+            'selectCols' => 'study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed, study_center_seat.preference1',
+            'joinWithStudyCenterSeat' => 'leftJoin',
+            'joinWithStudyCenterCourse' => 'innerJoin',
+            'joinWithStudyCenterMedium' => 'innerJoin',
+            'isActive' => 1,
+            'isJail' => 'N',
+            'isArmy' => 0,
+            'isDisabled' => 0,
+            'course' => Yii::$app->student->identity->course_code,
+            'medium' => Yii::$app->student->identity->medium_code,
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'districtCode' => $districtCode,
+            'streamCode' => Yii::$app->student->identity->stream_code,
+            'blockCode' => Yii::$app->student->identity->block_code,
+            'academicYearCode' => Yii::$app->student->identity->academic_year_code,
+            'orderBy' => ['study_center.name' => SORT_ASC],
+        ];
+        
+        if(Yii::$app->student->identity->disability_id !== 33){
+            $params['isDisabled'] = 1;
+        }
+        
+        if(Yii::$app->student->identity->gender == 'male'){
+            $params['genderFor'] = 'GIRL';
+        }
+        if(Yii::$app->student->identity->gender == 'female' || Yii::$app->student->identity->gender == 'transgender'){
+            $params['genderFor'] = 'BOY';
+        }
+        
+        if(\common\models\StudentSubject::checkScienceSubject(Yii::$app->student->identity->id)){
+            $params['isScience'] = 'Y';
+        }
+        
+        $data = self::findByParams($params);
+
+        foreach ($data as $key => $value) {
+            $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId(Yii::$app->student->identity->id, [
+                        'studyCenterId' => $value['id'],
+            ]);
+            if(!empty($studentStudyCenter)){
+                $data[$key]['perference'] = $studentStudyCenter['perference'];
+            }else{
+                $data[$key]['perference'] = NULL;
+            }
+        }
+        return $data;
+    }
+    
+    public static function findByCommandId($commandId, $params = [])
     {
         $queryParams = [
             'selectCols' => 'study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed, study_center_seat.preference1',
             'joinWithStudyCenterSeat' => 'leftJoin',
-            'isActive' => 1,
+//            'isActive' => 1,
+            'isJail' => 'N',
+            'isArmy' => 1,
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
-            'districtCode' => $districtCode,
+            'commandId' => $commandId,
             'streamCode' => Yii::$app->student->identity->stream_code,
             'blockCode' => Yii::$app->student->identity->block_code,
             'academicYearCode' => Yii::$app->student->identity->academic_year_code,

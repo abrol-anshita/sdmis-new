@@ -26,7 +26,7 @@
                 <ul>
                     <li><?= $value['name'] ?><span class="code"><?= $value['code'] ?></span></li>
                     <li><?= $value['seats_available'] ?></li>
-                    <li><?= $value['seats_available'] -  $value['seats_consumed'] ?></li>
+                    <li><?= $value['seats_available'] -  ($value['seats_consumed'] + $value['preference1']) ?></li>
                     <li class="multi">
                         <span class="label">Address</span>
                         <span><?= $value['address1'] ?>, <?= $value['address2'] ?>, <?= $value['address3'] ?>.</span>

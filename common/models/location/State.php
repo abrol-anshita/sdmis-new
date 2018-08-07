@@ -13,6 +13,7 @@ use common\components\caching\base\Cache as BaseCache;
  */
 class State extends BaseState
 {
+    const APO_STATE = 9137;
 
     public static function primaryKey()
     {
@@ -130,10 +131,20 @@ class State extends BaseState
         ];
         $stateModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = \yii\helpers\ArrayHelper::map($stateModel, 'code', 'name');
-        if(array_key_exists(9137, $list)){
-            unset($list[9137]);
-        }
+
         return $list;
+    }
+    
+    public static function getNepiaStates($params)
+    {
+        $stateData = self::getStateDropdown($params);
+        if(array_key_exists(self::APO_STATE, $stateData)){
+            return [
+                self::APO_STATE => $stateData[self::APO_STATE]
+            ];
+        }
+        
+        return [];
     }
 
     public static function getName($code, $params = [])

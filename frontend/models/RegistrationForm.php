@@ -159,6 +159,9 @@ class RegistrationForm extends \yii\base\Model {
     public $isXCertiUpload;
     public $isPrevMarksheetUpload;
     public $reference_no;
+    public $is_nepia;
+    public $is_army_ward;
+    public $command_id;
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
@@ -182,6 +185,13 @@ class RegistrationForm extends \yii\base\Model {
                     return $model->stream_code == '3';
                 }, 'whenClient' => "function (attribute, value) {
                 return $('#registrationform-stream_code').val() == '3';
+                }"
+                , 'on' => self::SCENARIO_FIRST_STEP
+            ],
+            ['command_id', 'required', 'when' => function ($model) {
+                    return $model->is_nepia == '1';
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-is_nepia').val() == '1';
                 }"
                 , 'on' => self::SCENARIO_FIRST_STEP
             ],
@@ -397,13 +407,13 @@ class RegistrationForm extends \yii\base\Model {
     
     public function scenarios() {
         $scenarios = parent::scenarios();
-        $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no'];
+        $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'is_nepia', 'command_id'];
 
         $scenarios[self::SCENARIO_SECOND_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
-            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence'];
+            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'is_army_ward'];
         $scenarios[self::SCENARIO_EXISTING_LEARNER] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
@@ -459,6 +469,18 @@ class RegistrationForm extends \yii\base\Model {
         return [
             0 => 'No',
             1 => 'Yes'
+        ];
+    }
+    
+    public static function getCommandCenter()
+    {
+        return [
+           1 => 'HQ Eastern C Kolkata',  
+           2 => 'HQ Western C Chandigarh',  
+           3 => 'HQCentral C Allahabad',  
+           4 => 'HQSouthern C Pune',  
+           5 => 'HQ Nortern C Chd',  
+           6 => 'HQ SW C Jaipur',  
         ];
     }
 
@@ -525,6 +547,9 @@ class RegistrationForm extends \yii\base\Model {
         $this->pursuing_pilot_licence = $studentModel['persuing_pilot_licence'];
         $this->previous_qualification = $studentModel['previous_qualification_id'];
         $this->reference_no = $studentModel['reference_no'];
+        $this->is_nepia = $studentModel['is_nepia'];
+        $this->command_id = $studentModel['command_id'];
+        $this->is_army_ward = $studentModel['is_army_ward'];
     }
     
     public function loadExistingData()
@@ -633,6 +658,9 @@ class RegistrationForm extends \yii\base\Model {
         $student->persuing_pilot_licence = $this->pursuing_pilot_licence;
         $student->previous_qualification_id = $this->previous_qualification;
         $student->reference_no = $this->reference_no;
+        $student->is_nepia = $this->is_nepia;
+        $student->command_id = $this->command_id;
+        $student->is_army_ward = $this->is_army_ward;
         if (empty($student->guid)) {
             $student->is_ftl = 1;
             if($student->existing_learner == 1){
@@ -1484,6 +1512,20 @@ class RegistrationForm extends \yii\base\Model {
             }
             $student->save();
         }
+    }
+    
+    public function loadNepiaData()
+    {
+        $studyCenterData = \common\models\StudyCenter::find()->where([
+            'is_army' => 1, 
+            'command_id' => Yii::$app->student->identity->command_id
+            ])->andWhere('study_center.district_code is not NULL')->asArray()->one();
+        if(!empty($studyCenterData)){
+            $this->study_center_country = $studyCenterData['country_code'];;
+            $this->study_center_state = $studyCenterData['state_code'];
+            $this->study_center_district = $studyCenterData['district_code'];
+        }
+
     }
 
     public function loadExamCenter() {

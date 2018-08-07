@@ -11,7 +11,9 @@ $disableClassEl = '';
 $disableClass = '';
 $disableClassAddr = '';
 $disableClassEl = $model->existing_learner == 1 ? 'disabled' : '';
-$disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? 'disabled' : '';
+if($model->is_nepia != 1){
+    $disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? 'disabled' : '';
+}
 $disableClassAddr = !empty($model->same_as_permanent_address) ? 'disabled' : '';
 $courseCode = Yii::$app->student->isGuest ? Yii::$app->session->get('course_code') : Yii::$app->student->identity->course_code;
 ?>
@@ -248,15 +250,16 @@ $form = ActiveForm::begin([
                                         <div class="col-12 col-md-6">
                                             <div class="is__form__sub-head">
                                                 <div class="is__form__sub-head--title">Correspondence Address</div>
-                                                <div class="is__form__sub-head--optionSet">
-                                                    <div class="checkbox pull-left field-RememberMe">
-                                                        <label>
-                                                            <input id="same_as_permanent_address" name="RegistrationForm[same_as_permanent_address]" value="1" type="checkbox">
-                                                            <span for="RememberMe">Same as Permanent Address</span>
-                                                        </label>
+                                                <?php if($model->is_nepia != 1){ ?>
+                                                    <div class="is__form__sub-head--optionSet">
+                                                        <div class="checkbox pull-left field-RememberMe">
+                                                            <label>
+                                                                <input id="same_as_permanent_address" name="RegistrationForm[same_as_permanent_address]" value="1" type="checkbox">
+                                                                <span for="RememberMe">Same as Permanent Address</span>
+                                                            </label>
+                                                        </div>
                                                     </div>
-                                                </div>
-
+                                                <?php } ?>
                                             </div>
                                             <div class="row">
                                                 <div class="col-12 col-md-12">
@@ -290,24 +293,40 @@ $form = ActiveForm::begin([
                                                     ?>
                                                 </div>
                                                 <div class="col-12 col-md-12">
+                                                    <?php
+                                                        if($model->is_nepia == 1){
+                                                            $states = \common\models\location\State::getStateDropdown();
+                                                        }else{
+                                                            $states = \common\models\location\State::getStateDropdown([
+                                                                        'isPermanent' => 1
+                                                            ]);
+                                                        }
+                                                    ?>
                                                     <?=
                                                             $form->field($model, 'correspondence_state', [
                                                                 'options' => ['class' => 'form-group ' . $disableClassAddr],
                                                                 'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                            ->dropDownList(\common\models\location\State::getStateDropdown([
-                                                                        'isPermanent' => 1
-                                                                    ]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT'])
+                                                            ->dropDownList($states, ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT'])
                                                             ->label('<span class="is__form__label--title">State/UT</span>');
                                                     ?>
                                                 </div>
                                                 <div class="col-12 col-md-12">
+                                                    <?php
+                                                        if($model->is_nepia == 1){
+                                                            $districts = \common\models\location\District::getDistrictDropdown();
+                                                        }else{
+                                                            $districts = \common\models\location\District::getDistrictDropdown([
+                                                                'isPermanent' => 1
+                                                            ]);
+                                                        }
+                                                    ?>
                                                     <?=
                                                             $form->field($model, 'correspondence_district', [
                                                                 'options' => ['class' => 'form-group ' . $disableClassAddr],
                                                                 'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                            ->dropDownList(\common\models\location\District::getDistrictDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select District'])
+                                                            ->dropDownList($districts, ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select District'])
                                                             ->label('<span class="is__form__label--title">District</span>');
                                                     ?>
                                                 </div>
@@ -452,6 +471,17 @@ $form = ActiveForm::begin([
                                                     ->label('<span class="is__form__label--title">Part Admission or Dual Enrollment</span>');
                                             ?>
                                         </div>
+                                        <?php if ($model->is_nepia == 1) { ?>
+                                            <div class="col-12 col-md-6">
+                                                <?=
+                                                        $form->field($model, 'is_army_ward', [
+                                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                        ->dropDownList(\frontend\models\RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle'])
+                                                        ->label('<span class="is__form__label--title">Is Army Ward</span>');
+                                                ?>
+                                            </div>
+                                        <?php } ?>
                                     </div>
                                 </div>
                             </div>
