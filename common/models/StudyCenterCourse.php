@@ -72,5 +72,27 @@ class StudyCenterCourse extends BaseStudyCenterCourse
         }
         return FALSE;
     }
+    
+    
+    public static function findCourseByStudyCenterId($courseGroupId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['courseGroupId' => $courseGroupId], $params));
+    }
+    
+    public static function getCourseByStudyCenterId($studyCenterId = NULL)
+    {
+        $params = [
+            'resultCount' => 'all',
+            'selectCols' => 'course_code',
+            'studyCenterId' => $studyCenterId
+        ];
+        $courses = self::findByParams($params);
+        $list = [];
+        foreach ($courses as $key => $value) {
+            $list[] = $value['course_code'];
+        }
+        
+        return $list;
+    }
 
 }

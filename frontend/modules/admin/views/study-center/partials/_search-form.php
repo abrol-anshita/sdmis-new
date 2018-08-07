@@ -1,6 +1,7 @@
 <?php
 $countryDropDownList = common\models\location\Country::getCountryDropdown();
 $stateDropDownList = common\models\location\State::getStateDropdown();
+$districtList = \common\models\location\District::getDistrictDropdown();
 $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'StudyCenterSearchForm',
             'action' => \yii\helpers\Url::toRoute(['study-center/index']),
@@ -37,7 +38,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'district', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select District']
+                    ->dropDownList($districtList, ['class' => 'chzn-select', 'prompt' => 'Select District']
                     )->label(false)
             ?>
 
@@ -55,7 +56,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'regionalCenter', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
+                    ->dropDownList(\common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
                     )->label(false)
             ?>
 
@@ -77,7 +78,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'gender', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Gender']
+                    ->dropDownList(['BOTH' => 'BOTH', 'BOY' => 'BOY', 'GIRL' => 'GIRL'], ['class' => 'chzn-select', 'prompt' => 'Select Gender']
                     )->label(false)
             ?>
 
@@ -99,7 +100,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'jail', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Jail']
+                    ->dropDownList(['Y' => 'Yes', 'N' => 'No'], ['class' => 'chzn-select', 'prompt' => 'Select Jail']
                     )->label(false)
             ?>
 
@@ -110,7 +111,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'is_science', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Science']
+                    ->dropDownList(['Y' => 'Yes', 'N' => 'No'], ['class' => 'chzn-select', 'prompt' => 'Select Science']
                     )->label(false)
             ?>
 

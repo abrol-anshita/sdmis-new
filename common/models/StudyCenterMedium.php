@@ -12,6 +12,12 @@ use common\models\base\StudyCenterMedium as BaseStudyCenterMedium;
  */
 class StudyCenterMedium extends BaseStudyCenterMedium
 {
+    public static function primaryKey()
+    {
+        return [
+            'study_center_id','study_medium_code'
+        ];
+    }
     
 //    public function afterSave($insert, $changedAttributes)
 //    {
@@ -44,6 +50,11 @@ class StudyCenterMedium extends BaseStudyCenterMedium
     public static function findByStudyCenterId($studyCenterId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCenterId' => $studyCenterId], $params));
+    }
+    
+    public static function findMediumByStudyCenterId($mediumId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['mediumId' => $mediumId], $params));
     }
 
     public function saveStudyCenterMedium($studyCenterId, $studyMediumArr)

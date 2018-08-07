@@ -12,6 +12,18 @@ use common\models\base\StudyCenter as BaseStudyCenter;
  */
 class StudyCenter extends BaseStudyCenter {
 
+    public $course_code;
+    public $study_medium_code;
+
+    public function rules() {
+        $baseRules = parent::rules();
+        $myRules = [
+            [['course_code','study_medium_code'], 'safe'],
+        ];
+
+        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
+    }
+
     /**
      * @inheritdoc
      */
@@ -219,6 +231,50 @@ class StudyCenter extends BaseStudyCenter {
             return 'Invalid Id';
         }
         return $data['name'];
+    }
+
+
+    public function afterSave($insert, $changedAttributes) {
+        if (!empty($this->course_code)) {
+            $prevCourses = \common\models\StudyCenterCourse::findCourseByStudyCenterId($this->id, [
+                        'resultCount' => 'all',
+                        'resultFormat' => 'object'
+            ]);
+            if (!empty($prevCourses)) {
+                foreach ($prevCourses as $key => $val) {
+                   $val->delete();
+                }
+            }
+            
+            foreach ($this->course_code as $value) {
+                $studyCenterCourse = new \common\models\StudyCenterCourse;
+                $studyCenterCourse->study_center_id = $this->id;
+                $studyCenterCourse->course_code = (int) $value;
+                $studyCenterCourse->save();
+            }
+        }
+
+        if (!empty($this->study_medium_code)) {
+            $prevMedium = \common\models\StudyCenterMedium::findMediumByStudyCenterId($this->id, [
+                        'resultCount' => 'all',
+                        'resultFormat' => 'object'
+            ]);
+            if (!empty($prevMedium)) {
+                foreach ($prevMedium as $val) {
+                   $val->delete();
+                }
+            }
+            print"<pre>";var_dump($prevMedium);die;
+
+            foreach ($this->study_medium_code as $value) {
+                $studyCenterMedium = new \common\models\StudyCenterCourse;
+                $studyCenterMedium->study_center_id = $this->id;
+                $studyCenterMedium->study_medium_code = (int) $value;
+                $studyCenterMedium->save();
+            }
+        }
+        
+        return parent::afterSave($insert, $changedAttributes);
     }
 
 }
