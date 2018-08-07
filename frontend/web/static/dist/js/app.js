@@ -31,7 +31,11 @@ $(function () {
             onToDo: function () {
             //console.log(this);
         }
-    }); 
+    });
+    
+    $(".onload__wrapper--content .close").click(function() {
+        $(".onload__wrapper").hide();
+    });
 });
 
 /***********************************/

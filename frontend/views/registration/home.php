@@ -5,6 +5,14 @@ use yii\bootstrap\ActiveForm;
 use yii\helpers\Url;
 $this->registerJs('RegistrationController.createUpdate();');
 ?>
+<div class="onload__wrapper">
+    <div class="onload__wrapper--content">
+        <span class="fa fa-close close"></span>
+        <figure> 
+            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/PopUpLateFee200.jpg" class="img-fluid"> 
+        </figure>
+    </div>
+</div>
 <div class="stream-wrapper">
     <div class="container">
         <div class="row">
