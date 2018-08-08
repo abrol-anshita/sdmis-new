@@ -1291,10 +1291,10 @@ class RegistrationController extends AppController {
             $studentFeeModel->stream_code = Yii::$app->student->identity->stream_code;
             $studentFeeModel->module = \common\models\StudentFee::MODULE_RE_APPEAR;
             $studentFeeModel->created_by = Yii::$app->student->identity->id;
-            $studentFeeModel->total_fee = 1;
+            $studentFeeModel->total_fee = 500;
             $studentFeeModel->save();
             
-            Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_RE_APPEAR, 1);
+            Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_RE_APPEAR, 500);
             Yii::$app->session->set($this->studentId . '-' . 'studentFeeId', $studentFeeModel->id);
             Yii::$app->session->set('paymentMethod', $postParams['paymentMethod']);
             if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
