@@ -290,9 +290,8 @@ class StudyCenter extends BaseStudyCenter {
         return $data['name'];
     }
 
-
-    public function saveCourseMedium() 
-    {
+    public function afterSave($insert, $changedAttributes) {
+        
         if (!empty($this->course_code)) {
             \common\models\StudyCenterCourse::deleteAll('study_center_id =:studyCenterId', [':studyCenterId' => $this->id]);
             foreach ($this->course_code as $value) {
@@ -310,6 +309,57 @@ class StudyCenter extends BaseStudyCenter {
                 $studyCenterMedium->study_center_id = $this->id;
                 $studyCenterMedium->study_medium_code = (int) $value;
                 $studyCenterMedium->save();
+            }
+        }
+        
+        parent::afterSave($insert, $changedAttributes);
+    }
+    
+    public static function studyCenterTemplate()
+    {
+        return [
+            '0' => 'code',
+            '1' => 'regional_center_code',
+            '2' => 'country_code',
+            '3' => 'state_code',
+            '4' => 'district_code',
+            '5' => 'name',
+            '6' => 'is_science',
+            '7' => 'jail',
+            '8' => 'type',
+            '9' => 'school',
+            '10' => 'address1',
+            '11' => 'address2',
+            '12' => 'address3',
+            '13' => 'pincode',
+            '14' => 'phone_no',
+            '15' => 'std_code',
+            '16' => 'email',
+            '17' => 'gender_for',
+            '18' => 'town_name',
+            '19' => 'is_disabled',
+            '20' => 'is_army',
+            '21' => 'command_id',
+            '22' => 'course_code',
+            '23' => 'medium_code',
+            '24' => 'seat',
+            '25' => 'is_active',
+            '26' => 'is_deleted'
+        ];
+    }
+    
+    public static function checkTemplate($template = [])
+    {
+        if(empty($template)){
+            throw new \components\exceptions\AppException('Invalid Template format');
+        }
+        
+        $modelTemplate = self::studyCenterTemplate();
+        foreach($modelTemplate as $key => $value)
+        {
+            if($modelTemplate[$key] != $template[$key])
+            {
+                throw new \components\exceptions\AppException('Invalid Template format');
             }
         }
     }

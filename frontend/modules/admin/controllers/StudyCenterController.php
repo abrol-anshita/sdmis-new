@@ -64,7 +64,6 @@ class StudyCenterController extends AdminController
         if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
             if ($model->load($postData) && $model->validate() && $model->save()) {
-                $model->saveCourseMedium();
                 $this->setSuccessMessage('Study center saved successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['study-center/index']));
             }

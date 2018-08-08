@@ -246,16 +246,6 @@ $form = ActiveForm::begin([
 <?php ActiveForm::end(); ?>
 <?php
 $this->registerJs('
-    var studyCenterId = $("#studycenter-course_code").data("id");
-    if(studyCenterId === "undefined" || studyCenterId === ""){
-        return;
-    }else{
-        $.post( "' . Yii::$app->urlManager->createUrl('admin/study-center/get-course?studyCenterId=') . '"+studyCenterId, function( data ) {  
-            $("#studycenter-course_code").html(data);
-            $("#studycenter-course_code").trigger("chosen:updated");
-            $("#studycenter-course_code").trigger("change");
-        });
-    }
     
     $("#studycenter-course_code").on("change", function(){
         if(!$(this).val()){
@@ -293,5 +283,16 @@ $this->registerJs('
             }
         });
     });
+    
+    var studyCenterId = $("#studycenter-course_code").data("id");
+    if(studyCenterId === "undefined" || studyCenterId === ""){
+        return;
+    }else{
+        $.post( "' . Yii::$app->urlManager->createUrl('admin/study-center/get-course?studyCenterId=') . '"+studyCenterId, function( data ) {  
+            $("#studycenter-course_code").html(data);
+            $("#studycenter-course_code").trigger("chosen:updated");
+            $("#studycenter-course_code").trigger("change");
+        });
+    }
     
 ');

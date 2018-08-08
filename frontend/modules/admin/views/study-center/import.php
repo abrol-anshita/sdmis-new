@@ -46,6 +46,9 @@ $this->title = "Import Manager";
                                         <div class="col-md-2 col-sm-2 col-xs-12">
                                             <?= \yii\bootstrap\Html::submitButton('submit', ['class' => 'button blue button-block', 'name' => 'impott-std-button']) ?>
                                         </div>
+                                        <div class="col-md-2 col-sm-2 col-xs-12">
+                                            <?= \yii\bootstrap\Html::a('Download Template', \Yii::$app->params['staticHttpPath']. '/admin/dist/templates/StudyCenterTemplate.csv', ['class' => 'btn', 'name' => 'impott-std-button']) ?>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
