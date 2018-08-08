@@ -49,7 +49,11 @@ $form = ActiveForm::begin([
             $form->field($model, 'course_code', [
                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label ']])
-                ->dropDownList(\common\models\Course::getCourseDropdown(), ['class' => 'chzn-multi chzn-search', 'multiple' => 'multiple'])
+                ->dropDownList(\common\models\Course::getCourseDropdown(), [
+                    'class' => 'chzn-multi chzn-search', 
+                    'multiple' => 'multiple',
+                    'data-id' => !empty($model->id) ? $model->id : ''
+                    ])
                 ->label('Course');
         ?>
         
@@ -69,6 +73,7 @@ $form = ActiveForm::begin([
         <?=
         $form->field($model, 'code')->textInput([
             'autofocus' => false,
+            'maxlength' => true,
             'class' => 'c9n-ippt',
             'placeholder' => 'Code'
         ]);
@@ -138,6 +143,7 @@ $form = ActiveForm::begin([
         <?=
         $form->field($model, 'pincode')->textInput([
             'autofocus' => false,
+            'maxlength' => 6,
             'class' => 'c9n-ippt',
             'placeholder' => 'Pin code'
         ]);
@@ -161,7 +167,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        ['Y' => 'Yes', 'N' => 'No'], ['class' => 'chzn-select', 'prompt' => 'Is Science']
+                        ['N' => 'No', 'Y' => 'Yes'], ['class' => 'chzn-select']
                 )->label('Is Science');
         ?>
     </div>
@@ -173,16 +179,18 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        ['Y' => 'Yes', 'N' => 'No'], ['class' => 'chzn-select', 'prompt' => 'Is Jail']
+                        [ 'N' => 'No', 'Y' => 'Yes'], ['class' => 'chzn-select']
                 )->label('Is Jail');
         ?>
     </div>
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
-                $form->field($model, 'type')->textInput([
-                    'autofocus' => false,
-                    'class' => 'c9n-ippt',
-                ])->label('Type');
+                $form->field($model, 'type', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        [ '1' => 'Type 1', '2' => 'Type 2', '3' => 'Type 3'], ['class' => 'chzn-select']
+                )->label('Type');
         ?>
     </div>
 </div>
@@ -238,15 +246,52 @@ $form = ActiveForm::begin([
 <?php ActiveForm::end(); ?>
 <?php
 $this->registerJs('
+    var studyCenterId = $("#studycenter-course_code").data("id");
+    if(studyCenterId === "undefined" || studyCenterId === ""){
+        return;
+    }else{
+        $.post( "' . Yii::$app->urlManager->createUrl('admin/study-center/get-course?studyCenterId=') . '"+studyCenterId, function( data ) {  
+            $("#studycenter-course_code").html(data);
+            $("#studycenter-course_code").trigger("chosen:updated");
+            $("#studycenter-course_code").trigger("change");
+        });
+    }
+    
     $("#studycenter-course_code").on("change", function(){
         if(!$(this).val()){
             return;
         }
         var id = $(this).data("id");
-        $.post( "' . Yii::$app->urlManager->createUrl('admin/study-center/get-course?code=') . '"+$(this).val()+"&courseGroupId="+id, function( data ) {  
-            $("#studycenter-course_code").html(data);
-            $("#studycenter-course_code").trigger("chosen:updated");
+        $.post( "' . Yii::$app->urlManager->createUrl('admin/study-center/get-course-medium?courseCode=') . '"+$(this).val()+"&studyCenterId="+id, function( data ) {  
+            $("#studycenter-study_medium_code").html(data);
+            $("#studycenter-study_medium_code").trigger("chosen:updated");
         });
     });
+    
     $("#studycenter-course_code").trigger("change");
+    
+    $("#studycenter-country_code").on("change", function(){
+        if(!$(this).val()){
+            return;
+        }
+        $.post( "' . Yii::$app->urlManager->createUrl('admin/common/location/get-state') . '",{ countrycode: $(this).val() } , function( data ) {  
+            if(data.success == 1){
+                $("#studycenter-state_code").html(data.template);
+                $("#studycenter-state_code").trigger("chosen:updated");
+            }
+        });
+    });
+    
+    $("#studycenter-state_code").on("change", function(){
+        if(!$(this).val()){
+            return;
+        }
+        $.post( "' . Yii::$app->urlManager->createUrl('admin/common/location/get-district') . '",{ statecode: $(this).val() } , function( data ) {  
+            if(data.success == 1){
+                $("#studycenter-district_code").html(data.template);
+                $("#studycenter-district_code").trigger("chosen:updated");
+            }
+        });
+    });
+    
 ');

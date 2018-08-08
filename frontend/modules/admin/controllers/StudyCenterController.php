@@ -51,10 +51,6 @@ class StudyCenterController extends AdminController
 
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::ADD_COURSE)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
-        
         if ($guid !== NULL) {
             $model = $this->findByModel($guid);
             $model->modified_by = Yii::$app->user->id;
@@ -66,8 +62,10 @@ class StudyCenterController extends AdminController
         }
 
         if (Yii::$app->request->isPost) {
-            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage('Course saved successfully.');
+            $postData = Yii::$app->request->post();
+            if ($model->load($postData) && $model->validate() && $model->save()) {
+                $model->saveCourseMedium();
+                $this->setSuccessMessage('Study center saved successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['study-center/index']));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -103,21 +101,53 @@ class StudyCenterController extends AdminController
         return $model;
     }
 
-    public function actionGetCourse($code, $studyCenterCourseId = NULL) {
-        $selectedCourses = [];
+    public function actionGetCourseMedium($courseCode, $studyCenterId = NULL) 
+    {
+        $selectedCourses = $selectedMediums = [];
         $params = [
             'resultCount' => 'all'
         ];
-        $courses = \common\models\Course::getNameByCode($code, $params);
-        if (!empty($studyCenterCourseId)) {
-            $selectedCourses = \common\models\StudyCenterCourse::getCourseByStudyCenterId($studyCenterId);
+        $mediums = \common\models\CourseMedium::getMediumDropdown($courseCode);
+        if (!empty($studyCenterId)) {
+            $selectedMediums = \common\models\StudyCenterMedium::findByStudyCenterId($studyCenterId, $params);
+            if(!empty($selectedMediums)){
+                $selectedMediums = \yii\helpers\ArrayHelper::getColumn($selectedMediums, 'study_medium_code');
+            }
+        }
+        if (!empty($mediums)) {
+            foreach ($mediums as $key => $medium) {
+                if (in_array($key, $selectedMediums)) {
+                    echo "<option value='" . $key . "' selected>" . $medium . "</option>";
+                } else {
+                    echo "<option value='" . $key . "'>" . $medium . "</option>";
+                }
+            }
+        }
+    }
+    
+    public function actionGetCourse($studyCenterId = NULL) 
+    {
+        if($studyCenterId == NULL){
+            return;
+        }
+        
+        $selectedCourses = $selectedCourses= [];
+        $params = [
+            'resultCount' => 'all'
+        ];
+        $courses = \common\models\Course::getCourseDropdown();
+        if (!empty($studyCenterId)) {
+            $selectedCourses = \common\models\StudyCenterCourse::findByStudyCenterId($studyCenterId, $params);
+            if(!empty($selectedCourses)){
+                $selectedCourses = \yii\helpers\ArrayHelper::getColumn($selectedCourses, 'course_code');
+            }
         }
         if (!empty($courses)) {
-            foreach ($courses as $course) {
-                if (in_array($course['code'], $selectedCourses)) {
-                    echo "<option value='" . $course['code'] . "' selected>" . $course['name'] . "</option>";
+            foreach ($courses as $key => $course) {
+                if (in_array($key, $selectedCourses)) {
+                    echo "<option value='" . $key . "' selected>" . $course . "</option>";
                 } else {
-                    echo "<option value='" . $course['code'] . "'>" . $course['name'] . "</option>";
+                    echo "<option value='" . $key . "'>" . $course . "</option>";
                 }
             }
         }

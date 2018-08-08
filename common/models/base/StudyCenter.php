@@ -60,19 +60,22 @@ class StudyCenter extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['code'], 'required', 'on' => self::SCENARIO_DEFAULT],
+            [['code', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'name', 'is_science', 'jail', 
+                'gender_for','address1',  'pincode', 'type', 'phone_no', 'email'], 'required', 'on' => self::SCENARIO_DEFAULT],
+            
             [['country_code', 'state_code', 'district_code', 'code'], 'safe', 'on' => self::SCENARIO_LOCATE_AI],
             [['regional_center_code', 'country_code', 'state_code', 'district_code', 'is_active', 'is_deleted', 'created_by', 
                 'modified_by', 'created_on', 'modified_on', 'is_disabled', 'is_army'], 'integer'],
-            [['is_science', 'jail', 'gender_for'], 'string'],
+            [['is_science', 'jail'], 'string'],
             [['code', 'pincode', 'std_code'], 'string', 'max' => 6],
-            [['guid'], 'string', 'max' => 36],
+            [['guid', 'gender_for'], 'string', 'max' => 36],
             [['name', 'town_name'], 'string', 'max' => 100],
             [['type', 'command_id'], 'integer'],
             [['school'], 'string', 'max' => 150],
             [['address1', 'address2', 'address3'], 'string', 'max' => 255],
             [['phone_no'], 'string', 'max' => 15],
             [['email'], 'string', 'max' => 50],
+            [['email'], 'email'],
             [['gender_for'], 'in','range' => array('BOTH','BOY','GIRL')],
             [['code'], 'unique'],
             [['name'], 'unique','on'=>'updateuser'],

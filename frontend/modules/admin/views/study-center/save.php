@@ -1,6 +1,6 @@
 <?php
 $this->title = (isset($model->id) && $model->id > 0) ? "Update Study Center" : "Create Study Center";
-$this->registerJs('StudyCenterController.summary();');
+
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
