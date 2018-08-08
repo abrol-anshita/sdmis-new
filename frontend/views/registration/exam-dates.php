@@ -2,6 +2,7 @@
 
 use yii\helpers\Url;
 use yii\helpers\Html;
+use yii\helpers\ArrayHelper;
 use yii\bootstrap\ActiveForm;
 
 $this->title = 'Online Admission-NIOS';
@@ -29,17 +30,20 @@ $form = ActiveForm::begin([
                                 
                                 $rebook = [];
                             ?>
-                                <?php foreach ($studentExamCentes as $examCenter): 
-                                    
-                                    $rebookText = (in_array($examCenter['subject_code'], $rebook)) ? ' (Re-appear)' : '';
+                                <?php foreach ($studentExamCentes as $examCenter): ?>
+                                    <div class="is__review-section--title"><span class="text">Exam Center: <?= $examCenter['name'] ?></span> 
 
-                                    if((!empty($examCenter['confirm_date']))) {
-                                        $rebook[$examCenter['subject_code']] = $examCenter['subject_code'];
-                                    }
-                                ?>
-                            <div class="is__review-section--title"><span class="text">Exam Center: <?= $examCenter['name'] ?></span> 
-                                <a class="icon" title="<?= (!empty($examCenter['confirm_date'])) ? 'Re-appear' : 'Confirm' ?>" href="<?= Url::toRoute(['book-exam-date', 'subjectCode' => $examCenter['subject_code']]) ?>"><span class="fa fa-<?= (!empty($examCenter['confirm_date'])) ? 'refresh' : 'check-circle' ?>"></span></a>
-                            </div>
+                                        <?php if(empty($examCenter['confirm_date']) || (!ArrayHelper::isIn($examCenter['subject_code'], $rebook) && strtotime($examCenter['confirm_date']) < strtotime(date('Y-m-d')))): ?>
+                                            <a class="icon" title="<?= (!empty($examCenter['confirm_date'])) ? 'Re-appear' : 'Confirm' ?>" href="<?= Url::toRoute(['book-exam-date', 'subjectCode' => $examCenter['subject_code']]) ?>"><span class="fa fa-<?= (!empty($examCenter['confirm_date'])) ? 'refresh' : 'check-circle' ?>"></span></a>
+                                        <?php endif; 
+                                        
+                                            $rebookText = (in_array($examCenter['subject_code'], $rebook)) ? ' (Re-appear)' : '';
+
+                                            if((!empty($examCenter['confirm_date']))) {
+                                                $rebook[$examCenter['subject_code']] = $examCenter['subject_code'];
+                                            }
+                                        ?>
+                                    </div>
                                     <ul class="is__review-section__list">  
                                         <li class="third">
                                             <span class="is__review-section__list--field">Subject</span>

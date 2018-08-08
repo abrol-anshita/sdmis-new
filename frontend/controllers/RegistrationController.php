@@ -25,12 +25,12 @@ class RegistrationController extends AppController {
                             'check-existing-student','get-district', 'send-otp', 'validate-otp', 're-send-otp', 
                             'get-board-detail', 'get-state', 'get-pincode', 'get-exam-center', 'submit-study-center', 
                             'remove-study-center', 'check-study-center-status', 'check-student-data', 'check-subject',
-                            'get-nepia-study-center'
+                            'get-nepia-study-center', 'submit-subject-confirm-date'
                             ]
             ],
             'access' => [
                 'class' => \components\behaviors\AccessControl::className(),
-                'only' => ['home', 'basic-detail', 'study-center', 'document-upload', 'review'],
+                'only' => ['home', 'basic-detail', 'study-center', 'document-upload', 'review', 'exam-dates', 'book-exam-date'],
                 'rules' => [
                     [
                         'actions' => ['home', 'basic-detail'],
@@ -39,7 +39,7 @@ class RegistrationController extends AppController {
                     ],
                     [
                         'actions' => ['home', 'basic-detail', 'optional-detail', 'subject', 'exam-center', 'study-center',
-                            'document-upload', 'review'],
+                            'document-upload', 'review', 'exam-dates', 'book-exam-date'],
                         'allow' => true,
                         'roles' => ['@'],
                     ],
@@ -1256,6 +1256,10 @@ class RegistrationController extends AppController {
     
     public function actionExamDates()
     {
+        if (Yii::$app->student->isGuest) {
+            return $this->redirect(['home']);
+        }
+        
         if ($this->_studentModel->stream_code < 3) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
@@ -1304,25 +1308,37 @@ class RegistrationController extends AppController {
                     'date' => $proposeDate
                 ]);
         
-        $examOnDemandData = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
-                'subjectCode' => $postData['subjectCode'],
-                'confirmIsNull' => true
-            ]);
-        
         if(empty($examCenterCalendarData)){
             return [
                 'status' => 0,
-                'message' => 'You can not select this date'
+                'message' => 'Exam Center: You can not select this date !!'
             ];
         }
         
+        $examOnDemandData = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
+                'subjectCode' => $postData['subjectCode'],
+                'confirmIsNull' => true
+            ]);       
+        
+        $type = '';
         if(empty($examOnDemandData)){
-            return [
-                'status' => 0,
-                'message' => 'Invalid Subject'
-            ];
+            $examOnDemandData = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
+                'subjectCode' => $postData['subjectCode']
+            ]);
+            
+            if(empty($examOnDemandData)){
+                return [
+                    'status' => 0,
+                    'message' => 'Invalid Subject'
+                ];
+            }
+            
+            $type = 'rebook';
         }
-        
+        else {
+            $type = 'confirmed';
+        }
+
         if($examCenterCalendarData['seats_available'] <= $examCenterCalendarData['seats_consume']){
             return [
                 'status' => 0,
@@ -1333,7 +1349,7 @@ class RegistrationController extends AppController {
         if($proposeDate < $currentDate){
             return [
                 'status' => 0,
-                'message' => 'You can not select this date'
+                'message' => 'Selected date could not be less then current date !!'
             ];
         }
         if($proposeDate < $currentDatePlusSixDays){
@@ -1343,27 +1359,20 @@ class RegistrationController extends AppController {
             ];
         }
         
-        $transaction = \Yii::$app->db->beginTransaction();
-        try {
-            
-            $query = " UPDATE exam_center_calendar ecc, exam_on_demand od set ecc.seats_consume = (ecc.seats_consume + 1), od.proposed_date = '" . $proposeDate . "', od.confirm_date = '" . $proposeDate . "', od.exam_center_code = '" . $postData['centerId'] . "', od.subject_code = '" . $postData['subjectCode'] . "' WHERE ecc.exam_center_code = od.exam_center_code and ecc.seats_available > ecc.seats_consume and od.student_id = ". $this->studentId . " and od.confirm_date IS NULL and ecc.date > '".$currentDatePlusSixDays . "';";
-            
-            Yii::$app->db->createCommand($query)->execute();
-
-            $transaction->commit();
-            
-            return [
-                'status' => 1,
-                'message' => 'subject saved !!'
-            ];
+        $params = [
+            'proposeDate' => $proposeDate,
+            'examCenterCode' => $postData['centerId'],
+            'subjectCode' => $postData['subjectCode'],
+            'studentId' => $this->studentId,
+            'currentDatePlusSixDays' => $currentDatePlusSixDays
+        ];
+        
+        if($type == 'rebook') {
+            return \common\models\ExamOnDemand::confirmedExamDate($params);
         }
-        catch (\Exception $ex) {
-            $transaction->rollBack();
-            
-            return [
-                'status' => 0,
-                'message' => 'Invalid Exception!!'
-            ];
+        
+        if($type == 'confirmed') {
+            return \common\models\ExamOnDemand::confirmedExamDate($params);
         }
 
         return [

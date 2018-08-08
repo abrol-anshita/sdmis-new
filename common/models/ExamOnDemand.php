@@ -218,4 +218,30 @@ class ExamOnDemand extends BaseExamOnDemand
             }
         }
     }
+    
+    public static function confirmedExamDate($params = []) {
+        
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+            
+            $query = " UPDATE exam_center_calendar ecc, exam_on_demand od set ecc.seats_consume = (ecc.seats_consume + 1), od.proposed_date = '" . $params['proposeDate'] . "', od.confirm_date = '" . $params['proposeDate'] . "', od.exam_center_code = '" . $params['examCenterCode'] . "', od.subject_code = '" . $params['subjectCode'] . "' WHERE ecc.exam_center_code = od.exam_center_code and ecc.seats_available > ecc.seats_consume and od.student_id = ". $params['studentId'] . " and od.confirm_date IS NULL and ecc.date > '".$params['currentDatePlusSixDays'] . "';";
+            
+            Yii::$app->db->createCommand($query)->execute();
+
+            $transaction->commit();
+            
+            return [
+                'status' => 1,
+                'message' => 'subject saved !!'
+            ];
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            
+            return [
+                'status' => 0,
+                'message' => 'Invalid Exception!!'
+            ];
+        }
+    }
 }
