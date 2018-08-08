@@ -192,72 +192,41 @@ class StudentController extends \yii\console\Controller
               $field['gender'] = 'transgender';  
             }
             
-//            if(!empty($studentData['study_center_id'])) {
-//                
-//                $field['study_center_id'] = $studentData['study_center_id'];
+            if(!empty($studentData['study_center_id'])) {
+                
+                $field['study_center_id'] = $studentData['study_center_id'];
 //                $field['study_center_country'] = 91;
 //                $field['study_center_state'] = 91;
 //                if (\yii\helpers\ArrayHelper::keyExists($examCenter['state_id'], $existStateArr)) {
 //                    if (isset($newStatesArr[$existStateArr[$examCenter['state_id']]])) {
-//                        $field['exam_center_state'] = $newStatesArr[$existStateArr[$examCenter['state_id']]];
+//                        $field['study_center_state'] = $newStatesArr[$existStateArr[$examCenter['state_id']]];
 //                    }
 //                }
 //
 //                $field['study_center_district'] = NULL;
 //                if (\yii\helpers\ArrayHelper::keyExists($examCenter['district_id'], $existDistArr)) {
 //                    if (isset($newDistArr[$existDistArr[$examCenter['district_id']]])) {
-//                        $field['exam_center_district'] = $newDistArr[$existDistArr[$examCenter['district_id']]];
+//                        $field['study_center_district'] = $newDistArr[$existDistArr[$examCenter['district_id']]];
 //                    }
-//                }
-//               
-//                
-//                
-//           }
+//                }      
+           }
             
-///////////////////////////// MISSING COLUMN //////////////////////////////////////////////////////////
-//            'study_center_id' => '',
-//            'study_center_country' => '',
-//            'study_center_state' => '',
-//            'study_center_district' => '',
-//            'identity_no' => '',
-//            'existing_learner' => '',
-//            'part_admission' => 'application_for',
-//            'previous_board' => '',
-//            'previous_roll_number' => '',
-//            'x_passing_year' => '',
-            
-            
+
             \common\models\Student::updateAll($field, 'id=:id', [':id' => $studentData['id']]);
         }
     }
 
-//    public function actionBulkInsert()
-//    {
-//        $query = "SELECT id, guid, name,enrollment_no,reference_no FROM registrations LIMIT 50000 OFFSET 250000";
-//        $students = Yii::$app->remotedb->createCommand($query)->queryAll();
-//        if (!empty($students)) {
-//            $studentDataList = array_chunk($students, 50);
-//            foreach ($studentDataList as $studentData) {
-//                Yii::$app->db->createCommand()->batchInsert('student', ['id', 'guid', 'name', 'enrollment_no', 'reference_no'], $studentData)->execute();
-//            }
-//        }
-//    }
+    public function actionBulkInsert()
+    {
+        $query = "SELECT id, guid, name,enrollment_no,reference_no FROM registrations LIMIT 50000 OFFSET 250000";
+        $students = Yii::$app->remotedb->createCommand($query)->queryAll();
+        if (!empty($students)) {
+            $studentDataList = array_chunk($students, 50);
+            foreach ($studentDataList as $studentData) {
+                Yii::$app->db->createCommand()->batchInsert('student', ['id', 'guid', 'name', 'enrollment_no', 'reference_no'], $studentData)->execute();
+            }
+        }
+    }
 
-//    public function missing()
-//    {
-//        return [
-//            
-//            'study_center_id' => '',
-//            'study_center_country' => '',
-//            'study_center_state' => '',
-//            'study_center_district' => '',
-//            'identity_no' => '',
-//            'existing_learner' => '',
-//            'part_admission' => 'application_for',
-//            'previous_board' => '',
-//            'previous_roll_number' => '',
-//            'x_passing_year' => '',
-//        ];
-//    }
 
 }
