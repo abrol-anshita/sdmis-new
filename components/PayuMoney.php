@@ -26,6 +26,8 @@ class PayuMoney extends \yii\base\Component
     public $furl;
     public $surlShortFee;
     public $furlShortFee;
+    public $surlReAppearFee;
+    public $furlReAppearFee;
 
     public function __construct($config = [])
     {
@@ -42,6 +44,8 @@ class PayuMoney extends \yii\base\Component
         $this->furl = $config[\Yii::$app->params['payu.enabled.payment.gateway']]['furl'];
         $this->surlShortFee = $config[\Yii::$app->params['payu.enabled.payment.gateway']]['surlShortFee'];
         $this->furlShortFee = $config[\Yii::$app->params['payu.enabled.payment.gateway']]['furlShortFee'];
+        $this->surlReAppearFee = $config[\Yii::$app->params['payu.enabled.payment.gateway']]['surlReAppearFee'];
+        $this->furlReAppearFee = $config[\Yii::$app->params['payu.enabled.payment.gateway']]['furlReAppearFee'];
     }
 
     public function hashSalt($params = [])

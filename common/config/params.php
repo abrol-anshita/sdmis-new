@@ -37,6 +37,8 @@ return [
             'furl' => 'http://'.$domain.'/payment/payu-failed',
             'surlShortFee' => 'http://'.$domain.'/payment/payu-short-fee-success',
             'furlShortFee' => 'http://'.$domain.'/payment/payu-short-fee-failed',
+            'surlReAppearFee' => 'http://'.$domain.'/payment/payu-reappear-fee-success',
+            'furlReAppearFee' => 'http://'.$domain.'/payment/payu-reappear-fee-failed',
             'merchantID' => 4991634,
             'UBI' => [
                 'merchantKey' => 'gtKFFx',
@@ -49,8 +51,7 @@ return [
             'HDFC' => [
                 'merchantKey' => 'IewMtu',
                 'merchantSalt' => 'yJ8OC2bS'
-            ]
-            
+            ]           
         ],
         'prod' => [
             'url' => 'https://secure.payu.in/_payment',
@@ -58,6 +59,8 @@ return [
             'furl' => 'http://'.$domain.'/payment/payu-failed',
             'surlShortFee' => 'http://'.$domain.'/payment/payu-short-fee-success',
             'furlShortFee' => 'http://'.$domain.'/payment/payu-short-fee-failed',
+            'surlReAppearFee' => 'http://'.$domain.'/payment/payu-reappear-fee-success',
+            'furlReAppearFee' => 'http://'.$domain.'/payment/payu-reappear-fee-failed',
             'merchantID' => 4991634,
             'UBI' => [
                 'merchantKey' => 'J8nizU',

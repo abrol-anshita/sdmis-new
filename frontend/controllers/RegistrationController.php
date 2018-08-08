@@ -1280,6 +1280,31 @@ class RegistrationController extends AppController {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
         
+        if (Yii::$app->request->isPost) {
+            $postParams = Yii::$app->request->post();
+            if (empty($postParams['paymentMethod'])) {
+                throw new \components\exceptions\AppException('Please select a payment method !!');
+            }
+            
+            $studentFeeModel = new \common\models\StudentFee();
+            $studentFeeModel->student_id = Yii::$app->student->identity->id;
+            $studentFeeModel->stream_code = Yii::$app->student->identity->stream_code;
+            $studentFeeModel->module = \common\models\StudentFee::MODULE_RE_APPEAR;
+            $studentFeeModel->created_by = Yii::$app->student->identity->id;
+            $studentFeeModel->total_fee = 1;
+            $studentFeeModel->save();
+            
+            Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_RE_APPEAR, 1);
+            Yii::$app->session->set($this->studentId . '-' . 'studentFeeId', $studentFeeModel->id);
+            Yii::$app->session->set('paymentMethod', $postParams['paymentMethod']);
+            if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
+                //return $this->redirect(['payment/icici-payment']);
+            }
+            if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_UBI || $postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_IDBI || $postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_HDFC) {
+                return $this->redirect(['payment/payu-re-appear-payment']);
+            }
+        }
+        
         if (!isset($subjectCode) || empty($subjectCode)) {
             throw new \components\exceptions\AppException('Invalid Args supplied !!');
         }
@@ -1337,10 +1362,10 @@ class RegistrationController extends AppController {
                 ];
             }
             
-            $type = 'rebook';
+            $type = \common\models\ExamOnDemand::TYPE_RE_APPEAR;
         }
         else {
-            $type = 'confirmed';
+            $type = \common\models\ExamOnDemand::TYPE_CONFIRMED;
         }
 
         if($examCenterCalendarData['seats_available'] <= $examCenterCalendarData['seats_consume']){
@@ -1371,11 +1396,18 @@ class RegistrationController extends AppController {
             'currentDatePlusSixDays' => $currentDatePlusSixDays
         ];
         
-        if($type == 'rebook') {
-            return \common\models\ExamOnDemand::confirmedExamDate($params);
+        if($type == \common\models\ExamOnDemand::TYPE_RE_APPEAR) {            
+            Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_RE_APPEAR . '-data', $params);
+            
+            return [
+                'status' => 1,
+                'type' => \common\models\ExamOnDemand::TYPE_RE_APPEAR,
+                'modal' => $this->renderPartial('partials/_rebook_payment_method_modal'),
+                'message' => 'subject saved !!'
+            ];
         }
         
-        if($type == 'confirmed') {
+        if($type == \common\models\ExamOnDemand::TYPE_CONFIRMED) {
             return \common\models\ExamOnDemand::confirmedExamDate($params);
         }
 

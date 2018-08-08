@@ -233,11 +233,15 @@ RegistrationController.CreateUpdate = (function ($) {
                     data: {subjectCode: subject, centerId: centerId, date: date},
                     success: function (data) {
                         if (data.status == 1) {
-                            $('#subjectModal').modal('hide');
                             var nextMonth = $('.next__month').data('id');
                             getCalendar({
                                 nextMonth: nextMonth - 1
                             });
+                            
+                            if (data.type == 're-appear') {
+                                $('#selectDatePaymentMethod').html(data.modal);
+                                $('#subjectModal').modal();
+                            }
                         }
                         if(data.status == 0){
                             alert(data.message);

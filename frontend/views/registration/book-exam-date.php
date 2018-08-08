@@ -107,5 +107,5 @@ $form = ActiveForm::begin([
         </div>
     </div>
 </div>
-<div id="subjectModalId"></div>
+<div id="selectDatePaymentMethod"></div>
 <?php ActiveForm::end(); ?>
