@@ -371,6 +371,9 @@ class RegistrationController extends AppController {
             return $this->redirect(['document-upload']);
         }
         $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
+        $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($this->studentId, [
+                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ]);
         $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($this->studentId);
         $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
         $studentDocuments = \common\models\StudentDocument::getDocuments($this->studentId);
@@ -407,6 +410,7 @@ class RegistrationController extends AppController {
         }
         return $this->render('_review', [
                     'subjects' => $subjects,
+                    'studentPreviousSubjects' => $studentPreviousSubjects,
                     'studentStudyCentes' => $studentStudyCentes,
                     'studentExamCentes' => $studentExamCentes,
                     'studentDocuments' => $studentDocuments,
