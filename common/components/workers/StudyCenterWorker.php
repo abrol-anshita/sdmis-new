@@ -86,13 +86,13 @@ class StudyCenterWorker
                         $failedRecords++;
                         continue;
                     }
-                    if (!empty($studyCenterName)) {
+                    if (empty($studyCenterName)) {
                         $errors[] = "Name can not be empty for code: {$code} .";
                         $failedRecords++;
                         continue;
                     }
                     
-                    if (!empty($address1)) {
+                    if (empty($address1)) {
                         $errors[] = "Please fill atleast one address for code: {$code} .";
                         $failedRecords++;
                         continue;
