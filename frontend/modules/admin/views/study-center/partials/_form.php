@@ -194,6 +194,28 @@ $form = ActiveForm::begin([
         ?>
     </div>
 </div>
+<div class="row">
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'is_army', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        [ 0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select']
+                )->label('Is Army');
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'command_id', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                \frontend\models\RegistrationForm::getCommandCenter(), ['class' => 'chzn-select', 'prompt' => 'Select Command Center']
+                )->label('Command Center Name');
+        ?>
+    </div>
+</div>
 <div class="row">  
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=

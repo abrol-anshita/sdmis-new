@@ -13,7 +13,7 @@ return [
     'upload.baseHttpPath' => 'http://' . $domain . '/uploads',
     'upload.baseHttpPath.relative' => '/uploads',
     'upload.deletelocalfile.afterUploadToS3' => true,
-    'upload.uploadToS3' => TRUE,
+    'upload.uploadToS3' => FALSE,
     
     'applicationEnv' => 'PROD',
     'cacheBustingTimestamp' => '1532147806472',
