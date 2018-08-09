@@ -168,6 +168,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/admin/student/index']),
                 'name' => 'Student Manager',
             ],
+            'deleted-student' => [
+                'icon' => 'fa fa-trash',
+                'url' => Url::toRoute(['/admin/student/deleted-index']),
+                'name' => 'Deleted Student Manager',
+            ],
             'regional' => [
                 'icon' => 'fa fa-ravelry',
                 'url' => Url::toRoute(['/admin/regional/index']),

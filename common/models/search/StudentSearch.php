@@ -6,6 +6,7 @@ use Yii;
 use yii\base\Model;
 use common\models\Student;
 use yii\data\ActiveDataProvider;
+use common\models\DeletedPaidStudent;
 
 /**
  * Description of StudentSearch
@@ -161,6 +162,36 @@ class StudentSearch extends \common\models\Student
         $this->load($params);
         $query->andFilterWhere(['like', 'student.name', $this->name]);
         $query->orderBy(['student.created_on' => SORT_DESC]);
+
+        return $dataProvider;
+    }
+    
+    public function searchDeleted($params)
+    {
+        $query = DeletedPaidStudent::find();
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
+            ]
+        ]);
+
+        $this->load($params);
+        
+        $query->andFilterWhere([
+            'id' => $this->id,
+            'stream_code' => $this->stream_code,
+            'block_code' => $this->block_code,
+            'course_code' => $this->course_code
+        ]);
+
+        $query->andFilterWhere(['or',
+            ['like', 'deleted_paid_student.name', $this->name],
+            ['like', 'deleted_paid_student.reference_no', $this->reference_no],
+            ['like', 'deleted_paid_student.email', $this->email],
+            ['like', 'deleted_paid_student.mobile_no', $this->mobile],
+        ]);
 
         return $dataProvider;
     }
