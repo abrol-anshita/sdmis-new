@@ -146,7 +146,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                 [
                                     'header' => 'Action',
                                     'class' => 'yii\grid\ActionColumn',
-                                    'template' => '{shortFee}{update} {bookStatus}',
+                                    'template' => '{shortFee}{update} {bookStatus}{delete}',
                                     'buttons' => [
                                         'shortFee' => function ($url, $model, $key) {
                                             return  (Yii::$app->user->identity->role_id == \common\models\Role::ROLE_SUPERADMIN) ?  Html::a('Short Fee', yii\helpers\Url::toRoute(['add-short-fee', 'guid' => $model->guid]), [
@@ -168,6 +168,14 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                         'data-url' => Url::toRoute(['modules/mpdd/update-book-status', 'guid' => $model->guid]),
                                                         'class' => 'icons__edit bookStatusClass',
                                             ]) : '';
+                                        },
+                                        'delete' => function ($url, $model, $key) {
+                                            return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]), [
+                                                        'title' => Yii::t('yii', 'Delete'),
+                                                        'data-method' => 'post',
+                                                        'data-pjax' => '0',
+                                                        'class' => 'delete deleteRecord'
+                                            ]);
                                         },
                                     ],
                                     'headerOptions' => [

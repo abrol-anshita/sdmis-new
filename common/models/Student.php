@@ -5,6 +5,7 @@ namespace common\models;
 use Yii;
 use yii\web\IdentityInterface;
 use common\models\base\Student as BaseStudent;
+use common\models\caching\ModelCache;
 
 /**
  * Description of Student
@@ -764,5 +765,202 @@ class Student extends BaseStudent implements IdentityInterface
         ];
         $result = Yii::$app->sendgrid->sendEmail($emailParams);
         
+    }
+    
+    public static function getAllStudentRelatedData($model = []) {
+        
+        if(empty($model)){
+            return;
+        }
+        $data = [];
+
+        $data['studentData']['guid'] =  $model->guid;
+        $data['studentData']['auth_key'] =  $model->auth_key;
+        $data['studentData']['api_auth_token'] =  $model->api_auth_token;
+        $data['studentData']['password_hash'] =  $model->password_hash;
+        $data['studentData']['password_reset_token'] =  $model->password_reset_token;
+        $data['studentData']['enrollment_no'] =  $model->enrollment_no;
+        $data['studentData']['academic_year_code'] =  $model->academic_year_code;
+        $data['studentData']['regional_code'] =  $model->regional_code;
+        $data['studentData']['study_center_id'] =  $model->study_center_id;
+        $data['studentData']['identity_type'] =  $model->identity_type;
+        $data['studentData']['identity_no'] =  $model->identity_no;
+        $data['studentData']['existing_learner'] =  $model->existing_learner;
+        $data['studentData']['father_name'] =  $model->father_name;
+        $data['studentData']['mother_name'] =  $model->mother_name;
+        $data['studentData']['date_of_birth'] =  $model->date_of_birth;
+        $data['studentData']['gender'] =  $model->gender;
+        $data['studentData']['aadhaar_number'] =  $model->aadhaar_number;
+        $data['studentData']['house_number'] =  $model->house_number;
+        $data['studentData']['street'] =  $model->street;
+        $data['studentData']['village'] =  $model->village;
+        $data['studentData']['country_code'] =  $model->country_code;
+        $data['studentData']['state_code'] =  $model->state_code;
+        $data['studentData']['district_code'] =  $model->district_code;
+        $data['studentData']['medium_code'] =  $model->medium_code;
+        $data['studentData']['std_code'] =  $model->std_code;
+        $data['studentData']['telephone'] =  $model->telephone;
+        $data['studentData']['pincode'] =  $model->pincode;
+        $data['studentData']['cros_house_number'] =  $model->cros_house_number;
+        $data['studentData']['cros_street'] =  $model->cros_street;
+        $data['studentData']['cros_village'] =  $model->cros_village;
+        $data['studentData']['cros_country_code'] =  $model->cros_country_code;
+        $data['studentData']['cros_state_code'] =  $model->cros_state_code;
+        $data['studentData']['cros_district_code'] =  $model->cros_district_code;
+        $data['studentData']['cros_std_code'] =  $model->cros_std_code;
+        $data['studentData']['cros_telephone'] =  $model->cros_telephone;
+        $data['studentData']['cros_pincode'] =  $model->cros_pincode;
+        $data['studentData']['same_as_permanent_address'] =  $model->same_as_permanent_address;
+        $data['studentData']['social_class_id'] =  $model->social_class_id;
+        $data['studentData']['is_exserviceman'] =  $model->is_exserviceman;
+        $data['studentData']['disability_id'] =  $model->disability_id;
+        $data['studentData']['disadvantage_group_id'] =  $model->disadvantage_group_id;
+        $data['studentData']['orphan_id'] =  $model->orphan_id;
+        $data['studentData']['guardian_name'] =  $model->guardian_name;
+        $data['studentData']['mother_tongue_id'] =  $model->mother_tongue_id;
+        $data['studentData']['nationality_id'] =  $model->nationality_id;
+        $data['studentData']['religion_id'] =  $model->religion_id;
+        $data['studentData']['previous_qualification_id'] =  $model->previous_qualification_id;
+        $data['studentData']['part_admission'] =  $model->part_admission;
+        $data['studentData']['father_educational_qualification_id'] =  $model->father_educational_qualification_id;
+        $data['studentData']['mother_educational_qualification_id'] =  $model->mother_educational_qualification_id;
+        $data['studentData']['residence_place_id'] =  $model->residence_place_id;
+        $data['studentData']['geographical_area_id'] =  $model->geographical_area_id;
+        $data['studentData']['employment_id'] =  $model->employment_id;
+        $data['studentData']['extra_curricular_id'] =  $model->extra_curricular_id;
+        $data['studentData']['annual_family_income_id'] =  $model->annual_family_income_id;
+        $data['studentData']['economically_backward_class_id'] =  $model->economically_backward_class_id;
+        $data['studentData']['persuing_pilot_licence'] =  $model->persuing_pilot_licence;
+        $data['studentData']['application_for'] =  $model->application_for;
+        $data['studentData']['previous_board'] =  $model->previous_board;
+        $data['studentData']['previous_year_of_passing'] =  $model->previous_year_of_passing;
+        $data['studentData']['previous_roll_number'] =  $model->previous_roll_number;
+        $data['studentData']['x_passing_year'] =  $model->x_passing_year;
+        $data['studentData']['x_roll_number'] =  $model->x_roll_number;
+        $data['studentData']['x_board'] =  $model->x_board;
+        $data['studentData']['is_enrolled_in_science'] =  $model->is_enrolled_in_science;
+        $data['studentData']['is_email_verified'] =  $model->is_email_verified;
+        $data['studentData']['is_mobile_verified'] =  $model->is_mobile_verified;
+        $data['studentData']['exam_center'] =  $model->exam_center;
+        $data['studentData']['exam_center_country'] =  $model->exam_center_country;
+        $data['studentData']['exam_center_state'] =  $model->exam_center_state;
+        $data['studentData']['exam_center_district'] =  $model->exam_center_district;
+        $data['studentData']['study_center_country'] =  $model->study_center_country;
+        $data['studentData']['study_center_state'] =  $model->study_center_state;
+        $data['studentData']['study_center_district'] =  $model->study_center_district;
+        $data['studentData']['form_step'] =  $model->form_step;
+        $data['studentData']['application_status'] =  $model->application_status;
+        $data['studentData']['registration_date'] =  $model->registration_date;
+        $data['studentData']['pay_status'] =  $model->pay_status;
+        $data['studentData']['is_active'] =  $model->is_active;
+        $data['studentData']['modified_by'] =  $model->modified_by;
+        $data['studentData']['created_by'] =  $model->created_by;
+        $data['studentData']['modified_on'] =  $model->modified_on;
+        $data['studentData']['created_on'] =  $model->created_on;
+        
+        $studentDocumentModels = \common\models\StudentDocument::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_document'] = [];
+        $data['student_notification'] = [];
+        $data['student_media'] = [];
+        if(!empty($studentDocumentModels)){
+            $data['student_document'] = \yii\helpers\ArrayHelper::toArray($studentDocumentModels);
+            $studentNotificationModels = \common\models\Notification::findByStudentId($model->id, [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                        'resultCount' => 'all'
+            ]);
+            if(!empty($studentNotificationModels)){
+                $data['student_notification'] = \yii\helpers\ArrayHelper::toArray($studentNotificationModels);
+            }
+            \common\models\Notification::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+            foreach ($studentDocumentModels as $key => $studentDocumentModel) {
+                $mediaModel = \common\models\Media::find()->where('id=:id', [':id' => $studentDocumentModel['media_id']])->one();
+                $data['student_media'][] = \yii\helpers\ArrayHelper::toArray($mediaModel);
+                $studentDoc = \common\models\StudentDocument::deleteAll('id =:id', [':id' => $studentDocumentModel['id']]);
+                if($studentDoc){
+                    if($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID){
+                        $result = Yii::$app->amazons3->deleteFile($mediaModel->cdn_path);
+                    }
+                    $mediaModel->delete();
+                }
+            }
+        }
+        
+        $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_previous_subjects'] = [];
+        if(!empty($studentPreviousSubjects)){
+            $data['student_previous_subjects'] = \yii\helpers\ArrayHelper::toArray($studentPreviousSubjects);
+            \common\models\StudentPreviousSubject::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+        
+        
+        $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_study_center'] = [];
+        if(!empty($studentStudyCenter)){
+            $data['student_study_center'] = \yii\helpers\ArrayHelper::toArray($studentStudyCenter);
+            \common\models\StudentStudyCenter::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+        
+        $studentSubjects = \common\models\StudentSubject::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_subjects'] = [];
+        if(!empty($studentSubjects)){
+            $data['student_subjects'] = \yii\helpers\ArrayHelper::toArray($studentSubjects);
+            \common\models\StudentSubject::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+        
+        $studentTransactions = \common\models\Transaction::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_transactions'] = [];
+        if(!empty($studentTransactions)){
+            $data['student_transactions'] = \yii\helpers\ArrayHelper::toArray($studentTransactions);
+            \common\models\Transaction::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+        
+        $studentFees = \common\models\StudentFee::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_fees'] = [];
+        $data['student_fee_details'] = [];
+        if(!empty($studentFees)){
+            $data['student_fees'] = \yii\helpers\ArrayHelper::toArray($studentFees);
+            foreach($studentFees as $studentFee){
+                $studentFeeDetails = \common\models\StudentFeeDetail::findByStudentFeesId($studentFee->id, [
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                            'resultCount' => 'all'
+                ]);
+                if(!empty($studentFeeDetails)){
+                    foreach ($studentFeeDetails as $studentFeeDetail) {
+                        $data['student_fee_details'][] = \yii\helpers\ArrayHelper::toArray($studentFeeDetail);
+                        \common\models\StudentFeeDetail::deleteAll('student_fees_id =:studentFeesId', [':studentFeesId' => $studentFeeDetail->student_fees_id]);
+                    }
+                }
+            }
+            \common\models\StudentFee::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+        
+        $examsOnDemand = \common\models\ExamOnDemand::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['exam_on_demand'] = [];
+        if(!empty($examsOnDemand)){
+            $data['exam_on_demand'] = \yii\helpers\ArrayHelper::toArray($examsOnDemand);
+            \common\models\ExamOnDemand::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+        return $data;
     }
 }
