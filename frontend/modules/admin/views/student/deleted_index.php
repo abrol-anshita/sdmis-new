@@ -35,15 +35,15 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                             ],
                             'columns' => [
                                 ['class' => 'yii\grid\SerialColumn'],
-                                [
-                                    'attribute' => 'registration_date',
-                                    'label' => 'Date',
-                                    'filter' => false,
-                                    'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return isset(json_decode($model->data)->studentData->registration_date) ? json_decode($model->data)->studentData->registration_date : '';
-                                    }
-                                ],
+//                                [
+//                                    'attribute' => 'registration_date',
+//                                    'label' => 'Date',
+//                                    'filter' => false,
+//                                    'sortLinkOptions' => ['class' => 'sort'],
+//                                    'value' => function ($model) {
+//                                        return isset(json_decode($model->data)->studentData->registration_date) ? json_decode($model->data)->studentData->registration_date : '';
+//                                    }
+//                                ],
                                 [
                                     'attribute' => 'reference_no',
                                     'label' => 'Reference No',
@@ -124,7 +124,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                         'title' => Yii::t('yii', 'Restore'),
                                                         'data-method' => 'post',
                                                         'data-pjax' => '0',
-                                                        'class' => 'delete storeRecord'
+                                                        'data-confirm' => 'Are you sure you want to Restore this student ?'
                                             ]);
                                         },
                                     ],

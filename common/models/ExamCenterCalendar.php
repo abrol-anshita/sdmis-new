@@ -81,17 +81,13 @@ class ExamCenterCalendar extends BaseExamCenterCalendar {
     }
 
     public static function getExamDates($code, $params = []) {
-        $data = Yii::$app->db->createCommand('SELECT `exam_center_calendar`.*, COALESCE(c, 0) AS centerCount
-                FROM `exam_center_calendar`
-                LEFT JOIN (SELECT exam_on_demand.proposed_date, exam_on_demand.exam_center_code, COUNT(*) c 
-                FROM `exam_on_demand`
-                GROUP BY exam_on_demand.proposed_date) `exam_on_demand`
-                ON `exam_center_calendar`.exam_center_code = `exam_on_demand`.exam_center_code AND 
-                exam_center_calendar.`date` = exam_on_demand.`proposed_date` AND
-                exam_center_calendar.`exam_center_code` = ' .$code. '
-                ORDER BY exam_center_calendar.`date`')
-                ->queryAll();
+        $data = self::findByExamCenterCode($code, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ]);
         $list = [];
+        if(empty($data)){
+            return $list;
+        }
         if (!empty($data)) {
             foreach ($data as $key => $value) {
                 $list[ $value['date']] =  $value['seats_available'] - $value['seats_consume'];

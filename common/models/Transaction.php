@@ -61,6 +61,10 @@ class Transaction extends BaseTransaction
         if (isset($params['id'])) {
             $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
         }
+        
+        if (isset($params['studentId'])) {
+            $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
+        }
 
         if (isset($params['type'])) {
             $modelAQ->andWhere($tableName . '.type =:type', [':type' => $params['type']]);

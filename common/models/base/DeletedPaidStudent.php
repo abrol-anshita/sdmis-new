@@ -118,7 +118,7 @@ class DeletedPaidStudent extends \yii\db\ActiveRecord
     {
         return [
             [['reference_no'], 'string', 'max' => 12],
-            [['stream_code', 'block_code', 'course_code'], 'integer'],
+            [['stream_code', 'block_code', 'course_code', 'created_on', 'created_by'], 'integer'],
             [['name', 'email'], 'string', 'max' => 255],
             [['mobile_no'], 'string', 'max' => 10],
             [['email'], 'unique'],

@@ -230,6 +230,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 $deletedPaidStudent = new \common\models\base\DeletedPaidStudent;
                 $deletedPaidStudent->setAttributes($model->getAttributes(), false);
                 $deletedPaidStudent->data = Json::encode($allDummyData); // json encode them
+                $deletedPaidStudent->created_by = Yii::$app->user->identity->id; // json encode them
                 $deletedPaidStudent->save();
                 
                 $model->delete();

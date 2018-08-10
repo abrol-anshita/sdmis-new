@@ -158,7 +158,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     <a href="javascript:;" class="readmore strm2--detail">Read More</a>
                                     <?php $form = ActiveForm::begin([ 'id' => 'ondemand' ]); ?>
                                         <input hidden="true" name="stream"  value="3" type="text" />
-                                        <input hidden="true" name="block" value="" type="text" />
+                                        <input hidden="true" name="block" value="1" type="text" />
                                         <?= Yii::$app->student->isGuest ? Html::submitButton('Register', ['class' => 'btn-register']) : '' ?>
                                     <?php ActiveForm::end(); ?>
                                 </div>

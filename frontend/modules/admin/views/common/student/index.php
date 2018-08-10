@@ -149,8 +149,8 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                     'template' => '{shortFee}{update} {bookStatus}{delete}',
                                     'buttons' => [
                                         'shortFee' => function ($url, $model, $key) {
-                                            return  (Yii::$app->user->identity->role_id == \common\models\Role::ROLE_SUPERADMIN) ?  Html::a('Short Fee', yii\helpers\Url::toRoute(['add-short-fee', 'guid' => $model->guid]), [
-                                                        'title' => Yii::t('yii', 'view Details'),
+                                            return  (Yii::$app->user->identity->role_id == \common\models\Role::ROLE_SUPERADMIN) ?  Html::a('<i class="fa fa-money"></i>', yii\helpers\Url::toRoute(['add-short-fee', 'guid' => $model->guid]), [
+                                                        'title' => Yii::t('yii', 'Add Short Fee'),
                                                         'class' => 'update',
                                                         'target' => '_blank'
                                             ]) : '';
