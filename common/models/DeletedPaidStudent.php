@@ -4,6 +4,7 @@ namespace common\models;
 
 use Yii;
 use common\models\base\DeletedPaidStudent as BaseDeletedPaidStudent;
+use components\Helper;
 
 class DeletedPaidStudent extends BaseDeletedPaidStudent
 {
@@ -73,7 +74,142 @@ class DeletedPaidStudent extends BaseDeletedPaidStudent
     {
         $deletedPaidStudentData =  self::findById($id);
     	$getDecodedData = json_decode($deletedPaidStudentData['data'], true);
-        return $getDecodedData['studentData'];
+        return $getDecodedData;
+    }
+    
+    public static function restoreRelatedData($deletedPaidStudentData = [])
+    {
+        if(empty($deletedPaidStudentData)){
+            throw new \components\exceptions\AppException('Student Data can not be empty !!');
+        }
+        
+        if(!empty($deletedPaidStudentData['student_media'])){
+            foreach ($deletedPaidStudentData['student_media'] as $value) {
+                $media = new \common\models\Media();
+                $media->setAttributes($value);
+                $media->id = $value['id'];
+                if($media->validate()){
+                    $media->save();
+                }else{
+                    throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($media->getErrors()));
+                }
+            }
+        }
+        
+        if(!empty($deletedPaidStudentData['student_document'])){
+            foreach ($deletedPaidStudentData['student_document'] as $value) {
+                $studentDocument = new \common\models\StudentDocument();
+                $studentDocument->setAttributes($value);
+                $studentDocument->id = $value['id'];
+                if($studentDocument->validate()){
+                    $studentDocument->save();
+                }else{
+                    throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($studentDocument->getErrors()));
+                }
+            }
+        }
+//        print"<pre>";print_r($deletedPaidStudentData['student_notification']);die;
+        if(!empty($deletedPaidStudentData['student_notification'])){
+            foreach ($deletedPaidStudentData['student_notification'] as $value) {
+                $studentNotification = new \common\models\Notification();
+                $studentNotification->setAttributes($value);
+                $studentNotification->id = $value['id'];;
+                if($studentNotification->validate()){
+                    $studentNotification->save();
+                }else{
+                    throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($studentNotification->getErrors()));
+                }
+            }
+        }
+        
+        if(!empty($deletedPaidStudentData['student_previous_subjects'])){
+            foreach ($deletedPaidStudentData['student_previous_subjects'] as $value) {
+                $studentPrevSubject = new \common\models\StudentPreviousSubject();
+                $studentPrevSubject->setAttributes($value);
+                if($studentPrevSubject->validate()){
+                    $studentPrevSubject->save();
+                }else{
+                    throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($studentPrevSubject->getErrors()));
+                }
+            }
+        }
+        
+        if(!empty($deletedPaidStudentData['student_subjects'])){
+            foreach ($deletedPaidStudentData['student_subjects'] as $value) {
+                $studentSubject = new \common\models\StudentSubject();
+                $studentSubject->setAttributes($value);
+                if($studentSubject->validate()){
+                    $studentSubject->save();
+                }else{
+                    throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($studentSubject->getErrors()));
+                }
+            }
+        }
+        
+        if(!empty($deletedPaidStudentData['student_study_center'])){
+            foreach ($deletedPaidStudentData['student_study_center'] as $value) {
+                $studentStudyCenter = new \common\models\StudentStudyCenter();
+                $studentStudyCenter->setAttributes($value);
+                if($studentStudyCenter->validate()){
+                    $studentStudyCenter->save();
+                }else{
+                    throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($studentStudyCenter->getErrors()));
+                }
+            }
+        }
+        
+        if(!empty($deletedPaidStudentData['student_fees'])){
+            foreach ($deletedPaidStudentData['student_fees'] as $value) {
+                $studentFee = new \common\models\StudentFee();
+                $studentFee->setAttributes($value);
+                $studentFee->id = $value['id'];
+                if($studentFee->validate()){
+                    $studentFee->save();
+                }else{
+                    throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($studentFee->getErrors()));
+                }
+            }
+        }
+        
+        if(!empty($deletedPaidStudentData['student_fee_details'])){
+            foreach ($deletedPaidStudentData['student_fee_details'] as $value) {
+                $studentFeeDetail = new \common\models\StudentFeeDetail();
+                $studentFeeDetail->setAttributes($value);
+                if($studentFeeDetail->validate()){
+                    $studentFeeDetail->save();
+                }else{
+                    throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($studentFeeDetail->getErrors()));
+                }
+            }
+        }
+        
+        if(!empty($deletedPaidStudentData['student_transactions'])){
+            foreach ($deletedPaidStudentData['student_transactions'] as $value) {
+                $transaction = new \common\models\Transaction();
+                $transaction->setAttributes($value);
+                $transaction->id = $value['id'];
+                if($transaction->validate()){
+                    $transaction->save();
+                }else{
+                    throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($transaction->getErrors()));
+                }
+            }
+        }
+        
+        if(!empty($deletedPaidStudentData['exam_on_demand'])){
+            foreach ($deletedPaidStudentData['exam_on_demand'] as $value) {
+                $examOnDemand = new \common\models\ExamOnDemand();
+                $examOnDemand->setAttributes($value);
+                $examOnDemand->id = $value['id'];
+                if($examOnDemand->validate()){
+                    $examOnDemand->save();
+                }else{
+                    throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($examOnDemand->getErrors()));
+                }
+            }
+        }
+        
+        return true;
     }
     
 }

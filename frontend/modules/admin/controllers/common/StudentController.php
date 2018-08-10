@@ -261,30 +261,29 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
 
     public function actionRestoreDeletedStudent($id)
     {
-        $transaction = \Yii::$app->db->beginTransaction();
-        try{
-            $studentModel = new \common\models\Student;
-            $deletedPaidStudentData =  \common\models\DeletedPaidStudent::getDataForRestore($id);
-            $studentModel->setAttributes($deletedPaidStudentData, false);
-            if (Yii::$app->request->isPost) {
-                if ($studentModel->validate() && $studentModel->save()) {
-                    // After restore, the record should be removed from deleted_paid_student table
-                    $deleteRecord = \common\models\DeletedPaidStudent::findById($id);
-                    \Yii::$app->db
-                            ->createCommand()
-                            ->delete('deleted_paid_student', ['id' => $deleteRecord['id']])
-                            ->execute();
-                    $transaction->commit();
-                    $this->setSuccessMessage('Student restored successfully.');
-                    return $this->redirect(\yii\helpers\Url::toRoute(['student/deleted-index']));
-                }
-                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        if (Yii::$app->request->isPost) {
+            $transaction = \Yii::$app->db->beginTransaction();
+            try{
+                $studentModel = new \common\models\Student;
+                $deletedPaidStudentData =  \common\models\DeletedPaidStudent::getDataForRestore($id);
+
+                $studentModel->setAttributes($deletedPaidStudentData['studentData'], false);
+                    if ($studentModel->validate() && $studentModel->save()) {
+                        $result = \common\models\DeletedPaidStudent::restoreRelatedData($deletedPaidStudentData);
+                        // After restore, the record should be removed from deleted_paid_student table
+                        if($result == true){
+                            \Yii::$app->db->createCommand()->delete('deleted_paid_student', ['id' => $id])->execute();
+                        }
+                        $transaction->commit();
+                        $this->setSuccessMessage('Student restored successfully.');
+                        return $this->redirect(\yii\helpers\Url::toRoute(['student/deleted-index']));
+                    }
+                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($studentModel, ['header' => '']));
             }
-            
-        }
-        catch (\Exception $ex) { 
-            $transaction->rollBack();
-            throw new \components\exceptions\AppException($ex->getMessage());
+            catch (\Exception $ex) {
+                $transaction->rollBack();
+                throw new \components\exceptions\AppException($ex->getMessage());
+            }
         }
     }
     
