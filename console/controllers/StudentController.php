@@ -15,6 +15,7 @@ class StudentController extends \yii\console\Controller
     {
         $studentModel = \common\models\Student::find()
                 ->where('password_hash IS NULL')
+                ->limit(1000)
                 ->all();
         if ($studentModel !== NULL) {
             foreach ($studentModel as $student) {
@@ -102,12 +103,23 @@ class StudentController extends \yii\console\Controller
                 'stream_code' => $studentData['stream_id'],
                 'block_code' => $studentData['block_id'],
                 'regional_code' => $regionalCode,
+                'identity_no' => '',//passport,ration_card,bank_acount,birth_certificate,other_govt_identity,identity_document,signature_document
+                'father_name' => $studentData['father_name'],
+                'mother_name' => $studentData['mother_name'],
+                'date_of_birth' => $studentData['date_of_birth'],
+                'aadhaar_number' => $studentData['aadhar_no'],
+                'house_number' => $studentData['p_house_no'],
+                'street' => $studentData['p_street'],
+                'village' => $studentData['p_village'],
                 'country_code' => 91,
                 'state_code' => $stateCode,
                 'district_code' => $districtCode,
                 'std_code' => $studentData['p_stdcode'],
                 'telephone' => $studentData['p_telephone'],
                 'pincode' => $studentData['p_pincode'],
+                'cros_house_number' => $studentData['c_house_no'],
+                'cros_street' => $studentData['c_street'],
+                'cros_village' => $studentData['c_village'],
                 'cros_country_code' => 91,
                 'cros_state_code' => $cStateCode,
                 'cros_district_code' => $cDistrictCode,
@@ -157,7 +169,9 @@ class StudentController extends \yii\console\Controller
                 'previous_roll_number' => $studentData['toc_enrollment_no'],
                 'previous_board' => $studentData['toc_board_id'],
                 'existing_learner' => $studentData['is_existing_learner'],
-               // 'study_center_id' => $studentData['study_center_id']
+                'is_nepia' => $studentData['is_nepia'],
+                'command_id' => $studentData['command_id'],
+                'is_army_ward' => $studentData['is_army_ward']
             ];
             
             if (!empty($studentData['exam_center_id'])) {
