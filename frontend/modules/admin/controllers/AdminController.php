@@ -12,6 +12,12 @@ use Yii;
 class AdminController extends \yii\web\Controller
 {
 
+    public function beforeAction($action)
+    {
+        //\common\models\Permission::savePermissions();
+        return parent::beforeAction($action);
+    }
+
     /**
      * @inheritdoc
      */

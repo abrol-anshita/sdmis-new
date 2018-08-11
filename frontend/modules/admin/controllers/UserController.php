@@ -33,7 +33,7 @@ class UserController extends AdminController
 
     public function actionCreate()
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::ADD_USER)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::USER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = new \frontend\modules\admin\models\UserForm;
@@ -50,7 +50,7 @@ class UserController extends AdminController
 
     public function actionEdit($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::EDIT_USER)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::USER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $userModel = $this->findByModel($guid);
@@ -101,7 +101,7 @@ class UserController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::DELETE_USER)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::USER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
@@ -124,7 +124,7 @@ class UserController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::EDIT_USER)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::USER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = $this->findByModel($guid);
@@ -148,7 +148,7 @@ class UserController extends AdminController
     
     public function actionPermission()
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::EDIT_USER)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::PERMISSION)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = new \frontend\modules\admin\models\PermissionForm;

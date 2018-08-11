@@ -1,0 +1,100 @@
+<?php
+
+use yii\helpers\Html;
+use yii\grid\GridView;
+
+$this->title = 'Existing Student';
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
+?>
+<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
+<div class="page-main-content">
+    <section class="container" >
+        <div class="content-wrap">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12 flash_message-ajax">
+                    <?= $this->render('/layouts/partials/flash-message.php') ?>
+                    <section class="widget__wrapper">
+                        <div class="table__structure table__structure-scrollable">
+                            <div class="table__structure__head">
+                                <div class="section-head">
+                                    <div class="section-head--title">Existing Student</div>
+                                    <div class="section-head__optionSets">
+                                        <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
+                                    </div>
+                                </div>
+                                <!-- Search Filter Comes Here -->
+                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                            </div>
+                            <?php
+                            $gridView = GridView::begin([
+                                        'tableOptions' => [
+                                            'class' => 'table'
+                                        ],
+                                        'dataProvider' => $dataProvider,
+                                        'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
+                                        'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                        'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
+                                        'emptyTextOptions' => ['class' => 'empty text-center'],
+                                        'pager' => [
+                                            'prevPageLabel' => 'Previous',
+                                            'nextPageLabel' => 'Next',
+                                        ],
+                                        'columns' => [
+                                            [
+                                                'attribute' => 'REGION',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                            ],
+                                            [
+                                                'attribute' => 'ENROL_N',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                            ],
+                                            [
+                                                'attribute' => 'NAME',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                            ],
+                                            [
+                                                'attribute' => 'FNAME',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                            ],
+                                             [
+                                                'attribute' => 'MNAME',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                            ],
+                                            
+                                            [
+                                                'header' => 'Action',
+                                                'class' => 'yii\grid\ActionColumn',
+                                                'template' => '{view}',
+                                                'buttons' => [
+                                                    'view' => function ($url, $model, $key) {
+                                                        return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['existing-student/view', 'enrollment' => $model->ENROL_N]), [
+                                                                    'title' => Yii::t('yii', 'View Details'),
+                                                                    'class' => 'eye'
+                                                        ]);
+                                                    },
+                                                ],
+                                                'headerOptions' => [
+                                                    'width' => '15%',
+                                                    'class' => 'scrolling__element head'
+                                                ],
+                                                'contentOptions' => [
+                                                    'class' => 'scrolling__element'
+                                                ]
+                                            ],
+                                        ],
+                            ]);
+
+                            $gridView->end();
+                            ?>
+                        </div>
+                    </section>
+                </div> 
+            </div>
+        </div>
+    </section>
+</div>

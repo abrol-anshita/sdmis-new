@@ -554,7 +554,7 @@ class RegistrationForm extends \yii\base\Model {
     
     public function loadExistingData()
     {
-        $student = \common\models\ExistingStudents::checkValidity([
+        $student = \common\models\ExistingStudent::checkValidity([
             'enrollmentNo' => $this->enrolment_no,
             'courseCode' => $this->course_code
         ]);
@@ -563,7 +563,7 @@ class RegistrationForm extends \yii\base\Model {
             throw new \components\exceptions\AppException('Invalid Enrollment Number !!');
         }
         
-        $studentData = \common\models\ExistingStudents::findByEnrollmentNo($this->enrolment_no);
+        $studentData = \common\models\ExistingStudent::findByEnrollmentNo($this->enrolment_no);
         $bdate = date('d-m-Y', strtotime($studentData['BDATE']));
         $this->name = $studentData['NAME'];
         $this->father_name = $studentData['FNAME'];

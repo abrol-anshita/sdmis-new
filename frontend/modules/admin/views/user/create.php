@@ -17,7 +17,8 @@ $this->registerJs("UserController.getRole()");
                         <ul class="nav nav-tabs">
                             <li class="<?= (isset($tab) && $tab === 'user') ? 'active' : ((!isset($tab)) ? 'active' : '') ?>"><a data-toggle="tab" href="#addUpdateUser"><?= (isset($model->id) && $model->id > 0) ? "Edit" : "Create" ?> User</a></li>
                             <?php if (\Yii::$app->user->hasAdminRole()): ?>
-                                <li class="<?= (isset($tab) && $tab === 'permission') ? 'active' : '' ?>"><a data-toggle="tab" href="#userPermission">Permission</a></li>
+                                <li class="<?= (isset($tab) && $tab === 'permission') ? 'active' : '' ?>"><a data-toggle="tab" href="#userPermission">Core Module</a></li>
+                                <li class="<?= (isset($tab) && $tab === 'permission') ? 'active' : '' ?>"><a data-toggle="tab" href="#studentPermission">Student Permission</a></li>
                             <?php endif;?>
                         </ul>
 
@@ -28,6 +29,9 @@ $this->registerJs("UserController.getRole()");
                             <?php if (\Yii::$app->user->hasAdminRole() && (isset($model->id) && $model->id > 0)): ?>
                                 <div id="userPermission" class="tab-pane fade <?= (isset($tab) && $tab === 'permission') ? 'active in' : '' ?>">
                                     <?= $this->render('partials/_permission.php', ['model' => $model]) ?>
+                                </div>
+                                <div id="studentPermission" class="tab-pane fade">
+                                    <?= $this->render('partials/_student-permission.php', ['model' => $model]) ?>
                                 </div>
                             <?php endif; ?>
                         </div>

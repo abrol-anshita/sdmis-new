@@ -1243,7 +1243,7 @@ class RegistrationController extends AppController {
                 throw new \components\exceptions\AppException('Invalid Args !!');
             }
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            $student = \common\models\ExistingStudents::checkValidity($postData);
+            $student = \common\models\ExistingStudent::checkValidity($postData);
             
             if($student == false){
                 return [

@@ -32,11 +32,6 @@ class PermissionForm extends \yii\base\Model
                 throw new \components\exceptions\AppException("Invalid request.");
             }
 
-            $authModel = \common\models\AuthAssignment::findByUserId($model->id);
-            if ($authModel === NULL) {
-                throw new \components\exceptions\AppException("Invalid request.");
-            }
-
             $userParams = [
                 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
                 'resultCount' => \common\models\caching\ModelCache::RETURN_ALL

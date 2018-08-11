@@ -114,7 +114,7 @@ class Subject extends BaseSubject
         $subjects = self::getSubjectDropdown($params['courseCode'],[
             'onDemand' => 1
         ]);
-        $studentSubjects = \common\models\ExistingStudents::getSubjects($params['enrollmentNo']);
+        $studentSubjects = \common\models\ExistingStudent::getSubjects($params['enrollmentNo']);
         $list = [];
         if(empty($studentSubjects)){
             return $list;
