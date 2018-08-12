@@ -13,19 +13,23 @@ class StudentController extends \yii\console\Controller
 
     public function actionResetPassword()
     {
+        ini_set('memory_limit', '-1');
         $studentModel = \common\models\Student::find()
-                ->where('password_hash IS NULL')
-                ->limit(1000)
+                ->select('id')
+                ->asArray()
                 ->all();
+        $i = 1;
         if ($studentModel !== NULL) {
             foreach ($studentModel as $student) {
-                $student->generateAuthKey();
-                $student->api_auth_token = \Yii::$app->security->generateRandomString();
-                $student->setPassword($student->mobile_no);
-                $student->save();
+                $model = \common\models\Student::findOne($student['id']);
+                $model->generateAuthKey();
+                $model->api_auth_token = \Yii::$app->security->generateRandomString();
+                $model->setPassword($model->mobile_no);
+                $model->save();
+                $i++;
             }
         }
-        print "done";
+        print "$i \n";
         die;
     }
 

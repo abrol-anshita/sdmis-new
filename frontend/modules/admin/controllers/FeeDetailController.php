@@ -43,7 +43,7 @@ class FeeDetailController extends AdminController
     
     public function actionSave($feeId = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::ADD_FEE_DETAIL)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::FEE_DETAIL)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($feeId == NULL) {
@@ -67,7 +67,7 @@ class FeeDetailController extends AdminController
     
     public function actionUpdate($id = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::EDIT_FEE_DETAIL)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::FEE_DETAIL)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($id == NULL) {
@@ -98,7 +98,7 @@ class FeeDetailController extends AdminController
 
     public function actionDelete($id)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::DELETE_FEE_DETAIL)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::FEE_DETAIL)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = FeeDetail::findById($id, [
@@ -124,7 +124,7 @@ class FeeDetailController extends AdminController
 
     public function actionStatus($id)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::EDIT_FEE_DETAIL)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::FEE_DETAIL)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

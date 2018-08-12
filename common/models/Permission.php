@@ -27,6 +27,7 @@ class Permission extends BasePermission
     const USER = 'USER';
     const PERMISSION = 'PERMISSION';
     const LISTTYPE = 'LISTTYPE';
+    const EXISTING_STUDENT = 'EXISTING_STUDENT';
     
     
     const STUDENT = 'STUDENT';
@@ -123,7 +124,8 @@ class Permission extends BasePermission
             self::SUBJECT => 'Subject',
             self::USER => 'User',
             self::PERMISSION => 'Permission',
-            self::LISTTYPE => 'List Type'
+            self::LISTTYPE => 'List Type',
+            self::EXISTING_STUDENT => 'Existing Student'
         ];
     }
     

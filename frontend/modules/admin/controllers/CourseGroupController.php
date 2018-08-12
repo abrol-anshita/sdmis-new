@@ -32,7 +32,7 @@ class CourseGroupController extends AdminController {
     }
 
     public function actionSave($guid = NULL) {
-        if (!Yii::$app->user->hasModulePermission(Permission::ADD_COURSE_GROUP)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::COURSE_GROUP)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if ($guid !== NULL) {
@@ -62,7 +62,7 @@ class CourseGroupController extends AdminController {
     }
 
     public function actionDelete($guid) {
-        if (!Yii::$app->user->hasModulePermission(Permission::DELETE_COURSE_GROUP)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::COURSE_GROUP)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = CourseGroup::findByGuid($guid, [
@@ -86,7 +86,7 @@ class CourseGroupController extends AdminController {
     }
 
     public function actionStatus($guid) {
-        if (!Yii::$app->user->hasModulePermission(Permission::EDIT_COURSE_GROUP)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::COURSE_GROUP)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

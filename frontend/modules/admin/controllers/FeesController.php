@@ -38,7 +38,7 @@ class FeesController extends AdminController
     
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::ADD_FEES)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::FEES)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($guid !== NULL) {
@@ -71,7 +71,7 @@ class FeesController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::DELETE_FEES)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::FEES)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = Fee::findByGuid($guid, [
@@ -97,7 +97,7 @@ class FeesController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::EDIT_FEES)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::FEES)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

@@ -34,6 +34,14 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                 'prevPageLabel' => 'Previous',
                                 'nextPageLabel' => 'Next',
                             ],
+                            'rowOptions' => function ($model) {
+                               if(common\models\StudentDocument::isRejectedDocument($model->id)) {
+                                  return ['class' => 'danger']; 
+                               }
+                               else if(common\models\StudentDocument::isPendingDocument($model->id)) {
+                                  return ['class' => 'info']; 
+                               }
+                            },
                             'columns' => [
                                 ['class' => 'yii\grid\SerialColumn'],
                                 [

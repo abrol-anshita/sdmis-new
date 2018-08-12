@@ -5,6 +5,7 @@ namespace frontend\widgets;
 use Yii;
 use yii\base\Widget;
 use yii\helpers\Url;
+use common\models\Permission;
 
 /**
  * Description of AdminSidebarWidget
@@ -53,8 +54,57 @@ class AdminSidebarWidget extends Widget
         else if (Yii::$app->user->hasCSCWalletMisRole()) {
             $this->cscWalletMisMenu();
         }
+        else if (Yii::$app->user->hasSubAdminRole()) {
+            $this->subAdminMenu();
+        }
     }
-    
+    public function subAdminMenu()
+    {
+        $this->menu = [
+            'dashboard' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/admin/home/index']),
+                'name' => 'Dashboard'
+            ],
+        ];
+
+        if (Yii::$app->user->hasModulePermission(Permission::STUDENT)) {
+            $this->menu['summary'] = [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/admin/student/index']),
+                'name' => 'Student Summary'
+            ];
+        }
+        if (Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
+            $this->menu['study-center'] = [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/admin/study-center/index']),
+                'name' => 'Study Center'
+            ];
+        }
+        if (Yii::$app->user->hasModulePermission(Permission::REGIONAL_CENTER)) {
+            $this->menu['regional'] = [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/admin/regional/index']),
+                'name' => 'Regional Center'
+            ];
+        }
+        if (Yii::$app->user->hasModulePermission(Permission::EXISTING_STUDENT)) {
+            $this->menu['existing-student'] = [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/admin/existing-student/index']),
+                'name' => 'Existing Student'
+            ];
+        }
+        if (Yii::$app->user->hasModulePermission(Permission::EXAM_CENTER)) {
+            $this->menu['exam-center'] = [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/admin/exam-center/index']),
+                'name' => 'Exam Center'
+            ];
+        }
+    }
+
     public function onDemandCheckerMenu()
     {
         $this->menu = [
