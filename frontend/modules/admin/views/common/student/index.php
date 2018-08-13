@@ -97,7 +97,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        return $model->medium_code;
+                                        return $model->mediumCode->name;
                                     }
                                 ],
                                 [

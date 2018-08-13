@@ -7,10 +7,22 @@
     </li>
     <li>
         <span class="is__review-section__list--field">Street/Village/Ward No</span>
-        <span class="is__review-section__list--detail"><?= $model->street.''.$model->village ?></span>
+        <span class="is__review-section__list--detail"><?= $model->street.''.(!empty($model->village)) ? ','.$model->village : '' ?></span>
+    </li>
+<!--    <li>
+        <span class="is__review-section__list--field">Country </span>
+        <span class="is__review-section__list--detail"><?= !empty($model->country_code) ?  $model->countryCode->name : '' ?></span>
+    </li>-->
+    <li>
+        <span class="is__review-section__list--field">State </span>
+        <span class="is__review-section__list--detail"><?= !empty($model->state_code) ?  $model->stateCode->name : '' ?></span>
     </li>
     <li>
-        <span class="is__review-section__list--field">State/UT/District/Pincode </span>
+        <span class="is__review-section__list--field">District </span>
+        <span class="is__review-section__list--detail"><?= !empty($model->district_code) ? $model->districtCode->name : '' ?></span>
+    </li>
+    <li>
+        <span class="is__review-section__list--field">Pincode </span>
         <span class="is__review-section__list--detail"><?= $model->pincode ?></span>
     </li>
     <li>

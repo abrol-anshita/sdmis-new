@@ -66,8 +66,16 @@ $isMaker = Yii::$app->user->hasMakerRole();
                     <span class="is__review-section__list--detail"><?= $model->reference_no ?></span>
                 </li>
                 <li>
+                    <span class="is__review-section__list--field">Enrollment No</span>
+                    <span class="is__review-section__list--detail"><?= $model->enrollment_no ?></span>
+                </li>
+                <li>
                     <span class="is__review-section__list--field">Course</span>
                     <span class="is__review-section__list--detail"><?= $model->courseCode->name ?></span>
+                </li>
+                <li>
+                    <span class="is__review-section__list--field">Stream</span>
+                    <span class="is__review-section__list--detail"><?= $model->streamCode->name ?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Email</span>
@@ -99,7 +107,7 @@ $isMaker = Yii::$app->user->hasMakerRole();
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Date of Birth</span>
-                    <span class="is__review-section__list--detail"><?= $model->date_of_birth ?></span>
+                    <span class="is__review-section__list--detail"><?= date('d-m-Y', strtotime($model->date_of_birth)) ?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Gender</span>
@@ -114,10 +122,11 @@ $isMaker = Yii::$app->user->hasMakerRole();
             <?= $this->render('partials/_cross_address.php', ['model' => $model]) ?>
             <?= $this->render('partials/_study_center_details.php', ['model' => $model]) ?>
             <?= $this->render('partials/_previous_qualification.php', ['model' => $model]) ?>
-            <?= $this->render('partials/_subjects.php', ['model' => $model]) ?>
-           
             <?= $this->render('partials/_previous-subjects.php', ['model' => $model]) ?>
+            <?= $this->render('partials/_subjects.php', ['model' => $model]) ?>
+            <?php if(!yii\helpers\ArrayHelper::isIn($model->stream_code, [common\models\Stream::STREAM_1ID, common\models\Stream::STREAM_2ID])):?>
             <?= $this->render('partials/_exam-center-details', ['model' => $model]) ?>
+            <?php endif;?>
             <a href="<?= yii\helpers\Url::toRoute(['add-short-fee', 'guid' => $model->guid])?>" class="button blue pull-right">Add Short Fee</a>
         </div>
     </div>

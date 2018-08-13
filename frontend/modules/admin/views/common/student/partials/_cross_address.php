@@ -7,11 +7,22 @@
     </li>
     <li>
         <span class="is__review-section__list--field">Street/Village/Ward No</span>
-        <span class="is__review-section__list--detail"><?= $model->cros_street.''.$model->cros_village ?></span>
+        <span class="is__review-section__list--detail"><?= $model->cros_street.''.!empty($model->cros_village) ? ','.$model->cros_village : '' ?></span>
+    </li>
+    <?php /**
+     <li>
+        <span class="is__review-section__list--field">State </span>
+        <span class="is__review-section__list--detail"><?= !empty($model->cros_state_code) ?  $model->crosStateCode->name : '' ?></span>
     </li>
     <li>
-        <span class="is__review-section__list--field">State/UT/District/Pincode </span>
-        <span class="is__review-section__list--detail"><?= $model->cros_pincode ?></span>
+        <span class="is__review-section__list--field">District </span>
+        <span class="is__review-section__list--detail"><?= !empty($model->cros_district_code) ? $model->crosDistrictCode->name : '' ?></span>
+    </li>
+     * 
+     */?>
+    <li>
+        <span class="is__review-section__list--field">Pincode </span>
+        <span class="is__review-section__list--detail"><?= $model->pincode ?></span>
     </li>
     <li>
         <span class="is__review-section__list--field">Telephone</span>

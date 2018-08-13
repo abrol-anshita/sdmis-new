@@ -4,7 +4,6 @@ namespace frontend\modules\admin\controllers\common;
 
 use Yii;
 use common\models\caching\ModelCache;
-use common\models\Permission;
 use yii\helpers\Json;
 use common\models\Student;
 /**
