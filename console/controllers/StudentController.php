@@ -17,16 +17,14 @@ class StudentController extends \yii\console\Controller
         $studentModel = \common\models\Student::find()
                 ->where('password_hash IS NULL')
                 ->limit(10000)
-                ->asArray()
                 ->all();
         $i = 1;
         if ($studentModel !== NULL) {
             foreach ($studentModel as $student) {
-                $model = \common\models\Student::findOne($student['id']);
-                $model->generateAuthKey();
-                $model->api_auth_token = \Yii::$app->security->generateRandomString();
-                $model->setPassword($model->mobile_no);
-                $model->save();
+                $student->generateAuthKey();
+                $student->api_auth_token = \Yii::$app->security->generateRandomString();
+                $student->setPassword($student->mobile_no);
+                $student->save();
                 $i++;
             }
         }
