@@ -29,6 +29,7 @@ class StudentDocument extends BaseStudentDocument
     const IS_APPROVED_NO = 0;
     const IS_APPROVED_YES = 1;
     const IS_REJECTED_YES = 2;
+    const IS_RE_UPLOADED = 3;
     
     private static function findByParams($params = [])
     {

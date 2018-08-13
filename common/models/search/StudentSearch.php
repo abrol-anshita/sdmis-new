@@ -29,7 +29,7 @@ class StudentSearch extends \common\models\Student
     public $from_date;
     public $to_date;
     public $is_existing_learner;
-    public $is_toc;
+    public $is_toc = NULL;
     public $type;
     public $role;
     public $regional_code;
@@ -38,6 +38,7 @@ class StudentSearch extends \common\models\Student
     public $publisher_download_date;
     public $is_books_sent;
     public $pay_status;
+    public $application_status;
 
     /**
      * @inheritdoc
@@ -46,7 +47,7 @@ class StudentSearch extends \common\models\Student
     {
         return [
             [['name', 'email', 'reference_no', 'enrollment_no', 'mobile', 'from_date', 'to_date', 'role', 'publisher_download_date'], 'string'],
-            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent'], 'integer']
+            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status'], 'integer']
         ];
     }
 
@@ -93,9 +94,9 @@ class StudentSearch extends \common\models\Student
         }
         
         if (isset($this->regional_code) && !empty($this->regional_code)) {
-            $query->innerJoin('study_center', 'study_center.id = student.study_center_id');
-            $query->andWhere('study_center.regional_center_code =:regionalCode', [':regionalCode' => $this->regional_code]);
-
+            $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
+            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1ID, \common\models\Stream::STREAM_2ID]]);
+        
             $paystatus = ($this->type == Student::PAY_STATUS_PAID) ? 1 : 0;
             $query->andFilterWhere(['student.pay_status' => $paystatus]);
         }
@@ -116,18 +117,22 @@ class StudentSearch extends \common\models\Student
             'medium_code' => $this->medium_code,
             'existing_learner' => $this->is_existing_learner,
             'is_books_sent' => $this->is_books_sent,
-            'pay_status' => $this->pay_status
-            //'application_status' => $this->application_status
+            'pay_status' => $this->pay_status,
+            'application_status' => $this->application_status
            
         ]);
         
+        if(isset($this->is_toc) && $this->is_toc !== NULL) { 
+            $query->innerJoin('student_previous_subject', 'student_previous_subject.student_id = student.id AND student_previous_subject.is_transfer_of_credit = '.$this->is_toc);
+        }
+        
         
         if(isset($this->from_date) && !empty($this->from_date)) {
-           $query->andWhere('registration_date >= :fromDate', [':fromDate' => $this->from_date]); 
+           $query->andWhere('student.created_on >= :fromDate', [':fromDate' => strtotime($this->from_date)]); 
         }
         
         if(isset($this->to_date) && !empty($this->to_date)) {
-           $query->andWhere('registration_date <= :toDate', [':toDate' => $this->to_date]); 
+           $query->andWhere('student.created_on <= :toDate', [':toDate' => strtotime($this->to_date)]); 
         }
 
         $query->andFilterWhere(['or',

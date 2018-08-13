@@ -115,7 +115,7 @@ $form = yii\bootstrap\ActiveForm::begin([
         </li>
         <li>
             <?=
-                    $form->field($model, 'is_active', [
+                    $form->field($model, 'application_status', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(

@@ -125,9 +125,15 @@ $isMaker = Yii::$app->user->hasMakerRole();
             <?= $this->render('partials/_previous-subjects.php', ['model' => $model]) ?>
             <?= $this->render('partials/_subjects.php', ['model' => $model]) ?>
             <?php if(!yii\helpers\ArrayHelper::isIn($model->stream_code, [common\models\Stream::STREAM_1ID, common\models\Stream::STREAM_2ID])):?>
-            <?= $this->render('partials/_exam-center-details', ['model' => $model]) ?>
+                <?= $this->render('partials/_exam-center-details', ['model' => $model]) ?>
             <?php endif;?>
-            <a href="<?= yii\helpers\Url::toRoute(['add-short-fee', 'guid' => $model->guid])?>" class="button blue pull-right">Add Short Fee</a>
+                <?= $this->render('partials/_optional-details', ['model' => $model]) ?>
+                <?= $this->render('partials/_fee-details', ['model' => $model]) ?>
+            
+            <?php if(Yii::$app->user->hasAdminRole()):?>
+                <a href="<?= yii\helpers\Url::toRoute(['add-short-fee', 'guid' => $model->guid])?>" class="button blue pull-right has-margin-top-20">Add Short Fee</a>
+            <?php endif;?>
         </div>
     </div>
 </section>
+

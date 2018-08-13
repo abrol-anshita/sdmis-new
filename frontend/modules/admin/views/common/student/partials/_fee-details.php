@@ -1,22 +1,51 @@
+<?php
+$params = [
+    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+];
+$studentFeeModel = \common\models\StudentFee::findByStudentId($model->id, $params);
+?>
 <div class="clearfix"></div>
 <div class="is__review-section--title has-margin-top-10"><span class="text">Fees Details</span></div> 
 <div class="table__structure">
     <div class="table-responsive">
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>Particular</th>
-                    <th>Total Fees</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><?= $model->x_passing_year ?></td>
-                    <td><?= $model->x_roll_number ?></td>
-                    <td><?= $model->x_board ?></td>
-                </tr>
-            </tbody>
-        </table>
+
+        <?php if ($studentFeeModel !== NULL) : ?>
+            <?php foreach ($studentFeeModel as $studentFee): ?>
+                <?php $studentFeeDetails = common\models\StudentFeeDetail::findByStudentFeesId($studentFee['id'], $params); ?>
+                <?php if ($studentFeeDetails !== NULL): ?>
+                    <table class="table">
+                        <tr>
+                            <th>#</th>
+                            <th>Component</th>
+                            <th>Amount</th>
+                        </tr>
+                        <tbody>
+                        <?php
+                        $i = 1;
+                        foreach ($studentFeeDetails as $studentFeeDetail):
+                            ?>
+                            <tr>
+                                <td><?= $i ?></td>
+                                <td><?= ucwords(str_replace("_", " ", $studentFeeDetail['component_type'])) ?> </td>
+                                <td><?= $studentFeeDetail['component_amount'] ?> </td>
+                            </tr>
+                            <?php
+                            $i++;
+                        endforeach;
+                        ?> 
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td>&nbsp;</td>
+                                <td>Total Amount</td>
+                                <td><?= $studentFee['total_fee'] ?></td>
+                            </tr>
+                        </tfoot>
+                    </table>   
+                <?php endif; ?>
+            <?php endforeach; ?>
+        <?php else: ?> 
+            <tr><td colspan="3">No Fee details Found.</td></tr>
+        <?php endif; ?>
     </div>
 </div>

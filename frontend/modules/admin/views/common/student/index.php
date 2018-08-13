@@ -79,7 +79,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        return $model->streamCode->name;
+                                        return (isset($model->streamCode->name)) ? $model->streamCode->name : '';
                                     }
                                 ],
                                 [
@@ -88,7 +88,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        return $model->courseCode->name;
+                                        return isset($model->courseCode->name) ? $model->courseCode->name : '';
                                     }
                                 ],
                                 [
@@ -97,7 +97,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        return $model->mediumCode->name;
+                                        return isset($model->mediumCode->name) ? $model->mediumCode->name: '';
                                     }
                                 ],
                                 [
@@ -154,15 +154,11 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                 [
                                     'header' => 'Action',
                                     'class' => 'yii\grid\ActionColumn',
-                                    'template' => '{shortFee}{update} {bookStatus}{delete}',
+                                    'visibleButtons'=>[
+                                       'delete' => Yii::$app->user->hasAdminRole() 
+                                    ],
+                                    'template' => '{update}{bookStatus}{delete}',
                                     'buttons' => [
-                                        'shortFee' => function ($url, $model, $key) {
-                                            return  (Yii::$app->user->identity->role_id == \common\models\Role::ROLE_SUPERADMIN) ?  Html::a('<i class="fa fa-money"></i>', yii\helpers\Url::toRoute(['add-short-fee', 'guid' => $model->guid]), [
-                                                        'title' => Yii::t('yii', 'Add Short Fee'),
-                                                        'class' => 'update',
-                                                        'target' => '_blank'
-                                            ]) : '';
-                                        },
                                         'update' => function ($url, $model, $key) use($actionUrl) {
                                             return Html::a('<i class="fa fa-eye"></i>', (isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ), [
                                                         'title' => Yii::t('yii', 'view Details'),

@@ -14,7 +14,7 @@
             </thead>
             <tbody>
                 <tr>
-                    <td><?= $model->previous_board ?></td>
+                    <td><?= $model->previousBoard->name ?></td>
                     <td><?= $model->previous_year_of_passing ?></td>
                     <td><?= $model->previous_roll_number ?></td>
                 </tr>

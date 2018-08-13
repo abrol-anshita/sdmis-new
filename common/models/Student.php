@@ -18,11 +18,17 @@ class Student extends BaseStudent implements IdentityInterface
     const PAY_STATUS_PAID = 1;
     const PAY_STATUS_UNPAID = 0;
     
-    const APPLICATION_STATUS_PENDING = 1;
-    const APPLICATION_STATUS_APPROVED = 2;
-    const APPLICATION_STATUS_REJECTED = 3;
-    const APPLICATION_STATUS_DOC_REQUIRED = 4;
+    const APPLICATION_STATUS_PENDING = 1; //
+    const APPLICATION_STATUS_APPROVED = 2; //
+    const APPLICATION_STATUS_REJECTED = 3; //red
+    const APPLICATION_STATUS_DOC_REQUIRED = 4; 
     const APPLICATION_STATUS_VERIFIED = 5;
+    
+    // student_document - Reuploaded.
+    // repuploaded + approved + pending : - Upload Green
+    // Student Verified - Student Table verified.
+    
+    
     
     /**
      * @inheritdoc
