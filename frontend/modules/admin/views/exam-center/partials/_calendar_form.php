@@ -31,7 +31,7 @@ $form = ActiveForm::begin([
         ]);
 ?>
 
-<?php if (Yii::$app->user->hasAdminUser()): ?>
+<?php if (Yii::$app->user->hasAdminRole()): ?>
     <?=
             $form->field($model, 'exam_center_code', [
                 'template' => "{label}\n{input}\n{hint}\n{error}",

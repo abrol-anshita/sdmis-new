@@ -35,7 +35,7 @@ class SubjectController extends AdminController
 
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::ADD_SUBJECT)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::SUBJECT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($guid !== NULL) {
@@ -61,7 +61,7 @@ class SubjectController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::DELETE_SUBJECT)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::SUBJECT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }  
         try {
@@ -81,7 +81,7 @@ class SubjectController extends AdminController
     
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::EDIT_SUBJECT)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::SUBJECT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

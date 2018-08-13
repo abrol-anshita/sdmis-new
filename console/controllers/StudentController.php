@@ -15,7 +15,8 @@ class StudentController extends \yii\console\Controller
     {
         ini_set('memory_limit', '-1');
         $studentModel = \common\models\Student::find()
-                ->select('id')
+                ->where('password_hash IS NULL')
+                ->limit(10000)
                 ->asArray()
                 ->all();
         $i = 1;

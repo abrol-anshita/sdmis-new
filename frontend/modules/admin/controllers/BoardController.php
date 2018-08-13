@@ -34,7 +34,7 @@ class BoardController extends AdminController
 
     public function actionSave($guid = NULL)
     {
-        if(!Yii::$app->user->hasModulePermission(\common\models\Permission::ADD_BOARD)) {
+        if(!Yii::$app->user->hasModulePermission(\common\models\Permission::BOARD)) {
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
         if($guid !== NULL) {
@@ -60,7 +60,7 @@ class BoardController extends AdminController
 
     public function actionDelete($guid)
     {
-        if(!Yii::$app->user->hasModulePermission(\common\models\Permission::DELETE_BOARD)) {
+        if(!Yii::$app->user->hasModulePermission(\common\models\Permission::BOARD)) {
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
             
@@ -80,7 +80,7 @@ class BoardController extends AdminController
 
     public function actionStatus($guid)
     {
-        if(!Yii::$app->user->hasModulePermission(\common\models\Permission::EDIT_BOARD)) {
+        if(!Yii::$app->user->hasModulePermission(\common\models\Permission::BOARD)) {
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
         try {

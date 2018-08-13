@@ -41,7 +41,7 @@ class BlockController extends AdminController
     
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::ADD_BLOCK)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::BLOCK)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($guid !== NULL) {
@@ -67,7 +67,7 @@ class BlockController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::DELETE_BLOCK)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::BLOCK)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
@@ -86,7 +86,7 @@ class BlockController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::EDIT_BLOCK)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::BLOCK)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

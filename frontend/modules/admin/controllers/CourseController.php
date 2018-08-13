@@ -35,7 +35,7 @@ class CourseController extends AdminController
 
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::ADD_COURSE)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::COURSE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -62,7 +62,7 @@ class CourseController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::DELETE_COURSE)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::COURSE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -82,7 +82,7 @@ class CourseController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::EDIT_COURSE)) {
+        if (!Yii::$app->user->hasModulePermission(Permission::COURSE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         

@@ -5,7 +5,6 @@ namespace frontend\modules\admin\controllers;
 use Yii;
 use common\models\Regional;
 use common\models\caching\ModelCache;
-use frontend\modules\admin\controllers\regional\RegionalTrait;
 
 /**
  * Description of RegionalController
