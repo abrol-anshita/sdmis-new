@@ -17,47 +17,57 @@ use Yii;
  * @property int $created_by
  * @property int $modified_on
  * @property int $created_on
+ *
+ * @property Subject $subjectCode
  */
-class StudentPreviousSubject extends \yii\db\ActiveRecord {
-
-    public static function primaryKey() {
-        return ['student_id', 'subject_code'];
-    }
-
+class StudentPreviousSubject extends \yii\db\ActiveRecord
+{
     /**
      * {@inheritdoc}
      */
-    public static function tableName() {
+    public static function tableName()
+    {
         return 'student_previous_subject';
     }
 
     /**
      * {@inheritdoc}
      */
-    public function rules() {
+    public function rules()
+    {
         return [
+            [['student_id'], 'required'],
             [['student_id', 'subject_code', 'is_transfer_of_credit', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
             [['transfer_of_credit_thory_mark', 'transfer_of_credit_practical_mark'], 'number'],
             [['subject_name'], 'string', 'max' => 255],
+            [['subject_code'], 'exist', 'skipOnError' => true, 'targetClass' => Subject::className(), 'targetAttribute' => ['subject_code' => 'code']],
         ];
     }
 
     /**
      * {@inheritdoc}
      */
-    public function attributeLabels() {
+    public function attributeLabels()
+    {
         return [
-            'student_id' => Yii::t('app', 'Student ID'),
-            'subject_code' => Yii::t('app', 'Subject Code'),
-            'subject_name' => Yii::t('app', 'Subject Name'),
-            'is_transfer_of_credit' => Yii::t('app', 'Is Transfer Of Credit'),
-            'transfer_of_credit_thory_mark' => Yii::t('app', 'Transfer Of Credit Thory Mark'),
-            'transfer_of_credit_practical_mark' => Yii::t('app', 'Transfer Of Credit Practical Mark'),
-            'modified_by' => Yii::t('app', 'Modified By'),
-            'created_by' => Yii::t('app', 'Created By'),
-            'modified_on' => Yii::t('app', 'Modified On'),
-            'created_on' => Yii::t('app', 'Created On'),
+            'student_id' => 'Student ID',
+            'subject_code' => 'Subject Code',
+            'subject_name' => 'Subject Name',
+            'is_transfer_of_credit' => 'Is Transfer Of Credit',
+            'transfer_of_credit_thory_mark' => 'Transfer Of Credit Thory Mark',
+            'transfer_of_credit_practical_mark' => 'Transfer Of Credit Practical Mark',
+            'modified_by' => 'Modified By',
+            'created_by' => 'Created By',
+            'modified_on' => 'Modified On',
+            'created_on' => 'Created On',
         ];
     }
 
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectCode()
+    {
+        return $this->hasOne(Subject::className(), ['code' => 'subject_code']);
+    }
 }
