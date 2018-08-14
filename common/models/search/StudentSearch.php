@@ -123,7 +123,8 @@ class StudentSearch extends \common\models\Student
         ]);
         
         if(isset($this->is_toc) && $this->is_toc !== NULL) { 
-            $query->innerJoin('student_previous_subject', 'student_previous_subject.student_id = student.id AND student_previous_subject.is_transfer_of_credit = '.$this->is_toc);
+            $query->innerJoin('student_previous_subject', 'student_previous_subject.student_id = student.id');
+            $query->andWhere('student_previous_subject.is_transfer_of_credit = :isToc', [':isToc' => $this->is_toc]);
         }
         
         
