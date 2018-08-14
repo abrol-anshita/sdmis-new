@@ -18,7 +18,7 @@ class MakerController extends StudentController
         if (!Yii::$app->user->hasOnDemandMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
+        $this->type = \common\models\Student::PAY_STATUS_PAID;
         return parent::beforeAction($action);
     }
 }
