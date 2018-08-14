@@ -89,6 +89,10 @@ class VerifierController extends StudentController
 
         $model = $this->findByModel($postParams['studentGuid']);
         
+        // all document is pending then directly approve admission
+        // \common\models\StudentDocument::findByStudentId($model->id, ['countOnly' => TRUE]);
+        
+        
         //check student all document is approved or not
         if(\common\models\StudentDocument::checkPendingOrRejectedDoc($model->id, ['existOnly' => TRUE])) {
           throw new \components\exceptions\AppException('Sorry, All Document is not verified.');  

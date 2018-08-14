@@ -72,6 +72,10 @@ class StudentDocument extends BaseStudentDocument
             $modelAQ->andWhere($tableName.'.is_approved != :noRejected ', ['noRejected' => self::IS_REJECTED_YES]);
         }
         
+        if (isset($params['pendingOnly'])) {
+            $modelAQ->andWhere($tableName.'.is_approved = :pendingOnly', [':pendingOnly' => self::IS_APPROVED_NO]);
+        }
+        
         if (isset($params['joinMedia'])) {
             $modelAQ->innerJoin('media', 'media.id = student_document.media_id');
         }
@@ -118,6 +122,13 @@ class StudentDocument extends BaseStudentDocument
     }
     
     public static function isPendingDocument($studentId, $params = [])
+    {
+        $params['pending'] = TRUE;
+        $params['existOnly'] = TRUE;
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));   
+    }
+    
+    public static function getAllDocumentPending($studentId, $params = [])
     {
         $params['pending'] = TRUE;
         $params['existOnly'] = TRUE;
