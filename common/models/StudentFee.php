@@ -10,7 +10,7 @@ class StudentFee extends BaseStudentFee
 
     const MODULE_ADMISSION = 'ADMISSION';
     const MODULE_REGISTRATION = 'REGISTRATION';
-    const MODULE_SHORT_FEE = 'SHORT_FEE';
+    const MODULE_SHORT_FEE = 'SHORTFEE';
     const MODULE_E_SERVICES = 'E_SERVICES';
     const MODULE_RE_APPEAR = 'RE_APPEAR';
     

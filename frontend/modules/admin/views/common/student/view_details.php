@@ -118,19 +118,20 @@ $isMaker = Yii::$app->user->hasMakerRole();
                     <span class="is__review-section__list--detail"><?= $model->guardian_name ?></span>
                 </li>
             </ul>
+            <?= $this->render('partials/_optional-details', ['model' => $model]) ?>
             <?= $this->render('partials/_parmanent_address.php', ['model' => $model]) ?>
             <?= $this->render('partials/_cross_address.php', ['model' => $model]) ?>
-            <?= $this->render('partials/_study_center_details.php', ['model' => $model]) ?>
+            <?php if(yii\helpers\ArrayHelper::isIn($model->stream_code, [common\models\Stream::STREAM_1CODE, common\models\Stream::STREAM_2CODE])):?>
+                <?= $this->render('partials/_study_center_details.php', ['model' => $model]) ?>
+            <?php endif;?>
             <?= $this->render('partials/_previous_qualification.php', ['model' => $model]) ?>
             <?= $this->render('partials/_previous-subjects.php', ['model' => $model]) ?>
             <?= $this->render('partials/_subjects.php', ['model' => $model]) ?>
-            <?php if(!yii\helpers\ArrayHelper::isIn($model->stream_code, [common\models\Stream::STREAM_1ID, common\models\Stream::STREAM_2ID])):?>
+            <?php if(yii\helpers\ArrayHelper::isIn($model->stream_code, [common\models\Stream::STREAM_3CODE, common\models\Stream::STREAM_4CODE])):?>
                 <?= $this->render('partials/_exam-center-details', ['model' => $model]) ?>
             <?php endif;?>
-                <?= $this->render('partials/_optional-details', ['model' => $model]) ?>
-                <?= $this->render('partials/_fee-details', ['model' => $model]) ?>
-            
-            <?php if(Yii::$app->user->hasAdminRole()):?>
+            <?= $this->render('partials/_fee-details', ['model' => $model]) ?>
+            <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole()):?>
                 <a href="<?= yii\helpers\Url::toRoute(['add-short-fee', 'guid' => $model->guid])?>" class="button blue pull-right has-margin-top-20">Add Short Fee</a>
             <?php endif;?>
         </div>

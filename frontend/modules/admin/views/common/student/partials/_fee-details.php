@@ -36,8 +36,8 @@ $studentFeeModel = \common\models\StudentFee::findByStudentId($model->id, $param
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td>&nbsp;</td>
-                                <td>Total Amount</td>
+                                <td>Total</td>
+                                <td><?= ucfirst(strtolower($studentFee['module'])) ?></td>
                                 <td><?= $studentFee['total_fee'] ?></td>
                             </tr>
                         </tfoot>
