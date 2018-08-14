@@ -223,6 +223,10 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere('study_center.regional_center_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
         }
         
+        if (isset($params['regionalCodeStudent'])) {
+            $modelAQ->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $params['regionalCodeStudent']]);
+        }
+        
         if (isset($params['joinCourse'])) {
             $modelAQ->{$params['joinCourse']}('course', 'course.code = student.course_code');
         }
@@ -554,6 +558,18 @@ class Student extends BaseStudent implements IdentityInterface
             'selectCols' => [new \yii\db\Expression("concat(regional.code,'-',regional.name) as regional, count(id) as total, SUM(CASE WHEN pay_status = ".self::PAY_STATUS_PAID." THEN 1 ELSE 0 END) as paid, SUM(CASE WHEN application_status = ".self::APPLICATION_STATUS_APPROVED." THEN 1 ELSE 0 END) as approved, SUM(CASE WHEN pay_status = ".self::PAY_STATUS_UNPAID."  THEN 1 ELSE 0 END) as unpaid, SUM(CASE WHEN pay_status = ".self::PAY_STATUS_PAID." and application_status = ".self::APPLICATION_STATUS_REJECTED." THEN 1 ELSE 0 END) as rejected, SUM(CASE WHEN application_status = ".self::APPLICATION_STATUS_VERIFIED." THEN 1 ELSE 0 END) as verified")],
             'joinRegional' => 'innerJoin',
             'groupBy' => 'regional_code',
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
+    
+    public static function getStudentGroupByStudyCenter($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [new \yii\db\Expression(" student.regional_code as regional, concat(study_center.code,'-',study_center.name) as study_center, count(student.id) as total, SUM(CASE WHEN pay_status = ".self::PAY_STATUS_PAID." THEN 1 ELSE 0 END) as paid, SUM(CASE WHEN application_status = ".self::APPLICATION_STATUS_APPROVED." THEN 1 ELSE 0 END) as approved, SUM(CASE WHEN pay_status = ".self::PAY_STATUS_UNPAID."  THEN 1 ELSE 0 END) as unpaid, SUM(CASE WHEN pay_status = ".self::PAY_STATUS_PAID." and application_status = ".self::APPLICATION_STATUS_REJECTED." THEN 1 ELSE 0 END) as rejected, SUM(CASE WHEN application_status = ".self::APPLICATION_STATUS_VERIFIED." THEN 1 ELSE 0 END) as verified")],
+            'joinStudyCenter' => 'innerJoin',
+            'groupBy' => 'study_center_id',
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
 

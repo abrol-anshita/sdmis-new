@@ -102,5 +102,33 @@ class AuthController extends AdminController
             'records' => $records
         ]);
     }
+    
+    /**
+     * Study Center wise counter reports
+     * @return type
+     */
+    public function actionStudyCenterWiseReport() {
+        
+        $this->layout = false;
+        
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+        
+        if(isset($queryParams['stream']) && !empty($queryParams['stream'])) {
+            $params['streamCode'] = $queryParams['stream'];        
+        }
+        if(isset($queryParams['course']) && !empty($queryParams['course'])) {
+            $params['courseCode'] = $queryParams['course'];
+        }
+        if(isset($queryParams['regional']) && !empty($queryParams['regional'])) {
+            $params['regionalCodeStudent'] = $queryParams['regional'];
+        }
+            
+        $records = \common\models\Student::getStudentGroupByStudyCenter($params);
+        return $this->render('sc-wise-report.php', [
+            'records' => $records,
+            'queryParams' => $queryParams
+        ]);
+    }
 
 }
