@@ -85,8 +85,11 @@ use yii\helpers\Html;
                                         <th>SR NO.</th>
                                         <th>REGIONAL CENTER</th>
                                         <th>TOTAL</th>
-                                        <th>CONFIRMED</th>
+                                        <th>APPROVED</th>
+                                        <th>VERIFIED</th>
                                         <th>PAID</th>
+                                        <th>APPROVED(%)</th>
+                                        <th>VERIFIED(%)</th>
                                         <th>UNPAID</th>
                                         <th>REJECTED</th>
                                     </tr>
@@ -101,6 +104,7 @@ use yii\helpers\Html;
                                         $grandTotal['total'] = (isset($grandTotal['total'])) ? $grandTotal['total'] +  $record['total'] : $record['total'];
                                         $grandTotal['paid'] = (isset($grandTotal['paid'])) ? $grandTotal['paid'] +  $record['paid'] : $record['paid'];
                                         $grandTotal['approved'] = (isset($grandTotal['approved'])) ? $grandTotal['approved'] +  $record['approved'] : $record['approved'];
+                                        $grandTotal['verified'] = (isset($grandTotal['verified'])) ? $grandTotal['verified'] +  $record['verified'] : $record['verified'];
                                         $grandTotal['unpaid'] = (isset($grandTotal['unpaid'])) ? $grandTotal['unpaid'] +  $record['unpaid'] : $record['unpaid'];
                                         $grandTotal['rejected'] = (isset($grandTotal['rejected'])) ? $grandTotal['rejected'] +  $record['rejected'] : $record['rejected'];
                                     ?>
@@ -108,8 +112,11 @@ use yii\helpers\Html;
                                         <td><?= $count++; ?></td>
                                         <td><?= $record['regional']; ?></td>
                                         <td><?= $record['total']; ?></td>
-                                        <td><?= $record['paid']; ?></td>
                                         <td><?= $record['approved']; ?></td>
+                                        <td><?= $record['verified']; ?></td>
+                                        <td><?= $record['paid']; ?></td>                                        
+                                        <td><?= (!empty($record['paid'])) ? round(sprintf('%0.2f', (($record['approved']/$record['paid'])*100))) . '%' : 0 . '%'; ?></td>
+                                        <td><?= (!empty($record['paid'])) ? round(sprintf('%0.2f', (($record['verified']/$record['paid'])*100))) . '%' : 0 . '%'; ?></td>
                                         <td><?= $record['unpaid']; ?></td>
                                         <td><?= $record['rejected']; ?></td>
                                     </tr>
@@ -128,8 +135,11 @@ use yii\helpers\Html;
                                     <tr>
                                         <td colspan="2" align="center" class="total-highlight"><strong>TOTAL</strong></td>
                                         <td class="total-highlight"><?= $grandTotal['total'] ?></td>
-                                        <td class="total-highlight"><?= $grandTotal['paid'] ?></td>
                                         <td class="total-highlight"><?= $grandTotal['approved'] ?></td>
+                                        <td class="total-highlight"><?= $grandTotal['verified'] ?></td>
+                                        <td class="total-highlight"><?= $grandTotal['paid'] ?></td>
+                                        <td class="total-highlight"><?= (!empty($grandTotal['paid'])) ? round(sprintf('%0.2f', (($grandTotal['approved']/$grandTotal['paid'])*100))) . '%' : 0 . '%'; ?></td>
+                                        <td class="total-highlight"><?= (!empty($grandTotal['paid'])) ? round(sprintf('%0.2f', (($grandTotal['approved']/$grandTotal['paid'])*100))) . '%' : 0 . '%'; ?></td>
                                         <td class="total-highlight"><?= $grandTotal['unpaid'] ?></td>
                                         <td class="total-highlight"><?= $grandTotal['rejected'] ?></td>
                                     </tr>

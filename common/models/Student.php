@@ -551,7 +551,7 @@ class Student extends BaseStudent implements IdentityInterface
     public static function getStudentGroupByRegion($params = [])
     {
         $queryParams = [
-            'selectCols' => [new \yii\db\Expression("concat(regional.code,'-',regional.name) as regional, count(id) as total, SUM(CASE WHEN pay_status = 1 THEN 1 ELSE 0 END) as paid, SUM(CASE WHEN application_status = 2 THEN 1 ELSE 0 END) as approved, SUM(CASE WHEN pay_status = 0  THEN 1 ELSE 0 END) as unpaid, SUM(CASE WHEN pay_status = 1 and application_status = 3 THEN 1 ELSE 0 END) as rejected")],
+            'selectCols' => [new \yii\db\Expression("concat(regional.code,'-',regional.name) as regional, count(id) as total, SUM(CASE WHEN pay_status = ".self::PAY_STATUS_PAID." THEN 1 ELSE 0 END) as paid, SUM(CASE WHEN application_status = ".self::APPLICATION_STATUS_APPROVED." THEN 1 ELSE 0 END) as approved, SUM(CASE WHEN pay_status = ".self::PAY_STATUS_UNPAID."  THEN 1 ELSE 0 END) as unpaid, SUM(CASE WHEN pay_status = ".self::PAY_STATUS_PAID." and application_status = ".self::APPLICATION_STATUS_REJECTED." THEN 1 ELSE 0 END) as rejected, SUM(CASE WHEN application_status = ".self::APPLICATION_STATUS_VERIFIED." THEN 1 ELSE 0 END) as verified")],
             'joinRegional' => 'innerJoin',
             'groupBy' => 'regional_code',
             'resultCount' => caching\ModelCache::RETURN_ALL
