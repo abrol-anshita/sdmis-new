@@ -163,6 +163,9 @@ class HomeController extends AdminController
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $totalApprovedStudents = \common\models\Student::getTotalStudents($params);
         
+        $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_VERIFIED;
+        $totalVerifiedStudents = \common\models\Student::getTotalStudents($params);
+        
         unset($params['payStatus']);
         unset($params['applicationStatus']);
         
@@ -181,6 +184,9 @@ class HomeController extends AdminController
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $totalStreamOneSecApprovedStudents = \common\models\Student::getTotalStudents($params);
         
+        $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_VERIFIED;
+        $totalStreamOneSecVerifiedStudents = \common\models\Student::getTotalStudents($params);
+        
         unset($params['payStatus']);
         unset($params['applicationStatus']);
 
@@ -196,6 +202,9 @@ class HomeController extends AdminController
                 
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $totalStreamOneSrApprovedStudents = \common\models\Student::getTotalStudents($params);
+        
+        $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_VERIFIED;
+        $totalStreamOneSrVerifiedStudents = \common\models\Student::getTotalStudents($params);
         
         unset($params['payStatus']);
         unset($params['applicationStatus']);
@@ -216,6 +225,9 @@ class HomeController extends AdminController
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $totalStreamTwoSecApprovedStudents = \common\models\Student::getTotalStudents($params);
         
+        $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_VERIFIED;
+        $totalStreamTwoSecVerifiedStudents = \common\models\Student::getTotalStudents($params);
+        
         unset($params['payStatus']);
         unset($params['applicationStatus']);
 
@@ -231,6 +243,9 @@ class HomeController extends AdminController
                 
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $totalStreamTwoSrApprovedStudents = \common\models\Student::getTotalStudents($params);
+        
+        $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_VERIFIED;
+        $totalStreamTwoSrVerifiedStudents = \common\models\Student::getTotalStudents($params);
         
         unset($params['payStatus']);
         unset($params['applicationStatus']);
@@ -254,6 +269,9 @@ class HomeController extends AdminController
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $totalOnDemandSecApprovedStudents = \common\models\Student::getTotalStudents($params);
         
+        $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_VERIFIED;
+        $totalOnDemandSecVerifiedStudents = \common\models\Student::getTotalStudents($params);
+        
         unset($params['payStatus']);
         unset($params['applicationStatus']);
 
@@ -270,6 +288,9 @@ class HomeController extends AdminController
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $totalOnDemandSrApprovedStudents = \common\models\Student::getTotalStudents($params); 
         
+        $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_VERIFIED;
+        $totalOnDemandSrVerifiedStudents = \common\models\Student::getTotalStudents($params); 
+        
         return $this->render('registration-dashboard.php', [
                     'counters' => [
                         'stream-1' => [
@@ -278,18 +299,21 @@ class HomeController extends AdminController
                                 'unpaid' => $totalStreamOneSecUnpaidStudents['total'],
                                 'paid' => $totalStreamOneSecPaidStudents['total'],
                                 'approved' => $totalStreamOneSecApprovedStudents['total'],
+                                'verified' => $totalStreamOneSecVerifiedStudents['total']
                             ],
                             'senior-secondary' => [
                                 'total' => $totalStreamOneSrStudents['total'],
                                 'unpaid' => $totalStreamOneSrUnpaidStudents['total'],
                                 'paid' => $totalStreamOneSrPaidStudents['total'],
                                 'approved' => $totalStreamOneSrApprovedStudents['total'],
+                                'verified' => $totalStreamOneSrVerifiedStudents['total']
                             ],
                             'total' => [
                                 'total' => (int)$totalStreamOneSecStudents['total'] + (int)$totalStreamOneSrStudents['total'],
                                 'unpaid' => (int)$totalStreamOneSecUnpaidStudents['total'] + (int)$totalStreamOneSrUnpaidStudents['total'],
                                 'paid' => (int)$totalStreamOneSecPaidStudents['total'] + (int)$totalStreamOneSrPaidStudents['total'],
                                 'approved' => (int)$totalStreamOneSecApprovedStudents['total'] + (int)$totalStreamOneSrApprovedStudents['total'],
+                                'verified' => (int)$totalStreamOneSecVerifiedStudents['total'] + (int)$totalStreamOneSrVerifiedStudents['total']
                             ]
                         ],
                         'stream-2' => [
@@ -298,18 +322,21 @@ class HomeController extends AdminController
                                 'unpaid' => $totalStreamTwoSecUnpaidStudents['total'],
                                 'paid' => $totalStreamTwoSecPaidStudents['total'],
                                 'approved' => $totalStreamTwoSecApprovedStudents['total'],
+                                'verified' => $totalStreamTwoSecVerifiedStudents['total']
                             ],
                             'senior-secondary' => [
                                 'total' => $totalStreamTwoSrStudents['total'],
                                 'unpaid' => $totalStreamTwoSrUnpaidStudents['total'],
                                 'paid' => $totalStreamTwoSrPaidStudents['total'],
                                 'approved' => $totalStreamTwoSrApprovedStudents['total'],
+                                'verified' => $totalStreamTwoSrVerifiedStudents['total']
                             ],
                             'total' => [
                                 'total' => (int)$totalStreamTwoSecStudents['total'] + (int)$totalStreamTwoSrStudents['total'],
                                 'unpaid' => (int)$totalStreamTwoSecUnpaidStudents['total'] + (int)$totalStreamTwoSrUnpaidStudents['total'],
                                 'paid' => (int)$totalStreamTwoSecPaidStudents['total'] + (int)$totalStreamTwoSrPaidStudents['total'],
                                 'approved' => (int)$totalStreamTwoSecApprovedStudents['total'] + (int)$totalStreamTwoSrApprovedStudents['total'],
+                                'verified' => (int)$totalStreamTwoSecVerifiedStudents['total'] + (int)$totalStreamTwoSrVerifiedStudents['total']
                             ]
                         ],
                         'on-demand' => [
@@ -318,18 +345,21 @@ class HomeController extends AdminController
                                 'unpaid' => $totalOnDemandSecUnpaidStudents['total'],
                                 'paid' => $totalOnDemandSecPaidStudents['total'],
                                 'approved' => $totalOnDemandSecApprovedStudents['total'],
+                                'verified' => $totalOnDemandSecVerifiedStudents['total']
                             ],
                             'senior-secondary' => [
                                 'total' => $totalOnDemandSrStudents['total'],
                                 'unpaid' => $totalOnDemandSrUnpaidStudents['total'],
                                 'paid' => $totalOnDemandSrPaidStudents['total'],
                                 'approved' => $totalOnDemandSrApprovedStudents['total'],
+                                'verified' => $totalOnDemandSrVerifiedStudents['total']
                             ],
                             'total' => [
                                 'total' => (int)$totalOnDemandSecStudents['total'] + (int)$totalOnDemandSrStudents['total'],
                                 'unpaid' => (int)$totalOnDemandSecUnpaidStudents['total'] + (int)$totalOnDemandSrUnpaidStudents['total'],
                                 'paid' => (int)$totalOnDemandSecPaidStudents['total'] + (int)$totalOnDemandSrPaidStudents['total'],
                                 'approved' => (int)$totalOnDemandSecApprovedStudents['total'] + (int)$totalOnDemandSrApprovedStudents['total'],
+                                'verified' => (int)$totalOnDemandSecVerifiedStudents['total'] + (int)$totalOnDemandSrVerifiedStudents['total']
                             ]
                         ],
                         'grand-total' => [
@@ -337,6 +367,7 @@ class HomeController extends AdminController
                             'unpaid' => $totalUnpaidStudents['total'],
                             'paid' => $totalPaidStudents['total'],
                             'approved' => $totalApprovedStudents['total'],
+                            'verified' => $totalVerifiedStudents['total']
                         ]
                     ]
                 ]);

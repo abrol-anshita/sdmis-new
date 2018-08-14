@@ -27,13 +27,16 @@ $this->title = "Registration Dashboard";
                                                 <th>Unpaid</th>
                                                 <th>Paid</th>
                                                 <th>Approved</th>
+                                                <th>Verified</th>
+                                                <th>Approved(%)</th>
+                                                <th>Verified(%)</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             <?php foreach ($counters as $key => $classWise): ?>
                                                 <?php if($key  != 'grand-total'): ?>
                                                     <tr>
-                                                        <td colspan="5" class="highlight highlight--tc"><?= strtoupper($key) ?></td>
+                                                        <td colspan="8" class="highlight highlight--tc"><?= strtoupper($key) ?></td>
                                                     </tr>
                                                     <?php foreach ($classWise as $class => $count): ?>
                                                         <tr>
@@ -42,6 +45,13 @@ $this->title = "Registration Dashboard";
                                                             <td class="<?= ($class == 'total') ? 'total-count' : '' ?>"><?= $count['unpaid']; ?></td>
                                                             <td class="<?= ($class == 'total') ? 'total-count' : '' ?>"><?= $count['paid']; ?></td>
                                                             <td class="approve <?= ($class == 'total') ? 'total-count' : '' ?>"><span class="fa fa-check-circle"></span><?= $count['approved']; ?></td>
+                                                            <td class="approve <?= ($class == 'total') ? 'total-count' : '' ?>"><span class="fa fa-check-circle"></span><?= $count['verified']; ?></td>
+                                                            <td class="<?= ($class == 'total') ? 'total-count' : '' ?>">
+                                                                <?= (!empty($count['paid'])) ? round(sprintf('%0.2f', (($count['approved']/$count['paid'])*100))) .'%' : 0 . '%'; ?>
+                                                            </td>
+                                                            <td class="<?= ($class == 'total') ? 'total-count' : '' ?>">
+                                                                <?= (!empty($count['paid'])) ? round(sprintf('%0.2f', (($count['verified']/$count['paid'])*100))) .'%' : 0 . '%'; ?>
+                                                            </td>
                                                         </tr>
                                                     <?php endforeach; ?>
                                                 <?php else: ?>
@@ -51,6 +61,13 @@ $this->title = "Registration Dashboard";
                                                         <td class="total-count d2"><?= $classWise['unpaid']; ?></td>
                                                         <td class="total-count d2"><?= $classWise['paid']; ?></td>
                                                         <td class="total-count d2 approve"><span class="fa fa-check-circle"></span><?= $classWise['approved']; ?></td>
+                                                        <td class="total-count d2 approve"><span class="fa fa-check-circle"></span><?= $classWise['verified']; ?></td>
+                                                        <td class="total-count d2">
+                                                            <?= (!empty($classWise['paid'])) ? round(sprintf('%0.2f', (($classWise['approved']/$classWise['paid'])*100))) . '%' : 0 . '%'; ?>
+                                                        </td>
+                                                        <td class="total-count d2">
+                                                            <?= (!empty($classWise['paid'])) ? round(sprintf('%0.2f', (($classWise['verified']/$classWise['paid'])*100))) . '%' : 0 . '%'; ?>
+                                                        </td>
                                                     </tr>
                                                 <?php endif; ?>
                                             <?php endforeach; ?>
