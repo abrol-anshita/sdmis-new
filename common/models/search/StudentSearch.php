@@ -102,7 +102,7 @@ class StudentSearch extends \common\models\Student
         }
 
         if ($this->onDemand) {
-            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_3ID, \common\models\Stream::STREAM_4ID]]);
+            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE]]);
         
             $paystatus = ($this->type == Student::PAY_STATUS_PAID) ? 1 : 0;
             $query->andFilterWhere(['student.pay_status' => $paystatus]);

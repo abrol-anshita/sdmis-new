@@ -131,7 +131,7 @@ class AdminSidebarWidget extends Widget
             ],
             'summary' => [
                 'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['/admin/modules/on-demand/index']),
+                'url' => Url::toRoute(['/admin/ondemand/maker']),
                 'name' => 'Student Summary'
             ]
         ];
