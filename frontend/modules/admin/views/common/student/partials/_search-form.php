@@ -65,6 +65,14 @@ $form = yii\bootstrap\ActiveForm::begin([
             ?>
         </li>
         <li>
+            <?=
+            $form->field($model, 'regional_code')->textInput([
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Regional Code'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
          <?=
                     $form->field($model, 'academic_year_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",

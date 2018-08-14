@@ -57,7 +57,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             $output = "";
             $filename = "student_".time().'.csv';
             if($this->role == \common\models\Role::ROLE_MPDD) {
-                $headerFields = ['REGION','ENROL','ENROL_N','NAME','FNAME','MNAME','GNAME','ADD1','ADD2','ADD3','STATE','DISTT','PIN','COURSE','MEDIUM','AINO1','Subject1','Subject2','Subject3','Subject4','Subject5','AddSubject1','AddSubject2','DownDate'];
+                $headerFields = ['REGION','ENROL','ENROL_N','NAME','FNAME','MNAME','GNAME','ADD1','ADD2','ADD3','STATE','DISTT','PIN','COURSE','MEDIUM','AINO1', 'RC_CODE','Subject1','Subject2','Subject3','Subject4','Subject5','AddSubject1','AddSubject2','DownDate'];
                 
                 for ($f = 0; $f < count($headerFields); $f++):
                     $output .= '"' . $headerFields[$f] . '",';
@@ -69,12 +69,16 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 foreach($records as $data) {
 
                     $subjects = \common\models\StudentSubject::getStudentSubject($data->id);
-                    $studyCenter = (isset($data->studyCenter->name)) ? $data->studyCenter->name : '';
+                    $studyCenter = (isset($data->studyCenter->code)) ? $data->studyCenter->code : '';
 
                     if (empty($data->publisher_download_date)) {
                         $ids .=  "'". $data->id. "', ";
                     }
                     
+                    $state = (empty($data->state_code)) ? '': $data->stateCode->name;
+                    $district = (empty($data->district_code)) ? '': $data->districtCode->name;
+                    $course = (empty($data->course_code)) ? "" : $data->courseCode->name;
+                            
                     $output .= '"'.$data->regional_code.'",';
                     $output .= '"'.$data->reference_no.'",';
                     $output .= '"'.$data->enrollment_no.'",';
@@ -85,12 +89,13 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                     $output .= '"'.$data->house_number.'",';
                     $output .= '"'.$data->street.'",';
                     $output .= '"'.$data->village.'",';
-                    $output .= '"'.$data->stateCode->name.'",';
-                    $output .= '"'.$data->districtCode->name.'",';
+                    $output .= '"'.$state.'",';
+                    $output .= '"'.$district.'",';
                     $output .= '"'.$data->pincode.'",';
-                    $output .= '"'.$data->courseCode->name.'",';
-                    $output .= '"'.$data->mediumCode->name.'",';
+                    $output .= '"'.$course.'",';
+                    $output .= '"'.$data->medium_code.'",';
                     $output .= '"'.$studyCenter.'",';
+                    $output .= '"'.$data->regional_code.'",';
 
                     foreach ($subjects as $key => $subject) {
                         $output .= '"'.$subject.'",';
