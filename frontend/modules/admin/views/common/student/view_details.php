@@ -1,11 +1,30 @@
 <?php
-use common\models\Student;
+
 $docParams = [
     'selectCols' => ['student_document.*', 'media.cdn_path'],
     'joinMedia' => TRUE,
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
 ];
 $studentDocuments = \common\models\StudentDocument::findByStudentId($model->id, $docParams);
+$isVerifier = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole();
+$isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole()|| Yii::$app->user->hasOnDemandMakerRole();
+
+$url = '';
+if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
+    $url = 'student';
+}
+elseif (Yii::$app->user->hasVerifierRole()) {
+    $url = 'modules/verifier';
+}
+elseif (Yii::$app->user->hasMakerRole()) {
+    $url = 'modules/maker';
+}
+elseif (Yii::$app->user->hasOnDemandMakerRole()) {
+    $url = 'ondemand/maker';
+}
+elseif (Yii::$app->user->hasOnDemandCheckerRole()) {
+    $url = 'ondemand/verifier';
+}
 ?>
 <section class="widget__wrapper">
     <div class="is__review-container">
@@ -27,7 +46,7 @@ $studentDocuments = \common\models\StudentDocument::findByStudentId($model->id, 
                             <div class="content-section">
                                 <div class="content-section--title"><?= \common\models\StudentDocument::getTypeName($doc['type']) ?></div>
                                 <?php if ($isVerifier || $isMaker): ?>
-                                    <div class="content-section--action action--block" <?php if (!$update): ?> data-guid="<?= $model->guid ?>" data-mid="<?= $doc['media_id'] ?>" <?php endif ?>>
+                                    <div class="content-section--action action--block" data-url="<?= $url?>" <?php if (!$update): ?> data-guid="<?= $model->guid ?>" data-mid="<?= $doc['media_id'] ?>" <?php endif ?>>
                                         <?php if ($doc['is_approved'] && $doc['is_approved'] == \common\models\StudentDocument::IS_APPROVED_YES): ?>
                                             <a class="approve " href="javascript:;"><i class="fa fa-check"></i>Approved</a>
                                         <?php elseif ($doc['is_approved'] == \common\models\StudentDocument::IS_REJECTED_YES): ?>

@@ -125,8 +125,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             Yii::$app->end();
         }
         catch (\Exception $ex) { 
-            print_r($ex->getTraceAsString()); die;
-            //throw new \components\exceptions\AppException($ex->getMessage());
+           throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
 
@@ -134,6 +133,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
     {
         $model = $this->findByModel($guid);
         $this->__validateAccess($model);
+        
         return $this->render('view_details', [
                     'model' => $model,
                     'type' => $this->type,
@@ -176,9 +176,10 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
     
     public function actionDelete($guid)
     {
-//        if (!Yii::$app->user->hasModulePermission(Permission::DELETE_STUDENT)) {
-//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-//        }
+        if (!Yii::$app->user->hasModulePermission(Permission::STUDENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $model = Student::findByGuid($guid, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);

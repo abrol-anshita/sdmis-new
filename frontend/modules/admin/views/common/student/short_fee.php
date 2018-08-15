@@ -1,8 +1,8 @@
 <?php
-
-use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+
+$this->title = 'Short Fee';
 ?>
 <div class="page-main-content">
     <div class="container">

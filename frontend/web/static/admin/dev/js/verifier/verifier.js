@@ -140,10 +140,14 @@ var VerifierController = (function ($) {
                 var elem = $(this); 
                 var studentGuid = $(elem).closest('.action--block').data('guid');
                 var mid = $(elem).closest('.action--block').data('mid');
+                var url = $(elem).closest('.action--block').data('url');
                 if (typeof studentGuid === 'undefined' || studentGuid === '') {
                     return;
                 }
                 if (typeof mid === 'undefined' || mid === '') {
+                    return;
+                }
+                if (typeof url === 'undefined' || url === '') {
                     return;
                 }
               
@@ -165,7 +169,7 @@ var VerifierController = (function ($) {
                         if (result == true) {
                             $.ajax({
                                 type: 'POST',
-                                url: baseHttpPath + '/modules/verifier/document',
+                                url: baseHttpPath + '/' + url + '/document',
                                 dataType: 'json',
                                 data: {studentGuid: studentGuid, mediaId: mid, approved: 1,  _csrf: yii.getCsrfToken()},
                                 success: function (data, textStatus, jqXHR) {
