@@ -167,6 +167,20 @@ class Student extends BaseStudent implements IdentityInterface
         return $timestamp + $expire >= time();
     }
     
+    public function afterSave($insert, $changedAttributes)
+    {
+        if (Yii::$app->id === 'app-frontend') {
+            if ($this->application_status == self::APPLICATION_STATUS_REJECTED) {
+                Yii::$app->email->sendRejectAdmissionEmail($this->id);
+            }
+            elseif ($this->application_status == self::APPLICATION_STATUS_DOC_REQUIRED) {
+                Yii::$app->email->sendDocumentRejectEmail($this->id);
+            }
+        }
+
+        return parent::afterSave($insert, $changedAttributes);
+    }
+
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -765,7 +779,7 @@ class Student extends BaseStudent implements IdentityInterface
         $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
                         'service' => \common\models\MessageTemplate::SERVICE_DOCUMENT_REQUIRED
         ]);
-        $comment = \common\models\Notification::getStudentComments($studentId);
+        $comment = \common\models\Notification::findByStudentId($studentId);
         
         if(empty($templateModel) || empty($comment)){
             return false;

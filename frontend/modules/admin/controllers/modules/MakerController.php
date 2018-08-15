@@ -3,12 +3,13 @@
 namespace frontend\modules\admin\controllers\modules;
 
 use Yii;
+use frontend\modules\admin\controllers\common\StudentController;
 /**
  * Description of MakerController
  *
  * @author Pawan Kumar
  */
-class MakerController extends VerifierController
+class MakerController extends StudentController
 {
     public function beforeAction($action)
     {

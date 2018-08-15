@@ -15,6 +15,10 @@ return [
     'upload.deletelocalfile.afterUploadToS3' => true,
     'upload.uploadToS3' => FALSE,
     
+    // Sending email from name and support email
+    'email.fromName' => 'NIOS TEAM',
+    'email.fromEmail' => 'admin@nios.ac.in',
+    
     'applicationEnv' => 'PROD',
     'cacheBustingTimestamp' => '1532147806472',
     

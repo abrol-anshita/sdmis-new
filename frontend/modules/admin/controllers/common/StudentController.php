@@ -131,11 +131,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
 
     public function actionViewDetails($guid)
     {
-        $model = \common\models\Student::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-        if ($model === NULL) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
-        
+        $model = $this->findByModel($guid);
         $this->__validateAccess($model);
         return $this->render('view_details', [
                     'model' => $model,
@@ -146,11 +142,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
     
     public function actionAddShortFee($guid)
     {
-        $model = \common\models\Student::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-        if ($model === NULL) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
-
+        $model = $this->findByModel($guid);
         $this->__validateAccess($model);
 
         $feeModel = new \frontend\modules\admin\models\ShortFee;
@@ -179,27 +171,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         ]);
     }
 
-    private function __validateAccess($model)
-    {
-        //Validation against regional verifier and maker
-        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
-            if ($model->regional_code !== $this->regionalCode) {
-                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-            }
-        }
 
-        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
-            if ($model->regional_code !== $this->regionalCode || $model->pay_status !== \common\models\Student::PAY_STATUS_PAID) {
-                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-            }
-        }
-
-        if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
-            if (!\yii\helpers\ArrayHelper::isIn($model->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE,]) || $model->pay_status !== \common\models\Student::PAY_STATUS_PAID) {
-                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-            }
-        }
-    }
     
     public function actionDelete($guid)
     {
@@ -288,6 +260,174 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             catch (\Exception $ex) {
                 $transaction->rollBack();
                 throw new \components\exceptions\AppException($ex->getMessage());
+            }
+        }
+    }
+    
+    public function actionDocument()
+    {
+        $postParams = Yii::$app->request->post();
+        if ((!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) || (!isset($postParams['mediaId']) || empty($postParams['mediaId']))) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+
+        if (isset($postParams['approved']) && !$postParams['approved'] && empty($postParams['reason'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+
+        $model = $this->findByModel($postParams['studentGuid']);
+        $mediaModel = \common\models\Media::findById($postParams['mediaId']);
+        if ($mediaModel === NULL) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $queryParams = [
+            'mediaId' => $mediaModel['id'],
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ];
+
+        $documentModel = \common\models\StudentDocument::findByStudentId($model->id, $queryParams);
+        if ($documentModel === NULL) {
+            throw new \components\exceptions\AppException("Oops! You are trying to access student document doesn't exist or deleted.");
+        }
+
+        $documentModel->is_approved = (isset($postParams['approved']) && $postParams['approved']) ? \common\models\StudentDocument::IS_APPROVED_YES : \common\models\StudentDocument::IS_REJECTED_YES;
+        $documentModel->modified_by = Yii::$app->user->id;
+        $documentModel->modified_date = time();
+        if ($documentModel->save(TRUE, ['is_approved', 'modified_by', 'modified_date'])) {
+            if (isset($postParams['approved']) && !$postParams['approved']) {
+                $data = [
+                    'student_id' => $model->id,
+                    'student_document_id' => $documentModel['id'],
+                    'message' => $postParams['reason'],
+                    'user_created_by' => Yii::$app->user->id
+                ];
+
+                (new \common\models\Notification)->saveNotification($data);
+            }
+        }
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+
+    public function actionRejectAdmission()
+    {
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+
+        if (!isset($postParams['type']) || empty($postParams['type'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+
+        $model = $this->findByModel($postParams['studentGuid']);
+        if ($model->application_status == $postParams['type']) {
+            throw new \components\exceptions\AppException('Oops! This admission has been already rejected.');
+        }
+
+        try {
+            $model->application_status = $postParams['type'];
+            $model->save(TRUE, ['application_status']); 
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+    
+    public function actionVerifyAdmission()
+    {
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+
+        $model = $this->findByModel($postParams['studentGuid']);
+        
+        // all document is pending then directly approve admission
+        // \common\models\StudentDocument::findByStudentId($model->id, ['countOnly' => TRUE]);
+        
+        
+        //check student all document is approved or not
+        if(\common\models\StudentDocument::checkPendingOrRejectedDoc($model->id, ['existOnly' => TRUE])) {
+          throw new \components\exceptions\AppException('Sorry, All Document is not verified.');  
+        }
+        
+        if (Yii::$app->user->identity->role_id === \common\models\Role::ROLE_VERIFIER) {
+            if ($model->application_status == \common\models\Student::APPLICATION_STATUS_VERIFIED) {
+                throw new \components\exceptions\AppException('Oops! Admission is already verified.');
+            }
+            $model->application_status = \common\models\Student::APPLICATION_STATUS_VERIFIED;
+        }
+        
+        if (Yii::$app->user->identity->role_id === \common\models\Role::ROLE_MAKER) {
+            if ($model->application_status == \common\models\Student::APPLICATION_STATUS_APPROVED) {
+                throw new \components\exceptions\AppException('Oops! Admission is already approved.');
+            }
+            $model->application_status = \common\models\Student::APPLICATION_STATUS_APPROVED;
+        }
+
+        $transaction = \Yii::$app->db->beginTransaction();
+
+        try {
+            if ($model->save(TRUE, ['application_status']) && $model->application_status == \common\models\Student::APPLICATION_STATUS_APPROVED) {
+                if (empty($model->enrollment_no) && $model->stream_code === \common\models\Stream::STREAM_1CODE) {
+                    (new \common\models\Student)->assignFirstStreamEnrollment($model->id);
+                }
+                else if (empty($model->enrollment_no) && $model->stream_code === \common\models\Stream::STREAM_2CODE) {
+                    (new \common\models\Student)->assignSecondStreamEnrollment($model->id);
+                }
+                else {
+                    (new \common\models\Student)->generateOtherStreamEnrollment($model->id);
+                }
+            }
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+    
+    public function findByModel($guid)
+    {
+        $stdParams['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            $stdParams['inStreamCode'] = [
+                \common\models\Stream::STREAM_1CODE,
+                \common\models\Stream::STREAM_2CODE
+            ];
+        }
+        
+        if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
+            $stdParams['inStreamCode'] = [
+                \common\models\Stream::STREAM_3CODE,
+                \common\models\Stream::STREAM_4CODE
+            ];
+        }
+        
+        $model = \common\models\Student::findByGuid($guid, $stdParams);
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return $model;
+    }
+
+    private function __validateAccess($model)
+    {
+        //Validation against regional verifier and maker
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            if ((int)$model->regional_code !== (int)$this->regionalCode || $model->pay_status !== \common\models\Student::PAY_STATUS_PAID) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+        }
+
+        if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
+            if (!\yii\helpers\ArrayHelper::isIn($model->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE,]) || $model->pay_status !== \common\models\Student::PAY_STATUS_PAID) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         }
     }

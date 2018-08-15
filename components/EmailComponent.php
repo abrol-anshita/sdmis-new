@@ -11,35 +11,95 @@ use Yii;
  */
 class EmailComponent extends \yii\base\Component
 {
-
-    const USE_STANDARD_MAILER = 'standard';
-    const USE_SENDGRID_MAILER = 'sendgrid';
-
-    public function welcomeEmail($params = NULL)
+    public function sendRejectAdmissionEmail($studentId)
     {
+        $studentModel = $this->findStudentModel($studentId);
+        if ($studentModel === FALSE) {
+            return FALSE;
+        }
+
+        $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
+                    'service' => \common\models\MessageTemplate::SERVICE_REGISTRATION_REJECT
+        ]);
+
+        if ($templateModel === NULL) {
+            return FALSE;
+        }
+
+        $templateParams = [
+            'name' => $studentModel->name,
+            'comment' => 'Registration has been cancelled due to criteria mismatch.',
+            'staticPath' => Yii::$app->params['staticHttpPath'],
+            'content' => $templateModel['template']
+        ];
+        $emailParams = [
+            'toName' => $studentModel->name,
+            'toEmail' => $studentModel->email,
+            'template' => Yii::$app->template->GenerateTemplate($templateParams),
+            'subject' => 'Your Registration has been rejected!!'
+        ];
+
+        return $this->__sendEmail($emailParams);
+    }
+    
+    public static function sendDocumentRejectEmail($studentId)
+    {
+        $studentModel = $this->findStudentModel($studentId);
+        if ($studentModel === FALSE) {
+            return FALSE;
+        }
+  
+        $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
+                        'service' => \common\models\MessageTemplate::SERVICE_DOCUMENT_REQUIRED
+        ]);
         
+        if(empty($templateModel)){
+            return false;
+        }
+        
+        $templateParams = [
+            'name' => $studentModel->name,
+            'comment' => 'Document Rejected.',
+            'staticPath' => Yii::$app->params['staticHttpPath'],
+            'content' => $templateModel['template']
+        ];
+        
+        $emailParams = [
+            'toName' => $studentModel->name,
+            'toEmail' => $studentModel->email,
+            'template' => Yii::$app->template->GenerateTemplate($templateParams),
+            'subject' => 'Your Registration has been rejected!'
+        ];
+        
+        return $this->__sendEmail($emailParams);
+    }
+    
+    private function findStudentModel($studentId)
+    {
+        if (empty($studentId)) {
+            return FALSE;
+        }
+
+        $studentModel = \common\models\Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if ($studentModel == NULL) {
+            return FALSE;
+        }
+        
+        return $studentModel;
     }
 
-    public function forgotPasswordEmail($params = NULL)
+    private function __sendEmail($emailParams)
     {
-        
-    }
-
-    public function sendContactUsEmail($params = NULL)
-    {
-        
-    }
-
-    protected function sendStandardEmail($emailParams)
-    {
-        \Yii::$app->mailer->compose()
-                ->setFrom([$emailParams['fromEmail'] => $emailParams['fromName']])
-                ->setTo([$emailParams['toEmail'] => $emailParams['toName']])
-                ->setSubject($emailParams['subject'])
-                ->setHtmlBody($emailParams['template'])
-                ->send();
+        try {
+            $emailParams['fromName'] = Yii::$app->params['email.fromName'];
+            $emailParams['fromEmail'] = Yii::$app->params['email.fromEmail'];
+            Yii::$app->sendgrid->sendEmail($emailParams);
+        }
+        catch (\Exception $ex) {
+            \Yii::error('Sending Email Error : ' . $ex->getMessage());
+            return FALSE;
+        }
 
         return TRUE;
     }
-
 }

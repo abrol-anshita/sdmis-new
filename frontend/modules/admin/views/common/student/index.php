@@ -38,8 +38,8 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                if(common\models\StudentDocument::isRejectedDocument($model->id)) {
                                   return ['class' => 'danger']; 
                                }
-                               else if(common\models\StudentDocument::isPendingDocument($model->id)) {
-                                  return ['class' => 'info']; 
+                               else if(common\models\StudentDocument::isReUploadedDocument($model->id)) {
+                                  return ['class' => 'orange']; 
                                }
                             },
                             'columns' => [
@@ -139,17 +139,26 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                     },
                                 ],
                                 [
-                                    'attribute' => 'is_active',
+                                    'attribute' => 'application_status',
                                     'label' => 'Status',
                                     'format' => 'raw',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        if ($model->is_active) {
-                                            return '<div class="check-status"><i class="fa fa-check green__color"></i></div>';
+                                        switch($model->application_status) {
+                                            case common\models\Student::APPLICATION_STATUS_PENDING:
+                                                return '<div class="check-status red__color">Pending</div>';
+                                            case common\models\Student::APPLICATION_STATUS_APPROVED:
+                                                return '<div class="check-status green__color"><i class="fa fa-close "></i>Approved</div>';
+                                            case common\models\Student::APPLICATION_STATUS_REJECTED:
+                                                return '<div class="check-status red__color"><i class="fa fa-close red__color"></i>Rejected</div>';
+                                            case common\models\Student::APPLICATION_STATUS_VERIFIED:
+                                                return '<div class="check-status orange__color"><i class="fa fa-close red__color"></i>Verified</div>';
+                                            case common\models\Student::APPLICATION_STATUS_DOC_REQUIRED:
+                                                return '<div class="check-status red__color"><i class="fa fa-close red__color"></i>Doc Required</div>';
                                         }
-                                        return '<div class="check-status"><i class="fa fa-close red__color"></i></div>';
-                                    },
+                                        return '-';
+                                     },
                                 ],
                                 [
                                     'header' => 'Action',

@@ -24,6 +24,24 @@ $form = yii\bootstrap\ActiveForm::begin([
             ])->label(FALSE);
             ?>
         </li>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole()): ?> 
+            <li>
+                <?=
+                $form->field($model, 'exam_from_date')->textInput([
+                    'class' => 'c9n-ippt from__date',
+                    'placeholder' => 'Exam From Date'
+                ])->label(FALSE);
+                ?>
+            </li>
+            <li>
+                <?=
+                $form->field($model, 'exam_to_date')->textInput([
+                    'class' => 'c9n-ippt to__date',
+                    'placeholder' => 'Exam To Date'
+                ])->label(FALSE);
+                ?>
+            </li>    
+        <?php endif; ?>
         <li>
             <?=
             $form->field($model, 'reference_no')->textInput([

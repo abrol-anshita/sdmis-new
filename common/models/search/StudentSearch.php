@@ -39,6 +39,8 @@ class StudentSearch extends \common\models\Student
     public $is_books_sent;
     public $pay_status;
     public $application_status;
+    public $exam_from_date;
+    public $exam_to_date;
 
     /**
      * @inheritdoc
@@ -46,7 +48,7 @@ class StudentSearch extends \common\models\Student
     public function rules()
     {
         return [
-            [['name', 'email', 'reference_no', 'enrollment_no', 'mobile', 'from_date', 'to_date', 'role', 'publisher_download_date'], 'string'],
+            [['name', 'email', 'reference_no', 'enrollment_no', 'mobile', 'from_date', 'to_date', 'role', 'publisher_download_date', 'exam_from_date', 'exam_to_date'], 'string'],
             [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status'], 'integer']
         ];
     }
@@ -95,7 +97,7 @@ class StudentSearch extends \common\models\Student
         
         if (isset($this->regional_code) && !empty($this->regional_code)) {
             $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
-            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1ID, \common\models\Stream::STREAM_2ID]]);
+            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
         
             $paystatus = ($this->type == Student::PAY_STATUS_PAID) ? 1 : 0;
             $query->andFilterWhere(['student.pay_status' => $paystatus]);
