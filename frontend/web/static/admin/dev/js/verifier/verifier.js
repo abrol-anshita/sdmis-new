@@ -20,11 +20,11 @@ var VerifierController = (function ($) {
                     buttons: {
                         confirm: {
                             label: 'Yes',
-                            className: 'button blue'
+                            className: 'button blue small'
                         },
                         cancel: {
                             label: 'Cancel',
-                            className: 'button grey'
+                            className: 'button grey small'
                         }
                     },
                     callback: function (result) {
@@ -54,6 +54,86 @@ var VerifierController = (function ($) {
                 });
             });
         },
+        confirmAdmission: function () {
+            $('.confirmAdmission').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var guid = elem.data('guid');
+                var term = elem.html();
+                var url = elem.closest('.action-btn').data('url')
+                if (typeof url === 'undefined' || url === '') {
+                    url = 'student';
+                }
+                if (typeof guid === 'undefined' || guid === '') {
+                    return;
+                }
+                // Show Enrollment Number and Study Center Information
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/' + url + '/allocate-center',
+                    dataType: 'json',
+                    data: {studentGuid: guid, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                          
+                            var message = "Do you really want to confirm this admission ?";
+                            if(typeof data.studyCenter !== "undefined" || data.studyCenter !== "") {
+                               message += "<br/><strong>Study Center : </strong>"+data.studyCenter; 
+                            }
+                            message += "<br/><strong>Enrollment : </strong>"+data.enrollment; 
+                            bootbox.confirm({
+                                title: "Confirm",
+                                message: message,
+                                className: "modal__wrapper",
+                                buttons: {
+                                    confirm: {
+                                        label: 'Yes',
+                                        className: 'button blue small'
+                                    },
+                                    cancel: {
+                                        label: 'Cancel',
+                                        className: 'button grey small'
+                                    }
+                                },
+                                callback: function (result) {
+                                    if (result == true) {
+                                        $.ajax({
+                                            type: 'POST',
+                                            url: baseHttpPath + '/' + url + '/verify-admission',
+                                            dataType: 'json',
+                                            data: {studentGuid: guid, _csrf: yii.getCsrfToken()},
+                                            success: function (data, textStatus, jqXHR) {
+                                                if (data.success == "1") {
+                                                    window.location = window.location;
+                                                }
+                                            },
+                                            error: function (jqXHR, textStatus, errorThrown) {
+                                                $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                            },
+                                            beforeSend: function (jqXHR, settings) {
+                                                $().showScreenLoader();
+                                            },
+                                            complete: function (jqXHR, textStatus) {
+                                                $().hideScreenLoader();
+                                            }
+                                        });
+                                    }
+                                }
+                            });
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                        $().showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $().hideScreenLoader();
+                    }
+                });
+            });
+        },
         approveDocument: function () {
             $('.approveDoc').on('click', function (e) {
                 e.preventDefault();
@@ -74,11 +154,11 @@ var VerifierController = (function ($) {
                     buttons: {
                         confirm: {
                             label: 'Yes',
-                            className: 'button blue'
+                            className: 'button blue small'
                         },
                         cancel: {
                             label: 'Cancel',
-                            className: 'button grey'
+                            className: 'button grey small'
                         }
                     },
                     callback: function (result) {
@@ -241,6 +321,7 @@ VerifierController.Summary = (function ($) {
         VerifierController.approveDocument();
         VerifierController.disApproveDocument();
         VerifierController.verifyAdmission();
+        VerifierController.confirmAdmission();
         VerifierController.rejectAdmission();
     };
     return {

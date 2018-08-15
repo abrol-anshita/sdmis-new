@@ -112,6 +112,7 @@ class ModelCache extends BaseCache
             $this->enableCaching = false;
         }
 
+        //echo $modelAQ->createCommand()->rawSql; die;
         return $this->getOrSet($modelAQ, $returnAllOrOne);
     }
 

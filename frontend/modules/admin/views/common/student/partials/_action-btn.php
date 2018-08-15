@@ -1,0 +1,74 @@
+<?php
+use common\models\Student;
+$isVerifier = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole();
+$isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole()|| Yii::$app->user->hasOnDemandMakerRole();
+?>
+<?php if (Yii::$app->user->hasVerifierRole()): ?>
+    <div class="action-btn" data-url="modules/verifier">
+        <?php if ($model->application_status == Student::APPLICATION_STATUS_VERIFIED): ?>
+            <a href="javascript:void(0);" class="button blue small pull-right">Admission Verified</a>
+        <?php elseif ($model->application_status == Student::APPLICATION_STATUS_APPROVED): ?>
+            <a href="javascript:void(0);" class="button blue small pull-right">Admission Confirmed</a>
+        <?php elseif (\yii\helpers\ArrayHelper::isIn($model->application_status, [Student::APPLICATION_STATUS_REJECTED, Student::APPLICATION_STATUS_DOC_REQUIRED])): ?>
+            <a href="javascript:void(0);" class="button blue small pull-right verifyAdmission" data-guid='<?= $model->guid ?>'> Verify Admission</a>
+            <a href="javascript:void(0);" class="button red small pull-right has-margin-right-10">Admission Rejected</a>
+        <?php else: ?>
+            <a href="javascript:void(0);" class="button blue small pull-right verifyAdmission" data-guid='<?= $model->guid ?>'> Verify Admission</a>
+            <a href="javascript:void(0);" class="button red small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</a>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>
+<?php if (Yii::$app->user->hasMakerRole()): ?>
+    <div class="action-btn" data-url="modules/maker">
+        <?php if ($model->application_status == Student::APPLICATION_STATUS_APPROVED): ?>
+            <a href="javascript:void(0);" class="button blue small pull-right">Admission Confirmed</a>
+        <?php elseif (\yii\helpers\ArrayHelper::isIn($model->application_status, [Student::APPLICATION_STATUS_REJECTED, Student::APPLICATION_STATUS_DOC_REQUIRED])): ?>
+            <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission" data-guid='<?= $model->guid ?>'> Confirm Admission</a>
+            <a href="javascript:void(0);" class="button red small pull-right has-margin-right-10">Admission Rejected</a>
+        <?php else: ?>
+            <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission" data-guid='<?= $model->guid ?>'> Confirm Admission</a>
+            <a href="javascript:void(0);" class="button red small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</a>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>
+<?php if(Yii::$app->user->hasOnDemandMakerRole()):?> 
+    <div class="action-btn" data-url="ondemand/maker">
+        <?php if ($model->application_status == Student::APPLICATION_STATUS_APPROVED): ?>
+            <a href="javascript:void(0);" class="button blue small pull-right">Admission Confirmed</a>
+        <?php elseif (\yii\helpers\ArrayHelper::isIn($model->application_status, [Student::APPLICATION_STATUS_REJECTED, Student::APPLICATION_STATUS_DOC_REQUIRED])): ?>
+            <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission" data-guid='<?= $model->guid ?>'> Confirm Admission</a>
+            <a href="javascript:void(0);" class="button red small pull-right has-margin-right-10">Admission Rejected</a>
+        <?php else: ?>
+            <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission" data-guid='<?= $model->guid ?>'> Confirm Admission</a>
+            <a href="javascript:void(0);" class="button red small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</a>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>
+<?php if(Yii::$app->user->hasOnDemandCheckerRole()):?> 
+    <div class="action-btn" data-url="ondemand/verifier">
+        <?php if ($model->application_status == Student::APPLICATION_STATUS_VERIFIED): ?>
+            <a href="javascript:void(0);" class="button blue small pull-right">Admission Verified</a>
+        <?php elseif ($model->application_status == Student::APPLICATION_STATUS_APPROVED): ?>
+            <a href="javascript:void(0);" class="button blue small pull-right">Admission Confirmed</a>
+        <?php elseif (\yii\helpers\ArrayHelper::isIn($model->application_status, [Student::APPLICATION_STATUS_REJECTED, Student::APPLICATION_STATUS_DOC_REQUIRED])): ?>
+            <a href="javascript:void(0);" class="button blue small pull-right verifyAdmission" data-guid='<?= $model->guid ?>'> Verify Admission</a>
+            <a href="javascript:void(0);" class="button red small pull-right has-margin-right-10">Admission Rejected</a>
+        <?php else: ?>
+            <a href="javascript:void(0);" class="button blue small pull-right verifyAdmission" data-guid='<?= $model->guid ?>'> Verify Admission</a>
+            <a href="javascript:void(0);" class="button red small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</a>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>
+<?php if (Yii::$app->user->hasAdminRole()): ?>
+    <div class="action-btn" data-url="student">
+        <?php if ($model->application_status == Student::APPLICATION_STATUS_APPROVED): ?>
+            <a href="javascript:void(0);" class="button blue small pull-right">Admission Confirmed</a>
+        <?php elseif (\yii\helpers\ArrayHelper::isIn($model->application_status, [Student::APPLICATION_STATUS_REJECTED, Student::APPLICATION_STATUS_DOC_REQUIRED])): ?>
+            <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission" data-guid='<?= $model->guid ?>'> Confirm Admission</a>
+            <a href="javascript:void(0);" class="button red small pull-right has-margin-right-10">Admission Rejected</a>
+        <?php else: ?>
+            <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission" data-guid='<?= $model->guid ?>'> Confirm Admission</a>
+            <a href="javascript:void(0);" class="button red small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</a>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>

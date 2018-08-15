@@ -170,10 +170,10 @@ class Student extends BaseStudent implements IdentityInterface
     public function afterSave($insert, $changedAttributes)
     {
         if (Yii::$app->id === 'app-frontend') {
-            if ($this->application_status == self::APPLICATION_STATUS_REJECTED) {
+            if (isset($changedAttributes['application_status']) && $this->application_status == self::APPLICATION_STATUS_REJECTED) {
                 Yii::$app->email->sendRejectAdmissionEmail($this->id);
             }
-            elseif ($this->application_status == self::APPLICATION_STATUS_DOC_REQUIRED) {
+            elseif (isset($changedAttributes['application_status']) && $this->application_status == self::APPLICATION_STATUS_DOC_REQUIRED) {
                 Yii::$app->email->sendDocumentRejectEmail($this->id);
             }
         }
@@ -290,21 +290,21 @@ class Student extends BaseStudent implements IdentityInterface
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['mobileNo' => $mobileNo], $params));
     }
     
-    public function assignFirstStreamEnrollment($studentId)
+    public function assignFirstStreamEnrollment($studentId, $perview = FALSE)
     {
         $studentModel = Student::findById($studentId, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
         if ($studentModel == NULL) {
             return FALSE;
         }
         
-        $allocated = FALSE;
-        
         $params = [
             'selectCols' => [
                'student_study_center.*', 'study_center.code' 
             ],
             'joinStudyCenter' => TRUE,
-            'orderBy' => 'perference ASC',
+            'orderBy' => [
+                'student_study_center.perference' => SORT_ASC
+            ],
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
        $studentStudyCenterModel = StudentStudyCenter::findByStudentId($studentModel->id, $params);
@@ -324,10 +324,7 @@ class Student extends BaseStudent implements IdentityInterface
                     if ($isSheetAvailable <= 0) {
                         continue;
                     }
-                    if ($this->generateFirstStreamEnrollment($studentModel, $studentStudyCenter, TRUE)) {
-                        $allocated = TRUE;
-                        break;
-                    }
+                    return $this->generateFirstStreamEnrollment($studentModel, $studentStudyCenter, TRUE, $perview);
                 }
                 else {
                     $isSheetAvailable = $studyCenterSeats['seats_available'] - $studyCenterSeats['seats_consumed'] - $studyCenterSeats['preference1'];
@@ -335,20 +332,15 @@ class Student extends BaseStudent implements IdentityInterface
                         continue;
                     }
                     
-                    if ($this->generateFirstStreamEnrollment($studentModel, $studentStudyCenter, FALSE)) {
-                        $allocated = TRUE;
-                        break;
-                    }
+                    return $this->generateFirstStreamEnrollment($studentModel, $studentStudyCenter, FALSE, $perview);
                 }
             }
         }
         
-        return $allocated;
+        return FALSE;
     }
     
-    
-    
-    public function generateFirstStreamEnrollment($studentModel, $studyCenterModel, $isFirstPreference)
+    public function generateFirstStreamEnrollment($studentModel, $studyCenterModel, $isFirstPreference, $preview = FALSE)
     {
         // 1 Stream 
         // study center seat
@@ -367,6 +359,15 @@ class Student extends BaseStudent implements IdentityInterface
             $courseCode = $studentModel->course_code;
 
             $buildStr = $studentCenterCode . '' . $academicYearCode . '' . $courseCode;
+            
+            if ($preview) {
+                $queryData = "SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0) + 1, 3, 0)) AS newEnrollment FROM student WHERE course_code = {$courseCode} AND study_center_id = {$studyCenterModel['study_center_id']}";
+                $student = Yii::$app->db->createCommand($queryData)->queryOne();
+                return [
+                    'studyCenterId' => $studyCenterModel['study_center_id'],
+                    'enrollment' => $student['newEnrollment']
+                ];
+            }
 
             $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0) + 1, 3, 0)) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' AND study_center_id = '{$studyCenterModel['study_center_id']}' ) as mu
                   SET s.enrollment_no = mu.newEnrollment, s.study_center_id = {$studyCenterModel['study_center_id']} WHERE s.id = $studentModel->id";
@@ -377,25 +378,25 @@ class Student extends BaseStudent implements IdentityInterface
                 StudyCenterSeat::updateAll([
                     'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
                     'preference1' => new \yii\db\Expression('preference1-1')
-                        ], 'study_center_id := studyCenterId', [':studyCenterId' => $studyCenterModel['study_center_id']]);
+                        ], 'study_center_id = :studyCenterId', [':studyCenterId' => $studyCenterModel['study_center_id']]);
             }
             else {
                 StudyCenterSeat::updateAll([
                     'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
-                        ], 'study_center_id := studyCenterId', [':studyCenterId' => $studyCenterModel['study_center_id']]);
+                        ], 'study_center_id = :studyCenterId', [':studyCenterId' => $studyCenterModel['study_center_id']]);
             }
             $transaction->commit();
         }
         catch (\Exception $ex) {
             $transaction->rollBack();
-            return FALSE;
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
         return TRUE;
     }
     
-    public function assignSecondStreamEnrollment($studentId)
+    public function assignSecondStreamEnrollment($studentId, $preview = FALSE)
     {
-        $studentModel = Student::findById($studentId, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+        $studentModel = Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
         if ($studentModel == NULL) {
             return FALSE;
         }
@@ -405,10 +406,11 @@ class Student extends BaseStudent implements IdentityInterface
                 'student_study_center.*', 'study_center.code'
             ],
             'joinStudyCenter' => TRUE,
-            'orderBy' => 'perference ASC',
-            'resultCount' => caching\ModelCache::RETURN_ALL
+            'orderBy' => [
+                'student_study_center.perference' => SORT_ASC
+            ],
+            'resultCount' => ModelCache::RETURN_ALL
         ];
-        $allocated = FALSE;
         $studentStudyCenterModel = StudentStudyCenter::findByStudentId($studentModel->id, $params);
         if (!empty($studentStudyCenterModel)) {
             foreach ($studentStudyCenterModel as $studentStudyCenter) {
@@ -426,16 +428,13 @@ class Student extends BaseStudent implements IdentityInterface
                     continue;
                 }
 
-                if ($this->generateSecondStreamEnrollment($studentModel, $studentStudyCenter)) {
-                    $allocated = TRUE;
-                    break;
-                }
+                return $this->generateSecondStreamEnrollment($studentModel, $studentStudyCenter, $preview);
             }
         }
-        return $allocated;
+        return FALSE;
     }
 
-    public function generateSecondStreamEnrollment($studentModel, $studentStudyCenter)
+    public function generateSecondStreamEnrollment($studentModel, $studentStudyCenter, $preview = FALSE)
     {
         $transaction = \Yii::$app->db->beginTransaction();
         try {
@@ -445,6 +444,16 @@ class Student extends BaseStudent implements IdentityInterface
             $courseCode = $studentModel->course_code;
 
             $buildStr = $streamCode . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
+            
+            if ($preview) {
+                $queryData = "SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0)) + 1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = {$courseCode} and regional_code = {$regionalCode} AND stream_code = {$streamCode} and existing_learner = 0";
+                $student = Yii::$app->db->createCommand($queryData)->queryOne();
+                return [
+                    'studyCenterId' => $studentStudyCenter['study_center_id'],
+                    'enrollment' => $student['newEnrollment']
+                ];
+            }
+            
             $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0)) + 1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' and regional_code = '{$regionalCode}' AND stream_code = '{$streamCode}' and existing_learner = 0) AS mu
                     SET s.enrollment_no = mu.newEnrollment, s.study_center_id = {$studentStudyCenter['study_center_id']}  WHERE s.id = $studentModel->id";
 
@@ -452,7 +461,7 @@ class Student extends BaseStudent implements IdentityInterface
             
             StudyCenterSeat::updateAll([
                 'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
-            ], 'study_center_id := studyCenterId', [':studyCenterId' => $studentStudyCenter['study_center_id']]);
+            ], 'study_center_id = :studyCenterId', [':studyCenterId' => $studentStudyCenter['study_center_id']]);
 
             $transaction->commit();
         }
@@ -463,7 +472,7 @@ class Student extends BaseStudent implements IdentityInterface
         return TRUE;
     }
     
-    public function generateOtherStreamEnrollment($studentId)
+    public function generateOtherStreamEnrollment($studentId, $preview = FALSE)
     {
         $studentModel = Student::findById($studentId, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
         if ($studentModel == NULL) {
@@ -478,6 +487,13 @@ class Student extends BaseStudent implements IdentityInterface
             $courseCode = $studentModel->course_code;
 
             $buildStr = $streamCode . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
+            
+            if ($preview) {
+                $queryData = "SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0)) + 1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = {$courseCode} and regional_code = {$regionalCode} AND stream_code = {$streamCode} and existing_learner = 0";
+                $student = Yii::$app->db->createCommand($queryData)->queryOne();
+                return ['enrollment' => $student['newEnrollment']];
+            }
+            
             $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0)) + 1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' and regional_code = '{$regionalCode}' AND stream_code = '{$streamCode}' and existing_learner = 0) AS mu
                     SET s.enrollment_no = mu.newEnrollment WHERE s.id = $studentModel->id";
 
@@ -489,6 +505,7 @@ class Student extends BaseStudent implements IdentityInterface
             $transaction->rollBack();
             return FALSE;
         }
+        
         return TRUE;
     }
 

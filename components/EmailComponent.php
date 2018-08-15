@@ -3,6 +3,7 @@
 namespace components;
 
 use Yii;
+use common\models\caching\ModelCache;
 
 /**
  * Description of EmailComponent
@@ -42,7 +43,7 @@ class EmailComponent extends \yii\base\Component
         return $this->__sendEmail($emailParams);
     }
     
-    public static function sendDocumentRejectEmail($studentId)
+    public  function sendDocumentRejectEmail($studentId)
     {
         $studentModel = $this->findStudentModel($studentId);
         if ($studentModel === FALSE) {

@@ -6,6 +6,7 @@ use Yii;
 use common\models\caching\ModelCache;
 use yii\helpers\Json;
 use common\models\Student;
+use common\models\Stream;
 /**
  * Description of StudentController
  *
@@ -343,27 +344,27 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
 
+        $roleId = Yii::$app->user->identity->role_id;
         $model = $this->findByModel($postParams['studentGuid']);
-        
+
         // all document is pending then directly approve admission
-        // \common\models\StudentDocument::findByStudentId($model->id, ['countOnly' => TRUE]);
-        
-        
-        //check student all document is approved or not
-        if(\common\models\StudentDocument::checkPendingOrRejectedDoc($model->id, ['existOnly' => TRUE])) {
-          throw new \components\exceptions\AppException('Sorry, All Document is not verified.');  
+        if (!\common\models\StudentDocument::isAllDocumentPending($model->id)) {
+            //check student all document is approved or not
+            if (\common\models\StudentDocument::checkPendingOrRejectedDoc($model->id, ['existOnly' => TRUE])) {
+                throw new \components\exceptions\AppException('Oops! Please approve student documents before verify admission.');
+            }
         }
-        
-        if (Yii::$app->user->identity->role_id === \common\models\Role::ROLE_VERIFIER) {
+
+        if ($roleId === \common\models\Role::ROLE_VERIFIER) {
             if ($model->application_status == \common\models\Student::APPLICATION_STATUS_VERIFIED) {
-                throw new \components\exceptions\AppException('Oops! Admission is already verified.');
+                throw new \components\exceptions\AppException('Oops! Student admission has been already verified.');
             }
             $model->application_status = \common\models\Student::APPLICATION_STATUS_VERIFIED;
         }
-        
-        if (Yii::$app->user->identity->role_id === \common\models\Role::ROLE_MAKER) {
+
+        if ($roleId === \common\models\Role::ROLE_MAKER) {
             if ($model->application_status == \common\models\Student::APPLICATION_STATUS_APPROVED) {
-                throw new \components\exceptions\AppException('Oops! Admission is already approved.');
+                throw new \components\exceptions\AppException('Oops! Student admission has been already approved.');
             }
             $model->application_status = \common\models\Student::APPLICATION_STATUS_APPROVED;
         }
@@ -371,15 +372,25 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         $transaction = \Yii::$app->db->beginTransaction();
 
         try {
-            if ($model->save(TRUE, ['application_status']) && $model->application_status == \common\models\Student::APPLICATION_STATUS_APPROVED) {
-                if (empty($model->enrollment_no) && $model->stream_code === \common\models\Stream::STREAM_1CODE) {
-                    (new \common\models\Student)->assignFirstStreamEnrollment($model->id);
-                }
-                else if (empty($model->enrollment_no) && $model->stream_code === \common\models\Stream::STREAM_2CODE) {
-                    (new \common\models\Student)->assignSecondStreamEnrollment($model->id);
-                }
-                else {
-                    (new \common\models\Student)->generateOtherStreamEnrollment($model->id);
+            if ($model->save(TRUE, ['application_status'])) {
+                //Generate Student Roll Number
+                if (empty($model->enrollment_no) && $model->application_status == Student::APPLICATION_STATUS_APPROVED) {
+
+                    if ($model->stream_code === Stream::STREAM_1CODE) {
+                        if (!(new Student)->assignFirstStreamEnrollment($model->id)) {
+                            throw new \components\exceptions\AppException("Sorry, While creating enrollment number raised error");
+                        }
+                    }
+                    elseif ($model->stream_code === Stream::STREAM_2CODE) {
+                        if (!(new Student)->assignSecondStreamEnrollment($model->id)) {
+                            throw new \components\exceptions\AppException("Sorry, While creating enrollment number raised error");
+                        }
+                    }
+                    else {
+                        if (!(new Student)->generateOtherStreamEnrollment($model->id)) {
+                            throw new \components\exceptions\AppException("Sorry, While creating enrollment number raised error");
+                        }
+                    }
                 }
             }
             $transaction->commit();
@@ -392,6 +403,58 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
     
+    public function actionAllocateCenter()
+    {
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+
+        $roleId = Yii::$app->user->identity->role_id;
+        $model = $this->findByModel($postParams['studentGuid']);
+
+        // all document is pending then directly approve admission
+        if (!\common\models\StudentDocument::isAllDocumentPending($model->id)) {
+            //check student all document is approved or not
+            if (\common\models\StudentDocument::checkPendingOrRejectedDoc($model->id, ['existOnly' => TRUE])) {
+                throw new \components\exceptions\AppException('Oops! Please approve student documents before verify admission.');
+            }
+        }
+
+        if ($roleId === \common\models\Role::ROLE_MAKER) {
+            if ($model->application_status == \common\models\Student::APPLICATION_STATUS_APPROVED) {
+                throw new \components\exceptions\AppException('Oops! Student admission has been already approved.');
+            }
+        }
+
+        $responseData = [];
+        if (empty($model->enrollment_no)) {
+            $studentObj = new Student;
+            if ($model->stream_code === Stream::STREAM_1CODE) {
+                $responseData = $studentObj->assignFirstStreamEnrollment($model->id, TRUE);
+            }
+            elseif ($model->stream_code === Stream::STREAM_2CODE) {
+                $responseData = $studentObj->assignSecondStreamEnrollment($model->id, TRUE);
+            }
+            else {
+                $responseData = $studentObj->generateOtherStreamEnrollment($model->id, TRUE);
+            }
+        }
+        $responseArr['success'] = 0;
+        if (!empty($responseData)) {
+            $responseArr['success'] = 1;
+            if (!empty($responseData['studyCenterId'])) {
+                $studyCenter = \common\models\StudyCenter::findById($responseData['studyCenterId']);
+                if ($studyCenter !== NULL) {
+                    $responseArr['studyCenter'] = $studyCenter['name'];
+                }
+            }
+            $responseArr['enrollment'] = $responseData['enrollment'];
+        }
+
+        return \components\Helper::outputJsonResponse($responseArr);
+    }
+
     public function findByModel($guid)
     {
         $stdParams['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;

@@ -6,8 +6,6 @@ $docParams = [
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
 ];
 $studentDocuments = \common\models\StudentDocument::findByStudentId($model->id, $docParams);
-$isVerifier = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole();
-$isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole()|| Yii::$app->user->hasOnDemandMakerRole();
 ?>
 <section class="widget__wrapper">
     <div class="is__review-container">
@@ -46,18 +44,7 @@ $isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole()|| 
                 </ul>
             <?php endif; ?>
            
-           <?php if ($isVerifier || $isMaker): ?>
-                <?php if ($model->application_status == Student::APPLICATION_STATUS_VERIFIED && !$isMaker): ?>
-                    <a href="javascript:void(0);" class="button blue small pull-right">Admission Verified</a>
-                <?php elseif ($model->application_status == Student::APPLICATION_STATUS_APPROVED): ?>
-                    <a href="javascript:void(0);" class="button blue small pull-right">Admission Confirmed</a>
-                <?php elseif (\yii\helpers\ArrayHelper::isIn($model->application_status, [Student::APPLICATION_STATUS_REJECTED, Student::APPLICATION_STATUS_DOC_REQUIRED])): ?>
-                    <a href="javascript:void(0);" class="button red small pull-right">Admission Rejected</a>
-                <?php else: ?>
-                    <a href="javascript:void(0);" class="button blue small pull-right verifyAdmission" data-guid='<?= $model->guid ?>'> <?= !empty($isMaker) ? 'Confirm Admission' : 'Verify Admission' ?></a>
-                    <a href="javascript:void(0);" class="button red small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</a>
-                <?php endif; ?>
-            <?php endif; ?>
+            <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
             <div class="clearfix"></div>
             <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span></div> 
             <ul class="is__review-section__list">

@@ -91,7 +91,7 @@
             buttons: {
                 ok: {
                     label: 'Ok',
-                    className: 'button blue'
+                    className: 'button blue small'
                 }
             },
             callback: function () {

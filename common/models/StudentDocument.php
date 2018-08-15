@@ -59,17 +59,12 @@ class StudentDocument extends BaseStudentDocument
             $modelAQ->andWhere($tableName . '.media_id =:mediaId', [':mediaId' => $params['mediaId']]);
         }
         
-        if (isset($params['isApproved'])) {
-            $modelAQ->andWhere(['IN', $tableName.'.is_approved', [self::IS_APPROVED_NO, self::IS_REJECTED_YES]]);
+        if (isset($params['isPendingOrRejectedOrReUploadedDoc'])) {
+            $modelAQ->andWhere(['IN', $tableName.'.is_approved', [self::IS_APPROVED_NO, self::IS_REJECTED_YES, self::IS_RE_UPLOADED]]);
         }
         
         if (isset($params['rejectedOnly'])) {
             $modelAQ->andWhere($tableName . '.is_approved =:rejectedOnly', [':rejectedOnly' => self::IS_REJECTED_YES]);
-        }
-        
-        if (isset($params['pending'])) {
-            $modelAQ->andWhere(['IN', $tableName.'.is_approved', [self::IS_APPROVED_NO, ]]);
-            $modelAQ->andWhere($tableName.'.is_approved != :noRejected ', ['noRejected' => self::IS_REJECTED_YES]);
         }
         
         if (isset($params['pendingOnly'])) {
@@ -80,8 +75,9 @@ class StudentDocument extends BaseStudentDocument
             $modelAQ->andWhere($tableName.'.is_approved = :reUploadedOnly', [':reUploadedOnly' => self::IS_RE_UPLOADED]);
         }
         
-        if (isset($params['isDocumentApprovedOrRejected'])) {
-            $modelAQ->andWhere(['IN', $tableName.'.is_approved', [self::IS_REJECTED_YES, self::IS_APPROVED_YES, self::IS_RE_UPLOADED]]);
+        if (isset($params['pending'])) {
+            $modelAQ->andWhere(['IN', $tableName.'.is_approved', [self::IS_APPROVED_NO, ]]);
+            $modelAQ->andWhere($tableName.'.is_approved != :noRejected ', ['noRejected' => self::IS_REJECTED_YES]);
         }
         
         if (isset($params['joinMedia'])) {
@@ -136,16 +132,16 @@ class StudentDocument extends BaseStudentDocument
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));   
     }
     
-    public static function getAllDocumentPending($studentId, $params = [])
+    public static function isAllDocumentPending($studentId)
     {
-        $params['pending'] = TRUE;
-        $params['existOnly'] = TRUE;
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));   
+        $total = self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], ['countOnly' => TRUE]));
+        $pending = self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], ['pendingOnly' => TRUE, 'countOnly' => TRUE]));
+        return ($total == $pending) ? TRUE : FALSE;
     }
 
     public static function checkPendingOrRejectedDoc($studentId, $params =[])
     {
-        $params['isApproved'] =  TRUE;
+        $params['isPendingOrRejectedOrReUploadedDoc'] =  TRUE;
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
     }
     

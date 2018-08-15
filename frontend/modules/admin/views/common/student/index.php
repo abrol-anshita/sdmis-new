@@ -39,7 +39,11 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                   return ['class' => 'danger']; 
                                }
                                else if(common\models\StudentDocument::isReUploadedDocument($model->id)) {
-                                  return ['class' => 'orange']; 
+                                  return ['class' => 'warning']; 
+                               }
+                               
+                               if($model->application_status == common\models\Student::APPLICATION_STATUS_VERIFIED) {
+                                   return ['class' => 'info']; 
                                }
                             },
                             'columns' => [
@@ -149,13 +153,13 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                             case common\models\Student::APPLICATION_STATUS_PENDING:
                                                 return '<div class="check-status red__color">Pending</div>';
                                             case common\models\Student::APPLICATION_STATUS_APPROVED:
-                                                return '<div class="check-status green__color"><i class="fa fa-close "></i>Approved</div>';
+                                                return '<div class="check-status green__color">Approved</div>';
                                             case common\models\Student::APPLICATION_STATUS_REJECTED:
-                                                return '<div class="check-status red__color"><i class="fa fa-close red__color"></i>Rejected</div>';
+                                                return '<div class="check-status red__color">Rejected</div>';
                                             case common\models\Student::APPLICATION_STATUS_VERIFIED:
-                                                return '<div class="check-status orange__color"><i class="fa fa-close red__color"></i>Verified</div>';
+                                                return '<div class="check-status orange__color">Verified</div>';
                                             case common\models\Student::APPLICATION_STATUS_DOC_REQUIRED:
-                                                return '<div class="check-status red__color"><i class="fa fa-close red__color"></i>Doc Required</div>';
+                                                return '<div class="check-status red__color">Doc Required</div>';
                                         }
                                         return '-';
                                      },
