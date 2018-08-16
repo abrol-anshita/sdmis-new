@@ -60,7 +60,7 @@ var VerifierController = (function ($) {
                 var elem = $(this);
                 var guid = elem.data('guid');
                 var term = elem.html();
-                var url = elem.closest('.action-btn').data('url')
+                var url = elem.closest('.action-btn').data('url');
                 if (typeof url === 'undefined' || url === '') {
                     url = 'student';
                 }
@@ -199,11 +199,15 @@ var VerifierController = (function ($) {
                 e.preventDefault();
                 var elem = $(this);
                 var studentGuid = $(elem).closest('.action--block').data('guid');
+                var url = $(elem).closest('.action--block').data('url');
                 var mid = $(elem).closest('.action--block').data('mid');
                 if (typeof studentGuid === 'undefined' || studentGuid === '') {
                     return;
                 }
                 if (typeof mid === 'undefined' || mid === '') {
+                    return;
+                }
+                if (typeof url === 'undefined' || url === '') {
                     return;
                 }
                 $('#notificationModal').modal('show');
@@ -240,7 +244,7 @@ var VerifierController = (function ($) {
 
                     $.ajax({
                         type: 'POST',
-                        url: baseHttpPath + '/modules/verifier/document',
+                        url: baseHttpPath + '/' + url + '/document',
                         dataType: 'json',
                         data: {studentGuid: studentGuid, mediaId: mid, approved: 0, reason : message,  _csrf: yii.getCsrfToken()},
                         success: function (data, textStatus, jqXHR) {
@@ -273,6 +277,11 @@ var VerifierController = (function ($) {
                     return;
                 }
                 
+                var url = $(elem).closest('.action--block').data('url');
+                if (typeof url === 'undefined' || url === '') {
+                    return;
+                }
+                
                 bootbox.confirm({
                     title: "Confirm",
                     message: 'Do you really want to reject this admission? <form class="bootbox-form" id="rejectAdmissionForm"><div><div class="checkbox"><label><input class="bootbox-input bootbox-input-checkbox" name="contentType" value="4" type="radio">&nbsp;&nbsp;Due to Documents</label></div><div class="checkbox"><label><input class="bootbox-input bootbox-input-checkbox" value="3" name="contentType" type="radio" checked>&nbsp;&nbsp;Criteria Not Match</label></div></div></form>',
@@ -292,7 +301,7 @@ var VerifierController = (function ($) {
                             var type = $('input[name=contentType]:checked', '#rejectAdmissionForm').val();
                             $.ajax({
                                 type: 'POST',
-                                url: baseHttpPath + '/modules/verifier/reject-admission',
+                                url: baseHttpPath + '/' + url + '/reject-admission',
                                 dataType: 'json',
                                 data: {studentGuid: guid, type: type, _csrf: yii.getCsrfToken()},
                                 success: function (data, textStatus, jqXHR) {
