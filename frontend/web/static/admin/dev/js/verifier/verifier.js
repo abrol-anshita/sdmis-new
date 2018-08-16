@@ -277,7 +277,7 @@ var VerifierController = (function ($) {
                     return;
                 }
                 
-                var url = $(elem).closest('.action--block').data('url');
+                var url = $(elem).closest('.action-btn').data('url');
                 if (typeof url === 'undefined' || url === '') {
                     return;
                 }
