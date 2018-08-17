@@ -340,7 +340,7 @@ $form = ActiveForm::begin([
                                     <ul class="is__review-section__list">
                                         <li class="single">
                                             <span class="is__review-section__list--field">Name</span>
-                                            <span class="is__review-section__list--detail"><?= $studyCenter['name']; ?></span>
+                                            <span class="is__review-section__list--detail"><?=$studyCenter['code']. '--'. $studyCenter['name']; ?></span>
                                         </li>
                                         <li class="">
                                             <span class="is__review-section__list--field">Address</span>
