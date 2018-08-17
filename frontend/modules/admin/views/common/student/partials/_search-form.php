@@ -192,6 +192,17 @@ $form = yii\bootstrap\ActiveForm::begin([
                     )->label(FALSE);
             ?>
         </li>
+        <li>
+            <div class="cog-select">
+                <?=
+                        $form->field($model, 'regional_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
+                        )->label(FALSE);
+                ?>
+            </div>
+        </li>
         <?php endif; ?>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>

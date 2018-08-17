@@ -62,8 +62,9 @@ elseif (Yii::$app->user->hasOnDemandCheckerRole()) {
                     <?php endforeach; ?>
                 </ul>
             <?php endif; ?>
-           
-            <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
+            <?php if($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED):?>
+                <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
+            <?php endif;?>
             <div class="clearfix"></div>
             <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span></div> 
             <ul class="is__review-section__list">

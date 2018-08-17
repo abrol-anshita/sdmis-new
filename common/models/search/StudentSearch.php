@@ -95,7 +95,10 @@ class StudentSearch extends \common\models\Student
             $query->andFilterWhere(['student.pay_status' => $paystatus]);
         }
         
-        if (isset($this->regional_code) && !empty($this->regional_code)) {
+        if(Yii::$app->user->hasAdminRole()) {
+           $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
+        }
+        else if (isset($this->regional_code) && !empty($this->regional_code)) {
             $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
         

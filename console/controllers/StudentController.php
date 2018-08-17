@@ -11,6 +11,75 @@ use Yii;
 class StudentController extends \yii\console\Controller
 {
 
+    public function actionDemo()
+    {
+        
+        $table = "abc";
+        $file = Yii::getAlias('@console').'/data/18262.csv';
+        $fp = fopen($file, 'r');
+        $cols = array();
+        $row = 0;
+        $i = 0;
+        while (!feof($fp) && $row < 1) {
+            $temp = fgetcsv($fp);
+            if ($temp)
+                $csv[$i] = $temp;
+            $i++;
+            $row++;
+        }
+
+        //print_r($csv);die;
+
+        $headers = array();
+
+        $count = count($csv[0]);
+        for ($j = 0; $j < $count; $j++) {
+            $chars = array(" ", "?", ",", "/", "(", ")", "-");
+            
+            $header = $row1;
+            if (!$csv[0][$j] == "") {
+                $row1 = str_replace($chars, "_", trim($csv[0][$j]));
+            }
+//
+//            if ($csv[0][$j] == $csv[1][$j]) {
+//                $header = str_replace($chars, "_", trim($csv[0][$j]));
+//            }
+//            elseif ($csv[1][$j] == "") {
+//                $header = $row1;
+//            }
+//            else {
+//                $header = $row1 . "_" . str_replace($chars, "_", trim($csv[1][$j]));
+//            }
+
+//            $header = substr($header, 0, 60);
+//            if (in_array($header, $headers)) {
+//                $header = $header . "_" . $j;
+//            }
+            //$headers[] = substr($header, 0, 64);
+            $headers[] = $row1;
+        }
+
+
+        $columns = implode($headers, " varchar(65), ");
+        $columns .= " varchar(65)";
+        /* $frow = fgetcsv($fp);
+          $columns = "";
+          foreach ($frow as $column) {
+          if ($columns)
+          $columns .= ', ';
+          $columns .= "$column varchar(250)";
+          } */
+
+        //echo $columns; die;
+        $drop_query = 'DROP TABLE IF EXISTS ' . $table;
+        Yii::$app->db->createCommand($drop_query)->execute();
+
+        $create = "CREATE TABLE $table ($columns);";
+        echo $create; die;
+        Yii::$app->db->createCommand($create)->execute();
+        die;
+    }
+    
     public function actionResetPassword()
     {
         ini_set('memory_limit', '-1');
