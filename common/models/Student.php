@@ -319,7 +319,7 @@ class Student extends BaseStudent implements IdentityInterface
                 if($studyCenterSeats === NULL) {
                     continue;
                 }
-                if ($studentStudyCenter['perference'] === 1) {
+                if ($studentStudyCenter['perference'] == 1) {
                     $isSheetAvailable = $studyCenterSeats['seats_available'] - $studyCenterSeats['seats_consumed'];
                     if ($isSheetAvailable <= 0) {
                         continue;
@@ -378,12 +378,22 @@ class Student extends BaseStudent implements IdentityInterface
                 StudyCenterSeat::updateAll([
                     'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
                     'preference1' => new \yii\db\Expression('preference1-1')
-                        ], 'study_center_id = :studyCenterId', [':studyCenterId' => $studyCenterModel['study_center_id']]);
+                        ], 
+                        'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+                        ':studyCenterId' => $studyCenterModel['study_center_id'],
+                        ':streamCode' => $studentModel['stream_code'],
+                        ':blockCode' => $studentModel['block_code'],
+                    ]);
             }
             else {
                 StudyCenterSeat::updateAll([
                     'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
-                        ], 'study_center_id = :studyCenterId', [':studyCenterId' => $studyCenterModel['study_center_id']]);
+                        ], 
+                        'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+                        ':studyCenterId' => $studyCenterModel['study_center_id'],
+                        ':streamCode' => $studentModel['stream_code'],
+                        ':blockCode' => $studentModel['block_code'],
+                ]);
             }
             $transaction->commit();
         }

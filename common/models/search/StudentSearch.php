@@ -87,6 +87,24 @@ class StudentSearch extends \common\models\Student
 //         print "<pre>";
 //        print_r($this);die;
 
+        
+
+        $query->andFilterWhere([
+            'academic_year_code' => $this->academic_year_code,
+            'course_code' => $this->course_code,
+            'stream_code' => $this->stream_code,
+            'block_code' => $this->block_code,
+            'state_code' => $this->state_code,
+            'medium_code' => $this->medium_code,
+            'existing_learner' => $this->is_existing_learner,
+            'is_books_sent' => $this->is_books_sent,
+            'pay_status' => $this->pay_status,
+            'application_status' => $this->application_status,
+            'mobile_no' => $this->mobile_no,
+            'aadhaar_number' => $this->aadhaar_number
+           
+        ]);
+        
         if (isset($this->role) && $this->role == \common\models\Role::ROLE_MPDD) {
             $query->innerJoin('student_study_center', 'student.id = student_study_center.student_id');
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
@@ -119,22 +137,22 @@ class StudentSearch extends \common\models\Student
             $paystatus = ($this->type == Student::PAY_STATUS_PAID) ? 1 : 0;
             $query->andFilterWhere(['student.pay_status' => $paystatus]);
         }
+    
+        if ($this->onDemand || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
+            
+            if (isset($this->exam_from_date) && !empty($this->exam_from_date)) {
+                $query->innerJoin('exam_on_demand', 'exam_on_demand.student_id = student.id');
+                $query->andWhere('exam_on_demand.confirm_date >= :fromConfirmDate', [':fromConfirmDate' => date('Y-m-d', strtotime($this->exam_from_date))]);
+            }
 
-        $query->andFilterWhere([
-            'academic_year_code' => $this->academic_year_code,
-            'course_code' => $this->course_code,
-            'stream_code' => $this->stream_code,
-            'block_code' => $this->block_code,
-            'state_code' => $this->state_code,
-            'medium_code' => $this->medium_code,
-            'existing_learner' => $this->is_existing_learner,
-            'is_books_sent' => $this->is_books_sent,
-            'pay_status' => $this->pay_status,
-            'application_status' => $this->application_status,
-            'mobile_no' => $this->mobile_no,
-            'aadhaar_number' => $this->aadhaar_number
-           
-        ]);
+            if (!empty($this->exam_from_date) && !empty($this->exam_to_date)) {
+                $query->andWhere('exam_on_demand.confirm_date <= :toConfirmDate', [':toConfirmDate' => date('Y-m-d', strtotime($this->exam_from_date))]);
+            }
+            if (empty($this->exam_from_date) && !empty($this->exam_to_date)) {
+                $query->innerJoin('exam_on_demand', 'exam_on_demand.student_id = student.id');
+                $query->andWhere('exam_on_demand.confirm_date <= :toConfirmDate', [':toConfirmDate' => date('Y-m-d', strtotime($this->exam_from_date))]);
+            }
+        }
         
         if(isset($this->is_toc) && $this->is_toc !== NULL) { 
 //            $query->innerJoin('student_previous_subject', 'student_previous_subject.student_id = student.id');

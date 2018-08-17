@@ -14,10 +14,8 @@ $(document).ready(function(){
             success: function (data) {
                 if (data.success == '1') {
                     $('.connected').append('<br/>'+data.name);
+                     callAjax();
                 }
-            setTimeout(function(){ 
-                callAjax();
-             }, 60000);
             }
         });
     }

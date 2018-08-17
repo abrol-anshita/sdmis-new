@@ -14,12 +14,21 @@ use common\models\Stream;
  */
 class StudentController extends \frontend\modules\admin\controllers\AdminController
 {
-
     protected $type = NULL;
     protected $role = NULL;
     protected $regionalCode = NULL;
     protected $studyCenterId = NULL;
     protected $onDemand = FALSE;
+    
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            if (Yii::$app->controller->id === 'student') {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+        }
+        return parent::beforeAction($action);
+    }
 
     public function actionIndex()
     {
@@ -162,7 +171,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         if (Yii::$app->request->isPost) {
             if ($feeModel->load(Yii::$app->request->post()) && $feeModel->validate() && $feeModel->save()) {
                 $this->setSuccessMessage('Short fee Added successfully.');
-                return $this->redirect(['student/view-details', 'guid' => $guid]);
+                return $this->redirect(['view-details', 'guid' => $guid]);
             }
         }
 
@@ -351,7 +360,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         // all document is pending then directly approve admission
         if (!\common\models\StudentDocument::isAllDocumentPending($model->id)) {
             //check student all document is approved or not
-            if (\common\models\StudentDocument::checkPendingOrRejectedDoc($model->id, ['existOnly' => TRUE])) {
+            if (\common\models\StudentDocument::isRejectedDocument($model->id)) {
                 throw new \components\exceptions\AppException('Oops! Please approve student documents before verify admission.');
             }
         }
