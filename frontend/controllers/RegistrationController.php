@@ -1145,13 +1145,15 @@ class RegistrationController extends AppController {
                 if($model->reference_no){
                     $params['referenceNo'] = $model->reference_no;
                 }
-                if($model->reference_no){
+                if($model->email){
                     $params['emailId'] = $model->email;
                 }
                 if($model->enrollment_no){
-                    $params['enrollmentNo'] = $model->enrollment_no;
+                    $params['enrollmentNumber'] = $model->enrollment_no;
                 }
-                $studentModel = \common\models\Student::findByKeys($model->email, $params);
+                
+                $studentModel = \common\models\Student::findByKeys($params);
+                
                 $studentData['applicationStatus'] = \common\models\Student::getApplicationStatusNameById($studentModel['application_status']);
                 $studentData['applicationRcComment'] = $studentModel['application_status'] == 1 ? 'Verification is in process' : '';
                 $studentData['documentComments'] = \common\models\StudentDocument::getStudentDocumentComment($studentModel['id']);
