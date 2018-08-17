@@ -32,7 +32,7 @@ $form = ActiveForm::begin([
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
                                     <span class="is__accordion__header--icon"><i class="fa fa-map-marker"></i></span>
-                                    <span class="is__accordion__header--title">Please Choose Your State/UT</span>
+                                    <span class="is__accordion__header--title">Please Choose the following</span>
                                 </button>
                             </h5>
                         </div>
@@ -47,7 +47,7 @@ $form = ActiveForm::begin([
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                     ->dropDownList(\common\models\location\State::getStateDropdown([
                                                         'isPermanent' => 1
-                                                    ]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State']
+                                                    ]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT']
                                                     )->label('<span class="is__form__label--title">State/UT</span>');
                                             ?>
                                         </div>
@@ -56,7 +56,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'identity_type', [
                                                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList($model->getIdentityType(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Indetity Type']
+                                                    ->dropDownList($model->getIdentityType(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Identity Type']
                                                     )->label('<span class="is__form__label--title">Identity Type</span>');
                                             ?>
                                         </div>
