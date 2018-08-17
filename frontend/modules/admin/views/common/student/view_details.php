@@ -6,8 +6,8 @@ $docParams = [
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
 ];
 $studentDocuments = \common\models\StudentDocument::findByStudentId($model->id, $docParams);
-$isVerifier = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole();
-$isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole()|| Yii::$app->user->hasOnDemandMakerRole();
+$isVerifier = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole();
+$isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole()|| Yii::$app->user->hasOnDemandMakerRole();
 
 $url = '';
 if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
@@ -62,7 +62,7 @@ elseif (Yii::$app->user->hasOnDemandCheckerRole()) {
                     <?php endforeach; ?>
                 </ul>
             <?php endif; ?>
-            <?php if($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED):?>
+            <?php if($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED):?>
                 <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
             <?php endif;?>
             <div class="clearfix"></div>
@@ -138,7 +138,7 @@ elseif (Yii::$app->user->hasOnDemandCheckerRole()) {
                 <?= $this->render('partials/_exam-center-details', ['model' => $model]) ?>
             <?php endif;?>
             <?= $this->render('partials/_fee-details', ['model' => $model]) ?>
-            <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole()):?>
+            <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole()):?>
                 <a href="<?= yii\helpers\Url::toRoute(['add-short-fee', 'guid' => $model->guid])?>" class="button blue pull-right has-margin-top-20">Add Short Fee</a>
             <?php endif;?>
         </div>

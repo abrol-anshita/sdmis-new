@@ -77,7 +77,7 @@ var VerifierController = (function ($) {
                         if (data.success == "1") {
                           
                             var message = "Do you really want to confirm this admission ?";
-                            if(typeof data.studyCenter !== "undefined" || data.studyCenter !== "") {
+                            if(typeof data.studyCenter !== "undefined" && data.studyCenter !== "") {
                                message += "<br/><strong>Study Center : </strong>"+data.studyCenter; 
                             }
                             message += "<br/><strong>Enrollment : </strong>"+data.enrollment; 

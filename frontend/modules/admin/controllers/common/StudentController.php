@@ -444,9 +444,11 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         $responseArr['success'] = 0;
         if (!empty($responseData)) {
             $responseArr['success'] = 1;
+            $responseArr['studyCenter'] = '';
             if (!empty($responseData['studyCenterId'])) {
                 $studyCenter = \common\models\StudyCenter::findById($responseData['studyCenterId']);
                 if ($studyCenter !== NULL) {
+                    $responseArr['studyCenter'] = $studyCenter['name']." (".$studyCenter['code'].")";
                     $responseArr['studyCenter'] = $studyCenter['name'];
                 }
             }

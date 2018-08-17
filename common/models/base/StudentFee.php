@@ -3,7 +3,6 @@
 namespace common\models\base;
 
 use Yii;
-use common\models\Student;
 
 /**
  * This is the model class for table "student_fee".

@@ -3,6 +3,7 @@
 $this->registerJs('CommonStudentController.createUpdate();');
 
 $form = yii\bootstrap\ActiveForm::begin([
+    'action' => yii\helpers\Url::toRoute(['student/index']),
     'method' => 'GET',
 ]);
 ?>
@@ -71,6 +72,14 @@ $form = yii\bootstrap\ActiveForm::begin([
             $form->field($model, 'email')->textInput([
                 'class' => 'c9n-ippt',
                 'placeholder' => 'Email'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'aadhaar_number')->textInput([
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Aadhaar Number'
             ])->label(FALSE);
             ?>
         </li>
@@ -181,28 +190,28 @@ $form = yii\bootstrap\ActiveForm::begin([
             ?>
         </li>
         <?php endif; ?>
-        <?php if(Yii::$app->user->hasAdminRole()): ?>
-        <li>
-            <?=
+        <?php if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+            <li>
+                <?=
                     $form->field($model, 'pay_status', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
                             [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Pay Status']
                     )->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <div class="cog-select">
-                <?=
+                ?>
+            </li>
+            <li>
+                <div class="cog-select">
+                    <?=
                         $form->field($model, 'regional_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
                         ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
                         )->label(FALSE);
-                ?>
-            </div>
-        </li>
+                    ?>
+                </div>
+            </li>
         <?php endif; ?>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>

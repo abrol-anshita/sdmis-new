@@ -18,7 +18,7 @@ class StudentSearch extends \common\models\Student
 
     public $name;
     public $email;
-    public $mobile;
+    public $mobile_no;
     public $state_code;
     public $course_code;
     public $stream_code;
@@ -41,6 +41,7 @@ class StudentSearch extends \common\models\Student
     public $application_status;
     public $exam_from_date;
     public $exam_to_date;
+    public $aadhaar_number;
 
     /**
      * @inheritdoc
@@ -48,8 +49,8 @@ class StudentSearch extends \common\models\Student
     public function rules()
     {
         return [
-            [['name', 'email', 'reference_no', 'enrollment_no', 'mobile', 'from_date', 'to_date', 'role', 'publisher_download_date', 'exam_from_date', 'exam_to_date'], 'string'],
-            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status'], 'integer']
+            [['name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'role', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number'], 'string'],
+            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status'], 'integer']
         ];
     }
 
@@ -71,6 +72,7 @@ class StudentSearch extends \common\models\Student
      */
     public function search($params, $isArray = false)
     {
+       
         $query = Student::find()
                 ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
@@ -82,6 +84,8 @@ class StudentSearch extends \common\models\Student
         ]);
 
         $this->load($params);
+//         print "<pre>";
+//        print_r($this);die;
 
         if (isset($this->role) && $this->role == \common\models\Role::ROLE_MPDD) {
             $query->innerJoin('student_study_center', 'student.id = student_study_center.student_id');
@@ -95,8 +99,11 @@ class StudentSearch extends \common\models\Student
             $query->andFilterWhere(['student.pay_status' => $paystatus]);
         }
         
-        if(Yii::$app->user->hasAdminRole()) {
-           $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
+        if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
+            if(!empty($this->regional_code)) {
+              $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);  
+            }
+           
         }
         else if (isset($this->regional_code) && !empty($this->regional_code)) {
             $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
@@ -123,13 +130,15 @@ class StudentSearch extends \common\models\Student
             'existing_learner' => $this->is_existing_learner,
             'is_books_sent' => $this->is_books_sent,
             'pay_status' => $this->pay_status,
-            'application_status' => $this->application_status
+            'application_status' => $this->application_status,
+            'mobile_no' => $this->mobile_no,
+            'aadhaar_number' => $this->aadhaar_number
            
         ]);
         
         if(isset($this->is_toc) && $this->is_toc !== NULL) { 
-            $query->innerJoin('student_previous_subject', 'student_previous_subject.student_id = student.id');
-            $query->andWhere('student_previous_subject.is_transfer_of_credit = :isToc', [':isToc' => $this->is_toc]);
+//            $query->innerJoin('student_previous_subject', 'student_previous_subject.student_id = student.id');
+//            $query->andWhere('student_previous_subject.is_transfer_of_credit = :isToc', [':isToc' => $this->is_toc]);
         }
         
         
@@ -143,10 +152,10 @@ class StudentSearch extends \common\models\Student
 
         $query->andFilterWhere(['or',
             ['like', 'student.name', $this->name],
-            ['like', 'student.enrollment_no', $this->enrollment_no],
-            ['like', 'student.reference_no', $this->reference_no],
+           // ['like', 'student.enrollment_no', $this->enrollment_no],
+           // ['like', 'student.reference_no', $this->reference_no],
             ['like', 'student.email', $this->email],
-            ['like', 'student.mobile_no', $this->mobile_no],
+           // ['like', 'student.mobile_no', $this->mobile_no],
         ]);
 
         $query->orderBy(['student.created_on' => SORT_DESC]);

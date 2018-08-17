@@ -15,9 +15,9 @@ $(document).ready(function(){
                 if (data.success == '1') {
                     $('.connected').append('<br/>'+data.name);
                 }
-         setTimeout(function(){ 
-       callAjax();
-    }, 1000);
+            setTimeout(function(){ 
+                callAjax();
+             }, 60000);
             }
         });
     }

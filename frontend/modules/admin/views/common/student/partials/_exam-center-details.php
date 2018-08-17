@@ -29,8 +29,8 @@ $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($model->id, $p
                             <td><?= $i ?></td>
                             <td><?= $exam->examCenterCode->name ?></td>
                             <td><?= $exam->subjectCode->name ?></td>
-                            <td><?= $exam->proposed_date ?></td>
-                            <td><?= $exam->confirm_date ?></td>
+                            <td><?= date('d-m-Y', strtotime($exam->proposed_date)) ?></td>
+                            <td><?= date('d-m-Y', strtotime($exam->confirm_date)) ?></td>
                         </tr>
                         <?php
                         $i++;
