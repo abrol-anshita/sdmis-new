@@ -406,7 +406,7 @@ $form = ActiveForm::begin([
                                 <?php foreach ($studentDocuments as $value): ?>
                                     <li>
                                         <a href="javascript:;">
-                                            <figure>
+                                            <figure data-fancybox="gallery" href="<?= $value['cdn_path'] ?>">
                                                 <img src="<?= $value['cdn_path'] ?>" alt="image" />
                                                 <figcaption><?= \common\models\StudentDocument::getTypeName($value['type']); ?></figcaption>
                                             </figure>
