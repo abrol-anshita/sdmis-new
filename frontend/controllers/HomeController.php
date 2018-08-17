@@ -28,7 +28,7 @@ class HomeController extends AppController
                                 'roles' => ['?'],
                             ],
                             [
-                                'actions' => ['dashboard', 'print-form', 'payment-receipt'],
+                                'actions' => ['dashboard', 'print-form', 'payment-receipt', 'fees'],
                                 'allow' => true,
                                 'roles' => ['@'],
                             ],
