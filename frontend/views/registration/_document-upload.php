@@ -58,7 +58,9 @@ $form = ActiveForm::begin([
                                                 <div class="document__data">
                                                     <div class="document__data--image">
                                                         <h4>Document</h4>
-                                                        <figure><img src="<?= $studentDocuments[\common\models\StudentDocument::CATEGORY_CERTIFICATE] ?>"></figure>
+                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::CATEGORY_CERTIFICATE] ?>">
+                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::CATEGORY_CERTIFICATE] ?>">
+                                                        </figure>
                                                     </div>
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
@@ -85,7 +87,9 @@ $form = ActiveForm::begin([
                                                 <div class="document__data">
                                                     <div class="document__data--image">
                                                         <h4>Document</h4>
-                                                        <figure><img src="<?= $studentDocuments[\common\models\StudentDocument::DISABILITY_CERTIFICATE] ?>"></figure>
+                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::DISABILITY_CERTIFICATE] ?>">
+                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::DISABILITY_CERTIFICATE] ?>">
+                                                        </figure>
                                                     </div>
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
@@ -112,7 +116,9 @@ $form = ActiveForm::begin([
                                                 <div class="document__data">
                                                     <div class="document__data--image">
                                                         <h4>Document</h4>
-                                                        <figure><img src="<?= $studentDocuments[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE] ?>"></figure>
+                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE] ?>">
+                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE] ?>">
+                                                        </figure>
                                                     </div>
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
@@ -155,7 +161,9 @@ $form = ActiveForm::begin([
                                                 <div class="document__data">
                                                     <div class="document__data--image">
                                                         <h4>Document</h4>
-                                                        <figure><img src="<?= $studentDocuments[\common\models\StudentDocument::PHOTO] ?>"></figure>
+                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::PHOTO] ?>">
+                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::PHOTO] ?>">
+                                                        </figure>
                                                     </div>
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
@@ -182,7 +190,9 @@ $form = ActiveForm::begin([
                                                 <div class="document__data">
                                                     <div class="document__data--image">
                                                         <h4>Document</h4>
-                                                        <figure><img src="<?= $studentDocuments[\common\models\StudentDocument::IDENTITY_DOCUMENT] ?>"></figure>
+                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::IDENTITY_DOCUMENT] ?>">
+                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::IDENTITY_DOCUMENT] ?>">
+                                                        </figure>
                                                     </div>
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
@@ -210,7 +220,9 @@ $form = ActiveForm::begin([
                                                 <div class="document__data">
                                                     <div class="document__data--image">
                                                         <h4>Document</h4>
-                                                        <figure><img src="<?= $studentDocuments[\common\models\StudentDocument::SIGNATURE] ?>"></figure>
+                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::SIGNATURE] ?>">
+                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::SIGNATURE] ?>">
+                                                        </figure>
                                                     </div>
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
@@ -239,7 +251,9 @@ $form = ActiveForm::begin([
                                                 <div class="document__data">
                                                     <div class="document__data--image">
                                                         <h4>Document</h4>
-                                                        <figure><img src="<?= $studentDocuments[\common\models\StudentDocument::BIRTH_CERTIFICATE] ?>"></figure>
+                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::BIRTH_CERTIFICATE] ?>">
+                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::BIRTH_CERTIFICATE] ?>">
+                                                        </figure>
                                                     </div>
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
@@ -268,7 +282,9 @@ $form = ActiveForm::begin([
                                                 <div class="document__data">
                                                     <div class="document__data--image">
                                                         <h4>Document</h4>
-                                                        <figure><img src="<?= $studentDocuments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE] ?>"></figure>
+                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE] ?>">
+                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE] ?>">
+                                                        </figure>
                                                     </div>
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
@@ -297,7 +313,9 @@ $form = ActiveForm::begin([
                                                 <div class="document__data">
                                                     <div class="document__data--image">
                                                         <h4>Document</h4>
-                                                        <figure><img src="<?= $studentDocuments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE] ?>"></figure>
+                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE] ?>">
+                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE] ?>">
+                                                        </figure>
                                                     </div>
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
@@ -326,7 +344,9 @@ $form = ActiveForm::begin([
                                                 <div class="document__data">
                                                     <div class="document__data--image">
                                                         <h4>Document</h4>
-                                                        <figure><img src="<?= $studentDocuments[\common\models\StudentDocument::OTHER_CERTIFICATE] ?>"></figure>
+                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::OTHER_CERTIFICATE] ?>">
+                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::OTHER_CERTIFICATE] ?>">
+                                                        </figure>
                                                     </div>
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
@@ -356,7 +376,9 @@ $form = ActiveForm::begin([
                                                     <div class="document__data">
                                                         <div class="document__data--image">
                                                             <h4>Document</h4>
-                                                            <figure><img src="<?= $studentDocuments[\common\models\StudentDocument::X_CERTIFICATE] ?>"></figure>
+                                                            <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::X_CERTIFICATE] ?>">
+                                                                <img src="<?= $studentDocuments[\common\models\StudentDocument::X_CERTIFICATE] ?>">
+                                                            </figure>
                                                         </div>
                                                         <div class="document__data--content">
                                                             <h4>Comment</h4>
@@ -386,7 +408,9 @@ $form = ActiveForm::begin([
                                                 <div class="document__data">
                                                     <div class="document__data--image">
                                                         <h4>Document</h4>
-                                                        <figure><img src="<?= $studentDocuments[\common\models\StudentDocument::PREV_CERTIFICATE] ?>"></figure>
+                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::PREV_CERTIFICATE] ?>">
+                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::PREV_CERTIFICATE] ?>">
+                                                        </figure>
                                                     </div>
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
