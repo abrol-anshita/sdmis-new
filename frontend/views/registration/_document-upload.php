@@ -62,7 +62,7 @@ $form = ActiveForm::begin([
                                                     </div>
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
-                                                        <?= !empty($documentComments[\common\models\StudentDocument::CATEGORY_CERTIFICATE]) ? $documentComments[\common\models\StudentDocument::CATEGORY_CERTIFICATE] : '' ?>
+                                                        <?= !empty($documentComments[\common\models\StudentDocument::CATEGORY_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::CATEGORY_CERTIFICATE] == 2 ? $documentComments[\common\models\StudentDocument::CATEGORY_CERTIFICATE] : '' ?>
                                                     </div>
                                                 </div>
                                             <?php } ?>
@@ -89,7 +89,7 @@ $form = ActiveForm::begin([
                                                     </div>
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
-                                                        <?= !empty($documentComments[\common\models\StudentDocument::DISABILITY_CERTIFICATE]) ? $documentComments[\common\models\StudentDocument::DISABILITY_CERTIFICATE] : '' ?>
+                                                        <?= !empty($documentComments[\common\models\StudentDocument::DISABILITY_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::DISABILITY_CERTIFICATE] == 2 ? $documentComments[\common\models\StudentDocument::DISABILITY_CERTIFICATE] : '' ?>
                                                     </div>
                                                 </div>
                                             <?php } ?>
@@ -105,7 +105,9 @@ $form = ActiveForm::begin([
                                                         ->fileInput(['class' => 'd-none upload',])
                                                         ->label('<span class="is__form__label--title">Ex-serviceman Certificate</span>')
                                                 ?>
-                                            <?php } ?>
+                                            <?php }else{
+                                                echo '<span class="is__form__label--title">Ex-serviceman Certificate</span>';
+                                            } ?>
                                             <?php if(!empty($studentDocuments[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE])){ ?>
                                                 <div class="document__data">
                                                     <div class="document__data--image">
@@ -114,7 +116,7 @@ $form = ActiveForm::begin([
                                                     </div>
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
-                                                        <?= !empty($documentComments[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE]) ? $documentComments[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE] : '' ?>
+                                                        <?= !empty($documentComments[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE] == 2 ? $documentComments[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE] : '' ?>
                                                     </div>
                                                 </div>
                                             <?php } ?>
@@ -157,7 +159,7 @@ $form = ActiveForm::begin([
                                                     </div>
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
-                                                        <?= !empty($documentComments[\common\models\StudentDocument::PHOTO]) ? $documentComments[\common\models\StudentDocument::PHOTO] : '' ?>
+                                                        <?= !empty($documentComments[\common\models\StudentDocument::PHOTO]) && $docStatus[\common\models\StudentDocument::PHOTO] == 2 ? $documentComments[\common\models\StudentDocument::PHOTO] : '' ?>
                                                     </div>
                                                 </div>
                                             <?php } ?>
@@ -173,7 +175,9 @@ $form = ActiveForm::begin([
                                                     ->fileInput(['class' => 'd-none upload',])
                                                     ->label('<span class="is__form__label--title">Identity Document</span>')
                                             ?>
-                                            <?php  } ?>
+                                            <?php  }else{
+                                                echo '<span class="is__form__label--title">Identity Document</span>';
+                                            } ?>
                                             <?php if(!empty($studentDocuments[\common\models\StudentDocument::IDENTITY_DOCUMENT])){ ?>
                                                 <div class="document__data">
                                                     <div class="document__data--image">
@@ -182,7 +186,7 @@ $form = ActiveForm::begin([
                                                     </div>
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
-                                                        <?= !empty($documentComments[\common\models\StudentDocument::IDENTITY_DOCUMENT]) ? $documentComments[\common\models\StudentDocument::IDENTITY_DOCUMENT] : '' ?>
+                                                        <?= !empty($documentComments[\common\models\StudentDocument::IDENTITY_DOCUMENT]) && $docStatus[\common\models\StudentDocument::IDENTITY_DOCUMENT] == 2 ? $documentComments[\common\models\StudentDocument::IDENTITY_DOCUMENT] : '' ?>
                                                     </div>
                                                 </div>
                                             <?php } ?>
@@ -199,7 +203,9 @@ $form = ActiveForm::begin([
                                                     ->fileInput(['class' => 'd-none upload',])
                                                     ->label('<span class="is__form__label--title">Signature Document</span>')
                                             ?>
-                                            <?php } ?>
+                                            <?php }else{
+                                                echo '<span class="is__form__label--title">Signature Document</span>';
+                                            } ?>
                                             <?php if(!empty($studentDocuments[\common\models\StudentDocument::SIGNATURE])){ ?>
                                                 <div class="document__data">
                                                     <div class="document__data--image">
@@ -208,7 +214,7 @@ $form = ActiveForm::begin([
                                                     </div>
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
-                                                        <?= !empty($documentComments[\common\models\StudentDocument::SIGNATURE]) ? 
+                                                        <?= !empty($documentComments[\common\models\StudentDocument::SIGNATURE]) && $docStatus[\common\models\StudentDocument::SIGNATURE] == 2 ? 
                                                     $documentComments[\common\models\StudentDocument::SIGNATURE] : '' ?>
                                                     </div>
                                                 </div>
@@ -226,7 +232,9 @@ $form = ActiveForm::begin([
                                                     ->fileInput(['class' => 'd-none upload',])
                                                     ->label('<span class="is__form__label--title">Birth Certificate</span>')
                                             ?>
-                                            <?php } ?>
+                                            <?php }else{
+                                                echo '<span class="is__form__label--title">Birth Certificate</span>';
+                                            } ?>
                                             <?php if(!empty($studentDocuments[\common\models\StudentDocument::BIRTH_CERTIFICATE])){ ?>
                                                 <div class="document__data">
                                                     <div class="document__data--image">
@@ -235,7 +243,7 @@ $form = ActiveForm::begin([
                                                     </div>
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
-                                                        <?= !empty($documentComments[\common\models\StudentDocument::BIRTH_CERTIFICATE]) ? 
+                                                        <?= !empty($documentComments[\common\models\StudentDocument::BIRTH_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::BIRTH_CERTIFICATE] == 2 ? 
                                                     $documentComments[\common\models\StudentDocument::BIRTH_CERTIFICATE] : '' ?>
                                                     </div>
                                                 </div>
@@ -253,7 +261,9 @@ $form = ActiveForm::begin([
                                                     ->fileInput(['class' => 'd-none upload',])
                                                     ->label('<span class="is__form__label--title">Previous Qualification Certificate</span>')
                                             ?>
-                                            <?php } ?>
+                                            <?php }else{
+                                                echo '<span class="is__form__label--title">Previous Qualification Certificate</span>';
+                                            } ?>
                                             <?php if(!empty($studentDocuments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE])){ ?>
                                                 <div class="document__data">
                                                     <div class="document__data--image">
@@ -262,7 +272,7 @@ $form = ActiveForm::begin([
                                                     </div>
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
-                                                        <?= !empty($documentComments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE]) ? 
+                                                        <?= !empty($documentComments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE] == 2 ? 
                                                     $documentComments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE] : '' ?>
                                                     </div>
                                                 </div>
@@ -280,7 +290,9 @@ $form = ActiveForm::begin([
                                                     ->fileInput(['class' => 'd-none upload',])
                                                     ->label('<span class="is__form__label--title">Correspondence Certificate</span>')
                                             ?>
-                                            <?php } ?>
+                                            <?php }else{
+                                                echo '<span class="is__form__label--title">Correspondence Certificate</span>';
+                                            } ?>
                                             <?php if(!empty($studentDocuments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE])){ ?>
                                                 <div class="document__data">
                                                     <div class="document__data--image">
@@ -289,7 +301,7 @@ $form = ActiveForm::begin([
                                                     </div>
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
-                                                        <?= !empty($documentComments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE]) ? 
+                                                        <?= !empty($documentComments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE] == 2 ? 
                                                     $documentComments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE] : '' ?>
                                                     </div>
                                                 </div>
@@ -307,7 +319,9 @@ $form = ActiveForm::begin([
                                                     ->fileInput(['class' => 'd-none upload',])
                                                     ->label('<span class="is__form__label--title">Any Other Certificate</span>')
                                             ?>
-                                            <?php } ?>
+                                            <?php }else{
+                                                echo '<span class="is__form__label--title">Any Other Certificate</span>';
+                                            } ?>
                                             <?php if(!empty($studentDocuments[\common\models\StudentDocument::OTHER_CERTIFICATE])){ ?>
                                                 <div class="document__data">
                                                     <div class="document__data--image">
@@ -316,7 +330,7 @@ $form = ActiveForm::begin([
                                                     </div>
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
-                                                        <?= !empty($documentComments[\common\models\StudentDocument::OTHER_CERTIFICATE]) ? 
+                                                        <?= !empty($documentComments[\common\models\StudentDocument::OTHER_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::OTHER_CERTIFICATE] == 2 ? 
                                                     $documentComments[\common\models\StudentDocument::OTHER_CERTIFICATE] : '' ?>
                                                     </div>
                                                 </div>
@@ -335,7 +349,9 @@ $form = ActiveForm::begin([
                                                         ->fileInput(['class' => 'd-none upload',])
                                                         ->label('<span class="is__form__label--title">10th Certificate</span>')
                                                 ?>
-                                                <?php } ?>
+                                                <?php }else{
+                                                    echo '<span class="is__form__label--title">10th Certificate</span>';
+                                                } ?>
                                                 <?php if(!empty($studentDocuments[\common\models\StudentDocument::X_CERTIFICATE])){ ?>
                                                     <div class="document__data">
                                                         <div class="document__data--image">
@@ -344,7 +360,7 @@ $form = ActiveForm::begin([
                                                         </div>
                                                         <div class="document__data--content">
                                                             <h4>Comment</h4>
-                                                            <?= !empty($documentComments[\common\models\StudentDocument::X_CERTIFICATE]) ? 
+                                                            <?= !empty($documentComments[\common\models\StudentDocument::X_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::X_CERTIFICATE] == 2 ? 
                                                         $documentComments[\common\models\StudentDocument::X_CERTIFICATE] : '' ?>
                                                         </div>
                                                     </div>
@@ -363,7 +379,9 @@ $form = ActiveForm::begin([
                                                     ->fileInput(['class' => 'd-none upload',])
                                                     ->label('<span class="is__form__label--title">Upload Failed Marksheet</span>')
                                             ?>
-                                            <?php } ?>
+                                            <?php }else{
+                                                echo '<span class="is__form__label--title">Upload Failed Marksheet</span>';
+                                            } ?>
                                             <?php if(!empty($studentDocuments[\common\models\StudentDocument::PREV_CERTIFICATE])){ ?>
                                                 <div class="document__data">
                                                     <div class="document__data--image">
@@ -372,7 +390,7 @@ $form = ActiveForm::begin([
                                                     </div>
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
-                                                        <?= !empty($documentComments[\common\models\StudentDocument::PREV_CERTIFICATE]) ? 
+                                                        <?= !empty($documentComments[\common\models\StudentDocument::PREV_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::PREV_CERTIFICATE] == 2 ? 
                                                     $documentComments[\common\models\StudentDocument::PREV_CERTIFICATE] : '' ?>
                                                     </div>
                                                 </div>
