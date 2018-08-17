@@ -31,6 +31,10 @@ $form = ActiveForm::begin([
                                 <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->name; ?></span>
                             </li>
                             <li>
+                                <span class="is__review-section__list--field">Stream</span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->stream_code; ?></span>
+                            </li>
+                            <li>
                                 <span class="is__review-section__list--field">Father's Name</span>
                                 <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->father_name; ?></span>
                             </li>
@@ -38,10 +42,12 @@ $form = ActiveForm::begin([
                                 <span class="is__review-section__list--field">Mother's Name</span>
                                 <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->mother_name; ?></span>
                             </li>
-                            <li>
-                                <span class="is__review-section__list--field">Guardian's / Institution's Name</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->guardian_name; ?></span>
-                            </li>
+                            <?php if(Yii::$app->student->identity->orphan_id != 117) { ?>
+                                <li>
+                                    <span class="is__review-section__list--field">Guardian's / Institution's Name</span>
+                                    <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->guardian_name; ?></span>
+                                </li>
+                            <?php } ?>
                         </ul>  
                     </div>
                     <?php if (Yii::$app->student->identity->existing_learner != 1) { ?>
@@ -260,7 +266,7 @@ $form = ActiveForm::begin([
                     </div>
                     <?php } ?>
                     <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Previous Subjects Details</span> <a class="icon" href="<?= Url::toRoute(['subject']) ?>"><span class="fa fa-pencil"></span></a></div>
+                        <div class="is__review-section--title"><span class="text">Previous Qualification Details</span> <a class="icon" href="<?= Url::toRoute(['subject']) ?>"><span class="fa fa-pencil"></span></a></div>
                         <ul class="is__review-section__list">
                             <li>
                                 <span class="is__review-section__list--field">Roll No</span>

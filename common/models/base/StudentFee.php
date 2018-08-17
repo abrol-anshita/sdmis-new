@@ -3,6 +3,7 @@
 namespace common\models\base;
 
 use Yii;
+use common\models\Student;
 
 /**
  * This is the model class for table "student_fee".
@@ -18,8 +19,8 @@ use Yii;
  * @property int $modified_on
  * @property int $modified_by
  *
- * @property User $modifiedBy
- * @property User $createdBy
+ * @property Student $modifiedBy
+ * @property Student $createdBy
  * @property Stream $streamCode
  * @property Student $student
  * @property StudentFeeDetail[] $studentFeeDetails
@@ -44,8 +45,8 @@ class StudentFee extends \yii\db\ActiveRecord
             [['student_id', 'stream_code', 'status', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['module'], 'string'],
             [['total_fee'], 'number'],
-            [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
-            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
+            [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['modified_by' => 'id']],
+            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Stream::className(), 'targetAttribute' => ['stream_code' => 'code']],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
         ];
@@ -75,7 +76,7 @@ class StudentFee extends \yii\db\ActiveRecord
      */
     public function getModifiedBy()
     {
-        return $this->hasOne(User::className(), ['id' => 'modified_by']);
+        return $this->hasOne(Student::className(), ['id' => 'modified_by']);
     }
 
     /**
@@ -83,7 +84,7 @@ class StudentFee extends \yii\db\ActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), ['id' => 'created_by']);
+        return $this->hasOne(Student::className(), ['id' => 'created_by']);
     }
 
     /**
