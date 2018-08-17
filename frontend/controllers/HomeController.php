@@ -65,8 +65,12 @@ class HomeController extends AppController
         $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
         $studentDocuments = \yii\helpers\ArrayHelper::map(\common\models\StudentDocument::getDocuments($this->studentId), 'type', 'cdn_path');
         $studentFees = \common\models\StudentFee::getStudentFees();
+        $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($this->studentId, [
+                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ]);
         return $this->renderAjax('_print-form', [
                     'subjects' => $subjects,
+                    'studentPreviousSubjects' => $studentPreviousSubjects,
                     'studentStudyCentes' => $studentStudyCentes,
                     'studentExamCentes' => $studentExamCentes,
                     'studentDocuments' => $studentDocuments,

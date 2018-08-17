@@ -20,7 +20,7 @@
                         <td style="width:780px; border:solid 0.264583333mm #000000;"><table width="100%" cellpadding="0" cellspacing="0">
                                 <tr class="printBt">
                                     <td style="width:780px; padding-bottom:15px; padding-top:15px;" align="right">
-                                    <a href="javascript:window.print()"  style=" padding:8px 22px; background:#1b4ea2; letter-spacing:1px; text-decoration:None; font-size:16px; font-weight:500; color:#fff;">Print</a>
+                                        <a href="javascript:window.print()"  style=" padding:8px 22px; background:#1b4ea2; letter-spacing:1px; text-decoration:None; font-size:16px; font-weight:500; color:#fff;">Print</a>
                                     </td>
                                 </tr>
                                 <tr>
@@ -45,6 +45,9 @@
                                                             <td><strong>Name of Candidate</strong> <span>: <?= Yii::$app->student->identity->name; ?> </span></td>
                                                         </tr>
                                                         <tr>
+                                                            <td><strong>Stream</strong> <span>: <?= Yii::$app->student->identity->stream_code; ?> </span></td>
+                                                        </tr>
+                                                        <tr>
                                                             <td><strong>Reference No.</strong> <span>: <?= Yii::$app->student->identity->reference_no; ?> </span></td>
                                                         </tr>
                                                         <tr>
@@ -56,9 +59,11 @@
                                                         <tr>
                                                             <td><strong>Mother's Name</strong> <span>: <?= Yii::$app->student->identity->mother_name; ?></span></td>
                                                         </tr>
-                                                        <tr>
-                                                            <td><strong>Guardian's / Institution's Name</strong> <span>: <?= Yii::$app->student->identity->guardian_name ? Yii::$app->student->identity->guardian_name : 'N/A'; ?> </span></td>
-                                                        </tr>
+                                                        <?php if (Yii::$app->student->identity->orphan_id != 117) { ?>
+                                                            <tr>
+                                                                <td><strong>Guardian's / Institution's Name</strong> <span>: <?= Yii::$app->student->identity->guardian_name ? Yii::$app->student->identity->guardian_name : 'N/A'; ?> </span></td>
+                                                            </tr>
+                                                        <?php } ?>
                                                     </table></td>
                                                 <td valign="top" style="width:2%;" align="left">&nbsp;</td>
                                                 <td style="width:14%;" align="right"><table width="100%" cellpadding="0" cellspacing="0">
@@ -274,7 +279,7 @@
                                 <tr>
                                     <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
                                             <tr>
-                                                <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Previous Subjects Details</td>
+                                                <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Previous Qualification Details</td>
                                             </tr>
                                         </table>
                                         <table width="100%" cellpadding="0" cellspacing="0" class="detailTable twoColumn">
@@ -292,7 +297,46 @@
                             <!--....................--> 
 
                             <!--....................-->
-
+                            <table cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;">
+                                        <table width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Previous Subject Details</td>
+                                            </tr>
+                                        </table>
+                                        <table width="100%" cellpadding="0" cellspacing="0" class="detailTable subjectsColumn">
+                                            <thead>
+                                                <tr>
+                                                    <td><span>#</span></td>
+                                                    <td><span>Subject</span></td>
+                                                    <td><span>TOC</span></td>
+                                                    <td><span>Theory Marks</span></td>
+                                                    <td><span>Practical Marks</span></td>
+                                                    <td><span>Total</span></td>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <?php
+                                                    if (!empty($studentPreviousSubjects)) {
+                                                        $i = 1;
+                                                        ?>
+                                                        <?php foreach ($studentPreviousSubjects as $studentPrevSubject): ?>
+                                                            <tr>
+                                                                <td><?= $i++; ?></td>
+                                                                <td><?= $studentPrevSubject['subject_name']; ?></td>
+                                                                <td><?= $studentPrevSubject['is_transfer_of_credit'] == 1 ? 'Yes' : 'No'; ?></td>
+                                                                <td><?= $studentPrevSubject['transfer_of_credit_thory_mark'] ?></td>
+                                                                <td><?= $studentPrevSubject['transfer_of_credit_practical_mark'] ?></td>
+                                                                <td><?= $studentPrevSubject['transfer_of_credit_thory_mark'] + $studentPrevSubject['transfer_of_credit_practical_mark'] ?></td>
+                                                            </tr>
+                                                        <?php endforeach; ?>
+                                                    <?php } ?>
+                                            </tbody>
+                                            
+                                        </table></td>
+                                </tr>
+                            </table>
                             <table cellpadding="0" cellspacing="0" width="100%">
                                 <tr>
                                     <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;">
@@ -302,9 +346,11 @@
                                             </tr>
                                         </table>
                                         <table width="100%" cellpadding="0" cellspacing="0" class="detailTable threeColumn subjectsColumn">
-                                            <?php if (!empty($subjects)) {
-                                                $i = 1; ?>
-                                                    <?php foreach (array_chunk($subjects, 3) as $value): ?>
+                                            <?php
+                                            if (!empty($subjects)) {
+                                                $i = 1;
+                                                ?>
+                                                <?php foreach (array_chunk($subjects, 3) as $value): ?>
                                                     <tr>
                                                         <?php foreach ($value as $val) { ?>
                                                             <td><strong>Subject <?= $i++ ?></strong> <span>: <?= $val ?></span></td>
@@ -320,13 +366,13 @@
                                                         ?>
                                                     </tr>
                                                 <?php endforeach; ?>
-<?php } ?>
+                                            <?php } ?>
                                         </table></td>
                                 </tr>
                             </table>
 
                             <!--....................-->
-<?php if (Yii::$app->student->identity->stream_code <= 2) { ?>
+                            <?php if (Yii::$app->student->identity->stream_code <= 2) { ?>
                                 <table cellpadding="0" cellspacing="0" width="100%">
                                     <tr>
                                         <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
@@ -336,22 +382,22 @@
                                             </table>
                                             <table width="100%" cellpadding="0" cellspacing="0" class="detailTable twoColumn">
                                                 <?php if (!empty($studentStudyCentes)) { ?>
-        <?php foreach ($studentStudyCentes as $studyCenter): ?>
+                                                    <?php foreach ($studentStudyCentes as $studyCenter): ?>
                                                         <tr>
-                                                            <td colspan="2"><strong style="width:15%">Name</strong> <span style="width:83%">: <?= $studyCenter['name']; ?></span></td>
+                                                            <td colspan="2"><strong style="width:15%">Name</strong> <span style="width:83%">: <?= $studyCenter['code'] . ' -- ' . $studyCenter['name']; ?></span></td>
                                                         </tr>
                                                         <tr>
                                                             <td><strong>Address</strong> <span>: <?= $studyCenter['address1'] . ', ' . $studyCenter['address2'] . ', ' . $studyCenter['address3']; ?></span></td>
                                                             <td><strong>Preference</strong> <span>: <?= $studyCenter['perference']; ?></span></td>
                                                         </tr>
                                                     <?php endforeach; ?>
-    <?php } ?>
+                                                <?php } ?>
                                             </table></td>
                                     </tr>
                                 </table>
                             <?php } ?>
 
-<?php if (Yii::$app->student->identity->stream_code >= 3) { ?>
+                            <?php if (Yii::$app->student->identity->stream_code >= 3) { ?>
                                 <table cellpadding="0" cellspacing="0" width="100%">
                                     <tr>
                                         <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
@@ -361,7 +407,7 @@
                                             </table>
                                             <table width="100%" cellpadding="0" cellspacing="0" class="detailTable twoColumn">
                                                 <?php if (!empty($studentExamCentes)) { ?>
-        <?php foreach ($studentExamCentes as $examCenter): ?>
+                                                    <?php foreach ($studentExamCentes as $examCenter): ?>
                                                         <tr>
                                                             <td colspan="2"><strong style="width:15%">Name</strong> <span style="width:83%">: <?= $examCenter['name']; ?></span></td>
                                                         </tr>
@@ -370,11 +416,11 @@
                                                             <td><strong>Proposed Date</strong> <span>: <?= date('d-m-Y', strtotime($examCenter['proposed_date'])) ?></span></td>
                                                         </tr>
                                                     <?php endforeach; ?>
-    <?php } ?>
+                                                <?php } ?>
                                             </table></td>
                                     </tr>
                                 </table>
-<?php } ?>
+                            <?php } ?>
                             <!--....................-->
 
                             <table cellpadding="0" cellspacing="0" width="100%">
