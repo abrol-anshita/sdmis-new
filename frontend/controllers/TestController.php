@@ -8,6 +8,7 @@
 
 namespace frontend\controllers;
 
+use Yii;
 /**
  * Description of TestController
  *
