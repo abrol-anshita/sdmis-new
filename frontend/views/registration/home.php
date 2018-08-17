@@ -354,9 +354,10 @@ $this->registerJs('RegistrationController.createUpdate();');
                     </div>
                 </div>
                 <div class="stream-wrapper__links">
-                    <a href="<?= \yii\helpers\Url::toRoute(['/registration/locate-study-center'])?>">Locate (AI) (Study centre)</a>
-                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional Centre</a>
-                    <a href="<?= \yii\helpers\Url::toRoute(['/registration/check-admission-status'])?>">Check Admission Status</a>
+                    <a href="<?= \yii\helpers\Url::toRoute(['/registration/locate-study-center'])?>">Locate (AI) <span>(Study centre)</span></a>
+                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional <span>Centre</span></a>
+                    <a href="<?= \yii\helpers\Url::toRoute(['/registration/check-admission-status'])?>">Check Admission <span>Status</span></a>
+                    <a class="ondemand_results" href="http://results.nios.ac.in" target="_blank">On Demand <span>Results</span></a>
                 </div>
             </div>
         </div>

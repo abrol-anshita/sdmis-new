@@ -185,6 +185,7 @@
         @include margin(0 -15 30 -15);
         @include flexbox(); 
         @include justify-content(center); 
+        flex-wrap: wrap;
         @media #{$media-tablet} { 
             @include flex-direction(column,vertical); 
             @include margin(0 0 30 0);
@@ -194,19 +195,27 @@
             color: $white;
             @include font-size(20);
             @extend .font-exBold;
-            width: calc(100% / 2 - 30px);
+            width: calc(100% / 4 - 30px);
             @include margin(0 15);
             background: $clrs-2 none repeat scroll 0 0;
             text-align: center;
-            @include padding(15); 
-            width: $viewportSize;  
+            @include padding(15);    
             
             &:nth-child(2n) {
                 background: $clrs-1 none repeat scroll 0 0;
             }
-
+ 
+            @media #{$media-ipadPortrait} {  
+                width: calc(100% / 2 - 30px); 
+                @include margin-bottom(30);
+            }
             @media #{$media-tablet} {  
                 @include margin(7 0);
+                width: 100%;   
+            }
+            
+            span {
+                display: block;
             }
         }
     }
