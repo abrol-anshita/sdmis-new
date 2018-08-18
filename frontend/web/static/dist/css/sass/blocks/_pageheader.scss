@@ -81,7 +81,7 @@
                 width: $viewportSize;
                 max-width: 185px;
                 @media #{$media-tablet} {
-                    margin: 0 auto;
+                    margin: 0 auto; 
                 }
                 .user-info {
                     @include flexbox();
