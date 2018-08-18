@@ -45,16 +45,16 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 <ul class="sub-tabs">
                                     <li>
                                         <?php if(Yii::$app->student->isGuest): ?>
-                                            <a class="sub-tabs--links selected" href="#sub11">Register Here</a>
+                                        <a class="sub-tabs--links selected" id="sub11" href="javascript:;">Register Here</a>
                                         <?php endif; ?>
-                                        <a class="sub-tabs--links <?= !Yii::$app->student->isGuest ? 'selected' : '' ?>" href="#sub12">Eligibility Criteria</a>
-                                        <a class="sub-tabs--links" href="#sub13">Date of admission block - I</a>
-                                        <a class="sub-tabs--links" href="#sub14">Important Section</a> 
+                                        <a class="sub-tabs--links <?= !Yii::$app->student->isGuest ? 'selected' : '' ?>" id="sub12" href="javascript:;">Eligibility Criteria</a>
+                                        <a class="sub-tabs--links" id="sub13" href="javascript:;">Date of admission block - I</a>
+                                        <a class="sub-tabs--links" id="sub14" href="javascript:;">Important Section</a> 
                                     </li>
                                 </ul>
                                 <div class="sub-content">
                                     <?php if(Yii::$app->student->isGuest): ?>
-                                    <div class="sub-content--area first" id ="sub11">
+                                    <div class="sub-content--area first" id ="sub11C">
                                         <h4>You are Registring For Stream 1 (Block-1)</h4>
                                         <?php $form = ActiveForm::begin([ 'id' => 'SelectStreamForm' ]); ?>
                                             <input hidden="true" name="stream"  value="1" type="text" />
@@ -63,7 +63,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <?php ActiveForm::end(); ?>
                                     </div>
                                     <?php endif; ?>
-                                    <div class="sub-content--area <?= !Yii::$app->student->isGuest ? 'first' : '' ?>" id ="sub12">
+                                    <div class="sub-content--area <?= !Yii::$app->student->isGuest ? 'first' : '' ?>" id ="sub12C">
                                         <div class="stream__data"> 
                                             <h4>Eligibility Criteria</h4> 
                                             <div class="data--table">
@@ -107,7 +107,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             </div>  
                                         </div>
                                     </div>
-                                    <div class="sub-content--area" id ="sub13">
+                                    <div class="sub-content--area" id ="sub13C">
                                         <div class="stream__data"> 
                                             <h4>Date of admission block - I</h4>
                                             <div class="data--table">
@@ -138,7 +138,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             </div>  
                                         </div>
                                     </div>
-                                    <div class="sub-content--area" id ="sub14">
+                                    <div class="sub-content--area" id ="sub14C">
                                         <div class="stream__data">
                                             <h4>Important Section</h4>
                                             <div class="is__button--left">
@@ -158,16 +158,16 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 <ul class="sub-tabs">
                                     <li>
                                         <?php if(Yii::$app->student->isGuest): ?>
-                                            <a class="sub-tabs--links selected" href="#sub21">Register Here</a>
+                                        <a class="sub-tabs--links selected" id="sub21" href="javascript:;">Register Here</a>
                                         <?php endif; ?>
-                                        <a class="sub-tabs--links <?= !Yii::$app->student->isGuest ? 'selected' : '' ?>" href="#sub22">Instructions for learners</a>
-                                        <a class="sub-tabs--links" href="#sub23">Important Information</a>
-                                        <a class="sub-tabs--links" href="#sub24">Important Section</a> 
+                                        <a class="sub-tabs--links <?= !Yii::$app->student->isGuest ? 'selected' : '' ?>" id="sub22" href="javascript:;">Instructions for learners</a>
+                                        <a class="sub-tabs--links" id="sub23" href="javascript:;">Important Information</a>
+                                        <a class="sub-tabs--links" id="sub24" href="javascript:;">Important Section</a> 
                                     </li>
                                 </ul>
                                 <div class="sub-content">
                                     <?php if(Yii::$app->student->isGuest): ?>
-                                    <div class="sub-content--area first" id ="sub21">
+                                    <div class="sub-content--area first" id ="sub21C">
                                         <h4>You are Registring For On Demand</h4>
                                         <?php $form = ActiveForm::begin([ 'id' => 'ondemand' ]); ?>
                                             <input hidden="true" name="stream"  value="3" type="text" />
@@ -176,14 +176,14 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <?php ActiveForm::end(); ?>
                                     </div>
                                     <?php endif; ?>
-                                    <div class="sub-content--area <?= !Yii::$app->student->isGuest ? 'first' : '' ?>" id ="sub22">
+                                    <div class="sub-content--area <?= !Yii::$app->student->isGuest ? 'first' : '' ?>" id ="sub22C">
                                         <div class="stream__data"> 
                                             <h4>Instructions for learners wanting to appear in October- November, 2018 Examinations</h4> 
                                             <p>Eligibility: On-line admission is open for all those learners who had appeared in the Public Examination of Secondary/Senior Secondary Levels from any recognized Examination Board but could not clear or who were eligible but could not appear in the Public Examination of Secondary/Senior Secondary Levels from any recognized Examination Board. </p>
                                                
                                         </div>
                                     </div>
-                                    <div class="sub-content--area" id ="sub23">
+                                    <div class="sub-content--area" id ="sub23C">
                                         <div class="stream__data"> 
                                             <h4>Important Information - On Line Admission</h4>
                                             <div class="data--table">
@@ -211,7 +211,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             </div>  
                                         </div>
                                     </div>
-                                    <div class="sub-content--area" id ="sub24">
+                                    <div class="sub-content--area" id ="sub24C">
                                         <div class="stream__data">
                                             <h4>Important Section</h4>
                                             <div class="is__button--left">
@@ -228,17 +228,17 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 <ul class="sub-tabs">
                                     <li>
                                         <?php if(Yii::$app->student->isGuest): ?>
-                                            <a class="sub-tabs--links selected" href="#sub31">Register Here</a>
+                                            <a class="sub-tabs--links selected" id ="sub31" href="javascript:;">Register Here</a>
                                         <?php endif; ?>
-                                        <a class="sub-tabs--links <?= !Yii::$app->student->isGuest ? 'selected' : '' ?>" href="#sub32">The Aim</a>
-                                        <a class="sub-tabs--links" href="#sub33">Coordination and Contact Point</a>
-                                        <a class="sub-tabs--links" href="#sub34">Other Information</a> 
-                                        <a class="sub-tabs--links" href="#sub35">Important Section</a> 
+                                        <a class="sub-tabs--links <?= !Yii::$app->student->isGuest ? 'selected' : '' ?>" id ="sub32" href="javascript:;">The Aim</a>
+                                        <a class="sub-tabs--links" id ="sub33" href="javascript:;">Coordination and Contact Point</a>
+                                        <a class="sub-tabs--links" id ="sub34" href="javascript:;">Other Information</a> 
+                                        <a class="sub-tabs--links" id ="sub35" href="javascript:;">Important Section</a> 
                                     </li>
                                 </ul>
                                 <div class="sub-content">
                                     <?php if(Yii::$app->student->isGuest): ?>
-                                    <div class="sub-content--area first" id ="sub31">
+                                    <div class="sub-content--area first" id ="sub31C">
                                         <h4>You are Registring For NEPIA (Army Only)</h4>
                                         <?php $form = ActiveForm::begin([ 'id' => 'nepia' ]); ?>
                                             <input hidden="true" name="stream"  value="1" type="text" />
@@ -248,7 +248,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <?php ActiveForm::end(); ?>
                                     </div>
                                     <?php endif; ?>
-                                    <div class="sub-content--area <?= !Yii::$app->student->isGuest ? 'first' : '' ?>" id ="sub32">
+                                    <div class="sub-content--area <?= !Yii::$app->student->isGuest ? 'first' : '' ?>" id ="sub32C">
                                         <div class="stream__data"> 
                                             <h4>(NIOS Education Project for the Indian Army)</h4> 
                                             <h5>The Aim</h5>
@@ -256,7 +256,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                
                                         </div>
                                     </div>
-                                    <div class="sub-content--area" id ="sub33">
+                                    <div class="sub-content--area" id ="sub33C">
                                         <div class="stream__data"> 
                                             <h4>Coordination and Contact Point</h4>
                                             <div class="fees__wrapper__block"> 
@@ -315,7 +315,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             </div>  
                                         </div>
                                     </div>
-                                    <div class="sub-content--area" id ="sub34">
+                                    <div class="sub-content--area" id ="sub34C">
                                         <div class="stream__data"> 
                                             <h4>Functions of NEPIA Study Centres:</h4>
                                             <div class="data--table">
@@ -382,7 +382,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             <h4>For any query/clarification Please feel free to write to skp@nios.ac.in or sap@nios.ac.in</h4>
                                         </div>
                                     </div>
-                                     <div class="sub-content--area" id ="sub35">
+                                     <div class="sub-content--area" id ="sub35C">
                                         <div class="stream__data">
                                             <h4>Important Section</h4>
                                             <div class="is__button--left">
@@ -399,13 +399,13 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 <!-- Begin Custom tabbing -->
                                 <ul class="sub-tabs">
                                     <li>
-                                        <a class="sub-tabs--links selected" href="#sub41">Important Links</a>
-                                        <a class="sub-tabs--links" href="#sub42">Important Instructions</a>
-                                        <a class="sub-tabs--links" href="#sub43">Related Links</a> 
+                                        <a class="sub-tabs--links selected" id="sub41" href="javascript:;">Important Links</a>
+                                        <a class="sub-tabs--links" id="sub42" href="javascript:;">Important Instructions</a>
+                                        <a class="sub-tabs--links" id="sub43" href="javascript:;">Related Links</a> 
                                     </li>
                                 </ul>
                                 <div class="sub-content">
-                                    <div class="sub-content--area first" id ="sub41"> 
+                                    <div class="sub-content--area first" id="sub41C"> 
                                         <div class="stream-wrapper__links">
                                             <a href="/registration/locate-study-center">Locate (AI) <span>(Study centre)</span></a>
                                             <a href="http://frontend.nios-product.com/static/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional <span>Centre</span></a>
@@ -413,7 +413,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             <a class="ondemand_results" href="http://results.nios.ac.in" target="_blank">On Demand <span>Results</span></a>
                                         </div>
                                     </div>
-                                    <div class="sub-content--area" id ="sub42">
+                                    <div class="sub-content--area" id="sub42C">
                                         <div class="stream__data"> 
                                             <h4>Important Instructions</h4> 
                                             <ul class="listview__numerical">
@@ -432,7 +432,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             </ul> 
                                         </div>
                                     </div>
-                                    <div class="sub-content--area" id ="sub43">
+                                    <div class="sub-content--area" id="sub43C">
                                         <div class="stream__data"> 
                                             <h4>Related Links</h4> 
                                             <div class="otherlinks__wrapper">

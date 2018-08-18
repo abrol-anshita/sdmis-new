@@ -115,14 +115,14 @@ $(function () {
     // custom tabbing function
     $(".stream__content .sub-content--area").hide();
     $(".stream__content .sub-content--area.first").show();
-    $(".stream__content .sub-tabs li a").on('click', function () {
-        var tabsID = $(this).attr('href');
+    $(".stream__content .sub-tabs li a").on('click', function (e) {
+        var tabsID = $(this).attr('id');
         if (!$(this).hasClass('selected')) {
             $(this).closest('.sub-tabs').find('li a').removeClass('selected');
             $(this).addClass('selected');
-            var itemId = tabsID.substring(1, tabsID.length);
-            $('#'+itemId).closest('.sub-content').find(".sub-content--area").hide();
-            $('#' + itemId).fadeIn('slow');
+            //var itemId = tabsID.substring(1, tabsID.length);
+            $('#'+tabsID + 'C').closest('.sub-content').find(".sub-content--area").hide();
+            $('#' + tabsID + 'C').fadeIn('slow');
         }
     });
 });
