@@ -33,7 +33,7 @@ $(function () {
         }
     });
 
-    $(".onload__wrapper--content .close").click(function () {
+    $(".onload__wrapper--content .close, .continue2home").click(function () {
         $(".onload__wrapper").hide();
     });
     /***********************************/

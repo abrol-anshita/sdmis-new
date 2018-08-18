@@ -6,11 +6,12 @@ use yii\helpers\Url;
 $this->registerJs('RegistrationController.createUpdate();');
 ?>
 <div class="onload__wrapper">
-    <div class="onload__wrapper--content">
+    <div class="onload__wrapper--content text-center">
         <span class="fa fa-close close"></span>
         <figure> 
             <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/PopUpLateFee200.jpg" class="img-fluid"> 
         </figure>
+        <button type="submit" class="button blue button--small continue2home button--radius">Continue to home</button>
     </div>
 </div>
 <div class="streams__wrapper">
