@@ -12,6 +12,10 @@
         }
         &--logo {
             width: 320px;
+            @media #{$media-phone} {   
+                width: 290px;
+            }
+            
             img {
                 display: block;
             }

@@ -133,4 +133,7 @@
     &:focus {
         outline: none !important;
     }
+    @media #{$media-ipadSmall} {    
+        @include margin-bottom(3);
+    }
 }
