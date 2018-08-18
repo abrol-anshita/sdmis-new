@@ -5,6 +5,14 @@ use yii\bootstrap\ActiveForm;
 use yii\helpers\Url;
 $this->registerJs('RegistrationController.createUpdate();');
 ?>
+<div class="onload__wrapper">
+    <div class="onload__wrapper--content">
+        <span class="fa fa-close close"></span>
+        <figure> 
+            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/PopUpLateFee200.jpg" class="img-fluid"> 
+        </figure>
+    </div>
+</div>
 <div class="streams__wrapper">
     <div class="container">
         <div class="row">
@@ -38,7 +46,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <?php if(Yii::$app->student->isGuest): ?>
                                             <a class="sub-tabs--links selected" href="#sub11">Register Here</a>
                                         <?php endif; ?>
-                                        <a class="sub-tabs--links" href="#sub12">Eligibility Criteria</a>
+                                        <a class="sub-tabs--links <?= !Yii::$app->student->isGuest ? 'selected' : '' ?>" href="#sub12">Eligibility Criteria</a>
                                         <a class="sub-tabs--links" href="#sub13">Date of admission block - I</a>
                                         <a class="sub-tabs--links" href="#sub14">Important Section</a> 
                                     </li>
@@ -141,29 +149,6 @@ $this->registerJs('RegistrationController.createUpdate();');
                                      
                                 </div>
                                 <!-- End Custom tabbing -->
-                                
-                                
-<!--                                <ul class="nav nav-tabs sub--tabs">
-                                    <li class="nav-item">
-                                        <a class="nav-link active" data-toggle="tab" href="#subtab1menu1">Register Here</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" data-toggle="tab" href="#subtab1menu2">Eligibility Criteria</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" data-toggle="tab" href="#subtab1menu3">Date of admission block - I</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" data-toggle="tab" href="#subtab1menu4">Important Section</a>
-                                    </li>
-
-                                </ul>
-                                <div class="tab-content sub--content">
-                                    <div class="tab-pane active p-0" id="subtab1menu1"> Register asdf asdf</div>
-                                    <div class="tab-pane fade p-0" id="subtab1menu2">Eligibility area</div>
-                                    <div class="tab-pane fade p-0" id="subtab1menu3">Date of admission</div>
-                                    <div class="tab-pane fade p-0" id="subtab1menu4">Important</div> 
-                                </div>-->
                             </div> 
                         </div> 
                         <div class="tab-pane fade p-0" id="tab2"> 
@@ -174,7 +159,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <?php if(Yii::$app->student->isGuest): ?>
                                             <a class="sub-tabs--links selected" href="#sub21">Register Here</a>
                                         <?php endif; ?>
-                                        <a class="sub-tabs--links" href="#sub22">Instructions for learners</a>
+                                        <a class="sub-tabs--links <?= !Yii::$app->student->isGuest ? 'selected' : '' ?>" href="#sub22">Instructions for learners</a>
                                         <a class="sub-tabs--links" href="#sub23">Important Information</a>
                                         <a class="sub-tabs--links" href="#sub24">Important Section</a> 
                                     </li>
@@ -244,7 +229,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <?php if(Yii::$app->student->isGuest): ?>
                                             <a class="sub-tabs--links selected" href="#sub31">Register Here</a>
                                         <?php endif; ?>
-                                        <a class="sub-tabs--links" href="#sub32">The Aim</a>
+                                        <a class="sub-tabs--links <?= !Yii::$app->student->isGuest ? 'selected' : '' ?>" href="#sub32">The Aim</a>
                                         <a class="sub-tabs--links" href="#sub33">Coordination and Contact Point</a>
                                         <a class="sub-tabs--links" href="#sub34">Other Information</a> 
                                         <a class="sub-tabs--links" href="#sub35">Important Section</a> 
