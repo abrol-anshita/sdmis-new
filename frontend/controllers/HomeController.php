@@ -160,6 +160,10 @@ class HomeController extends AppController
     {
         return $this->render('vocal-home'); 
     }
+    public function actionNewHome()
+    {
+        return $this->render('new-home'); 
+    }
     
 }
 

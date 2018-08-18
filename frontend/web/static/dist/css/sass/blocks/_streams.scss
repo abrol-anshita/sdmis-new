@@ -355,3 +355,102 @@
         background: $blue none repeat scroll 0 0;
     }
 }
+
+
+/* New Design Start */
+.streams__wrapper {
+    background: $white none repeat scroll 0 0; 
+    @include margin(-20 0);
+    
+    &-banner {
+        @include margin(10 0);
+    }
+    
+    &-stream {
+        .main--tabs {
+            margin-left: -6px;
+            margin-right: -6px;
+            border-bottom: 0px;
+            
+            li {
+                width: calc(100% / 4 - 12px); 
+                color: $white;
+                @include font-size(14);
+                @extend .font-regular; 
+                text-align: center;  
+                @include margin(6); 
+                position: relative;
+                border: 0;
+                
+                a {
+                    @include padding(15);
+                    display: block;
+                    background: lighten($blue,8%) none repeat scroll 0 0;
+                    border: 0;
+                    border-radius: 0;
+                    @include transition(all 0.3 ease-in-out);
+                    
+                    &:focus, &:hover {
+                        background: darken($blue,12%) none repeat scroll 0 0;
+                    }
+
+                    &.active {
+                        background: darken($blue,12%) none repeat scroll 0 0 !important;
+                        color: $white !important;
+                    }
+                }
+                
+                &.active {
+                     background: darken($blue,12%) none repeat scroll 0 0 !important;
+                     color: $white !important;
+                }
+            }
+        }
+        .main--content {
+            @include margin-top(30);
+            @include margin-bottom(30);
+        }
+    }
+}
+
+.stream__content {
+    @include flexbox();   
+    
+    .sub--tabs {
+        width: 300px;
+        li {
+            width: $viewportSize;
+            color: $white;
+            @include font-size(14);
+            @extend .font-regular; 
+            text-align: left;
+
+            a {
+                display: block;
+                @include padding(15); 
+                background: lighten($blue,8%) none repeat scroll 0 0;
+                border: 0;
+                border-radius: 0;
+                @include transition(all 0.3 ease-in-out);
+
+                &:focus, &:hover {
+                    background: #f58700 none repeat scroll 0 0;
+                }
+
+                &.active {
+                    background: #f58700 none repeat scroll 0 0 !important;
+                    color: $white !important;
+                }
+            }
+            &.active, &:first-child {
+                background: #f58700 none repeat scroll 0 0 !important;
+                color: $white !important;
+            }
+        }
+    }
+     
+    .sub--content {
+        width: calc(100% - 300px);
+        @include padding-left(20);
+    }
+}
