@@ -209,16 +209,18 @@ class StudentDocument extends BaseStudentDocument
         }
 
         $studentModel = self::findByStudentId($studentId, [
-           'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'rejectedOnly' => true
         ]);
         
         if(empty($studentModel)){
            return $data;
         }
 
-        $comments = \common\models\Notification::getStudentDocumentComments($studentId);
-        
         foreach($studentModel as $value){
+            $comments = \common\models\Notification::getStudentDocumentComments($studentId, [
+                'studentDocumentId' => $value['id']
+            ]);
             if(array_key_exists($value['id'], $comments)){
                 $data[$value['type']] = $comments[$value['id']];
             }else{

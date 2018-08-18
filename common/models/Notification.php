@@ -90,18 +90,22 @@ class Notification extends BaseNotification
         return FALSE;
     }
     
-    public static function getStudentDocumentComments($studentId = NULL)
+    public static function getStudentDocumentComments($studentId = NULL, $params = [])
     {
         $data = [];
         if(empty($studentId)){
             return $data;
         }
         
-        $params = [
+        $postParams = [
             'studentId' => $studentId,
             'orderBy' => ['id' => SORT_DESC]
         ];
-        $modelData = self::findByParams($params);
+        
+        if(!empty($params['studentDocumentId'])){
+            $postParams['studentDocumentId'] = $params['studentDocumentId'];
+        }
+        $modelData = self::findByParams($postParams);
         if(empty($modelData)){
             return $data;
         }
