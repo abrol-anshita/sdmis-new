@@ -328,7 +328,7 @@ class StudentController extends \yii\console\Controller
 
     public function actionBulkInsert()
     { //436464
-        $query = "SELECT id, guid, name,enrollment_no,reference_no FROM registrations where id > 436479";
+        $query = "SELECT id, guid, name,enrollment_no,reference_no FROM registrations where id = 436482";
         $students = Yii::$app->remotedb->createCommand($query)->queryAll();
         if (!empty($students)) {
             $studentDataList = array_chunk($students, 50);
