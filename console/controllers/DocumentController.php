@@ -26,7 +26,7 @@ class DocumentController extends \yii\console\Controller
 
         ini_set('memory_limit', '-1');
         
-        $query = "SELECT * FROM registration_documents";
+        $query = "SELECT * FROM registration_documents WHERE is_processed = 0 LIMIT 20000";
         $documents = Yii::$app->remotedb->createCommand($query)->queryAll();
 
         $docArr = [];
@@ -38,10 +38,14 @@ class DocumentController extends \yii\console\Controller
                     'is_approved' => $document['status'],
                     'modified_date' => strtotime($document['modified_on'])
                 ];
+                
+                $update = "UPDATE registration_documents SET is_processed = 1 WHERE id =".$document['id'];
+                \Yii::$app->remotedb->createCommand($update)->execute();
             }
             
             $docList = array_chunk($docArr, 5000);
             foreach ($docList as $doc) {
+                
                 Yii::$app->db->createCommand()->batchInsert('student_document', ['student_id', 'type', 'is_approved', 'modified_date'], $doc)->execute();
             }
         }

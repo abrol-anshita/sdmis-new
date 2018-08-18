@@ -45,7 +45,7 @@ class StudentController extends \yii\console\Controller
         $exServiceman = [128,129];
         $partAdmission = [130, 131];
         
-        $query = "SELECT * FROM registrations WHERE is_processed = 0 LIMIT 10";
+        $query = "SELECT * FROM registrations WHERE is_processed = 0 LIMIT 20000";
         
         $existRegionalCenter = Yii::$app->remotedb->createCommand("SELECT * FROM regional_centers")->queryAll(); 
         $regionalCodeArr = \yii\helpers\ArrayHelper::map($existRegionalCenter, 'id', 'name');
