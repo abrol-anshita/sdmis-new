@@ -15,6 +15,7 @@ class LoginForm extends Model
     public $username;
     public $password;
     public $rememberMe = true;
+    public $captcha;
 
     private $_user;
 
@@ -27,6 +28,7 @@ class LoginForm extends Model
             // username and password are both required
             [['username'], 'required','message' => 'Username or email cannot be blank.'],
             [[ 'password'], 'required'],
+            [[ 'captcha'], 'required'],
             
             // rememberMe must be a boolean value
             ['rememberMe', 'boolean'],

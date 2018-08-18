@@ -28,11 +28,16 @@ $this->params['breadcrumbs'][] = $this->title;
                 ->passwordInput(['placeholder' => 'Password', 'class' => 'form-control is__form__field'])
                 ->label('<label class="is__form__label">Password</label>');
         ?>
-        <?= $form->field($model, 'captcha')->widget(Captcha::className(), [
+        <?=
+        $form->field($model, 'captcha')->widget(Captcha::className(), [
+            'captchaAction' => yii\helpers\Url::toRoute(['auth/captcha']),
             'template' => '{image}{input}',
-            
-        ]) 
-        //->textInput(['class' => 'form-control is__form__field']);
+            'options' => [
+                'class' => 'form-control is__form__field'
+            ]
+        ])
+        ?>
+
         ?>
         <div class="form-group section__inline">
             <div class="checkbox pull-left field-RememberMe">

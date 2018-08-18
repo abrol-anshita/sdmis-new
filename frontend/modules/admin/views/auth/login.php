@@ -40,6 +40,16 @@ $this->params['breadcrumbs'][] = $this->title;
             'placeholder' => 'Password'
         ]);
         ?>
+     <?=
+        $form->field($model, 'captcha')->widget(yii\captcha\Captcha::className(), [
+            'captchaAction' => yii\helpers\Url::toRoute(['auth/captcha']),
+            'template' => '{image}{input}',
+            'options' => [
+                'class' => 'form-control is__form__field'
+            ]
+        ])
+        ?>
+       
     <div class="row">
         <div class="col-md-6 col-sm-6 col-xs-6 mob-fullwidth-599">
             <?=

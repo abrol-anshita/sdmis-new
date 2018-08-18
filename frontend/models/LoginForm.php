@@ -29,6 +29,7 @@ class LoginForm extends Model
             // username and password are both required
             [['username'], 'required', 'message' => 'Username or email cannot be blank.'],
             [['password'], 'required'],
+            [['captcha'], 'required'],
             // rememberMe must be a boolean value
             ['rememberMe', 'boolean'],
             // password is validated by validatePassword()
@@ -69,6 +70,7 @@ class LoginForm extends Model
      */
     public function login()
     {
+        return false;
         if ($this->validate()) {
             Student::updateAll(['is_ftl' => 1], 'id=:id', [':id' => $this->_student->id]);
             return Yii::$app->student->login($this->getStudent(), $this->rememberMe ? 3600 * 24 * 30 : 0);

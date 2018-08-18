@@ -15,7 +15,7 @@ class StudentController extends \yii\console\Controller
     {
         ini_set('memory_limit', '-1');
         
-        $query = "SELECT id, mobile_no FROM student WHERE password_hash IS NULL ORDER BY id DESC LIMIT 100";
+        $query = "SELECT id, mobile_no FROM student LIMIT 50000";
         $studentModel =Yii::$app->db->createCommand($query)->queryAll();
                
         $records = [];
@@ -30,7 +30,7 @@ class StudentController extends \yii\console\Controller
             }
         }
         
-        $studentDataList = array_chunk($records, 100);
+        $studentDataList = array_chunk($records, 500);
         foreach ($studentDataList as $studentData) {
             Yii::$app->db->createCommand()->batchInsert('student_password', ['id', 'password_hash', 'auth_key', 'api_auth_token'], $studentData)->execute();
         }
