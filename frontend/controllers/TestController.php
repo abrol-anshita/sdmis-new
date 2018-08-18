@@ -23,18 +23,17 @@ class TestController extends \yii\web\Controller
    
     public function actionConnection()
     {
-        $query = "SELECT id, mobile_no FROM student WHERE password_hash IS NULL LIMIT 10";
-        $studentModel = Yii::$app->remotedb->createCommand($query)->queryAll();
+        $query = "SELECT id, mobile_no FROM student WHERE password_hash IS NULL LIMIT 100";
+        $studentModel = Yii::$app->db->createCommand($query)->queryAll();
 
-        $counter = 1;
-
+        $counter = 0;
         if ($studentModel !== NULL) {
             foreach ($studentModel as $student) {
                 $id = $student['id'];
                 $password_hash = \Yii::$app->security->generatePasswordHash($student['mobile_no']);
                 $auth_key = $api_auth_token = \Yii::$app->security->generateRandomString();
                 $dd = "UPDATE student SET password_hash = '$password_hash', auth_key='$auth_key', api_auth_token ='$api_auth_token' WHERE id = $id";
-                \Yii::$app->remotedb->createCommand($dd)->execute();
+                \Yii::$app->db->createCommand($dd)->execute();
                 $counter++;
             }
            
