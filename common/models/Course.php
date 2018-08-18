@@ -94,4 +94,14 @@ class Course extends BaseCourse
         }
         return '';
     }
+    
+    public static function getCourseCodeByName($courseName)
+    {
+        $data = self::find()->where('name LIKE :query')
+                ->addParams([':query'=> '%'.$courseName.'%'])->one();
+        if(!empty($data)){
+            return $data['code'];
+        }
+        return '';
+    }
 }
