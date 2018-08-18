@@ -323,9 +323,9 @@ class RegistrationForm extends \yii\base\Model {
             [['x_passing_year', 'x_roll_number'], 'string'],
             [['pursuing_pilot_licence', 'x_board'], 'integer'],
             [['x_passing_year', 'x_roll_number', 'x_board'], 'required', 'when' => function ($model) {
-                    return $model->course_code == 2;
+                    return $model->course_code == \common\models\Course::SENIOR_SECONDARY;
                 }, 'whenClient' => "function (attribute, value) {
-                return $('#registrationform-course_code').val() == '2';
+                return $('#registrationform-course_code').val() == '3';
                 }"
                 , 'on' => self::SCENARIO_SECOND_STEP
             ],
@@ -1852,10 +1852,10 @@ class RegistrationForm extends \yii\base\Model {
             $this->isSignatureUpload = 0;
         }
         
-        if( Yii::$app->student->identity->course_code == 2 && 
+        if( Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY && 
                 in_array(\common\models\StudentDocument::X_CERTIFICATE, $docs)){
             $this->isXCertiUpload = 1;
-        }else if(Yii::$app->student->identity->course_code == 2){
+        }else if(Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY){
             $this->isXCertiUpload = 0;
         }else{
             $this->isXCertiUpload = 1;

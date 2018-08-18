@@ -137,7 +137,7 @@ class ListType extends BaseListType
         $listModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = \yii\helpers\ArrayHelper::map($listModel, 'id', 'name');
         if($type == \common\models\ListType::PREVIOUS_QUAL && isset($params['courseCode']) && !empty($params['courseCode'])){
-            if($params['courseCode'] != 2){
+            if($params['courseCode'] != \common\models\Course::SENIOR_SECONDARY){
 //                unset($list[132]);
                 unset($list[133]);
                 unset($list[134]);

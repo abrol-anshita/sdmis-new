@@ -172,7 +172,7 @@ $form = ActiveForm::begin([
                                 <span class="is__review-section__list--field">Are You Applying Under Part Admission or Dual Enrollment</span>
                                 <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->part_admission); ?></span>
                             </li>
-                            <?php if (Yii::$app->student->identity->course_code == 2) { ?>
+                            <?php if (Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
                                 <li class="third">
                                     <span class="is__review-section__list--field">Persuing Pilot Licence</span>
                                     <span class="is__review-section__list--detail"><?= !empty(Yii::$app->student->identity->persuing_pilot_licence) ? 'Yes' : 'No'; ?></span>
@@ -191,7 +191,7 @@ $form = ActiveForm::begin([
                             <?php } ?>
                         </ul>    
                     </div>
-                    <?php if (Yii::$app->student->identity->course_code == 2) { ?>
+                    <?php if (Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Xth Board Exam Details</span> <a class="icon" href="<?= Url::toRoute(['basic-detail']) ?>"><span class="fa fa-pencil"></span></a></div>
                             <ul class="is__review-section__list">

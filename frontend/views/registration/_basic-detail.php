@@ -451,7 +451,7 @@ $form = ActiveForm::begin([
                                                     ->label('<span class="is__form__label--title">Your Previous Qualification</span>');
                                             ?>
                                         </div>
-                                        <?php if ($model->course_code == 2) { ?>
+                                        <?php if ($model->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
                                             <div class="col-12 col-md-6">
                                                 <?=
                                                         $form->field($model, 'pursuing_pilot_licence', [
@@ -487,7 +487,7 @@ $form = ActiveForm::begin([
                             </div>
                         </div>
                     </div>
-                    <?php if ($model->course_code == 2) { ?>
+                    <?php if ($model->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
                         <div class="card">
                             <div class="card-header is__accordion__header" id="headingFour">
                                 <h5 class="mb-0">

@@ -357,7 +357,7 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isOtherCertiUpload')->hiddenInput()->label(false); ?>
                                         </div>
-                                        <?php if (Yii::$app->student->identity->course_code == 2) { ?>
+                                        <?php if (Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
                                             <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::X_CERTIFICATE]) ? 
                                             'document__withdata' : 'col-md-6'?>">
                                                 <?php if(in_array($docStatus[\common\models\StudentDocument::X_CERTIFICATE], [0, 2, 3])){ ?>

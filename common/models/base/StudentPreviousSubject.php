@@ -29,6 +29,13 @@ class StudentPreviousSubject extends \yii\db\ActiveRecord
     {
         return 'student_previous_subject';
     }
+    
+    public static function primaryKey()
+    {
+        return [
+            'student_id', 'subject_code'
+        ];
+    }
 
     /**
      * {@inheritdoc}

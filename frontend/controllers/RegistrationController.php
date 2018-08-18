@@ -113,9 +113,9 @@ class RegistrationController extends AppController {
                     $model->command_id = NULL;
                 }
 
-                if (Yii::$app->session->get('stream_code') == 3 && $model->course_code == 2) {
+                if (Yii::$app->session->get('stream_code') == 3 && $model->course_code == \common\models\Course::SENIOR_SECONDARY) {
                     Yii::$app->session->set('stream_code', 4);
-                } else if (Yii::$app->session->get('stream_code') == 4 && $model->course_code == 1) {
+                } else if (Yii::$app->session->get('stream_code') == 4 && $model->course_code == \common\models\Course::SECONDARY) {
                     Yii::$app->session->set('stream_code', 3);
                 }
                 
