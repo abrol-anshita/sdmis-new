@@ -8,7 +8,6 @@
                     </figure>
                 </div>
                 <div class="streams__wrapper-stream">
-                    <!-- Nav tabs -->
                     <ul class="nav nav-tabs main--tabs">
                         <li class="nav-item">
                             <a class="nav-link active" data-toggle="tab" href="#tab1">Stream 1 (Block -1)</a>
@@ -23,12 +22,30 @@
                             <a class="nav-link" data-toggle="tab" href="#tab5">What's New</a>
                         </li>
                     </ul>
-
-                    <!-- Tab panes -->
                     <div class="tab-content main--content">
                         <div class="tab-pane active p-0" id="tab1">
-                            <div class="stream__content"> 
-                                <ul class="nav nav-tabs sub--tabs">
+                            <div class="stream__content">
+                                <!-- Begin Custom tabbing -->
+                                <ul class="sub-tabs">
+                                    <li>
+                                        <a class="sub-tabs--links selected" href="#sub11">Register Here</a>
+                                        <a class="sub-tabs--links" href="#sub12">Register 2</a>
+                                        <a class="sub-tabs--links" href="#sub13">Register 3</a>
+                                        <a class="sub-tabs--links" href="#sub14">Register 4</a>
+                                        <a class="sub-tabs--links" href="#sub15">Register 5</a>
+                                    </li>
+                                </ul>
+                                <div class="sub-content">
+                                    <div class="sub-content--area" id ="sub11"> Register asdf asdf</div>
+                                    <div class="sub-content--area" id ="sub12">Eligibility area</div>
+                                    <div class="sub-content--area" id ="sub13">Date of admission</div>
+                                    <div class="sub-content--area" id ="sub14">Important</div> 
+                                    <div class="sub-content--area" id ="sub15">Important 4</div> 
+                                </div>
+                                <!-- End Custom tabbing -->
+                                
+                                
+<!--                                <ul class="nav nav-tabs sub--tabs">
                                     <li class="nav-item">
                                         <a class="nav-link active" data-toggle="tab" href="#subtab1menu1">Register Here</a>
                                     </li>
@@ -48,7 +65,7 @@
                                     <div class="tab-pane fade p-0" id="subtab1menu2">Eligibility area</div>
                                     <div class="tab-pane fade p-0" id="subtab1menu3">Date of admission</div>
                                     <div class="tab-pane fade p-0" id="subtab1menu4">Important</div> 
-                                </div>
+                                </div>-->
                             </div> 
                         </div> 
                         <div class="tab-pane fade p-0" id="tab2"> asdf</div>
@@ -60,4 +77,3 @@
         </div>
     </div> 
 </div>
-      

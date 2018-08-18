@@ -324,7 +324,7 @@
             background: $blue none repeat scroll 0 0;
             color: $white;
             @include font-size(14);
-            @extedn .font-exBold;
+            @extend .font-exBold;
             @include padding(8 12);
             @include border-radius(5px); 
             opacity: 0.5;
@@ -416,7 +416,7 @@
 .stream__content {
     @include flexbox();   
     
-    .sub--tabs {
+    .sub-tabs {
         width: 300px;
         li {
             width: $viewportSize;
@@ -425,7 +425,7 @@
             @extend .font-regular; 
             text-align: left;
 
-            a {
+            a { 
                 display: block;
                 @include padding(15); 
                 background: lighten($blue,8%) none repeat scroll 0 0;
@@ -437,19 +437,19 @@
                     background: #f58700 none repeat scroll 0 0;
                 }
 
-                &.active {
+                &.selected {
                     background: #f58700 none repeat scroll 0 0 !important;
                     color: $white !important;
                 }
             }
-            &.active, &:first-child {
+            &.selected, &:first-child {
                 background: #f58700 none repeat scroll 0 0 !important;
                 color: $white !important;
             }
         }
     }
      
-    .sub--content {
+    .sub-content {
         width: calc(100% - 300px);
         @include padding-left(20);
     }
