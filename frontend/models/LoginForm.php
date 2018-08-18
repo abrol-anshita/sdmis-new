@@ -27,7 +27,7 @@ class LoginForm extends Model
     {
         return [
             // username and password are both required
-            [['username'], 'required', 'message' => 'Username number cannot be blank.'],
+            [['username'], 'required', 'message' => 'Username or email cannot be blank.'],
             [['password'], 'required'],
             // rememberMe must be a boolean value
             ['rememberMe', 'boolean'],

@@ -17,19 +17,19 @@ use yii\helpers\Url;
                         <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/student-portal.png" alt="Studnet portal logo" class="img-fluid" />
                     </a>
                     <div class="header__main__rs">
-                        <!-- <div class="header__main__rs__info">
+                        <div class="header__main__rs__info">
                             <ul>
                                 <li>
                                     <span class="icon"><i class="fa fa-phone"></i></span>
                                     <span class="resHide">Toll Free :</span> <span>1800-180-9393</span>
                                 </li>
                             </ul>
-                        </div> -->
+                        </div>
                         <div class="header__main__rs__login <?= !Yii::$app->student->isGuest ? 'loggedIn' : '' ?>">
                             <?php if (Yii::$app->student->isGuest) { ?>
                             <a href="<?= Url::toRoute(['/auth/login']) ?>" class="user-info">
                                 <span class="icon fa fa-user-circle"></span>
-                                <div class="title">Login</div>
+                                <div class="title">Student Login</div>
                             </a>
                             <?php } else { ?>
                             <div class="user-info user-info--loggedIn dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">

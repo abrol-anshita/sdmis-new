@@ -30,11 +30,12 @@
             }
         }
         &__rs {
-            min-width: 185px;
+            /* min-width: 185px;
             min-height: 87px;
             @include flexbox();
-            @include align-items(flex-end); 
+            @include align-items(flex-end);  */
             @media #{$media-tablet} {
+                @include flexbox();
                 min-height: inherit;
                 @include justify-content(space-between);
                 @include align-items(center); 
