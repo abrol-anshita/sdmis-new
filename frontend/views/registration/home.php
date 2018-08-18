@@ -53,17 +53,17 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     </li>
                                 </ul>
                                 <div class="sub-content">
+                                    <?php if(Yii::$app->student->isGuest): ?>
                                     <div class="sub-content--area first" id ="sub11">
-                                        <?php if(Yii::$app->student->isGuest): ?>
-                                            <h4>You are Registring For Stream 1 (Block-1)</h4>
-                                        <?php endif; ?>
+                                        <h4>You are Registring For Stream 1 (Block-1)</h4>
                                         <?php $form = ActiveForm::begin([ 'id' => 'SelectStreamForm' ]); ?>
                                             <input hidden="true" name="stream"  value="1" type="text" />
                                             <input hidden="true" name="block" value="<?= \common\models\Block::getActiveBlock(1); ?>" type="text" />
                                             <?= Yii::$app->student->isGuest ? Html::submitButton('Register Here', ['class' => 'button blue']) : '' ?>
                                         <?php ActiveForm::end(); ?>
                                     </div>
-                                    <div class="sub-content--area" id ="sub12">
+                                    <?php endif; ?>
+                                    <div class="sub-content--area <?= !Yii::$app->student->isGuest ? 'first' : '' ?>" id ="sub12">
                                         <div class="stream__data"> 
                                             <h4>Eligibility Criteria</h4> 
                                             <div class="data--table">
@@ -166,17 +166,17 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     </li>
                                 </ul>
                                 <div class="sub-content">
+                                    <?php if(Yii::$app->student->isGuest): ?>
                                     <div class="sub-content--area first" id ="sub21">
-                                        <?php if(Yii::$app->student->isGuest): ?>
-                                            <h4>You are Registring For On Demand</h4>
-                                        <?php endif; ?>
+                                        <h4>You are Registring For On Demand</h4>
                                         <?php $form = ActiveForm::begin([ 'id' => 'ondemand' ]); ?>
                                             <input hidden="true" name="stream"  value="3" type="text" />
                                             <input hidden="true" name="block" value="1" type="text" />
                                             <?= Yii::$app->student->isGuest ? Html::submitButton('Register Here', ['class' => 'button blue']) : '' ?>
                                         <?php ActiveForm::end(); ?>
                                     </div>
-                                    <div class="sub-content--area" id ="sub22">
+                                    <?php endif; ?>
+                                    <div class="sub-content--area <?= !Yii::$app->student->isGuest ? 'first' : '' ?>" id ="sub22">
                                         <div class="stream__data"> 
                                             <h4>Instructions for learners wanting to appear in October- November, 2018 Examinations</h4> 
                                             <p>Eligibility: On-line admission is open for all those learners who had appeared in the Public Examination of Secondary/Senior Secondary Levels from any recognized Examination Board but could not clear or who were eligible but could not appear in the Public Examination of Secondary/Senior Secondary Levels from any recognized Examination Board. </p>
@@ -237,10 +237,9 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     </li>
                                 </ul>
                                 <div class="sub-content">
+                                    <?php if(Yii::$app->student->isGuest): ?>
                                     <div class="sub-content--area first" id ="sub31">
-                                        <?php if(Yii::$app->student->isGuest): ?>
-                                            <h4>You are Registring For NEPIA (Army Only)</h4>
-                                        <?php endif; ?>
+                                        <h4>You are Registring For NEPIA (Army Only)</h4>
                                         <?php $form = ActiveForm::begin([ 'id' => 'nepia' ]); ?>
                                             <input hidden="true" name="stream"  value="1" type="text" />
                                             <input hidden="true" name="is_nepia"  value="1" type="text" />
@@ -248,7 +247,8 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             <?= Yii::$app->student->isGuest ? Html::submitButton('Register Here', ['class' => 'button blue']) : '' ?>
                                         <?php ActiveForm::end(); ?>
                                     </div>
-                                    <div class="sub-content--area" id ="sub32">
+                                    <?php endif; ?>
+                                    <div class="sub-content--area <?= !Yii::$app->student->isGuest ? 'first' : '' ?>" id ="sub32">
                                         <div class="stream__data"> 
                                             <h4>(NIOS Education Project for the Indian Army)</h4> 
                                             <h5>The Aim</h5>

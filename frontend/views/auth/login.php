@@ -32,7 +32,7 @@ $this->params['breadcrumbs'][] = $this->title;
             'template' => '{image}{input}',
             
         ]) 
-        ->textInput(['class' => 'form-control is__form__field']);
+        //->textInput(['class' => 'form-control is__form__field']);
         ?>
         <div class="form-group section__inline">
             <div class="checkbox pull-left field-RememberMe">
