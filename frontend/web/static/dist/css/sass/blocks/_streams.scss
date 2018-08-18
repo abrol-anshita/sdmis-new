@@ -383,6 +383,10 @@
                 @include margin(6); 
                 position: relative;
                 border: 0;
+
+                @media #{$media-ipadSmall} {   
+                    width: calc(100% / 2 - 12px); 
+                }
                 
                 a {
                     @include padding(15);
@@ -412,6 +416,19 @@
                             bottom: -27px;
                             left: 50%;
                             margin-left: -100px;
+                            
+                            @media #{$media-ipadPortrait} {   
+                                border-width: 20px 50px 0 50px;
+                                bottom: -19px;
+                                margin-left: -50px;
+                            }
+
+                            @media #{$media-ipadSmall} {   
+                                display: none;
+                            }
+                        }
+                        @media #{$media-ipadSmall} {   
+                            background: darken($blue,18%) none repeat scroll 0 0 !important;
                         }
                     }
                 }
@@ -430,10 +447,19 @@
 }
 
 .stream__content {
-    @include flexbox();   
+    @include flexbox(); 
+    @media #{$media-ipadSmall} {   
+        flex-wrap: wrap;
+    }
     
     .sub-tabs {
         width: 300px;
+        @media #{$media-ipadPortrait} {   
+            width: 200px;
+        }
+        @media #{$media-ipadSmall} {   
+            width: $viewportSize;
+        }
         li {
             width: $viewportSize;
             color: $white;
@@ -483,6 +509,13 @@
         width: calc(100% - 300px);
         @include padding-left(40);
         
+        @media #{$media-ipadPortrait} {   
+            width: calc(100% - 200px);
+        }
+        @media #{$media-ipadSmall} {   
+           width: calc(100% - 0px);
+           @include padding-left(0);
+        }
     }
 }
 
