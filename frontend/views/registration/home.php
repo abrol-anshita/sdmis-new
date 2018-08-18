@@ -35,7 +35,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                             <a class="nav-link" data-toggle="tab" href="#tab3">NEPIA(Army Only)</a>
                         </li> 
                         <li class="nav-item">
-                            <a class="nav-link" data-toggle="tab" href="#tab5">What's New</a>
+                            <a class="nav-link" data-toggle="tab" href="#tab5">Related Links</a>
                         </li>
                     </ul>
                     <div class="tab-content main--content">
@@ -45,7 +45,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 <ul class="sub-tabs">
                                     <li>
                                         <?php if(Yii::$app->student->isGuest): ?>
-                                        <a class="sub-tabs--links selected" id="sub11" href="javascript:;">Register Here</a>
+                                        <a class="sub-tabs--links selected" id="sub11" href="javascript:;">Register</a>
                                         <?php endif; ?>
                                         <a class="sub-tabs--links <?= !Yii::$app->student->isGuest ? 'selected' : '' ?>" id="sub12" href="javascript:;">Eligibility Criteria</a>
                                         <a class="sub-tabs--links" id="sub13" href="javascript:;">Date of admission block - I</a>
@@ -53,15 +53,29 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     </li>
                                 </ul>
                                 <div class="sub-content">
-                                    <?php if(Yii::$app->student->isGuest): ?>
-                                    <div class="sub-content--area first" id ="sub11C">
-                                        <h4>You are Registring For Stream 1 (Block-1)</h4>
-                                        <?php $form = ActiveForm::begin([ 'id' => 'SelectStreamForm' ]); ?>
+                                    <?php if (Yii::$app->student->isGuest): ?>
+                                        <div class="sub-content--area first" id ="sub11C">
+                                            <h4 class="text-center">You are Registring For Stream 1 (Block-1)</h4>
+                                            <h4>Procedure For Filling Online Application Form</h4>
+                                            <ul class="listview__numerical">
+                                                <li>
+                                                    <div class="count">1</div>
+                                                    <div class="content">Visit the portal sdmis.nios.ac.in</div>
+                                                </li>
+                                                <li>
+                                                    <div class="count">2</div>
+                                                    <div class="content">Click on the "Register" button</div>
+                                                </li> 
+                                            </ul>
+                                            <div class="is__button--left"> 
+                                                <a href="http://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/stream-1/block-1-nios-admission.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
+                                            </div> 
+                                            <?php $form = ActiveForm::begin(['id' => 'SelectStreamForm']); ?>
                                             <input hidden="true" name="stream"  value="1" type="text" />
                                             <input hidden="true" name="block" value="<?= \common\models\Block::getActiveBlock(1); ?>" type="text" />
-                                            <?= Yii::$app->student->isGuest ? Html::submitButton('Register Here', ['class' => 'button blue']) : '' ?>
-                                        <?php ActiveForm::end(); ?>
-                                    </div>
+                                            <?= Yii::$app->student->isGuest ? Html::submitButton('Click here to Register', ['class' => 'button blue']) : '' ?>
+                                            <?php ActiveForm::end(); ?>
+                                        </div>
                                     <?php endif; ?>
                                     <div class="sub-content--area <?= !Yii::$app->student->isGuest ? 'first' : '' ?>" id ="sub12C">
                                         <div class="stream__data"> 
