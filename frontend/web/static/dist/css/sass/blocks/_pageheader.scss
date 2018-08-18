@@ -12,10 +12,26 @@
         }
         &--logo {
             width: 320px;
+            img {
+                display: block;
+            }
+        }
+        &--sub-logo {
+            width: 200px;
+            img {
+                display: block;
+            }
+            @media #{$media-ipadPortrait} {
+                display: none;
+            }
         }
         &__rs {
+            min-width: 185px;
+            min-height: 87px;
+            @include flexbox();
+            @include align-items(flex-end); 
             @media #{$media-tablet} {
-                @include flexbox();
+                min-height: inherit;
                 @include justify-content(space-between);
                 @include align-items(center); 
                 width: $viewportSize;
@@ -65,7 +81,7 @@
                 width: $viewportSize;
                 max-width: 185px;
                 @media #{$media-tablet} {
-                    @include margin-top(0);
+                    margin: 0 auto; 
                 }
                 .user-info {
                     @include flexbox();
