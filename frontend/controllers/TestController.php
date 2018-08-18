@@ -23,39 +23,39 @@ class TestController extends \yii\web\Controller
    
     public function actionConnection()
     {
-        $query = "SELECT id, mobile_no, is_processed FROM student WHERE is_processed = 0 AND password_hash IS NULL LIMIT 100";
-        $studentModel = Yii::$app->db->createCommand($query)->queryAll();
-
-        $counter = 0;
-        $idsArr = $studentArr = [];
-        if ($studentModel !== NULL) {
-            foreach ($studentModel as $student) {
-                if ($student['is_processed'] > 0) {
-                    continue;
-                }
-                $idsArr[] = $student['id'];
-                $studentArr[] = [
-                    'id' => $student['id'],
-                    'password_hash' => \Yii::$app->security->generatePasswordHash($student['mobile_no']),
-                ];
-            }
-        }
-
-        if (!empty($idsArr)) {
-            $update = "UPDATE student SET is_processed = 2 WHERE id IN(" . implode(',', $idsArr) . ")";
-            \Yii::$app->db->createCommand($update)->execute();
-
-            foreach ($studentArr as $data) {
-                $id = $data['id'];
-                $password_hash = $data['password_hash'];
-                $auth_key = $api_auth_token = \Yii::$app->security->generateRandomString();
-                $dd = "UPDATE student SET password_hash = '$password_hash', auth_key='$auth_key', api_auth_token ='$api_auth_token', is_processed = 1 WHERE id = $id";
-                \Yii::$app->db->createCommand($dd)->execute();
-                $counter++;
-            }
-        }
-
-
+//        $query = "SELECT id, mobile_no, is_processed FROM student WHERE is_processed = 0 AND password_hash IS NULL LIMIT 100";
+//        $studentModel = Yii::$app->db->createCommand($query)->queryAll();
+//
+//        $counter = 0;
+//        $idsArr = $studentArr = [];
+//        if ($studentModel !== NULL) {
+//            foreach ($studentModel as $student) {
+//                if ($student['is_processed'] > 0) {
+//                    continue;
+//                }
+//                $idsArr[] = $student['id'];
+//                $studentArr[] = [
+//                    'id' => $student['id'],
+//                    'password_hash' => \Yii::$app->security->generatePasswordHash($student['mobile_no']),
+//                ];
+//            }
+//        }
+//
+//        if (!empty($idsArr)) {
+//            $update = "UPDATE student SET is_processed = 2 WHERE id IN(" . implode(',', $idsArr) . ")";
+//            \Yii::$app->db->createCommand($update)->execute();
+//
+//            foreach ($studentArr as $data) {
+//                $id = $data['id'];
+//                $password_hash = $data['password_hash'];
+//                $auth_key = $api_auth_token = \Yii::$app->security->generateRandomString();
+//                $dd = "UPDATE student SET password_hash = '$password_hash', auth_key='$auth_key', api_auth_token ='$api_auth_token', is_processed = 1 WHERE id = $id";
+//                \Yii::$app->db->createCommand($dd)->execute();
+//                $counter++;
+//            }
+//        }
+//
+//
 
 
 
@@ -71,7 +71,7 @@ class TestController extends \yii\web\Controller
         \Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
         return [
             'success' => 1,
-            'name' =>  $counter
+           // 'name' =>  $counter
         ];
     }
 

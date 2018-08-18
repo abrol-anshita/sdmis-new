@@ -182,7 +182,7 @@ class StudentController extends \yii\console\Controller
                     'pay_status' => $studentData['is_paid'],
                     'registration_date' => date('Y-m-d', strtotime($studentData['created'])),
                     'is_active' => $studentData['is_active'],
-                    'course_code' => $studentData['course_id'],
+                    'course_code' => ($studentData['course_id'] == 1) ? 2 : 3,
                     'identity_type' => $studentData['identity_type'],
                     'medium_code' => $studentData['study_medium_id'],
                     'x_passing_year' => $studentData['previous_year_of_passing'],
