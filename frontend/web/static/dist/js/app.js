@@ -114,22 +114,20 @@ $(function () {
 });
 
 $(document).ready(function () {
-    //$(".stream__content .sub-tabs li a:not(:first)").addClass('notSelected');
     $(".stream__content .sub-content--area").hide();
-    $(".stream__content .sub-content--area:first").show();
+    $(".stream__content .sub-content--area.first").show();
 });
 $(function () {
+    
     $(".stream__content .sub-tabs li a").on('click', function () {
         var tabsID = $(this).attr('href');
-        if(!$(this).hasClass('selected')) {
-            console.log('aa');
-            $('.stream__content .sub-tabs li a').removeClass('selected');
-            //$(this).removeClass('notSelected');
+        if (!$(this).hasClass('selected')) {
+            $(this).closest('.sub-tabs').find('li a').removeClass('selected');
             $(this).addClass('selected');
-            $(".stream__content .sub-content--area").hide();
             var itemId = tabsID.substring(1, tabsID.length);
-            console.log(itemId); 
+            $('#'+itemId).closest('.sub-content').find(".sub-content--area").hide();
             $('#' + itemId).fadeIn('slow');
         }
     });
+    
 });
