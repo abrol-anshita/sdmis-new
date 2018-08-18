@@ -34,6 +34,9 @@
                 }
             }
             &--rs {
+                @media screen and (max-width: 320px) { 
+                    text-align: center;
+                }
                 a {
                     color: $white;
                     @include font-size(13);
@@ -43,12 +46,25 @@
                         border-left: 1px solid $white;
                         @include margin-left(10);
                         @include padding-left(10);
+                        
+                        @media screen and (max-width: 320px) { 
+                            border-left: 0;
+                            @include margin-left(0);
+                            @include padding-left(0);
+                        }
                     }
                     &:hover, &:focus {
                         color: $blue;
                         + a {
-                            border-color: $white;
+                            border-color: $white; 
                         }
+                    }
+
+                    @media screen and (max-width: 320px) {
+                        width: $viewportSize;
+                        text-align: center;
+                        display: block;
+                        @include margin-bottom(5);
                     }
                 }
             }

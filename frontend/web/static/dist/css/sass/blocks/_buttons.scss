@@ -34,6 +34,11 @@
             @include flex-direction(column,vertical);
             @include justify-content(flex-start);
         }
+        }
+        &--left {
+            a { 
+                margin-bottom: 15px;
+            }
     }
 }
 .button {
