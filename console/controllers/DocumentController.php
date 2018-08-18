@@ -21,6 +21,8 @@ class DocumentController extends \yii\console\Controller
     
     public function actionFirst()
     {
+        //remotedb : Existing Nios
+        // Db :  Current nios_v5 DB
 
         ini_set('memory_limit', '-1');
         
