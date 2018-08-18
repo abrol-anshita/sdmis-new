@@ -55,7 +55,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 <div class="sub-content">
                                     <div class="sub-content--area first" id ="sub11">
                                         <?php if(Yii::$app->student->isGuest): ?>
-                                            <h4>Your Registring For Stream 1 (Block-1)</h4>
+                                            <h4>You are Registring For Stream 1 (Block-1)</h4>
                                         <?php endif; ?>
                                         <?php $form = ActiveForm::begin([ 'id' => 'SelectStreamForm' ]); ?>
                                             <input hidden="true" name="stream"  value="1" type="text" />
@@ -168,7 +168,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 <div class="sub-content">
                                     <div class="sub-content--area first" id ="sub21">
                                         <?php if(Yii::$app->student->isGuest): ?>
-                                            <h4>Your Registring For On Demand</h4>
+                                            <h4>You are Registring For On Demand</h4>
                                         <?php endif; ?>
                                         <?php $form = ActiveForm::begin([ 'id' => 'ondemand' ]); ?>
                                             <input hidden="true" name="stream"  value="3" type="text" />
@@ -239,7 +239,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 <div class="sub-content">
                                     <div class="sub-content--area first" id ="sub31">
                                         <?php if(Yii::$app->student->isGuest): ?>
-                                            <h4>Your Registring For NEPIA (Army Only)</h4>
+                                            <h4>You are Registring For NEPIA (Army Only)</h4>
                                         <?php endif; ?>
                                         <?php $form = ActiveForm::begin([ 'id' => 'nepia' ]); ?>
                                             <input hidden="true" name="stream"  value="1" type="text" />
