@@ -207,6 +207,7 @@ ExamCenterController.Summary = (function ($) {
 
 ExamCenterController.Attendance = (function ($) {
     var attachEvents = function () {
+        
         $(".start__date").datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,

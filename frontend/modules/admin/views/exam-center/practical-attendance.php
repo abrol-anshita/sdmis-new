@@ -1,10 +1,4 @@
 <?php
-
-use yii\helpers\Html;
-use yii\grid\GridView;
-use \yii\helpers\Url;
-use yii\widgets\Pjax;
-
 $this->title = 'Practical Attendance Manager';
 $this->params['breadcrumbs'][] = ['label' => 'Practical Attendance'];
 $this->registerJs('ExamCenterController.attendance();');

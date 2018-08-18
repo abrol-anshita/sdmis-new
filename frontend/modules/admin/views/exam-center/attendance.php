@@ -31,7 +31,7 @@ margin:10mm 5mm;
 .pagefooter { display:none;}
 }
 </style>
-<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/js/jquery.min.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/deploy/app.min.js?rel=<?= Yii::$app->params['cacheBustingTimestamp']?>"></script>
 <page backtop="45mm" backbottom="10mm">
     <page_header>
         <table style="width: 100%;">
