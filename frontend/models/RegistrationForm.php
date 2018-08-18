@@ -661,13 +661,15 @@ class RegistrationForm extends \yii\base\Model {
         $student->is_nepia = $this->is_nepia;
         $student->command_id = $this->command_id;
         $student->is_army_ward = $this->is_army_ward;
-        if (empty($student->guid)) {
-            $student->is_ftl = 1;
+        if (Yii::$app->student->identity->form_step < 1) {
             if($student->existing_learner == 1){
                 $student->form_step = 2;
             }else{
                 $student->form_step = 1;
             }
+        }
+        if (empty($student->guid)) {
+            $student->is_ftl = 1;
             $password = Yii::$app->security->generateRandomString(8);
             $student->setPassword($password);
             $student->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(); //Yii::$app->security->generateRandomString(6)
