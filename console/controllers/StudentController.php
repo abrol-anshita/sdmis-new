@@ -39,7 +39,7 @@ class StudentController extends \yii\console\Controller
     }
 
     public function actionIndex()
-    {       
+    {
         ini_set('memory_limit', '-1');
         
         $exServiceman = [128,129];
