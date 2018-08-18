@@ -100,8 +100,13 @@ class ExistingStudent extends BaseExistingStudent
         if ($student['TOT_RES'] == 'RW') {
             return false;
         }
-
-        if ($student['COURSE'] != $params['courseCode']) {
+        if($params['courseCode'] == 2){
+            $courseCode = 1;
+        }else if($params['courseCode'] == 3){
+            $courseCode = 2;
+        }
+        
+        if ($student['COURSE'] != $courseCode) {
             return false;
         }
 
