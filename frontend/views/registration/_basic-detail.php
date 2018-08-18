@@ -104,7 +104,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                     $form->field($model, 'aadhaar_no', [
                                                         'options' => ['class' => 'form-group ' . $disableClassEl],
-                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__with-info']])
                                                     ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Aadhar Number'])
                                                     ->label('<span class="is__form__label--title">Aadhar Number</span>');
                                             ?>
@@ -168,7 +168,7 @@ $form = ActiveForm::begin([
                                                 <div class="col-12 col-md-12">
                                                     <?=
                                                             $form->field($model, 'permanent_house_no', [
-                                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                                'labelOptions' => ['class' => 'is__form__label']])
                                                             ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'House/Door/Flat No'])
                                                             ->label('<span class="is__form__label--title">House/Door/Flat No</span>
                                                         <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>');
@@ -177,9 +177,9 @@ $form = ActiveForm::begin([
                                                 <div class="col-12 col-md-12">
                                                     <?=
                                                             $form->field($model, 'permanent_street', [
-                                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                                'labelOptions' => ['class' => 'is__form__label']])
                                                             ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Street'])
-                                                            ->label('<span class="is__form__label--title">Street</span>
+                                                            ->label('<span class="is__form__label--title">Street/Locality/Area Name</span>
                                                         <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>');
                                                     ?>
                                                 </div>
@@ -187,8 +187,8 @@ $form = ActiveForm::begin([
                                                     <?=
                                                             $form->field($model, 'permanent_village', [
                                                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Village/Ward No'])
-                                                            ->label('<span class="is__form__label--title">Village/Ward No</span>
+                                                            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Village/Ward No/Landmark'])
+                                                            ->label('<span class="is__form__label--title">Village/Ward No/Landmark</span>
                                                         <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>');
                                                     ?>
                                                 </div>
@@ -266,7 +266,7 @@ $form = ActiveForm::begin([
                                                     <?=
                                                             $form->field($model, 'correspondence_house_no', [
                                                                 'options' => ['class' => 'form-group ' . $disableClassAddr],
-                                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                                'labelOptions' => ['class' => 'is__form__label']])
                                                             ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'House/Door/Flat No'])
                                                             ->label('<span class="is__form__label--title">House/Door/Flat No</span>
                                                         <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>');
@@ -276,9 +276,9 @@ $form = ActiveForm::begin([
                                                     <?=
                                                             $form->field($model, 'correspondence_street', [
                                                                 'options' => ['class' => 'form-group ' . $disableClassAddr],
-                                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                                'labelOptions' => ['class' => 'is__form__label']])
                                                             ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Street'])
-                                                            ->label('<span class="is__form__label--title">Street</span>
+                                                            ->label('<span class="is__form__label--title">Street/Locality/Area Name</span>
                                                         <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>');
                                                     ?>
                                                 </div>
@@ -287,8 +287,8 @@ $form = ActiveForm::begin([
                                                             $form->field($model, 'correspondence_village', [
                                                                 'options' => ['class' => 'form-group ' . $disableClassAddr],
                                                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Village/Ward No'])
-                                                            ->label('<span class="is__form__label--title">Village/Ward No</span>
+                                                            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Village/Ward No/Landmark'])
+                                                            ->label('<span class="is__form__label--title">Village/Ward No/Landmark</span>
                                                         <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>');
                                                     ?>
                                                 </div>
@@ -427,7 +427,7 @@ $form = ActiveForm::begin([
                                         <div class="col-12 col-md-6">
                                             <?=
                                                     $form->field($model, 'guardian_name', [
-                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__with-info']])
                                                     ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Guardian\'s/Institution\'s Name'])
                                                     ->label('<span class="is__form__label--title">Guardian\'s/Institution\'s Name</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title="in CAPITAL Letters for Orphan"><i class="fa fa-question-circle-o"></i></span>');
@@ -492,7 +492,7 @@ $form = ActiveForm::begin([
                             <div class="card-header is__accordion__header" id="headingFour">
                                 <h5 class="mb-0">
                                     <button id="xBlock" class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseFour" aria-expanded="true" aria-controls="collapseFour">
-                                        <span class="is__accordion__header--icon"><i class="fa fa-info-circle"></i></span>
+                                        <span class="is__accordion__header--icon"><i class="fa fa-graduation-cap"></i></span>
                                         <span class="is__accordion__header--title">Xth Board Exam</span>
                                     </button>
                                 </h5>

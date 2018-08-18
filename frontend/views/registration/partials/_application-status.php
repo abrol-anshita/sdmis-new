@@ -47,6 +47,10 @@ $this->title = 'Admission Status';
                                 <span class="is__review-section__list--detail"><?= $studentModel['name']; ?></span>
                             </li>
                             <li>
+                                <span class="is__review-section__list--field">Stream</span>
+                                <span class="is__review-section__list--detail"><?= $studentModel['stream_code']; ?></span>
+                            </li>
+                            <li>
                                 <span class="is__review-section__list--field">Reference No</span>
                                 <span class="is__review-section__list--detail"><?= $studentModel['reference_no']; ?></span>
                             </li>
@@ -72,7 +76,7 @@ $this->title = 'Admission Status';
                             </li> 
                             <li>
                                 <span class="is__review-section__list--field">Date of Birth</span>
-                                <span class="is__review-section__list--detail"><?= date('d-M-Y', strtotime($studentModel['date_of_birth'])); ?> </span>
+                                <span class="is__review-section__list--detail"><?= date('d-m-Y', strtotime($studentModel['date_of_birth'])); ?> </span>
                             </li> 
                         </ul>  
                     </div>
@@ -186,6 +190,39 @@ $this->title = 'Admission Status';
                                 <?php endforeach; ?>
                         </div>
                     <?php } ?>
+                    
+                    <?php if(!empty($studentTransaction)): ?>
+                        <div class="is__review-section">
+                            <div class="is__review-section--title"><span class="text">Transaction Details</span></div>
+                            <div class="table__structure">
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Transaction ID</th>
+                                                <th>Bank</th>
+                                                <th>Amount</th>
+                                                <th>Mode</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php foreach($studentTransaction as $key => $value): ?>
+                                                <tr>
+                                                    <td><?= ++$key; ?></td>
+                                                    <td><?= $value['transaction_id']; ?></td>
+                                                    <td><?= $value['type'] ?></td>
+                                                    <td><?= $value['amount'] ?></td>
+                                                    <td><?= $value['payment_mode'] ?></td>
+                                                </tr>
+                                            <?php endforeach; ?>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>   
+                        </div>
+                    <?php endif; ?>
+                    
                 </div>
             </div>
         </div>

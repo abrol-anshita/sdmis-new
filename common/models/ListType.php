@@ -138,8 +138,9 @@ class ListType extends BaseListType
         $list = \yii\helpers\ArrayHelper::map($listModel, 'id', 'name');
         if($type == \common\models\ListType::PREVIOUS_QUAL && isset($params['courseCode']) && !empty($params['courseCode'])){
             if($params['courseCode'] != 2){
-                unset($list[132]);
+//                unset($list[132]);
                 unset($list[133]);
+                unset($list[134]);
             }
             krsort($list);
         }

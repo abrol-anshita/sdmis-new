@@ -1154,6 +1154,10 @@ class RegistrationController extends AppController {
                 
                 $studentModel = \common\models\Student::findByKeys($params);
                 
+                if(empty($studentModel)){
+                    throw new \components\exceptions\AppException('No student found with the given details !!', 404);
+                }
+                
                 $studentData['applicationStatus'] = \common\models\Student::getApplicationStatusNameById($studentModel['application_status']);
                 $studentData['applicationRcComment'] = $studentModel['application_status'] == 1 ? 'Verification is in process' : '';
                 $studentData['documentComments'] = \common\models\StudentDocument::getStudentDocumentComment($studentModel['id']);
@@ -1164,13 +1168,16 @@ class RegistrationController extends AppController {
                 $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($studentModel['id'], [
                     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
                 ]);
+                $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($studentModel['id']);
+                
                 return $this->render('partials/_application-status', [
                             'studentData' => $studentData,
                             'studentModel' => $studentModel,
                             'subjects' => $subjects,
                             'studentStudyCentes' => $studentStudyCentes,
                             'studentExamCentes' => $studentExamCentes,
-                            'studentPreviousSubjects' => $studentPreviousSubjects
+                            'studentPreviousSubjects' => $studentPreviousSubjects,
+                            'studentTransaction' => $studentTransaction
                 ]);
             }
         }

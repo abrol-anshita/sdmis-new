@@ -69,6 +69,10 @@ class Transaction extends BaseTransaction
         if (isset($params['type'])) {
             $modelAQ->andWhere($tableName . '.type =:type', [':type' => $params['type']]);
         }
+        
+        if (isset($params['payStatus'])) {
+            $modelAQ->andWhere($tableName . '.status =:payStatus', [':payStatus' => $params['payStatus']]);
+        }
 
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
@@ -292,6 +296,24 @@ class Transaction extends BaseTransaction
             self::TYPE_STATUS_FOR_APPROVAL => 'APPROVAL',
             self::TYPE_STATUS_FOR_CREATED => 'CREATED'
         ];
+    }
+    
+    public static function getAllSuccessfulTransaction($studentId = NULL)
+    {
+        if(empty($studentId)){
+            return [];
+        }
+        
+        $transactionData = self::findByStudentId($studentId, [
+            'payStatus' => self::TYPE_STATUS_PAID,
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ]);
+        
+        foreach($transactionData as $key => $value){
+            $responseMode = \yii\helpers\Json::decode($value['response']);
+            $transactionData[$key]['payment_mode'] =  self::getPaymentModeName($responseMode['mode']);
+        }
+        return $transactionData;
     }
 
 }
