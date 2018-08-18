@@ -244,8 +244,8 @@
     }
     &__content {
         h4 {
-            @include font-size(16);
-           font-family: $primary-fonts-semiBold !important;
+            @include font-size(20);
+            font-family: $primary-fonts-semiBold !important;
             color: $zblack;
             @include margin-bottom(10);
         }
@@ -398,6 +398,7 @@
                     
                     &:focus, &:hover {
                         background: darken($blue,12%) none repeat scroll 0 0;
+                        transition: none !important;
                     }
 
                     &.active {
@@ -413,7 +414,7 @@
                             border-width: 40px 100px 0 100px;
                             border-color: #20a9e3 transparent transparent transparent;
                             position: absolute;
-                            bottom: -27px;
+                            bottom: -30px;
                             left: 50%;
                             margin-left: -100px;
                             
@@ -472,9 +473,13 @@
                 @include padding(15); 
                 background: lighten($blue,8%) none repeat scroll 0 0;
                 border: 0;
-                border-radius: 0;
-                @include transition(all 0.3 ease-in-out);
+                border-radius: 0; 
                 position: relative;
+                
+                @media #{$media-ipadSmall} {   
+                    background: $black2 none repeat scroll 0 0;
+                    @include margin-bottom(3);
+                }
 
                 &:focus, &:hover {
                     background: #f58700 none repeat scroll 0 0;
@@ -495,12 +500,24 @@
                        position: absolute;
                        bottom: 13px;
                        right: -10px; 
+
+                       @media #{$media-ipadSmall} {   
+                           display: none;
+                       }
                     }
+                }
+                @media #{$media-ipadSmall} {   
+                    display: inline-block;
+                    @include margin-bottom(3px);
                 }
             }
             &.selected, &:first-child {
                 background: #f58700 none repeat scroll 0 0 !important;
                 color: $white !important;
+                
+                @media #{$media-ipadSmall} {   
+                    background: transparent none repeat scroll 0 0 !important;
+                }
             }
         }
     }
