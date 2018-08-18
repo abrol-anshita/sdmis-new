@@ -386,10 +386,10 @@ class StudentFee extends BaseStudentFee
             $model->student_id = Yii::$app->student->identity->id;
             $model->stream_code = Yii::$app->student->identity->stream_code;
             $model->module = self::MODULE_REGISTRATION;
-//            $model->created_by = Yii::$app->student->identity->id;
+            
         }
         $model->total_fee = $feesData['totalFees'];
-//        $model->modified_by = Yii::$app->student->identity->id;
+        
         if ($model->save()) {
             $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
