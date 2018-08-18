@@ -29,18 +29,101 @@
                                 <ul class="sub-tabs">
                                     <li>
                                         <a class="sub-tabs--links selected" href="#sub11">Register Here</a>
-                                        <a class="sub-tabs--links" href="#sub12">Register 2</a>
-                                        <a class="sub-tabs--links" href="#sub13">Register 3</a>
-                                        <a class="sub-tabs--links" href="#sub14">Register 4</a>
-                                        <a class="sub-tabs--links" href="#sub15">Register 5</a>
+                                        <a class="sub-tabs--links" href="#sub12">Eligibility Criteria</a>
+                                        <a class="sub-tabs--links" href="#sub13">Date of admission block - I</a>
+                                        <a class="sub-tabs--links" href="#sub14">Important Section</a> 
                                     </li>
                                 </ul>
                                 <div class="sub-content">
-                                    <div class="sub-content--area" id ="sub11"> Register asdf asdf</div>
-                                    <div class="sub-content--area" id ="sub12">Eligibility area</div>
-                                    <div class="sub-content--area" id ="sub13">Date of admission</div>
-                                    <div class="sub-content--area" id ="sub14">Important</div> 
-                                    <div class="sub-content--area" id ="sub15">Important 4</div> 
+                                    <div class="sub-content--area first" id ="sub11"> 
+                                        <h4>Your Registring For Stream 1 (Block-1)</h4>
+                                        <a href="javascript:;" target="_blank" class="button blue">Register Here</a>
+                                    </div>
+                                    <div class="sub-content--area" id ="sub12">
+                                        <div class="stream__data"> 
+                                            <h4>Eligibility Criteria</h4> 
+                                            <div class="data--table">
+                                                <table class="table table-bordered"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st July 2018 (born on or before 31.07.2004)</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>A learner who has passed class VIII and has valid proof of attaining 14 years of age can apply for registration to the Secondary Course.</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>A learner giving a self-certificate "I have studied enough to be able to pursue secondary course" is also eligible for admission to the Secondary Course.</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>A learner who had studied at the secondary level can also seek admission in NIOS either to complete his course or to improve his performance.</td> 
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="data--table">
+                                                <table class="table table-bordered"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>Sr. Secondary</strong>: The minimum age to take admission in the Senior Secondary Course is 15 years. As on 31st July, 2018 (born on or before 31.07.2003)</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>In order to take admission in the Senior Secondary course, the learner must have passed the Secondary course from a recognised Board.</td> 
+                                                        </tr> 
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="data--table">
+                                                <table class="table table-bordered"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>Date of Examination</strong> in which the students can appear first time - April/May, 2019</td> 
+                                                        </tr> 
+                                                    </tbody>
+                                                </table>
+                                            </div>  
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id ="sub13">
+                                        <div class="stream__data"> 
+                                            <h4>Date of admission block - I</h4>
+                                            <div class="data--table">
+                                                <table class="table table-bordered"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>16th mar - 3rd aug 2018</td> 
+                                                            <td>without late fee</td> 
+                                                            <td></td> 
+                                                        </tr> 
+                                                        <tr>
+                                                            <td>1st aug - 15th aug 2018</td> 
+                                                            <td>with late fee of rs 200</td> 
+                                                            <td>Block - I : 16.03.2018 to 15.09.2018</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>16 aug - 31st aug</td> 
+                                                            <td>with late fee of rs 400</td> 
+                                                            <td>Secondary: 14 yrs as on 31st july 2018 (born on or before 31.07.2004)</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>1st sep - 15th sep 2018</td> 
+                                                            <td>with late fee of rs 700</td> 
+                                                            <td>Sr. Secondary: 15 yrs. As on 31st july, 2018 (born on or before 31.07.2004)</td> 
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>  
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id ="sub14">
+                                        <div class="stream__data">
+                                            <h4>Important Section</h4>
+                                            <div class="is__button--left">
+                                                <a href="http://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/stream-1/block-1_Important_Instructions.pdf" target="_blank" class="button blue">Important Insturctions</a>
+                                                <a href="http://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/stream-1/block-1-nios-admission.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
+                                            </div> 
+                                        </div>
+                                    </div> 
+                                     
                                 </div>
                                 <!-- End Custom tabbing -->
                                 
@@ -68,9 +151,301 @@
                                 </div>-->
                             </div> 
                         </div> 
-                        <div class="tab-pane fade p-0" id="tab2"> asdf</div>
-                        <div class="tab-pane fade p-0" id="tab3">.sssadfasdf3..</div> 
-                        <div class="tab-pane fade p-0" id="tab5">.s asdf asdfs3..</div>
+                        <div class="tab-pane fade p-0" id="tab2"> 
+                            <div class="stream__content">
+                                <!-- Begin Custom tabbing -->
+                                <ul class="sub-tabs">
+                                    <li>
+                                        <a class="sub-tabs--links selected" href="#sub21">Register Here</a>
+                                        <a class="sub-tabs--links" href="#sub22">Instructions for learners</a>
+                                        <a class="sub-tabs--links" href="#sub23">Important Information</a>
+                                        <a class="sub-tabs--links" href="#sub24">Important Section</a> 
+                                    </li>
+                                </ul>
+                                <div class="sub-content">
+                                    <div class="sub-content--area first" id ="sub21"> 
+                                        <h4>Your Registring For On Demand</h4>
+                                        <a href="javascript:;" target="_blank" class="button blue">Register Here</a>
+                                    </div>
+                                    <div class="sub-content--area" id ="sub22">
+                                        <div class="stream__data"> 
+                                            <h4>Instructions for learners wanting to appear in October- November, 2018 Examinations</h4> 
+                                            <p>Eligibility: On-line admission is open for all those learners who had appeared in the Public Examination of Secondary/Senior Secondary Levels from any recognized Examination Board but could not clear or who were eligible but could not appear in the Public Examination of Secondary/Senior Secondary Levels from any recognized Examination Board. </p>
+                                               
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id ="sub23">
+                                        <div class="stream__data"> 
+                                            <h4>Important Information - On Line Admission</h4>
+                                            <div class="data--table">
+                                                <table class="table table-bordered"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>Study Material - </strong> Either download from the website or send the requisition to NIOS</td> 
+                                                        </tr> 
+                                                        <tr>
+                                                            <td><strong>Personal Contact Programme (PCP) - </strong>No Personal Contact Programme (PCP)</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td><strong>Tutor Marked Assignment (TMA) - </strong>No TMA</td>
+                                                        </tr>
+                                                        <tr>  
+                                                            <td><strong>Practicals - </strong>No Practicals</td>
+                                                        </tr>
+                                                        <tr>  
+                                                            <td><strong>Practical Exam - </strong>At the Identified Study Centre to be notified during theory paper - For Stream 3 &amp; 4
+                                                                Round the Year - For Stream 3 &amp; 4</td>
+                                                        </tr>
+
+                                                    </tbody>
+                                                </table>
+                                            </div>  
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id ="sub24">
+                                        <div class="stream__data">
+                                            <h4>Important Section</h4>
+                                            <div class="is__button--left">
+                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/on-demand/ProcessFlow_On-Demand_2018.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
+                                            </div> 
+                                        </div>
+                                    </div>  
+                                </div> 
+                            </div>
+                        </div>
+                        <div class="tab-pane fade p-0" id="tab3">
+                            <div class="stream__content">
+                                <!-- Begin Custom tabbing -->
+                                <ul class="sub-tabs">
+                                    <li>
+                                        <a class="sub-tabs--links selected" href="#sub31">Register Here</a>
+                                        <a class="sub-tabs--links" href="#sub32">The Aim</a>
+                                        <a class="sub-tabs--links" href="#sub33">Coordination and Contact Point</a>
+                                        <a class="sub-tabs--links" href="#sub34">Other Information</a> 
+                                        <a class="sub-tabs--links" href="#sub35">Important Section</a> 
+                                    </li>
+                                </ul>
+                                <div class="sub-content">
+                                    <div class="sub-content--area first" id ="sub31"> 
+                                        <h4>Your Registring For NEPIA (Army Only)</h4>
+                                        <a href="javascript:;" target="_blank" class="button blue">Register Here</a>
+                                    </div>
+                                    <div class="sub-content--area" id ="sub32">
+                                        <div class="stream__data"> 
+                                            <h4>(NIOS Education Project for the Indian Army)</h4> 
+                                            <h5>The Aim</h5>
+                                            <p>The aim of NEPIA is to enhance Human Resource quotient of the personnel of Indian Army by enrolling them for Secondary (10th) & Senior Secondary (12th) through educational Programmes offered by NIOS.</p>
+                                               
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id ="sub33">
+                                        <div class="stream__data"> 
+                                            <h4>Coordination and Contact Point</h4>
+                                            <div class="fees__wrapper__block"> 
+                                                <div class="table-responsive">
+                                                    <table class="table table--customize table-bordered">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>S. No.</th>
+                                                                <th>Location</th>
+                                                                <th>Army Command HQ</th>
+                                                                <th>NIOS Regional Centre</th> 
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr> 
+                                                                <td>1</td>
+                                                                <td>Kolkata</td>
+                                                                <td>HQ Eastern Command</td> 
+                                                                <td>Regional Centre, Kolkata </td> 
+                                                            </tr>
+                                                            <tr> 
+                                                                <td>2</td>
+                                                                <td>Chandimandir</td>
+                                                                <td>HQ Western Command</td> 
+                                                                <td>Regional Centre, Chandigarh</td> 
+                                                            </tr>
+                                                            <tr>
+                                                                <td>3</td>
+                                                                <td>Lucknow</td>
+                                                                <td>HQ Central Command</td> 
+                                                                <td>Regional Centre, Allahabad</td> 
+                                                            </tr>
+                                                            <tr>
+                                                                <td>4</td>
+                                                                <td>Pune</td>
+                                                                <td>HQ Southern Command</td> 
+                                                                <td>Regional Centre, Pune</td> 
+                                                            </tr>
+                                                            <tr>
+                                                                <td>5</td>
+                                                                <td>Udhampur</td>
+                                                                <td>HQ Northern Command</td> 
+                                                                <td>Regional Centre, Chandigarh</td> 
+                                                            </tr>
+                                                            <tr>
+                                                                <td>6</td>
+                                                                <td>Jaipur</td>
+                                                                <td>HQ South West Command</td> 
+                                                                <td>Regional Centre, Jaipur</td> 
+                                                            </tr>
+
+                                                        </tbody>
+                                                    </table> 
+                                                </div>
+
+                                            </div>  
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id ="sub34">
+                                        <div class="stream__data"> 
+                                            <h4>Functions of NEPIA Study Centres:</h4>
+                                            <div class="data--table">
+                                                <table class="table table-bordered"> 
+                                                    <tbody>
+                                                        <tr> 
+                                                            <td>NEPIA Centre will be notified as Study Centre of NIOS </td> 
+                                                        </tr>
+                                                        <tr> 
+                                                            <td>NEPIA Study Centre(s) will hold Personal Contact Programmes (PCP)</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>NEPIA Study Centre(s) will evaluate Tutor Marked Assignments (TMA)</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>NEPIA Study Centre(s) will facilitate learners for online registration for admission and online submission of examination form and fees</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>NEPIA Study Centre(s) will Conduct Practical Examination as per NIOS instructions/guidelines</td>
+                                                        </tr>
+
+                                                    </tbody>
+                                                </table> 
+                                            </div>
+                                            <h4>Online Admission Procedure for NEPIA</h4>
+                                            <div class="data--table">
+                                                <table class="table table-bordered"> 
+                                                    <tbody>
+                                                        <tr> 
+                                                            <td>At NEPIA Centre through online process on the portal sdmis.nios.ac.in</td> 
+                                                        </tr>
+                                                        <tr> 
+                                                            <td>NIOS will be providing online registration portal for admission (sdmis.nios.ac.in)</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>NIOS will maintain the admission database </td>
+                                                        </tr> 
+                                                    </tbody>
+                                                </table> 
+                                            </div>
+                                            <h4>Documents required to be uploaded for online Admission</h4>
+                                            <div class="data--table">
+                                                <table class="table table-bordered"> 
+                                                    <tbody>
+                                                        <tr> 
+                                                            <td>Recent colored passport size Photograph of the Army personal seeking admission in NIOS under NEPIA</td> 
+                                                        </tr>
+                                                        <tr> 
+                                                            <td>Scanned image of the signature of the Army personal seeking admission in NIOS under NEPIA</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Date of Birth proof (copy of Aadhaar Card (with date of birth in dd/mm/yyyy format), birth certificate/original Transfer Certificate) - for Secondary (10th) </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Copy of 10th pass marksheet/certificate (for Senior Secondary (12th) </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Fee will be accepted online only. No other mode of fee payment is permitted.</td>
+                                                        </tr>
+
+                                                    </tbody>
+                                                </table> 
+                                            </div>
+                                            <h4>For any query/clarification Please feel free to write to skp@nios.ac.in or sap@nios.ac.in</h4>
+                                        </div>
+                                    </div>
+                                     <div class="sub-content--area" id ="sub35">
+                                        <div class="stream__data">
+                                            <h4>Important Section</h4>
+                                            <div class="is__button--left">
+                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/nepia/SOPNEPIA2018.pdf" target="_blank" class="button blue">SoP for NEPIA</a>
+                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/nepia/Process Flow - NEPIA.pdf" target="_blank" class="button orange">Process Flow - NEPIA</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div> 
+                            </div>
+                        </div> 
+                        <div class="tab-pane fade p-0" id="tab5">
+                            <div class="stream__content">
+                                <!-- Begin Custom tabbing -->
+                                <ul class="sub-tabs">
+                                    <li>
+                                        <a class="sub-tabs--links selected" href="#sub41">Important Links</a>
+                                        <a class="sub-tabs--links" href="#sub42">Important Instructions</a>
+                                        <a class="sub-tabs--links" href="#sub43">Related Links</a>
+                                        <a class="sub-tabs--links" href="#sub44">Other Information</a> 
+                                        <a class="sub-tabs--links" href="#sub45">Important Section</a> 
+                                    </li>
+                                </ul>
+                                <div class="sub-content">
+                                    <div class="sub-content--area first" id ="sub41"> 
+                                        <div class="stream-wrapper__links">
+                                            <a href="/registration/locate-study-center">Locate (AI) <span>(Study centre)</span></a>
+                                            <a href="http://frontend.nios-product.com/static/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional <span>Centre</span></a>
+                                            <a href="/registration/check-admission-status">Check Admission <span>Status</span></a>
+                                            <a class="ondemand_results" href="http://results.nios.ac.in" target="_blank">On Demand <span>Results</span></a>
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id ="sub42">
+                                        <div class="stream__data"> 
+                                            <h4>Important Instructions</h4> 
+                                            <ul class="listview__numerical">
+                                                <li>
+                                                    <div class="count">1</div>
+                                                    <div class="content">There is no Agencies/Cybercafe/any other institutions recognised by NIOS for Doing Online Admission.</div>
+                                                </li>
+                                                <li>
+                                                    <div class="count">2</div>
+                                                    <div class="content">You can take Admission yourself on the Internet without involving any middle man and without paying any extra amount to such middle man. You can take up help of your friends or family members in filling the online application form. You may visit your nearest Accredited Institution (AI) (Study Centre)/ <a href="http://locator.csccloud.in/" target="_blank">CSC (Common Service Centre)/Facilitation centre</a> or NIOS Regional Centre for Online Registration.</div>
+                                                </li>
+                                                <li>
+                                                    <div class="count">3</div>
+                                                    <div class="content">The Study Material will be delivered to you at your address provided by you during the Registration free of cost. Do not accept any VPP Parcel from anybody.</div>
+                                                </li> 
+                                            </ul> 
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id ="sub43">
+                                        <div class="stream__data"> 
+                                            <h4>Related Links</h4> 
+                                            <div class="otherlinks__wrapper">
+                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/academic_prospectus.pdf" target="_blank">Academic Course Prospectus 2018-19</a>
+                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/grouping-of-subject-at-sr-sec-level.pdf" target="_blank">Grouping of Subject at Sr. Sec. level</a>
+                                                <a href="/home/fees" target="_blank">Fees at a Glance</a> 
+                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/NIOS-Admission.pdf" target="_blank">Procedure for Online Admission</a> 
+                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional Centre</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id ="sub44">
+                                        <div class="stream__data"> 
+                                            <h4>Functions of NEPIA Study Centres:</h4>
+                                             
+                                        </div>
+                                    </div>
+                                     <div class="sub-content--area" id ="sub45">
+                                        <div class="stream__data">
+                                            <h4>Important Section</h4>
+                                            <div class="is__button--left">
+                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/nepia/SOPNEPIA2018.pdf" target="_blank" class="button blue">SoP for NEPIA</a>
+                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/nepia/Process Flow - NEPIA.pdf" target="_blank" class="button orange">Process Flow - NEPIA</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div> 
+                            </div>
+                        </div>
                     </div>
                 </div> 
             </div>
