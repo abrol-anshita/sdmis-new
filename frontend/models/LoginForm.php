@@ -18,6 +18,7 @@ class LoginForm extends Model
     public $password;
     public $rememberMe = true;
     private $_student;
+    public $captcha;
 
     /**
      * @inheritdoc

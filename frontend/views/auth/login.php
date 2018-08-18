@@ -5,6 +5,7 @@
 
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+use yii\captcha\Captcha;
 
 $this->title = 'Login';
 $this->params['breadcrumbs'][] = $this->title;
@@ -27,6 +28,12 @@ $this->params['breadcrumbs'][] = $this->title;
                 ->passwordInput(['placeholder' => 'Password', 'class' => 'form-control is__form__field'])
                 ->label('<label class="is__form__label">Password</label>');
         ?>
+        <?= $form->field($model, 'captcha')->widget(Captcha::className(), [
+            'template' => '{image}{input}',
+            
+        ]) 
+        ->textInput(['class' => 'form-control is__form__field']);
+        ?>
         <div class="form-group section__inline">
             <div class="checkbox pull-left field-RememberMe">
                 <label>
@@ -36,6 +43,8 @@ $this->params['breadcrumbs'][] = $this->title;
             </div>
             <?= \yii\bootstrap\Html::a('Reset Password', ['/auth/request-password-reset']); ?>
         </div>
+        
+        
         <?= Html::submitButton('Login', ['class' => 'button blue button--small button--block button--radius', 'name' => 'login-button']) ?>
     </form>
 </div>
