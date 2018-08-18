@@ -111,14 +111,10 @@ $(function () {
         $(".stream-wrapper__main--tile").show();
         $(".streamTileThree--full").hide();
     });
-});
-
-$(document).ready(function () {
+    
+    // custom tabbing function
     $(".stream__content .sub-content--area").hide();
     $(".stream__content .sub-content--area.first").show();
-});
-$(function () {
-    
     $(".stream__content .sub-tabs li a").on('click', function () {
         var tabsID = $(this).attr('href');
         if (!$(this).hasClass('selected')) {
@@ -129,5 +125,4 @@ $(function () {
             $('#' + itemId).fadeIn('slow');
         }
     });
-    
 });

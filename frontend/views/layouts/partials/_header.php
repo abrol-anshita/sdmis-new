@@ -13,15 +13,18 @@ use yii\helpers\Url;
                     <a href="<?= Yii::$app->homeUrl; ?>" class="header__main--logo">
                         <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main.png" alt="NIOS logo" class="img-fluid" />
                     </a>
+                    <a href="<?= Yii::$app->homeUrl; ?>" class="header__main--sub-logo">
+                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/student-portal.png" alt="Studnet portal logo" class="img-fluid" />
+                    </a>
                     <div class="header__main__rs">
-                        <div class="header__main__rs__info">
+                        <!-- <div class="header__main__rs__info">
                             <ul>
                                 <li>
                                     <span class="icon"><i class="fa fa-phone"></i></span>
                                     <span class="resHide">Toll Free :</span> <span>1800-180-9393</span>
                                 </li>
                             </ul>
-                        </div>
+                        </div> -->
                         <div class="header__main__rs__login <?= !Yii::$app->student->isGuest ? 'loggedIn' : '' ?>">
                             <?php if (Yii::$app->student->isGuest) { ?>
                             <a href="<?= Url::toRoute(['/auth/login']) ?>" class="user-info">
