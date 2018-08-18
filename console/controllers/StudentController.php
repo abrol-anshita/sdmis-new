@@ -15,7 +15,7 @@ class StudentController extends \yii\console\Controller
     {
         ini_set('memory_limit', '-1');
         
-        $query = "SELECT id, mobile_no FROM student WHERE password_hash IS NULL LIMIT 100";
+        $query = "SELECT id, mobile_no FROM student WHERE password_hash IS NULL ORDER BY id DESC LIMIT 100";
         $studentModel =Yii::$app->db->createCommand($query)->queryAll();
                
         $records = [];
@@ -45,7 +45,7 @@ class StudentController extends \yii\console\Controller
         $exServiceman = [128,129];
         $partAdmission = [130, 131];
         
-        $query = "SELECT * FROM registrations WHERE is_processed = 0 LIMIT 1000";
+        $query = "SELECT * FROM registrations WHERE is_processed = 0 LIMIT 20000";
         
         $existRegionalCenter = Yii::$app->remotedb->createCommand("SELECT * FROM regional_centers")->queryAll(); 
         $regionalCodeArr = \yii\helpers\ArrayHelper::map($existRegionalCenter, 'id', 'name');

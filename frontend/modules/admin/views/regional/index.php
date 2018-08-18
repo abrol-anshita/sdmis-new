@@ -43,6 +43,11 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                         ],
                                         'columns' => [
                                             [
+                                                'attribute' => 'code',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                            ],
+                                            [
                                                 'attribute' => 'name',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],

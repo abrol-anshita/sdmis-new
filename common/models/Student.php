@@ -433,10 +433,11 @@ class Student extends BaseStudent implements IdentityInterface
                 if ($studyCenterSeats === NULL) {
                     continue;
                 }
-                $isSheetAvailable = $studyCenterSeats['seats_available'] - $studyCenterSeats['seats_consumed'] - $studyCenterSeats['preference1'];
-                if ($isSheetAvailable <= 0) {
-                    continue;
-                }
+                //@we can not consider now seats on stream 2
+//                $isSheetAvailable = $studyCenterSeats['seats_available'] - $studyCenterSeats['seats_consumed'] - $studyCenterSeats['preference1'];
+//                if ($isSheetAvailable <= 0) {
+//                    continue;
+//                }
 
                 return $this->generateSecondStreamEnrollment($studentModel, $studentStudyCenter, $preview);
             }
@@ -471,7 +472,11 @@ class Student extends BaseStudent implements IdentityInterface
             
             StudyCenterSeat::updateAll([
                 'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
-            ], 'study_center_id = :studyCenterId', [':studyCenterId' => $studentStudyCenter['study_center_id']]);
+            ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+                ':studyCenterId' => $studentStudyCenter['study_center_id'],
+                ':streamCode' => $studentModel['stream_code'],
+                ':blockCode' => $studentModel['block_code'],
+            ]);
 
             $transaction->commit();
         }
