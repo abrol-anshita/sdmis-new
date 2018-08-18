@@ -114,21 +114,17 @@ $(function () {
 });
 
 $(document).ready(function () {
-    //$(".stream__content .sub-tabs li a:not(:first)").addClass('notSelected');
     $(".stream__content .sub-content--area").hide();
-    $(".stream__content .sub-content--area:first").show();
+    $(".stream__content .sub-content--area.first").show();
 });
 $(function () {
     $(".stream__content .sub-tabs li a").on('click', function () {
-        var tabsID = $(this).attr('href');
+        var tabsLink = $(this).attr('href');
         if(!$(this).hasClass('selected')) {
-            console.log('aa');
             $('.stream__content .sub-tabs li a').removeClass('selected');
-            //$(this).removeClass('notSelected');
             $(this).addClass('selected');
             $(".stream__content .sub-content--area").hide();
-            var itemId = tabsID.substring(1, tabsID.length);
-            console.log(itemId);
+            var itemId = tabsLink.substring(1, tabsLink.length);
             $('#' + itemId).fadeIn('slow');
         }
     });

@@ -452,5 +452,47 @@
     .sub-content {
         width: calc(100% - 300px);
         @include padding-left(20);
+        
     }
+}
+
+.stream__data { 
+    height: $viewportSize;
+    width: $viewportSize;
+
+    h4 {
+        @include font-size(14);
+        @extend .font-exBold;
+        color: $zblack;
+        @include margin-bottom(8)
+    }
+    p {
+        @include font-size(13); 
+        @extend .font-regular;  
+        
+        letter-spacing: 0.1px;
+    }
+    table {
+        tr {
+            td {
+                @include font-size(13); 
+                @extend .font-regular;  
+                letter-spacing: 0.1px; 
+                line-height: 1.5;
+            }
+        }
+    }
+
+}
+.table__design {
+    table {
+        tr {
+            td {
+                @include font-size(13); 
+                @extend .font-regular;  
+                letter-spacing: 0.1px; 
+                line-height: 1.5;
+            }
+        }
+    } 
 }
