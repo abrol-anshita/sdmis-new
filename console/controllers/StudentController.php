@@ -183,6 +183,7 @@ class StudentController extends \yii\console\Controller
                 'is_army_ward' => $studentData['is_army_ward'],
                 'previous_qualification_id'  => $studentData['previous_qualification_id'],
                 'x_roll_number' =>  $studentData['x_roll_no'] 
+                    
             ];
             
             $field['part_admission']  = isset($partAdmission[$studentData['application_for']]) ? $partAdmission[$studentData['application_for']] : NULL;
