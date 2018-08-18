@@ -383,9 +383,7 @@
                                     <li>
                                         <a class="sub-tabs--links selected" href="#sub41">Important Links</a>
                                         <a class="sub-tabs--links" href="#sub42">Important Instructions</a>
-                                        <a class="sub-tabs--links" href="#sub43">Related Links</a>
-                                        <a class="sub-tabs--links" href="#sub44">Other Information</a> 
-                                        <a class="sub-tabs--links" href="#sub45">Important Section</a> 
+                                        <a class="sub-tabs--links" href="#sub43">Related Links</a> 
                                     </li>
                                 </ul>
                                 <div class="sub-content">
@@ -427,22 +425,7 @@
                                                 <a href="http://frontend.nios-product.com/static/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional Centre</a>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="sub-content--area" id ="sub44">
-                                        <div class="stream__data"> 
-                                            <h4>Functions of NEPIA Study Centres:</h4>
-                                             
-                                        </div>
-                                    </div>
-                                     <div class="sub-content--area" id ="sub45">
-                                        <div class="stream__data">
-                                            <h4>Important Section</h4>
-                                            <div class="is__button--left">
-                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/nepia/SOPNEPIA2018.pdf" target="_blank" class="button blue">SoP for NEPIA</a>
-                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/nepia/Process Flow - NEPIA.pdf" target="_blank" class="button orange">Process Flow - NEPIA</a>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    </div> 
                                 </div> 
                             </div>
                         </div>
