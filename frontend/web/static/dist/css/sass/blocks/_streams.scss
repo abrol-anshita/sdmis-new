@@ -195,11 +195,12 @@
             color: $white;
             @include font-size(20);
             @extend .font-exBold;
-            width: calc(100% / 4 - 30px);
+            width: calc(100% / 2 - 30px);
             @include margin(0 15);
             background: $clrs-2 none repeat scroll 0 0;
             text-align: center;
             @include padding(15);    
+            @include margin-bottom(30);    
             
             &:nth-child(2n) {
                 background: $clrs-1 none repeat scroll 0 0;
@@ -214,9 +215,9 @@
                 width: 100%;   
             }
             
-            span {
+/*            span {
                 display: block;
-            }
+            }*/
         }
     }
 }
@@ -243,10 +244,10 @@
     }
     &__content {
         h4 {
-            @include font-size(14);
-            @extend .font-exBold;
+            @include font-size(16);
+           font-family: $primary-fonts-semiBold !important;
             color: $zblack;
-            @include margin-bottom(8)
+            @include margin-bottom(10);
         }
         p {
             @include font-size(13); 
@@ -361,6 +362,7 @@
 .streams__wrapper {
     background: $white none repeat scroll 0 0; 
     @include margin(-20 0);
+    min-height: calc(100vh - 180.5px);
     
     &-banner {
         @include margin(10 0);
@@ -446,6 +448,7 @@
                 border: 0;
                 border-radius: 0;
                 @include transition(all 0.3 ease-in-out);
+                position: relative;
 
                 &:focus, &:hover {
                     background: #f58700 none repeat scroll 0 0;
@@ -454,6 +457,19 @@
                 &.selected {
                     background: #f58700 none repeat scroll 0 0 !important;
                     color: $white !important;
+                    
+                    &:after {
+                       content: '';
+                       display: block;
+                       width: 0;
+                       height: 0;
+                       border-style: solid;
+                       border-width: 10px 0 10px 10px;
+                       border-color: transparent transparent transparent #f58700;
+                       position: absolute;
+                       bottom: 13px;
+                       right: -10px; 
+                    }
                 }
             }
             &.selected, &:first-child {
@@ -465,7 +481,7 @@
      
     .sub-content {
         width: calc(100% - 300px);
-        @include padding-left(20);
+        @include padding-left(40);
         
     }
 }
@@ -475,10 +491,10 @@
     width: $viewportSize;
 
     h4 {
-        @include font-size(14);
-        @extend .font-exBold;
-        color: $zblack;
-        @include margin-bottom(8)
+        @include font-size(20);
+        font-family: $primary-fonts-regular !important;
+        color: $zblack; 
+        @include margin-bottom(10); 
     }
     p {
         @include font-size(13); 
