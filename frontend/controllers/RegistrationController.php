@@ -413,7 +413,7 @@ class RegistrationController extends AppController {
             }
             
             if ($this->_studentModel->stream_code == 2) {
-                throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
+                throw new \components\exceptions\AppException('Payment for stream 2 is now closed !!');
             }
             
             Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_REGISTRATION, $studentFees['totalFees']);
