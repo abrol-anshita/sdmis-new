@@ -49,13 +49,15 @@ class UserForm extends \yii\base\Model
                 || $('#userform-regional_code').val() == '9'
                 || $('#userform-regional_code').val() == '10') ? true : false;
             }"
-            ],
+            , 'except' => self::SCENARIO_USER_UPDATE],
+                    
             ['exam_center_code', 'required', 'when' => function ($model) {
                 return ($model->role_id == '3') ? TRUE : FALSE;
             }, 
             'whenClient' => "function (attribute, value) {
                 return ($('#userform-role_id').val() == '3');
-            }"],
+            }",'except' => self::SCENARIO_USER_UPDATE],
+                    
             [['guid'], 'string', 'max' => 39],
             [['firstname', 'lastname'], 'string', 'max' => 255],
             ['username', 'string', 'min' => 4, 'max' => 50],
