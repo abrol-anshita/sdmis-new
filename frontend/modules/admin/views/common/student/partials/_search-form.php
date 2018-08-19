@@ -91,14 +91,16 @@ $form = yii\bootstrap\ActiveForm::begin([
             ])->label(FALSE);
             ?>
         </li>
-        <li>
-            <?=
-            $form->field($model, 'regional_code')->textInput([
-                'class' => 'c9n-ippt',
-                'placeholder' => 'Regional Code'
-            ])->label(FALSE);
-            ?>
-        </li>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+            <li>
+                <?=
+                $form->field($model, 'regional_code')->textInput([
+                    'class' => 'c9n-ippt',
+                    'placeholder' => 'Regional Code'
+                ])->label(FALSE);
+                ?>
+            </li>
+        <?php endif;?>
         <li>
          <?=
                     $form->field($model, 'academic_year_code', [
