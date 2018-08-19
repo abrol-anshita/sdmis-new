@@ -107,19 +107,22 @@ class UserForm extends \yii\base\Model
                 return FALSE;
             }
             
-            //Delete Attach Role Before adding new Role
-            \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
-            
-            if ($this->role_id == \common\models\Role::ROLE_REGIONALCENTER) {
-               (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'regional_code' => $this->regional_code]); 
+            if ($this->role_id == \common\models\Role::ROLE_REGIONALCENTER && !empty($this->regional_code)) {
+                //Delete Attach Role Before adding new Role
+                \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
+                (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'regional_code' => $this->regional_code]);
             }
-            
-            if($this->role_id == \common\models\Role::ROLE_EXAMCENTER) {
-                (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'exam_center_code' => $this->exam_center_code]); 
+
+            if ($this->role_id == \common\models\Role::ROLE_EXAMCENTER && !empty($this->exam_center_code)) {
+                //Delete Attach Role Before adding new Role
+                \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
+                (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'exam_center_code' => $this->exam_center_code]);
             }
-            
-            if ($this->role_id == \common\models\Role::ROLE_VERIFIER || $this->role_id == \common\models\Role::ROLE_MAKER) {
-               (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'regional_code' => $this->regional_code]); 
+
+            if (($this->role_id == \common\models\Role::ROLE_VERIFIER || $this->role_id == \common\models\Role::ROLE_MAKER) && !empty($this->regional_code)) {
+                //Delete Attach Role Before adding new Role
+                \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
+                (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'regional_code' => $this->regional_code]);
             }
 
             $transaction->commit();
