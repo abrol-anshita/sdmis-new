@@ -303,11 +303,11 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <a class="sub-tabs--links selected" id="sub21" href="javascript:;">Register</a>
                                         <?php endif; ?>
                                         <a class="sub-tabs--links <?= !Yii::$app->student->isGuest ? 'selected' : '' ?>" id="sub22" href="javascript:;">Eligibility Criteria</a>
-                                        <a class="sub-tabs--links" id="sub23" href="javascript:;">Important Dates</a>
+<!--                                        <a class="sub-tabs--links" id="sub23" href="javascript:;">Important Dates</a>-->
                                         <a class="sub-tabs--links" id="sub24" href="javascript:;">Fee Details</a> 
-                                        <a class="sub-tabs--links" id="sub25" href="javascript:;">Document Required</a> 
+<!--                                        <a class="sub-tabs--links" id="sub25" href="javascript:;">Document Required</a> -->
                                         <a class="sub-tabs--links" id="sub26" href="javascript:;">Results</a> 
-                                        <a class="sub-tabs--links" id="sub27" href="javascript:;">Other Details</a> 
+<!--                                        <a class="sub-tabs--links" id="sub27" href="javascript:;">Other Details</a> -->
                                     </li>
                                 </ul>
                                 <div class="sub-content">
