@@ -70,7 +70,6 @@ class LoginForm extends Model
      */
     public function login()
     {
-        return false;
         if ($this->validate()) {
             Student::updateAll(['is_ftl' => 1], 'id=:id', [':id' => $this->_student->id]);
             return Yii::$app->student->login($this->getStudent(), $this->rememberMe ? 3600 * 24 * 30 : 0);

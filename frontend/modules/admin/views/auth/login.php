@@ -38,21 +38,23 @@ $this->params['breadcrumbs'][] = $this->title;
             'class' => 'form-control placeholder-no-fix',
             'autocomplete' => 'off',
             'placeholder' => 'Password'
-        ]);
+        ])->label('Password <span class="is__form__label--title"><span>');
         ?>
      <?=
-        $form->field($model, 'captcha')->widget(yii\captcha\Captcha::className(), [
+        $form->field($model, 'captcha', [
+            'labelOptions' => [ 'class' => 'is__form__label fullwidth']
+        ])->widget(yii\captcha\Captcha::className(), [
             'captchaAction' => yii\helpers\Url::toRoute(['auth/captcha']),
-            'template' => '{image}{input}',
+            'template' => '{image}{input}<button type="button" id="refresh-captcha" class="refresh-captcha"><i class="fa fa-refresh"></i></button>',
             'options' => [
                 'class' => 'form-control is__form__field'
             ],
+           
             'imageOptions' => [
                 'id' => 'captcha-image'
             ]
         ])
         ?>
-    <?php echo Html::button('Refresh captcha', ['id' => 'refresh-captcha']);?>  
     <div class="row">
         <div class="col-md-6 col-sm-6 col-xs-6 mob-fullwidth-599">
             <?=

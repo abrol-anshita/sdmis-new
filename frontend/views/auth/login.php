@@ -29,20 +29,21 @@ $this->params['breadcrumbs'][] = $this->title;
                 ->label('<label class="is__form__label">Password</label>');
         ?>
         <?=
-        $form->field($model, 'captcha')->widget(Captcha::className(), [
+        $form->field($model, 'captcha', [
+            'labelOptions' => [ 'class' => 'is__form__label fullwidth']
+        ])->widget(yii\captcha\Captcha::className(), [
             'captchaAction' => yii\helpers\Url::toRoute(['auth/captcha']),
-            'template' => '{image}{input}',
+            'template' => '{image}{input}<button type="button" id="refresh-captcha" class="refresh-captcha"><i class="fa fa-refresh"></i></button>',
             'options' => [
                 'class' => 'form-control is__form__field'
             ],
+           
             'imageOptions' => [
                 'id' => 'captcha-image'
             ]
         ])
         ?>
-
-        <?php echo Html::button('<i class="fa fa-refresh"></i>', ['id' => 'refresh-captcha', 'class'=> 'refresh-captcha']);?>  
-        <div class="form-group section__inline">
+       <div class="form-group section__inline">
             <div class="checkbox pull-left field-RememberMe">
                 <label>
                     <input id="same_as_permanent_address" name="LoginForm[rememberMe]" value="1" type="checkbox">
