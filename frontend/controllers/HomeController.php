@@ -37,7 +37,8 @@ class HomeController extends AppController
         ]);
     }
     
-    public function beforeAction($action) {
+    public function beforeAction($action)
+    {
         $parentAction = parent::beforeAction($action);
         if (!Yii::$app->student->isGuest) {
             $this->studentId = Yii::$app->student->identity->id;
@@ -45,6 +46,7 @@ class HomeController extends AppController
         }
         return $parentAction;
     }
+
     public function actionIndex()
     {
         return $this->render('index');

@@ -84,22 +84,38 @@ elseif (Yii::$app->user->hasOnDemandCheckerRole()) {
                     <span class="is__review-section__list--field">Stream</span>
                     <span class="is__review-section__list--detail"><?= $model->streamCode->name ?></span>
                 </li>
-                <li>
-                    <span class="is__review-section__list--field">Email</span>
-                    <span class="is__review-section__list--detail">
-                         <?php
-                        if (!empty($model->email)) {
-                            $emailArr = explode('@', $model->email);
-                            $maskData = \components\Helper::mask($emailArr[0], 0, (strlen($emailArr[0]) - 3));
-                            echo $maskData . '@' . $emailArr[1];
-                        }
-                        ?>
-                    </span>
-                </li>
-                <li>
-                    <span class="is__review-section__list--field">Mobile</span>
-                    <span class="is__review-section__list--detail"><?= \components\Helper::mask($model->mobile_no, 0, 7) ?></span>
-                </li>
+                <?php if (Yii::$app->user->hasAdminRole()): ?>
+                    <li>
+                        <span class="is__review-section__list--field">Email</span>
+                        <span class="is__review-section__list--detail">
+                            <?= $model->email ?>
+                        </span>
+                    </li>
+                <?php else: ?>
+                    <li>
+                        <span class="is__review-section__list--field">Email</span>
+                        <span class="is__review-section__list--detail">
+                            <?php
+                            if (!empty($model->email)) {
+                                $emailArr = explode('@', $model->email);
+                                $maskData = \components\Helper::mask($emailArr[0], 0, (strlen($emailArr[0]) - 3));
+                                echo $maskData . '@' . $emailArr[1];
+                            }
+                            ?>
+                        </span>
+                    </li>
+                <?php endif; ?>
+                <?php if (Yii::$app->user->hasAdminRole()): ?>
+                    <li>
+                        <span class="is__review-section__list--field">Mobile</span>
+                        <span class="is__review-section__list--detail"><?= $model->mobile_no ?></span>
+                    </li>
+                <?php else: ?>
+                    <li>
+                        <span class="is__review-section__list--field">Mobile</span>
+                        <span class="is__review-section__list--detail"><?= \components\Helper::mask($model->mobile_no, 0, 7) ?></span>
+                    </li>
+                <?php endif; ?>
                 <li>
                     <span class="is__review-section__list--field">Name Of Candidate</span>
                     <span class="is__review-section__list--detail"><?= $model->name ?></span>

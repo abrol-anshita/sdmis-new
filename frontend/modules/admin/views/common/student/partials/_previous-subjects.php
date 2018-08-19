@@ -28,7 +28,7 @@ $studentPrevSubjects = \common\models\StudentPreviousSubject::findByStudentId($m
                         ?>
                         <tr>
                             <td><?= $i ?></td>
-                            <td><?php //isset($subject->subjectCode->name) ? $subject->subjectCode->name : $subject->subject_name ?>-<?= $subject->subject_code ?></td>
+                            <td><?= isset($subject->subjectCode->name) ? $subject->subjectCode->name : $subject->subject_name ?>-<?= $subject->subject_code ?></td>
                             <td><?= $subject->is_transfer_of_credit ? 'YES' : 'NO' ?></td>
                             <td><?= $subject->transfer_of_credit_thory_mark ?></td>
                             <td><?= $subject->transfer_of_credit_practical_mark ?></td>

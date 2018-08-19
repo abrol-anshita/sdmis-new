@@ -18,17 +18,11 @@ class Student extends BaseStudent implements IdentityInterface
     const PAY_STATUS_PAID = 1;
     const PAY_STATUS_UNPAID = 0;
     
-    const APPLICATION_STATUS_PENDING = 1; //
-    const APPLICATION_STATUS_APPROVED = 2; //
-    const APPLICATION_STATUS_REJECTED = 3; //red
-    const APPLICATION_STATUS_DOC_REQUIRED = 4; 
-    const APPLICATION_STATUS_VERIFIED = 5;
-    
-    // student_document - Reuploaded.
-    // repuploaded + approved + pending : - Upload Green
-    // Student Verified - Student Table verified.
-    
-    
+    const APPLICATION_STATUS_PENDING = 0; // 1
+    const APPLICATION_STATUS_APPROVED = 1; // 2
+    const APPLICATION_STATUS_REJECTED = 2; // 3
+    const APPLICATION_STATUS_DOC_REQUIRED = 3; //4
+    const APPLICATION_STATUS_VERIFIED = 4; //5
     
     /**
      * @inheritdoc
@@ -357,6 +351,10 @@ class Student extends BaseStudent implements IdentityInterface
             $studentCenterCode = $studyCenterModel['code'];
             $academicYearCode = substr($studentModel->academic_year_code, -2);
             $courseCode = $studentModel->course_code;
+            
+            if(empty($studentCenterCode) || empty($academicYearCode) ||  empty($courseCode)) {
+                throw new \components\exceptions\AppException("Oops! Student study center, academic year or course code missing");
+            }
 
             $buildStr = $studentCenterCode . '' . $academicYearCode . '' . $courseCode;
             
@@ -453,6 +451,9 @@ class Student extends BaseStudent implements IdentityInterface
             $regionalCode = (sizeof($studentModel->regional_code) > 2) ? substr($studentModel->regional_code, -2) : $studentModel->regional_code;
             $academicYearCode = substr($studentModel->academic_year_code, -2);
             $courseCode = $studentModel->course_code;
+            if(empty($streamCode) || empty($regionalCode) ||  empty($academicYearCode) || empty($courseCode)) {
+                throw new \components\exceptions\AppException("Oops! Student stream, regional center, academic year or course code missing");
+            }
 
             $buildStr = $streamCode . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
             
@@ -503,10 +504,38 @@ class Student extends BaseStudent implements IdentityInterface
 
             $buildStr = $streamCode . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
             
+            if(empty($streamCode) || empty($regionalCode) ||  empty($academicYearCode) || empty($courseCode)) {
+                throw new \components\exceptions\AppException("Oops! You are trying to generate enrollment number missing some conditions.");
+            }
+            
             if ($preview) {
                 $queryData = "SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0)) + 1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = {$courseCode} and regional_code = {$regionalCode} AND stream_code = {$streamCode} and existing_learner = 0";
                 $student = Yii::$app->db->createCommand($queryData)->queryOne();
                 return ['enrollment' => $student['newEnrollment']];
+            }
+            
+             //Check Logic
+            $examOnDemandModel = ExamOnDemand::findByStudentId($studentModel->id, ['resultCount' => ModelCache::RETURN_ALL]);
+            if($examOnDemandModel !== NULL) {
+                foreach($examOnDemandModel as $examOnDemand) {
+                    if($examOnDemand['confirm_date'] <= date('Y-m-d')) {
+                        
+                        //Blank confirm date
+                        ExamOnDemand::updateAll(['confirm_date' => NULL], 'id =:id', [':id' => $examOnDemand['id']]);
+                        
+                        // Exam Center Calendar
+                        $examCalParams = [
+                            'date' => date('Y-m-d'),
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                        ];
+                       $examCenterCalendarModel = ExamCenterCalendar::findByExamCenterCode($examOnDemand['exam_center_code'], $examCalParams);
+                       if($examCenterCalendarModel !== NULL) {
+                          $examCenterCalendarModel->seats_available = new \yii\db\Expression('seats_available+1'); 
+                          $examCenterCalendarModel->seats_consume = new \yii\db\Expression('seats_consume-1'); 
+                          $examCenterCalendarModel->save(TRUE, ['seats_available', 'seats_consume']);
+                       } 
+                    }
+                }
             }
             
             $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0)) + 1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' and regional_code = '{$regionalCode}' AND stream_code = '{$streamCode}' and existing_learner = 0) AS mu

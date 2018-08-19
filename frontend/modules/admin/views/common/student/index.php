@@ -113,6 +113,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                 [
                                     'attribute' => 'email',
                                     'filter' => false,
+                                    'visible' => Yii::$app->user->hasAdminRole(),
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
                                        $emailArr = explode('@', $model->email);
@@ -123,6 +124,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                 [
                                     'attribute' => 'mobile_no',
                                     'filter' => false,
+                                    'visible' => Yii::$app->user->hasAdminRole(),
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
                                         return components\Helper::mask($model->mobile_no, 0, 7);

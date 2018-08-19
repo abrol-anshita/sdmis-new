@@ -35,6 +35,9 @@ mkdir -p \
 mkdir -p \
     frontend/web/uploads/temp
 
+mkdir -p \
+   frontend/web/uploads/paper
+
 #permissions
 chown apache \
     console/runtime \

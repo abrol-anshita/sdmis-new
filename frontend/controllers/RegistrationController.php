@@ -50,34 +50,22 @@ class RegistrationController extends AppController {
         return \yii\helpers\ArrayHelper::merge($controllerBehaviors, parent::behaviors());
     }
 
-    public function beforeAction($action) {
-        
-        $mode = Yii::$app->request->get('mode');
-        $sessionMode = \Yii::$app->session->has('mode'); 
-        if ($action->id !== 'home' && !$sessionMode) {
-            if ($mode == NULL || $mode !== 'developer') {
-                return $this->redirect(\yii\helpers\Url::toRoute('/'));
-            }
-        }
-        if($mode == 'developer') {
-            Yii::$app->session->set('mode', 'developer');
-        }
-
+    public function beforeAction($action)
+    {
         $parentAction = parent::beforeAction($action);
-        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 1 && !in_array($action->id, 
-                ['review', 'hall-ticket', 'id-card', 'document-upload', 'short-fee', 'home', 'locate-study-center',
+        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 1 && !in_array($action->id, ['review', 'hall-ticket', 'id-card', 'document-upload', 'short-fee', 'home', 'locate-study-center',
                     'check-admission-status'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
-        if(!Yii::$app->student->isGuest){
+        if (!Yii::$app->student->isGuest) {
             $this->studentId = Yii::$app->student->identity->id;
             $this->_studentModel = Yii::$app->student->identity;
         }
         return $parentAction;
     }
 
-    public function actionHome() {
-//        \common\models\Block::getActiveBlock(2);die;
+    public function actionHome() 
+    {
         Yii::$app->session->remove('stream_code');
         Yii::$app->session->remove('block_code');
         Yii::$app->session->remove('is_nepia');
