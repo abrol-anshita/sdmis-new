@@ -387,7 +387,9 @@
                 @media #{$media-ipadSmall} {   
                     width: calc(100% / 2 - 12px); 
                 }
-                
+                @media screen and (max-width: 335px) {
+                  @include font-size(12);  
+                }
                 a {
                     @include padding(15);
                     display: block;
