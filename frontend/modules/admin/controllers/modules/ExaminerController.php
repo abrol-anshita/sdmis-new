@@ -165,7 +165,7 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
             return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/summary']));
         }
         
-        $courseCode = 1;
+        $courseCode = \common\models\Course::SECONDARY;
         $model = new \frontend\modules\admin\models\UploadForm;
         if (Yii::$app->request->isPost) {
             $model->course_code = $courseCode;
@@ -204,7 +204,7 @@ class ExaminerController extends \frontend\modules\admin\controllers\AdminContro
             return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/summary']));
         }
         
-        $courseCode  = 2;
+        $courseCode  = \common\models\Course::SENIOR_SECONDARY;
         $model = new \frontend\modules\admin\models\UploadForm;
         if (Yii::$app->request->isPost) {
             $model->course_code = $courseCode;
