@@ -5,7 +5,7 @@ use yii\bootstrap\ActiveForm;
 use yii\helpers\Url;
 $this->registerJs('RegistrationController.createUpdate();');
 ?>
-<div class="onload__wrapper">
+<!--<div class="onload__wrapper">
     <div class="onload__wrapper--content text-center">
         <span class="fa fa-close close"></span>
         <figure> 
@@ -13,7 +13,7 @@ $this->registerJs('RegistrationController.createUpdate();');
         </figure>
         <button type="submit" class="button blue button--small continue2home button--radius">Continue to home</button>
     </div>
-</div>
+</div>-->
 <div class="streams__wrapper">
     <div class="container">
         <div class="row">
@@ -48,14 +48,17 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <a class="sub-tabs--links selected" id="sub11" href="javascript:;">Register</a>
                                         <?php endif; ?>
                                         <a class="sub-tabs--links <?= !Yii::$app->student->isGuest ? 'selected' : '' ?>" id="sub12" href="javascript:;">Eligibility Criteria</a>
-                                        <a class="sub-tabs--links" id="sub13" href="javascript:;">Date of admission block - I</a>
-                                        <a class="sub-tabs--links" id="sub14" href="javascript:;">Important Section</a> 
+                                        <a class="sub-tabs--links" id="sub13" href="javascript:;">Important Dates</a>
+                                        <a class="sub-tabs--links" id="sub14" href="javascript:;">Fee Details</a> 
+                                        <a class="sub-tabs--links" id="sub15" href="javascript:;">Document Required</a> 
+<!--                                        <a class="sub-tabs--links" id="sub16" href="javascript:;">Document Required</a> -->
+                                        <a class="sub-tabs--links" id="sub17" href="javascript:;">Other Details</a> 
                                     </li>
                                 </ul>
                                 <div class="sub-content">
                                     <?php if (Yii::$app->student->isGuest): ?>
                                         <div class="sub-content--area first" id ="sub11C">
-                                            <h4 class="text-center">You are Registring For Stream 1 (Block-1)</h4>
+                                            <h4 class="text-center">You are registering for Stream 1 (Block-1)</h4>
                                             <h4>Procedure For Filling Online Application Form</h4>
                                             <ul class="listview__numerical">
                                                 <li>
@@ -109,7 +112,11 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                         </tr> 
                                                     </tbody>
                                                 </table>
-                                            </div>
+                                            </div>   
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id ="sub13C">
+                                        <div class="stream__data"> 
                                             <div class="data--table">
                                                 <table class="table table-bordered"> 
                                                     <tbody>
@@ -118,11 +125,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                         </tr> 
                                                     </tbody>
                                                 </table>
-                                            </div>  
-                                        </div>
-                                    </div>
-                                    <div class="sub-content--area" id ="sub13C">
-                                        <div class="stream__data"> 
+                                            </div>
                                             <h4>Date of admission block - I</h4>
                                             <div class="data--table">
                                                 <table class="table table-bordered"> 
@@ -154,13 +157,138 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     </div>
                                     <div class="sub-content--area" id ="sub14C">
                                         <div class="stream__data">
+                                            <h4>Fee Structure for Online Admission of Stream-1</h4> 
+                                            <div class="data--table">
+                                                <table class="table table-bordered"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>Course</strong></td> 
+                                                            <td colspan="2"><strong>General Category</strong></td> 
+                                                            <td><strong>Exempted Category*</strong></td> 
+                                                        </tr>
+                                                        <tr> 
+                                                            <td>&nbsp;</td>
+                                                            <td>Male</td>
+                                                            <td>Female</td>
+                                                            <td>SC/ST, Ex-Servicemen,<br> Persons with Disabilities(PWD)</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td colspan="4"><strong>Secondary Course</strong></td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>(i) for 5 subjects</td>
+                                                            <td>Rs. 1485/-</td>
+                                                            <td>Rs. 1210/-</td>
+                                                            <td>Rs. 990/-</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>(ii) for each additional subject</td>
+                                                            <td>Rs. 600/-</td>
+                                                            <td>Rs. 600/-</td>
+                                                            <td>Rs. 600/-</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td colspan="4"><strong>Senior Secondary Course</strong></td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>(i) for 5 Subjects</td>
+                                                            <td>Rs. 1650/-</td>
+                                                            <td>Rs. 1375/-</td>
+                                                            <td>Rs. 1075/-</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>(ii) for each additional subject</td>
+                                                            <td>Rs. 600/-</td>
+                                                            <td>Rs. 600/-</td>
+                                                            <td>Rs. 600/-</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div> 
+                                            <h4>Fees for On-line Admission</h4>
+                                            <h5>There will be two options for the payment of fee</h5>
+                                            <div class="data--table">
+                                                <table class="table table-bordered"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>(A)</strong> The fee can be deposited On-line through Credit Card /Debit Card/Net Banking.</td> 
+                                                        </tr> 
+                                                        <tr>
+                                                            <td><strong>(B)</strong> In case admission is done through Common Services Centres, fee could be paid via Electronic Wallet of CSCs.</td> 
+                                                        </tr> 
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <h4>Note:</h4>
+                                            <div class="data--table">
+                                                <table class="table table-bordered"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td> In  addition  to  above  Fee,  <strong>Rs.  50/-  (Rs.  Fifty  Only)</strong>  will  be  added  as  cost  of  online Application Form for all <strong>Streams (Stream 1, 2, 3 and 4).</strong></td> 
+                                                        </tr>   
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id ="sub15C">
+                                        <div class="stream__data">
+                                            <h4>Supporting Documents required from the Exempted Categories</h4>
+                                            <div class="data--table">
+                                                <table class="table table-bordered"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>Category</strong></td> 
+                                                            <td><strong>Supporting Documents required</strong></td> 
+                                                        </tr> 
+                                                        <tr>
+                                                            <td>(i) SC/ST learners</td> 
+                                                            <td>Copy  of  certificate  issued  by  the  Deputy  Commissioner, or Magistrate or Commissioner SC/ST duly attested by a Gazetted Officer.</td> 
+                                                        </tr> 
+                                                        <tr>
+                                                            <td>(ii) Ex-servicemen</td> 
+                                                            <td>A certificate from the Employer in original or duly attested by a Gazetted  Officer.</td> 
+                                                        </tr> 
+                                                        <tr>
+                                                            <td>(iii) Persons with Disabilities (PWD)</td> 
+                                                            <td>A certificate in original from a Govt. Hospital, and not from a private nursing home,  clearly indicating nature and extent of disability.</td> 
+                                                        </tr> 
+                                                    </tbody>
+                                                </table>
+                                            </div> 
+                                        </div>
+                                    </div>
+<!--                                    <div class="sub-content--area" id ="sub16C">
+                                        <div class="stream__data">
                                             <h4>Important Section</h4>
                                             <div class="is__button--left">
                                                 <a href="http://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/stream-1/block-1_Important_Instructions.pdf" target="_blank" class="button blue">Important Insturctions</a>
                                                 <a href="http://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/stream-1/block-1-nios-admission.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
                                             </div> 
                                         </div>
-                                    </div> 
+                                    </div>-->
+                                    <div class="sub-content--area" id ="sub17C">
+                                        <div class="stream__data">
+                                            <h4>Instructions for online Admission to Secondary and Sr. Secondary courses in NIOS for the year 2018-19</h4>
+                                            <ul class="listview__numerical">
+                                                <li>
+                                                    <div class="count">1</div>
+                                                    <div class="content">After successful submission of Online Application Form for Admission to Stream 1 Block 1, you  will  get  a  confirmation  on  your  email  address  and  Mobile  Number submitted during registration process. </div>
+                                                </li>
+                                                <li>
+                                                    <div class="count">2</div>
+                                                    <div class="content">You can make  the  Payment during the registration process or you can also make the payment later by login into Student Panel using the user name and password sent to you in your email. </div>
+                                                </li>
+                                                <li>
+                                                    <div class="count">3</div>
+                                                    <div class="content">After successful payment of the Admission fee, you will be communicated through email with payment receipt. You can also print/download your payment receipt and your Application Form from your dashboard after login.</div>
+                                                </li> 
+                                            </ul>
+                                            <div class="is__button--left">
+                                                <a href="http://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/stream-1/block-1_Important_Instructions.pdf" target="_blank" class="button blue">Click here to see all Important Insturctions</a> 
+                                            </div> 
+                                        </div>
+                                    </div>
                                      
                                 </div>
                                 <!-- End Custom tabbing -->
@@ -172,21 +300,46 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 <ul class="sub-tabs">
                                     <li>
                                         <?php if(Yii::$app->student->isGuest): ?>
-                                        <a class="sub-tabs--links selected" id="sub21" href="javascript:;">Register Here</a>
+                                        <a class="sub-tabs--links selected" id="sub21" href="javascript:;">Register</a>
                                         <?php endif; ?>
-                                        <a class="sub-tabs--links <?= !Yii::$app->student->isGuest ? 'selected' : '' ?>" id="sub22" href="javascript:;">Instructions for learners</a>
-                                        <a class="sub-tabs--links" id="sub23" href="javascript:;">Important Information</a>
-                                        <a class="sub-tabs--links" id="sub24" href="javascript:;">Important Section</a> 
+                                        <a class="sub-tabs--links <?= !Yii::$app->student->isGuest ? 'selected' : '' ?>" id="sub22" href="javascript:;">Eligibility Criteria</a>
+                                        <a class="sub-tabs--links" id="sub23" href="javascript:;">Important Dates</a>
+                                        <a class="sub-tabs--links" id="sub24" href="javascript:;">Fee Details</a> 
+                                        <a class="sub-tabs--links" id="sub25" href="javascript:;">Document Required</a> 
+                                        <a class="sub-tabs--links" id="sub26" href="javascript:;">Results</a> 
+                                        <a class="sub-tabs--links" id="sub27" href="javascript:;">Other Details</a> 
                                     </li>
                                 </ul>
                                 <div class="sub-content">
                                     <?php if(Yii::$app->student->isGuest): ?>
                                     <div class="sub-content--area first" id ="sub21C">
-                                        <h4>You are Registring For On Demand</h4>
+                                        <h4 class="text-center">You are registering for On Demand</h4>
+                                        <p>Registration Process for On-Demand Examination</p>
+                                            <ul class="listview__numerical">
+                                                <li>
+                                                    <div class="count">1</div>
+                                                    <div class="content">Registration trhough OTP on mobile and email</div>
+                                                </li>
+                                                <li>
+                                                    <div class="count">2</div>
+                                                    <div class="content">Fill the basic details and upload relevant documents</div>
+                                                </li>
+                                                <li>
+                                                    <div class="count">3</div>
+                                                    <div class="content">Select subjects studied/appeared in the board exam</div>
+                                                </li> 
+                                                <li>
+                                                    <div class="count">4</div>
+                                                    <div class="content">Select/Add subjects in which you want to appear in the Exam</div>
+                                                </li> 
+                                            </ul>
+                                            <div class="is__button--left">
+                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/on-demand/ProcessFlow_On-Demand_2018.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
+                                            </div>
                                         <?php $form = ActiveForm::begin([ 'id' => 'ondemand' ]); ?>
                                             <input hidden="true" name="stream"  value="3" type="text" />
                                             <input hidden="true" name="block" value="1" type="text" />
-                                            <?= Yii::$app->student->isGuest ? Html::submitButton('Register Here', ['class' => 'button blue']) : '' ?>
+                                            <?= Yii::$app->student->isGuest ? Html::submitButton('Click here to Register', ['class' => 'button blue']) : '' ?>
                                         <?php ActiveForm::end(); ?>
                                     </div>
                                     <?php endif; ?>
@@ -194,45 +347,100 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <div class="stream__data"> 
                                             <h4>Instructions for learners wanting to appear in October- November, 2018 Examinations</h4> 
                                             <p>Eligibility: On-line admission is open for all those learners who had appeared in the Public Examination of Secondary/Senior Secondary Levels from any recognized Examination Board but could not clear or who were eligible but could not appear in the Public Examination of Secondary/Senior Secondary Levels from any recognized Examination Board. </p>
-                                               
+
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id ="sub23C">
                                         <div class="stream__data"> 
-                                            <h4>Important Information - On Line Admission</h4>
-                                            <div class="data--table">
-                                                <table class="table table-bordered"> 
-                                                    <tbody>
-                                                        <tr>
-                                                            <td><strong>Study Material - </strong> Either download from the website or send the requisition to NIOS</td> 
-                                                        </tr> 
-                                                        <tr>
-                                                            <td><strong>Personal Contact Programme (PCP) - </strong>No Personal Contact Programme (PCP)</td> 
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>Tutor Marked Assignment (TMA) - </strong>No TMA</td>
-                                                        </tr>
-                                                        <tr>  
-                                                            <td><strong>Practicals - </strong>No Practicals</td>
-                                                        </tr>
-                                                        <tr>  
-                                                            <td><strong>Practical Exam - </strong>At the Identified Study Centre to be notified during theory paper - For Stream 3 &amp; 4
-                                                                Round the Year - For Stream 3 &amp; 4</td>
-                                                        </tr>
-
-                                                    </tbody>
-                                                </table>
-                                            </div>  
+                                            <h4>Coming Soon</h4>  
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id ="sub24C">
                                         <div class="stream__data">
-                                            <h4>Important Section</h4>
-                                            <div class="is__button--left">
-                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/on-demand/ProcessFlow_On-Demand_2018.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
+                                            <h4>Fee Structure for Online Admission  (Streams-2, 3 and 4)</h4>                                              <div class="data--table">
+                                                <table class="table table-bordered"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>S.No.</strong></td> 
+                                                            <td><strong>Course</strong></td> 
+                                                            <td>Registration Fee</td> 
+                                                            <td>Exam Fee</td> 
+                                                            <td>TOC Fee</td> 
+                                                            <td>*Change/Fee additional Subject Fee</td> 
+                                                        </tr>
+                                                        <tr> 
+                                                            <td>1</td>
+                                                            <td>Secondary/Senior Secondary<br>(under Stream-2) Online admission</td>
+                                                            <td>Rs. 400/-<br>(per subject)</td>
+                                                            <td>Rs. 250/- per subject for Theory.<br>Additional Rs. 120/- for Practical per subject.</td>
+                                                            <td>Rs. 150/-<br>(per subject)</td>
+                                                            <td>Rs. 600/-<br>(per subject)</td>
+                                                        </tr>
+                                                        <tr> 
+                                                            <td>2</td>
+                                                            <td>Secondary (Under Stream-3)<br>Online admission</td>
+                                                            <td>Rs. 400/-<br>(per subject)</td>
+                                                            <td>Rs. 500/- per subject for Theory.<br>Additional Rs. 200/- for Practical per subject.</td>
+                                                            <td>Rs. 150/-<br>(per subject)</td>
+                                                            <td>Rs. 600/-<br>(per subject)</td> 
+                                                        </tr>
+                                                        <tr> 
+                                                            <td>3</td>
+                                                            <td>Secondary (Under Stream-4)<br>Online admission</td>
+                                                            <td>Rs. 400/-<br>(per subject)</td>
+                                                            <td>Rs. 500/- per subject for Theory.<br>Additional Rs. 200/- for Practical per subject.</td>
+                                                            <td>Rs. 150/-<br>(per subject)</td>
+                                                            <td>Rs. 600/-<br>(per subject)</td>
+                                                        </tr>
+
+                                                    </tbody>
+                                                </table>
                                             </div> 
+                                            <h4>Fees for On-line Admission</h4>
+                                            <h5>There will be two options for the payment of fee</h5>
+                                             <div class="data--table">
+                                                 <table class="table table-bordered"> 
+                                                     <tbody>
+                                                         <tr>
+                                                             <td><strong>(A)</strong> The fee can be deposited On-line through Credit Card /Debit Card/Net Banking.</td> 
+                                                         </tr> 
+                                                         <tr>
+                                                             <td><strong>(B)</strong> In case admission is done through Common Services Centres, fee could be paid via Electronic Wallet of CSCs.</td> 
+                                                         </tr> 
+                                                     </tbody>
+                                                 </table>
+                                             </div>
+                                             <h4>Note:</h4>
+                                             <div class="data--table">
+                                                 <table class="table table-bordered"> 
+                                                     <tbody>
+                                                         <tr>
+                                                             <td> In  addition  to  above  Fee,  <strong>Rs.  50/-  (Rs.  Fifty  Only)</strong>  will  be  added  as  cost  of  online Application Form for all <strong>Streams (Stream 1, 2, 3 and 4).</strong></td> 
+                                                         </tr>   
+                                                     </tbody>
+                                                 </table>
+                                             </div>
                                         </div>
-                                    </div>  
+                                    </div>
+                                    <div class="sub-content--area" id ="sub25C">
+                                        <div class="stream__data">
+                                            <h4>Coming Soon</h4>                                              
+                                              
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id ="sub26C">
+                                        <div class="stream__data">
+                                            <h4>On Demand Result</h4>                                              
+                                            <div class="is__button--left">
+                                                <a href="http://results.nios.ac.in" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id ="sub27C">
+                                        <div class="stream__data">
+                                            <h4>Coming Soon</h4>     
+                                        </div>
+                                    </div>
                                 </div> 
                             </div>
                         </div>
@@ -242,23 +450,45 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 <ul class="sub-tabs">
                                     <li>
                                         <?php if(Yii::$app->student->isGuest): ?>
-                                            <a class="sub-tabs--links selected" id ="sub31" href="javascript:;">Register Here</a>
+                                            <a class="sub-tabs--links selected" id ="sub31" href="javascript:;">Register</a>
                                         <?php endif; ?>
                                         <a class="sub-tabs--links <?= !Yii::$app->student->isGuest ? 'selected' : '' ?>" id ="sub32" href="javascript:;">The Aim</a>
                                         <a class="sub-tabs--links" id ="sub33" href="javascript:;">Coordination and Contact Point</a>
-                                        <a class="sub-tabs--links" id ="sub34" href="javascript:;">Other Information</a> 
-                                        <a class="sub-tabs--links" id ="sub35" href="javascript:;">Important Section</a> 
+                                        <a class="sub-tabs--links" id ="sub34" href="javascript:;">Document Required</a> 
+                                        <a class="sub-tabs--links" id ="sub35" href="javascript:;">Study Centers</a> 
+                                        <a class="sub-tabs--links" id ="sub36" href="javascript:;">Other Details</a> 
                                     </li>
                                 </ul>
                                 <div class="sub-content">
                                     <?php if(Yii::$app->student->isGuest): ?>
-                                    <div class="sub-content--area first" id ="sub31C">
-                                        <h4>You are Registring For NEPIA (Army Only)</h4>
-                                        <?php $form = ActiveForm::begin([ 'id' => 'nepia' ]); ?>
+                                        <div class="sub-content--area first" id ="sub31C">
+                                            <h4 class="text-center">You are registering for NEPIA (Army Only)</h4>
+                                            <div class="stream__data">
+                                                <h4>Online Admission Procedure for NEPIA</h4>
+                                                <div class="data--table">
+                                                    <table class="table table-bordered"> 
+                                                        <tbody>
+                                                            <tr> 
+                                                                <td>At NEPIA Centre through online process on the portal sdmis.nios.ac.in</td> 
+                                                            </tr>
+                                                            <tr> 
+                                                                <td>NIOS will be providing online registration portal for admission (sdmis.nios.ac.in)</td> 
+                                                            </tr>
+                                                            <tr>
+                                                                <td>NIOS will maintain the admission database </td>
+                                                            </tr> 
+                                                        </tbody>
+                                                    </table> 
+                                                </div>
+                                                    <div class="is__button--left">
+                                                        <a href="http://frontend.nios-product.com/static/dist/images/pdf/nepia/Process Flow - NEPIA.pdf" target="_blank" class="button orange">Process Flow - NEPIA</a>
+                                                    </div>
+                                            </div>
+                                            <?php $form = ActiveForm::begin([ 'id' => 'nepia' ]); ?>
                                             <input hidden="true" name="stream"  value="1" type="text" />
                                             <input hidden="true" name="is_nepia"  value="1" type="text" />
                                             <input hidden="true" name="block" value="<?= \common\models\Block::getActiveBlock(1); ?>" type="text" />
-                                            <?= Yii::$app->student->isGuest ? Html::submitButton('Register Here', ['class' => 'button blue']) : '' ?>
+                                            <?= Yii::$app->student->isGuest ? Html::submitButton('Click here to Register', ['class' => 'button blue']) : '' ?>
                                         <?php ActiveForm::end(); ?>
                                     </div>
                                     <?php endif; ?>
@@ -330,46 +560,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id ="sub34C">
-                                        <div class="stream__data"> 
-                                            <h4>Functions of NEPIA Study Centres:</h4>
-                                            <div class="data--table">
-                                                <table class="table table-bordered"> 
-                                                    <tbody>
-                                                        <tr> 
-                                                            <td>NEPIA Centre will be notified as Study Centre of NIOS </td> 
-                                                        </tr>
-                                                        <tr> 
-                                                            <td>NEPIA Study Centre(s) will hold Personal Contact Programmes (PCP)</td> 
-                                                        </tr>
-                                                        <tr>
-                                                            <td>NEPIA Study Centre(s) will evaluate Tutor Marked Assignments (TMA)</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>NEPIA Study Centre(s) will facilitate learners for online registration for admission and online submission of examination form and fees</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>NEPIA Study Centre(s) will Conduct Practical Examination as per NIOS instructions/guidelines</td>
-                                                        </tr>
-
-                                                    </tbody>
-                                                </table> 
-                                            </div>
-                                            <h4>Online Admission Procedure for NEPIA</h4>
-                                            <div class="data--table">
-                                                <table class="table table-bordered"> 
-                                                    <tbody>
-                                                        <tr> 
-                                                            <td>At NEPIA Centre through online process on the portal sdmis.nios.ac.in</td> 
-                                                        </tr>
-                                                        <tr> 
-                                                            <td>NIOS will be providing online registration portal for admission (sdmis.nios.ac.in)</td> 
-                                                        </tr>
-                                                        <tr>
-                                                            <td>NIOS will maintain the admission database </td>
-                                                        </tr> 
-                                                    </tbody>
-                                                </table> 
-                                            </div>
+                                        <div class="stream__data">  
                                             <h4>Documents required to be uploaded for online Admission</h4>
                                             <div class="data--table">
                                                 <table class="table table-bordered"> 
@@ -396,12 +587,38 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             <h4>For any query/clarification Please feel free to write to skp@nios.ac.in or sap@nios.ac.in</h4>
                                         </div>
                                     </div>
-                                     <div class="sub-content--area" id ="sub35C">
+                                    <div class="sub-content--area" id ="sub35C">
+                                        <div class="stream__data"> 
+                                            <h4>Functions of NEPIA Study Centres:</h4>
+                                            <div class="data--table">
+                                                <table class="table table-bordered"> 
+                                                    <tbody>
+                                                        <tr> 
+                                                            <td>NEPIA Centre will be notified as Study Centre of NIOS </td> 
+                                                        </tr>
+                                                        <tr> 
+                                                            <td>NEPIA Study Centre(s) will hold Personal Contact Programmes (PCP)</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>NEPIA Study Centre(s) will evaluate Tutor Marked Assignments (TMA)</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>NEPIA Study Centre(s) will facilitate learners for online registration for admission and online submission of examination form and fees</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>NEPIA Study Centre(s) will Conduct Practical Examination as per NIOS instructions/guidelines</td>
+                                                        </tr>
+
+                                                    </tbody>
+                                                </table> 
+                                            </div>  
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id ="sub36C">
                                         <div class="stream__data">
-                                            <h4>Important Section</h4>
+                                            <h4>Standard Operating Procedures for NEPIA</h4>
                                             <div class="is__button--left">
                                                 <a href="http://frontend.nios-product.com/static/dist/images/pdf/nepia/SOPNEPIA2018.pdf" target="_blank" class="button blue">SoP for NEPIA</a>
-                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/nepia/Process Flow - NEPIA.pdf" target="_blank" class="button orange">Process Flow - NEPIA</a>
                                             </div>
                                         </div>
                                     </div>
@@ -413,18 +630,21 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 <!-- Begin Custom tabbing -->
                                 <ul class="sub-tabs">
                                     <li>
-                                        <a class="sub-tabs--links selected" id="sub41" href="javascript:;">Important Links</a>
+                                        <a class="sub-tabs--links selected" id="sub41" href="javascript:;">Related Links</a>
                                         <a class="sub-tabs--links" id="sub42" href="javascript:;">Important Instructions</a>
-                                        <a class="sub-tabs--links" id="sub43" href="javascript:;">Related Links</a> 
+                                        <a class="sub-tabs--links" id="sub43" href="javascript:;">FAQ</a> 
                                     </li>
                                 </ul>
                                 <div class="sub-content">
                                     <div class="sub-content--area first" id="sub41C"> 
-                                        <div class="stream-wrapper__links">
-                                            <a href="/registration/locate-study-center">Locate (AI) <span>(Study centre)</span></a>
-                                            <a href="http://frontend.nios-product.com/static/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional <span>Centre</span></a>
-                                            <a href="/registration/check-admission-status">Check Admission <span>Status</span></a>
-                                            <a class="ondemand_results" href="http://results.nios.ac.in" target="_blank">On Demand <span>Results</span></a>
+                                        <h4>Related Links</h4> 
+                                        <div class="otherlinks__wrapper">
+                                            <a href="/registration/locate-study-center">Locate<span>(Study centre)</span></a>
+                                            <a href="http://frontend.nios-product.com/static/dist/images/pdf/academic_prospectus.pdf" target="_blank">Academic Course Prospectus 2018-19</a>
+                                            <a href="http://frontend.nios-product.com/static/dist/images/pdf/grouping-of-subject-at-sr-sec-level.pdf" target="_blank">Grouping of Subject at Sr. Sec. level</a>
+                                            <a href="/home/fees" target="_blank">Fees at a Glance</a> 
+                                            <a href="http://frontend.nios-product.com/static/dist/images/pdf/NIOS-Admission.pdf" target="_blank">Procedure for Online Admission</a> 
+                                            <a href="http://frontend.nios-product.com/static/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional Centre</a>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id="sub42C">
@@ -448,13 +668,28 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     </div>
                                     <div class="sub-content--area" id="sub43C">
                                         <div class="stream__data"> 
-                                            <h4>Related Links</h4> 
-                                            <div class="otherlinks__wrapper">
-                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/academic_prospectus.pdf" target="_blank">Academic Course Prospectus 2018-19</a>
-                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/grouping-of-subject-at-sr-sec-level.pdf" target="_blank">Grouping of Subject at Sr. Sec. level</a>
-                                                <a href="/home/fees" target="_blank">Fees at a Glance</a> 
-                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/NIOS-Admission.pdf" target="_blank">Procedure for Online Admission</a> 
-                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional Centre</a>
+                                            <h4>Frequently Asked Questions (FAQs)</h4> 
+                                            <div class="data--table">
+                                                <table class="table table-bordered"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>What is the procedure for taking admission in NIOS?</strong><br>NIOS has introduced 100% On-line admission at the Secondary and the Senior Secondary level in order to facilitate learners to register.<br>Under this scheme, the learner have three options:<br>(i) &nbsp;&nbsp;&nbsp;He/She can register on-line directly by visiting the website of NIOS i.e., www.nios.ac.in<br>(ii) &nbsp;&nbsp;&nbsp;He/She may visit his/her nearest AI (Study Centre)/Facilitation Centre and take help for on-line registration.<br>(iii) &nbsp;&nbsp;&nbsp;He/She may visit the concerned Regional Centre of NIOS and take help for on line registration.<br>(iv) &nbsp;&nbsp;&nbsp;He/She can use the services of the Common Services Centres of the Govt. of India for Online registration throughout the
+Country.</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td><strong>What is the eligibility criteria for admission to the Secondary Course?</strong><br>A learner who has passed class VIII and has valid proof of attaining 14 years of age can apply for registration to the
+                                                                Secondary Course.<br>The learner who gives a self certificate stating that "I have studied and able to pursue the secondary course" is also eligible for admission to the Secondary Course.<br>The learner who had studied at the Secondary level can also seek admission in NIOS either to complete his course or to improve his performance.<br>Residential proof of the learner.</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td><strong>What is the valid proof of date of birth?</strong><br>The certificate of date of birth issued by a Municipal Corporation, a Municipal Body, a Village Panchayat or any other body authorised by the Registrar, Birth and Death, Government of India, and the Aadhaar Card issued by Govt. Agency is a valid proof of date of birth. However, in case of orphans, street children etc., a medical certificate in respect of age issued by a Government Hospital is also acceptable as a valid proof of date of birth.</td> 
+                                                        </tr> 
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="stream__data"> 
+                                                <div class="is__button--left">
+                                                    <a href="http://frontend.nios-product.com/static/dist/images/pdf/NIOS_Faqs.pdf" target="_blank" class="button blue">Click here to view all FAQ's</a>
+                                                </div>
                                             </div>
                                         </div>
                                     </div> 
