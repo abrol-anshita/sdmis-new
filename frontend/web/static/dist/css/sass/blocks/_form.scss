@@ -77,7 +77,7 @@
         .help-block {
             display: none;
         }
-        textarea {
+        textarea { 
             height: 80px;
             resize: none;
         }
@@ -89,7 +89,7 @@
             border: none;
             outline: none;
             color: $blue;
-            cursor: pointer;
+            cursor: pointer; 
         } 
         .custom-upload {
             @include flexbox();
