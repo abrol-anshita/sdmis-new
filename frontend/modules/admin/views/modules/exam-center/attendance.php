@@ -31,7 +31,17 @@ margin:10mm 5mm;
 .pagefooter { display:none;}
 }
 </style>
-<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/js/jquery.min.js"></script>
+<?php if (isset(\Yii::$app->params['applicationEnv']) && \Yii::$app->params['applicationEnv'] === 'PROD'): ?>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/deploy/app.min.js?rel=<?= Yii::$app->params['cacheBustingTimestamp']?>"></script>
+<?php else: ?>
+    <!-- Begin Core Plugins -->
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/js/jquery.min.js"></script>
+<?php endif; ?>
+    
+<script type="text/javascript">
+    var baseHttpPath = '<?= \yii\helpers\Url::base(TRUE) ?>/admin';
+    var staticPath = '<?= \Yii::$app->params['staticHttpPath'] ?>';
+</script>
 <page backtop="45mm" backbottom="10mm">
     <page_header>
         <table style="width: 100%;">
