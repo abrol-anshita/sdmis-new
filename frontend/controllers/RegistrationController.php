@@ -53,10 +53,14 @@ class RegistrationController extends AppController {
     public function beforeAction($action) {
         
         $mode = Yii::$app->request->get('mode');
-        if ($action->id !== 'home') {
+        $sessionMode = \Yii::$app->session->has('mode'); 
+        if ($action->id !== 'home' && !$sessionMode) {
             if ($mode == NULL || $mode !== 'developer') {
                 return $this->redirect(\yii\helpers\Url::toRoute('/'));
             }
+        }
+        if($mode == 'developer') {
+            Yii::$app->session->set('mode', 'developer');
         }
 
         $parentAction = parent::beforeAction($action);
