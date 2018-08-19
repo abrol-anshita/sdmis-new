@@ -411,6 +411,11 @@ class RegistrationController extends AppController {
                     \common\models\StudentStudyCenter::checkStudyCenterData();
                 }
             }
+            
+            if ($this->_studentModel->stream_code == 2) {
+                throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
+            }
+            
             Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_REGISTRATION, $studentFees['totalFees']);
             Yii::$app->session->set($this->studentId . '-' . 'studentFeeId', $studentFees['id']);
             Yii::$app->session->set('paymentMethod', $postParams['paymentMethod']);
