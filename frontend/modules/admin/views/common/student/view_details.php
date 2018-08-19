@@ -154,7 +154,7 @@ elseif (Yii::$app->user->hasOnDemandCheckerRole()) {
                 <?= $this->render('partials/_exam-center-details', ['model' => $model]) ?>
             <?php endif;?>
             <?= $this->render('partials/_fee-details', ['model' => $model]) ?>
-            <?= $this->render('partials/_transaction-details', ['model' => $model]) ?>
+           
             <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole()):?>
                 <a href="<?= yii\helpers\Url::toRoute(['add-short-fee', 'guid' => $model->guid])?>" class="button blue pull-right has-margin-top-20">Add Short Fee</a>
             <?php endif;?>
