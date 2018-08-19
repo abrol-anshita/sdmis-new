@@ -25,7 +25,7 @@ $this->params['breadcrumbs'][] = $this->title;
         $form->field($model, 'username', [
             'template' => "{label}\n<div class='input-icon'><i class='fa fa-user'></i>\n{input}\n{hint}\n{error}</div>"
         ])->textInput([
-            'autofocus' => true,
+            'autofocus' => false,
             'class' => 'form-control placeholder-no-fix',
             'autocomplete' => 'off',
             'placeholder' => 'Username / Email'
@@ -46,10 +46,13 @@ $this->params['breadcrumbs'][] = $this->title;
             'template' => '{image}{input}',
             'options' => [
                 'class' => 'form-control is__form__field'
+            ],
+            'imageOptions' => [
+                'id' => 'captcha-image'
             ]
         ])
         ?>
-       
+    <?php echo Html::button('Refresh captcha', ['id' => 'refresh-captcha']);?>  
     <div class="row">
         <div class="col-md-6 col-sm-6 col-xs-6 mob-fullwidth-599">
             <?=
@@ -68,3 +71,9 @@ $this->params['breadcrumbs'][] = $this->title;
 </div>
 <!-- //End Login container -->
 
+<?php $this->registerJs("
+    $('#refresh-captcha').on('click', function(e){
+        e.preventDefault();
+        $('#captcha-image').yiiCaptcha('refresh');
+    })
+"); ?>
