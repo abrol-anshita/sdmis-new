@@ -20,7 +20,7 @@ class RegionalController extends \frontend\modules\admin\controllers\AdminContro
         }
 
         $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-        if ($userConnection == NULL && empty($userConnection['regional_code'])) {
+        if ($userConnection == NULL || empty($userConnection['regional_code'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 

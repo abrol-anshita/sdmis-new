@@ -22,7 +22,7 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
         }
 
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id, ['notNullExamCenterCode' => TRUE]);
-        if ($userConnectionModel === NULL) {
+        if ($userConnectionModel === NULL || empty($userConnectionModel['exam_center_code'])) {
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
 

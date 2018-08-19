@@ -18,7 +18,7 @@ class MakerController extends StudentController
         }
         
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-        if ($userConnectionModel == NULL) {
+        if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
