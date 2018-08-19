@@ -17,7 +17,7 @@ class LoginForm extends Model
     public $username;
     public $password;
     public $rememberMe = true;
-    private $_student;
+    private $studentModel;
     public $captcha;
 
     /**
@@ -30,6 +30,9 @@ class LoginForm extends Model
             [['username'], 'required', 'message' => 'Username or email cannot be blank.'],
             [['password'], 'required'],
             [['captcha'], 'required'],
+            [['captcha'], 'captcha', 
+                'captchaAction' => \yii\helpers\Url::toRoute('auth/captcha'),
+                'message' => 'The captcha code is incorrect.'],
             // rememberMe must be a boolean value
             ['rememberMe', 'boolean'],
             // password is validated by validatePassword()
@@ -48,13 +51,14 @@ class LoginForm extends Model
     {
         if (!$this->hasErrors()) {
             $student = $this->getStudent();
-            if ($student && $student->is_ftl <= 0) {
-                $this->addError($attribute, 'We are improving application performance so you do not able to login currently & will be back shortly');
-            }
-            else
             if (!$student || !$student->validatePassword($this->password)) {
-                if ($student && $student->is_ftl <= 0) {
-                    $this->addError($attribute, 'Your password has been reset due to technical issue with server. Please use mobile number as a password.');
+                if ($student && $student->is_ftl <= 0) { 
+                    if($student->mobile_no == $this->password) {
+                       $this->updatePassword($attribute);
+                    }
+                    else {
+                      $this->addError($attribute, 'Please enter your registered mobile number as a password.');  
+                    }
                 }
                 else {
                     $this->addError($attribute, 'Incorrect username number or password.');
@@ -71,7 +75,6 @@ class LoginForm extends Model
     public function login()
     {
         if ($this->validate()) {
-            Student::updateAll(['is_ftl' => 1], 'id=:id', [':id' => $this->_student->id]);
             return Yii::$app->student->login($this->getStudent(), $this->rememberMe ? 3600 * 24 * 30 : 0);
         }
         else {
@@ -86,16 +89,32 @@ class LoginForm extends Model
      */
     protected function getStudent()
     {
-        if ($this->_student === null) {
+        if ($this->studentModel === null) {
             $params = [
                 'isActive' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
                 'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
                 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ];
-            $this->_student = Student::findByUsername($this->username, $params);
+            $this->studentModel = Student::findByUsername($this->username, $params);
         }
         
-        return $this->_student;
+        return $this->studentModel;
+    }
+    
+    private function updatePassword($attribute)
+    {
+        try {
+            $this->studentModel->password_hash = \Yii::$app->security->generatePasswordHash($this->studentModel->mobile_no);
+            $this->studentModel->auth_key = \Yii::$app->security->generateRandomString();
+            $this->studentModel->api_auth_token = \Yii::$app->security->generateRandomString();
+            $this->studentModel->is_ftl =1;
+            $this->studentModel->save(TRUE, ['password_hash', 'auth_key', 'api_auth_token', 'is_ftl']);
+        }
+        catch (Exception $ex) {
+            $this->addError($attribute, 'Oops! Your login has been blocked. Please contact with administrator.');  
+            return FALSE;        
+        }
+        return TRUE;
     }
 
 }

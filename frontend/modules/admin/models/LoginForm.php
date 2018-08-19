@@ -29,7 +29,9 @@ class LoginForm extends Model
             [['username'], 'required','message' => 'Username or email cannot be blank.'],
             [[ 'password'], 'required'],
             [[ 'captcha'], 'required'],
-            
+            [['captcha'], 'captcha', 
+                'captchaAction' => \yii\helpers\Url::toRoute('auth/captcha'),
+                'message' => 'The captcha code is incorrect.'],
             // rememberMe must be a boolean value
             ['rememberMe', 'boolean'],
             // password is validated by validatePassword()
