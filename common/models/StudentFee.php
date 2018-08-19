@@ -454,5 +454,66 @@ class StudentFee extends BaseStudentFee
         }
         return false;
     }
+    
+    public static function calculateReAppearStudentFees($subjectCode, $params = []) {
+        $fees = \common\models\Fee::findByKeys([
+                    'academicYearCode' => Yii::$app->student->identity->academic_year_code,
+                    'streamCode' => Yii::$app->student->identity->stream_code,
+                    'courseCode' => Yii::$app->student->identity->course_code
+        ]);
+
+        if (empty($fees)) {
+            throw new \components\exceptions\AppException('Fees data Not found !!');
+        }
+
+        $feeDetail = \common\models\FeeDetail::findByFeeId($fees['id'], [
+                    'resultCount' => 'all'
+        ]);
+        
+        if (empty($feeDetail)) {
+            throw new \components\exceptions\AppException('Fees Detail data Not found !!');
+        }
+        
+        $params['resultFormat'] = caching\ModelCache::RETURN_TYPE_OBJECT;
+        $params['resultCount'] = caching\ModelCache::RETURN_ONE;
+        $subject = Subject::findByCode($subjectCode, $params);        
+
+        if (empty($subject)) {
+            throw new \components\exceptions\AppException('Subject Not found !!');
+        }
+
+//        print"<pre>";var_dump($totalSubjectCount);die;
+        $list = [];
+        $totalFees = 0;
+        $lateFees = 0;
+        if (Yii::$app->student->identity->stream_code == 3 || Yii::$app->student->identity->stream_code == 4) {
+            foreach ($feeDetail as $value) {
+                
+                if ($value['fee_type_id'] == 'exam_fee_per_subject') {
+                    $list[$value['fee_type_id']][] = $amount = $value['amount'];
+                    $list[$value['fee_type_id']][] = $value['amount'];
+                    $list[$value['fee_type_id']][] = 1;
+                    $totalFees += $amount;
+                }
+
+                if ($value['fee_type_id'] == 'practical_fee_per_subject' && $subject->is_practical == Subject::IS_PRACTICAL_YES) {
+                    $list[$value['fee_type_id']][] = $amount = $value['amount'];
+                    $list[$value['fee_type_id']][] = $value['amount'];
+                    $list[$value['fee_type_id']][] = 1;
+                    $totalFees += $amount;
+                }
+
+                if ($value['fee_type_id'] == 'application_form_fee') {
+                    $list[$value['fee_type_id']][] = $value['amount'];
+                    $list[$value['fee_type_id']][] = $value['amount'];
+                    $list[$value['fee_type_id']][] = 1;
+                    $totalFees += $value['amount'];
+                }
+            }
+            $list['totalFees'] = $totalFees;
+//            print"<pre>";print_r($list);die;
+            return self::addFees($list);
+        }
+    }
 
 }

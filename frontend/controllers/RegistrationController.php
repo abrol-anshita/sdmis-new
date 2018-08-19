@@ -1301,16 +1301,24 @@ class RegistrationController extends AppController {
                 throw new \components\exceptions\AppException('Please select a payment method !!');
             }
             
-            $studentFeeModel = new \common\models\StudentFee();
-            $studentFeeModel->student_id = Yii::$app->student->identity->id;
-            $studentFeeModel->stream_code = Yii::$app->student->identity->stream_code;
-            $studentFeeModel->module = \common\models\StudentFee::MODULE_RE_APPEAR;
-            $studentFeeModel->created_by = Yii::$app->student->identity->id;
-            $studentFeeModel->total_fee = 500;
-            $studentFeeModel->save();
+            if (!isset($subjectCode) || empty($subjectCode)) {
+                throw new \components\exceptions\AppException('Invalid Args supplied !!');
+            }
             
-            Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_RE_APPEAR, 500);
-            Yii::$app->session->set($this->studentId . '-' . 'studentFeeId', $studentFeeModel->id);
+            $feeParams['onDemand'] = \common\models\Subject::IS_ON_DEMAND_YES;
+            $studentFeeModel = \common\models\StudentFee::calculateReAppearStudentFees($subjectCode, $feeParams);
+            
+            $reAppearFee = \common\models\StudentFee::findByStudentId($this->studentId, [
+                'module' => \common\models\StudentFee::MODULE_RE_APPEAR,
+                'payStatus' => 0
+            ]);
+
+            if(empty($reAppearFee)){
+                throw new \components\exceptions\AppException('No Short Fee found !!', 404);
+            }
+            
+            Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_RE_APPEAR, $reAppearFee['total_fee']);
+            Yii::$app->session->set($this->studentId . '-' . 'studentFeeId', $reAppearFee->id);
             Yii::$app->session->set('paymentMethod', $postParams['paymentMethod']);
             if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
                 //return $this->redirect(['payment/icici-payment']);
@@ -1318,10 +1326,6 @@ class RegistrationController extends AppController {
             if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_UBI || $postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_IDBI || $postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_HDFC) {
                 return $this->redirect(['payment/payu-re-appear-payment']);
             }
-        }
-        
-        if (!isset($subjectCode) || empty($subjectCode)) {
-            throw new \components\exceptions\AppException('Invalid Args supplied !!');
         }
         
         $examOnDemandData = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
