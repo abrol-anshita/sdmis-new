@@ -55,7 +55,7 @@ class RegistrationController extends AppController {
         $mode = Yii::$app->request->get('mode');
         if ($action->id !== 'home') {
             if ($mode == NULL || $mode !== 'developer') {
-                return $this->redirect(\yii\helpers\Url::toRoute(['registration/index']));
+                return $this->redirect(\yii\helpers\Url::toRoute('/'));
             }
         }
 
