@@ -253,7 +253,7 @@ class StudentDocument extends BaseStudentDocument
     
     public static function getDocumentStatus($studentId)
     {
-        Yii::$app->cache->executeCommand('FLUSHALL');
+        //Yii::$app->cache->executeCommand('FLUSHALL');
         $data = \common\models\StudentDocument::getDocuments($studentId);
         $dataStatus = \yii\helpers\ArrayHelper::map($data, 'type', 'is_approved');
         $list = [];
