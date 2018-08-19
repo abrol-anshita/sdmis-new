@@ -58,7 +58,7 @@ class UserForm extends \yii\base\Model
             }"],
             [['guid'], 'string', 'max' => 39],
             [['firstname', 'lastname'], 'string', 'max' => 255],
-            ['username', 'string', 'min' => 4, 'max' => 15],
+            ['username', 'string', 'min' => 4, 'max' => 50],
             ['username', 'match', 'pattern' => '/^[a-zA-Z0-9_]+$/', 'message' => 'Username can only contain alphabets and numbers.'],
             ['email', 'email'],
             ['password', 'string', 'min' => 6],
