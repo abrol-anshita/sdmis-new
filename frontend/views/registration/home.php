@@ -5,7 +5,7 @@ use yii\bootstrap\ActiveForm;
 use yii\helpers\Url;
 $this->registerJs('RegistrationController.createUpdate();');
 ?>
-<!--<div class="onload__wrapper">
+<div class="onload__wrapper">
     <div class="onload__wrapper--content text-center">
         <span class="fa fa-close close"></span>
         <figure> 
@@ -13,7 +13,7 @@ $this->registerJs('RegistrationController.createUpdate();');
         </figure>
         <button type="submit" class="button blue button--small continue2home button--radius">Continue to home</button>
     </div>
-</div>-->
+</div>
 <div class="streams__wrapper">
     <div class="container">
         <div class="row">
