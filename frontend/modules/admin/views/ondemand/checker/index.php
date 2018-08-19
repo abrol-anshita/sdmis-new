@@ -12,7 +12,8 @@ $this->title = 'Student Manager';
                 'type' => $type,
                 'role' => $role,
                 'title' => $this->title,
-                'actionUrl' => 'ondemand/checker/view-details'
+                'actionUrl' => 'ondemand/checker/view-details',
+                'searchUrl' => 'ondemand/checker/index'
             ]);
             ?>
         </div>

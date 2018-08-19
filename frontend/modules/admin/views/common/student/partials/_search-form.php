@@ -3,7 +3,7 @@
 $this->registerJs('CommonStudentController.createUpdate();');
 
 $form = yii\bootstrap\ActiveForm::begin([
-    'action' => yii\helpers\Url::toRoute(['student/index']),
+    'action' => (isset($url) && !empty($url)) ? yii\helpers\Url::toRoute([$url]) : '',
     'method' => 'GET',
 ]);
 ?>

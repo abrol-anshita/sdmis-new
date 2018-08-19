@@ -13,7 +13,8 @@ $this->registerJs('MpddController.summary();');
                 'type' => $type,
                 'role' => $role,
                 'title' => $this->title,
-                'actionUrl' => 'modules/mpdd/view-details'
+                'actionUrl' => 'modules/mpdd/view-details',
+                'searchUrl' => 'modules/mpdd/index'
             ]);
             ?>
         </div>

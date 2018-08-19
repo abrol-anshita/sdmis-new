@@ -14,7 +14,8 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                 'type' => $type,
                 'role' => $role,
                 'title' => $this->title,
-                'actionUrl' => 'modules/accountant/view-details'
+                'actionUrl' => 'modules/accountant/view-details',
+                'searchUrl' => 'modules/accountant/index'
             ]);
             ?>
         </div>

@@ -12,7 +12,8 @@ $this->title = 'Student Manager';
                 'type' => $type,
                 'role' => $role,
                 'title' => $this->title,
-                'actionUrl' => 'modules/verifier/view-details'
+                'actionUrl' => 'modules/verifier/view-details',
+                'searchUrl' => 'modules/verifier/index'
             ]);
             ?>
         </div>
