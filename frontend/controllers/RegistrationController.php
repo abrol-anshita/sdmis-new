@@ -51,6 +51,14 @@ class RegistrationController extends AppController {
     }
 
     public function beforeAction($action) {
+        
+        $mode = Yii::$app->request->get('mode');
+        if ($action->id !== 'home') {
+            if ($mode == NULL || $mode !== 'developer') {
+                return $this->redirect(\yii\helpers\Url::toRoute(['registration/index']));
+            }
+        }
+
         $parentAction = parent::beforeAction($action);
         if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 1 && !in_array($action->id, 
                 ['review', 'hall-ticket', 'id-card', 'document-upload', 'short-fee', 'home', 'locate-study-center',

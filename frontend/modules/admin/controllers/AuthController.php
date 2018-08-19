@@ -33,6 +33,15 @@ class AuthController extends AdminController
         ];
     }
     
+    public function beforeAction($action)
+    {
+        $mode = Yii::$app->request->get('mode');
+        if ($mode == NULL || $mode !== 'developer') {
+            return $this->redirect(\yii\helpers\Url::toRoute(['registration/index']));
+        }
+        return parent::beforeAction($action);
+    }
+    
     /**
      * {@inheritdoc}
      */
