@@ -36,16 +36,18 @@ class UserForm extends \yii\base\Model
     public function rules()
     {
         return [
-            [['firstname', 'lastname', 'username', 'email', 'status', 'role_id'], 'required'],
-            [['password', 'verifypassword', ], 'required', 'except' => self::SCENARIO_USER_UPDATE],
+            [['firstname', 'lastname', 'username', 'email', 'status'], 'required'],
+            [['password', 'verifypassword','role_id' ], 'required', 'except' => self::SCENARIO_USER_UPDATE],
             [['id', 'exam_center_code','regional_code', 'role_id'], 'integer'],
             ['regional_code', 'required', 'when' => function ($model) {
-                    return ($model->role_id == '4' || $model->role_id == '9' || $model->role_id == '10') ? TRUE : FALSE;
+                    return ($model->role_id == '4' 
+                            || $model->role_id == '9' 
+                            || $model->role_id == '10') ? TRUE : FALSE;
             },
             'whenClient' => "function (attribute, value) {
                 return ($('#userform-regional_code').val() == '4' 
                 || $('#userform-regional_code').val() == '9'
-                || $('#userform-regional_code').val() == '10');
+                || $('#userform-regional_code').val() == '10') ? true : false;
             }"
             ],
             ['exam_center_code', 'required', 'when' => function ($model) {
@@ -57,7 +59,7 @@ class UserForm extends \yii\base\Model
             [['guid'], 'string', 'max' => 39],
             [['firstname', 'lastname'], 'string', 'max' => 255],
             ['username', 'string', 'min' => 4, 'max' => 15],
-            ['username', 'match', 'pattern' => '/^[a-zA-Z0-9]+$/', 'message' => 'Username can only contain alphabets and numbers.'],
+            ['username', 'match', 'pattern' => '/^[a-zA-Z0-9_]+$/', 'message' => 'Username can only contain alphabets and numbers.'],
             ['email', 'email'],
             ['password', 'string', 'min' => 6],
             [['verifypassword'], 'compare', 'compareAttribute' => 'password', 'skipOnEmpty' => false, 'message' => 'Verify Password should exactly match Password'],

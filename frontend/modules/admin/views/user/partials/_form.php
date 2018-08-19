@@ -84,6 +84,7 @@ $form = ActiveForm::begin([
 </div>
 <?php if (\Yii::$app->user->hasAdminRole()): ?>
     <div class="row">
+        <?php if(!$profile):?>
         <div class="col-md-6 col-sm-6 col-xs-12">
             <div class="cog-select">
                 <?=
@@ -95,6 +96,7 @@ $form = ActiveForm::begin([
                 ?>
             </div>
         </div>
+        <?php endif;?>
         <div class="col-md-6 col-sm-6 col-xs-12 regional <?= (isset($model->regional_code) && !empty($model->regional_code)) ? '' : 'hide' ?>">
             <div class="cog-select">
                 <?=

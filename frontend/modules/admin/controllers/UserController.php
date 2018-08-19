@@ -87,6 +87,7 @@ class UserController extends AdminController
 
         $model = new \frontend\modules\admin\models\UserForm;
         $model->attributes = $userModel->attributes;
+        $model->setScenario(\frontend\modules\admin\models\UserForm::SCENARIO_USER_UPDATE);
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('User has been updated successfully.');
