@@ -29,7 +29,7 @@ $this->params['breadcrumbs'][] = $this->title;
             'class' => 'form-control placeholder-no-fix',
             'autocomplete' => 'off',
             'placeholder' => 'Username / Email'
-        ])->label('Username / Email');
+        ])->label('<span class="is__form__label--title">Username / Email<span>');
         ?>
     <?=
         $form->field($model, 'password', [
@@ -38,7 +38,7 @@ $this->params['breadcrumbs'][] = $this->title;
             'class' => 'form-control placeholder-no-fix',
             'autocomplete' => 'off',
             'placeholder' => 'Password'
-        ])->label('Password <span class="is__form__label--title"><span>');
+        ])->label('<span class="is__form__label--title">Password<span>');
         ?>
      <?=
         $form->field($model, 'captcha', [
@@ -53,7 +53,7 @@ $this->params['breadcrumbs'][] = $this->title;
             'imageOptions' => [
                 'id' => 'captcha-image'
             ]
-        ])
+        ])->label(FALSE)
         ?>
     <div class="row">
         <div class="col-md-6 col-sm-6 col-xs-6 mob-fullwidth-599">

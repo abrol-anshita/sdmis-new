@@ -19,14 +19,14 @@ $this->params['breadcrumbs'][] = $this->title;
                     'template' => "{label}\n <div class='input-icon'><i class='fa fa-user'></i>{input} </div> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                 ->textInput(['autofocus' => false, 'placeholder' => 'Username/Email', 'class' => 'form-control is__form__field'])
-                ->label('<label class="is__form__label">Username / Email</label>');
+                ->label('<span class="is__form__label--title">Username / Email</span>');
         ?>
         <?=
                 $form->field($model, 'password', [
                     'template' => "{label}\n <div class='input-icon'><i class='fa fa-key'></i>{input} </div> \n{hint}\n{error}",
-                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                    'labelOptions' => ['class' => 'is__form__label  is__form__label__required']])
                 ->passwordInput(['placeholder' => 'Password', 'class' => 'form-control is__form__field'])
-                ->label('<label class="is__form__label">Password</label>');
+                ->label('<span class="is__form__label--title">Password</span>');
         ?>
         <?=
         $form->field($model, 'captcha', [
@@ -37,11 +37,10 @@ $this->params['breadcrumbs'][] = $this->title;
             'options' => [
                 'class' => 'form-control is__form__field'
             ],
-           
             'imageOptions' => [
                 'id' => 'captcha-image'
             ]
-        ])
+        ])->label(FALSE)
         ?>
        <div class="form-group section__inline">
             <div class="checkbox pull-left field-RememberMe">
