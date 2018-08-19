@@ -4,6 +4,12 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 
 ?>
+
+<!-- Begin Floating section -->
+<div class="floating__wrapper"> 
+    <a href="/registration/check-admission-status" data-toggle="tooltip" title="Check Admission Status"><span class="icon fa fa-address-card"></span></a>
+</div>
+<!-- End Floating section -->
 <!-- Begin Footer section -->
 <div class="footer">
     <div class="container">
