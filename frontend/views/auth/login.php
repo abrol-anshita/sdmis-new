@@ -41,7 +41,7 @@ $this->params['breadcrumbs'][] = $this->title;
         ])
         ?>
 
-        <?php echo Html::button('Refresh captcha', ['id' => 'refresh-captcha']);?>  
+        <?php echo Html::button('<i class="fa fa-refresh"></i>', ['id' => 'refresh-captcha', 'class'=> 'refresh-captcha']);?>  
         <div class="form-group section__inline">
             <div class="checkbox pull-left field-RememberMe">
                 <label>

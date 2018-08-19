@@ -73,6 +73,7 @@
         }
     }
     .form-group {
+        position: relative;
         .help-block {
             display: none;
         }
@@ -80,6 +81,16 @@
             height: 80px;
             resize: none;
         }
+        .refresh-captcha {
+            position: absolute;
+            right: 0;
+            top: 40px;
+            background: none repeat scroll 0 0;
+            border: none;
+            outline: none;
+            color: $blue;
+            cursor: pointer;
+        } 
         .custom-upload {
             @include flexbox();
             position: relative;
