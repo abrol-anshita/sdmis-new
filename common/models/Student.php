@@ -530,7 +530,6 @@ class Student extends BaseStudent implements IdentityInterface
                         ];
                        $examCenterCalendarModel = ExamCenterCalendar::findByExamCenterCode($examOnDemand['exam_center_code'], $examCalParams);
                        if($examCenterCalendarModel !== NULL) {
-                          $examCenterCalendarModel->seats_available = new \yii\db\Expression('seats_available+1'); 
                           $examCenterCalendarModel->seats_consume = new \yii\db\Expression('seats_consume-1'); 
                           $examCenterCalendarModel->save(TRUE, ['seats_available', 'seats_consume']);
                        } 
