@@ -27,4 +27,10 @@ class MakerController extends StudentController
         $this->regionalCode = $userConnectionModel['regional_code'];
         return parent::beforeAction($action);
     }
+    
+    public function actionApproved()
+    {
+        $this->approvedSummary = TRUE;
+        return parent::actionIndex();
+    }
 }

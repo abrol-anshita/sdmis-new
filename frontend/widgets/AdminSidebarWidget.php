@@ -409,9 +409,21 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Dashboard'
             ],
             'student' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => Url::toRoute(['/admin/modules/maker/index']),
-                'name' => 'Student Summary'
+                'icon' => 'fa fa-location-arrow',
+                'url' => 'javascript:void()',
+                'name' => 'Student Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/modules/maker']),
+                        'name' => 'Paid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/modules/maker/approved']),
+                        'name' => 'Approved',
+                    ],
+                ]
             ],
         ];
     }
@@ -425,9 +437,21 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Dashboard'
             ],
             'student' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => Url::toRoute(['/admin/modules/verifier/index']),
-                'name' => 'Student Summary'
+                'icon' => 'fa fa-location-arrow',
+                'url' => 'javascript:void()',
+                'name' => 'Student Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/modules/verifier']),
+                        'name' => 'Paid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/modules/verifier/approved']),
+                        'name' => 'Approved',
+                    ],
+                ]
             ],
         ];
     }

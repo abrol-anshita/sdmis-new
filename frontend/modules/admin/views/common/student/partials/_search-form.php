@@ -158,7 +158,8 @@ $form = yii\bootstrap\ActiveForm::begin([
         <li>
             <?php
             $statusArr = common\models\Student::getStatusDropdown();
-            if (\Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole()) {
+            if (\Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole()
+                    || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()) {
                 $statusArr = common\models\Student::getOnDemandStatusDropdown();
             }
             ?>

@@ -127,9 +127,16 @@ class StudentSearch extends \common\models\Student
         else if (isset($this->regional_code) && !empty($this->regional_code)) {
             $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
-        
+
             $paystatus = ($this->type == Student::PAY_STATUS_PAID) ? 1 : 0;
             $query->andFilterWhere(['student.pay_status' => $paystatus]);
+
+            if ($this->approvedSummary) {
+                $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
+            }
+            else {
+                $query->andWhere('student.application_status != :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
+            }
         }
 
         if ($this->onDemand) {
