@@ -464,18 +464,71 @@
 .floating__wrapper {
     a {
         position: fixed;
-        bottom: 30px;
-        right: 30px;
+        bottom: 140px;
+        right: 80px;
         width: 80px;
         height: 80px;
         background: #f58700 none repeat scroll 0 0;
         color: $white;
-        @include font-size(25);
+        @include font-size(16);
         border-radius: 100%;
         @include box-shadow (0px 0px 47px -8px rgba(0,0,0,0.20));
         text-align: center; 
-        line-height: 3.1;
+        line-height: 1.2;
         z-index: 9;
         
-    }
+        @media #{$media-desktop} {  
+            bottom: 120px; 
+            right: 40px;
+        }
+        @media #{$media-ipadSmall} {  
+            bottom: 100px; 
+            right: 30px;
+        }
+        
+        span {
+            position: absolute;
+            left: 0;
+            top: 50%; 
+            @include transform(translate(0%, -50%));
+        } 
+    } 
+} 
+/* element scroller */ 
+ .pulse2 { 
+  background: #f58700 none repeat scroll 0 0;
+  cursor: pointer;
+  box-shadow: 0 0 0 rgba(204,169,44, 0.4);
+  animation: pulse2 2s infinite;
+}
+.pulse2:hover {
+  animation: none;
+}
+
+@-webkit-keyframes pulse2 {
+  0% {
+    -webkit-box-shadow: 0 0 0 0 rgba(245,135,0, 0.4);
+  }
+  70% {
+      -webkit-box-shadow: 0 0 0 50px rgba(251,146,18, 0);
+	  box-shadow: 0 0 0 50px rgba(251,146,18, 0);
+  }
+  100% {
+      -webkit-box-shadow: 0 0 0 50px rgba(255,167,58, 0);
+	  box-shadow: 0 0 0 50px rgba(255,167,58, 0);
+  } 
+}
+@keyframes pulse2 {
+  0% {
+    -moz-box-shadow: 0 0 0 0 rgba(245,135,0, 0.4);
+    box-shadow: 0 0 0 0 rgba(245,135,0, 0.4);
+  }
+  70% {
+      -moz-box-shadow: 0 0 0 50px rgba(251,146,18, 0);
+      box-shadow: 0 0 0 50px rgba(251,146,18, 0);
+  }
+  100% {
+      -moz-box-shadow: 0 0 0 50px rgba(255,167,58, 0);
+      box-shadow: 0 0 0 50px rgba(255,167,58, 0);
+  }
 }

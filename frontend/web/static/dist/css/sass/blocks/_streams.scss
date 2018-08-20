@@ -377,7 +377,7 @@
             li {
                 width: calc(100% / 4 - 12px); 
                 color: $white;
-                @include font-size(14);
+                @include font-size(16);
                 @extend .font-regular; 
                 text-align: center;  
                 @include margin(6); 
@@ -387,13 +387,16 @@
                 @media #{$media-ipadSmall} {   
                     width: calc(100% / 2 - 12px); 
                 }
+                @media #{$media-ipadPortrait} {   
+                    @include font-size(14); 
+                }
                 @media screen and (max-width: 335px) {
                   @include font-size(12);  
                 }
                 a {
                     @include padding(15);
                     display: block;
-                    background: lighten($blue,8%) none repeat scroll 0 0;
+                    background: lighten($blue,1%) none repeat scroll 0 0;
                     border: 0;
                     border-radius: 0;
                     @include transition(all 0.3 ease-in-out);
@@ -466,14 +469,18 @@
         li {
             width: $viewportSize;
             color: $white;
-            @include font-size(14);
+            @include font-size(16);
             @extend .font-regular; 
             text-align: left;
+
+            @media #{$media-ipadPortrait} {   
+                @include font-size(14); 
+            }
 
             a { 
                 display: block;
                 @include padding(15); 
-                background: lighten($blue,8%) none repeat scroll 0 0;
+                background: lighten($blue,1%) none repeat scroll 0 0;
                 border: 0;
                 border-radius: 0; 
                 position: relative;

@@ -84,7 +84,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <div class="stream__data"> 
                                             <h4>Eligibility Criteria</h4> 
                                             <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
                                                             <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st July 2018 (born on or before 31.07.2004)</td> 
@@ -102,7 +102,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                 </table>
                                             </div>
                                             <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
                                                             <td><strong>Sr. Secondary</strong>: The minimum age to take admission in the Senior Secondary Course is 15 years. As on 31st July, 2018 (born on or before 31.07.2003)</td> 
@@ -118,7 +118,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     <div class="sub-content--area" id ="sub13C">
                                         <div class="stream__data"> 
                                             <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
                                                             <td><strong>Date of Examination</strong> in which the students can appear first time - April/May, 2019</td> 
@@ -128,28 +128,34 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             </div>
                                             <h4>Date of admission block - I</h4>
                                             <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
-                                                            <td>16th mar - 3rd aug 2018</td> 
-                                                            <td>without late fee</td> 
-                                                            <td></td> 
+                                                            <td><strong>Block for Online Admission</strong></td> 
+                                                            <td><strong>Dates of Online Admission Stream-1</strong></td> 
+                                                            <td><strong>Fee</strong></td> 
+                                                            <td><strong>Examination in which the students can appear first time </strong></td> 
                                                         </tr> 
                                                         <tr>
-                                                            <td>1st aug - 15th aug 2018</td> 
-                                                            <td>with late fee of rs 200</td> 
-                                                            <td>Block - I : 16.03.2018 to 15.09.2018</td> 
+                                                            <td rowspan="4">Block-1</td> 
+                                                            <td>16th March - 31 July 2018</td> 
+                                                            <td>without late fee</td> 
+                                                            <td rowspan="4">April/May, 2019</td> 
                                                         </tr>
-                                                        <tr>
-                                                            <td>16 aug - 31st aug</td> 
-                                                            <td>with late fee of rs 400</td> 
-                                                            <td>Secondary: 14 yrs as on 31st july 2018 (born on or before 31.07.2004)</td> 
+                                                        <tr> 
+                                                            <td>1 August - 15th August 2018</td> 
+                                                            <td>with late fee of Rs. 200/-</td>  
                                                         </tr>
-                                                        <tr>
-                                                            <td>1st sep - 15th sep 2018</td> 
-                                                            <td>with late fee of rs 700</td> 
-                                                            <td>Sr. Secondary: 15 yrs. As on 31st july, 2018 (born on or before 31.07.2004)</td> 
+                                                        <tr> 
+                                                            <td>16th August to 31st August</td> 
+                                                            <td>with late fee of Rs. 400/-</td>  
                                                         </tr>
+                                                        <tr> 
+                                                            <td>1st Sept. to 15th Sept</td> 
+                                                            <td>with late fee of Rs. 700/-</td>  
+                                                        </tr>
+                                                         
+                                                         
                                                     </tbody>
                                                 </table>
                                             </div>  
@@ -159,7 +165,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <div class="stream__data">
                                             <h4>Fee Structure for Online Admission of Stream-1</h4> 
                                             <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
                                                             <td><strong>Course</strong></td> 
@@ -208,7 +214,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             <h4>Fees for On-line Admission</h4>
                                             <h5>There will be two options for the payment of fee</h5>
                                             <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
                                                             <td><strong>(A)</strong> The fee can be deposited On-line through Credit Card /Debit Card/Net Banking.</td> 
@@ -221,7 +227,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             </div>
                                             <h4>Note:</h4>
                                             <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
                                                             <td> In  addition  to  above  Fee,  <strong>Rs.  50/-  (Rs.  Fifty  Only)</strong>  will  be  added  as  cost  of  online Application Form for all <strong>Streams (Stream 1, 2, 3 and 4).</strong></td> 
@@ -235,7 +241,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <div class="stream__data">
                                             <h4>Supporting Documents required from the Exempted Categories</h4>
                                             <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
                                                             <td><strong>Category</strong></td> 
@@ -358,7 +364,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     <div class="sub-content--area" id ="sub24C">
                                         <div class="stream__data">
                                             <h4>Fee Structure for Online Admission  (Streams-2, 3 and 4)</h4>                                              <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
                                                             <td><strong>S.No.</strong></td> 
@@ -399,7 +405,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             <h4>Fees for On-line Admission</h4>
                                             <h5>There will be two options for the payment of fee</h5>
                                              <div class="data--table">
-                                                 <table class="table table-bordered"> 
+                                                 <table class="table table-bordered table-responsive"> 
                                                      <tbody>
                                                          <tr>
                                                              <td><strong>(A)</strong> The fee can be deposited On-line through Credit Card /Debit Card/Net Banking.</td> 
@@ -412,7 +418,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                              </div>
                                              <h4>Note:</h4>
                                              <div class="data--table">
-                                                 <table class="table table-bordered"> 
+                                                 <table class="table table-bordered table-responsive"> 
                                                      <tbody>
                                                          <tr>
                                                              <td> In  addition  to  above  Fee,  <strong>Rs.  50/-  (Rs.  Fifty  Only)</strong>  will  be  added  as  cost  of  online Application Form for all <strong>Streams (Stream 1, 2, 3 and 4).</strong></td> 
@@ -466,7 +472,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             <div class="stream__data">
                                                 <h4>Online Admission Procedure for NEPIA</h4>
                                                 <div class="data--table">
-                                                    <table class="table table-bordered"> 
+                                                    <table class="table table-bordered table-responsive"> 
                                                         <tbody>
                                                             <tr> 
                                                                 <td>At NEPIA Centre through online process on the portal sdmis.nios.ac.in</td> 
@@ -505,7 +511,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             <h4>Coordination and Contact Point</h4>
                                             <div class="fees__wrapper__block"> 
                                                 <div class="table-responsive">
-                                                    <table class="table table--customize table-bordered">
+                                                    <table class="table table--customize table-bordered table-responsive">
                                                         <thead>
                                                             <tr>
                                                                 <th>S. No.</th>
@@ -563,7 +569,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <div class="stream__data">  
                                             <h4>Documents required to be uploaded for online Admission</h4>
                                             <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr> 
                                                             <td>Recent colored passport size Photograph of the Army personal seeking admission in NIOS under NEPIA</td> 
@@ -591,7 +597,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <div class="stream__data"> 
                                             <h4>Functions of NEPIA Study Centres:</h4>
                                             <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr> 
                                                             <td>NEPIA Centre will be notified as Study Centre of NIOS </td> 
@@ -670,7 +676,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <div class="stream__data"> 
                                             <h4>Frequently Asked Questions (FAQs)</h4> 
                                             <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
                                                             <td><strong>What is the procedure for taking admission in NIOS?</strong><br>NIOS has introduced 100% On-line admission at the Secondary and the Senior Secondary level in order to facilitate learners to register.<br>Under this scheme, the learner have three options:<br>(i) &nbsp;&nbsp;&nbsp;He/She can register on-line directly by visiting the website of NIOS i.e., www.nios.ac.in<br>(ii) &nbsp;&nbsp;&nbsp;He/She may visit his/her nearest AI (Study Centre)/Facilitation Centre and take help for on-line registration.<br>(iii) &nbsp;&nbsp;&nbsp;He/She may visit the concerned Regional Centre of NIOS and take help for on line registration.<br>(iv) &nbsp;&nbsp;&nbsp;He/She can use the services of the Common Services Centres of the Govt. of India for Online registration throughout the

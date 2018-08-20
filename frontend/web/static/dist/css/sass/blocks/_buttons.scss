@@ -49,10 +49,14 @@
     @include padding(17 25 13);
     display: inline-block;
     border: 1px solid $transparent;
-    @include font-size(14); 
+    @include font-size(15); 
     line-height: 1;
     letter-spacing: 0.5px;
     position: relative;
+    
+    @media #{$media-ipadPortrait} {   
+        @include font-size(14); 
+    }
     &--small {
         @include padding(12 16 8);
     }
