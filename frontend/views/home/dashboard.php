@@ -43,7 +43,7 @@
                                     <div class="counters__wrapper__main--tile clr1"> 
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-sticky-note"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
-                                            Admission Form
+                                            Application Status
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
