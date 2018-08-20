@@ -466,7 +466,6 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 $studyCenter = \common\models\StudyCenter::findById($responseData['studyCenterId']);
                 if ($studyCenter !== NULL) {
                     $responseArr['studyCenter'] = $studyCenter['name']." (".$studyCenter['code'].")";
-                    $responseArr['studyCenter'] = $studyCenter['name'];
                 }
             }
             $responseArr['enrollment'] = $responseData['enrollment'];
