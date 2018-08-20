@@ -604,6 +604,8 @@ class RegistrationForm extends \yii\base\Model {
             ]);
         } else {
             $student = new \common\models\Student;
+            $student->isNewRecord = TRUE;
+            $student->enrollment_no = NULL;
         }
         $student->stream_code = $this->stream_code;
         $student->block_code = $this->block_code;
