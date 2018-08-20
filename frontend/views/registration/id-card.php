@@ -46,6 +46,8 @@ size:landscape;
 </head>
 <body>
 <?php
+use common\models\Stream;
+use yii\helpers\ArrayHelper;
 ?>
 <div style="width:211mm; margin:auto; padding-top:10mm; ">
 <table width="100%"  cellspacing="0" cellpadding="0" style="width:211mm;">
@@ -59,7 +61,7 @@ size:landscape;
                       <tr>
                         <td style="width: 15%;" valign="middle" height="53" align="center"><img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/nios-logo.png" /></td>
                         <td style="width: 70%;" valign="middle" height="53" align="left"><div style="color:#32327f; font-size:10pt; text-align:center; font-weight:bold;">National Institute of Open Schooling</div>
-                          <div style="color:#d92600; font-size:8.5pt; text-align:center; font-weight:bold;">Academic Year 2018-19 (<?= "stream ". Yii::$app->student->identity->stream_code ?>)</div>
+                            <div style="color:#d92600; font-size:8.5pt; text-align:center; font-weight:bold;">Academic Year 2018-19 (<?= "stream " ?> <?= (ArrayHelper::isIn(Yii::$app->student->identity->stream_code, [Stream::STREAM_3CODE,Stream::STREAM_4CODE])) ? 'On-Demand' : Yii::$app->student->identity->stream_code; ?>)</div>
                           <div style="color:#000000; font-size:8.5pt; text-align:center; font-weight:bold; padding-top:0.5pt; text-transform:uppercase">Student Identity Card</div></td>
                         <td style="width: 15%; font-size:22pt; background:#e7e5e5; font-weight:bold; font-family:Arial, Helvetica, sans-serif; color:#000;" valign="middle" height="53" align="center">
                           <?= (Yii::$app->student->identity->disability_id == 33) ? 'G' : 'D' ?>
@@ -118,7 +120,7 @@ size:landscape;
                                 <td valign="top" align="left"><div style="width:100px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= date('d-m-Y', strtotime(Yii::$app->student->identity->date_of_birth)) ?></strong></div></td>
                                 <td valign="top" align="left"><div style="width:41px; font-size: 8.5pt; color:#000000;">Medium</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" align="left"><div style="width:80px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= Yii::$app->student->identity->mediumCode->name ?></strong></div></td>
+                                <td valign="top" align="left"><div style="width:80px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= (isset(Yii::$app->student->identity->mediumCode->name))? Yii::$app->student->identity->mediumCode->name : '' ?></strong></div></td>
                               </tr>
                               <tr>
                                 <td valign="top" colspan="6"><div style="height:1mm"></div></td>
@@ -129,7 +131,7 @@ size:landscape;
                                 <td valign="top" align="left"><div style="width:100px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= Yii::$app->student->identity->courseCode->name ?></strong></div></td>
                                 <td valign="top" align="left"><div style="width:41px; font-size: 8.5pt; color:#000000;">Region</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" align="left"><div style="width:80px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= Yii::$app->student->identity->regionalCode->name;  ?></strong></div></td>
+                                <td valign="top" align="left"><div style="width:80px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= Yii::$app->student->identity->regionalCode->code;  ?></strong></div></td>
                               </tr>
                               <tr>
                                 <td valign="top" colspan="6"><div style="height:1mm"></div></td>
@@ -137,17 +139,17 @@ size:landscape;
                               <tr>
                                 <td valign="top" colspan="6"><div style="height:1mm"></div></td>
                               </tr>
-<!--                              <tr>
+                              <tr>
                                 <td valign="top" align="left"><div style="width:49px; font-size: 8.5pt; color:#000000;">Subject</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
                                 <td valign="top" colspan="4" align="left"><div style="width:231px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;">
                                 <?php
-                                    /*foreach ($subjects as $subject) {
-                                      echo $subject . '&nbsp;  ';
-                                    }*/
+                                    foreach ($subjects as $code => $subject) {
+                                      echo $code . '&nbsp;  ';
+                                    }
                                   ?>
                                 </strong></div></td>
-                              </tr>-->
+                              </tr>
                               <tr>
                                 <td valign="top" colspan="6"><div style="height:1mm"></div></td>
                               </tr>
@@ -192,9 +194,14 @@ size:landscape;
               <table width="100%" cellspacing="0" cellpadding="0">
                 <tr>
                   <td align="center" valign="middle" class="blueColor" style="width:100%; height:30px;  font-size:8pt; color:#fff;">
-                  <?php //if(!empty($studyCenter)): ?>
-                  Study Center : <?= Yii::$app->student->identity->studyCenter->name; ?>
-                  <?php //endif; ?>
+                  <?php if(!empty(Yii::$app->student->identity->study_center_id)): ?>
+                  Study Center : 
+                    <?= Yii::$app->student->identity->studyCenter->name. ', '. 
+                        Yii::$app->student->identity->studyCenter->address1. ' '.
+                        Yii::$app->student->identity->studyCenter->address2. ' '.
+                        Yii::$app->student->identity->studyCenter->pincode; 
+                    ?>
+                  <?php endif; ?>
                   </td>
                 </tr>
               </table></td>
@@ -221,11 +228,7 @@ size:landscape;
                     <tr><td valign="top"><img  src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/logo-text.jpg" width="282" height="40"></td></tr>
                    <tr>  
                    <td valign="top" style="width:100%; font-size:8.5pt; color:#202070; line-height:120%; text-align:center;">
-                   <?php
-                    /*if(isset($regionCenter) && !empty($regionCenter)) {
-                      echo $regionCenter;
-                    }*/
-                   ?>
+                   <?= Yii::$app->student->identity->regionalCode->address;  ?>
                    </td>
                    </tr>
                     </table>

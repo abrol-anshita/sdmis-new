@@ -1002,7 +1002,7 @@ class RegistrationController extends AppController {
         if (empty($this->_studentModel->guid)) {
             return $this->redirect(['/auth/login']);
         }
-        if($this->_studentModel->stream_code < 3 || $this->_studentModel->pay_status !== \common\models\Student::PAY_STATUS_PAID ||
+        if($this->_studentModel->pay_status !== \common\models\Student::PAY_STATUS_PAID ||
                 $this->_studentModel->application_status !== \common\models\Student::APPLICATION_STATUS_APPROVED){
             throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
         }
@@ -1013,9 +1013,9 @@ class RegistrationController extends AppController {
         $queryParams['joinStudent'] = 'student';
         $queryParams['joinSubject'] = 'subject';
         $queryParams['joinCourse'] = 'course';
-        //$queryParams['is_paid'] = 1;
-        //$queryParams['is_approved'] = 1;
-        //'AND' => array('not' => array('Registration.enrollment_no' => ''))
+        $queryParams['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
+        $queryParams['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
+        $queryParams['enrollmentIsNotNull'] = TRUE;
 
         $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($this->studentId, $queryParams);
 
@@ -1029,43 +1029,27 @@ class RegistrationController extends AppController {
         if (empty($this->_studentModel->guid)) {
             return $this->redirect(['/auth/login']);
         }
-        if($this->_studentModel->stream_code >= 3 || $this->_studentModel->pay_status !== \common\models\Student::PAY_STATUS_PAID ||
-                $this->_studentModel->application_status !== \common\models\Student::APPLICATION_STATUS_APPROVED){
+        if($this->_studentModel->pay_status !== \common\models\Student::PAY_STATUS_PAID ||
+                $this->_studentModel->application_status !== \common\models\Student::APPLICATION_STATUS_APPROVED || 
+                !empty($this->_studentModel->existing_learner)){
             throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
         }
 
         $document = [];
         $option['type'] = \common\models\StudentDocument::PHOTO;
-        $document['photo'] = $this->_studentDocument($option);
+        $document['photo'] = \common\models\StudentDocument::getStudentPhotoForAttendance($this->studentId, $option);
 
         $option['type'] = \common\models\StudentDocument::SIGNATURE;
-        $document['signature'] = $this->_studentDocument($option);
+        $document['signature'] = \common\models\StudentDocument::getStudentPhotoForAttendance($this->studentId, $option);
+        
         $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
+        ksort($subjects);        
+        
         $this->layout = false;
         return $this->render('id-card', [
                     'document' => $document,
                     'subjects' => $subjects
         ]);
-    }
-    
-    private function _studentDocument($option) {
-        $queryParams['resultCount'] = ModelCache::RETURN_ONE;
-        $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
-        $queryParams['type'] = $option['type'];
-
-        $studentDocumentModel = \common\models\StudentDocument::findByStudentId($this->studentId, $queryParams);
-
-        if ($studentDocumentModel !== null) {
-            return $studentDocumentModel->media->cdn_path;
-        } else {
-            if ($queryParams['type'] == \common\models\StudentDocument::PHOTO) {
-                echo '<pre>'; print_r($this->_studentModel->existing_learner);die;
-                return \Yii::$app->params['student.default.photo'];
-            }
-            if ($queryParams['type'] == \common\models\StudentDocument::SIGNATURE) {
-                return Yii::$app->params['student.default.signature'];
-            }
-        }
     }
 
     public function actionGetPincode() {

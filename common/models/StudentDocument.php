@@ -250,21 +250,27 @@ class StudentDocument extends BaseStudentDocument
             return $studentDocumentModel->media->cdn_path;
         }
         
-        if(!empty($studentModel->existing_learner)) {
-            $dir = ($studentModel->course_code == Course::SECONDARY) ? \Yii::$app->params['existing_learner.s3.sec_photo'].'/' : \Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/';
-            $photoUrl =  \Yii::$app->params['existing_learner.s3.uri'] . $dir.trim(strtolower($studentModel->enrollment_no)).'.jpg';
+        if($options['type'] == self::PHOTO) {
+        
+            if(!empty($studentModel->existing_learner)) {
+                $dir = ($studentModel->course_code == Course::SECONDARY) ? \Yii::$app->params['existing_learner.s3.sec_photo'].'/' : \Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/';
+                $photoUrl =  \Yii::$app->params['existing_learner.s3.uri'] . $dir.trim(strtolower($studentModel->enrollment_no)).'.jpg';
 
-            $header_response = get_headers($photoUrl, 1); 
-            
-            if ( strpos( $header_response[0], "200" ) != true ){
-                return \Yii::$app->params['student.default.photo'];
+                $header_response = get_headers($photoUrl, 1); 
+
+                if ( strpos( $header_response[0], "200" ) != true ){
+                    return \Yii::$app->params['student.default.photo'];
+                }
+
+                return $photoUrl;
             }
-            
-            return $photoUrl;
+        }
+        
+        if($options['type'] == self::SIGNATURE) {            
+            return \Yii::$app->params['student.default.signature'];
         }
         
         return \Yii::$app->params['student.default.photo'];
-        
     }
     
     public static function getDocumentStatus($studentId)
