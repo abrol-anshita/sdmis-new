@@ -1,3 +1,7 @@
+<?php
+ 
+$this->title = 'Fee';
+?>
 <div class="student-dashboard">
     <div class="container">
         <div class="row">

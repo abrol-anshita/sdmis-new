@@ -118,8 +118,8 @@
                                         <div class="stream__data">
                                             <h4>Important Section</h4>
                                             <div class="is__button--left">
-                                                <a href="http://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/stream-1/block-1_Important_Instructions.pdf" target="_blank" class="button blue">Important Insturctions</a>
-                                                <a href="http://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/stream-1/block-1-nios-admission.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-1/block-1_Important_Instructions.pdf" target="_blank" class="button blue">Important Insturctions</a>
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-1/block-1-nios-admission.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
                                             </div> 
                                         </div>
                                     </div> 
@@ -206,7 +206,7 @@
                                         <div class="stream__data">
                                             <h4>Important Section</h4>
                                             <div class="is__button--left">
-                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/on-demand/ProcessFlow_On-Demand_2018.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/on-demand/ProcessFlow_On-Demand_2018.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
                                             </div> 
                                         </div>
                                     </div>  
@@ -368,8 +368,8 @@
                                         <div class="stream__data">
                                             <h4>Important Section</h4>
                                             <div class="is__button--left">
-                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/nepia/SOPNEPIA2018.pdf" target="_blank" class="button blue">SoP for NEPIA</a>
-                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/nepia/Process Flow - NEPIA.pdf" target="_blank" class="button orange">Process Flow - NEPIA</a>
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/nepia/SOPNEPIA2018.pdf" target="_blank" class="button blue">SoP for NEPIA</a>
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/nepia/Process Flow - NEPIA.pdf" target="_blank" class="button orange">Process Flow - NEPIA</a>
                                             </div>
                                         </div>
                                     </div>
@@ -390,7 +390,7 @@
                                     <div class="sub-content--area first" id ="sub41"> 
                                         <div class="stream-wrapper__links">
                                             <a href="/registration/locate-study-center">Locate (AI) <span>(Study centre)</span></a>
-                                            <a href="http://frontend.nios-product.com/static/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional <span>Centre</span></a>
+                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional <span>Centre</span></a>
                                             <a href="/registration/check-admission-status">Check Admission <span>Status</span></a>
                                             <a class="ondemand_results" href="http://results.nios.ac.in" target="_blank">On Demand <span>Results</span></a>
                                         </div>
@@ -418,11 +418,11 @@
                                         <div class="stream__data"> 
                                             <h4>Related Links</h4> 
                                             <div class="otherlinks__wrapper">
-                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/academic_prospectus.pdf" target="_blank">Academic Course Prospectus 2018-19</a>
-                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/grouping-of-subject-at-sr-sec-level.pdf" target="_blank">Grouping of Subject at Sr. Sec. level</a>
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus.pdf" target="_blank">Academic Course Prospectus 2018-19</a>
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/grouping-of-subject-at-sr-sec-level.pdf" target="_blank">Grouping of Subject at Sr. Sec. level</a>
                                                 <a href="/home/fees" target="_blank">Fees at a Glance</a> 
-                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/NIOS-Admission.pdf" target="_blank">Procedure for Online Admission</a> 
-                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional Centre</a>
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS-Admission.pdf" target="_blank">Procedure for Online Admission</a> 
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional Centre</a>
                                             </div>
                                         </div>
                                     </div> 
