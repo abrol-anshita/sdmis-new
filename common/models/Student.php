@@ -710,8 +710,8 @@ class Student extends BaseStudent implements IdentityInterface
         
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-            $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(reference_no), 6 , 6), 0)+1, 5, 0)) AS newReferenceNo FROM student WHERE course_code = '{$courseCode} and study_center_id={$studyCenterId}' ) as mu
-                  SET s.reference_no = mu.newReferenceNo, s.regional_code =  $regional WHERE s.id = $studentId";
+            $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(reference_no), 6 , 5), 0)+1, 5, 0)) AS newReferenceNo FROM student WHERE course_code = '{$courseCode}' AND regional_code = '{$regional}' AND stream_code = '{$studentModel->stream_code}' ) as mu
+                  SET s.reference_no = mu.newReferenceNo WHERE s.id = $studentId";
             
             Yii::$app->db->createCommand($query)->execute();
             
