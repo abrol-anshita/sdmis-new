@@ -333,8 +333,8 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                     <div class="content">Select/Add subjects in which you want to appear in the Exam</div>
                                                 </li> 
                                             </ul>
-                                            <div class="is__button--left">
-                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/on-demand/ProcessFlow_On-Demand_2018.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
+                                            <div class="is__button--left"> 
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/on-demand/ProcessFlow_On-Demand_2018.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
                                             </div>
                                         <?php $form = ActiveForm::begin([ 'id' => 'ondemand' ]); ?>
                                             <input hidden="true" name="stream"  value="3" type="text" />
@@ -432,7 +432,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <div class="stream__data">
                                             <h4>On Demand Result</h4>                                              
                                             <div class="is__button--left">
-                                                <a href="http://results.nios.ac.in" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
+                                                <a href="http://results.nios.ac.in" target="_blank" class="button orange"><span>Click here for</span> On Demand Result</a>
                                             </div>
                                         </div>
                                     </div>
@@ -481,7 +481,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                     </table> 
                                                 </div>
                                                     <div class="is__button--left">
-                                                        <a href="http://frontend.nios-product.com/static/dist/images/pdf/nepia/Process Flow - NEPIA.pdf" target="_blank" class="button orange">Process Flow - NEPIA</a>
+                                                        <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/nepia/Process Flow - NEPIA.pdf" target="_blank" class="button orange">Process Flow - NEPIA</a>
                                                     </div>
                                             </div>
                                             <?php $form = ActiveForm::begin([ 'id' => 'nepia' ]); ?>
@@ -618,7 +618,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <div class="stream__data">
                                             <h4>Standard Operating Procedures for NEPIA</h4>
                                             <div class="is__button--left">
-                                                <a href="http://frontend.nios-product.com/static/dist/images/pdf/nepia/SOPNEPIA2018.pdf" target="_blank" class="button blue">SoP for NEPIA</a>
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/nepia/SOPNEPIA2018.pdf" target="_blank" class="button blue">SoP for NEPIA</a>
                                             </div>
                                         </div>
                                     </div>
@@ -640,11 +640,11 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <h4>Related Links</h4> 
                                         <div class="otherlinks__wrapper">
                                             <a href="/registration/locate-study-center">Locate<span>(Study centre)</span></a>
-                                            <a href="http://frontend.nios-product.com/static/dist/images/pdf/academic_prospectus.pdf" target="_blank">Academic Course Prospectus 2018-19</a>
-                                            <a href="http://frontend.nios-product.com/static/dist/images/pdf/grouping-of-subject-at-sr-sec-level.pdf" target="_blank">Grouping of Subject at Sr. Sec. level</a>
+                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus.pdf" target="_blank">Academic Course Prospectus 2018-19</a>
+                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/grouping-of-subject-at-sr-sec-level.pdf" target="_blank">Grouping of Subject at Sr. Sec. level</a>
                                             <a href="/home/fees" target="_blank">Fees at a Glance</a> 
-                                            <a href="http://frontend.nios-product.com/static/dist/images/pdf/NIOS-Admission.pdf" target="_blank">Procedure for Online Admission</a> 
-                                            <a href="http://frontend.nios-product.com/static/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional Centre</a>
+                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS-Admission.pdf" target="_blank">Procedure for Online Admission</a> 
+                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional Centre</a>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id="sub42C">
@@ -688,7 +688,7 @@ Country.</td>
                                             </div>
                                             <div class="stream__data"> 
                                                 <div class="is__button--left">
-                                                    <a href="http://frontend.nios-product.com/static/dist/images/pdf/NIOS_Faqs.pdf" target="_blank" class="button blue">Click here to view all FAQ's</a>
+                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS_Faqs.pdf" target="_blank" class="button blue">Click here to view all FAQ's</a>
                                                 </div>
                                             </div>
                                         </div>
