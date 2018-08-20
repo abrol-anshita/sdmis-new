@@ -116,6 +116,7 @@ class AuthController extends AdminController
             
         $records = \common\models\Student::getStudentGroupByRegion($params);
         
+        // student count regional not allocated
         $params['isNullRegional'] = TRUE;
         $nonAllocated = \common\models\Student::getTotalStudents($params);
         
@@ -139,6 +140,12 @@ class AuthController extends AdminController
         if(isset($queryParams['stream']) && !empty($queryParams['stream'])) {
             $params['streamCode'] = $queryParams['stream'];        
         }
+        else {
+            $params['inStreamCode'] = [
+                \common\models\Stream::STREAM_1CODE,
+                \common\models\Stream::STREAM_2CODE
+            ];
+        }
         if(isset($queryParams['course']) && !empty($queryParams['course'])) {
             $params['courseCode'] = $queryParams['course'];
         }
@@ -147,9 +154,15 @@ class AuthController extends AdminController
         }
             
         $records = \common\models\Student::getStudentGroupByStudyCenter($params);
+        
+        // student count regional not allocated
+        $params['isNullStudyCenter'] = TRUE;
+        
+        $nonAllocated = \common\models\Student::getTotalStudents($params);
         return $this->render('sc-wise-report.php', [
             'records' => $records,
-            'queryParams' => $queryParams
+            'queryParams' => $queryParams,
+            'nonAllocated' => $nonAllocated
         ]);
     }
 

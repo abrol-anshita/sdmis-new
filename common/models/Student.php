@@ -258,6 +258,10 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['isNullRegional'])) {
             $modelAQ->andWhere([$tableName.'.regional_code' => null]);
         }
+        
+        if (isset($params['isNullStudyCenter'])) {
+            $modelAQ->andWhere([$tableName.'.study_center_id' => null]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

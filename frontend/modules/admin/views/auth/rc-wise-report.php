@@ -173,7 +173,7 @@ $queryParam = Yii::$app->request->queryParams;
                                     </div>
                                 </li>
                                 <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute(['auth/rc-wise-report']) ?>" class="btn button blue">Reset</a></li>
-                                <li class="action-btn"><p><?= date('d-M-Y H:i:s') ?></p></li>
+                                <li><p><?= date('d-M-Y H:i:s') ?></p></li>
                             </ul>
                             </form>
                         </div>
