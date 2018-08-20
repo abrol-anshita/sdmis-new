@@ -462,8 +462,12 @@ class Student extends BaseStudent implements IdentityInterface
             if(empty($streamCode) || empty($regionalCode) ||  empty($academicYearCode) || empty($courseCode)) {
                 throw new \components\exceptions\AppException("Oops! Student stream, regional center, academic year or course code missing");
             }
+            
+            if (!isset($studentModel->streamCode->enrolment_code) || empty($studentModel->streamCode->enrolment_code)) {
+                throw new \components\exceptions\AppException("Oops! Student stream, regional center, academic year or course code missing");
+            }
 
-            $buildStr = $streamCode . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
+            $buildStr = $studentModel->streamCode->enrolment_code . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
             
             if ($preview) {
                 $queryData = "SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0)) + 1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = {$courseCode} and regional_code = {$regionalCode} AND stream_code = {$streamCode} and existing_learner = 0";
@@ -509,8 +513,12 @@ class Student extends BaseStudent implements IdentityInterface
             $regionalCode = (sizeof($studentModel->regional_code) > 2) ? substr($studentModel->regional_code, -2) : $studentModel->regional_code;
             $academicYearCode = substr($studentModel->academic_year_code, -2);
             $courseCode = $studentModel->course_code;
+            
+            if (!isset($studentModel->streamCode->enrolment_code) || empty($studentModel->streamCode->enrolment_code)) {
+                throw new \components\exceptions\AppException("Oops! Student stream, regional center, academic year or course code missing");
+            }
 
-            $buildStr = $streamCode . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
+            $buildStr = $studentModel->streamCode->enrolment_code . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
             
             if(empty($streamCode) || empty($regionalCode) ||  empty($academicYearCode) || empty($courseCode)) {
                 throw new \components\exceptions\AppException("Oops! You are trying to generate enrollment number missing some conditions.");
