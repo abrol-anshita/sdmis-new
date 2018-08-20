@@ -118,7 +118,7 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
     
     public function actionDownload($subjectCode)
     {
-        $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'h:i A', Yii::$app->timeZone, 'UTC');
+        $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
         if($networkCurrentTime < Yii::$app->params['paper.downloading.time']) {
             return $this->redirect(\yii\helpers\Url::toRoute(['modules/exam-center/summary']));
         }
@@ -154,7 +154,7 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
             throw new \components\exceptions\AppException("Invalid Request.");
         }
         
-        $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i A', Yii::$app->timeZone, 'UTC');
+        $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
         if($networkCurrentTime < Yii::$app->params['paper.downloading.time']) {
             return $this->redirect(\yii\helpers\Url::toRoute(['modules/exam-center/summary']));
         }

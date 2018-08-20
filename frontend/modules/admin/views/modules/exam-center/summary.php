@@ -7,7 +7,7 @@ $this->title = 'Exam Center Paper';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 
 $showDownload = FALSE;
-$networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'h:i A', Yii::$app->timeZone, 'UTC');
+$networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
 if ($networkCurrentTime >= Yii::$app->params['paper.downloading.time']) {
     $showDownload = TRUE;
 }
