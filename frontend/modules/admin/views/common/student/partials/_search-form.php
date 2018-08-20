@@ -9,22 +9,24 @@ $form = yii\bootstrap\ActiveForm::begin([
 ?>
 <div class="filters-wrapper">
     <ul>
-        <li>
-            <?=
-            $form->field($model, 'from_date')->textInput([
-                'class' => 'c9n-ippt from__date',
-                'placeholder' => 'From Date'
-            ])->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
-            $form->field($model, 'to_date')->textInput([
-                'class' => 'c9n-ippt to__date',
-                'placeholder' => 'To Date'
-            ])->label(FALSE);
-            ?>
-        </li>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+            <li>
+                <?=
+                $form->field($model, 'from_date')->textInput([
+                    'class' => 'c9n-ippt from__date',
+                    'placeholder' => 'From Date'
+                ])->label(FALSE);
+                ?>
+            </li>
+            <li>
+                <?=
+                $form->field($model, 'to_date')->textInput([
+                    'class' => 'c9n-ippt to__date',
+                    'placeholder' => 'To Date'
+                ])->label(FALSE);
+                ?>
+            </li>
+        <?php endif;?>
         <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole()): ?> 
             <li>
                 <?=
@@ -75,22 +77,24 @@ $form = yii\bootstrap\ActiveForm::begin([
             ])->label(FALSE);
             ?>
         </li>
-        <li>
-            <?=
-            $form->field($model, 'aadhaar_number')->textInput([
-                'class' => 'c9n-ippt',
-                'placeholder' => 'Aadhaar Number'
-            ])->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
-            $form->field($model, 'mobile_no')->textInput([
-                'class' => 'c9n-ippt',
-                'placeholder' => 'Mobile'
-            ])->label(FALSE);
-            ?>
-        </li>
+        <?php if (\Yii::$app->user->hasAdminRole()): ?>
+            <li>
+                <?=
+                $form->field($model, 'aadhaar_number')->textInput([
+                    'class' => 'c9n-ippt',
+                    'placeholder' => 'Aadhaar Number'
+                ])->label(FALSE);
+                ?>
+            </li>
+            <li>
+                <?=
+                $form->field($model, 'mobile_no')->textInput([
+                    'class' => 'c9n-ippt',
+                    'placeholder' => 'Mobile'
+                ])->label(FALSE);
+                ?>
+            </li>
+        <?php endif;?>
         <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
             <li>
                 <?=
@@ -100,26 +104,27 @@ $form = yii\bootstrap\ActiveForm::begin([
                 ])->label(FALSE);
                 ?>
             </li>
-        <?php endif;?>
-        <li>
-         <?=
-                    $form->field($model, 'academic_year_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
-                    )->label(FALSE);
-            ?>               
-        </li>
-        <li>
-            <?=
-                    $form->field($model, 'state_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(
-                    common\models\location\State::getStateDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select State']
-                    )->label(FALSE);
-            ?>
-        </li>
+            <li>
+                <?=
+                        $form->field($model, 'academic_year_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                        )->label(FALSE);
+                ?>               
+            </li>
+            <li>
+                <?=
+                        $form->field($model, 'state_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                                common\models\location\State::getStateDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select State']
+                        )->label(FALSE);
+                ?>
+            </li>
+        <?php endif; ?>
+        
          <li>
             <?=
                 $form->field($model, 'stream_code', [
@@ -151,12 +156,18 @@ $form = yii\bootstrap\ActiveForm::begin([
             ?>
         </li>
         <li>
+            <?php
+            $statusArr = common\models\Student::getStatusDropdown();
+            if (\Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole()) {
+                $statusArr = common\models\Student::getOnDemandStatusDropdown();
+            }
+            ?>
             <?=
                     $form->field($model, 'application_status', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                    common\models\Student::getStatusDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Status']
+                    $statusArr, ['class' => 'chzn-select', 'prompt' => 'Select Status']
                     )->label(FALSE);
             ?>
         </li>
@@ -166,31 +177,31 @@ $form = yii\bootstrap\ActiveForm::begin([
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                            [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Toc']
+                            [1 => 'No', 2 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Toc']
                     )->label(FALSE);
             ?>
         </li>
-        <li>
-            <?=
-                    $form->field($model, 'is_existing_learner', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(
-                            [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Existing Learner']
-                    )->label(FALSE);
-            ?>
-        </li>
-        <?php if(Yii::$app->user->identity->role_id == \common\models\Role::ROLE_MPDD): ?>
-        <li>
-            <?=
-                    $form->field($model, 'is_books_sent', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(
-                            [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Book Sent']
-                    )->label(FALSE);
-            ?>
-        </li>
+        <?php if (Yii::$app->user->identity->role_id == \common\models\Role::ROLE_MPDD): ?>
+            <li>
+                <?=
+                        $form->field($model, 'is_existing_learner', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                                [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Existing Learner']
+                        )->label(FALSE);
+                ?>
+            </li>
+            <li>
+                <?=
+                        $form->field($model, 'is_books_sent', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                                [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Book Sent']
+                        )->label(FALSE);
+                ?>
+            </li>
         <?php endif; ?>
         <?php if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
             <li>

@@ -21,4 +21,10 @@ class MakerController extends StudentController
         $this->type = \common\models\Student::PAY_STATUS_PAID;
         return parent::beforeAction($action);
     }
+    
+    public function actionApproved()
+    {
+        $this->approvedSummary = TRUE;
+        return parent::actionIndex();
+    }
 }

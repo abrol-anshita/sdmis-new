@@ -456,7 +456,7 @@ class Student extends BaseStudent implements IdentityInterface
         $transaction = \Yii::$app->db->beginTransaction();
         try {
             $streamCode = $studentModel->stream_code;
-            $regionalCode = (sizeof($studentModel->regional_code) > 2) ? substr($studentModel->regional_code, -2) : $studentModel->regional_code;
+            $regionalCode = substr($studentModel->regional_code, -2);
             $academicYearCode = substr($studentModel->academic_year_code, -2);
             $courseCode = $studentModel->course_code;
             if(empty($streamCode) || empty($regionalCode) ||  empty($academicYearCode) || empty($courseCode)) {
@@ -510,7 +510,7 @@ class Student extends BaseStudent implements IdentityInterface
         $transaction = \Yii::$app->db->beginTransaction();
         try {
             $streamCode = $studentModel->stream_code;
-            $regionalCode = (sizeof($studentModel->regional_code) > 2) ? substr($studentModel->regional_code, -2) : $studentModel->regional_code;
+            $regionalCode = substr($studentModel->regional_code, -2);
             $academicYearCode = substr($studentModel->academic_year_code, -2);
             $courseCode = $studentModel->course_code;
             
@@ -519,11 +519,10 @@ class Student extends BaseStudent implements IdentityInterface
             }
 
             $buildStr = $studentModel->streamCode->enrolment_code . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
-            
             if(empty($streamCode) || empty($regionalCode) ||  empty($academicYearCode) || empty($courseCode)) {
                 throw new \components\exceptions\AppException("Oops! You are trying to generate enrollment number missing some conditions.");
             }
-            
+           
             if ($preview) {
                 $queryData = "SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0)) + 1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = {$courseCode} and regional_code = {$regionalCode} AND stream_code = {$streamCode} and existing_learner = 0";
                 $student = Yii::$app->db->createCommand($queryData)->queryOne();
@@ -573,6 +572,15 @@ class Student extends BaseStudent implements IdentityInterface
         return [
             self::APPLICATION_STATUS_APPROVED => 'Approved',
             self::APPLICATION_STATUS_VERIFIED => 'Verified',
+            self::APPLICATION_STATUS_PENDING => 'Pending',
+            self::APPLICATION_STATUS_REJECTED => 'Rejected',
+            self::APPLICATION_STATUS_DOC_REQUIRED => 'Document Required'
+        ];
+    }
+    
+    public static function getOnDemandStatusDropdown()
+    {
+        return [
             self::APPLICATION_STATUS_PENDING => 'Pending',
             self::APPLICATION_STATUS_REJECTED => 'Rejected',
             self::APPLICATION_STATUS_DOC_REQUIRED => 'Document Required'

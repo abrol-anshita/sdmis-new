@@ -42,6 +42,11 @@ class StudentSearch extends \common\models\Student
     public $exam_from_date;
     public $exam_to_date;
     public $aadhaar_number;
+    
+    public $paidSummary = FALSE;
+    public $approvedSummary = FALSE;
+    public $unpaidSummary = FALSE;
+    
 
     /**
      * @inheritdoc
@@ -82,13 +87,8 @@ class StudentSearch extends \common\models\Student
                 'pageSize' => Yii::$app->params['paginationLimit']
             ]
         ]);
-
-        $this->load($params);
-//         print "<pre>";
-//        print_r($this);die;
-
         
-
+        $this->load($params);
         $query->andFilterWhere([
             'academic_year_code' => $this->academic_year_code,
             'course_code' => $this->course_code,
@@ -101,6 +101,7 @@ class StudentSearch extends \common\models\Student
             'pay_status' => $this->pay_status,
             'application_status' => $this->application_status,
             'mobile_no' => $this->mobile_no,
+            'email' => $this->email,
             'aadhaar_number' => $this->aadhaar_number
            
         ]);
@@ -136,6 +137,13 @@ class StudentSearch extends \common\models\Student
         
             $paystatus = ($this->type == Student::PAY_STATUS_PAID) ? 1 : 0;
             $query->andFilterWhere(['student.pay_status' => $paystatus]);
+            
+            if ($this->approvedSummary) {
+                $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
+            }
+            else { 
+              $query->andWhere('student.application_status != :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
+            }  
         }
     
         if ($this->onDemand || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
@@ -154,12 +162,16 @@ class StudentSearch extends \common\models\Student
             }
         }
         
-        if(isset($this->is_toc) && $this->is_toc !== NULL) { 
-//            $query->innerJoin('student_previous_subject', 'student_previous_subject.student_id = student.id');
-//            $query->andWhere('student_previous_subject.is_transfer_of_credit = :isToc', [':isToc' => $this->is_toc]);
+        if (isset($this->is_toc) && $this->is_toc == 1) {
+            $query->innerJoin('student_previous_subject', 'student_previous_subject.student_id = student.id');
+            $query->andWhere('student_previous_subject.is_transfer_of_credit = :isToc', [':isToc' => \common\models\StudentPreviousSubject::IS_TOC_YES]);
         }
-        
-        
+
+        if (isset($this->is_toc) && $this->is_toc == 2) {
+            $query->innerJoin('student_previous_subject', 'student_previous_subject.student_id = student.id');
+            $query->andWhere('student_previous_subject.is_transfer_of_credit = :isToc', [':isToc' => \common\models\StudentPreviousSubject::IS_TOC_NO]);
+        }
+
         if(isset($this->from_date) && !empty($this->from_date)) {
            $query->andWhere('student.created_on >= :fromDate', [':fromDate' => strtotime($this->from_date)]); 
         }
@@ -167,14 +179,13 @@ class StudentSearch extends \common\models\Student
         if(isset($this->to_date) && !empty($this->to_date)) {
            $query->andWhere('student.created_on <= :toDate', [':toDate' => strtotime($this->to_date)]); 
         }
-
+                
         $query->andFilterWhere(['or',
             ['like', 'student.name', $this->name],
-           // ['like', 'student.enrollment_no', $this->enrollment_no],
-           // ['like', 'student.reference_no', $this->reference_no],
-            ['like', 'student.email', $this->email],
-           // ['like', 'student.mobile_no', $this->mobile_no],
         ]);
+        
+        $query->andFilterWhere(['like', 'student.reference_no', $this->reference_no]);
+        $query->andFilterWhere(['like', 'student.enrollment_no', $this->enrollment_no]);
 
         $query->orderBy(['student.created_on' => SORT_DESC]);
 
@@ -186,7 +197,7 @@ class StudentSearch extends \common\models\Student
 
         return $dataProvider;
     }
-
+    
     public function searchForVerifier($params)
     {
 

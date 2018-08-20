@@ -12,7 +12,6 @@ use frontend\modules\admin\controllers\common\StudentController;
  */
 class CheckerController extends StudentController
 {
-
     protected $onDemand = TRUE;
 
     public function beforeAction($action)
@@ -21,5 +20,11 @@ class CheckerController extends StudentController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
+    }
+        
+    public function actionApproved()
+    {
+        $this->approvedSummary = TRUE;
+        return parent::actionIndex();
     }
 }

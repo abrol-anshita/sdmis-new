@@ -113,11 +113,23 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/admin/home/index']),
                 'name' => 'Dashboard'
             ],
-            'summary' => [
-                'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['/admin/ondemand/checker/index']),
-                'name' => 'Student Summary'
-            ]
+            'student' => [
+                'icon' => 'fa fa-location-arrow',
+                'url' => 'javascript:void()',
+                'name' => 'Student Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/ondemand/maker']),
+                        'name' => 'Paid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/ondemand/maker/approved']),
+                        'name' => 'Approved',
+                    ],
+                ]
+            ],
         ];
     }
     
@@ -129,11 +141,23 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/admin/home/index']),
                 'name' => 'Dashboard'
             ],
-            'summary' => [
-                'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['/admin/ondemand/maker']),
-                'name' => 'Student Summary'
-            ]
+            'student' => [
+                'icon' => 'fa fa-location-arrow',
+                'url' => 'javascript:void()',
+                'name' => 'Student Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/ondemand/maker']),
+                        'name' => 'Paid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/ondemand/maker/approved']),
+                        'name' => 'Approved',
+                    ],
+                ]
+            ],
         ];
     }
     

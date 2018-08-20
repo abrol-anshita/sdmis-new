@@ -11,6 +11,10 @@ use common\models\base\StudentPreviousSubject As BaseStudentPreviousSubject;
  */
 class StudentPreviousSubject extends BaseStudentPreviousSubject
 {
+    
+    const IS_TOC_YES = 1;
+    const IS_TOC_NO =0;
+    
     /**
      * @inheritdoc
      */

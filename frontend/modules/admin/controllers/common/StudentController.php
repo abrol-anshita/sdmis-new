@@ -19,6 +19,11 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
     protected $regionalCode = NULL;
     protected $studyCenterId = NULL;
     protected $onDemand = FALSE;
+   
+    
+    protected $paidSummary = FALSE;
+    protected $approvedSummary = FALSE;
+    protected $unpaidSummary = FALSE;
     
     public function beforeAction($action)
     {
@@ -39,6 +44,9 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             $model->regional_code = $this->regionalCode;
             $model->study_center_id = $this->studyCenterId;
             $model->onDemand = $this->onDemand;
+            $model->paidSummary = $this->paidSummary;
+            $model->approvedSummary = $this->approvedSummary;
+            $model->unpaidSummary = $this->unpaidSummary;
             $dataProvider = $model->search(\Yii::$app->request->queryParams);
 
             return $this->render('index', [
@@ -52,7 +60,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
-
+    
     public function actionExport()
     {
         try {
