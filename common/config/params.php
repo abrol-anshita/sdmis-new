@@ -20,7 +20,7 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '1532147806482',
+    'cacheBustingTimestamp' => '1532147806483',
     
     'paginationLimit' => 50,
     
