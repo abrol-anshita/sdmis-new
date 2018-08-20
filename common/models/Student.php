@@ -696,17 +696,10 @@ class Student extends BaseStudent implements IdentityInterface
         if ($studentModel == NULL) {
             return false;
         }
-        if(Yii::$app->student->identity->stream_code < 3){
-            $studyCenterModel = StudyCenter::findById($studentModel->study_center_id);
-            if(empty($studyCenterModel)){
-                return false;
-            }
-            $regional = $studyCenterModel['regional_center_code'];
-            $regionalCode = substr($studyCenterModel['regional_center_code'], -2);
-        }else{
-            $regional = $studentModel['regional_code'];
-            $regionalCode = substr($studentModel['regional_code'], -2);
-        }
+
+        $regional = $studentModel['regional_code'];
+        $regionalCode = substr($studentModel['regional_code'], -2);
+
         
         $stream = \common\models\Stream::getStreamReference($studentModel->stream_code);
         $academicYearCode = substr($studentModel->academic_year_code, -2);
@@ -717,7 +710,7 @@ class Student extends BaseStudent implements IdentityInterface
         
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-            $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 6), 0)+1, 5, 0)) AS newReferenceNo FROM student WHERE course_code = '{$courseCode} and study_center_id={$studyCenterId}' ) as mu
+            $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(reference_no), 6 , 6), 0)+1, 5, 0)) AS newReferenceNo FROM student WHERE course_code = '{$courseCode} and study_center_id={$studyCenterId}' ) as mu
                   SET s.reference_no = mu.newReferenceNo, s.regional_code =  $regional WHERE s.id = $studentId";
             
             Yii::$app->db->createCommand($query)->execute();
