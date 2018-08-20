@@ -334,7 +334,7 @@ class PaymentController extends HomeController {
                 \common\models\ExamOnDemand::calculateSeats(Yii::$app->student->identity->id);
                 \common\models\Student::sendPaymentSuccessEmail(Yii::$app->student->identity->id);
                 if (Yii::$app->student->identity->existing_learner == 1) {
-                    $studentModel->application_status = 2;
+                    $studentModel->application_status = \common\models\Student::APPLICATION_STATUS_APPROVED;
                     $res = $studentModel->save();
                 }else{
                    \common\models\Student::generateReferenceNumber(Yii::$app->student->identity->id);
