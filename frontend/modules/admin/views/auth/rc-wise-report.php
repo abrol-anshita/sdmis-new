@@ -178,7 +178,7 @@ $queryParam = Yii::$app->request->queryParams;
                             </form>
                         </div>
                         <div class="table-responsive">
-                            <table class="table-customized table table-striped">
+                            <table class="table-customized table-bordered table table-striped">
                                 <thead>
                                     <tr>
                                         <th>SR NO.</th>
@@ -208,16 +208,16 @@ $queryParam = Yii::$app->request->queryParams;
                                         $grandTotal['rejected'] = (isset($grandTotal['rejected'])) ? $grandTotal['rejected'] +  $record['rejected'] : $record['rejected'];
                                     ?>
                                     <tr>
-                                        <td><?= $count++; ?></td>
+                                        <td align="right"><?= $count++; ?></td>
                                         <td><?= $record['regional']; ?></td>
-                                        <td><?= $record['total']; ?></td>
-                                        <td><?= $record['approved']; ?></td>
-                                        <td><?= $record['verified']; ?></td>
-                                        <td><?= $record['paid']; ?></td>                                        
-                                        <td><?= (!empty($record['paid'])) ? round(sprintf('%0.2f', (($record['approved']/$record['paid'])*100))) . '%' : 0 . '%'; ?></td>
-                                        <td><?= (!empty($record['paid'])) ? round(sprintf('%0.2f', (($record['verified']/$record['paid'])*100))) . '%' : 0 . '%'; ?></td>
-                                        <td><?= $record['unpaid']; ?></td>
-                                        <td><?= $record['rejected']; ?></td>
+                                        <td align="right"><?= $record['total']; ?></td>
+                                        <td align="right"><?= $record['approved']; ?></td>
+                                        <td align="right"><?= $record['verified']; ?></td>
+                                        <td align="right"><?= $record['paid']; ?></td>                                        
+                                        <td align="right" bgcolor="#e6fff3"><?= (!empty($record['paid'])) ? round(sprintf('%0.2f', (($record['approved']/$record['paid'])*100))) . '%' : 0 . '%'; ?></td>
+                                        <td align="right" bgcolor="#e6fff3"><?= (!empty($record['paid'])) ? round(sprintf('%0.2f', (($record['verified']/$record['paid'])*100))) . '%' : 0 . '%'; ?></td>
+                                        <td align="right"><?= $record['unpaid']; ?></td>
+                                        <td align="right"><?= $record['rejected']; ?></td>
                                     </tr>
                                     <?php 
                                         endforeach; 
@@ -225,14 +225,14 @@ $queryParam = Yii::$app->request->queryParams;
                                     <?php if(isset($nonAllocated['total'])&& !empty($nonAllocated['total'])): ?>
                                     <tr>
                                         <td colspan="2" align="center"><strong>Non-Allocated Region</strong></td>
-                                        <td><?= $nonAllocated['total'] ?></td>
-                                        <td>0</td>
-                                        <td>0</td>
-                                        <td>0</td>
-                                        <td>0%</td>
-                                        <td>0%</td>
-                                        <td><?= $nonAllocated['total'] ?></td>
-                                        <td>0</td>
+                                        <td align="right"><?= $nonAllocated['total'] ?></td>
+                                        <td align="right">0</td>
+                                        <td align="right">0</td>
+                                        <td align="right">0</td>
+                                        <td align="right" bgcolor="#e6fff3">0%</td>
+                                        <td align="right" bgcolor="#e6fff3">0%</td>
+                                        <td align="right"><?= $nonAllocated['total'] ?></td>
+                                        <td align="right">0</td>
                                     </tr>
                                     <?php 
                                         $grandTotal['total'] =  ($grandTotal['total'] + $nonAllocated['total']);
@@ -241,14 +241,14 @@ $queryParam = Yii::$app->request->queryParams;
                                     ?>
                                     <tr>
                                         <td colspan="2" align="center" class="total-highlight"><strong>TOTAL</strong></td>
-                                        <td class="total-highlight"><?= $grandTotal['total'] ?></td>
-                                        <td class="total-highlight"><?= $grandTotal['approved'] ?></td>
-                                        <td class="total-highlight"><?= $grandTotal['verified'] ?></td>
-                                        <td class="total-highlight"><?= $grandTotal['paid'] ?></td>
-                                        <td class="total-highlight"><?= (!empty($grandTotal['paid'])) ? round(sprintf('%0.2f', (($grandTotal['approved']/$grandTotal['paid'])*100))) . '%' : 0 . '%'; ?></td>
-                                        <td class="total-highlight"><?= (!empty($grandTotal['paid'])) ? round(sprintf('%0.2f', (($grandTotal['verified']/$grandTotal['paid'])*100))) . '%' : 0 . '%'; ?></td>
-                                        <td class="total-highlight"><?= $grandTotal['unpaid'] ?></td>
-                                        <td class="total-highlight"><?= $grandTotal['rejected'] ?></td>
+                                        <td align="right" class="total-highlight"><?= $grandTotal['total'] ?></td>
+                                        <td align="right" class="total-highlight"><?= $grandTotal['approved'] ?></td>
+                                        <td align="right" class="total-highlight"><?= $grandTotal['verified'] ?></td>
+                                        <td align="right" class="total-highlight"><?= $grandTotal['paid'] ?></td>
+                                        <td align="right" class="total-highlight"><?= (!empty($grandTotal['paid'])) ? round(sprintf('%0.2f', (($grandTotal['approved']/$grandTotal['paid'])*100))) . '%' : 0 . '%'; ?></td>
+                                        <td align="right" class="total-highlight"><?= (!empty($grandTotal['paid'])) ? round(sprintf('%0.2f', (($grandTotal['verified']/$grandTotal['paid'])*100))) . '%' : 0 . '%'; ?></td>
+                                        <td align="right" class="total-highlight"><?= $grandTotal['unpaid'] ?></td>
+                                        <td align="right" class="total-highlight"><?= $grandTotal['rejected'] ?></td>
                                     </tr>
                                     <?php else: ?>
                                     <tr>
