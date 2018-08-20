@@ -120,12 +120,12 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/admin/ondemand/maker']),
+                        'url' => Url::toRoute(['/admin/ondemand/checker']),
                         'name' => 'Paid',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/admin/ondemand/maker/approved']),
+                        'url' => Url::toRoute(['/admin/ondemand/checker/approved']),
                         'name' => 'Approved',
                     ],
                 ]
