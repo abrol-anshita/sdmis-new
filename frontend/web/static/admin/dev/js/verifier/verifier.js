@@ -12,6 +12,11 @@ var VerifierController = (function ($) {
                 if (typeof guid === 'undefined' || guid === '') {
                     return;
                 }
+                var url = elem.closest('.action-btn').data('url');
+                if (typeof url === 'undefined' || url === '') {
+                    url = 'student';
+                }
+
 
                 bootbox.confirm({
                     title: "Confirm",
@@ -31,7 +36,7 @@ var VerifierController = (function ($) {
                         if (result == true) {
                             $.ajax({
                                 type: 'POST',
-                                url: baseHttpPath + '/modules/verifier/verify-admission',
+                                url: baseHttpPath + '/'+url+'/verify-admission',
                                 dataType: 'json',
                                 data: {studentGuid: guid,  _csrf: yii.getCsrfToken()},
                                 success: function (data, textStatus, jqXHR) {
