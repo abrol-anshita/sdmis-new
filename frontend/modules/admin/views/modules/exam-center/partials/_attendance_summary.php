@@ -8,7 +8,7 @@
     <td align="center" style="width:10%; border-top: solid 0.264583333mm #000000; font-size:10pt; text-transform:uppercase;  text-align:center; padding:2mm; border-left: solid 0.264583333mm #000000; "><?= $record->subjectCode->code; ?> <br/> <?= $record->subjectCode->name; ?></td>
     
      <td align="center" style="width:15%;  border-top: solid 0.264583333mm #000000;  border-left: solid 0.264583333mm #000000; padding:2mm;  ">
-     <img src="<?= \common\models\StudentDocument::getStudentPhotoForAttendance($record->student->id)?>" class="photograph">
+         <img src="<?= \common\models\StudentDocument::getStudentPhotoForAttendance($record->student->id, ['type' => \common\models\StudentDocument::PHOTO])?>" class="photograph">
      </td>
      
      <td align="center" style=" width:10%; border-top: solid 0.264583333mm #000000; border-left: solid 0.264583333mm #000000; padding:2mm;  "></td>
