@@ -122,7 +122,7 @@ class ExistingStudent extends BaseExistingStudent
             $odesYear = substr($odes, 2, 5);
             $examDate = date("Y-m-d", mktime(0, 0, 0, $examMonth + 1, 0, $examYear));
             $odesDate = date("Y-m-d", mktime(0, 0, 0, $odesMonth + 1, 0, $odesYear));
-//            print"<pre>";var_dump($examDate, $currentDate, $examDate < $odesDate);die;
+//            print"<pre>";var_dump($examDate, $odesDate, $currentDate, $examDate < $odesDate);die;
             $odes = $student['ODESValidUpto'];
             if ($examDate < $odesDate) {
                 return false;
