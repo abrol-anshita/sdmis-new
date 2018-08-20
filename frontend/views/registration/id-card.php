@@ -3,8 +3,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>::Student ID-CARD::</title>
-<link rel="stylesheet" type="text/css"  href="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/print.css"  />
-<script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath']?>/dist/plugins/jquery/js/jquery.min.js"></script>
+    <link rel="stylesheet" type="text/css"  href="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/print.css"  />
 <style type="text/css">
 * {
   margin: 0px;
@@ -314,6 +313,7 @@ size:landscape;
 <div class="buttonSection" style="width:100%; text-align:center;">
   <a href="javascript:;" class="print">Print</a>
 </div>
+<?= $this->render('../layouts/partials/_javascript.php') ?>
 <script type="text/javascript">
   $('.print').on('click', function() {
     window.print();

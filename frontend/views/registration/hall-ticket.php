@@ -3,8 +3,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>::Hall Ticket::</title>
-<link rel="stylesheet" type="text/css"  href="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/print.css"  />
-<script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath']?>/dist/plugins/jquery/js/jquery.min.js"></script>
+    <link rel="stylesheet" type="text/css"  href="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/print.css"  />
 <style>
 * {
   margin: 0px;
@@ -58,7 +57,7 @@ size:landscape;
           <tr>
             <td style="width:71%; padding:3mm; background:#bbbbbb;" valign="top" align="left"><table width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
-                  <td valign="top" style="width:21%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:11pt; font-weight:bold;">Examination :</td>
+                  <td valign="top" style="width:21%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:11pt; font-weight:bold;">Examination</td>
                   <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:11pt; font-weight:bold;"> <?= Yii::$app->student->identity->academic_year_code; ?></td>
                   <td valign="top"  style="width:75%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:11pt; line-height:140%;"></td>
                 </tr>
@@ -117,10 +116,11 @@ size:landscape;
                   <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
                   <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= Yii::$app->student->identity->courseCode->name; ?></td>
                 </tr>
-                <tr>
+                <!--<tr>
                   <td valign="top" colspan="3"  align="left"><div style="text-align:center; padding-top:4mm;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/qr-code-big.png" /></div></td>
-                </tr>
-              </table></td>
+                </tr>-->
+              </table>
+            </td>
             <td style="width:1%; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left"></td>
             <td style="width:18%;  padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; color:#000;" align="center" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
@@ -131,7 +131,8 @@ size:landscape;
                   <td align="center" style="text-align:center; border-left:1mm #e3e3e3 solid; padding-top:1mm; padding-bottom:1mm; border-right:1mm #e3e3e3 solid; border-bottom:1mm #e3e3e3 solid" width="100%"><img src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/signature-blank.jpg"></td>
                 </tr>
                 <?php endif; ?>
-              </table></td>
+              </table>
+            </td>
           </tr>
         </table></td>
     </tr>
@@ -232,6 +233,7 @@ size:landscape;
   <a href="javascript:;" class="print">Print</a>
 </div>
 
+<?= $this->render('../layouts/partials/_javascript.php') ?>
 <script type="text/javascript">
   $('.print').on('click', function() {
     window.print();

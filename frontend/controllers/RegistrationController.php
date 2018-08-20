@@ -1020,7 +1020,7 @@ class RegistrationController extends AppController {
         $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($this->studentId, $queryParams);
 
         $option['type'] = \common\models\StudentDocument::PHOTO;
-        $photo = $this->_studentDocument($option);
+        $photo = \common\models\StudentDocument::getStudentPhotoForAttendance($this->studentId, $option);
 
         return $this->render('hall-ticket', ['examOnDemandModel' => $examOnDemandModel, 'photo' => $photo]);
     }
@@ -1059,6 +1059,7 @@ class RegistrationController extends AppController {
             return $studentDocumentModel->media->cdn_path;
         } else {
             if ($queryParams['type'] == \common\models\StudentDocument::PHOTO) {
+                echo '<pre>'; print_r($this->_studentModel->existing_learner);die;
                 return \Yii::$app->params['student.default.photo'];
             }
             if ($queryParams['type'] == \common\models\StudentDocument::SIGNATURE) {

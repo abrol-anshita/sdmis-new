@@ -231,24 +231,40 @@ class StudentDocument extends BaseStudentDocument
         return $data;
     }
 
-    public static function getStudentPhotoForAttendance($studentId = NULL)
+    public static function getStudentPhotoForAttendance($studentId = NULL, $options = [])
     {
         $data = [];
         if(empty($studentId)){
-           return $data;
-        }
-
-        $studentModel = self::findByStudentId($studentId, [
-           'resultCount' => \common\models\caching\ModelCache::RETURN_ONE,
-           'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
-           'type' => self::PHOTO
-        ]);
-        
-        if(empty($studentModel)){
            return \Yii::$app->params['student.default.photo'];
         }
+        
+        $params['resultCount'] = \common\models\caching\ModelCache::RETURN_ONE;
+        $params['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
+        $studentModel = Student::findById($studentId, $params);
 
-        return $studentModel->media->cdn_path;
+        $options['resultCount'] = \common\models\caching\ModelCache::RETURN_ONE;
+        $options['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
+        $studentDocumentModel = self::findByStudentId($studentId, $options);
+        
+        if(!empty($studentDocumentModel)){
+            return $studentDocumentModel->media->cdn_path;
+        }
+        
+        if(!empty($studentModel->existing_learner)) {
+            $dir = ($studentModel->course_code == Course::SECONDARY) ? \Yii::$app->params['existing_learner.s3.sec_photo'].'/' : \Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/';
+            $photoUrl =  \Yii::$app->params['existing_learner.s3.uri'] . $dir.trim(strtolower($studentModel->enrollment_no)).'.jpg';
+
+            $header_response = get_headers($photoUrl, 1); 
+            
+            if ( strpos( $header_response[0], "200" ) != true ){
+                return \Yii::$app->params['student.default.photo'];
+            }
+            
+            return $photoUrl;
+        }
+        
+        return \Yii::$app->params['student.default.photo'];
+        
     }
     
     public static function getDocumentStatus($studentId)

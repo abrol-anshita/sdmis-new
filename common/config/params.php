@@ -34,6 +34,10 @@ return [
     'student.default.photo' => 'http://'.$domain.'/static/dist/pdf/images/student-img-blank.jpg',
     'student.default.signature' => 'http://'.$domain.'/static/dist/pdf/images/signature-blank.jpg',
     
+    'existing_learner.s3.uri' => 'https://s3.ap-south-1.amazonaws.com/nios-existing-students/',
+    'existing_learner.s3.sec_photo' => 'nios-10ph',
+    'existing_learner.s3.sr_sec_photo' => 'nios-10ph',
+    
     'payu' => [
         'dev' => [
             'url' => 'https://test.payu.in/_payment',
