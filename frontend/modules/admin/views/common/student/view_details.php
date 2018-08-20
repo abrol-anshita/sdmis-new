@@ -23,7 +23,7 @@ elseif (Yii::$app->user->hasOnDemandMakerRole()) {
     $url = 'ondemand/maker';
 }
 elseif (Yii::$app->user->hasOnDemandCheckerRole()) {
-    $url = 'ondemand/verifier';
+    $url = 'ondemand/checker';
 }
 
 $allowApproveDocument = TRUE;
