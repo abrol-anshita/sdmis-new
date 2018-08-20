@@ -254,8 +254,12 @@ class Transaction extends BaseTransaction
         if(empty($data)){
             throw new \components\exceptions\AppException('No paid data found !!');
         }
-        $responseMode = \yii\helpers\Json::decode($data['response']);
-        $data['payment_mode'] = self::getPaymentModeName($responseMode['mode']);
+        $responseMode = json_decode($data['response'], true);
+        if(!empty($responseMode['mode'])){
+            $data['payment_mode'] = self::getPaymentModeName($responseMode['mode']);
+        }else{
+            $data[$key]['mode'] = '';
+        }
         return $data;
     }
     
@@ -310,8 +314,12 @@ class Transaction extends BaseTransaction
         ]);
         
         foreach($transactionData as $key => $value){
-            $responseMode = \yii\helpers\Json::decode($value['response']);
-            $transactionData[$key]['payment_mode'] =  self::getPaymentModeName($responseMode['mode']);
+            $responseMode = json_decode($value['response'], true);
+            if(!empty($responseMode['mode'])){
+                $transactionData[$key]['payment_mode'] =  self::getPaymentModeName($responseMode['mode']);
+            }else{
+                $transactionData[$key]['payment_mode'] = '';
+            }
         }
         return $transactionData;
     }
