@@ -578,6 +578,7 @@ class RegistrationForm extends \yii\base\Model {
         }
         $this->reference_no = $studentData['ENROL'];
         $this->aadhaar_no = $studentData['AADHAAR'];
+        $this->academic_year_code = $studentData['YEAR'];
     }
 
     public function validateBasicDetail() {
