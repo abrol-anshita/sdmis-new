@@ -244,10 +244,10 @@
     }
     &__content {
         h4 {
-            @include font-size(20);
+            @include font-size(22);
             font-family: $primary-fonts-semiBold !important;
             color: $zblack;
-            @include margin-bottom(10);
+            @include margin-bottom(15);
         }
         p {
             @include font-size(13); 
@@ -377,15 +377,19 @@
             li {
                 width: calc(100% / 4 - 12px); 
                 color: $white;
-                @include font-size(14);
+                @include font-size(16);
                 @extend .font-regular; 
                 text-align: center;  
                 @include margin(6); 
                 position: relative;
                 border: 0;
+                font-weight: bold;
 
                 @media #{$media-ipadSmall} {   
                     width: calc(100% / 2 - 12px); 
+                }
+                @media #{$media-ipadPortrait} {   
+                    @include font-size(14); 
                 }
                 @media screen and (max-width: 335px) {
                   @include font-size(12);  
@@ -393,7 +397,7 @@
                 a {
                     @include padding(15);
                     display: block;
-                    background: lighten($blue,8%) none repeat scroll 0 0;
+                    background: lighten($blue,1%) none repeat scroll 0 0;
                     border: 0;
                     border-radius: 0;
                     @include transition(all 0.3 ease-in-out);
@@ -447,8 +451,7 @@
             @include margin-bottom(30);
         }
     }
-}
-
+} 
 .stream__content {
     @include flexbox(); 
     @media #{$media-ipadSmall} {   
@@ -466,14 +469,18 @@
         li {
             width: $viewportSize;
             color: $white;
-            @include font-size(14);
+            @include font-size(16);
             @extend .font-regular; 
             text-align: left;
+
+            @media #{$media-ipadPortrait} {   
+                @include font-size(14); 
+            }
 
             a { 
                 display: block;
                 @include padding(15); 
-                background: lighten($blue,8%) none repeat scroll 0 0;
+                background: lighten($blue,1%) none repeat scroll 0 0;
                 border: 0;
                 border-radius: 0; 
                 position: relative;
@@ -500,8 +507,9 @@
                        border-width: 10px 0 10px 10px;
                        border-color: transparent transparent transparent #f58700;
                        position: absolute;
-                       bottom: 13px;
-                       right: -10px; 
+                       top: 50%;
+                       right: -10px;
+                       @include transform(translate(0%, -50%));
 
                        @media #{$media-ipadSmall} {   
                            display: none;

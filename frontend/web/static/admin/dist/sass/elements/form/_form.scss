@@ -23,6 +23,8 @@ label {
     }
 }
 .form-group {
+    position: relative;
+    
     .form-control {
         + .help-block {
             margin-bottom: 0px !important;
@@ -38,6 +40,16 @@ label {
     .upload-info {
         font-size: 12px;
         color: $grey2;
+    }
+    .refresh-captcha {
+        position: absolute;
+        right: 0;
+        top: 40px;
+        background: none repeat scroll 0 0;
+        border: none;
+        outline: none;
+        color: $blue;
+        cursor: pointer; 
     }
 }
 .custom-upload {

@@ -51,7 +51,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <a class="sub-tabs--links" id="sub13" href="javascript:;">Important Dates</a>
                                         <a class="sub-tabs--links" id="sub14" href="javascript:;">Fee Details</a> 
                                         <a class="sub-tabs--links" id="sub15" href="javascript:;">Document Required</a> 
-<!--                                        <a class="sub-tabs--links" id="sub16" href="javascript:;">Document Required</a> -->
+                                        <a class="sub-tabs--links" id="sub16" href="javascript:;">Transfer of Credit (TOC)</a>
                                         <a class="sub-tabs--links" id="sub17" href="javascript:;">Other Details</a> 
                                     </li>
                                 </ul>
@@ -59,20 +59,12 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     <?php if (Yii::$app->student->isGuest): ?>
                                         <div class="sub-content--area first" id ="sub11C">
                                             <h4 class="text-center">You are registering for Stream 1 (Block-1)</h4>
-                                            <h4>Procedure For Filling Online Application Form</h4>
-                                            <ul class="listview__numerical">
-                                                <li>
-                                                    <div class="count">1</div>
-                                                    <div class="content">Visit the portal sdmis.nios.ac.in</div>
-                                                </li>
-                                                <li>
-                                                    <div class="count">2</div>
-                                                    <div class="content">Click on the "Register" button</div>
-                                                </li> 
-                                            </ul>
-                                            <div class="is__button--left"> 
-                                                <a href="http://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/stream-1/block-1-nios-admission.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
-                                            </div> 
+                                            <div class="stream__data">
+                                                <p>After reading the instructions click on the "Register" button in the Stream 1 block 1 section. This will display some other important instructions and a declaration. Read the instructions/declaration and then click on Proceed. The learner can click on Cancel button if he/she does not want to continue the process.</p>
+                                                <div class="is__button--left"> 
+                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-1/block-1-nios-admission.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
+                                                </div>
+                                            </div>
                                             <?php $form = ActiveForm::begin(['id' => 'SelectStreamForm']); ?>
                                             <input hidden="true" name="stream"  value="1" type="text" />
                                             <input hidden="true" name="block" value="<?= \common\models\Block::getActiveBlock(1); ?>" type="text" />
@@ -84,7 +76,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <div class="stream__data"> 
                                             <h4>Eligibility Criteria</h4> 
                                             <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
                                                             <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st July 2018 (born on or before 31.07.2004)</td> 
@@ -102,7 +94,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                 </table>
                                             </div>
                                             <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
                                                             <td><strong>Sr. Secondary</strong>: The minimum age to take admission in the Senior Secondary Course is 15 years. As on 31st July, 2018 (born on or before 31.07.2003)</td> 
@@ -118,7 +110,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     <div class="sub-content--area" id ="sub13C">
                                         <div class="stream__data"> 
                                             <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
                                                             <td><strong>Date of Examination</strong> in which the students can appear first time - April/May, 2019</td> 
@@ -128,28 +120,52 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             </div>
                                             <h4>Date of admission block - I</h4>
                                             <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
-                                                            <td>16th mar - 3rd aug 2018</td> 
-                                                            <td>without late fee</td> 
-                                                            <td></td> 
+                                                            <td><strong>Block for Online Admission</strong></td> 
+                                                            <td><strong>Dates of Online Admission Stream-1</strong></td> 
+                                                            <td><strong>Fee</strong></td> 
+                                                            <td><strong>Examination in which the students can appear first time </strong></td> 
                                                         </tr> 
                                                         <tr>
-                                                            <td>1st aug - 15th aug 2018</td> 
-                                                            <td>with late fee of rs 200</td> 
-                                                            <td>Block - I : 16.03.2018 to 15.09.2018</td> 
+                                                            <td rowspan="4">Block-1</td> 
+                                                            <td>16th March - 31 July 2018</td> 
+                                                            <td>Normal Fee</td> 
+                                                            <td rowspan="4">April/May, 2019</td> 
+                                                        </tr>
+                                                        <tr> 
+                                                            <td>1 August - 15th August 2018</td> 
+                                                            <td>with late fee of Rs. 200/-</td>  
+                                                        </tr>
+                                                        <tr> 
+                                                            <td>16th August to 31st August</td> 
+                                                            <td>with late fee of Rs. 400/-</td>  
+                                                        </tr>
+                                                        <tr> 
+                                                            <td>1st Sept. to 15th Sept</td> 
+                                                            <td>with late fee of Rs. 700/-</td>  
                                                         </tr>
                                                         <tr>
-                                                            <td>16 aug - 31st aug</td> 
-                                                            <td>with late fee of rs 400</td> 
-                                                            <td>Secondary: 14 yrs as on 31st july 2018 (born on or before 31.07.2004)</td> 
+                                                            <td rowspan="4">Block-II</td> 
+                                                            <td>16th Sept. to 31st January</td> 
+                                                            <td>Normal Fee</td> 
+                                                            <td rowspan="4">April/May, 2019</td> 
                                                         </tr>
-                                                        <tr>
-                                                            <td>1st sep - 15th sep 2018</td> 
-                                                            <td>with late fee of rs 700</td> 
-                                                            <td>Sr. Secondary: 15 yrs. As on 31st july, 2018 (born on or before 31.07.2004)</td> 
+                                                        <tr> 
+                                                            <td>1st January to 15th February</td> 
+                                                            <td>with late fee of Rs. 200/-</td>  
                                                         </tr>
+                                                        <tr> 
+                                                            <td>16th February to 28th February</td> 
+                                                            <td>with late fee of Rs. 400/-</td>  
+                                                        </tr>
+                                                        <tr> 
+                                                            <td>1st March. to 15th March</td> 
+                                                            <td>with late fee of Rs. 700/-</td>  
+                                                        </tr>
+                                                         
+                                                         
                                                     </tbody>
                                                 </table>
                                             </div>  
@@ -159,7 +175,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <div class="stream__data">
                                             <h4>Fee Structure for Online Admission of Stream-1</h4> 
                                             <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
                                                             <td><strong>Course</strong></td> 
@@ -208,7 +224,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             <h4>Fees for On-line Admission</h4>
                                             <h5>There will be two options for the payment of fee</h5>
                                             <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
                                                             <td><strong>(A)</strong> The fee can be deposited On-line through Credit Card /Debit Card/Net Banking.</td> 
@@ -221,7 +237,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             </div>
                                             <h4>Note:</h4>
                                             <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
                                                             <td> In  addition  to  above  Fee,  <strong>Rs.  50/-  (Rs.  Fifty  Only)</strong>  will  be  added  as  cost  of  online Application Form for all <strong>Streams (Stream 1, 2, 3 and 4).</strong></td> 
@@ -229,46 +245,102 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                     </tbody>
                                                 </table>
                                             </div>
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>NOTE: Kindly note that the fee payment is to be made online only. No Bank Draft/Demand Draft/Cash/Cheque or any other mode of fee payment is acceptable. All CSC and NIOS AIs (Study Centres) are authorized for facilitating the learners to take admission online. There are no other Agencies/Cybercafe/any other institutions recognized by NIOS for doing Online Ad- mission.</strong></td> 
+                                                        </tr>  
+                                                    </tbody>
+                                                </table>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id ="sub15C">
                                         <div class="stream__data">
-                                            <h4>Supporting Documents required from the Exempted Categories</h4>
+                                            <h4>Supporting Documents required</h4>
+                                            <p>The learner has to be ready with the Scanned copy/soft copy (jpg, jpeg files) of the given below documents which will be required to be uploaded while registering for the Admission to Secondary and Senior Secondary courses</p>
                                             <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
-                                                            <td><strong>Category</strong></td> 
-                                                            <td><strong>Supporting Documents required</strong></td> 
+                                                            <td>Recent Passport size color Photograph</td> 
                                                         </tr> 
                                                         <tr>
-                                                            <td>(i) SC/ST learners</td> 
-                                                            <td>Copy  of  certificate  issued  by  the  Deputy  Commissioner, or Magistrate or Commissioner SC/ST duly attested by a Gazetted Officer.</td> 
-                                                        </tr> 
+                                                            <td>Signature (preferably in Black Ink)</td> 
+                                                        </tr>
                                                         <tr>
-                                                            <td>(ii) Ex-servicemen</td> 
-                                                            <td>A certificate from the Employer in original or duly attested by a Gazetted  Officer.</td> 
-                                                        </tr> 
+                                                            <td>Valid identity proof (like Aadhaar Card or Passport or Ration card or etc.)</td> 
+                                                        </tr>
                                                         <tr>
-                                                            <td>(iii) Persons with Disabilities (PWD)</td> 
-                                                            <td>A certificate in original from a Govt. Hospital, and not from a private nursing home,  clearly indicating nature and extent of disability.</td> 
-                                                        </tr> 
+                                                            <td>Valid proof of Date of Birth (like Aadhaar Card with date of birth printed on it in the dd/mm/yyyy format, Birth Certificate etc.)</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>A valid proof of Residence (like Aadhaar Card with complete address printed on it, valid Passport etc.).</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Address proof i.e. Aadhaar Card/Water Bill/Electricity Bill/Voter ID/Ration Card/Indian</td> 
+                                                        </tr>
                                                     </tbody>
                                                 </table>
+                                            </div>
+                                            <p>Passport/Statement of Operational Bank Account/Appointment Letter from the Employer on Printed Letter Head, if living in rented accommodation - copy of any proof of permanent address along with present Rented Agreement</p>
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>Class 8th marksheet (in case of secondary course) or class 10th marksheet (in case of senior secondary course)</td> 
+                                                        </tr> 
+                                                        <tr>
+                                                            <td>Social category/Caste certificate (in case the learner belongs to SC/ST/OBC social category).o Ex-serviceman certificate (in case he/she is an Ex-serviceman)</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Disability certificate (in case he/she is having any kind of disability)</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Fail Mark sheet of previous Board, failing which Transfer of Credit (TOC) marks will not be</td> 
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <p>updated in NIOS result. If TOC Board marked with (*Other) is selected then the Result should be available on the Concerned Board Website or Learner has to submit result verification letter from Concerned Board as per NIOS norms</p>
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>After reading the instructions click on the "Register" button in the Stream 1 block 1 section. This will display some other important instructions and a declaration. Read the instructions/declaration and then click on Proceed. The learner can click on Cancel button if he/she does not want to continue the process.</td> 
+                                                        </tr>  
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>NOTE: The learner is not required to send/submit the hard copy of the form and the documents but it is mandatory to upload the required documents online. If required by NIOS management or if any other discrepancy is found in the submitted online application form/documents, the learner shall be required to submit the printed application form along with the documents and photograph. This requirement will be communicated to him/her through email and SMS.</strong></td> 
+                                                        </tr>  
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id ="sub16C">
+                                        <div class="stream__data">
+                                            <h4>Transfer of Credit (TOC)</h4>
+                                            <p>Ex-Secondary/Senior Secondary learners of the following Boards of School Education who have passed in at least one subject, but have not qualified in the course, may seek admission in the respective course at NIOS and avail facility of TOC.</p>
+                                            <p>A learner should seek Transfer of Credits (TOC) at the time of admission in the subjects which are included in NIOS scheme of studies.</p>
+                                            <div class="is__button--left">
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/toc/toc.pdf" target="_blank" class="button orange"><span>Click here for see</span> Transfer of Credit (TOC)</a>
                                             </div> 
                                         </div>
                                     </div>
-<!--                                    <div class="sub-content--area" id ="sub16C">
-                                        <div class="stream__data">
-                                            <h4>Important Section</h4>
-                                            <div class="is__button--left">
-                                                <a href="http://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/stream-1/block-1_Important_Instructions.pdf" target="_blank" class="button blue">Important Insturctions</a>
-                                                <a href="http://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/stream-1/block-1-nios-admission.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
-                                            </div> 
-                                        </div>
-                                    </div>-->
                                     <div class="sub-content--area" id ="sub17C">
                                         <div class="stream__data">
+                                            <h4>Dual Enrolment and Part Admission</h4>
+                                            <p>Under this provision, if in case a learner is studying in a regular school, or has already passed Secondary/ Senior Secondary examination or any other higher course from any recognised Board/University, he/she may opt for upto four subjects of his/her choice, to update knowledge and educational qualifications. However, on passing, only the Marksheet will be issued and no other Certificate will be issued. The entry requirement for dual enrolment and part admission will be as per NIOS admission rules (Table-3 Entry Requirements).</p>
+                                            <div class="is__button--left">
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/subjects-available/subjects-available.pdf" target="_blank" class="button orange">Click here to see all Subjects Available</a> 
+                                            </div> 
                                             <h4>Instructions for online Admission to Secondary and Sr. Secondary courses in NIOS for the year 2018-19</h4>
                                             <ul class="listview__numerical">
                                                 <li>
@@ -285,7 +357,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                 </li> 
                                             </ul>
                                             <div class="is__button--left">
-                                                <a href="http://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/stream-1/block-1_Important_Instructions.pdf" target="_blank" class="button blue">Click here to see all Important Insturctions</a> 
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-1/block-1_Important_Instructions.pdf" target="_blank" class="button blue">Click here to see all Important Insturctions</a> 
                                             </div> 
                                         </div>
                                     </div>
@@ -305,37 +377,22 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <a class="sub-tabs--links <?= !Yii::$app->student->isGuest ? 'selected' : '' ?>" id="sub22" href="javascript:;">Eligibility Criteria</a>
 <!--                                        <a class="sub-tabs--links" id="sub23" href="javascript:;">Important Dates</a>-->
                                         <a class="sub-tabs--links" id="sub24" href="javascript:;">Fee Details</a> 
-<!--                                        <a class="sub-tabs--links" id="sub25" href="javascript:;">Document Required</a> -->
+                                        <a class="sub-tabs--links" id="sub25" href="javascript:;">Document Required</a>
                                         <a class="sub-tabs--links" id="sub26" href="javascript:;">Results</a> 
-<!--                                        <a class="sub-tabs--links" id="sub27" href="javascript:;">Other Details</a> -->
+                                        <a class="sub-tabs--links" id="sub27" href="javascript:;">Transfer of Credit (TOC)</a>
                                     </li>
                                 </ul>
                                 <div class="sub-content">
                                     <?php if(Yii::$app->student->isGuest): ?>
                                     <div class="sub-content--area first" id ="sub21C">
                                         <h4 class="text-center">You are registering for On Demand</h4>
-                                        <p>Registration Process for On-Demand Examination</p>
-                                            <ul class="listview__numerical">
-                                                <li>
-                                                    <div class="count">1</div>
-                                                    <div class="content">Registration trhough OTP on mobile and email</div>
-                                                </li>
-                                                <li>
-                                                    <div class="count">2</div>
-                                                    <div class="content">Fill the basic details and upload relevant documents</div>
-                                                </li>
-                                                <li>
-                                                    <div class="count">3</div>
-                                                    <div class="content">Select subjects studied/appeared in the board exam</div>
-                                                </li> 
-                                                <li>
-                                                    <div class="count">4</div>
-                                                    <div class="content">Select/Add subjects in which you want to appear in the Exam</div>
-                                                </li> 
-                                            </ul>
-                                            <div class="is__button--left"> 
-                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/on-demand/ProcessFlow_On-Demand_2018.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
-                                            </div>
+                                        <div class="stream__data">
+                                                <h4>On-line Admission for learners who want to appear under the On Demand Examination System (ODES) of NIOS for Secondary level (Stream-3):</h4>
+                                                <p>stream for On-line admission is open throughout the year for those learners who have already passed the Secondary Examination from the recognised Board and wish to take part admission in one subject or up to 4 subjects for updating their qualification, or learners who had appeared but could not clear, or who were eligible but could not appear in the Public Examination of the Secondary level from any recognised Board and want to appear through On Demand Examination System of NIOS for the Secondary level only and entry requirement of age, address proof as per table 3. The learners may upload the failed marksheet/Admit Card (Hall Ticket) alongwith relevant/supporting document and photograph on appropriate space available in the Online Admission Form for confirmation of the admission. The learners who had applied for Transfer of Credit (TOC) have to send original failed marksheet mentioning the Reference Number on the back of Mark Sheet to Online Cell, NIOS, Room No. 408, A-24-25, Institutional Area, Sector-62, NOIDA-201309, Uttar Pradesh. The Subjects available for appearing through ODES at Secondary level are Hindi (201), English (202), Sanskrit (209), Mathematics (211), Science & Technology (212), Social Science (213), Economics (214), Business Studies (215), Home Science (216), Psychology (222), Indian Culture & Heritage (223), Painting (225) and Data Entry Operations (229).</p>
+                                                <div class="is__button--left"> 
+                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/on-demand/ProcessFlow_On-Demand_2018.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
+                                                </div>
+                                            </div> 
                                         <?php $form = ActiveForm::begin([ 'id' => 'ondemand' ]); ?>
                                             <input hidden="true" name="stream"  value="3" type="text" />
                                             <input hidden="true" name="block" value="1" type="text" />
@@ -345,9 +402,37 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     <?php endif; ?>
                                     <div class="sub-content--area <?= !Yii::$app->student->isGuest ? 'first' : '' ?>" id ="sub22C">
                                         <div class="stream__data"> 
-                                            <h4>Instructions for learners wanting to appear in October- November, 2018 Examinations</h4> 
-                                            <p>Eligibility: On-line admission is open for all those learners who had appeared in the Public Examination of Secondary/Senior Secondary Levels from any recognized Examination Board but could not clear or who were eligible but could not appear in the Public Examination of Secondary/Senior Secondary Levels from any recognized Examination Board. </p>
-
+                                            <h4>Eligibility Criteria</h4> 
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st July 2018 (born on or before 31.07.2004)</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>A learner who has passed class VIII and has valid proof of attaining 14 years of age can apply for registration to the Secondary Course.</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>A learner giving a self-certificate "I have studied enough to be able to pursue secondary course" is also eligible for admission to the Secondary Course.</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>A learner who had studied at the secondary level can also seek admission in NIOS either to complete his course or to improve his performance.</td> 
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>Sr. Secondary</strong>: The minimum age to take admission in the Senior Secondary Course is 15 years. As on 31st July, 2018 (born on or before 31.07.2003)</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>In order to take admission in the Senior Secondary course, the learner must have passed the Secondary course from a recognised Board.</td> 
+                                                        </tr> 
+                                                    </tbody>
+                                                </table>
+                                            </div>   
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id ="sub23C">
@@ -358,7 +443,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     <div class="sub-content--area" id ="sub24C">
                                         <div class="stream__data">
                                             <h4>Fee Structure for Online Admission  (Streams-2, 3 and 4)</h4>                                              <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
                                                             <td><strong>S.No.</strong></td> 
@@ -399,7 +484,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             <h4>Fees for On-line Admission</h4>
                                             <h5>There will be two options for the payment of fee</h5>
                                              <div class="data--table">
-                                                 <table class="table table-bordered"> 
+                                                 <table class="table table-bordered table-responsive"> 
                                                      <tbody>
                                                          <tr>
                                                              <td><strong>(A)</strong> The fee can be deposited On-line through Credit Card /Debit Card/Net Banking.</td> 
@@ -412,7 +497,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                              </div>
                                              <h4>Note:</h4>
                                              <div class="data--table">
-                                                 <table class="table table-bordered"> 
+                                                 <table class="table table-bordered table-responsive"> 
                                                      <tbody>
                                                          <tr>
                                                              <td> In  addition  to  above  Fee,  <strong>Rs.  50/-  (Rs.  Fifty  Only)</strong>  will  be  added  as  cost  of  online Application Form for all <strong>Streams (Stream 1, 2, 3 and 4).</strong></td> 
@@ -420,12 +505,93 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                      </tbody>
                                                  </table>
                                              </div>
+                                             
+                                             <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>A learner registering under Stream-2, Stream-3, Stream-4 and desires to take different subjects or additional subject from parent boards, will have to pay Rs. 600/- per subject in addition to Admission/Registration Fee, Exam. Fee and TOC fee.</strong></td> 
+                                                        </tr>  
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                             <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>NOTE: Kindly note that the fee payment is to be made online only. No Bank Draft/Demand Draft/Cash/Cheque or any other mode of fee payment is acceptable. All CSC and NIOS AIs (Study Centres) are authorized for facilitating the learners to take admission online. There are no other Agencies/Cybercafe/any other institutions recognized by NIOS for doing Online Ad- mission.</strong></td> 
+                                                        </tr>  
+                                                    </tbody>
+                                                </table>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id ="sub25C">
                                         <div class="stream__data">
-                                            <h4>Coming Soon</h4>                                              
-                                              
+                                            <h4>Supporting Documents required</h4>
+                                            <p>The learner has to be ready with the Scanned copy/soft copy (jpg, jpeg files) of the given below documents which will be required to be uploaded while registering for the Admission to Secondary and Senior Secondary courses</p>
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>Recent Passport size color Photograph</td> 
+                                                        </tr> 
+                                                        <tr>
+                                                            <td>Signature (preferably in Black Ink)</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Valid identity proof (like Aadhaar Card or Passport or Ration card or etc.)</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Valid proof of Date of Birth (like Aadhaar Card with date of birth printed on it in the dd/mm/yyyy format, Birth Certificate etc.)</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>A valid proof of Residence (like Aadhaar Card with complete address printed on it, valid Passport etc.).</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Address proof i.e. Aadhaar Card/Water Bill/Electricity Bill/Voter ID/Ration Card/Indian</td> 
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <p>Passport/Statement of Operational Bank Account/Appointment Letter from the Employer on Printed Letter Head, if living in rented accommodation - copy of any proof of permanent address along with present Rented Agreement</p>
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>Class 8th marksheet (in case of secondary course) or class 10th marksheet (in case of senior secondary course)</td> 
+                                                        </tr> 
+                                                        <tr>
+                                                            <td>Social category/Caste certificate (in case the learner belongs to SC/ST/OBC social category).o Ex-serviceman certificate (in case he/she is an Ex-serviceman)</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Disability certificate (in case he/she is having any kind of disability)</td> 
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Fail Mark sheet of previous Board, failing which Transfer of Credit (TOC) marks will not be</td> 
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <p>updated in NIOS result. If TOC Board marked with (*Other) is selected then the Result should be available on the Concerned Board Website or Learner has to submit result verification letter from Concerned Board as per NIOS norms</p>
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>After reading the instructions click on the "Register" button in the Stream 1 block 1 section. This will display some other important instructions and a declaration. Read the instructions/declaration and then click on Proceed. The learner can click on Cancel button if he/she does not want to continue the process.</td> 
+                                                        </tr>  
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>NOTE: The learner is not required to send/submit the hard copy of the form and the documents but it is mandatory to upload the required documents online. If required by NIOS management or if any other discrepancy is found in the submitted online application form/documents, the learner shall be required to submit the printed application form along with the documents and photograph. This requirement will be communicated to him/her through email and SMS.</strong></td> 
+                                                        </tr>  
+                                                    </tbody>
+                                                </table>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id ="sub26C">
@@ -438,7 +604,12 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     </div>
                                     <div class="sub-content--area" id ="sub27C">
                                         <div class="stream__data">
-                                            <h4>Coming Soon</h4>     
+                                            <h4>Transfer of Credit (TOC)</h4>
+                                            <p>Ex-Secondary/Senior Secondary learners of the following Boards of School Education who have passed in at least one subject, but have not qualified in the course, may seek admission in the respective course at NIOS and avail facility of TOC.</p>
+                                            <p>A learner should seek Transfer of Credits (TOC) at the time of admission in the subjects which are included in NIOS scheme of studies.</p>
+                                            <div class="is__button--left">
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/toc/toc.pdf" target="_blank" class="button orange"><span>Click here for see</span> Transfer of Credit (TOC)</a>
+                                            </div> 
                                         </div>
                                     </div>
                                 </div> 
@@ -466,7 +637,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             <div class="stream__data">
                                                 <h4>Online Admission Procedure for NEPIA</h4>
                                                 <div class="data--table">
-                                                    <table class="table table-bordered"> 
+                                                    <table class="table table-bordered table-responsive"> 
                                                         <tbody>
                                                             <tr> 
                                                                 <td>At NEPIA Centre through online process on the portal sdmis.nios.ac.in</td> 
@@ -505,7 +676,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             <h4>Coordination and Contact Point</h4>
                                             <div class="fees__wrapper__block"> 
                                                 <div class="table-responsive">
-                                                    <table class="table table--customize table-bordered">
+                                                    <table class="table table--customize table-bordered table-responsive">
                                                         <thead>
                                                             <tr>
                                                                 <th>S. No.</th>
@@ -563,7 +734,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <div class="stream__data">  
                                             <h4>Documents required to be uploaded for online Admission</h4>
                                             <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr> 
                                                             <td>Recent colored passport size Photograph of the Army personal seeking admission in NIOS under NEPIA</td> 
@@ -585,13 +756,22 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                 </table> 
                                             </div>
                                             <h4>For any query/clarification Please feel free to write to skp@nios.ac.in or sap@nios.ac.in</h4>
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>NOTE: The learner is not required to send/submit the hard copy of the form and the documents but it is mandatory to upload the required documents online. If required by NIOS management or if any other discrepancy is found in the submitted online application form/documents, the learner shall be required to submit the printed application form along with the documents and photograph. This requirement will be communicated to him/her through email and SMS.</strong></td> 
+                                                        </tr>  
+                                                    </tbody>
+                                                </table>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id ="sub35C">
                                         <div class="stream__data"> 
                                             <h4>Functions of NEPIA Study Centres:</h4>
                                             <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr> 
                                                             <td>NEPIA Centre will be notified as Study Centre of NIOS </td> 
@@ -639,7 +819,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     <div class="sub-content--area first" id="sub41C"> 
                                         <h4>Related Links</h4> 
                                         <div class="otherlinks__wrapper">
-                                            <a href="/registration/locate-study-center">Locate<span>(Study centre)</span></a>
+                                            <a href="/registration/locate-study-center" target="_blank">Locate<span>(Study centre)</span></a>
                                             <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus.pdf" target="_blank">Academic Course Prospectus 2018-19</a>
                                             <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/grouping-of-subject-at-sr-sec-level.pdf" target="_blank">Grouping of Subject at Sr. Sec. level</a>
                                             <a href="/home/fees" target="_blank">Fees at a Glance</a> 
@@ -670,7 +850,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <div class="stream__data"> 
                                             <h4>Frequently Asked Questions (FAQs)</h4> 
                                             <div class="data--table">
-                                                <table class="table table-bordered"> 
+                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
                                                             <td><strong>What is the procedure for taking admission in NIOS?</strong><br>NIOS has introduced 100% On-line admission at the Secondary and the Senior Secondary level in order to facilitate learners to register.<br>Under this scheme, the learner have three options:<br>(i) &nbsp;&nbsp;&nbsp;He/She can register on-line directly by visiting the website of NIOS i.e., www.nios.ac.in<br>(ii) &nbsp;&nbsp;&nbsp;He/She may visit his/her nearest AI (Study Centre)/Facilitation Centre and take help for on-line registration.<br>(iii) &nbsp;&nbsp;&nbsp;He/She may visit the concerned Regional Centre of NIOS and take help for on line registration.<br>(iv) &nbsp;&nbsp;&nbsp;He/She can use the services of the Common Services Centres of the Govt. of India for Online registration throughout the
