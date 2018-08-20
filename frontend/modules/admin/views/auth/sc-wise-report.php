@@ -32,9 +32,104 @@ $rcList = \common\models\Regional::getRegionalCenterDropdown();
         <meta name="msapplication-TileImage" content="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/ms-icon-144x144.png">
         <meta name="theme-color" content="#ffffff">
         <!-- Bootstrap CSS -->
-        <link rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/report/dist/css/bootstrap.min.css" />
-        <link rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/report/dist/css/default.css" />
+        <?php if (isset(\Yii::$app->params['applicationEnv']) && \Yii::$app->params['applicationEnv'] === 'PROD'): ?>
+            <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/deploy/app.min.css?rel=<?= Yii::$app->params['cacheBustingTimestamp']?>" />
+        <?php endif; ?>
         
+        <style type="text/css">
+            body {
+                background: #eeeeee none repeat scroll 0 0;
+                font-family: 'NunitoSemiBold', Arial, sans-serif;
+                font-size: 14px;
+            }
+            .header {
+                background: #ffffff none repeat scroll 0 0;
+                border-bottom: 2px solid rgba(0,0,0,0.15);
+                padding: 15px;
+                text-align: center;
+            }
+            .header .logo {
+                max-width: 320px;
+            }
+            .body-content__wrapper {
+                background: #fff none repeat scroll 0 0;
+                -webkit-box-shadow: 0px 0px 47px -8px rgba(0,0,0,0.4);
+                -moz-box-shadow: 0px 0px 47px -8px rgba(0,0,0,0.4);
+                -ms-box-shadow: 0px 0px 47px -8px rgba(0,0,0,0.4);
+                box-shadow: 0px 0px 47px -8px rgba(0,0,0,0.4);
+                -webkit-border-radius: 6px;
+                -moz-border-radius: 6px;
+                -ms-border-radius: 6px;
+                border-radius: 6px;
+                margin: 2.5rem 0;
+                padding: 2.25rem
+            }
+            .body-content__wrapper .main-title{
+                color: #023e86;
+                font-size: 22px;
+                line-height: 2.1rem;
+            }
+            .body-content__wrapper .table-customized {
+                border: 1px solid #dee2e6;
+            }
+            .body-content__wrapper .table-customized th {
+                background: #f7f7f7 none repeat scroll 0 0;
+                font-family: 'NunitoExtraBold', Arial, sans-serif;
+            }
+            .body-content__wrapper .table-customized .total-highlight {
+                background: #f4e6d8 none repeat scroll 0 0;
+                font-family: 'NunitoExtraBold', Arial, sans-serif;
+            }
+            .body-content__wrapper .filters ul {
+                list-style: none;
+                padding: 0px;
+                display: -webkit-box;
+                display: -moz-box;
+                display: -ms-flexbox;
+                display: -webkit-flex;
+                display: flex;
+                margin: 0 -10px;
+            }
+
+            .body-content__wrapper .filters ul li {
+                flex: 1 0 auto;
+                margin: 0 10px;
+            }
+            .body-content__wrapper .filters ul li .form-group .form-control:focus {
+                box-shadow: none;
+            }
+            .body-content__wrapper .filters ul li.action-btn {
+                max-width: 150px;
+            }
+            .body-content__wrapper .filters ul li.action-btn .button {
+                background: #023e86 none repeat scroll 0 0;
+                width: 100%;
+                border: none;
+                color: #ffffff;
+                -webkit-border-radius: 4px;
+                -moz-border-radius: 4px;
+                -ms-border-radius: 4px;
+                border-radius: 4px;
+                height: 38px;
+                cursor: pointer;
+            }
+            @media screen and (max-width: 567px) {
+                .body-content__wrapper .filters ul {
+                    -webkit-flex-direction: column;
+                    -moz-flex-direction: column;
+                    -ms-flex-direction: column;
+                    flex-direction: column;
+                    -webkit-box-orient: vertical;
+                    -moz-box-orient: vertical;
+                    -ms-box-orient: vertical;
+                    box-orient: vertical;
+                }
+                .body-content__wrapper .filters ul li.action-btn {
+                    max-width: 100%;
+                    margin-bottom: 20px; 
+                }
+            }
+        </style>
         <?php $this->head() ?>
     </head>
     <body>
@@ -43,7 +138,7 @@ $rcList = \common\models\Regional::getRegionalCenterDropdown();
             <div class="row">
                 <div class="col-12 p-0">
                     <div class="header">
-                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/report/dist/images/nios-logo-main.png" alt="NIOS-logo" class="img-fluid logo" />
+                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main.png" alt="NIOS-logo" class="img-fluid logo" />
                     </div>
                 </div>
             </div>
@@ -169,9 +264,13 @@ $rcList = \common\models\Regional::getRegionalCenterDropdown();
         </div>
         <!-- Optional JavaScript -->
         <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-        <script src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/report/dist/js/jquery-3.3.1.slim.min.js"></script>
-        <script src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/report/dist/js/popper.min.js"></script>
-        <script src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/report/dist/js/bootstrap.min.js"></script>
+        <?php if (isset(\Yii::$app->params['applicationEnv']) && \Yii::$app->params['applicationEnv'] === 'PROD'): ?>
+            <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/deploy/app.min.js?rel=<?= Yii::$app->params['cacheBustingTimestamp']?>"></script>
+        <?php endif; ?>
+        <script type="text/javascript">
+            var baseHttpPath = '<?= \yii\helpers\Url::base(TRUE) ?>/admin';
+            var staticPath = '<?= \Yii::$app->params['staticHttpPath'] ?>';
+        </script>
         
         <script>
             $(document).ready(function(){
