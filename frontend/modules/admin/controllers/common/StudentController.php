@@ -373,12 +373,9 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         $roleId = Yii::$app->user->identity->role_id;
         $model = $this->findByModel($postParams['studentGuid']);
 
-        // all document is pending then directly approve admission
-        if (!\common\models\StudentDocument::isAllDocumentPending($model->id)) {
-            //check student all document is approved or not
-            if (\common\models\StudentDocument::isRejectedDocument($model->id)) {
-                throw new \components\exceptions\AppException('Oops! Please approve student documents before verify admission.');
-            }
+        //check student all document is approved or not
+        if (\common\models\StudentDocument::isRejectedDocument($model->id)) {
+            throw new \components\exceptions\AppException('Oops! Please approve student documents before verify admission.');
         }
 
         if ($roleId === \common\models\Role::ROLE_VERIFIER) {
@@ -476,7 +473,9 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                     $responseArr['studyCenter'] = $studyCenter['name']." (".$studyCenter['code'].")";
                 }
             }
-            $responseArr['enrollment'] = $responseData['enrollment'];
+            if(!empty($responseData['enrollment'])) {
+              $responseArr['enrollment'] = $responseData['enrollment'];  
+            } 
         }
 
         return \components\Helper::outputJsonResponse($responseArr);

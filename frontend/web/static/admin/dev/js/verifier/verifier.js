@@ -80,7 +80,11 @@ var VerifierController = (function ($) {
                             if(typeof data.studyCenter !== "undefined" && data.studyCenter !== "") {
                                message += "<br/><strong>Study Center : </strong>"+data.studyCenter; 
                             }
-                            message += "<br/><strong>Enrollment : </strong>"+data.enrollment; 
+                            
+                            if(typeof data.studyCenter !== "undefined" && data.studyCenter !== "") {
+                               message += "<br/><strong>Enrollment : </strong>"+data.enrollment;   
+                            }
+                            
                             bootbox.confirm({
                                 title: "Confirm",
                                 message: message,
@@ -96,7 +100,7 @@ var VerifierController = (function ($) {
                                     }
                                 },
                                 callback: function (result) {
-                                    if (result == true) {
+                                    if (result == '1') {
                                         $.ajax({
                                             type: 'POST',
                                             url: baseHttpPath + '/' + url + '/verify-admission',
@@ -120,6 +124,9 @@ var VerifierController = (function ($) {
                                     }
                                 }
                             });
+                        }
+                        else {
+                           $().General_ShowErrorMessage({message: 'Oops! Student Regional Center or Course or Stream data missing.'}); 
                         }
                     },
                     error: function (jqXHR, textStatus, errorThrown) {
