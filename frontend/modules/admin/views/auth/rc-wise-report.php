@@ -3,6 +3,10 @@
 /* @var $content string */
 
 use yii\helpers\Html;
+use common\models\Stream;
+use common\models\Course;
+
+$queryParam = Yii::$app->request->queryParams;
 ?>
 <?php $this->beginPage() ?>
 <!doctype html>
@@ -153,9 +157,9 @@ use yii\helpers\Html;
                                     <div class="form-group">
                                         <select name="stream" class="form-control">
                                             <option value="">All Stream</option>
-                                            <option value="<?= \common\models\Stream::STREAM_1CODE ?>">Stream 1</option>
-                                            <option value="<?= \common\models\Stream::STREAM_2CODE ?>">Stream 2</option>
-                                            <option value="<?= \common\models\Stream::STREAM_3CODE ?>">On-Demand</option>
+                                            <option value="<?= Stream::STREAM_1CODE ?>" <?= (isset($queryParam['stream']) && $queryParam['stream'] == Stream::STREAM_1CODE) ? 'selected' : '' ?>>Stream 1</option>
+                                            <option value="<?= Stream::STREAM_2CODE ?>" <?= (isset($queryParam['stream']) && $queryParam['stream'] == Stream::STREAM_2CODE) ? 'selected' : '' ?>>Stream 2</option>
+                                            <option value="<?= Stream::STREAM_3CODE ?>" <?= (isset($queryParam['stream']) && $queryParam['stream'] == Stream::STREAM_3CODE) ? 'selected' : '' ?>>On-Demand</option>
                                         </select>                
                                     </div>
                                 </li>
@@ -163,12 +167,13 @@ use yii\helpers\Html;
                                     <div class="form-group">
                                         <select name="course" class="form-control">
                                             <option value="">Select Course</option>
-                                            <option value="<?= \common\models\Course::SECONDARY ?>">Secondary</option>
-                                            <option value="<?= \common\models\Course::SENIOR_SECONDARY ?>">Senior Secondary</option>
+                                            <option value="<?= Course::SECONDARY ?>" <?= (isset($queryParam['course']) && $queryParam['course'] == Course::SECONDARY) ? 'selected' : '' ?>>Secondary</option>
+                                            <option value="<?= Course::SENIOR_SECONDARY ?>" <?= (isset($queryParam['course']) && $queryParam['course'] == Course::SENIOR_SECONDARY) ? 'selected' : '' ?>>Senior Secondary</option>
                                         </select>                
                                     </div>
                                 </li>
                                 <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute(['auth/rc-wise-report']) ?>" class="btn button blue">Reset</a></li>
+                                <li class="action-btn"><p><?= date('d-M-Y H:i:s') ?></p></li>
                             </ul>
                             </form>
                         </div>
@@ -217,15 +222,23 @@ use yii\helpers\Html;
                                     <?php 
                                         endforeach; 
                                     ?>
-                                    <!--<tr>
-                                        <td>25</td>
-                                        <td>Non-Allocated Region</td>
-                                        <td>11550</td>
+                                    <?php if(isset($nonAllocated['total'])&& !empty($nonAllocated['total'])): ?>
+                                    <tr>
+                                        <td colspan="2" align="center"><strong>Non-Allocated Region</strong></td>
+                                        <td><?= $nonAllocated['total'] ?></td>
                                         <td>0</td>
                                         <td>0</td>
-                                        <td>11550</td>
                                         <td>0</td>
-                                    </tr>-->
+                                        <td>0%</td>
+                                        <td>0%</td>
+                                        <td><?= $nonAllocated['total'] ?></td>
+                                        <td>0</td>
+                                    </tr>
+                                    <?php 
+                                        $grandTotal['total'] =  ($grandTotal['total'] + $nonAllocated['total']);
+                                        $grandTotal['unpaid'] =  ($grandTotal['unpaid'] + $nonAllocated['total']);
+                                        endif; 
+                                    ?>
                                     <tr>
                                         <td colspan="2" align="center" class="total-highlight"><strong>TOTAL</strong></td>
                                         <td class="total-highlight"><?= $grandTotal['total'] ?></td>
@@ -233,7 +246,7 @@ use yii\helpers\Html;
                                         <td class="total-highlight"><?= $grandTotal['verified'] ?></td>
                                         <td class="total-highlight"><?= $grandTotal['paid'] ?></td>
                                         <td class="total-highlight"><?= (!empty($grandTotal['paid'])) ? round(sprintf('%0.2f', (($grandTotal['approved']/$grandTotal['paid'])*100))) . '%' : 0 . '%'; ?></td>
-                                        <td class="total-highlight"><?= (!empty($grandTotal['paid'])) ? round(sprintf('%0.2f', (($grandTotal['approved']/$grandTotal['paid'])*100))) . '%' : 0 . '%'; ?></td>
+                                        <td class="total-highlight"><?= (!empty($grandTotal['paid'])) ? round(sprintf('%0.2f', (($grandTotal['verified']/$grandTotal['paid'])*100))) . '%' : 0 . '%'; ?></td>
                                         <td class="total-highlight"><?= $grandTotal['unpaid'] ?></td>
                                         <td class="total-highlight"><?= $grandTotal['rejected'] ?></td>
                                     </tr>

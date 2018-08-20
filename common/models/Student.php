@@ -254,6 +254,10 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['inStreamCode'])) {
             $modelAQ->andWhere(['IN', $tableName.'.stream_code', $params['inStreamCode']]);
         }
+        
+        if (isset($params['isNullRegional'])) {
+            $modelAQ->andWhere([$tableName.'.regional_code' => null]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

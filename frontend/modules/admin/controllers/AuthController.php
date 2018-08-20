@@ -115,8 +115,13 @@ class AuthController extends AdminController
         }
             
         $records = \common\models\Student::getStudentGroupByRegion($params);
+        
+        $params['isNullRegional'] = TRUE;
+        $nonAllocated = \common\models\Student::getTotalStudents($params);
+        
         return $this->render('rc-wise-report.php', [
-            'records' => $records
+            'records' => $records,
+            'nonAllocated' => $nonAllocated
         ]);
     }
     
