@@ -154,7 +154,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         return $this->render('view_details', [
                     'model' => $model,
                     'type' => $this->type,
-                    'role' => $this->role
+                    'role' => $this->role,
         ]);
     }
     
@@ -295,6 +295,10 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         }
 
         $model = $this->findByModel($postParams['studentGuid']);
+        if ($model->application_status == Student::APPLICATION_STATUS_APPROVED || $model->application_status == Student::APPLICATION_STATUS_REJECTED) {
+            throw new \components\exceptions\AppException('Oops! Your admission has been already approved. so you can not approve/reject this document.');
+        }
+         
         $mediaModel = \common\models\Media::findById($postParams['mediaId']);
         if ($mediaModel === NULL) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -342,6 +346,10 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         $model = $this->findByModel($postParams['studentGuid']);
         if ($model->application_status == $postParams['type']) {
             throw new \components\exceptions\AppException('Oops! This admission has been already rejected.');
+        }
+        
+        if ($model->application_status == Student::APPLICATION_STATUS_APPROVED) {
+            throw new \components\exceptions\AppException('Oops! This admission has been already approved. so you can not reject this admission.');
         }
 
         try {

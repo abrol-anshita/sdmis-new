@@ -10,6 +10,10 @@ CommonStudentController.CreateUpdate = (function ($) {
     var attachEvents = function () {
         AcademicYearController.fromDatePicker();
         AcademicYearController.toDatePicker();
+        
+        $('.reset').on('click', function() {
+             $('.chzn-select').val('').trigger('chosen:updated');
+        });
 
         $(".exam__fromDate").datepicker({
             format: 'dd-mm-yyyy',

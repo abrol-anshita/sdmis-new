@@ -25,9 +25,19 @@ elseif (Yii::$app->user->hasOnDemandMakerRole()) {
 elseif (Yii::$app->user->hasOnDemandCheckerRole()) {
     $url = 'ondemand/verifier';
 }
+
+$allowApproveDocument = TRUE;
+if ($model->application_status == \common\models\Student::APPLICATION_STATUS_APPROVED 
+        || $model->application_status == \common\models\Student::APPLICATION_STATUS_REJECTED
+        || $model->application_status == \common\models\Student::APPLICATION_STATUS_VERIFIED) {
+$allowApproveDocument = FALSE;   
+}
 ?>
 <section class="widget__wrapper">
     <div class="is__review-container">
+        <div class="fullwidth">
+            <a class="button blue pull-right small has-margin-bottom-20" href="<?= \yii\helpers\Url::toRoute([$url]) ?>">Back </a>
+        </div> 
         <div class="is__review-section">
             <div class="is__review-section--title"><span class="text">DOCUMENTS</span></div>
             <?php if (!empty($studentDocuments)): ?>
@@ -45,24 +55,26 @@ elseif (Yii::$app->user->hasOnDemandCheckerRole()) {
                             </figure>
                             <div class="content-section">
                                 <div class="content-section--title"><?= \common\models\StudentDocument::getTypeName($doc['type']) ?></div>
-                                <?php if ($isVerifier || $isMaker): ?>
-                                    <div class="content-section--action action--block" data-url="<?= $url?>" <?php if (!$update): ?> data-guid="<?= $model->guid ?>" data-mid="<?= $doc['media_id'] ?>" <?php endif ?>>
-                                        <?php if ($doc['is_approved'] && $doc['is_approved'] == \common\models\StudentDocument::IS_APPROVED_YES): ?>
-                                            <a class="approve " href="javascript:;"><i class="fa fa-check"></i>Approved</a>
-                                        <?php elseif ($doc['is_approved'] == \common\models\StudentDocument::IS_REJECTED_YES): ?>
-                                            <a class="reject" href="javascript:;"><i class="fa fa-close"></i>Rejected</a>
-                                        <?php else: ?>
-                                            <a class="approve approveDoc" href="javascript:;"><i class="fa fa-check"></i>Approve</a>
-                                            <a class="reject rejectDoc" href="javascript:;"><i class="fa fa-close"></i>Reject</a>
-                                        <?php endif; ?>
-                                    </div>
+                                <?php if ($allowApproveDocument): ?>
+                                    <?php if ($isVerifier || $isMaker): ?>
+                                        <div class="content-section--action action--block" data-url="<?= $url ?>" <?php if (!$update): ?> data-guid="<?= $model->guid ?>" data-mid="<?= $doc['media_id'] ?>" <?php endif ?>>
+                                            <?php if ($doc['is_approved'] && $doc['is_approved'] == \common\models\StudentDocument::IS_APPROVED_YES): ?>
+                                                <a class="approve " href="javascript:;"><i class="fa fa-check"></i>Approved</a>
+                                            <?php elseif ($doc['is_approved'] == \common\models\StudentDocument::IS_REJECTED_YES): ?>
+                                                <a class="reject" href="javascript:;"><i class="fa fa-close"></i>Rejected</a>
+                                            <?php else: ?>
+                                                <a class="approve approveDoc" href="javascript:;"><i class="fa fa-check"></i>Approve</a>
+                                                <a class="reject rejectDoc" href="javascript:;"><i class="fa fa-close"></i>Reject</a>
+                                            <?php endif; ?>
+                                        </div>
+                                    <?php endif; ?>
                                 <?php endif; ?>
                             </div>
                         </li>
                     <?php endforeach; ?>
                 </ul>
             <?php endif; ?>
-            <?php if($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED):?>
+            <?php if($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_REJECTED):?>
                 <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
             <?php endif;?>
             <div class="clearfix"></div>

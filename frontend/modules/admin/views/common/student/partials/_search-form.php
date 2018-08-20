@@ -229,6 +229,9 @@ $form = yii\bootstrap\ActiveForm::begin([
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
+        <li class="action-button">
+            <button type="reset" value="Reset" class="button blue small has-margin-left-10 reset">Reset</button>
+        </li>
         <?php if(Yii::$app->user->identity->role_id == \common\models\Role::ROLE_MPDD): ?>
         <li class="action-button">
             <a href="javascript:;" class="button blue small exportStudent">Export</a>

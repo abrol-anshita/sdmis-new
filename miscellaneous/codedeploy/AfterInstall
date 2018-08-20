@@ -41,7 +41,7 @@ mkdir -p \
 #permissions
 chown apache \
     console/runtime \
-    frontend/runtime frontend/web/assets frontend/web/uploads frontend/web/uploads/temp
+    frontend/runtime frontend/web/assets frontend/web/uploads frontend/web/uploads/temp frontend/web/uploads/paper
 
 echo "END: Create Directories & fix permissions:" `date +'%H:%M:%S'`
 
