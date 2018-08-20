@@ -228,7 +228,7 @@ class StudentSearch extends \common\models\Student
             ['like', 'deleted_paid_student.name', $this->name],
             ['like', 'deleted_paid_student.reference_no', $this->reference_no],
             ['like', 'deleted_paid_student.email', $this->email],
-            ['like', 'deleted_paid_student.mobile_no', $this->mobile],
+            ['like', 'deleted_paid_student.mobile_no', $this->mobile_no],
         ]);
 
         return $dataProvider;
