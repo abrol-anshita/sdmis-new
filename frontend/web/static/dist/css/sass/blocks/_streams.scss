@@ -244,10 +244,10 @@
     }
     &__content {
         h4 {
-            @include font-size(20);
+            @include font-size(22);
             font-family: $primary-fonts-semiBold !important;
             color: $zblack;
-            @include margin-bottom(10);
+            @include margin-bottom(15);
         }
         p {
             @include font-size(13); 
@@ -383,6 +383,7 @@
                 @include margin(6); 
                 position: relative;
                 border: 0;
+                font-weight: bold;
 
                 @media #{$media-ipadSmall} {   
                     width: calc(100% / 2 - 12px); 
@@ -450,8 +451,7 @@
             @include margin-bottom(30);
         }
     }
-}
-
+} 
 .stream__content {
     @include flexbox(); 
     @media #{$media-ipadSmall} {   
@@ -507,8 +507,9 @@
                        border-width: 10px 0 10px 10px;
                        border-color: transparent transparent transparent #f58700;
                        position: absolute;
-                       bottom: 13px;
-                       right: -10px; 
+                       top: 50%;
+                       right: -10px;
+                       @include transform(translate(0%, -50%));
 
                        @media #{$media-ipadSmall} {   
                            display: none;
