@@ -605,7 +605,6 @@ class RegistrationForm extends \yii\base\Model {
         } else {
             $student = new \common\models\Student;
             $student->isNewRecord = TRUE;
-            $student->enrollment_no = NULL;
         }
         $student->stream_code = $this->stream_code;
         $student->block_code = $this->block_code;
@@ -663,6 +662,12 @@ class RegistrationForm extends \yii\base\Model {
         $student->is_nepia = $this->is_nepia;
         $student->command_id = $this->command_id;
         $student->is_army_ward = $this->is_army_ward;
+        if(empty($student->enrollment_no)){
+            $student->enrollment_no = NULL;
+        }
+        if(empty($student->reference_no)){
+            $student->reference_no = NULL;
+        }
         if (empty($student->guid)) {
             $student->is_ftl = 1;
             if($student->existing_learner == 1){
