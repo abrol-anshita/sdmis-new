@@ -128,7 +128,7 @@ class ExistingStudent extends BaseExistingStudent
                 return false;
             }
 
-            if ($examDate > $currentDate) {
+            if ($examDate < $currentDate) {
                 return false;
             }
 
@@ -138,7 +138,7 @@ class ExistingStudent extends BaseExistingStudent
             $examMonth = substr($exam, 0, 2);
             $examYear = substr($exam, 2, 5);
             $examDate = date("Y-m-d", mktime(0, 0, 0, $examMonth + 1, 0, $examYear));
-            if ($examDate > $currentDate) {
+            if ($examDate < $currentDate) {
                 return false;
             }
             return true;
@@ -148,7 +148,7 @@ class ExistingStudent extends BaseExistingStudent
             $odesMonth = substr($odes, 0, 2);
             $odesYear = substr($odes, 2, 5);
             $odesDate = date("Y-m-d", mktime(0, 0, 0, $odesMonth + 1, 0, $odesYear));
-            if ($odesDate > $currentDate) {
+            if ($odesDate < $currentDate) {
                 return false;
             }
             return true;
