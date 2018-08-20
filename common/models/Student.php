@@ -592,7 +592,7 @@ class Student extends BaseStudent implements IdentityInterface
         }else if(Yii::$app->student->identity->application_status == self::APPLICATION_STATUS_REJECTED){
             return 'Admission Rejected';
         }else if(Yii::$app->student->identity->application_status == self::APPLICATION_STATUS_DOC_REQUIRED){
-            return 'Admission Required';
+            return 'Document Required';
         }
     }
     
