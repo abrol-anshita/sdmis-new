@@ -86,7 +86,7 @@ var VerifierController = (function ($) {
                                message += "<br/><strong>Study Center : </strong>"+data.studyCenter; 
                             }
                             
-                            if(typeof data.studyCenter !== "undefined" && data.studyCenter !== "") {
+                            if(typeof data.enrollment !== "undefined" && data.enrollment !== "") {
                                message += "<br/><strong>Enrollment : </strong>"+data.enrollment;   
                             }
                             

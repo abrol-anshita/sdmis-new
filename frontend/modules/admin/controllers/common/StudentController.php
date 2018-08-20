@@ -370,7 +370,6 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
 
-        $roleId = Yii::$app->user->identity->role_id;
         $model = $this->findByModel($postParams['studentGuid']);
 
         //check student all document is approved or not
@@ -378,40 +377,48 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             throw new \components\exceptions\AppException('Oops! Please approve student documents before verify admission.');
         }
 
-        if ($roleId === \common\models\Role::ROLE_VERIFIER) {
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole()) { 
             if ($model->application_status == \common\models\Student::APPLICATION_STATUS_VERIFIED) {
                 throw new \components\exceptions\AppException('Oops! Student admission has been already verified.');
             }
             $model->application_status = \common\models\Student::APPLICATION_STATUS_VERIFIED;
         }
 
-        if ($roleId === \common\models\Role::ROLE_MAKER) {
+        if (Yii::$app->user->hasMakerRole() 
+                || Yii::$app->user->hasOnDemandMakerRole()
+                || Yii::$app->user->hasSubAdminRole()
+                || Yii::$app->user->hasAdminRole()) {
             if ($model->application_status == \common\models\Student::APPLICATION_STATUS_APPROVED) {
                 throw new \components\exceptions\AppException('Oops! Student admission has been already approved.');
             }
             $model->application_status = \common\models\Student::APPLICATION_STATUS_APPROVED;
         }
 
+        //echo 1; die;
         $transaction = \Yii::$app->db->beginTransaction();
-
         try {
             if ($model->save(TRUE, ['application_status'])) {
                 //Generate Student Roll Number
-                if (empty($model->enrollment_no) && $model->application_status == Student::APPLICATION_STATUS_APPROVED) {
+                if (Yii::$app->user->hasMakerRole() 
+                        || Yii::$app->user->hasOnDemandMakerRole()
+                        || Yii::$app->user->hasSubAdminRole()
+                        || Yii::$app->user->hasAdminRole()) {
+                    if (empty($model->enrollment_no) && $model->application_status == Student::APPLICATION_STATUS_APPROVED) {
 
-                    if ($model->stream_code === Stream::STREAM_1CODE) {
-                        if (!(new Student)->assignFirstStreamEnrollment($model->id)) {
-                            throw new \components\exceptions\AppException("Sorry, While creating enrollment number raised error");
+                        if ($model->stream_code === Stream::STREAM_1CODE) {
+                            if (!(new Student)->assignFirstStreamEnrollment($model->id)) {
+                                throw new \components\exceptions\AppException("Sorry, While creating enrollment number raised error");
+                            }
                         }
-                    }
-                    elseif ($model->stream_code === Stream::STREAM_2CODE) {
-                        if (!(new Student)->assignSecondStreamEnrollment($model->id)) {
-                            throw new \components\exceptions\AppException("Sorry, While creating enrollment number raised error");
+                        elseif ($model->stream_code === Stream::STREAM_2CODE) {
+                            if (!(new Student)->assignSecondStreamEnrollment($model->id)) {
+                                throw new \components\exceptions\AppException("Sorry, While creating enrollment number raised error");
+                            }
                         }
-                    }
-                    else {
-                        if (!(new Student)->generateOtherStreamEnrollment($model->id)) {
-                            throw new \components\exceptions\AppException("Sorry, While creating enrollment number raised error");
+                        else {
+                            if (!(new Student)->generateOtherStreamEnrollment($model->id)) {
+                                throw new \components\exceptions\AppException("Sorry, While creating enrollment number raised error");
+                            }
                         }
                     }
                 }
@@ -433,49 +440,53 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
 
-        $roleId = Yii::$app->user->identity->role_id;
         $model = $this->findByModel($postParams['studentGuid']);
-
-        // all document is pending then directly approve admission
-        if (!\common\models\StudentDocument::isAllDocumentPending($model->id)) {
-            //check student all document is approved or not
-            if (\common\models\StudentDocument::checkPendingOrRejectedDoc($model->id, ['existOnly' => TRUE])) {
-                throw new \components\exceptions\AppException('Oops! Please approve student documents before verify admission.');
-            }
+         //check student all document is approved or not
+        if (\common\models\StudentDocument::isRejectedDocument($model->id)) {
+            throw new \components\exceptions\AppException('Oops! Please approve student documents before confirm admission.');
         }
 
-        if ($roleId === \common\models\Role::ROLE_MAKER) {
+        if (Yii::$app->user->hasMakerRole() 
+                    || Yii::$app->user->hasOnDemandMakerRole()
+                    || Yii::$app->user->hasSubAdminRole()
+                    || Yii::$app->user->hasAdminRole()) {
             if ($model->application_status == \common\models\Student::APPLICATION_STATUS_APPROVED) {
                 throw new \components\exceptions\AppException('Oops! Student admission has been already approved.');
             }
         }
-
+        
         $responseData = [];
-        if (empty($model->enrollment_no)) {
-            $studentObj = new Student;
-            if ($model->stream_code === Stream::STREAM_1CODE) {
-                $responseData = $studentObj->assignFirstStreamEnrollment($model->id, TRUE);
-            }
-            elseif ($model->stream_code === Stream::STREAM_2CODE) {
-                $responseData = $studentObj->assignSecondStreamEnrollment($model->id, TRUE);
-            }
-            else {
-                $responseData = $studentObj->generateOtherStreamEnrollment($model->id, TRUE);
-            }
-        }
-        $responseArr['success'] = 0;
-        if (!empty($responseData)) {
-            $responseArr['success'] = 1;
-            $responseArr['studyCenter'] = '';
-            if (!empty($responseData['studyCenterId'])) {
-                $studyCenter = \common\models\StudyCenter::findById($responseData['studyCenterId']);
-                if ($studyCenter !== NULL) {
-                    $responseArr['studyCenter'] = $studyCenter['name']." (".$studyCenter['code'].")";
+        try {
+            if (empty($model->enrollment_no)) {
+                $studentObj = new Student;
+                if ($model->stream_code == Stream::STREAM_1CODE) {
+                    $responseData = $studentObj->assignFirstStreamEnrollment($model->id, TRUE);
+                }
+                elseif ($model->stream_code == Stream::STREAM_2CODE) {
+                    $responseData = $studentObj->assignSecondStreamEnrollment($model->id, TRUE);
+                }
+                else {
+                    $responseData = $studentObj->generateOtherStreamEnrollment($model->id, TRUE);
                 }
             }
-            if(!empty($responseData['enrollment'])) {
-              $responseArr['enrollment'] = $responseData['enrollment'];  
-            } 
+
+            $responseArr['success'] = 0;
+            if (!empty($responseData)) {
+                $responseArr['success'] = 1;
+                $responseArr['studyCenter'] = '';
+                if (!empty($responseData['studyCenterId'])) {
+                    $studyCenter = \common\models\StudyCenter::findById($responseData['studyCenterId']);
+                    if ($studyCenter !== NULL) {
+                        $responseArr['studyCenter'] = $studyCenter['name'] . " (" . $studyCenter['code'] . ")";
+                    }
+                }
+                if (!empty($responseData['enrollment'])) {
+                    $responseArr['enrollment'] = $responseData['enrollment'];
+                }
+            }
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
 
         return \components\Helper::outputJsonResponse($responseArr);

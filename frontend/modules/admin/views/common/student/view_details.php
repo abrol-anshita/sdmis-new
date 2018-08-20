@@ -35,10 +35,12 @@ $allowApproveDocument = FALSE;
 ?>
 <section class="widget__wrapper">
     <div class="is__review-container">
-        <div class="fullwidth">
-            <a class="button blue pull-right small has-margin-bottom-20" href="<?= \yii\helpers\Url::toRoute([$url]) ?>">Back </a>
-        </div> 
-        <div class="is__review-section">
+        <?php if(!empty(\Yii::$app->request->referrer)): ?> 
+            <div class="fullwidth">
+                <a class="button blue pull-right small" href="<?= \Yii::$app->request->referrer ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
+            </div> 
+        <?php endif;?>
+        <div class="is__review-section has-margin-top-20">
             <div class="is__review-section--title"><span class="text">DOCUMENTS</span></div>
             <?php if (!empty($studentDocuments)): ?>
                 <ul class="is__review-section__img-wrap">

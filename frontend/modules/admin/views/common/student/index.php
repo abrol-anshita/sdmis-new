@@ -45,6 +45,9 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                if($model->application_status == common\models\Student::APPLICATION_STATUS_VERIFIED) {
                                    return ['class' => 'info']; 
                                }
+                               if($model->application_status == common\models\Student::APPLICATION_STATUS_REJECTED) {
+                                   return ['class' => 'danger']; 
+                               }
                             },
                             'columns' => [
                                 ['class' => 'yii\grid\SerialColumn'],
