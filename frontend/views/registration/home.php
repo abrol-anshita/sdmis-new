@@ -4,6 +4,7 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use yii\helpers\Url;
 $this->registerJs('RegistrationController.createUpdate();');
+$this->title = 'Home: The National Institute of Open Schooling (NIOS)';
 ?>
 <div class="onload__wrapper">
     <div class="onload__wrapper--content text-center">

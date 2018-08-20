@@ -6,7 +6,7 @@
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
-$this->title = 'Locate (AI) (Study centre)';
+$this->title = 'Locate (Study centre)';
 $this->params['breadcrumbs'][] = $this->title;
 $this->registerJs('RegistrationController.createUpdate();');
 ?>
