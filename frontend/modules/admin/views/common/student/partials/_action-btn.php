@@ -45,7 +45,7 @@ $isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole()|| 
     </div>
 <?php endif; ?>
 <?php if(Yii::$app->user->hasOnDemandCheckerRole()):?> 
-    <div class="action-btn" data-url="ondemand/verifier">
+    <div class="action-btn" data-url="ondemand/checker">
         <?php if ($model->application_status == Student::APPLICATION_STATUS_VERIFIED): ?>
             <a href="javascript:void(0);" class="button blue small pull-right">Admission Verified</a>
         <?php elseif ($model->application_status == Student::APPLICATION_STATUS_APPROVED): ?>
