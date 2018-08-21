@@ -27,11 +27,13 @@ use Yii;
  * @property int $modified_on
  * @property int $created_on
  *
+ * @property ExamCenter[] $examCenters
  * @property Country $countryCode
  * @property User $createdBy
  * @property District $districtCode
  * @property User $modifiedBy
  * @property State $stateCode
+ * @property Student[] $students
  * @property StudyCenter[] $studyCenters
  * @property UserConnection[] $userConnections
  */
@@ -101,6 +103,14 @@ class Regional extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
+    public function getExamCenters()
+    {
+        return $this->hasMany(ExamCenter::className(), ['regional_code' => 'code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
     public function getCountryCode()
     {
         return $this->hasOne(Country::className(), ['code' => 'country_code']);
@@ -136,6 +146,14 @@ class Regional extends \yii\db\ActiveRecord
     public function getStateCode()
     {
         return $this->hasOne(State::className(), ['code' => 'state_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudents()
+    {
+        return $this->hasMany(Student::className(), ['regional_code' => 'code']);
     }
 
     /**

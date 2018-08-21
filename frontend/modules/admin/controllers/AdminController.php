@@ -37,11 +37,16 @@ class AdminController extends \yii\web\Controller
 
     protected function restrictEndUser()
     {
-        if (!Yii::$app->student->isGuest) {
-            Yii::$app->student->logout();
-            Yii::$app->response->redirect('/', 301)->send();
-            exit;
-        }
+//        var_dump(Yii::$app->student->isGuest);
+//        var_dump(Yii::$app->user->isGuest);
+//        echo 'pawan'; die;
+//        print "<pre>";
+//        print_r();die;
+//        if (!Yii::$app->student->isGuest) {
+//            Yii::$app->student->logout();
+//            Yii::$app->response->redirect('/', 301)->send();
+//            exit;
+//        }
     }
 
     public function setSuccessMessage($message)
