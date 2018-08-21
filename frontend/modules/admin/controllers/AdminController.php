@@ -23,13 +23,16 @@ class AdminController extends \yii\web\Controller
                     [
                         'allow' => true,
                         'roles' => ['@'],
-                        'matchCallback' => function($rule, $action) {
-                            return $this->restrictEndUser();
-                        }
                     ],
                 ],
             ],
         ];
+    }
+    
+    public function beforeAction($action)
+    {
+        $this->restrictEndUser();
+        return parent::beforeAction($action);
     }
 
     protected function restrictEndUser()
@@ -39,8 +42,6 @@ class AdminController extends \yii\web\Controller
             Yii::$app->response->redirect('/', 301)->send();
             exit;
         }
-        
-        return TRUE;
     }
 
     public function setSuccessMessage($message)
