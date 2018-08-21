@@ -19,10 +19,11 @@ class HomeController extends AdminController
                 Yii::$app->user->hasVerifierRole()) {
 
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-            if ($userConnectionModel == NULL) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
             $params['regionalCode'] = $userConnectionModel['regional_code'];
+            $params['isNotNullRegional'] = TRUE;
         }
         
         if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
@@ -34,11 +35,12 @@ class HomeController extends AdminController
 
         if (Yii::$app->user->hasStudyCenterRole()) {
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-            if ($userConnectionModel == NULL) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
 
             $params['studyCenterId'] = $userConnectionModel['study_center_id'];
+            $params['isNotNullStudyCenter'] = TRUE;
         }
 
         $totalStudents = \common\models\Student::getTotalStudents($params);
@@ -146,10 +148,11 @@ class HomeController extends AdminController
         if (Yii::$app->user->hasRegionalCenterRole()) {
 
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-            if ($userConnectionModel == NULL) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
             $params['regionalCode'] = $userConnectionModel['regional_code'];
+            $params['isNotNullRegional'] = TRUE;
         }
 
         $totalStudents = \common\models\Student::getTotalStudents($params);

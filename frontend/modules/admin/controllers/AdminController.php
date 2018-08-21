@@ -11,13 +11,6 @@ use Yii;
  */
 class AdminController extends \yii\web\Controller
 {
-
-    public function beforeAction($action)
-    {
-        //\common\models\Permission::savePermissions();
-        return parent::beforeAction($action);
-    }
-
     /**
      * @inheritdoc
      */
@@ -30,12 +23,26 @@ class AdminController extends \yii\web\Controller
                     [
                         'allow' => true,
                         'roles' => ['@'],
+                        'matchCallback' => function($rule, $action) {
+                            return $this->restrictEndUser();
+                        }
                     ],
                 ],
             ],
         ];
     }
-    
+
+    protected function restrictEndUser()
+    {
+        if (!Yii::$app->student->isGuest) {
+            Yii::$app->student->logout();
+            Yii::$app->response->redirect('/', 301)->send();
+            exit;
+        }
+        
+        return TRUE;
+    }
+
     public function setSuccessMessage($message)
     {
         Yii::$app->session->setFlash('success', $message);

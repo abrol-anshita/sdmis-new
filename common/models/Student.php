@@ -227,8 +227,7 @@ class Student extends BaseStudent implements IdentityInterface
         }
         
         if (isset($params['regionalCode'])) {
-            $modelAQ->innerJoin('study_center', 'study_center.id = student.study_center_id');
-            $modelAQ->andWhere('study_center.regional_center_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
+            $modelAQ->andWhere($tableName.'.regional_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
         }
         
         if (isset($params['regionalCodeStudent'])) {
@@ -256,11 +255,19 @@ class Student extends BaseStudent implements IdentityInterface
         }
         
         if (isset($params['isNullRegional'])) {
-            $modelAQ->andWhere([$tableName.'.regional_code' => null]);
+            $modelAQ->andWhere($tableName.'.regional_code IS NULL');
+        }
+        
+        if (isset($params['isNotNullRegional'])) {
+            $modelAQ->andWhere($tableName.'.regional_code IS NOT NULL');
         }
         
         if (isset($params['isNullStudyCenter'])) {
-            $modelAQ->andWhere([$tableName.'.study_center_id' => null]);
+            $modelAQ->andWhere($tableName.'.study_center_id IS NULL');
+        }
+        
+        if (isset($params['isNotNullStudyCenter'])) {
+            $modelAQ->andWhere($tableName.'.study_center_id IS NOT NULL');
         }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);

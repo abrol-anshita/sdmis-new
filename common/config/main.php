@@ -18,18 +18,12 @@ return [
             'identityClass' => 'common\models\User',
             'enableAutoLogin' => false,
             'loginUrl' => ['admin/auth/login'],
-//            'identityCookie' => [
-//                'name' => '_nios-user',
-//            ]
         ],
         'student' => [
             'class' => 'yii\web\User',
             'identityClass' => 'common\models\Student',
             'enableAutoLogin' => false,
             'loginUrl' => ['auth/login'],
-//            'identityCookie' => [
-//                'name' => '_nios-student',
-//            ]
         ],
         'session' => [
             'class' => 'yii\web\Session',
