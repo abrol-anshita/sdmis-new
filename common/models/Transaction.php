@@ -258,7 +258,7 @@ class Transaction extends BaseTransaction
         if(!empty($responseMode['mode'])){
             $data['payment_mode'] = self::getPaymentModeName($responseMode['mode']);
         }else{
-            $data[$key]['mode'] = '';
+            $data['payment_mode'] = $data['type'];
         }
         return $data;
     }

@@ -204,6 +204,7 @@ $this->title = 'Admission Status';
                                                 <th>Bank</th>
                                                 <th>Amount</th>
                                                 <th>Mode</th>
+                                                <th>Transaction Date</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -214,6 +215,7 @@ $this->title = 'Admission Status';
                                                     <td><?= $value['type'] ?></td>
                                                     <td><?= $value['amount'] ?></td>
                                                     <td><?= $value['payment_mode'] ?></td>
+                                                    <td><?= !empty($value['modified_on']) ? date('d-m-Y', $value['modified_on']) : '' ?></td>
                                                 </tr>
                                             <?php endforeach; ?>
                                         </tbody>

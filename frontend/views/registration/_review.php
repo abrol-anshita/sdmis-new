@@ -418,39 +418,75 @@ $form = ActiveForm::begin([
                         </ul>
                     </div>
                     <?php } ?>
-                    <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Payment Mode</span></div> 
-                        <ul class="is__review-section__payment-mode">
-                            <li class="is__form is__form__check-inc">
-                                <div class="radio pull-left">
-                                    <label>
-                                        <input name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio" checked>
-                                        <span for="exampleRadios1">UBI</span>
-                                    </label>
-                                </div>
-                            </li>
-                            <li class="is__form is__form__check-inc">
-                                <div class="radio pull-left">
-                                    <label>
-                                        <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
-                                        <span for="exampleRadios2">IDBI</span>
-                                    </label>
-                                </div>
-                            </li>
-                            <li class="is__form is__form__check-inc">
-                                <div class="radio pull-left">
-                                    <label>
-                                        <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
-                                        <span for="exampleRadios2">HDFC</span>
-                                    </label>
-                                </div>
-                            </li>
-                        </ul>
-                        <?php
-                        if (Yii::$app->student->identity->pay_status != 1) { ?>
+                    <?php if (Yii::$app->student->identity->pay_status != 1) { ?>
+                        <div class="is__review-section">
+                            <div class="is__review-section--title"><span class="text">Payment Mode</span></div> 
+                            <ul class="is__review-section__payment-mode">
+                                <li class="is__form is__form__check-inc">
+                                    <div class="radio pull-left">
+                                        <label>
+                                            <input name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio" checked>
+                                            <span for="exampleRadios1">UBI</span>
+                                        </label>
+                                    </div>
+                                </li>
+                                <li class="is__form is__form__check-inc">
+                                    <div class="radio pull-left">
+                                        <label>
+                                            <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
+                                            <span for="exampleRadios2">IDBI</span>
+                                        </label>
+                                    </div>
+                                </li>
+                                <li class="is__form is__form__check-inc">
+                                    <div class="radio pull-left">
+                                        <label>
+                                            <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
+                                            <span for="exampleRadios2">HDFC</span>
+                                        </label>
+                                    </div>
+                                </li>
+                            </ul>
+
                             <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
-                        <?php } ?>
-                    </div>
+
+                        </div>
+                    <?php }else{ ?>
+                    
+                        <?php if(!empty($studentTransaction)): ?>
+                        <div class="is__review-section">
+                            <div class="is__review-section--title"><span class="text">Transaction Details</span></div>
+                            <div class="table__structure">
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Transaction ID</th>
+                                                <th>Bank</th>
+                                                <th>Amount</th>
+                                                <th>Mode</th>
+                                                <th>Transaction Date</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php foreach($studentTransaction as $key => $value): ?>
+                                                <tr>
+                                                    <td><?= ++$key; ?></td>
+                                                    <td><?= $value['transaction_id']; ?></td>
+                                                    <td><?= $value['type'] ?></td>
+                                                    <td><?= $value['amount'] ?></td>
+                                                    <td><?= $value['payment_mode'] ?></td>
+                                                    <td><?= !empty($value['modified_on']) ? date('d-m-Y', $value['modified_on']) : '' ?></td>
+                                                </tr>
+                                            <?php endforeach; ?>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>   
+                        </div>
+                    <?php endif; ?>
+                    <?php } ?>
                 </div>
             </div>
         </div>
