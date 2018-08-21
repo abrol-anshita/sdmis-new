@@ -383,10 +383,27 @@ class AdminSidebarWidget extends Widget
     private function accountantMenu()
     {
         return $this->menu = [
+             'home' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/admin/home/index']),
+                'name' => 'Dashboard'
+            ],
             'student' => [
-                'icon' => 'fa fa-users',
-                'url' => Url::toRoute(['/admin/modules/accountant/index']),
-                'name' => 'Student Summary',
+                'icon' => 'fa fa-location-arrow',
+                'url' => 'javascript:void()',
+                'name' => 'Student Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/modules/accountant/index']),
+                        'name' => 'Paid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/modules/accountant/unpaid']),
+                        'name' => 'Unpaid',
+                    ],
+                ]
             ],
         ];
     }

@@ -113,16 +113,10 @@ class StudentSearch extends \common\models\Student
         }
         
 
-        if (isset($this->role) && $this->role == \common\models\Role::ROLE_ACCOUNTANT) {
-            $paystatus = ($this->type == Student::PAY_STATUS_PAID) ? 1 : 0;
-            $query->andFilterWhere(['student.pay_status' => $paystatus]);
-        }
-        
         if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
             if(!empty($this->regional_code)) {
               $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);  
             }
-           
         }
         else if (isset($this->regional_code) && !empty($this->regional_code)) {
             $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
