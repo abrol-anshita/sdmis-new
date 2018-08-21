@@ -677,9 +677,9 @@ class RegistrationController extends AppController {
             $studentExamDates = \common\models\ExamOnDemand::getStudentExamDates($postData['examCenterId']);
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             if (!empty($examCenterDates)) {
-                foreach ($examCenterDates as $key => $value)
-                    break;
-                $date = $key;
+//                foreach ($examCenterDates as $key => $value)
+//                    break;
+                $date = Date('Y-m-d');
                 $month = date("n", strtotime($date));
                 $year = date("Y", strtotime($date));
                 $prevMonth = $month - 1;

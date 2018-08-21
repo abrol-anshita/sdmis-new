@@ -1,5 +1,6 @@
 <?php
 use yii\helpers\ArrayHelper;
+$currentMonth = date("n", strtotime(Date('Y-m-d')));
 ?>
 
 <div class="is__calendar-view p-0">
@@ -7,8 +8,13 @@ use yii\helpers\ArrayHelper;
         <div class="is__calendar-view__header--ls"><?= date('F', mktime(0, 0, 0, $month, 1, $year)); ?>, <?= $year ?></div>
         <div class="is__calendar-view__header--rs">
             <div class="is__calendar-view__header--rs--arrows">
-                <span class="arrow-prev prev__month" data-id="<?= $prevMonth; ?>"><i class="fa fa-angle-left"></i></span>
-                <span class="arrow-next next__month" data-id="<?= $nextMonth; ?>"><i class="fa fa-angle-right"></i></span>
+                <?php if($currentMonth < $month){ ?>
+                    <span class="arrow-prev prev__month" data-id="<?= $prevMonth; ?>"><i class="fa fa-angle-left"></i></span>
+                <?php } ?>
+                <?php if($month < \common\models\BlockDate::ON_DEMAND_END_DATE){ ?>
+                    <span class="arrow-next next__month" data-id="<?= $nextMonth; ?>"><i class="fa fa-angle-right"></i></span>
+                <?php } ?>
+                
             </div>
         </div>
     </div>

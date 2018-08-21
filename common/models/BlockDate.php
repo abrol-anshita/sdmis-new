@@ -27,6 +27,8 @@ use common\models\base\BlockDate as BaseBlockDate;
  */
 class BlockDate extends BaseBlockDate
 {
+    const ON_DEMAND_END_DATE = 9;
+
     /**
      * @inheritdoc
      */
