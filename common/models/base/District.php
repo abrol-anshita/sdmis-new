@@ -12,6 +12,7 @@ use Yii;
  * @property string $name
  * @property int $code
  * @property int $is_study_center_district
+ * @property int $is_permanent
  * @property int $is_active
  * @property int $is_deleted
  * @property int $created_by
@@ -24,6 +25,7 @@ use Yii;
  * @property State $stateCode
  * @property Regional[] $regionals
  * @property Student[] $students
+ * @property Student[] $students0
  * @property StudyCenter[] $studyCenters
  */
 class District extends \yii\db\ActiveRecord
@@ -42,11 +44,12 @@ class District extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['state_code', 'code', 'is_study_center_district', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
+            [['state_code', 'code', 'is_study_center_district', 'is_permanent', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['name', 'code'], 'required'],
             [['guid'], 'string', 'max' => 36],
             [['name'], 'string', 'max' => 100],
             [['guid'], 'unique'],
+            [['state_code', 'name'], 'unique', 'targetAttribute' => ['state_code', 'name']],
             [['code'], 'unique'],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
@@ -65,6 +68,7 @@ class District extends \yii\db\ActiveRecord
             'name' => Yii::t('app', 'Name'),
             'code' => Yii::t('app', 'Code'),
             'is_study_center_district' => Yii::t('app', 'Is Study Center District'),
+            'is_permanent' => Yii::t('app', 'Is Permanent'),
             'is_active' => Yii::t('app', 'Is Active'),
             'is_deleted' => Yii::t('app', 'Is Deleted'),
             'created_by' => Yii::t('app', 'Created By'),
@@ -110,6 +114,14 @@ class District extends \yii\db\ActiveRecord
      * @return \yii\db\ActiveQuery
      */
     public function getStudents()
+    {
+        return $this->hasMany(Student::className(), ['cros_district_code' => 'code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudents0()
     {
         return $this->hasMany(Student::className(), ['district_code' => 'code']);
     }

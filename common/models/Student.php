@@ -545,7 +545,7 @@ class Student extends BaseStudent implements IdentityInterface
         
         // Regional Code : 100 Then use code 08 for enrollment creation
         if($studentModel->regional_code == 100) {
-            $regionalCode = 08;
+            $regionalCode = '08';
         }
         
         if (!isset($studentModel->streamCode->enrolment_code) || empty($studentModel->streamCode->enrolment_code)) {
