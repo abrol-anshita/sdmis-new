@@ -64,11 +64,11 @@ class ExistingStudent extends BaseExistingStudent
         if (!empty($data['SUBJECT5'])) {
             $list[] = $data['SUBJECT5'];
         }
-        if (!empty($data['SUBJECT6'])) {
-            $list[] = $data['SUBJECT6'];
+        if (!empty($data['ADDSUB1'])) {
+            $list[] = $data['ADDSUB1'];
         }
-        if (!empty($data['SUBJECT7'])) {
-            $list[] = $data['SUBJECT7'];
+        if (!empty($data['ADDSUB2'])) {
+            $list[] = $data['ADDSUB2'];
         }
 
         return $list;
