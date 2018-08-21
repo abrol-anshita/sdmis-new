@@ -9,7 +9,7 @@
             }
             ?>
             <li class=" <?= $active ?> <?= (isset($item['children'])) ? 'sub-children' : '' ?>">
-                <a href="<?= $item['url'] ?>">
+                <a href="<?= $item['url'] ?>" target="<?= (isset($item['target'])) ? $item['target'] : '_self'?>">
                     <i class="<?= $item['icon'] ?>"></i>
                     <span class="title"><?= $item['name'] ?></span>
                 </a>
