@@ -36,7 +36,7 @@ return [
     
     'existing_learner.s3.uri' => 'https://s3.ap-south-1.amazonaws.com/nios-existing-students/',
     'existing_learner.s3.sec_photo' => 'nios-10ph',
-    'existing_learner.s3.sr_sec_photo' => 'nios-10ph',
+    'existing_learner.s3.sr_sec_photo' => 'nios-12ph',
     
     'payu' => [
         'dev' => [
