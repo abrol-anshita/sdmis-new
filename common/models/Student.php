@@ -542,7 +542,12 @@ class Student extends BaseStudent implements IdentityInterface
         $regionalCode = substr($studentModel->regional_code, -2);
         $academicYearCode = substr($studentModel->academic_year_code, -2);
         $courseCode = $studentModel->course_code;
-
+        
+        // Regional Code : 100 Then use code 08 for enrollment creation
+        if($studentModel->regional_code == 100) {
+            $regionalCode = 08;
+        }
+        
         if (!isset($studentModel->streamCode->enrolment_code) || empty($studentModel->streamCode->enrolment_code)) {
             throw new \components\exceptions\AppException("Oops! Student stream details can not be blank. While generating enrollment number.");
         }
@@ -564,12 +569,15 @@ class Student extends BaseStudent implements IdentityInterface
         }
         
         $buildStr = $studentModel->streamCode->enrolment_code . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
-        if (empty($streamCode) || empty($regionalCode) || empty($academicYearCode) || empty($courseCode)) {
-            throw new \components\exceptions\AppException("Oops! You are trying to generate enrollment number missing some conditions.");
+        
+        // Regional Code : 100 Then search enrollment  108 for enrollment.
+        $condition = " regional_code = {$studentModel->regional_code}";
+        if($studentModel->regional_code == 100) {
+            $condition = " regional_code IN ($studentModel->regional_code, 108)";
         }
-
+        
         if ($preview) {
-            $queryData = "SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0)) + 1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = {$courseCode} and regional_code = {$studentModel->regional_code} AND stream_code = {$streamCode} and existing_learner = 0";
+            $queryData = "SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0)) + 1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = {$courseCode} AND {$condition} AND stream_code = {$streamCode} AND existing_learner = 0";
             $student = Yii::$app->db->createCommand($queryData)->queryOne();
             return ['enrollment' => $student['newEnrollment']];
         }
@@ -599,7 +607,7 @@ class Student extends BaseStudent implements IdentityInterface
                 }
             }
             
-            $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0)) + 1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' and regional_code = '{$studentModel->regional_code}' AND stream_code = '{$streamCode}' and existing_learner = 0) AS mu
+            $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0)) + 1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' AND {$condition} AND stream_code = '{$streamCode}' AND existing_learner = 0) AS mu
                     SET s.enrollment_no = mu.newEnrollment WHERE s.id = $studentModel->id";
 
             Yii::$app->db->createCommand($query)->execute();
