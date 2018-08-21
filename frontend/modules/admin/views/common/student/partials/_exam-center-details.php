@@ -23,14 +23,20 @@ $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($model->id, $p
                 <?php if (!empty($examOnDemandModel)): ?>
                     <?php
                     $i = 1;
+                    $rebook = [];
                     foreach ($examOnDemandModel as $exam):
+                        
+                        $rebookText = (in_array($exam->subject_code, $rebook)) ? ' (Re-appear)' : '';
+                        if((!empty($exam->confirm_date))) {
+                            $rebook[$exam->subject_code] = $exam->subject_code;
+                        }
                         ?> 
                         <tr>
                             <td><?= $i ?></td>
                             <td><?= $exam->examCenterCode->name ?></td>
                             <td><?= $exam->subjectCode->name ?></td>
-                            <td><?= date('d-m-Y', strtotime($exam->proposed_date)) ?></td>
-                            <td><?= date('d-m-Y', strtotime($exam->confirm_date)) ?></td>
+                            <td><?= date('d-M-Y', strtotime($exam->proposed_date)) ?></td>
+                            <td><?= (!empty($exam->confirm_date)) ?  date('d-M-Y', strtotime($exam->confirm_date)).$rebookText : 'Not-Confirmed' ?></td>
                         </tr>
                         <?php
                         $i++;
