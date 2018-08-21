@@ -634,19 +634,27 @@ class Student extends BaseStudent implements IdentityInterface
         ];
     }
     
-    public static function getApplicationStatusNameById()
+    public static function getApplicationStatusNameById($student = [])
     {
-        if(Yii::$app->student->identity->pay_status == 0){
+        if(!Yii::$app->student->isGuest){
+            $payStatus = Yii::$app->student->identity->pay_status;
+            $applicationStatus = Yii::$app->student->identity->application_status;
+        }else{
+            $payStatus = $student['pay_status'];
+            $applicationStatus = $student['application_status'];
+        }
+        
+        if($payStatus == 0){
             return 'Submission Pending';
-        }else if(Yii::$app->student->identity->application_status == self::APPLICATION_STATUS_PENDING){
+        }else if($applicationStatus == self::APPLICATION_STATUS_PENDING){
             return 'Document verification in progress';
-        }else if(Yii::$app->student->identity->application_status == self::APPLICATION_STATUS_APPROVED){
+        }else if($applicationStatus == self::APPLICATION_STATUS_APPROVED){
             return 'Admission Confirmed';
-        }else if(Yii::$app->student->identity->application_status == self::APPLICATION_STATUS_VERIFIED){
+        }else if($applicationStatus == self::APPLICATION_STATUS_VERIFIED){
             return 'Admission Verified';
-        }else if(Yii::$app->student->identity->application_status == self::APPLICATION_STATUS_REJECTED){
+        }else if($applicationStatus == self::APPLICATION_STATUS_REJECTED){
             return 'Admission Rejected';
-        }else if(Yii::$app->student->identity->application_status == self::APPLICATION_STATUS_DOC_REQUIRED){
+        }else if($applicationStatus == self::APPLICATION_STATUS_DOC_REQUIRED){
             return 'Document Required';
         }
     }

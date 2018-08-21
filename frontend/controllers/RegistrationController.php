@@ -1148,8 +1148,8 @@ class RegistrationController extends AppController {
                     throw new \components\exceptions\AppException('No student found with the given details !!', 404);
                 }
                 
-                $studentData['applicationStatus'] = \common\models\Student::getApplicationStatusNameById($studentModel['application_status']);
-                $studentData['applicationRcComment'] = $studentModel['application_status'] == 1 ? 'Verification is in process' : '';
+                $studentData['applicationStatus'] = \common\models\Student::getApplicationStatusNameById($studentModel);
+                $studentData['applicationRcComment'] = $studentModel['application_status'] == 0 ? 'Verification is in process' : '';
                 $studentData['documentComments'] = \common\models\StudentDocument::getStudentDocumentComment($studentModel['id']);
                 
                 $subjects = \common\models\StudentSubject::getStudentSubject($studentModel['id']);
