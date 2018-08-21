@@ -533,4 +533,34 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         }
     }
     
+    public function actionHallTicket($guid) {
+        $model = $this->findByModel($guid);
+        $this->__validateAccess($model);
+        
+        if($model->application_status !== \common\models\Student::APPLICATION_STATUS_APPROVED){
+            throw new \components\exceptions\AppException('This user not approved yet!', 401);
+        }
+        $this->layout = false;
+        $queryParams = [];
+        $queryParams['resultCount'] = ModelCache::RETURN_ALL;
+        $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+        $queryParams['joinStudent'] = 'student';
+        $queryParams['joinSubject'] = 'subject';
+        $queryParams['joinCourse'] = 'course';
+        $queryParams['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
+        $queryParams['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
+        $queryParams['enrollmentIsNotNull'] = TRUE;
+
+        $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($model->id, $queryParams);
+
+        $option['type'] = \common\models\StudentDocument::PHOTO;
+        $photo = \common\models\StudentDocument::getStudentPhotoForAttendance($model->id, $option);
+
+        return $this->render('hall-ticket', [
+            'model' => $model,
+            'examOnDemandModel' => $examOnDemandModel,
+            'photo' => $photo
+        ]);
+    }
+    
 }

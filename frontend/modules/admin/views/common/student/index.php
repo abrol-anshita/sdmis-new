@@ -173,9 +173,10 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                     'header' => 'Action',
                                     'class' => 'yii\grid\ActionColumn',
                                     'visibleButtons'=>[
-                                       'delete' => Yii::$app->user->hasAdminRole() 
+                                        'delete' => Yii::$app->user->hasAdminRole(),
+                                        'hall-ticket' => Yii::$app->user->hasSubAdminRole()
                                     ],
-                                    'template' => '{update}{bookStatus}{delete}',
+                                    'template' => '{update}{bookStatus}{delete}{hall-ticket}',
                                     'buttons' => [
                                         'update' => function ($url, $model, $key) use($actionUrl) {
                                             return Html::a('<i class="fa fa-eye"></i>', (isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ), [
@@ -189,6 +190,13 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                         'data-pjax' => '0',
                                                         'data-url' => Url::toRoute(['modules/mpdd/update-book-status', 'guid' => $model->guid]),
                                                         'class' => 'icons__edit bookStatusClass',
+                                            ]) : '';
+                                        },
+                                        'hall-ticket' => function ($url, $model, $key) {
+                                            return ($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED) ? Html::a('<i class="fa fa-file-o"></i>', yii\helpers\Url::toRoute(['student/hall-ticket', 'guid' => $model->guid]), [
+                                                        'target' => '_blank',
+                                                        'title' => Yii::t('yii', 'Hall Ticket'),
+                                                        'class' => 'icons__edit',
                                             ]) : '';
                                         },
                                         'delete' => function ($url, $model, $key) {
