@@ -7,6 +7,7 @@ use common\models\caching\ModelCache;
 use yii\helpers\Json;
 use common\models\Student;
 use common\models\Stream;
+use common\models\Permission;
 /**
  * Description of StudentController
  *
