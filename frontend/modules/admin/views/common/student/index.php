@@ -174,9 +174,10 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                     'class' => 'yii\grid\ActionColumn',
                                     'visibleButtons'=>[
                                         'delete' => Yii::$app->user->hasAdminRole(),
-                                        'hall-ticket' => Yii::$app->user->hasSubAdminRole()
+                                        'hall-ticket' => Yii::$app->user->hasSubAdminRole(),
+                                        'id-card' => Yii::$app->user->hasSubAdminRole()
                                     ],
-                                    'template' => '{update}{bookStatus}{delete}{hall-ticket}',
+                                    'template' => '{update}{bookStatus}{delete}{hall-ticket}{id-card}',
                                     'buttons' => [
                                         'update' => function ($url, $model, $key) use($actionUrl) {
                                             return Html::a('<i class="fa fa-eye"></i>', (isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ), [
@@ -196,6 +197,13 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                             return ($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED) ? Html::a('<i class="fa fa-file-o"></i>', yii\helpers\Url::toRoute(['student/hall-ticket', 'guid' => $model->guid]), [
                                                         'target' => '_blank',
                                                         'title' => Yii::t('yii', 'Hall Ticket'),
+                                                        'class' => 'icons__edit',
+                                            ]) : '';
+                                        },
+                                        'id-card' => function ($url, $model, $key) {
+                                            return ($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED && !empty($model->existing_learner)) ? Html::a('<i class="fa fa-file"></i>', yii\helpers\Url::toRoute(['student/id-card', 'guid' => $model->guid]), [
+                                                        'target' => '_blank',
+                                                        'title' => Yii::t('yii', 'I Card'),
                                                         'class' => 'icons__edit',
                                             ]) : '';
                                         },

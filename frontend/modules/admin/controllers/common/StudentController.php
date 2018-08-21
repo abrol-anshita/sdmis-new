@@ -563,4 +563,35 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         ]);
     }
     
+    public function actionIdCard($guid) {
+        
+        $model = $this->findByModel($guid);
+        $this->__validateAccess($model);
+        
+        if($model->application_status !== \common\models\Student::APPLICATION_STATUS_APPROVED){
+            throw new \components\exceptions\AppException('This user not approved yet!', 401);
+        }
+        
+        if(!empty($model->existing_learner)){
+            throw new \components\exceptions\AppException('This is existing student!', 401);
+        }
+
+        $document = [];
+        $option['type'] = \common\models\StudentDocument::PHOTO;
+        $document['photo'] = \common\models\StudentDocument::getStudentPhotoForAttendance($model->id, $option);
+
+        $option['type'] = \common\models\StudentDocument::SIGNATURE;
+        $document['signature'] = \common\models\StudentDocument::getStudentPhotoForAttendance($model->id, $option);
+        
+        $subjects = \common\models\StudentSubject::getStudentSubject($model->id);
+        ksort($subjects);        
+        
+        $this->layout = false;
+        return $this->render('id-card', [
+            'model' => $model,
+            'document' => $document,
+            'subjects' => $subjects
+        ]);
+    }
+    
 }
