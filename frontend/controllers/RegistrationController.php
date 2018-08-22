@@ -107,7 +107,7 @@ class RegistrationController extends AppController {
 
                 if (Yii::$app->session->get('stream_code') < 3) {
                     $model->existing_learner = 0;
-                    $model->enrolment_no = '';
+                    $model->enrolment_no = NULL;
                 }
                 if (Yii::$app->session->get('is_nepia') != 1) {
                     $model->command_id = NULL;
