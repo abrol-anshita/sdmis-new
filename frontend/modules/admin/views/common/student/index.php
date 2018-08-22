@@ -187,7 +187,7 @@ $this->registerJs('CommonStudentController.export();');
                                         'hall-ticket' => Yii::$app->user->hasSubAdminRole(),
                                         'id-card' => Yii::$app->user->hasSubAdminRole()
                                     ],
-                                    'template' => '{update}{bookStatus}{delete}{hall-ticket}{id-card}',
+                                    'template' => '{update}{bookStatus}{delete}{print}{hall-ticket}{id-card}',
                                     'buttons' => [
                                         'update' => function ($url, $model, $key) use($actionUrl) {
                                             return Html::a('<i class="fa fa-eye"></i>', (isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ), [
@@ -223,6 +223,13 @@ $this->registerJs('CommonStudentController.export();');
                                                         'data-method' => 'post',
                                                         'data-pjax' => '0',
                                                         'class' => 'delete deleteRecord'
+                                            ]);
+                                        },
+                                        'print' => function ($url, $model, $key) {
+                                            return Html::a('<i class="fa fa-file"></i>', yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]), [
+                                                        'title' => Yii::t('yii', 'Print'),
+                                                        'target' => '_blank',
+                                                        'class' => 'icons__edit'
                                             ]);
                                         },
                                     ],
