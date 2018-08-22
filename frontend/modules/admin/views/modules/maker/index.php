@@ -13,7 +13,8 @@ $this->title = 'Student Manager';
                 'role' => $role,
                 'title' => $this->title,
                 'actionUrl' => 'modules/maker/view-details',
-                'searchUrl' => 'modules/maker/index'
+                'searchUrl' => 'modules/maker/index',
+                'exportUrl' => 'modules/maker/download',
             ]);
             ?>
         </div>

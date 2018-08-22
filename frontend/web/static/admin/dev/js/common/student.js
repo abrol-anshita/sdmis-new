@@ -9,38 +9,10 @@ var CommonStudentController = (function ($) {
                 var elem = $(this);
                 var actionId = elem.val();
                 if (actionId == 'export') {
-                    var path = window.location.href;
-                    var url = path.replace('index', 'export-option');
-                    window.location = url;
-                }
-            });
-        },
-        exportData: function () {
-            $('.exportBtn').on('click', function (e) {
-                e.preventDefault();
-                var checked = [];
-                $.each($('.export--options'), function (indx, obj) {
-                    if ($(obj).is(':checked')) {
-                        checked.push($(obj).val());
-                    }
-                });
-
-                var operator = '&'
-                var queryString = CommonStudentController.urlQueryString();
-                if (queryString.length <= 0) {
-                    operator = '?'
-                }
-                var element = '';
-                if (checked.length > 0) {
-                    element = 'StudentSearch[options]='+checked.join("|");
-                }
-                var path = window.location.href;
-                var url = path.replace('export-option', 'export');
-                window.location = url;
-                if (element !== "") {
-                    window.location = url + operator + element;
-                } else {
-                    window.location = url;
+                    var url = elem.data('url');
+                    elem.val('');
+                    window.location = baseHttpPath+'/'+url;
+                    
                 }
             });
         },
@@ -242,21 +214,6 @@ var CommonStudentController = (function ($) {
                     }
                 }
             });
-        },
-        
-        
-        
-        urlQueryString: function ()
-        {
-            var vars = [], hash;
-            var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');
-            for (var i = 0; i < hashes.length; i++)
-            {
-                hash = hashes[i].split('=');
-                vars.push(hash[0]);
-                vars[hash[0]] = hash[1];
-            }
-            return vars;
         }
     };
 }(jQuery));

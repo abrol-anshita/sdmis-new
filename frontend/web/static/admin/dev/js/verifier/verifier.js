@@ -142,7 +142,7 @@ var VerifierController = (function ($) {
                         $().General_ShowErrorMessage({message: jqXHR.responseText});
                     },
                     beforeSend: function (jqXHR, settings) {
-                        $().showScreenLoader();
+                       // $().showScreenLoader();
                     },
                 });
             });
