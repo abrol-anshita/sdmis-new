@@ -10,8 +10,6 @@ $this->registerJs('MpddController.summary();');
             $this->render('/common/student/index.php', [
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider,
-                'type' => $type,
-                'role' => $role,
                 'title' => $this->title,
                 'actionUrl' => 'modules/mpdd/view-details',
                 'searchUrl' => 'modules/mpdd/index'

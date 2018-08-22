@@ -10,8 +10,6 @@ $this->title = 'View Student Details';
                     <?=
                     $this->render('/common/student/view_details.php', [
                         'model' => $model,
-                        'type' => $type,
-                        'role' => $role,
                     ]);
                     ?>
                 </div>

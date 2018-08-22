@@ -9,8 +9,6 @@ $this->title = 'Student Manager';
             $this->render('/common/student/index.php', [
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider,
-                'type' => $type,
-                'role' => $role,
                 'title' => $this->title,
                 'actionUrl' => 'ondemand/maker/view-details',
                 'searchUrl' => 'ondemand/maker/index',

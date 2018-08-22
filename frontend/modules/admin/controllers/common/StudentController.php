@@ -15,16 +15,12 @@ use common\models\Permission;
  */
 class StudentController extends \frontend\modules\admin\controllers\AdminController
 {
-    protected $type = NULL;
-    protected $role = NULL;
     protected $regionalCode = NULL;
     protected $studyCenterId = NULL;
-    protected $onDemand = FALSE;
-   
-    
-    protected $paidSummary = FALSE;
-    protected $approvedSummary = FALSE;
-    protected $unpaidSummary = FALSE;
+
+    protected $paid = FALSE;
+    protected $approved = FALSE;
+    protected $unpaid = FALSE;
     
     public function beforeAction($action)
     {
@@ -40,20 +36,14 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
     {
         try {
             $model = new \common\models\search\StudentSearch;
-            $model->type = $this->type;
-            $model->role = $this->role;
             $model->regional_code = $this->regionalCode;
             $model->study_center_id = $this->studyCenterId;
-            $model->onDemand = $this->onDemand;
-            $model->paidSummary = $this->paidSummary;
-            $model->approvedSummary = $this->approvedSummary;
-            $model->unpaidSummary = $this->unpaidSummary;
+            $model->paid = $this->paid;
+            $model->approved = $this->approved;
+            $model->unpaid = $this->unpaid;
             $dataProvider = $model->search(\Yii::$app->request->queryParams);
-
             return $this->render('index', [
                         'searchModel' => $model,
-                        'type' => $this->type,
-                        'role' => $this->role,
                         'dataProvider' => $dataProvider
             ]);
         }
@@ -61,16 +51,24 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
-    
+    public function actionPaid()
+    {
+        $this->paid = TRUE;
+        return $this->actionIndex();
+    }
+
+    public function actionUnpaid()
+    {
+        $this->unpaid = TRUE;
+        return $this->actionIndex();
+    }
+
     public function actionDownload()
     {
         try {
             $model = new \common\models\search\StudentSearch;
-            $model->type = $this->type;
-            $model->role = $this->role;
             $model->regional_code = $this->regionalCode;
             $model->study_center_id = $this->studyCenterId;
-            $model->onDemand = $this->onDemand;
             $searchParams = \Yii::$app->request->queryParams;
             $studentData = $model->search($searchParams, TRUE);
 
@@ -116,11 +114,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
     {
         try {
             $model = new \common\models\search\StudentSearch;
-            $model->type = $this->type;
-            $model->role = $this->role;
             $model->regional_code = $this->regionalCode;
             $model->study_center_id = $this->studyCenterId;
-            $model->onDemand = $this->onDemand;
             $searchParams = \Yii::$app->request->queryParams;
             $records = $model->search($searchParams, TRUE);
             
@@ -204,9 +199,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         $this->__validateAccess($model);
         
         return $this->render('view_details', [
-                    'model' => $model,
-                    'type' => $this->type,
-                    'role' => $this->role,
+                    'model' => $model
         ]);
     }
     

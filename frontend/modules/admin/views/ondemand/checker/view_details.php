@@ -12,8 +12,6 @@ $this->registerJs('VerifierController.summary();');
                     <?=
                     $this->render('/common/student/view_details.php', [
                         'model' => $model,
-                        'type' => $type,
-                        'role' => $role,
                     ]);
                     ?>
                 </div>

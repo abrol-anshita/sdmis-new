@@ -3,8 +3,11 @@
 <head>
     <meta charset="utf-8">
     <title>Registration Summary</title>
+    <?php /**
     <link rel="stylesheet" type="text/css" media="screen" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/css/style.css" />
     <link rel="stylesheet" type="text/css" media="print" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/css/print.css" />
+     **/
+     ?>
     <style type="text/css" media="print">
         @page {
             size: auto;   /* auto is the initial value */
@@ -50,9 +53,24 @@
                                                         <tr>
                                                             <td><strong>Reference No.</strong> <span>: <?= $student->reference_no; ?> </span></td>
                                                         </tr>
-                                                        <tr>
-                                                            <td><strong>Email</strong> <span>: <?= $student->email; ?> </span></td>
-                                                        </tr>
+                                                         <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+                                                            <tr>
+                                                                <td><strong>Email</strong> <span>: <?= $student->email; ?> </span></td>
+                                                            </tr>
+                                                        <?php else: ?>
+                                                            <tr>
+                                                                <td><strong>Email</strong> 
+                                                                    <span>: 
+                                                                    <?php
+                                                                    if (!empty($student->email)) {
+                                                                        $emailArr = explode('@', $student->email);
+                                                                        $maskData = \components\Helper::mask($emailArr[0], 0, (strlen($emailArr[0]) - 3));
+                                                                        echo $maskData . '@' . $emailArr[1];
+                                                                    }
+                                                                    ?></span></td>
+                                                            </tr>
+
+                                                        <?php endif; ?>
                                                         <tr>
                                                             <td><strong>Father's Name</strong> <span>: <?= $student->father_name; ?> </span></td>
                                                         </tr>
@@ -174,7 +192,11 @@
                                         <table width="100%" cellpadding="0" cellspacing="0" class="detailTable threeColumn">
                                             <tr>
                                                 <td><strong>Aadhaar No</strong> <span>: <?= $student->aadhaar_number; ?></span></td>
-                                                <td><strong>Mobile No</strong> <span>: <?= $student->mobile_no; ?></span></td>
+                                                <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+                                                    <td><strong>Mobile No</strong> <span>: <?= $student->mobile_no; ?></span></td>
+                                                <?php else: ?>
+                                                    <td><strong>Mobile No</strong> <span>: <?= \components\Helper::mask($student->mobile_no, 0, 7) ?></span></td>
+                                                <?php endif; ?>
                                                 <td><strong>Date of Birth</strong> <span>: <?= date('d-m-Y', strtotime($student->date_of_birth)); ?></span></td>
                                             </tr>
                                             <tr>
