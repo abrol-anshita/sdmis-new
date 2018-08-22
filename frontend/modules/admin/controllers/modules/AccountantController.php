@@ -27,4 +27,22 @@ class AccountantController extends StudentController
         $this->type = \common\models\Student::PAY_STATUS_UNPAID;
         return parent::actionIndex();
     }
+    
+    public function actionTransaction()
+    {
+//        try {
+            $searchModel = new \common\models\search\TransactionSearch();
+            $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+
+            return $this->render('transaction', [
+                        'searchModel' => $searchModel,
+                        'dataProvider' => $dataProvider,
+                        'actionUrl' => '',
+                        'deleteUrl' => ''
+            ]);
+//        }
+//        catch (\Exception $ex) { 
+//            throw new \components\exceptions\AppException($ex->getMessage());
+//        }
+    }
 }

@@ -88,4 +88,12 @@ class Transaction extends \yii\db\ActiveRecord
     {
         return $this->hasMany(TransactionLog::className(), ['transaction_id' => 'id']);
     }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudent()
+    {
+        return $this->hasOne(Student::className(), ['id' => 'student_id']);
+    }
 }

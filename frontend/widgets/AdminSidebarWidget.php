@@ -409,6 +409,11 @@ class AdminSidebarWidget extends Widget
                     ],
                 ]
             ],
+            'transaction' => [
+                'icon' => 'fa fa-money',
+                'url' => Url::toRoute(['/admin/modules/accountant/transaction']),
+                'name' => 'Transaction'
+            ],
         ];
     }
 
