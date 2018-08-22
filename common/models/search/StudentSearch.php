@@ -110,7 +110,12 @@ class StudentSearch extends \common\models\Student
         }
         
         if (Yii::$app->user->hasAccountantRole()) {
-            $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
+            if ($this->unpaid) {
+                $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_UNPAID]);
+            }
+            else {
+               $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);  
+            }
         }
 
         if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
