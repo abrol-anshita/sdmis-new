@@ -69,29 +69,27 @@ class AdminSidebarWidget extends Widget
         ];
 
         if (Yii::$app->user->hasModulePermission(Permission::STUDENT)) {
-            $this->menu['summary'] = [
-                'student' => [
-                    'icon' => 'fa fa-graduation-cap',
-                    'url' => 'javascript:void()',
-                    'name' => 'Student Manager',
-                    'children' => [
-                        [
-                            'icon' => 'fa fa-angle-double-right',
-                            'url' => Url::toRoute(['/admin/student/index']),
-                            'name' => 'Summary',
-                        ],
-                        [
-                            'icon' => 'fa fa-angle-double-right',
-                            'url' => Url::toRoute(['/admin/student/paid']),
-                            'name' => 'Paid',
-                        ],
-                        [
-                            'icon' => 'fa fa-angle-double-right',
-                            'url' => Url::toRoute(['/admin/student/unpaid']),
-                            'name' => 'Unpaid',
-                        ],
-                    ]
-                ],
+            $this->menu['student'] = [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Student Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/student/index']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/student/paid']),
+                        'name' => 'Paid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/student/unpaid']),
+                        'name' => 'Unpaid',
+                    ],
+                ]
             ];
         }
         if (Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
