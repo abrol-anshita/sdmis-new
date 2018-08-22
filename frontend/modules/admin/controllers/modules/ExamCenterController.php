@@ -216,7 +216,12 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
         }
         return TRUE;
     }
-
+    
+    /**
+     * Action for attendacne 
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
     public function actionAttendance()
     {
         $this->layout = false;
@@ -253,7 +258,12 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
     }
 
     /**
-     *  get practical attendance
+     * Action for practical attendance sheet
+     * @param type $pdf
+     * @param type $start
+     * @param type $end
+     * @return type
+     * @throws \components\exceptions\AppException
      */
     public function actionPracticalAttendance($pdf = NULL, $start = NULL, $end = NULL)
     {
@@ -298,48 +308,69 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
 
         return $this->render('practical-attendance');
     }
-
+    
+    /**
+     * Ajax function for getting attendence data
+     * @param type $page
+     * @param type $practical
+     * @param type $startDate
+     * @param type $toDate
+     * @return type
+     */
     public function actionAttendanceGetData($page = NULL, $practical = NULL, $startDate = NULL, $toDate = NULL)
     {
-        $offset =  ($page == 0) ? $page : ($page * ExamCenter::ATTENDANCE_RECORD_LIMIT);
+        if (Yii::$app->request->isAjax) {
+            $offset =  ($page == 0) ? $page : ($page * ExamCenter::ATTENDANCE_RECORD_LIMIT);
 
+            $queryParams = [];
+            $queryParams['offset'] = $offset;
+            $queryParams['limit'] = ExamCenter::ATTENDANCE_RECORD_LIMIT;
+            if(isset($practical) && $practical == \common\models\Subject::IS_PRACTICAL_YES) {
+                $queryParams['subjectIsPractical'] = \common\models\Subject::IS_PRACTICAL_YES;
+                $queryParams['confirmFromDate'] = $startDate;
+                $queryParams['confirmToDate'] = $toDate;
+            }
+            else {
+                $queryParams['confirmDate'] = date('Y-m-d');
+            }
+
+            $examOnDemandModel = $this->_attenanceData($queryParams);
+
+            if(empty($examOnDemandModel) || $examOnDemandModel === NULL) {
+                return \components\Helper::outputJsonResponse(['success' => 0]);
+            }
+
+            $success = 1;
+            $htmlTemplate = $this->renderAjax('partials/_attendance_summary.php', [ 'examOnDemandModel' => $examOnDemandModel, 'offset' => $offset]);
+            return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);        
+        }
+    }
+    
+    /**
+     * common function for getting attendance data
+     * @param type $queryParams
+     * @return type
+     */
+    private function _attenanceData($queryParams = []) {
+        
         $params = [];
         $params['joinUserConnection'] = true;
         $params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $examCenterModel = ExamCenter::findByUserId(Yii::$app->user->id, $params);
         
-        $queryParams = [];
+        
         $queryParams['resultCount'] = ModelCache::RETURN_ALL;
         $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $queryParams['joinStudent'] = 'student';
         $queryParams['joinSubject'] = 'subject';
         $queryParams['joinCourse'] = 'course';
         $queryParams['examCenterCode'] = $examCenterModel->code;
-        $queryParams['offset'] = $offset;
-        $queryParams['limit'] = ExamCenter::ATTENDANCE_RECORD_LIMIT;
         $queryParams['orderBy'] = ['subject.code' => SORT_ASC, 'course.code' => SORT_ASC, 'student.id' => SORT_ASC];
         $queryParams['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
         $queryParams['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;;
         $queryParams['enrollmentIsNotNull'] = true;
-
-        if(isset($practical) && $practical == \common\models\Subject::IS_PRACTICAL_YES) {
-            $queryParams['subjectIsPractical'] = \common\models\Subject::IS_PRACTICAL_YES;
-            $queryParams['confirmFromDate'] = $startDate;
-            $queryParams['confirmToDate'] = $toDate;
-        }
-        else {
-            $queryParams['confirmDate'] = date('Y-m-d');
-        }        
-
-        $examOnDemandModel = \common\models\ExamOnDemand::findByExamCenterCode($examCenterModel->code, $queryParams);
-
-        if(empty($examOnDemandModel) || $examOnDemandModel === NULL) {
-            return \components\Helper::outputJsonResponse(['success' => 0]);
-        }
-
-        $success = 1;
-        $htmlTemplate = $this->renderAjax('partials/_attendance_summary.php', [ 'examOnDemandModel' => $examOnDemandModel, 'offset' => $offset]);
-        return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);        
+        
+        return \common\models\ExamOnDemand::findByExamCenterCode($examCenterModel->code, $queryParams);
     }
 
     private function __generateExamCenterName($model)
@@ -353,5 +384,67 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
         $pincode = (isset($model->pincode)) ? ' - ' . ($model->pincode) : '';
         return $model->name . '&nbsp;&nbsp;&nbsp;' . $address1 . $address2 . $address3 . $district . $state . $pincode;
     }
+    
+    /**
+     * Export Attendance with csv
+     * @param type $pdf
+     * @param type $start
+     * @param type $end
+     * @throws \components\exceptions\AppException
+     */
+    public function actionCsvAttendance($pdf = NULL, $start = NULL, $end = NULL)
+    {
+        if (!Yii::$app->user->hasExamCenterRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        try {
+            
+            $queryParams = [];
+            if(isset($pdf) && $pdf == \common\models\Subject::IS_PRACTICAL_YES) {
+                $queryParams['subjectIsPractical'] = \common\models\Subject::IS_PRACTICAL_YES;
+                $queryParams['confirmFromDate'] = $start;
+                $queryParams['confirmToDate'] = $end;
+            }
+            else {
+                $queryParams['confirmDate'] = date('Y-m-d');
+            }
+            
+            $examOnDemandModel = $this->_attenanceData($queryParams);
+            
+            $output = "";
+            $headerFields = ['SNo','Enrollment No','Name','Medium','Subject Code & Name','AB No.','Signature'];
 
+            for ($f = 0; $f < count($headerFields); $f++):
+                $output .= '"' . $headerFields[$f] . '",';
+            endfor;
+            $output .="\r\n";
+
+            $i = 1;
+            $ids = '';
+            foreach($examOnDemandModel as $data) {
+                
+                $medium = (isset($record->student->medium_code->name)) ? $record->student->medium_code->name : '';
+                
+                $output .= '"'.$i++.'",';
+                $output .= '"'.$data->student->enrollment_no.'",';
+                $output .= '"'.$data->student->name.'",';
+                $output .= '"'.$medium.'",';
+                $output .= '"'.$data->subjectCode->code.'-'.$data->subjectCode->name.'",';
+                $output .= '"",';
+                $output .= '""';
+                
+                $output .= "\r\n";
+            }
+
+            $filename = 'attendance_'.date('d-m-Y'). '_'.time() . '.csv';
+
+            header('Content0-type: text/csv');
+            header('Content-Disposition: attachment; filename='.$filename);
+            echo $output;die;
+        }
+        catch (\Exception $ex) { 
+           throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
 }

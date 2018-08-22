@@ -227,6 +227,11 @@ ExamCenterController.Attendance = (function ($) {
         }).on('clearDate', function (selected) {
             $('.start__date').datepicker('setEndDate', null);
         });
+        
+        $(".export-csv").on('click', function(){
+            $("#practicalAttendanceForm").attr('action', baseHttpPath+'/modules/exam-center/csv-attendance');
+            $("#practicalAttendanceForm").find('[type="submit"]').trigger('click');
+        });
     };
     return {
         init: function () {

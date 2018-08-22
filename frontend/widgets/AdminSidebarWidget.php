@@ -196,16 +196,20 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Summary'
             ],
             'attendance' => [
-                'icon' => 'fa fa-file',
+                'icon' => 'fa fa-file-pdf-o',
                 'url' => Url::toRoute(['/admin/modules/exam-center/attendance']),
-                'name' => 'Attendance',
+                'name' => 'Attendance (pdf)',
                 'target' => '_blank'
+            ],
+            'attendance-csv' => [
+                'icon' => 'fa fa-file-excel-o',
+                'url' => Url::toRoute(['/admin/modules/exam-center/csv-attendance']),
+                'name' => 'Attendance (csv)'
             ],
             'practical-attendance' => [
                 'icon' => 'fa fa-file',
                 'url' => Url::toRoute(['/admin/modules/exam-center/practical-attendance']),
-                'name' => 'Practical Attendance',
-                'target' => '_blank'
+                'name' => 'Practical Attendance'
             ],
         ];
     }

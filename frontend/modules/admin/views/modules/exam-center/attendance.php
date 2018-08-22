@@ -31,17 +31,6 @@ margin:10mm 5mm;
 .pagefooter { display:none;}
 }
 </style>
-<?php if (isset(\Yii::$app->params['applicationEnv']) && \Yii::$app->params['applicationEnv'] === 'PROD'): ?>
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/deploy/app.min.js?rel=<?= Yii::$app->params['cacheBustingTimestamp']?>"></script>
-<?php else: ?>
-    <!-- Begin Core Plugins -->
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/js/jquery.min.js"></script>
-<?php endif; ?>
-    
-<script type="text/javascript">
-    var baseHttpPath = '<?= \yii\helpers\Url::base(TRUE) ?>/admin';
-    var staticPath = '<?= \Yii::$app->params['staticHttpPath'] ?>';
-</script>
 <page backtop="45mm" backbottom="10mm">
     <page_header>
         <table style="width: 100%;">
@@ -116,12 +105,31 @@ margin:10mm 5mm;
     
 </page>
 
+<div class="buttonSection" style="width:100%; text-align:center;">
+  <a href="javascript:;" class="print">Print</a>
+</div>
+
+<?php if (isset(\Yii::$app->params['applicationEnv']) && \Yii::$app->params['applicationEnv'] === 'PROD'): ?>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/deploy/app.min.js?rel=<?= Yii::$app->params['cacheBustingTimestamp']?>"></script>
+<?php else: ?>
+    <!-- Begin Core Plugins -->
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/js/jquery.min.js"></script>
+<?php endif; ?>
+    
+<script type="text/javascript">
+    var baseHttpPath = '<?= \yii\helpers\Url::base(TRUE) ?>/admin';
+    var staticPath = '<?= \Yii::$app->params['staticHttpPath'] ?>';
+</script>
 <script type="text/javascript">
 $(document).ready(function(){
 
   var practical = parseInt($('table.data').data('practical'));
   var startDate = $('table.data').data('start');
   var toDate = $('table.data').data('to');
+  
+    $('.print').on('click', function() {
+        window.print();
+    });
 
   loading(0, practical, startDate, toDate);  
 

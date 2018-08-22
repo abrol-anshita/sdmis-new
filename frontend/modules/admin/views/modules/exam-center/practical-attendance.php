@@ -29,7 +29,7 @@ $this->registerJs('ExamCenterController.attendance();');
                     <!-- Begin calendar view -->
                     <div class="is__calendar examcenter">
                         <div class="row has-margin-bottom-20">
-                            <form action="<?= \yii\helpers\Url::toRoute(['modules/exam-center/practical-attendance']) ?>">
+                            <form id="practicalAttendanceForm" action="<?= \yii\helpers\Url::toRoute(['modules/exam-center/practical-attendance']) ?>">
                                 <div class="col-md-4 col-sm-6 ">
                                     <input type="hidden" name="pdf" value="1" />
                                     <input type="text" name="start" value="" class="start__date" required="required" placeholder="FROM DATE" />
@@ -38,7 +38,8 @@ $this->registerJs('ExamCenterController.attendance();');
                                     <input type="text" name="end" value="" class="end__date" required="required" placeholder="TO DATE" />
                                 </div>
                                 <div class="col-md-4 col-sm-6 ">
-                                    <button type="submit" class="button blue small">Search</button>
+                                    <button type="submit" class="button blue small">EXPORT PDF</button>
+                                    <button class="button blue small export-csv">EXPORT CSV</button>
                                 </div>
                             </form>
                         </div>
