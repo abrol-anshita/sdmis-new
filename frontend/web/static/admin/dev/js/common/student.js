@@ -11,8 +11,8 @@ var CommonStudentController = (function ($) {
                 if (actionId == 'export') {
                     var url = elem.data('url');
                     elem.val('');
-                    window.location = baseHttpPath+'/'+url;
-                    
+                    window.location = baseHttpPath + '/' + url;
+
                 }
             });
         },
@@ -29,38 +29,64 @@ var CommonStudentController = (function ($) {
                     return;
                 }
 
-                $.ajax({
-                    type: 'POST',
-                    url: baseHttpPath + '/message-template/load-template',
-                    dataType: 'json',
-                    data: {_csrf: yii.getCsrfToken()},
-                    success: function (data, textStatus, jqXHR) {
-                        if (data.success == "1") {
-                            CommonStudentController.loadDocModal(guid, url, data.template);
-                            $(".chzn-select").chosen({width: '100%'});
-                            var init = 0;
-                            $('.messageTextarea').html('');
-                            $('.document--reason').on('change', function () {
-                                var elem = $(this);
-                                if (elem.val()) {
+                $('#notificationModal').modal('show');
+                $('.notyMessage').html('Do you really want to send email or notification to student regarding documents?');
+                $(".chzn-select").chosen({width: '100%'});
 
-                                    var message = '';
-                                    if (init > 0) {
-                                        message += '\n';
-                                    }
-                                    message += $(".document--reason option:selected").text();
-                                    $('.messageTextarea').append(message);
-                                    if (init <= 0) {
-                                        init = 1;
-                                    }
-                                }
-                                elem.val('').trigger('chosen:updated');
-                            });
+                var init = 0;
+                $('.reason, #notificationModal').val('');
+                $('.document--reason').on('change', function () {
+                    var elem = $(this);
+                    if (elem.val()) {
+                        var message = '';
+                        if (init > 0) {
+                            message += '\n';
                         }
-                    },
-                    error: function (jqXHR, textStatus, errorThrown) {
-                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        message += $(".document--reason option:selected").text();
+                        alert(message);
+                        // $('.reason, #notificationModal').append(a);
+                        $('.reason').val(function (i, text) {
+                            return text + message;
+                        });
+                        if (init <= 0) {
+                            init = 1;
+                        }
                     }
+                    elem.val('').trigger('chosen:updated');
+                });
+
+                $('.confirmMessage').off().on('click', function () {
+                    var message = $('.reason').val();
+                    if (message === "undefined" || message === "") {
+                        $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
+                                '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
+                                '<p>Oops! Reason can not be empty.</p>' +
+                                '</div>');
+                        return;
+                    }
+
+                    $.ajax({
+                        type: 'POST',
+                        url: baseHttpPath + '/' + url + '/notification',
+                        dataType: 'json',
+                        data: {studentGuid: guid, reason: message, _csrf: yii.getCsrfToken()},
+                        success: function (data, textStatus, jqXHR) {
+                            if (data.success == "1") {
+                                $('#notificationModal').modal('hide');
+                                $().ShowFlashMessages({type: 'success', message: "Student document required notification sent successfully."})
+                                window.scrollTo(0, 0);
+                            }
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        },
+                        beforeSend: function (jqXHR, settings) {
+                            $().showScreenLoader();
+                        },
+                        complete: function (jqXHR, textStatus) {
+                            $().hideScreenLoader();
+                        }
+                    });
                 });
             });
         },
@@ -76,145 +102,65 @@ var CommonStudentController = (function ($) {
                 if (typeof url === 'undefined' || url === '') {
                     return;
                 }
+                $('#notificationModal').modal('show');
+                $('.notyMessage').html('Do you really want to reject this admission?');
+                $(".chzn-select").chosen({width: '100%'});
 
-                $.ajax({
-                    type: 'POST',
-                    url: baseHttpPath + '/message-template/load-template',
-                    dataType: 'json',
-                    data: {_csrf: yii.getCsrfToken()},
-                    success: function (data, textStatus, jqXHR) {
-                        if (data.success == "1") {
-                            CommonStudentController.loadRejectAdmissionModal(guid, url, data.template);
-                            $(".chzn-select").chosen({width: '100%'});
-                            var init = 0;
-                            $('.messageTextarea').html('');
-                            $('.document--reason').on('change', function () {
-                                var elem = $(this);
-                                if (elem.val()) {
-
-                                    var message = '';
-                                    if (init > 0) {
-                                        message += '\n';
-                                    }
-                                    message += $(".document--reason option:selected").text();
-                                    $('.messageTextarea').append(message);
-                                    if (init <= 0) {
-                                        init = 1;
-                                    }
-                                }
-                                elem.val('').trigger('chosen:updated');
-                            });
+                var init = 0;
+                $('.reason').val('');
+                $('.document--reason').on('change', function () {
+                    var elem = $(this);
+                    if (elem.val()) {
+                        var message = '';
+                        if (init > 0) {
+                            message += '\n';
                         }
-                    },
-                    error: function (jqXHR, textStatus, errorThrown) {
-                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        message += $(".document--reason option:selected").text();
+                        $('.reason').val(function (i, text) {
+                            return text + message;
+                        });
+                        if (init <= 0) {
+                            init = 1;
+                        }
                     }
+                    elem.val('').trigger('chosen:updated');
                 });
+
+                $('.confirmMessage').off().on('click', function () {
+                    var message = $('.reason').val();
+                    if (message === "undefined" || message === "") {
+                        $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
+                                '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
+                                '<p>Oops! Reason can not be empty.</p>' +
+                                '</div>');
+                        return;
+                    }
+
+                    $.ajax({
+                        type: 'POST',
+                        url: baseHttpPath + '/' + url + '/reject-admission',
+                        dataType: 'json',
+                        data: {studentGuid: guid, reason: message, _csrf: yii.getCsrfToken()},
+                        success: function (data, textStatus, jqXHR) {
+                            if (data.success == "1") {
+                                window.location = window.location;
+                            }
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        },
+                        beforeSend: function (jqXHR, settings) {
+                            $().showScreenLoader();
+                        },
+                        complete: function (jqXHR, textStatus) {
+                            $().hideScreenLoader();
+                        }
+                    });
+                });
+
+
             });
         },
-        loadRejectAdmissionModal: function (guid, url, template) {
-            
-            var reason = $('.messageTextarea', '#rejectAdmissionForm').val();
-            if (reason == "undefined" || reason == "") {
-                $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
-                        '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
-                        '<p>Oops! Reason can not be empty.</p>' +
-                        '</div>');
-                return;
-            }
-            var message = 'Do you really want to reject this admission? ' + template;
-            bootbox.confirm({
-                title: "Message",
-                message: message,
-                className: "modal__wrapper",
-                buttons: {
-                    confirm: {
-                        label: 'Yes',
-                        className: 'button blue small'
-                    },
-                    cancel: {
-                        label: 'Cancel',
-                        className: 'button grey small'
-                    }
-                },
-                callback: function (result) {
-                    if (result == true) {
-                        
-                        $.ajax({
-                            type: 'POST',
-                            url: baseHttpPath + '/' + url + '/reject-admission',
-                            dataType: 'json',
-                            data: {studentGuid: guid, reason: reason, _csrf: yii.getCsrfToken()},
-                            success: function (data, textStatus, jqXHR) {
-                                if (data.success == "1") {
-                                    window.location  = window.location;
-                                }
-                            },
-                            error: function (jqXHR, textStatus, errorThrown) {
-                                $().General_ShowErrorMessage({message: jqXHR.responseText});
-                            },
-                            beforeSend: function (jqXHR, settings) {
-                                $().showScreenLoader();
-                            },
-                            complete: function (jqXHR, textStatus) {
-                                $().hideScreenLoader();
-                            }
-                        });
-                    }
-                }
-            });
-        },
-        loadDocModal: function (guid, url, template) {   
-            var reason = $('.messageTextarea', '#rejectAdmissionForm').val();
-            if (reason == "undefined" || reason == "") {
-                $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
-                        '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
-                        '<p>Oops! Reason can not be empty.</p>' +
-                        '</div>');
-                return;
-            }
-            var message = 'Do you really want to send email or notification to student regarding documents? '+ template;
-            bootbox.confirm({
-                title: "Message",
-                message: message,
-                className: "modal__wrapper",
-                buttons: {
-                    confirm: {
-                        label: 'Yes',
-                        className: 'button blue small'
-                    },
-                    cancel: {
-                        label: 'Cancel',
-                        className: 'button grey small'
-                    }
-                },
-                callback: function (result) {
-                    if (result == true) {
-                        $.ajax({
-                            type: 'POST',
-                            url: baseHttpPath + '/' + url + '/notification',
-                            dataType: 'json',
-                            data: {studentGuid: guid, reason: reason, _csrf: yii.getCsrfToken()},
-                            success: function (data, textStatus, jqXHR) {
-                                if (data.success == "1") {
-                                    $().ShowFlashMessages({type:'success', message: "Student document required notification sent successfully."})
-                                    window.scrollTo(0,0);
-                                }
-                            },
-                            error: function (jqXHR, textStatus, errorThrown) {
-                                $().General_ShowErrorMessage({message: jqXHR.responseText});
-                            },
-                            beforeSend: function (jqXHR, settings) {
-                                $().showScreenLoader();
-                            },
-                            complete: function (jqXHR, textStatus) {
-                                $().hideScreenLoader();
-                            }
-                        });
-                    }
-                }
-            });
-        }
     };
 }(jQuery));
 
@@ -222,9 +168,9 @@ CommonStudentController.CreateUpdate = (function ($) {
     var attachEvents = function () {
         AcademicYearController.fromDatePicker();
         AcademicYearController.toDatePicker();
-        
-        $('.reset').on('click', function() {
-             $('.chzn-select').val('').trigger('chosen:updated');
+
+        $('.reset').on('click', function () {
+            $('.chzn-select').val('').trigger('chosen:updated');
         });
 
         $(".exam__fromDate").datepicker({
@@ -236,7 +182,7 @@ CommonStudentController.CreateUpdate = (function ($) {
         }).on('clearDate', function (selected) {
             $('.exam__toDate').datepicker('setStartDate', null);
         });
-        
+
         $(".exam__toDate").datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true

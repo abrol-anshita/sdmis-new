@@ -14,7 +14,7 @@ $docReasonList = \common\models\MessageTemplate::findByType(\common\models\Messa
                 <h4 class="modal-title"><i class="fa fa-bell"></i>Message</h4>
             </div>
             <div class="modal-body">
-                <p>Choose a reason for disapprove this document.</p>
+                <p class="notyMessage">Choose a reason for disapprove this document.</p>
                 <div class="form-group">
                     <select class="chzn-select document--reason">
                         <option value="">Select template</option>

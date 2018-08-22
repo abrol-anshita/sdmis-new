@@ -442,6 +442,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             throw new \components\exceptions\AppException("Student reject admission reason can not be empty.");
         }
         
+        
         if (!Yii::$app->user->hasMakerRole() 
                    && !Yii::$app->user->hasOnDemandMakerRole()
                    && !Yii::$app->user->hasSubAdminRole()
@@ -531,7 +532,6 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             $updateAttr = ['approved_by', 'approved_on', 'application_status'];
         }
 
-        echo 111; die;
         $transaction = \Yii::$app->db->beginTransaction();
         try {
             if ($model->save(TRUE, $updateAttr)) {

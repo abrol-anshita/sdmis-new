@@ -2,7 +2,7 @@
     <form class="bootbox-form has-margin-top-20" id="rejectAdmissionForm">
             <div class="form-group">
                 <select class="chzn-select document--reason">
-                    <option value="">Select template</option>
+                    <option>Select template</option>
                     <?php if (!empty($messages)): ?>
                         <?php foreach ($messages as $doc): ?>
                             <option value="<?= $doc['id'] ?>"><?= $doc['template'] ?></option>
