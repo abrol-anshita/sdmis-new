@@ -62,7 +62,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         }
     }
     
-    public function actionExport()
+    public function actionDownload()
     {
         try {
             $model = new \common\models\search\StudentSearch;
@@ -187,7 +187,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         }
     }
     
-    public function actionExportold()
+    public function actionExport()
     {
         try {
             $model = new \common\models\search\StudentSearch;
@@ -199,12 +199,6 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             $searchParams = \Yii::$app->request->queryParams;
             $records = $model->search($searchParams, TRUE);
             
-            $selectedColumns = [];
-            if (isset($searchParams['options']) && !emepty($searchParams['options'])) {
-                $selectedColumns = explode('|', $searchParams['options']);
-            }
-
-
             $output = "";
             $filename = "student_".time().'.csv';
             if($this->role == \common\models\Role::ROLE_MPDD) {

@@ -106,7 +106,7 @@ class StudentSearch extends \common\models\Student
            
         ]);
         
-        if (isset($this->role) && $this->role == \common\models\Role::ROLE_MPDD) {
+        if (Yii::$app->user->hasMPDDRole()) {
             $query->innerJoin('student_study_center', 'student.id = student_study_center.student_id');
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
             $query->andFilterWhere(['student_study_center.perference' => 1]);
@@ -118,12 +118,14 @@ class StudentSearch extends \common\models\Student
               $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);  
             }
         }
-        else if (isset($this->regional_code) && !empty($this->regional_code)) {
-            $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
+        
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
 
             $paystatus = ($this->type == Student::PAY_STATUS_PAID) ? 1 : 0;
             $query->andFilterWhere(['student.pay_status' => $paystatus]);
+            $query->andFilterWhere(['student.is_nepia' => Student::IS_NEPIA_YES]);
 
             if ($this->approvedSummary) {
                 $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);

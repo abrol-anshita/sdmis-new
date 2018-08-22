@@ -93,7 +93,7 @@ var CommonStudentController = (function ($) {
                         $().showScreenLoader();
                     },
                     complete: function (jqXHR, textStatus) {
-                        $().hideScreenLoader();
+                       // $().hideScreenLoader();
                     }
                 });
             });
@@ -147,7 +147,7 @@ var CommonStudentController = (function ($) {
                         $().showScreenLoader();
                     },
                     complete: function (jqXHR, textStatus) {
-                        $().hideScreenLoader();
+                        //$().hideScreenLoader();
                     }
                 });
             });

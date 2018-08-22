@@ -24,6 +24,9 @@ class Student extends BaseStudent implements IdentityInterface
     const APPLICATION_STATUS_DOC_REQUIRED = 3; //4
     const APPLICATION_STATUS_VERIFIED = 4; //5
     
+    const IS_NEPIA_YES = 1;
+    const IS_NEPIA_NO = 0;
+    
     /**
      * @inheritdoc
      */
