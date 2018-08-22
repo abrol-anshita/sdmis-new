@@ -125,7 +125,7 @@ class StudentSearch extends \common\models\Student
 
             $paystatus = ($this->type == Student::PAY_STATUS_PAID) ? 1 : 0;
             $query->andFilterWhere(['student.pay_status' => $paystatus]);
-            $query->andFilterWhere(['student.is_nepia' => Student::IS_NEPIA_YES]);
+            $query->andFilterWhere(['student.is_nepia' => Student::IS_NEPIA_NO]);
 
             if ($this->approvedSummary) {
                 $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);

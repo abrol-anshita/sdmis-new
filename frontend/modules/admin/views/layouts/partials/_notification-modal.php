@@ -17,7 +17,7 @@ $docReasonList = \common\models\MessageTemplate::findByType(\common\models\Messa
                 <p>Choose a reason for disapprove this document.</p>
                 <div class="form-group">
                     <select class="chzn-select document--reason">
-                        <option value="">Select Reason</option>
+                        <option value="">Select template</option>
                         <?php if(!empty($docReasonList)): ?>
                             <?php foreach ($docReasonList as $doc): ?>
                                 <option value="<?= $doc['guid'] ?>"><?= $doc['template'] ?></option>

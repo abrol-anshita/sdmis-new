@@ -88,12 +88,6 @@ var CommonStudentController = (function ($) {
                     },
                     error: function (jqXHR, textStatus, errorThrown) {
                         $().General_ShowErrorMessage({message: jqXHR.responseText});
-                    },
-                    beforeSend: function (jqXHR, settings) {
-                        $().showScreenLoader();
-                    },
-                    complete: function (jqXHR, textStatus) {
-                       // $().hideScreenLoader();
                     }
                 });
             });
@@ -142,20 +136,14 @@ var CommonStudentController = (function ($) {
                     },
                     error: function (jqXHR, textStatus, errorThrown) {
                         $().General_ShowErrorMessage({message: jqXHR.responseText});
-                    },
-                    beforeSend: function (jqXHR, settings) {
-                        $().showScreenLoader();
-                    },
-                    complete: function (jqXHR, textStatus) {
-                        //$().hideScreenLoader();
                     }
                 });
             });
         },
         loadRejectAdmissionModal: function (guid, url, template) {
             
-            var reason = $('.messageBox', '#rejectAdmissionForm').val();
-            if (reason === "undefined" || reason === "") {
+            var reason = $('.messageTextarea', '#rejectAdmissionForm').val();
+            if (reason == "undefined" || reason == "") {
                 $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
                         '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
                         '<p>Oops! Reason can not be empty.</p>' +
@@ -205,8 +193,8 @@ var CommonStudentController = (function ($) {
             });
         },
         loadDocModal: function (guid, url, template) {   
-            var reason = $('.messageBox', '#rejectAdmissionForm').val();
-            if (reason === "undefined" || reason === "") {
+            var reason = $('.messageTextarea', '#rejectAdmissionForm').val();
+            if (reason == "undefined" || reason == "") {
                 $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
                         '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
                         '<p>Oops! Reason can not be empty.</p>' +
