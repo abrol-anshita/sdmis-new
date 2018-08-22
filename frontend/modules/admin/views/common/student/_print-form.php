@@ -1,0 +1,488 @@
+<!doctype html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Registration Summary</title>
+    <link rel="stylesheet" type="text/css" media="screen" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/css/style.css" />
+    <link rel="stylesheet" type="text/css" media="print" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/css/print.css" />
+    <style type="text/css" media="print">
+        @page {
+            size: auto;   /* auto is the initial value */
+            margin:0mm;/* this affects the margin in the printer settings */
+        }
+    </style>
+</head>
+<body>
+    <table width="100%" cellpadding="0" cellspacing="0">
+        <tr>
+            <td align="center" style="padding:8px;"><table cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td style="width:780px; border:solid 0.264583333mm #000000;"><table width="100%" cellpadding="0" cellspacing="0">
+                                <tr class="printBt">
+                                    <td style="width:780px; padding-bottom:15px; padding-top:15px;" align="right">
+                                        <a href="javascript:window.print()"  style=" padding:8px 22px; background:#1b4ea2; letter-spacing:1px; text-decoration:None; font-size:16px; font-weight:500; color:#fff;">Print</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td valign="top" style="border-bottom:solid 0.264583333mm #000000; padding-bottom:4px;" align="center">
+                                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main.png" class="logotop" ></td>
+                                </tr>
+                            </table>
+
+                            <!--Head Section start-->
+
+                            <table width="100%" cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td valign="top" style="width:84%;" align="left"><table width="100%" cellpadding="0" cellspacing="0">
+                                                        <tr>
+                                                            <td style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Basic Details</td>
+                                                        </tr>
+                                                    </table>
+                                                    <table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
+                                                        <tr>
+                                                            <td><strong>Name of Candidate</strong> <span>: <?= $student->name; ?> </span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><strong>Stream</strong> <span>: <?= $student->stream_code; ?> </span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><strong>Reference No.</strong> <span>: <?= $student->reference_no; ?> </span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><strong>Email</strong> <span>: <?= $student->email; ?> </span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><strong>Father's Name</strong> <span>: <?= $student->father_name; ?> </span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><strong>Mother's Name</strong> <span>: <?= $student->mother_name; ?></span></td>
+                                                        </tr>
+                                                        <?php if ($student->orphan_id != 117) { ?>
+                                                            <tr>
+                                                                <td><strong>Guardian's / Institution's Name</strong> <span>: <?= $student->guardian_name ? $student->guardian_name : 'N/A'; ?> </span></td>
+                                                            </tr>
+                                                        <?php } ?>
+                                                    </table></td>
+                                                <td valign="top" style="width:2%;" align="left">&nbsp;</td>
+                                                <td style="width:14%;" align="right"><table width="100%" cellpadding="0" cellspacing="0">
+                                                        <tr>
+                                                            <td valign="middle" width="100%" style=" height:108px; border:solid 0.264583333mm #000000; text-align:center; font-size:9px;">
+                                                                <?php if (array_key_exists(\common\models\StudentDocument::PHOTO, $studentDocuments)): ?>
+                                                                    <img src="<?= $studentDocuments[\common\models\StudentDocument::PHOTO] ?>" width="450" height="450" class="possportimg">
+                                                                <?php endif; ?>
+
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td valign="top" width="100%"><table width="100%" cellpadding="0" cellspacing="0">
+                                                                    <tr>
+                                                                        <td height="3"></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td style="border:solid 0.264583333mm #000000;"><table width="100%" cellpadding="0" cellspacing="0">
+                                                                                <tr>
+                                                                                    <td height="30" style="border-bottom:solid 0.264583333mm #000000;">
+                                                                                        <?php if (array_key_exists(\common\models\StudentDocument::SIGNATURE, $studentDocuments)): ?>
+                                                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::SIGNATURE] ?>" width="100" height="60" style="margin: 0 auto;display: block;">
+                                                                                        <?php endif; ?>
+                                                                                    </td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td height="30" align="center" valign="middle" style="font-size:9px; color:#000;"> Signature of the Learner</td>
+                                                                                </tr>
+                                                                            </table></td>
+                                                                    </tr>
+                                                                </table></td>
+                                                        </tr>
+                                                    </table></td>
+                                            </tr>
+                                        </table></td>
+                                </tr>
+                            </table>
+
+                            <!-- Head Section end--> 
+                            <!--....................-->
+
+                            <table cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td width="50%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Permanent Address Details</td>
+                                                <td width="50%" style="background:#e3e4e4; border-left:solid 0.264583333mm #000000; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Correspondence Address Details</td>
+                                            </tr>
+                                        </table>
+                                        <table width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td style="width:49.5%"><table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
+                                                        <tr>
+                                                            <td><strong>House / Flat No</strong> <span>: <?= $student->house_number; ?> </span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><strong>Street / Village</strong> <span>: <?= $student->street; ?>, <?= $student->village; ?> </span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><strong>State/UT</strong> <span>: <?= \common\models\location\State::getName($student->state_code); ?></span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><strong>District</strong> <span>: <?= \common\models\location\District::getName($student->district_code); ?> </span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><strong>Pin Code</strong> <span>: <?= $student->pincode; ?></span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><strong>Telephone</strong> <span>: <?= $student->std_code; ?> <?= $student->telephone ? $student->telephone : 'N/A'; ?> </span></td>
+                                                        </tr>
+                                                    </table></td>
+                                                <td style="width:1%"></td>
+                                                <td style="width:49.5%"><table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
+                                                        <tr>
+                                                            <td><strong>House / Flat No</strong> <span>: <?= $student->cros_house_number; ?> </span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><strong>Street / Village</strong> <span>: <?= $student->cros_street; ?>, <?= $student->cros_village; ?> </span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><strong>State/UT</strong> <span>: <?= \common\models\location\State::getName($student->cros_state_code); ?></span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><strong>District</strong> <span>: <?= \common\models\location\District::getName($student->cros_district_code); ?> </span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><strong>Pin Code</strong> <span>: <?= $student->cros_pincode; ?></span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><strong>Telephone</strong> <span>: <?= $student->cros_std_code; ?> <?= $student->cros_telephone ? $student->cros_telephone : 'N/A'; ?> </span></td>
+                                                        </tr>
+                                                    </table></td>
+                                            </tr>
+                                        </table></td>
+                                </tr>
+                            </table>
+
+                            <!--....................--> 
+                            <!--....................-->
+
+                            <table cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Other Details</td>
+                                            </tr>
+                                        </table>
+                                        <table width="100%" cellpadding="0" cellspacing="0" class="detailTable threeColumn">
+                                            <tr>
+                                                <td><strong>Aadhaar No</strong> <span>: <?= $student->aadhaar_number; ?></span></td>
+                                                <td><strong>Mobile No</strong> <span>: <?= $student->mobile_no; ?></span></td>
+                                                <td><strong>Date of Birth</strong> <span>: <?= date('d-m-Y', strtotime($student->date_of_birth)); ?></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Gender</strong> <span>: <?= $student->gender; ?></span></td>
+                                                <td><strong>Identity Type</strong> <span>: <?= $student->identity_type; ?></span></td>
+                                                <td><strong>Identity No</strong> <span>: <?= $student->identity_no; ?></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Social Category / Caste</strong> <span>: <?= \common\models\ListType::getListTypeName($student->social_class_id); ?></span></td>
+                                                <td><strong>Disability</strong> <span>: <?= \common\models\ListType::getListTypeName($student->disability_id); ?></span></td>
+                                                <td><strong>Ex-serviceman</strong> <span>: <?= \common\models\ListType::getListTypeName($student->is_exserviceman); ?></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Orphan</strong> <span>: <?= \common\models\ListType::getListTypeName($student->orphan_id); ?></span></td>
+                                                <td><strong>Course Applied For</strong> <span>: <?= \common\models\Course::getNameByCode($student->course_code); ?></span></td>
+                                                <td><strong>Medium of Study</strong> <span>: <?= \common\models\Medium::getName($student->medium_code); ?></span></td>
+                                            </tr>
+                                            <?php if ($student->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
+                                                <tr>
+                                                    <td><strong>Persuing Pilot Licence</strong> <span>: <?= !empty($student->persuing_pilot_licence) ? 'Yes' : 'No'; ?></span></td>
+                                                    <td><strong>Existing Learner</strong> <span>: <?= !empty($student->existing_learner) ? 'Yes' : 'No'; ?></span></td>
+                                                    <td><strong>Enrollment No</strong> <span>: <?= $student->enrollment_no ? $student->enrollment_no : 'N/A'; ?></span></td>
+                                                </tr>
+                                            <?php } ?>
+                                            <tr>
+                                                <td><strong>Your Previous Qualification</strong> <span>: <?= \common\models\ListType::getListTypeName($student->previous_qualification_id); ?></span></td>
+                                                <td><strong>Are You Applying Under Part Admission or Dual Enrollment</strong> <span>: <?= \common\models\ListType::getListTypeName($student->part_admission); ?></span></td>
+                                                <td><strong></strong> <span></span></td>
+                                            </tr>
+
+
+                                        </table></td>
+                                </tr>
+                            </table>
+
+                            <!--....................--> 
+
+                            <!--....................-->
+                            <?php if ($student->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
+                                <table cellpadding="0" cellspacing="0" width="100%">
+                                    <tr>
+                                        <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
+                                                <tr>
+                                                    <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Xth Board Exam Details</td>
+                                                </tr>
+                                            </table>
+                                            <table width="100%" cellpadding="0" cellspacing="0" class="detailTable twoColumn">
+                                                <tr>
+                                                    <td><strong>Year of Passing</strong> <span>: <?= $student->x_passing_year; ?></span></td>
+                                                    <td><strong>Roll Number</strong> <span>: <?= $student->x_roll_number; ?></span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="2"><strong style="width:15%">Board</strong> <span style="width:83%">: <?= \common\models\Board::getName($student->x_board); ?></span></td>
+                                                </tr>
+                                            </table></td>
+                                    </tr>
+                                </table>
+                            <?php } ?>
+
+
+                            <!--....................--> 
+
+                            <!--....................-->
+
+                            <table cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Optional Details</td>
+                                            </tr>
+                                        </table>
+                                        <table width="100%" cellpadding="0" cellspacing="0" class="detailTable threeColumn">
+                                            <tr>
+                                                <td><strong>Disadvantaged Group</strong> <span>: <?= \common\models\ListType::getListTypeName($student->disadvantage_group_id); ?></span></td>
+                                                <td><strong>Mother Tongue</strong> <span>: <?= \common\models\ListType::getListTypeName($student->mother_tongue_id); ?></span></td>
+                                                <td><strong>Nationality</strong> <span>: <?= \common\models\ListType::getListTypeName($student->nationality_id); ?></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Religion</strong> <span>: <?= \common\models\ListType::getListTypeName($student->religion_id); ?></span></td>
+                                                <td><strong>Father's Edu. Qualification</strong> <span>: <?= \common\models\ListType::getListTypeName($student->father_educational_qualification_id); ?></span></td>
+                                                <td><strong>Mother's Edu. Qualification</strong> <span>: <?= \common\models\ListType::getListTypeName($student->mother_educational_qualification_id); ?></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Place of Residence</strong> <span>: <?= \common\models\ListType::getListTypeName($student->residence_place_id); ?></span></td>
+                                                <td><strong>Your Geographical Area</strong> <span>: <?= \common\models\ListType::getListTypeName($student->geographical_area_id); ?></span></td>
+                                                <td><strong>Employment</strong> <span>: <?= \common\models\ListType::getListTypeName($student->employment_id); ?></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Extra Curricular</strong> <span>: <?= \common\models\ListType::getListTypeName($student->extra_curricular_id); ?></span></td>
+                                                <td><strong>Annual Family Income</strong> <span>: <?= \common\models\ListType::getListTypeName($student->annual_family_income_id); ?></span></td>
+                                                <td><strong>Economically Backward Class</strong> <span>: <?= \common\models\ListType::getListTypeName($student->economically_backward_class_id); ?></span></td>
+                                            </tr>
+                                        </table></td>
+                                </tr>
+                            </table>
+
+                            <!--....................--> 
+
+                            <!--....................-->
+
+                            <table cellpadding="0" cellspacing="0" width="100%" style="margin-top:22px;">
+                                <tr>
+                                    <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Previous Qualification Details</td>
+                                            </tr>
+                                        </table>
+                                        <table width="100%" cellpadding="0" cellspacing="0" class="detailTable twoColumn">
+                                            <tr>
+                                                <td><strong>Roll No</strong> <span>: <?= $student->previous_roll_number; ?></span></td>
+                                                <td><strong>Year of Passing</strong> <span>: <?= $student->previous_year_of_passing; ?></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2"><strong style="width:15%">Board</strong> <span style="width:83%">: <?= \common\models\Board::getName($student->previous_board); ?></span></td>
+                                            </tr>
+                                        </table></td>
+                                </tr>
+                            </table>
+
+                            <!--....................--> 
+
+                            <!--....................-->
+                            <table cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;">
+                                        <table width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Previous Subject Details</td>
+                                            </tr>
+                                        </table>
+                                        <table width="100%" cellpadding="0" cellspacing="0" class="detailTable subjectsColumn">
+                                            <thead>
+                                                <tr>
+                                                    <td><span>#</span></td>
+                                                    <td><span>Subject</span></td>
+                                                    <td><span>TOC</span></td>
+                                                    <td><span>Theory Marks</span></td>
+                                                    <td><span>Practical Marks</span></td>
+                                                    <td><span>Total</span></td>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <?php
+                                                    if (!empty($studentPreviousSubjects)) {
+                                                        $i = 1;
+                                                        ?>
+                                                        <?php foreach ($studentPreviousSubjects as $studentPrevSubject): ?>
+                                                            <tr>
+                                                                <td><?= $i++; ?></td>
+                                                                <td><?= $studentPrevSubject['subject_name']; ?></td>
+                                                                <td><?= $studentPrevSubject['is_transfer_of_credit'] == 1 ? 'Yes' : 'No'; ?></td>
+                                                                <td><?= $studentPrevSubject['transfer_of_credit_thory_mark'] ?></td>
+                                                                <td><?= $studentPrevSubject['transfer_of_credit_practical_mark'] ?></td>
+                                                                <td><?= $studentPrevSubject['transfer_of_credit_thory_mark'] + $studentPrevSubject['transfer_of_credit_practical_mark'] ?></td>
+                                                            </tr>
+                                                        <?php endforeach; ?>
+                                                    <?php } ?>
+                                            </tbody>
+                                            
+                                        </table></td>
+                                </tr>
+                            </table>
+                            <table cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;">
+                                        <table width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Subjects</td>
+                                            </tr>
+                                        </table>
+                                        <table width="100%" cellpadding="0" cellspacing="0" class="detailTable threeColumn subjectsColumn">
+                                            <?php
+                                            if (!empty($subjects)) {
+                                                $i = 1;
+                                                ?>
+                                                <?php foreach (array_chunk($subjects, 3) as $value): ?>
+                                                    <tr>
+                                                        <?php foreach ($value as $val) { ?>
+                                                            <td><strong>Subject <?= $i++ ?></strong> <span>: <?= $val ?></span></td>
+                                                        <?php } ?>
+                                                        <?php
+                                                        $chunkCount = count($value);
+                                                        if ($chunkCount === 1) {
+                                                            echo '<td><strong></strong> <span></span></td>';
+                                                            echo '<td><strong></strong> <span></span></td>';
+                                                        } elseif ($chunkCount === 2) {
+                                                            echo '<td><strong></strong> <span></span></td>';
+                                                        }
+                                                        ?>
+                                                    </tr>
+                                                <?php endforeach; ?>
+                                            <?php } ?>
+                                        </table></td>
+                                </tr>
+                            </table>
+
+                            <!--....................-->
+                            <?php if ($student->stream_code <= 2) { ?>
+                                <table cellpadding="0" cellspacing="0" width="100%">
+                                    <tr>
+                                        <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
+                                                <tr>
+                                                    <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Study Centers</td>
+                                                </tr>
+                                            </table>
+                                            <table width="100%" cellpadding="0" cellspacing="0" class="detailTable twoColumn">
+                                                <?php if (!empty($studentStudyCentes)) { ?>
+                                                    <?php foreach ($studentStudyCentes as $studyCenter): ?>
+                                                        <tr>
+                                                            <td colspan="2"><strong style="width:15%">Name</strong> <span style="width:83%">: <?= $studyCenter['code'] . ' -- ' . $studyCenter['name']; ?></span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><strong>Address</strong> <span>: <?= $studyCenter['address1'] . ', ' . $studyCenter['address2'] . ', ' . $studyCenter['address3']; ?></span></td>
+                                                            <td><strong>Preference</strong> <span>: <?= $studyCenter['perference']; ?></span></td>
+                                                        </tr>
+                                                    <?php endforeach; ?>
+                                                <?php } ?>
+                                            </table></td>
+                                    </tr>
+                                </table>
+                            <?php } ?>
+
+                            <?php if ($student->stream_code >= 3) { ?>
+                                <table cellpadding="0" cellspacing="0" width="100%">
+                                    <tr>
+                                        <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
+                                                <tr>
+                                                    <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Exam Centers</td>
+                                                </tr>
+                                            </table>
+                                            <table width="100%" cellpadding="0" cellspacing="0" class="detailTable twoColumn">
+                                                <?php if (!empty($studentExamCentes)) { ?>
+                                                    <?php foreach ($studentExamCentes as $examCenter): ?>
+                                                        <tr>
+                                                            <td colspan="2"><strong style="width:15%">Name</strong> <span style="width:83%">: <?= $examCenter['name']; ?></span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><strong>Subject</strong> <span>: <?= $examCenter['subject_code'] ?> - <?= $examCenter['subjectName'] ?></span></td>
+                                                            <td><strong>Proposed Date</strong> <span>: <?= date('d-m-Y', strtotime($examCenter['proposed_date'])) ?></span></td>
+                                                        </tr>
+                                                    <?php endforeach; ?>
+                                                <?php } ?>
+                                            </table></td>
+                                    </tr>
+                                </table>
+                            <?php } ?>
+                            <!--....................-->
+
+                            <table cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;">
+
+                                        <table width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Fee Details</td>
+                                            </tr>
+                                        </table>
+
+                                        <table width="100%" cellpadding="0" cellspacing="0" class="detailTable threeColumn">
+                                            <tr>
+                                                <td><strong>Registration Fees</strong> <span>: <?= $studentFees['registrationFees'] . '.00' ?></span></td>
+                                                <td><strong>Online Application Fees</strong> <span>: <?= $studentFees['applicationFees'] ?></span></td>
+                                                <td><strong>Total Fees</strong> <span>: <?= $studentFees['totalFees'] ?></span></td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!--....................-->
+
+
+                            <!--....................-->
+
+<!--            <table cellpadding="0" cellspacing="0" width="100%">
+  <tr>
+    <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;">
+   
+   
+      <table width="100%" cellpadding="0" cellspacing="0">
+        <tr>
+          <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Payment Mode</td>
+        </tr>
+      </table>
+      
+      <table width="100%" cellpadding="0" cellspacing="0" class="detailTable paycolumn ">
+        <tr>
+          <td><strong>UBI</strong> <span>: &#10006;</span></td>
+          <td><strong>IDBI</strong> <span>: &#10004;</span></td>
+          <td><strong>ICICI</strong> <span>: &#10006;</span></td>
+          <td><strong>CSC Wallet</strong> <span>: &#10006;</span></td>
+        </tr>
+        </table>
+   
+    </td>
+    </tr>
+    </table>-->
+                            <!--....................-->
+
+                        </td>
+                    </tr>
+                </table></td>
+        </tr>
+    </table>
+    <script>
+        function myFunction() {
+            window.print();
+        }
+    </script>
+</body>
+</html>

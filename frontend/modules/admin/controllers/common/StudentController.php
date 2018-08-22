@@ -824,5 +824,38 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             }
         }
     }
+    
+    public function actionPrintForm($guid = NULL)
+    {
+        if($guid == NULL){
+            throw new \components\exceptions\AppException('guid can not be null');
+        }
+        
+        $student = Student::findByGuid($guid, [
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($student)){
+            throw new \components\exceptions\AppException('No student found with guid');
+        }
+        
+        $subjects = \common\models\StudentSubject::getStudentSubject($student->id);
+        $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($student->id);
+        $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($student->id);
+        $studentDocuments = \yii\helpers\ArrayHelper::map(\common\models\StudentDocument::getDocuments($student->id), 'type', 'cdn_path');
+        $studentFees = \common\models\StudentFee::getStudentFeesByStudentId($student->id);
+        $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($student->id, [
+                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ]);
+        return $this->renderAjax('/common/student/_print-form', [
+                    'student' => $student,
+                    'subjects' => $subjects,
+                    'studentPreviousSubjects' => $studentPreviousSubjects,
+                    'studentStudyCentes' => $studentStudyCentes,
+                    'studentExamCentes' => $studentExamCentes,
+                    'studentDocuments' => $studentDocuments,
+                    'studentFees' => $studentFees
+        ]);
+    }
 
 }

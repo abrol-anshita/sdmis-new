@@ -441,6 +441,32 @@ class StudentFee extends BaseStudentFee
         return $list;
     }
     
+    public static function getStudentFeesByStudentId($studentId) 
+    {
+        $list = [];
+        $data = self::findByStudentId($studentId, [
+                    'module' => self::MODULE_REGISTRATION,
+        ]);
+        if (empty($data)) {
+            return $list;
+        }
+        $feeDetails = StudentFeeDetail::findByStudentFeesId($data['id'], [
+                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+        ]);
+        $list['totalFees'] = $data['total_fee'];
+        $total = 0;
+        foreach ($feeDetails as $key => $value) {
+            if($value['component_type'] == 'application_form_fee'){
+                $list['applicationFees'] = $value['component_amount'];
+            }else{
+                $total += $value['component_amount'];
+            }
+        }
+        $list['registrationFees'] = $total;
+        $list['id'] = $data['id'];
+        return $list;
+    }
+    
     public static function checkShortFee($studentId)
     {
         $data = self::findByStudentId($studentId, [
