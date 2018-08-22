@@ -109,7 +109,7 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
                     <span class="is__review-section__list--field">Stream</span>
                     <span class="is__review-section__list--detail"><?= $model->streamCode->name ?></span>
                 </li>
-                <?php if (Yii::$app->user->hasAdminRole()): ?>
+                <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
                     <li>
                         <span class="is__review-section__list--field">Email</span>
                         <span class="is__review-section__list--detail">
@@ -130,7 +130,7 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
                         </span>
                     </li>
                 <?php endif; ?>
-                <?php if (Yii::$app->user->hasAdminRole()): ?>
+                <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
                     <li>
                         <span class="is__review-section__list--field">Mobile</span>
                         <span class="is__review-section__list--detail"><?= $model->mobile_no ?></span>

@@ -126,21 +126,19 @@ $this->registerJs('CommonStudentController.export();');
                                 [
                                     'attribute' => 'email',
                                     'filter' => false,
-                                    'visible' => Yii::$app->user->hasAdminRole(),
+                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                       $emailArr = explode('@', $model->email);
-                                        $maskData = \components\Helper::mask($emailArr[0], 0, (strlen($emailArr[0]) - 3));
-                                        return $maskData . '@' . $emailArr[1];
+                                       return $model->email;
                                     },
                                 ],
                                 [
                                     'attribute' => 'mobile_no',
                                     'filter' => false,
-                                    'visible' => Yii::$app->user->hasAdminRole(),
+                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        return components\Helper::mask($model->mobile_no, 0, 7);
+                                        return $model->mobile_no;
                                     },
                                 ],
                                 [
@@ -148,7 +146,7 @@ $this->registerJs('CommonStudentController.export();');
                                     'label' => 'Book Status',
                                     'format' => 'raw',
                                     'filter' => false,
-                                    'visible' => ($role == \common\models\Role::ROLE_MPDD) ? TRUE : FALSE,
+                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMPDDRole()),
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
                                         if ($model->is_books_sent) {
@@ -184,8 +182,8 @@ $this->registerJs('CommonStudentController.export();');
                                     'class' => 'yii\grid\ActionColumn',
                                     'visibleButtons'=>[
                                         'delete' => Yii::$app->user->hasAdminRole(),
-                                        'hall-ticket' => Yii::$app->user->hasSubAdminRole(),
-                                        'id-card' => Yii::$app->user->hasSubAdminRole()
+                                        'hall-ticket' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
+                                        'id-card' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()
                                     ],
                                     'template' => '{update}{bookStatus}{delete}{print}{hall-ticket}{id-card}',
                                     'buttons' => [
