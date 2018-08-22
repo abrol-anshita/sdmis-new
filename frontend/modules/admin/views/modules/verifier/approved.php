@@ -9,8 +9,6 @@ $this->title = 'Approved Student Manager';
             $this->render('/common/student/index.php', [
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider,
-                'type' => $type,
-                'role' => $role,
                 'title' => $this->title,
                 'actionUrl' => 'modules/verifier/view-details',
                 'searchUrl' => 'modules/verifier/index'

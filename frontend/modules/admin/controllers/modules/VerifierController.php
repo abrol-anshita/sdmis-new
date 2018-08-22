@@ -23,15 +23,13 @@ class VerifierController extends StudentController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
-        $this->role = \common\models\Role::ROLE_VERIFIER;
-        $this->type = \common\models\Student::PAY_STATUS_PAID;
         $this->regionalCode = $userConnectionModel['regional_code'];
         return parent::beforeAction($action);
     }
     
     public function actionApproved()
     {
-        $this->approvedSummary = TRUE;
+        $this->approved = TRUE;
         return parent::actionIndex();
     }
 }

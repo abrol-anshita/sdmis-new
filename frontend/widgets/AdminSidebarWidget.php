@@ -70,9 +70,28 @@ class AdminSidebarWidget extends Widget
 
         if (Yii::$app->user->hasModulePermission(Permission::STUDENT)) {
             $this->menu['summary'] = [
-                'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['/admin/student/index']),
-                'name' => 'Student Summary'
+                'student' => [
+                    'icon' => 'fa fa-graduation-cap',
+                    'url' => 'javascript:void()',
+                    'name' => 'Student Manager',
+                    'children' => [
+                        [
+                            'icon' => 'fa fa-angle-double-right',
+                            'url' => Url::toRoute(['/admin/student/index']),
+                            'name' => 'Summary',
+                        ],
+                        [
+                            'icon' => 'fa fa-angle-double-right',
+                            'url' => Url::toRoute(['/admin/student/paid']),
+                            'name' => 'Paid',
+                        ],
+                        [
+                            'icon' => 'fa fa-angle-double-right',
+                            'url' => Url::toRoute(['/admin/student/unpaid']),
+                            'name' => 'Unpaid',
+                        ],
+                    ]
+                ],
             ];
         }
         if (Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
@@ -114,7 +133,7 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Dashboard'
             ],
             'student' => [
-                'icon' => 'fa fa-location-arrow',
+                'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
                 'name' => 'Student Manager',
                 'children' => [
@@ -142,7 +161,7 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Dashboard'
             ],
             'student' => [
-                'icon' => 'fa fa-location-arrow',
+                'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
                 'name' => 'Student Manager',
                 'children' => [
@@ -245,8 +264,25 @@ class AdminSidebarWidget extends Widget
             ],
             'student' => [
                 'icon' => 'fa fa-graduation-cap',
-                'url' => Url::toRoute(['/admin/student/index']),
+                'url' => 'javascript:void()',
                 'name' => 'Student Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/student/index']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/student/paid']),
+                        'name' => 'Paid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/student/unpaid']),
+                        'name' => 'Unpaid',
+                    ],
+                ]
             ],
             'deleted-student' => [
                 'icon' => 'fa fa-trash',
@@ -393,7 +429,7 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Dashboard'
             ],
             'student' => [
-                'icon' => 'fa fa-location-arrow',
+                'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
                 'name' => 'Student Manager',
                 'children' => [
@@ -437,7 +473,7 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Dashboard'
             ],
             'student' => [
-                'icon' => 'fa fa-location-arrow',
+                'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
                 'name' => 'Student Manager',
                 'children' => [

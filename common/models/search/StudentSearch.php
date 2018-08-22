@@ -30,11 +30,8 @@ class StudentSearch extends \common\models\Student
     public $to_date;
     public $is_existing_learner;
     public $is_toc = NULL;
-    public $type;
-    public $role;
     public $regional_code;
     public $study_center_id;
-    public $onDemand = FALSE;
     public $publisher_download_date;
     public $is_books_sent;
     public $pay_status;
@@ -43,9 +40,9 @@ class StudentSearch extends \common\models\Student
     public $exam_to_date;
     public $aadhaar_number;
     
-    public $paidSummary = FALSE;
-    public $approvedSummary = FALSE;
-    public $unpaidSummary = FALSE;
+    public $paid = FALSE;
+    public $approved = FALSE;
+    public $unpaid = FALSE;
     
 
     /**
@@ -54,7 +51,7 @@ class StudentSearch extends \common\models\Student
     public function rules()
     {
         return [
-            [['name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'role', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number'], 'string'],
+            [['name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number'], 'string'],
             [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status'], 'integer']
         ];
     }
@@ -112,22 +109,35 @@ class StudentSearch extends \common\models\Student
             $query->andFilterWhere(['student_study_center.perference' => 1]);
         }
         
-
-        if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
-            if(!empty($this->regional_code)) {
-              $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);  
+        if (Yii::$app->user->hasAccountantRole()) {
+            if ($this->unpaid) {
+                $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_UNPAID]);
+            }
+            else {
+               $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);  
             }
         }
-        
+
+        if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
+            if (!empty($this->regional_code)) {
+                $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
+            }
+            if ($this->paid) {
+                $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_PAID]);
+            }
+            if ($this->unpaid) {
+                $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_UNPAID]);
+            }
+        }
+
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
 
-            $paystatus = ($this->type == Student::PAY_STATUS_PAID) ? 1 : 0;
-            $query->andFilterWhere(['student.pay_status' => $paystatus]);
+            $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
             $query->andFilterWhere(['student.is_nepia' => Student::IS_NEPIA_NO]);
 
-            if ($this->approvedSummary) {
+            if ($this->approved) {
                 $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
             }
             else {
@@ -135,13 +145,11 @@ class StudentSearch extends \common\models\Student
             }
         }
 
-        if ($this->onDemand) {
+        if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE]]);
-        
-            $paystatus = ($this->type == Student::PAY_STATUS_PAID) ? 1 : 0;
-            $query->andFilterWhere(['student.pay_status' => $paystatus]);
+            $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
             
-            if ($this->approvedSummary) {
+            if ($this->approved) {
                 $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
             }
             else { 
@@ -149,7 +157,10 @@ class StudentSearch extends \common\models\Student
             }  
         }
     
-        if ($this->onDemand || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
+        if (Yii::$app->user->hasOnDemandMakerRole() 
+                || Yii::$app->user->hasOnDemandCheckerRole() 
+                || Yii::$app->user->hasAdminRole() 
+                || Yii::$app->user->hasSubAdminRole()) {
             
             if (isset($this->exam_from_date) && !empty($this->exam_from_date)) {
                 $query->innerJoin('exam_on_demand', 'exam_on_demand.student_id = student.id');
@@ -189,7 +200,6 @@ class StudentSearch extends \common\models\Student
         
         $query->andFilterWhere(['like', 'student.reference_no', $this->reference_no]);
         $query->andFilterWhere(['like', 'student.enrollment_no', $this->enrollment_no]);
-
         $query->orderBy(['student.created_on' => SORT_DESC]);
 
         

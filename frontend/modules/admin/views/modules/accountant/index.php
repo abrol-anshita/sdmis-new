@@ -11,8 +11,6 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
             $this->render('/common/student/index.php', [
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider,
-                'type' => $type,
-                'role' => $role,
                 'title' => $this->title,
                 'actionUrl' => 'modules/accountant/view-details',
                 'searchUrl' => 'modules/accountant/index',

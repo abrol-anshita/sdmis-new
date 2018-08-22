@@ -26,8 +26,10 @@ $this->title = 'Dashboard';
                                     </thead>
                                     <tbody>
                                         <?php if ($totalStudentModel !== NULL): ?> 
-                                            <?php $i = 1;
-                                            foreach ($totalStudentModel as $course => $student): ?>
+                                            <?php
+                                            $i = 1;
+                                            foreach ($totalStudentModel as $course => $student):
+                                                ?>
                                                 <tr>
                                                     <td><?= $i++; ?></td>
                                                     <td><a href="<?= \yii\helpers\Url::toRoute(['modules/regional/study-center', 'code' => $course]) ?>" class="link-blue"><?= $student['name'] ?></a></td>
@@ -38,10 +40,8 @@ $this->title = 'Dashboard';
                                                     <td><?= isset($student['Pending']) ? $student['Pending'] : 0 ?></td>
                                                     <td><?= isset($student['Rejected']) ? $student['Rejected'] : 0 ?></td>
                                                 </tr>
-
                                             <?php endforeach; ?>
-<?php endif; ?>
-
+                                        <?php endif; ?>
                                     </tbody>
                                 </table>
                             </div>
