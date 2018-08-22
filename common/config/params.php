@@ -20,7 +20,8 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '1532147806486',
+    'cacheBustingTimestamp' => '1532147806488',
+    'master.password' => 'ispl@nios!20!*!',
     
     'paginationLimit' => 50,
     

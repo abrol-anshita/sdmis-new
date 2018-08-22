@@ -5,6 +5,8 @@ use yii\grid\GridView;
 use \yii\helpers\Url;
 
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
+
+$this->registerJs('CommonStudentController.export();');
 ?>
 <div class="row">
     <div class="col-md-12 col-sm-12 col-xs-12">
@@ -16,6 +18,15 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                         <div class="section-head--title"><?= $title ?></div>
                         <div class="section-head__optionSets">
                             <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
+                            <div class="section-head__optionSets--dropdown cog-select hide">
+                                <select class="chzn-select moreActionPerform">
+                                    <option value="">More Action</option>
+                                    <option value="export" data-toggle="exportModal">Export</option>
+                                    <?php if (Yii::$app->user->hasAdminRole()): ?>
+                                        <option value="delete">Delete</option>
+                                    <?php endif; ?>
+                                </select>
+                            </div>
                         </div>
                     </div>
                     <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
@@ -41,7 +52,6 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                else if(common\models\StudentDocument::isReUploadedDocument($model->id)) {
                                   return ['class' => 'warning']; 
                                }
-                               
                                if($model->application_status == common\models\Student::APPLICATION_STATUS_VERIFIED) {
                                    return ['class' => 'info']; 
                                }
@@ -232,4 +242,40 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
             </div>
         </section>
     </div> 
+</div>
+
+<div id="exportModal" class="modal modal__wrapper fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">Export Options</h4>
+            </div>
+            <div class="modal-body">
+                <table class="table">
+                    <tbody>
+                        <tr>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="reference_no"> <span>Reference Number</span></label></td>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="enrollment_no"> <span>Enrollment Number</span></label></td>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="name"> <span>Name</span></label></td>
+                        </tr>
+                        <tr>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="stream_code"> <span>Stream</span></label></td>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="course_code"> <span>Course</span></label></td>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="medium_code"> <span>Medium</span></label></td>
+                        </tr>
+                       <tr>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="application_staus"> <span>Status</span></label></td>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="state_code"> <span>State</span></label></td>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="created_on"> <span>Date</span></label></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="button grey small" data-dismiss="modal">Close</button>
+                <button type="button" class="button blue small exportForm">Export</button>
+            </div>
+        </div>
+    </div>
 </div>

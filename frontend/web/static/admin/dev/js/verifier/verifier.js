@@ -83,12 +83,16 @@ var VerifierController = (function ($) {
                           
                             var message = "Do you really want to confirm this admission ?";
                             if(typeof data.studyCenter !== "undefined" && data.studyCenter !== "") {
-                               message += "<br/><strong>Study Center : </strong>"+data.studyCenter; 
+                               message += "<br/><br/><strong>Study Center : </strong>"+data.studyCenter; 
                             }
                             
                             if(typeof data.enrollment !== "undefined" && data.enrollment !== "") {
-                               message += "<br/><strong>Enrollment : </strong>"+data.enrollment;   
+                               message += "<br/><br/><strong>Enrollment : </strong>"+data.enrollment;   
                             }
+                            
+                            message += '<div class="form-group has-margin-top-20">'+
+                                '<textarea class="form-conrol confirm-message" placeholder="Write a confirm message..."></textarea>'+
+                            '</div>';
                             
                             bootbox.confirm({
                                 title: "Confirm",
@@ -106,11 +110,12 @@ var VerifierController = (function ($) {
                                 },
                                 callback: function (result) {
                                     if (result == '1') {
+                                        var message = $('.confirm-message').val();
                                         $.ajax({
                                             type: 'POST',
                                             url: baseHttpPath + '/' + url + '/verify-admission',
                                             dataType: 'json',
-                                            data: {studentGuid: guid, _csrf: yii.getCsrfToken()},
+                                            data: {studentGuid: guid, message: message,  _csrf: yii.getCsrfToken()},
                                             success: function (data, textStatus, jqXHR) {
                                                 if (data.success == "1") {
                                                     window.location = window.location;
@@ -142,6 +147,66 @@ var VerifierController = (function ($) {
                     },
                     complete: function (jqXHR, textStatus) {
                         $().hideScreenLoader();
+                    }
+                });
+            });
+        },
+        reApproveDocument: function () {
+            $('.reApproveDoc').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this); 
+                var studentGuid = $(elem).closest('.action--block').data('guid');
+                var mid = $(elem).closest('.action--block').data('mid');
+                var url = $(elem).closest('.action--block').data('url');
+                if (typeof studentGuid === 'undefined' || studentGuid === '') {
+                    return;
+                }
+                if (typeof mid === 'undefined' || mid === '') {
+                    return;
+                }
+                if (typeof url === 'undefined' || url === '') {
+                    return;
+                }
+              
+                bootbox.confirm({
+                    title: "Confirm",
+                    message: "Do you really want to re approve this document?",
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            $.ajax({
+                                type: 'POST',
+                                url: baseHttpPath + '/' + url + '/document',
+                                dataType: 'json',
+                                data: {studentGuid: studentGuid, mediaId: mid, approved: 1,   _csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                            elem.next('.reject').remove();
+                                            elem.removeClass('reApproveDoc').off();
+                                            elem.text('Approved');
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    $().showScreenLoader();
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    $().hideScreenLoader();
+                                }
+                            });
+                        }
                     }
                 });
             });
@@ -279,64 +344,6 @@ var VerifierController = (function ($) {
                     });
                 });
             });
-        },
-        rejectAdmission: function () {
-            $('.rejectAdmission').on('click', function (e) {
-                e.preventDefault();
-                var elem = $(this);
-                var guid = $(elem).data('guid');
-                if (typeof guid === 'undefined' || guid === '') {
-                    return;
-                }
-                
-                var url = $(elem).closest('.action-btn').data('url');
-                if (typeof url === 'undefined' || url === '') {
-                    return;
-                }
-                
-                bootbox.confirm({
-                    title: "Confirm",
-                    message: 'Do you really want to reject this admission? <form class="bootbox-form" id="rejectAdmissionForm"><div><div class="checkbox"><label><input class="bootbox-input bootbox-input-checkbox" name="contentType" value="4" type="radio">&nbsp;&nbsp;Due to Documents</label></div><div class="checkbox"><label><input class="bootbox-input bootbox-input-checkbox" value="3" name="contentType" type="radio" checked>&nbsp;&nbsp;Criteria Not Match</label></div></div></form>',
-                    className: "modal__wrapper",
-                    buttons: {
-                        confirm: {
-                            label: 'Yes',
-                            className: 'button blue small'
-                        },
-                        cancel: {
-                            label: 'Cancel',
-                            className: 'button grey small'
-                        }
-                    },
-                    callback: function (result) {
-                        if (result == true) {
-                            var type = $('input[name=contentType]:checked', '#rejectAdmissionForm').val();
-                            $.ajax({
-                                type: 'POST',
-                                url: baseHttpPath + '/' + url + '/reject-admission',
-                                dataType: 'json',
-                                data: {studentGuid: guid, type: type, _csrf: yii.getCsrfToken()},
-                                success: function (data, textStatus, jqXHR) {
-                                    if (data.success == "1") {
-                                        window.location = window.location;
-                                    }
-                                },
-                                error: function (jqXHR, textStatus, errorThrown) {
-                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
-                                },
-                                beforeSend: function (jqXHR, settings) {
-                                    $().showScreenLoader();
-                                },
-                                complete: function (jqXHR, textStatus) {
-                                    $().hideScreenLoader();
-                                }
-                            });
-                        }
-                    }
-                });
-
-
-            });
         }
     };
 }(jQuery));
@@ -347,7 +354,7 @@ VerifierController.Summary = (function ($) {
         VerifierController.disApproveDocument();
         VerifierController.verifyAdmission();
         VerifierController.confirmAdmission();
-        VerifierController.rejectAdmission();
+        VerifierController.reApproveDocument();
     };
     return {
         init: function () {

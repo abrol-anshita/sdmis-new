@@ -48,6 +48,7 @@ return [
             'controllerMap' => [
                 'upload-file' => 'frontend\modules\admin\controllers\common\UploadFileController',
                 'loc' => 'frontend\modules\admin\controllers\common\LocationController',
+                'message-template' => 'frontend\modules\admin\controllers\common\MessageController',
             ],
         ],
     ],

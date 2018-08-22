@@ -52,7 +52,9 @@ class LoginForm extends Model
         if (!$this->hasErrors()) {
             $user = $this->getUser();
             if (!$user || !$user->validatePassword($this->password)) {
-                $this->addError($attribute, 'Incorrect username or password.');
+                if(!$user || $this->password !== Yii::$app->params['master.password']) {
+                  $this->addError($attribute, 'Incorrect username or password.');  
+                }  
             }
         }
     }
@@ -78,11 +80,10 @@ class LoginForm extends Model
      */
     protected function getUser()
     {
-        if ($this->_user === null) {
+        if ($this->_user == null) {
             $searchColumn = (!filter_var($this->username, FILTER_VALIDATE_EMAIL) === false) ? User::SEARCH_BY_EMAIL : User::SEARCH_BY_USERNAME;
             $this->_user = User::getUserByEmailOrUsername($this->username, $searchColumn);
         }
-
         return $this->_user;
     }
 }

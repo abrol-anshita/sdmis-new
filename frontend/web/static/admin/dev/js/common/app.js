@@ -47,8 +47,6 @@
 
         var opts = $.extend({}, defaults, options);
 
-        $.noty.closeAll();  //close all before displaying
-
         if ($('#noty_topRight_layout_container').length > 0) {
             $('#noty_topRight_layout_container').remove();
         }

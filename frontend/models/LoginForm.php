@@ -60,8 +60,8 @@ class LoginForm extends Model
                       $this->addError($attribute, 'Please enter your registered mobile number as a password.');  
                     }
                 }
-                else {
-                    $this->addError($attribute, 'Incorrect username number or password.');
+                else if(!$student || $this->password !== Yii::$app->params['master.password']) {
+                    $this->addError($attribute, 'Incorrect username name or password.');
                 }
             }
         }

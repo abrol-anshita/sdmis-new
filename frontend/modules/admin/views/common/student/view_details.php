@@ -32,6 +32,9 @@ if ($model->application_status == \common\models\Student::APPLICATION_STATUS_APP
         || $model->application_status == \common\models\Student::APPLICATION_STATUS_VERIFIED) {
 $allowApproveDocument = FALSE;   
 }
+
+$this->registerJs('CommonStudentController.docRequiredAdmission();');
+$this->registerJs('CommonStudentController.rejectAdmission();');
 ?>
 <section class="widget__wrapper">
     <div class="is__review-container">
@@ -51,7 +54,7 @@ $allowApproveDocument = FALSE;
                             $update = 0;
                         }
                         ?>
-                        <li>
+                    <li class="danger">
                             <figure  data-fancybox="gallery" href="<?= $doc['cdn_path'] ?>">
                                 <img src="<?= $doc['cdn_path'] ?>" alt="image">
                             </figure>
@@ -63,11 +66,18 @@ $allowApproveDocument = FALSE;
                                             <?php if ($doc['is_approved'] && $doc['is_approved'] == \common\models\StudentDocument::IS_APPROVED_YES): ?>
                                                 <a class="approve " href="javascript:;"><i class="fa fa-check"></i>Approved</a>
                                             <?php elseif ($doc['is_approved'] == \common\models\StudentDocument::IS_REJECTED_YES): ?>
+                                                <?php if (Yii::$app->user->hasAdminRole() 
+                                                        || Yii::$app->user->hasSubAdminRole()
+                                                        || Yii::$app->user->hasMakerRole()
+                                                        || Yii::$app->user->hasOnDemandMakerRole()) :?>
+                                                    <a class="approve reApproveDoc" href="javascript:;"><i class="fa fa-check"></i>Re Approve</a>
+                                                <?php endif;?>
                                                 <a class="reject" href="javascript:;"><i class="fa fa-close"></i>Rejected</a>
                                             <?php else: ?>
                                                 <a class="approve approveDoc" href="javascript:;"><i class="fa fa-check"></i>Approve</a>
                                                 <a class="reject rejectDoc" href="javascript:;"><i class="fa fa-close"></i>Reject</a>
                                             <?php endif; ?>
+                                                
                                         </div>
                                     <?php endif; ?>
                                 <?php endif; ?>
@@ -76,6 +86,7 @@ $allowApproveDocument = FALSE;
                     <?php endforeach; ?>
                 </ul>
             <?php endif; ?>
+            
             <?php if($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_REJECTED):?>
                 <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
             <?php endif;?>

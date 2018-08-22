@@ -11,6 +11,7 @@ use Yii;
  * @property int $student_id
  * @property int $user_id
  * @property int $student_document_id
+ * @property string $type
  * @property string $message
  * @property int $user_created_by
  * @property int $student_created_by
@@ -40,6 +41,7 @@ class Notification extends \yii\db\ActiveRecord
         return [
             [['student_id', 'user_id', 'student_document_id', 'user_created_by', 'student_created_by', 'created_on'], 'integer'],
             [['message'], 'string'],
+            [['type'], 'string', 'max' => 100],
             [['student_created_by'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_created_by' => 'id']],
             [['student_document_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudentDocument::className(), 'targetAttribute' => ['student_document_id' => 'id']],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
@@ -58,6 +60,7 @@ class Notification extends \yii\db\ActiveRecord
             'student_id' => Yii::t('app', 'Student ID'),
             'user_id' => Yii::t('app', 'User ID'),
             'student_document_id' => Yii::t('app', 'Student Document ID'),
+            'type' => Yii::t('app', 'Type'),
             'message' => Yii::t('app', 'Message'),
             'user_created_by' => Yii::t('app', 'User Created By'),
             'student_created_by' => Yii::t('app', 'Student Created By'),

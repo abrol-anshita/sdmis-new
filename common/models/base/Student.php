@@ -97,6 +97,7 @@ use Yii;
  * @property string $post_office
  * @property string $tracking_no
  * @property int $form_step
+ * @property int $transaction_id
  * @property int $application_status
  * @property int $pay_status
  * @property string $registration_date
@@ -106,6 +107,13 @@ use Yii;
  * @property int $is_active
  * @property int $is_deleted
  * @property int $is_ftl
+ * @property int $is_processed
+ * @property int $verified_by
+ * @property int $rejected_by
+ * @property int $approved_by
+ * @property int $verified_on
+ * @property int $rejected_on
+ * @property int $approved_on
  * @property int $modified_by
  * @property int $created_by
  * @property int $modified_on
@@ -114,24 +122,25 @@ use Yii;
  * @property ExamOnDemand[] $examOnDemands
  * @property Notification[] $notifications
  * @property Notification[] $notifications0
+ * @property User $verifiedBy
+ * @property User $rejectedBy
+ * @property User $approvedBy
  * @property StudyCenter $studyCenter
  * @property AcademicYear $academicYearCode
  * @property Block $blockCode
  * @property Country $countryCode
  * @property Course $courseCode
+ * @property Country $crosCountryCode
+ * @property District $crosDistrictCode
+ * @property State $crosStateCode
  * @property District $districtCode
  * @property Medium $mediumCode
+ * @property Board $previousBoard
  * @property Regional $regionalCode
  * @property State $stateCode
  * @property Stream $streamCode
- * @property Board $previousBoard
- * @property Country $crosCountryCode
- * @property State $crosStateCode
- * @property District $districtCode0
  * @property StudentDocument[] $studentDocuments
  * @property StudentFee[] $studentFees
- * @property StudentFee[] $studentFees0
- * @property StudentFee[] $studentFees1
  * @property StudentStudyCenter[] $studentStudyCenters
  * @property StudentSubject[] $studentSubjects
  * @property Transaction[] $transactions
@@ -152,7 +161,7 @@ class Student extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['academic_year_code', 'stream_code', 'block_code', 'course_code', 'regional_code', 'study_center_id', 'existing_learner', 'country_code', 'state_code', 'district_code', 'medium_code', 'cros_country_code', 'cros_state_code', 'cros_district_code', 'cros_pincode', 'same_as_permanent_address', 'social_class_id', 'is_exserviceman', 'disability_id', 'disadvantage_group_id', 'orphan_id', 'mother_tongue_id', 'nationality_id', 'religion_id', 'previous_qualification_id', 'part_admission', 'father_educational_qualification_id', 'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id', 'annual_family_income_id', 'economically_backward_class_id', 'previous_board', 'x_board', 'is_enrolled_in_science', 'is_email_verified', 'is_mobile_verified', 'exam_center', 'exam_center_country', 'exam_center_state', 'exam_center_district', 'study_center_country', 'study_center_state', 'study_center_district', 'is_books_sent', 'form_step', 'application_status', 'pay_status', 'is_nepia', 'command_id', 'is_army_ward', 'is_active', 'is_deleted', 'is_ftl', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
+            [['academic_year_code', 'stream_code', 'block_code', 'course_code', 'regional_code', 'study_center_id', 'existing_learner', 'country_code', 'state_code', 'district_code', 'medium_code', 'cros_country_code', 'cros_state_code', 'cros_district_code', 'cros_pincode', 'same_as_permanent_address', 'social_class_id', 'is_exserviceman', 'disability_id', 'disadvantage_group_id', 'orphan_id', 'mother_tongue_id', 'nationality_id', 'religion_id', 'previous_qualification_id', 'part_admission', 'father_educational_qualification_id', 'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id', 'annual_family_income_id', 'economically_backward_class_id', 'previous_board', 'x_board', 'is_enrolled_in_science', 'is_email_verified', 'is_mobile_verified', 'exam_center', 'exam_center_country', 'exam_center_state', 'exam_center_district', 'study_center_country', 'study_center_state', 'study_center_district', 'is_books_sent', 'form_step', 'transaction_id', 'application_status', 'pay_status', 'is_nepia', 'command_id', 'is_army_ward', 'is_active', 'is_deleted', 'is_ftl', 'is_processed', 'verified_by', 'rejected_by', 'approved_by', 'verified_on', 'rejected_on', 'approved_on', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
             [['date_of_birth', 'publisher_download_date', 'registration_date'], 'safe'],
             [['gender', 'publishers_comments'], 'string'],
             [['guid'], 'string', 'max' => 40],
@@ -164,21 +173,27 @@ class Student extends \yii\db\ActiveRecord
             [['mobile_no'], 'string', 'max' => 10],
             [['std_code', 'telephone', 'cros_std_code', 'cros_telephone'], 'string', 'max' => 11],
             [['application_for', 'previous_year_of_passing', 'book_status', 'post_office', 'tracking_no'], 'string', 'max' => 100],
+            [['reference_no'], 'unique'],
+            [['enrollment_no'], 'unique'],
+            [['guid'], 'unique'],
             [['email'], 'unique'],
+            [['verified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['verified_by' => 'id']],
+            [['rejected_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['rejected_by' => 'id']],
+            [['approved_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['approved_by' => 'id']],
             [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['block_code' => 'code']],
             [['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['country_code' => 'code']],
             [['course_code'], 'exist', 'skipOnError' => true, 'targetClass' => Course::className(), 'targetAttribute' => ['course_code' => 'code']],
+            [['cros_country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['cros_country_code' => 'code']],
+            [['cros_district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['cros_district_code' => 'code']],
+            [['cros_state_code'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['cros_state_code' => 'code']],
             [['district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['district_code' => 'code']],
             [['medium_code'], 'exist', 'skipOnError' => true, 'targetClass' => Medium::className(), 'targetAttribute' => ['medium_code' => 'code']],
+            [['previous_board'], 'exist', 'skipOnError' => true, 'targetClass' => Board::className(), 'targetAttribute' => ['previous_board' => 'code']],
             [['regional_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_code' => 'code']],
             [['state_code'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['state_code' => 'code']],
             [['stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Stream::className(), 'targetAttribute' => ['stream_code' => 'code']],
-            [['previous_board'], 'exist', 'skipOnError' => true, 'targetClass' => Board::className(), 'targetAttribute' => ['previous_board' => 'code']],
-            [['cros_country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['cros_country_code' => 'code']],
-            [['cros_state_code'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['cros_state_code' => 'code']],
-            [['district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['district_code' => 'code']],
         ];
     }
 
@@ -278,6 +293,7 @@ class Student extends \yii\db\ActiveRecord
             'post_office' => Yii::t('app', 'Post Office'),
             'tracking_no' => Yii::t('app', 'Tracking No'),
             'form_step' => Yii::t('app', 'Form Step'),
+            'transaction_id' => Yii::t('app', 'Transaction ID'),
             'application_status' => Yii::t('app', 'Application Status'),
             'pay_status' => Yii::t('app', 'Pay Status'),
             'registration_date' => Yii::t('app', 'Registration Date'),
@@ -287,6 +303,13 @@ class Student extends \yii\db\ActiveRecord
             'is_active' => Yii::t('app', 'Is Active'),
             'is_deleted' => Yii::t('app', 'Is Deleted'),
             'is_ftl' => Yii::t('app', 'Is Ftl'),
+            'is_processed' => Yii::t('app', 'Is Processed'),
+            'verified_by' => Yii::t('app', 'Verified By'),
+            'rejected_by' => Yii::t('app', 'Rejected By'),
+            'approved_by' => Yii::t('app', 'Approved By'),
+            'verified_on' => Yii::t('app', 'Verified On'),
+            'rejected_on' => Yii::t('app', 'Rejected On'),
+            'approved_on' => Yii::t('app', 'Approved On'),
             'modified_by' => Yii::t('app', 'Modified By'),
             'created_by' => Yii::t('app', 'Created By'),
             'modified_on' => Yii::t('app', 'Modified On'),
@@ -316,6 +339,30 @@ class Student extends \yii\db\ActiveRecord
     public function getNotifications0()
     {
         return $this->hasMany(Notification::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getVerifiedBy()
+    {
+        return $this->hasOne(User::className(), ['id' => 'verified_by']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getRejectedBy()
+    {
+        return $this->hasOne(User::className(), ['id' => 'rejected_by']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getApprovedBy()
+    {
+        return $this->hasOne(User::className(), ['id' => 'approved_by']);
     }
 
     /**
@@ -361,6 +408,30 @@ class Student extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
+    public function getCrosCountryCode()
+    {
+        return $this->hasOne(Country::className(), ['code' => 'cros_country_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCrosDistrictCode()
+    {
+        return $this->hasOne(District::className(), ['code' => 'cros_district_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCrosStateCode()
+    {
+        return $this->hasOne(State::className(), ['code' => 'cros_state_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
     public function getDistrictCode()
     {
         return $this->hasOne(District::className(), ['code' => 'district_code']);
@@ -372,6 +443,14 @@ class Student extends \yii\db\ActiveRecord
     public function getMediumCode()
     {
         return $this->hasOne(Medium::className(), ['code' => 'medium_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPreviousBoard()
+    {
+        return $this->hasOne(Board::className(), ['code' => 'previous_board']);
     }
 
     /**
@@ -401,38 +480,6 @@ class Student extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getPreviousBoard()
-    {
-        return $this->hasOne(Board::className(), ['code' => 'previous_board']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getCrosCountryCode()
-    {
-        return $this->hasOne(Country::className(), ['code' => 'cros_country_code']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getCrosStateCode()
-    {
-        return $this->hasOne(State::className(), ['code' => 'cros_state_code']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getCrosDistrictCode()
-    {
-        return $this->hasOne(District::className(), ['code' => 'cros_district_code']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
     public function getStudentDocuments()
     {
         return $this->hasMany(StudentDocument::className(), ['student_id' => 'id']);
@@ -442,22 +489,6 @@ class Student extends \yii\db\ActiveRecord
      * @return \yii\db\ActiveQuery
      */
     public function getStudentFees()
-    {
-        return $this->hasMany(StudentFee::className(), ['created_by' => 'id']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getStudentFees0()
-    {
-        return $this->hasMany(StudentFee::className(), ['modified_by' => 'id']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getStudentFees1()
     {
         return $this->hasMany(StudentFee::className(), ['student_id' => 'id']);
     }

@@ -13,6 +13,12 @@ use common\models\base\Notification as BaseNotification;
 class Notification extends BaseNotification
 {
     
+    const TYPE_CONFIRM_ADMISSION = 'CONFIRM';
+    const TYPE_REJECT_ADMISSION = 'REJECT';
+    const TYPE_DOC_REQUIRED = 'DOC_REQUIRED';
+    const TYPE_DOC_REJECTED = 'DOC_REJECTED';
+    
+    
       /**
      * @inheritdoc
      */

@@ -1,13 +1,13 @@
 <?php
 
 $this->registerJs('CommonStudentController.createUpdate();');
-
+$searchParams = Yii::$app->request->queryParams;
 $form = yii\bootstrap\ActiveForm::begin([
     'action' => (isset($url) && !empty($url)) ? yii\helpers\Url::toRoute([$url]) : '',
     'method' => 'GET',
 ]);
 ?>
-<div class="filters-wrapper">
+<div class="filters-wrapper" <?= (isset($searchParams['StudentSearch']) && !empty($searchParams['StudentSearch'])) ? "style='display:block;'": "" ?>>
     <ul>
         <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
             <li>
