@@ -43,7 +43,7 @@ var CommonStudentController = (function ($) {
                             message += '\n';
                         }
                         message += $(".document--reason option:selected").text();
-                        alert(message);
+                      
                         // $('.reason, #notificationModal').append(a);
                         $('.reason').val(function (i, text) {
                             return text + message;
