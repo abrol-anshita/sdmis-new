@@ -18,15 +18,15 @@ $this->registerJs('CommonStudentController.export();');
                         <div class="section-head--title"><?= $title ?></div>
                         <div class="section-head__optionSets">
                             <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
-                            <div class="section-head__optionSets--dropdown cog-select hide">
-                                <select class="chzn-select moreActionPerform">
-                                    <option value="">More Action</option>
-                                    <option value="export" data-toggle="exportModal">Export</option>
-                                    <?php if (Yii::$app->user->hasAdminRole()): ?>
-                                        <option value="delete">Delete</option>
-                                    <?php endif; ?>
-                                </select>
-                            </div>
+                             <?php if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
+                                <div class="section-head__optionSets--dropdown cog-select hide">
+
+                                    <select class="chzn-select moreActionPerform">
+                                        <option value="">More Action</option>
+                                        <option value="export">Export</option>
+                                    </select>
+                                </div>
+                            <?php endif;?>
                         </div>
                     </div>
                     <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>

@@ -73,117 +73,42 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             $model->onDemand = $this->onDemand;
             $searchParams = \Yii::$app->request->queryParams;
             $studentData = $model->search($searchParams, TRUE);
-            
-            $selectedColumns = [];
-            
-            $filename = "student_".time().'.csv';
-            if (isset($searchParams['options']) && !emepty($searchParams['options'])) {
-                $selectedColumns = explode('|', $searchParams['options']);
-            }
-            
-            $mappingFields = [
-                'reference_no' => 'REFERENCE',
-                'enrollment_no' => 'ENROLLMENT',
-                'name' => 'NAME',
-                'course_code' => 'COURSE',
-                'stream_code' => 'STREAM',
-                'medium_code' => 'MEDIUM'
-            ];
-            
-            if (empty($selectedColumns) && Yii::$app->user->hasOnDemandMakerRole()) {
-                $selectedColumns = [
-                    'reference_no', 'name'
+
+            $filename = "student_" . time() . '.csv';
+            if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole()) {
+                $mappingFields = [
+                    'reference_no' => 'REFERENCE',
+                    'name' => 'NAME',
                 ];
             }
 
-            $headerFields = $orderList = [];
+            $headerFields = $columns = [];
             foreach ($mappingFields as $key => $field) {
-                if (\yii\helpers\ArrayHelper::isIn($key, $selectedColumns)) {
-                    $headerFields[] = $field;
-                    $orderList[] = $key;
-                }
+                $headerFields[] = $field;
+                $columns[] = $key;
             }
-            
+
             $output = "";
             for ($f = 0; $f < count($headerFields); $f++) {
                 $output .= '"' . $headerFields[$f] . '",';
             }
             $output .= "\r\n";
-            
-            if(!empty($studentData)) {
-                foreach($studentData as $student) {
-                    
-                    $output .= '"'.$data->regional_code.'",';
-                }
-            }
-            
 
-            if($this->role == \common\models\Role::ROLE_MPDD) {
-                $headerFields = ['REGION','ENROL','ENROL_N','NAME','FNAME','MNAME','GNAME','ADD1','ADD2','ADD3','STATE','DISTT','PIN','COURSE','MEDIUM','AINO1', 'RC_CODE','Subject1','Subject2','Subject3','Subject4','Subject5','AddSubject1','AddSubject2','DownDate'];
-                
-                
-                
-                $i = 1;
-                $ids = '';
-                foreach($records as $data) {
-
-                    $subjects = \common\models\StudentSubject::getStudentSubject($data->id);
-                    $studyCenter = (isset($data->studyCenter->code)) ? $data->studyCenter->code : '';
-
-                    if (empty($data->publisher_download_date)) {
-                        $ids .=  "'". $data->id. "', ";
+            if (!empty($studentData)) {
+                foreach ($studentData as $student) {
+                    for ($j = 0; $j < count($columns); $j++) {
+                        $output .= '"' . $student->{$columns[$j]} . '",';
                     }
-                    
-                    $state = (empty($data->state_code)) ? '': $data->stateCode->name;
-                    $district = (empty($data->district_code)) ? '': $data->districtCode->name;
-                    $course = (empty($data->course_code)) ? "" : $data->courseCode->name;
-                            
-                    $output .= '"'.$data->regional_code.'",';
-                    $output .= '"'.$data->reference_no.'",';
-                    $output .= '"'.$data->enrollment_no.'",';
-                    $output .= '"'.$data->name.'",';
-                    $output .= '"'.$data->father_name.'",';
-                    $output .= '"'.$data->mother_name.'",';
-                    $output .= '"",';
-                    $output .= '"'.$data->house_number.'",';
-                    $output .= '"'.$data->street.'",';
-                    $output .= '"'.$data->village.'",';
-                    $output .= '"'.$state.'",';
-                    $output .= '"'.$district.'",';
-                    $output .= '"'.$data->pincode.'",';
-                    $output .= '"'.$course.'",';
-                    $output .= '"'.$data->medium_code.'",';
-                    $output .= '"'.$studyCenter.'",';
-                    $output .= '"'.$data->regional_code.'",';
-
-                    foreach ($subjects as $key => $subject) {
-                        $output .= '"'.$subject.'",';
-                    }
-
-                    for ($i=count($subjects); $i < 7; $i++) { 
-                        $output .= '"",';
-                    }
-                    
-                    $output .= '"'.date('d-m-Y').'",';
                     $output .= "\r\n";
-                    $i++;
                 }
-                
-                $ids = rtrim($ids, ", ");
-                if(!empty($ids)) {
-                    \common\models\Student::updateAll(['publisher_download_date' => date('Y-m-d')], "id IN ({$ids})");
-                }
-
-                $filename = 'publisher_' . time() . '.csv';
             }
-
-            header('Content0-type: text/csv');
-            header('Content-Disposition: attachment; filename='.$filename);
-            echo $output;
-            Yii::$app->end();
+            
+            $response = Yii::$app->getResponse();
+            $response->setDownloadHeaders($filename);
+            $response->content = $output;
         }
-        catch (\Exception $ex) { 
-           throw new \components\exceptions\AppException($ex->getMessage());
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
     
