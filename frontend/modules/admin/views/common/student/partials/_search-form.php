@@ -77,7 +77,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             ])->label(FALSE);
             ?>
         </li>
-        <?php if (\Yii::$app->user->hasAdminRole()): ?>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
             <li>
                 <?=
                 $form->field($model, 'aadhaar_number')->textInput([
@@ -182,7 +182,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     )->label(FALSE);
             ?>
         </li>
-        <?php if (Yii::$app->user->identity->role_id == \common\models\Role::ROLE_MPDD): ?>
+        <?php if (Yii::$app->user->hasMPDDRole()): ?>
             <li>
                 <?=
                         $form->field($model, 'is_existing_learner', [
@@ -233,7 +233,7 @@ $form = yii\bootstrap\ActiveForm::begin([
         <li class="action-button">
             <button type="reset" value="Reset" class="button blue small has-margin-left-10 reset">Reset</button>
         </li>
-        <?php if(Yii::$app->user->identity->role_id == \common\models\Role::ROLE_MPDD): ?>
+        <?php if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
         <li class="action-button">
             <a href="javascript:;" class="button blue small exportStudent">Export</a>
         </li>

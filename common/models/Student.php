@@ -641,6 +641,7 @@ class Student extends BaseStudent implements IdentityInterface
         return [
             self::APPLICATION_STATUS_PENDING => 'Pending',
             self::APPLICATION_STATUS_REJECTED => 'Rejected',
+            self::APPLICATION_STATUS_VERIFIED => 'Verified',
             self::APPLICATION_STATUS_DOC_REQUIRED => 'Document Required'
         ];
     }

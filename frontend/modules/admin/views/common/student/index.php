@@ -46,18 +46,18 @@ $this->registerJs('CommonStudentController.export();');
                                 'nextPageLabel' => 'Next',
                             ],
                             'rowOptions' => function ($model) {
-                               if(common\models\StudentDocument::isRejectedDocument($model->id)) {
-                                  return ['class' => 'danger']; 
-                               }
-                               else if(common\models\StudentDocument::isReUploadedDocument($model->id)) {
-                                  return ['class' => 'warning']; 
-                               }
-                               if($model->application_status == common\models\Student::APPLICATION_STATUS_VERIFIED) {
-                                   return ['class' => 'info']; 
-                               }
-                               if($model->application_status == common\models\Student::APPLICATION_STATUS_REJECTED) {
-                                   return ['class' => 'danger']; 
-                               }
+                                if ($model->application_status == common\models\Student::APPLICATION_STATUS_VERIFIED) {
+                                    return ['class' => 'success'];
+                                }
+                                if ($model->application_status == common\models\Student::APPLICATION_STATUS_REJECTED) {
+                                    return ['class' => 'danger'];
+                                }
+                                if (common\models\StudentDocument::isRejectedDocument($model->id)) {
+                                    return ['class' => 'danger'];
+                                }
+                                else if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
+                                    return ['class' => 'primary'];
+                                }
                             },
                             'columns' => [
                                 ['class' => 'yii\grid\SerialColumn'],
