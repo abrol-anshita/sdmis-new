@@ -67,7 +67,7 @@ var CommonStudentController = (function ($) {
                             CommonStudentController.loadDocModal(guid, url, data.template);
                             $(".chzn-select").chosen({width: '100%'});
                             var init = 0;
-                            $('.messageBox').html('');
+                            $('.messageTextarea').html('');
                             $('.document--reason').on('change', function () {
                                 var elem = $(this);
                                 if (elem.val()) {
@@ -77,7 +77,7 @@ var CommonStudentController = (function ($) {
                                         message += '\n';
                                     }
                                     message += $(".document--reason option:selected").text();
-                                    $('.messageBox').append(message);
+                                    $('.messageTextarea').append(message);
                                     if (init <= 0) {
                                         init = 1;
                                     }
@@ -115,7 +115,7 @@ var CommonStudentController = (function ($) {
                             CommonStudentController.loadRejectAdmissionModal(guid, url, data.template);
                             $(".chzn-select").chosen({width: '100%'});
                             var init = 0;
-                            $('.messageBox').html('');
+                            $('.messageTextarea').html('');
                             $('.document--reason').on('change', function () {
                                 var elem = $(this);
                                 if (elem.val()) {
@@ -125,7 +125,7 @@ var CommonStudentController = (function ($) {
                                         message += '\n';
                                     }
                                     message += $(".document--reason option:selected").text();
-                                    $('.messageBox').append(message);
+                                    $('.messageTextarea').append(message);
                                     if (init <= 0) {
                                         init = 1;
                                     }

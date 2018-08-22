@@ -124,9 +124,6 @@ var VerifierController = (function ($) {
                                             error: function (jqXHR, textStatus, errorThrown) {
                                                 $().General_ShowErrorMessage({message: jqXHR.responseText});
                                             },
-                                            beforeSend: function (jqXHR, settings) {
-                                                $().showScreenLoader();
-                                            },
                                             complete: function (jqXHR, textStatus) {
                                                 $().hideScreenLoader();
                                             }
@@ -136,18 +133,17 @@ var VerifierController = (function ($) {
                             });
                         }
                         else {
+                        $().hideScreenLoader();
                            $().General_ShowErrorMessage({message: 'Oops! Student Regional Center or Course or Stream data missing.'}); 
                         }
                     },
                     error: function (jqXHR, textStatus, errorThrown) {
+                        $().hideScreenLoader();
                         $().General_ShowErrorMessage({message: jqXHR.responseText});
                     },
                     beforeSend: function (jqXHR, settings) {
                         $().showScreenLoader();
                     },
-                    complete: function (jqXHR, textStatus) {
-                        $().hideScreenLoader();
-                    }
                 });
             });
         },
