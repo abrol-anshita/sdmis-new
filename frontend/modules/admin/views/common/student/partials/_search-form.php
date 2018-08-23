@@ -5,6 +5,10 @@ $searchParams = Yii::$app->request->queryParams;
 $form = yii\bootstrap\ActiveForm::begin([
     'action' => (isset($url) && !empty($url)) ? yii\helpers\Url::toRoute([$url]) : '',
     'method' => 'GET',
+    'options' => [
+        'autocomplete' => 'off'
+    ]
+    
 ]);
 ?>
 <div class="filters-wrapper" <?= (isset($searchParams['StudentSearch']) && !empty($searchParams['StudentSearch'])) ? "style='display:block;'": "" ?>>
@@ -14,7 +18,8 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <?=
                 $form->field($model, 'from_date')->textInput([
                     'class' => 'c9n-ippt from__date',
-                    'placeholder' => 'From Date'
+                    'placeholder' => 'From Date',
+                    'autocomplete' => 'off'
                 ])->label(FALSE);
                 ?>
             </li>
@@ -22,7 +27,8 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <?=
                 $form->field($model, 'to_date')->textInput([
                     'class' => 'c9n-ippt to__date',
-                    'placeholder' => 'To Date'
+                    'placeholder' => 'To Date',
+                    'autocomplete' => 'off'
                 ])->label(FALSE);
                 ?>
             </li>
@@ -32,7 +38,8 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <?=
                 $form->field($model, 'exam_from_date')->textInput([
                     'class' => 'c9n-ippt from__date',
-                    'placeholder' => 'Exam From Date'
+                    'placeholder' => 'Exam From Date',
+                    'autocomplete' => 'off'
                 ])->label(FALSE);
                 ?>
             </li>
@@ -40,7 +47,8 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <?=
                 $form->field($model, 'exam_to_date')->textInput([
                     'class' => 'c9n-ippt to__date',
-                    'placeholder' => 'Exam To Date'
+                    'placeholder' => 'Exam To Date',
+                    'autocomplete' => 'off'
                 ])->label(FALSE);
                 ?>
             </li>    
@@ -49,7 +57,8 @@ $form = yii\bootstrap\ActiveForm::begin([
             <?=
             $form->field($model, 'reference_no')->textInput([
                 'class' => 'c9n-ippt',
-                'placeholder' => 'Reference Number'
+                'placeholder' => 'Reference Number',
+                'autocomplete' => 'off'
             ])->label(FALSE);
             ?>
         </li>
@@ -57,7 +66,8 @@ $form = yii\bootstrap\ActiveForm::begin([
             <?=
             $form->field($model, 'enrollment_no')->textInput([
                 'class' => 'c9n-ippt',
-                'placeholder' => 'Enrollment Number'
+                'placeholder' => 'Enrollment Number',
+                'autocomplete' => 'off'
             ])->label(FALSE);
             ?>
         </li>
@@ -65,7 +75,8 @@ $form = yii\bootstrap\ActiveForm::begin([
             <?=
             $form->field($model, 'name')->textInput([
                 'class' => 'c9n-ippt',
-                'placeholder' => 'Student Name'
+                'placeholder' => 'Student Name',
+                'autocomplete' => 'off'
             ])->label(FALSE);
             ?>
         </li>
@@ -73,7 +84,8 @@ $form = yii\bootstrap\ActiveForm::begin([
             <?=
             $form->field($model, 'email')->textInput([
                 'class' => 'c9n-ippt',
-                'placeholder' => 'Email'
+                'placeholder' => 'Email',
+                'autocomplete' => 'off'
             ])->label(FALSE);
             ?>
         </li>
@@ -82,7 +94,8 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <?=
                 $form->field($model, 'aadhaar_number')->textInput([
                     'class' => 'c9n-ippt',
-                    'placeholder' => 'Aadhaar Number'
+                    'placeholder' => 'Aadhaar Number',
+                    'autocomplete' => 'off'
                 ])->label(FALSE);
                 ?>
             </li>
@@ -90,7 +103,8 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <?=
                 $form->field($model, 'mobile_no')->textInput([
                     'class' => 'c9n-ippt',
-                    'placeholder' => 'Mobile'
+                    'placeholder' => 'Mobile',
+                    'autocomplete' => 'off'
                 ])->label(FALSE);
                 ?>
             </li>
@@ -100,7 +114,8 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <?=
                 $form->field($model, 'regional_code')->textInput([
                     'class' => 'c9n-ippt',
-                    'placeholder' => 'Regional Code'
+                    'placeholder' => 'Regional Code',
+                    'autocomplete' => 'off'
                 ])->label(FALSE);
                 ?>
             </li>
@@ -249,7 +264,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
         <li class="action-button">
-            <button type="reset" value="Reset" class="button blue small has-margin-left-10 reset">Reset</button>
+            <button type="reset" value="Reset" class="button grey small has-margin-left-10 reset">Reset</button>
         </li>
         <?php if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
         <li class="action-button">

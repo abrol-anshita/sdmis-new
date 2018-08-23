@@ -18,25 +18,21 @@ class StudyCenterSearch extends StudyCenter
     /**
      * @inheritdoc
      */
-    public $status;
-    public $country;
-    public $state;
-    public $district;
-    public $regionalCenter;
-    public $studyMedium;
-    public $gender;
-    public $isArmy;
-    public $physically_disabled;
-
+    public $country_code;
+    public $state_code;
+    public $district_code;
+    public $regional_center_code;
+    public $is_army;
+    public $jail;
+    public $town_name;
+    public $search;
 
     public function rules()
     {
-        $baseRules = parent::rules();
         return [
-            [['name', 'guid','search'], 'string'],
-            [['status'], 'safe'],
+            [['country_code', 'state_code','district_code', 'regional_center_code','is_army'], 'integer'],
+            [['search', 'jail', 'town_name'], 'string'],
         ];
-        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
     }
 
     /**
@@ -66,8 +62,25 @@ class StudyCenterSearch extends StudyCenter
         ]);
 
         $this->load($params);
-        $query->andFilterWhere(['like', 'name', $this->name]);
-
+        
+        $query->andFilterWhere([
+            'country_code' => $this->country_code,
+            'state_code' => $this->state_code,
+            'district_code' => $this->district_code,
+            'regional_center_code' => $this->regional_center_code,
+            'is_science' => $this->is_science,
+            'jail' => $this->jail,
+            'is_army' => $this->is_army,
+        ]);
+         $query->andFilterWhere(['like', 'study_center.town_name', $this->town_name]);
+        $query->andFilterWhere(['or',
+            ['like', 'study_center.name', $this->search],
+            ['like', 'study_center.school', $this->search],
+            ['like', 'study_center.address1', $this->search],
+            ['like', 'study_center.address2', $this->search],
+        ]);
+        
+       
         return $dataProvider;
     }
 

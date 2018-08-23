@@ -8,6 +8,8 @@ use yii\widgets\Pjax;
 $this->title = 'Study Center Manager';
 $this->params['breadcrumbs'][] = ['label' => $this->title];
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+$this->registerJs(' ExamCenterController.getState();');
+$this->registerJs('ExamCenterController.getDistrict();');
 ?>
 <div class="page__bar">
 <div class="container">
@@ -37,7 +39,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['study-center/save']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
                                         <div class="section-head__optionSets--addButton">
-                                            <a class="" href="<?= yii\helpers\Url::toRoute(['study-center/import']) ?>"><i class="fa fa-plus"></i> Import</a>
+                                            <a class="" href="<?= yii\helpers\Url::toRoute(['study-center/import']) ?>">Import</a>
                                         </div>
                                     </div>
                                 </div>
