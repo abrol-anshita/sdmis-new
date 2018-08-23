@@ -9,6 +9,10 @@ $list = yii\helpers\ArrayHelper::map($listTypeModel, 'id', 'name');
 <div class="is__review-section--title has-margin-top-10"><span class="text">Optional Details </span></div> 
 <ul class="is__review-section__list">
     <li>
+        <span class="is__review-section__list--field">Social Category</span>
+        <span class="is__review-section__list--detail"><?= isset($list[$model->social_class_id]) ? $list[$model->social_class_id] : $model->social_class_id ?></span>
+    </li>
+    <li>
         <span class="is__review-section__list--field">Disadvantaged Group</span>
         <span class="is__review-section__list--detail"><?= isset($list[$model->disadvantage_group_id]) ? $list[$model->disadvantage_group_id] : $model->disadvantage_group_id ?></span>
     </li>
