@@ -576,7 +576,12 @@ class RegistrationForm extends \yii\base\Model {
         }elseif ($studentData['SEX'] == 3) {
             $this->gender = 'transgender';
         }
-        $this->reference_no = $studentData['ENROL'];
+        if(strlen($studentData['ENROL']) != 11){
+            $this->reference_no = substr($this->enrolment_no, -11);
+        }else{
+            $this->reference_no = $studentData['ENROL'];
+        }
+        
         $this->aadhaar_no = $studentData['AADHAAR'];
     }
 
