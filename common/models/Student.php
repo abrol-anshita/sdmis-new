@@ -593,9 +593,16 @@ class Student extends BaseStudent implements IdentityInterface
                 foreach($examOnDemandModel as $examOnDemand) {
                     if($examOnDemand['confirm_date'] <= date('Y-m-d')) {
                         
-                        //Blank confirm date
-                        ExamOnDemand::updateAll(['confirm_date' => NULL], 'id =:id', [':id' => $examOnDemand['id']]);
-                        
+                        if ($examOnDemand['confirm_date'] < date('Y-m-d')) {
+                            ExamOnDemand::updateAll(['confirm_date' => NULL], 'id =:id', [':id' => $examOnDemand['id']]);
+                        }
+                        else {
+                            $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
+                            if ($networkCurrentTime > \Yii::$app->params['ondemand.confirm.date.allow']) {
+                                ExamOnDemand::updateAll(['confirm_date' => NULL], 'id =:id', [':id' => $examOnDemand['id']]);
+                            }
+                        }
+
                         // Exam Center Calendar
                         $examCalParams = [
                             'date' => date('Y-m-d'),

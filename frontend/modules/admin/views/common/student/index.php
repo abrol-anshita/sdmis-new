@@ -19,7 +19,7 @@ $this->registerJs('CommonStudentController.export();');
                         <div class="section-head__optionSets">
                             <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                              <?php if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
-                                <div class="section-head__optionSets--dropdown cog-select hide">
+                                <div class="section-head__optionSets--dropdown cog-select">
 
                                     <select class="chzn-select moreActionPerform">
                                         <option value="">More Action</option>

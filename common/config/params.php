@@ -31,6 +31,7 @@ return [
     'amazons3.region' => 'ap-south-1',
     
     'paper.downloading.time' => '10:00',
+    'ondemand.confirm.date.allow' => '10:00',
 
     'student.default.photo' => 'http://'.$domain.'/static/dist/pdf/images/student-img-blank.jpg',
     'student.default.signature' => 'http://'.$domain.'/static/dist/pdf/images/signature-blank.jpg',
