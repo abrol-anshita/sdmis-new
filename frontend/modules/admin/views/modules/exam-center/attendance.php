@@ -68,11 +68,11 @@ margin:10mm 5mm;
         
     </page_header>
     <page_footer>
-        <table class="pagefooter" style="width: 100%; border: solid 1px black;">
+        <table style="width: 100%; border: solid 1px black;">
             <tr>
                 <td style="text-align: left;    width: 40%">NIOS Examination</td>
                 <td style="text-align: left;    width: 20%"><span class="loading" style="background:#FFFF00;"></span></td>
-                <td style="text-align: right;    width: 40%"></td>
+                <td style="text-align: right;    width: 40%">Date: <?= date('d-M-Y h:i:s') ?></td>
             </tr>
         </table>
     </page_footer>

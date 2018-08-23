@@ -437,7 +437,7 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
                 $output .= "\r\n";
             }
 
-            $filename = 'attendance_'.date('d-m-Y'). '_'.time() . '.csv';
+            $filename = 'attendance_'.date('d-m-Y'). '_'.date('h_i_s'). '.csv';
 
             header('Content0-type: text/csv');
             header('Content-Disposition: attachment; filename='.$filename);
