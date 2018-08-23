@@ -24,7 +24,8 @@ $form = ActiveForm::begin([
                 <div class="is__section-head d2"><span class="fa fa-eye"></span>Exam Dates</div>
                 <div class="is__review-container">
 
-                    <?php if (Yii::$app->student->identity->stream_code >= 3) { ?>
+                    <?php 
+                    if (\yii\helpers\ArrayHelper::isIn(Yii::$app->student->identity->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE])) { ?>
                         <div class="is__review-section">
                             <?php if (!empty($studentExamCentes)) { 
                                 
@@ -34,7 +35,7 @@ $form = ActiveForm::begin([
                                     <div class="is__review-section--title"><span class="text">Exam Center: <?= $examCenter['name'] ?></span> 
 
                                         <?php if(empty($examCenter['confirm_date']) || (!ArrayHelper::isIn($examCenter['subject_code'], $rebook) && strtotime($examCenter['confirm_date']) < strtotime(date('Y-m-d')))): ?>
-                                            <a class="icon" title="<?= (!empty($examCenter['confirm_date'])) ? 'Re-appear' : 'Confirm' ?>" href="<?= Url::toRoute(['book-exam-date', 'subjectCode' => $examCenter['subject_code']]) ?>"><span class="fa fa-<?= (!empty($examCenter['confirm_date'])) ? 'refresh' : 'check-circle' ?>"></span></a>
+                                            <a class="icon" title="<?= (!empty($examCenter['confirm_date'])) ? 'Re-Book this subject' : 'Confirm Date' ?>" href="<?= Url::toRoute(['book-exam-date', 'subjectCode' => $examCenter['subject_code']]) ?>"><?= (!empty($examCenter['confirm_date'])) ? '' : 'Confirm Date' ?></a>
                                         <?php endif; 
                                         
                                             $rebookText = (in_array($examCenter['subject_code'], $rebook)) ? ' (Re-appear)' : '';
@@ -59,7 +60,11 @@ $form = ActiveForm::begin([
                                         </li>
                                     </ul>
                                 <?php endforeach; ?>
-                            <?php } ?>
+                            <?php } 
+                                else {
+                                    echo 'There is not exam available';
+                                }
+                            ?>
                         </div>
                     <?php } ?>
 

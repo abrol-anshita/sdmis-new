@@ -42,12 +42,13 @@ class RegionalController extends \frontend\modules\admin\controllers\AdminContro
                 else {
                     $list[$student['course_code']]['unpaid'] = (isset($list[$student['course_code']]['unpaid'])) ? $list[$student['course_code']]['unpaid'] + $student['total'] : $student['total'];
                 }
-                $status = \common\models\Student::getApplicationStatusNameById($student['application_status']);
+                $status = \common\models\Student::getApplicationStatusNameById(['application_status' => $student['application_status'], 'pay_status' => $student['pay_status']]);
                 
                 $list[$student['course_code']][$status] = (isset($list[$student['course_code']][$status])) ? $list[$student['course_code']][$status] + $student['total'] : $student['total'];
                 
             }
         }
+        
         return $this->render('index', [
                     'totalStudentModel' => $list
         ]);
@@ -72,7 +73,7 @@ class RegionalController extends \frontend\modules\admin\controllers\AdminContro
                 else {
                     $list[$student['study_center_id']]['unpaid'] = (isset($list[$student['study_center_id']]['unpaid'])) ? $list[$student['study_center_id']]['unpaid'] + $student['total'] : $student['total'];
                 }
-                $status = \common\models\Student::getApplicationStatusNameById($student['application_status']);
+                $status = \common\models\Student::getApplicationStatusNameById(['application_status' => $student['application_status'], 'pay_status' => $student['pay_status']]);
                 $list[$student['study_center_id']][$status] = (isset($list[$student['study_center_id']][$status])) ? $list[$student['study_center_id']][$status] + $student['total'] : $student['total'];
             }
         }

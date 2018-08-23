@@ -25,7 +25,7 @@ class RegistrationController extends AppController {
                             'check-existing-student','get-district', 'send-otp', 'validate-otp', 're-send-otp', 
                             'get-board-detail', 'get-state', 'get-pincode', 'get-exam-center', 'submit-study-center', 
                             'remove-study-center', 'check-study-center-status', 'check-student-data', 'check-subject',
-                            'get-nepia-study-center', 'submit-subject-confirm-date'
+                            'get-nepia-study-center', 'submit-subject-confirm-date', 'get-exam-center-calendar'
                             ]
             ],
             'access' => [
@@ -39,7 +39,7 @@ class RegistrationController extends AppController {
                     ],
                     [
                         'actions' => ['home', 'basic-detail', 'optional-detail', 'subject', 'exam-center', 'study-center',
-                            'document-upload', 'review', 'exam-dates', 'book-exam-date'],
+                            'document-upload', 'review', 'exam-dates', 'book-exam-date', 'get-exam-center-calendar'],
                         'allow' => true,
                         'roles' => ['@'],
                     ],
@@ -54,7 +54,7 @@ class RegistrationController extends AppController {
     {
         $parentAction = parent::beforeAction($action);
         if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 1 && !in_array($action->id, ['review', 'hall-ticket', 'id-card', 'document-upload', 'short-fee', 'home', 'locate-study-center',
-                    'check-admission-status', 'resolve'])) {
+                    'check-admission-status', 'resolve', 'exam-dates', 'book-exam-date', 'get-state', 'get-district', 'get-exam-center', 'submit-subject-confirm-date', 'get-exam-center-calendar'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         if (!Yii::$app->student->isGuest) {
@@ -1266,7 +1266,7 @@ class RegistrationController extends AppController {
             return $this->redirect(['home']);
         }
         
-        if ($this->_studentModel->stream_code < 3) {
+        if (!\yii\helpers\ArrayHelper::isIn($this->_studentModel->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
         
@@ -1278,7 +1278,7 @@ class RegistrationController extends AppController {
     }
     
     public function actionBookExamDate($subjectCode) {
-        if ($this->_studentModel->stream_code < 3) {
+        if (!\yii\helpers\ArrayHelper::isIn($this->_studentModel->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
         
@@ -1387,10 +1387,10 @@ class RegistrationController extends AppController {
                 'message' => 'Selected date could not be less then current date !!'
             ];
         }
-        if($proposeDate < $currentDatePlusSixDays){
+        if($proposeDate <= $currentDatePlusSixDays){
             return [
                 'status' => 0,
-                'message' => 'You can not select this date'
+                'message' => 'After Six Days: You can not select this date'
             ];
         }
         

@@ -125,6 +125,20 @@
                                             </ul> 
                                         </div>
                                     </div>
+                                    <?php if(Yii::$app->student->identity->pay_status && 
+                                            \yii\helpers\ArrayHelper::isIn(Yii::$app->student->identity->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE])): ?>
+                                    <div class="counters__wrapper__main--tile clr5"> 
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-book"></span></div>
+                                        <div class="counters__wrapper__main--tile--title">
+                                            Exam Dates
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                            <ul>
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/exam-dates']) ?>"><span class="fa fa-link"></span>Confirm Dates / Re-Book Seats</a></li> 
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <?php endif; ?>
                                 </div>
                             </div> 
                         </div> 

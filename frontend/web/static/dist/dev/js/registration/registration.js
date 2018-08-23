@@ -242,6 +242,10 @@ RegistrationController.CreateUpdate = (function ($) {
                                 $('#selectDatePaymentMethod').html(data.modal);
                                 $('#subjectModal').modal();
                             }
+                            if (data.type == 'confirmed') {
+                                alert(data.message);
+                                window.location.replace(baseHttpPath+'/registration/exam-dates');
+                            }
                         }
                         if(data.status == 0){
                             alert(data.message);
