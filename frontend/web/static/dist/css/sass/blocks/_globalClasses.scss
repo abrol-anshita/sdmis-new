@@ -534,52 +534,53 @@
 }
 
 
-/* Global background  color Classes */
+/* Global background color Classes */
 .bg__red {
-   background: $red none repeat scroll 0 0 !important;
+   background: #d9534f none repeat scroll 0 0 !important;
 }
 .bg__blue {
-    background: $blue2 none repeat scroll 0 0 !important;
+    background: #337ab7 none repeat scroll 0 0 !important;
 }
 .bg__green {
-    background: #00a652 none repeat scroll 0 0 !important;
+    background: #5cb85c none repeat scroll 0 0 !important;
 }
 .bg__yellow {
-    background: $act_YellowOrange none repeat scroll 0 0 !important;
+    background: #f0ad4e none repeat scroll 0 0 !important;
+}
+.bg__skyblue {
+   background: #5bc0de none repeat scroll 0 0 !important; 
+}
+.bg__grey {
+   background: #777777 none repeat scroll 0 0 !important; 
 }
 .bg__pink {
     background: $pink none repeat scroll 0 0 !important;
 }
 .bg__orange {
     background: $orange none repeat scroll 0 0 !important;
-}
-.bg__purple {
-   background: $purple none repeat scroll 0 0 !important; 
-}
+} 
 .bg__brown {
     background: $darkbrown none repeat scroll 0 0 !important;
 }
 .bg__cyan {
     background: $cyan none repeat scroll 0 0 !important;
 }
-.bg__grey {
-   background: $grey2 none repeat scroll 0 0 !important;  
-}
 
 
 
-/* Global text  color Classes */
+
+/* Global text color Classes */
 .text__red {
-   color: $red !important;
+   color: #d9534f !important;
 }
 .text__blue {
-    color: $blue2 !important;
+    color: #337ab7 !important;
 }
 .text__green {
-    color: #00a652 !important;
+    color: #5cb85c !important;
 }
 .text__yellow {
-    color: $act_YellowOrange !important;
+    color: #f0ad4e !important;
 }
 .text__pink {
     color: $pink !important;
@@ -597,5 +598,5 @@
     color: $cyan !important;
 }
 .text__grey {
-   color: $grey2 !important; 
+   color: #777777 !important; 
 }
