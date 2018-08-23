@@ -178,11 +178,11 @@ use yii\helpers\ArrayHelper;
                               </tr>
                               
                                <tr>
-                                <td align="center" style="font-size:8pt; padding-top:1.2mm;  padding-bottom:2px; font-weight:bold; color:#000;"><img src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/sign-js-empty.jpg"></td>
+                                <td align="center" style="font-size:8pt; padding-top:1.2mm;  padding-bottom:2px; font-weight:bold; color:#000;"><img src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/sign-js-sd.jpg"></td>
                               </tr>
                               
                               <tr>
-                                <td align="center" style="font-size:8pt;  padding-bottom:2px; font-weight:bold; color:#000;">-sd-</td>
+                                <td align="center" style="font-size:8pt;  padding-bottom:2px; font-weight:bold; color:#000;">JD (SSS)</td>
                               </tr>
                               
                             </table>
