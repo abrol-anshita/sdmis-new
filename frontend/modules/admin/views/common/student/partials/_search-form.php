@@ -168,7 +168,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                    $statusArr, ['class' => 'chzn-select', 'prompt' => 'Select Status']
+                    $statusArr, ['class' => 'chzn-select', 'prompt' => 'Select Application Status']
                     )->label(FALSE);
             ?>
         </li>
@@ -229,7 +229,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                            [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Pay Status']
+                            [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Payment Status']
                     )->label(FALSE);
                 ?>
             </li>

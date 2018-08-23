@@ -315,48 +315,34 @@
 }
 
 /* Global background color Classes */
+//https://mdbootstrap.com/css/colors/
 .bg__red {
-   background: #d9534f none repeat scroll 0 0 !important;
-   color: $white !important;
+   background: rgba(244, 67, 54, 0.3) none repeat scroll 0 0 !important;
 }
 .bg__blue {
-    background: #337ab7 none repeat scroll 0 0 !important;
-    color: $white !important;
+    background: rgba(3, 169, 244, 0.3)  none repeat scroll 0 0 !important;
 }
 .bg__green {
-    background: #5cb85c none repeat scroll 0 0 !important;
-    color: $white !important;
+    background: rgba(76, 175, 80, 0.3) none repeat scroll 0 0 !important;
 }
 .bg__yellow {
-    background: #f0ad4e none repeat scroll 0 0 !important;
-    color: $white !important;
+    background: rgba(255, 235, 59, 0.3) none repeat scroll 0 0 !important;
 }
 .bg__skyblue {
-   background: #5bc0de none repeat scroll 0 0 !important; 
-   color: $white !important;
+   background: rgba(3, 169, 244, 0.3) none repeat scroll 0 0 !important; 
 }
 .bg__grey {
-   background: #777777 none repeat scroll 0 0 !important;
-   color: $white !important;
+   background: rgba(158, 158, 158, 0.3)  none repeat scroll 0 0 !important;
 }
 .bg__pink {
-    background: $pink none repeat scroll 0 0 !important;
-    color: $white !important;
+    background: rgba(233, 30, 99, 0.3) none repeat scroll 0 0 !important;
 }
 .bg__orange {
-    background: $orange none repeat scroll 0 0 !important;
-    color: $white !important;
+    background: rgba(255, 152, 0, 0.3) none repeat scroll 0 0 !important;
 } 
 .bg__brown {
-    background: $darkbrown none repeat scroll 0 0 !important;
-    color: $white !important;
+    background: rgba(121, 85, 72, 0.3)  none repeat scroll 0 0 !important;
 }
-.bg__cyan {
-    background: $cyan none repeat scroll 0 0 !important;
-    color: $white !important;
-}
-
-
 
 
 /* Global text color Classes */

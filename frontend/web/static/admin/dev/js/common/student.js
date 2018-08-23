@@ -10,6 +10,9 @@ var CommonStudentController = (function ($) {
                 var actionId = elem.val();
                 if (actionId == 'export') {
                     var url = elem.data('url');
+                    if(typeof url === "undefined" || url === "") {
+                        return;
+                    }
                     elem.val('');
                     window.location = baseHttpPath + '/' + url;
 

@@ -100,9 +100,6 @@ class StudentSearch extends \common\models\Student
             'pay_status' => $this->pay_status,
             'application_status' => $this->application_status,
             'mobile_no' => $this->mobile_no,
-            'email' => $this->email,
-            'aadhaar_number' => $this->aadhaar_number
-           
         ]);
         
         if (Yii::$app->user->hasMPDDRole()) {
@@ -212,11 +209,15 @@ class StudentSearch extends \common\models\Student
             ['like', 'student.name', $this->name],
         ]);
         
-        $query->andFilterWhere(['like', 'student.reference_no', $this->reference_no]);
-        $query->andFilterWhere(['like', 'student.enrollment_no', $this->enrollment_no]);
+         $query->andFilterWhere(['or',
+            ['like', 'student.reference_no', $this->reference_no],
+            ['like', 'student.enrollment_no', $this->enrollment_no],
+            ['like', 'student.email', $this->email],
+            ['like', 'student.aadhaar_number', $this->aadhaar_number]
+        ]);
+
         $query->orderBy(['student.created_on' => SORT_DESC]);
 
-        
         //echo $query->createCommand()->rawSql; die;
         if(isset($isArray) && !empty($isArray)) {
             return $query->all();

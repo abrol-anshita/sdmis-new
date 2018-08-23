@@ -4,6 +4,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
 
+Yii::$app->session->set('backUrl', Url::current([], TRUE));
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 
 $this->registerJs('CommonStudentController.export();');
@@ -21,7 +22,7 @@ $this->registerJs('CommonStudentController.export();');
                              <?php if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
                                 <div class="section-head__optionSets--dropdown cog-select">
 
-                                    <select class="chzn-select moreActionPerform">
+                                    <select class="chzn-select moreActionPerform" data-url="<?= isset($exportUrl) ? $exportUrl : Url::toRoute(['student/download']) ?>">
                                         <option value="">More Action</option>
                                         <option value="export">Export</option>
                                     </select>
@@ -49,10 +50,11 @@ $this->registerJs('CommonStudentController.export();');
                                 if ($model->application_status == common\models\Student::APPLICATION_STATUS_VERIFIED) {
                                     return ['class' => 'bg__green'];
                                 }
+                                else
                                 if ($model->application_status == common\models\Student::APPLICATION_STATUS_REJECTED) {
                                     return ['class' => 'bg__red'];
                                 }
-                                if (common\models\StudentDocument::isRejectedDocument($model->id)) {
+                                else if (common\models\StudentDocument::isRejectedDocument($model->id)) {
                                     return ['class' => 'bg__yellow'];
                                 }
                                 else if (common\models\StudentDocument::isReUploadedDocument($model->id)) {

@@ -3,7 +3,7 @@
 $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($model->id);
 
 ?>
-<?php if(!empty($studentTransaction)): ?>
+
     <div class="is__review-section">
         <div class="is__review-section--title"><span class="text">Transaction Details</span></div>
         <div class="table__structure">
@@ -21,6 +21,7 @@ $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($m
                         </tr>
                     </thead>
                     <tbody>
+                        <?php if(!empty($studentTransaction)): ?>
                         <?php foreach($studentTransaction as $key => $value): ?>
                             <tr>
                                 <td><?= ++$key; ?></td>
@@ -31,11 +32,11 @@ $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($m
                                 <td><?= $value['status'] ?></td>
                                 <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
                             </tr>
-                        <?php endforeach; ?>
-                    </tbody>
-                </table>
-            </div>
-        </div>   
-    </div>
-<?php endif; ?>
+                        <?php $i++; endforeach; ?>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>   
+</div>
 

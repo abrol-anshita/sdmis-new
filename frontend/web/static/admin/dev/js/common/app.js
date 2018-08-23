@@ -187,4 +187,9 @@
             $(".table__structure-scrollable .scrolling").getNiceScroll().resize().show();
         }, 500);
     });
+    
+    $(".datePicker").datepicker({
+        format: 'dd-mm-yyyy',
+        autoclose: true
+    });
 }(jQuery));

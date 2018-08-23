@@ -62,6 +62,10 @@ class Transaction extends BaseTransaction
             $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
         }
         
+        if (isset($params['joinStudentFee'])) {
+            $modelAQ->leftJoin('student_fee', 'student_fee.id = transaction.student_fees_id');
+        } 
+        
         if (isset($params['studentId'])) {
             $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
         }
@@ -73,15 +77,26 @@ class Transaction extends BaseTransaction
         if (isset($params['payStatus'])) {
             $modelAQ->andWhere($tableName . '.status =:payStatus', [':payStatus' => $params['payStatus']]);
         }
+        
+        if (isset($params['inPayStatus'])) {
+            $modelAQ->andWhere(['IN', $tableName.'.status', $params['inPayStatus']]);
+        }
 
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
+        }
+        
+        if (isset($params['likeTransactionId'])) {
+          $modelAQ->andFilterWhere(['like', $tableName.'.transaction_id', $params['likeTransactionId']]);
         }
 
         if (isset($params['courseCode'])) {
             $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
         }
-
+        
+        if (isset($params['transactionDate'])) {
+                $modelAQ->andWhere(new \yii\db\Expression('FROM_UNIXTIME('.$tableName.'.created_on,"%Y-%m-%d")').'= :transactionDate', [':transactionDate' => date('Y-m-d', strtotime($params['transactionDate']))]);
+        }
 
         if (isset($params['fromDate'])) {
             $modelAQ->andWhere(['>=', $tableName.'.created_on', strtotime($params['fromDate'])]);
@@ -305,17 +320,42 @@ class Transaction extends BaseTransaction
         ];
     }
     
-    public static function getAllSuccessfulTransaction($studentId = NULL)
+    public static function getAllSuccessfulTransaction($studentId, $params = [])
     {
-        if(empty($studentId)){
-            return [];
-        }
-        
-        $transactionData = self::findByStudentId($studentId, [
-//            'payStatus' => self::TYPE_STATUS_PAID,
+        $queryParams = [
+            'selectCols' => ['transaction.*', 'student_fee.module'],
+            'payStatus' => self::TYPE_STATUS_PAID,
+            'joinStudentFee' => TRUE,
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
-        ]);
+        ];
         
+        $transactionData = self::findByStudentId($studentId, \yii\helpers\ArrayHelper::merge($queryParams, $params));
+        foreach ($transactionData as $key => $value) {
+            $responseMode = json_decode($value['response'], true);
+            if (!empty($responseMode['mode'])) {
+                $transactionData[$key]['payment_mode'] = self::getPaymentModeName($responseMode['mode']);
+            }
+            else {
+                $transactionData[$key]['payment_mode'] = '';
+            }
+        }
+        return $transactionData;
+    }
+
+    public static function getFailedTransactionByStudentId($studentId, $params =[])
+    {
+        $queryParams = [
+            'selectCols' => ['transaction.*', 'student_fee.module'],
+            'inPayStatus' => [
+                self::TYPE_STATUS_FAILED,
+                self::TYPE_STATUS_PENDING,
+                self::TYPE_STATUS_FOR_APPROVAL
+            ],
+            'joinStudentFee' => TRUE,
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ];
+
+        $transactionData = self::findByStudentId($studentId, \yii\helpers\ArrayHelper::merge($queryParams, $params));
         foreach($transactionData as $key => $value){
             $responseMode = json_decode($value['response'], true);
             if(!empty($responseMode['mode'])){

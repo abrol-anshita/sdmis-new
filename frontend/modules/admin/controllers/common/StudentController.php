@@ -778,21 +778,29 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         ]);
     }
     
-    public function actionViewTransaction($guid = NULL)
+    public function actionViewTransaction($guid)
     {
-        if($guid == NULL){
-            throw new \components\exceptions\AppException('guid can not be null');
+        $model = $this->findByModel($guid);
+        
+        $params = [];
+        $queryParams = \Yii::$app->request->queryParams;
+        if(isset($queryParams['Transaction']['id']) && !empty($queryParams['Transaction']['id'])) {
+           $params['likeTransactionId'] = $queryParams['Transaction']['id']; 
+        }
+        if(isset($queryParams['Transaction']['date']) && !empty($queryParams['Transaction']['date'])) {
+            $params['transactionDate'] = $queryParams['Transaction']['date']; 
+        }
+
+        if ($model->pay_status == \common\models\Student::PAY_STATUS_PAID) {
+            $transactionArr = \common\models\Transaction::getAllSuccessfulTransaction($model->id, $params);
+        }
+        else {
+            $transactionArr = \common\models\Transaction::getFailedTransactionByStudentId($model->id, $params);
         }
         
-        $model = Student::findByGuid($guid, [
-            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-        ]);
-        
-        if(empty($model)){
-            throw new \components\exceptions\AppException('No student found with guid');
-        }
         return $this->render('/common/student/_transaction-details', [
-                    'model' => $model
+                    'model' => $model,
+                    'transactions' => $transactionArr
         ]);
     }
 

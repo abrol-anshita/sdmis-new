@@ -38,9 +38,9 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
 ?>
 <section class="widget__wrapper">
     <div class="is__review-container">
-        <?php if(!empty(\Yii::$app->request->referrer)): ?> 
+        <?php if(!empty(\Yii::$app->session->has('backUrl'))): ?> 
             <div class="fullwidth">
-                <a class="button blue pull-right small" href="<?= \Yii::$app->request->referrer ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
+                <a class="button blue pull-right small" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
             </div> 
         <?php endif;?>
         <div class="is__review-section has-margin-top-20">
