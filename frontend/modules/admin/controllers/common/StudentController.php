@@ -777,5 +777,23 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                     'studentTransaction' => $studentTransaction
         ]);
     }
+    
+    public function actionViewTransaction($guid = NULL)
+    {
+        if($guid == NULL){
+            throw new \components\exceptions\AppException('guid can not be null');
+        }
+        
+        $model = Student::findByGuid($guid, [
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($model)){
+            throw new \components\exceptions\AppException('No student found with guid');
+        }
+        return $this->render('/common/student/_transaction-details', [
+                    'model' => $model
+        ]);
+    }
 
 }

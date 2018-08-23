@@ -181,16 +181,18 @@ $this->registerJs('CommonStudentController.export();');
                                     'header' => 'Action',
                                     'class' => 'yii\grid\ActionColumn',
                                     'visibleButtons'=>[
+                                        'view' => !Yii::$app->user->hasAccountantRole(),
                                         'delete' => Yii::$app->user->hasAdminRole(),
                                         'hall-ticket' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                         'id-card' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole(),
                                         'print' => Yii::$app->user->hasSuperAdminRole() || Yii::$app->user->hasAdminRole() || 
                                                     Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || 
-                                                    Yii::$app->user->hasOnDemandMakerRole()
+                                                    Yii::$app->user->hasOnDemandMakerRole(),
+                                        'transaction' => Yii::$app->user->hasAccountantRole()
                                     ],
-                                    'template' => '{update}{bookStatus}{delete}{print}{hall-ticket}{id-card}',
+                                    'template' => '{view}{bookStatus}{delete}{print}{hall-ticket}{id-card}{transaction}',
                                     'buttons' => [
-                                        'update' => function ($url, $model, $key) use($actionUrl) {
+                                        'view' => function ($url, $model, $key) use($actionUrl) {
                                             return Html::a('<i class="fa fa-eye"></i>', (isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ), [
                                                         'title' => Yii::t('yii', 'view Details'),
                                                         'class' => 'update'
@@ -229,6 +231,13 @@ $this->registerJs('CommonStudentController.export();');
                                         'print' => function ($url, $model, $key) {
                                             return Html::a('<i class="fa fa-file"></i>', yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]), [
                                                         'title' => Yii::t('yii', 'Print'),
+                                                        'target' => '_blank',
+                                                        'class' => 'icons__edit'
+                                            ]);
+                                        },
+                                        'transaction' => function ($url, $model, $key) {
+                                            return Html::a('<i class="fa fa-money"></i>', yii\helpers\Url::toRoute(['view-transaction', 'guid' => $model->guid]), [
+                                                        'title' => Yii::t('yii', 'Transaction'),
                                                         'target' => '_blank',
                                                         'class' => 'icons__edit'
                                             ]);
