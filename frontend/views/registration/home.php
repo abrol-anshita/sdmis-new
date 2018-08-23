@@ -36,7 +36,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                             <a class="nav-link" data-toggle="tab" href="#tab3">NEPIA(Army Only)</a>
                         </li> 
                         <li class="nav-item">
-                            <a class="nav-link" data-toggle="tab" href="#tab5">Related Links</a>
+                            <a class="nav-link" data-toggle="tab" href="#tab5">Contact Us / Important Links</a>
                         </li>
                     </ul>
                     <div class="tab-content main--content">
@@ -812,13 +812,20 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                 <ul class="sub-tabs">
                                     <li>
                                         <a class="sub-tabs--links selected" id="sub41" href="javascript:;">Related Links</a>
-                                        <a class="sub-tabs--links" id="sub42" href="javascript:;">Important Instructions</a>
-                                        <a class="sub-tabs--links" id="sub43" href="javascript:;">FAQ</a> 
+                                        <a class="sub-tabs--links" id="sub42" href="javascript:;">For Books / Study Material</a>
+                                        <a class="sub-tabs--links" id="sub43" href="javascript:;">Fee related queries</a>
+                                        <a class="sub-tabs--links" id="sub44" href="javascript:;">Regional Centers</a>
+                                        <a class="sub-tabs--links" id="sub45" href="javascript:;">Study Centers</a>
+                                        <a class="sub-tabs--links" id="sub46" href="javascript:;">Student Support Services</a>
+                                        <a class="sub-tabs--links" id="sub47" href="javascript:;">Call Us - Toll Free</a>
+                                        <a class="sub-tabs--links" id="sub48" href="javascript:;">Technical Support</a> 
+                                        <a class="sub-tabs--links" id="sub49" href="javascript:;">Important Instructions</a> 
+                                        <a class="sub-tabs--links" id="sub410" href="javascript:;">FAQ</a> 
                                     </li>
                                 </ul>
                                 <div class="sub-content">
                                     <div class="sub-content--area first" id="sub41C"> 
-                                        <h4>Related Links</h4> 
+                                        <h4 class="text-center">Related Links</h4> 
                                         <div class="otherlinks__wrapper">
                                             <a href="/registration/locate-study-center" target="_blank">Locate<span>(Study centre)</span></a>
                                             <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus.pdf" target="_blank">Academic Course Prospectus 2018-19</a>
@@ -829,6 +836,54 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id="sub42C">
+                                        <div class="stream__data"> 
+                                            <h4 class="text-center">Books</h4> 
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td class="text-center"><strong>National Institute of Open Schooling</strong>
+                                                                <br>Material Distribution Unitarianize<br>
+                                                                4B, Central Wareshousing Corporation Rana Pratap Bagh, Opp. State Bank Colony, G.T. Karnal Road New Delhi - 110 033
+                                                                <br>E-mail:mpdd@nios.ac.in, Phone: 011-27416329, 27462690
+                                                            </td> 
+                                                        </tr> 
+                                                    </tbody>
+                                                </table>
+                                            </div> 
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id="sub43C">
+                                        <div class="stream__data"> 
+                                            <h4>Fee related queries</h4>  
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id="sub44C">
+                                        <div class="stream__data"> 
+                                            <h4>Regional Centers</h4>  
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id="sub45C">
+                                        <div class="stream__data"> 
+                                            <h4>Study Centers</h4>  
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id="sub46C">
+                                        <div class="stream__data"> 
+                                            <h4>Student Support Services</h4>  
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id="sub47C">
+                                        <div class="stream__data"> 
+                                            <h4>Call Us - Toll Free</h4>  
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id="sub48C">
+                                        <div class="stream__data"> 
+                                            <h4>Technical Support</h4> 
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id="sub49C">
                                         <div class="stream__data"> 
                                             <h4>Important Instructions</h4> 
                                             <ul class="listview__numerical">
@@ -847,7 +902,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                             </ul> 
                                         </div>
                                     </div>
-                                    <div class="sub-content--area" id="sub43C">
+                                    <div class="sub-content--area" id="sub410C">
                                         <div class="stream__data"> 
                                             <h4>Frequently Asked Questions (FAQs)</h4> 
                                             <div class="data--table">

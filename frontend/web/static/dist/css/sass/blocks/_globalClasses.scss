@@ -532,3 +532,70 @@
       box-shadow: 0 0 0 50px rgba(255,167,58, 0);
   }
 }
+
+
+/* Global background  color Classes */
+.bg__red {
+   background: $red none repeat scroll 0 0 !important;
+}
+.bg__blue {
+    background: $blue2 none repeat scroll 0 0 !important;
+}
+.bg__green {
+    background: #00a652 none repeat scroll 0 0 !important;
+}
+.bg__yellow {
+    background: $act_YellowOrange none repeat scroll 0 0 !important;
+}
+.bg__pink {
+    background: $pink none repeat scroll 0 0 !important;
+}
+.bg__orange {
+    background: $orange none repeat scroll 0 0 !important;
+}
+.bg__purple {
+   background: $purple none repeat scroll 0 0 !important; 
+}
+.bg__brown {
+    background: $darkbrown none repeat scroll 0 0 !important;
+}
+.bg__cyan {
+    background: $cyan none repeat scroll 0 0 !important;
+}
+.bg__grey {
+   background: $grey2 none repeat scroll 0 0 !important;  
+}
+
+
+
+/* Global text  color Classes */
+.text__red {
+   color: $red !important;
+}
+.text__blue {
+    color: $blue2 !important;
+}
+.text__green {
+    color: #00a652 !important;
+}
+.text__yellow {
+    color: $act_YellowOrange !important;
+}
+.text__pink {
+    color: $pink !important;
+}
+.text__orange {
+    color: $orange !important;
+}
+.text__purple {
+   color: $purple !important; 
+}
+.text__brown {
+    color: $darkbrown !important;
+}
+.text__cyan {
+    color: $cyan !important;
+}
+.text__grey {
+   color: $grey2 !important; 
+}
