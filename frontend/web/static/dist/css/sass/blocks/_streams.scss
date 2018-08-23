@@ -492,8 +492,9 @@
                 @media #{$media-ipadSmall} {   
                     background: $black2 none repeat scroll 0 0;
                     @include margin-bottom(3);
+                    color: $white;  
                 }
-
+ 
                 &:focus, &:hover {
                     background: #f58700 none repeat scroll 0 0;
                 }
