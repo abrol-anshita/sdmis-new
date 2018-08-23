@@ -389,7 +389,7 @@
                     width: calc(100% / 2 - 12px); 
                 }
                 @media #{$media-ipadPortrait} {   
-                    @include font-size(14); 
+                    @include font-size(13); 
                 }
                 @media screen and (max-width: 335px) {
                   @include font-size(12);  
@@ -474,7 +474,7 @@
             text-align: left;
 
             @media #{$media-ipadPortrait} {   
-                @include font-size(14); 
+                @include font-size(13); 
             }
 
             a { 
