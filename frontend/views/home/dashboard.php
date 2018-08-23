@@ -28,12 +28,10 @@
                                 </a>
                                 <div class="dropdown-menu dropdown-menu-right">
                                     <h5 class="dropdown-header">Notifications</h5>
-                                    <?php if(!empty($comments)) { ?>
-                                        <?php foreach (array_slice($comments, 0, 3) as $key => $comment) { ?>
-                                            <a class="dropdown-item newnotify" href="#"><?= $comment['message']?><span class="date"><?= date('D M d Y H:i:s', $comment['created_on']);?></span></a>
-                                        <?php }?>
-                                    <?php } ?>
-                                    
+                                    <?php foreach (array_slice($comments, 0, 3) as $key => $comment) { ?>
+                                        <a class="dropdown-item" href="#"><?= $comment['message']?><span class="date"><?= date('D M d Y H:i:s', $comment['created_on']);?></span></a>
+                                    <?php }?>
+                                    <a class="dropdown-item all--notify" href="#">View All</a>
                                 </div> 
                             </li>
                         </ul>
