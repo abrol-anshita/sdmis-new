@@ -533,37 +533,47 @@
   }
 }
 
-
+ 
 /* Global background color Classes */
 .bg__red {
    background: #d9534f none repeat scroll 0 0 !important;
+   color: $white !important;
 }
 .bg__blue {
     background: #337ab7 none repeat scroll 0 0 !important;
+    color: $white !important;
 }
 .bg__green {
     background: #5cb85c none repeat scroll 0 0 !important;
+    color: $white !important;
 }
 .bg__yellow {
     background: #f0ad4e none repeat scroll 0 0 !important;
+    color: $white !important;
 }
 .bg__skyblue {
    background: #5bc0de none repeat scroll 0 0 !important; 
+   color: $white !important;
 }
 .bg__grey {
-   background: #777777 none repeat scroll 0 0 !important; 
+   background: #777777 none repeat scroll 0 0 !important;
+   color: $white !important;
 }
 .bg__pink {
     background: $pink none repeat scroll 0 0 !important;
+    color: $white !important;
 }
 .bg__orange {
     background: $orange none repeat scroll 0 0 !important;
+    color: $white !important;
 } 
 .bg__brown {
     background: $darkbrown none repeat scroll 0 0 !important;
+    color: $white !important;
 }
 .bg__cyan {
     background: $cyan none repeat scroll 0 0 !important;
+    color: $white !important;
 }
 
 
@@ -599,4 +609,10 @@
 }
 .text__grey {
    color: #777777 !important; 
+}
+.text__white {
+    color: $white !important;
+}
+.text__black {
+    color: $zblack !important;
 }
