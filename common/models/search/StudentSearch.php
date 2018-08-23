@@ -125,7 +125,7 @@ class StudentSearch extends \common\models\Student
                 $query->andFilterWhere(['like', 'transaction.transaction_id', $this->transaction_id]);
             }
             if (!empty($this->transaction_date)) {
-                $query->andWhere(new \yii\db\Expression('FROM_UNIXTIME(student.created_on,"%Y-%m-%d")').'= :createdAt', [':createdAt' => date('Y-m-d', strtotime($this->transaction_date))]);
+                $query->andWhere(new \yii\db\Expression('FROM_UNIXTIME(transaction.created_on,"%Y-%m-%d")').'= :createdAt', [':createdAt' => date('Y-m-d', strtotime($this->transaction_date))]);
             }
         }
 
