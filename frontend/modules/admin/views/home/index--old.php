@@ -549,7 +549,7 @@
                                     </div>
                                 </div>
                             </li>
-                            <li>
+                            <li class="approved">
                                 <figure>
                                     <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
                                 </figure>
@@ -560,7 +560,7 @@
                                     </div>
                                 </div>
                             </li>
-                            <li>
+                            <li class="re-approved">
                                 <figure>
                                     <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
                                 </figure>
@@ -572,7 +572,7 @@
                                     </div>
                                 </div>
                             </li>
-                            <li>
+                            <li class="rejected">
                                 <figure>
                                     <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
                                 </figure>

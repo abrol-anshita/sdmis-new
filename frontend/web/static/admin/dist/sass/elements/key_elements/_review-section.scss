@@ -141,6 +141,10 @@
                 flex: 0 0 calc(#{$viewportSize} / 4 - 30px);
                 margin: 0 15px 15px;
                 background: darken($white,5%) none repeat scroll 0 0;
+                @include flexbox();
+                @include flex-direction(column,vertical); 
+                @include justify-content(space-between);
+                 
                 @media #{$media-desktop} {
                     flex: 0 0 calc(#{$viewportSize} / 3 - 30px);
                 }
@@ -186,6 +190,15 @@
                             }
                         }
                     }
+                }
+                &.approved {
+                    border: 2px solid $green;
+                }
+                &.rejected {
+                    border: 2px solid $red;
+                }
+                &.re-approved {
+                    border: 2px solid $themeActive; 
                 }
             }
         }
