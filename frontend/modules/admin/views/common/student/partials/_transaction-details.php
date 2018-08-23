@@ -16,6 +16,7 @@ $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($m
                             <th>Bank</th>
                             <th>Amount</th>
                             <th>Mode</th>
+                            <th>Status</th>
                             <th>Transaction Date</th>
                         </tr>
                     </thead>
@@ -27,6 +28,7 @@ $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($m
                                 <td><?= $value['type'] ?></td>
                                 <td><?= $value['amount'] ?></td>
                                 <td><?= $value['payment_mode'] ?></td>
+                                <td><?= $value['status'] ?></td>
                                 <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
                             </tr>
                         <?php endforeach; ?>

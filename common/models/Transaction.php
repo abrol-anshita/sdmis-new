@@ -312,7 +312,7 @@ class Transaction extends BaseTransaction
         }
         
         $transactionData = self::findByStudentId($studentId, [
-            'payStatus' => self::TYPE_STATUS_PAID,
+//            'payStatus' => self::TYPE_STATUS_PAID,
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ]);
         
