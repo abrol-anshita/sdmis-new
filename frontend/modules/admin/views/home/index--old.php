@@ -2,7 +2,15 @@
     <div class="container">
         <div class="row">
             <div class="col-md-12 col-sm-12 col-xs-12">
-                  <a href="javascript:;" class="uploadFileBtn button blue">Upload</a>
+                <a href="javascript:;" class="uploadFileBtn button blue">Upload</a>
+                <div class="dropdown"> 
+                    <a class="button blue small dropdown-toggle" href="javascript:;" data-toggle="dropdown">Dropdown <i class="fa fa-angle-down" aria-hidden="true"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">HTML</a></li>
+                        <li><a href="#">CSS</a></li>
+                        <li><a href="#">JavaScript</a></li>
+                    </ul>
+                </div> 
                 <div class="section">
                     <h2 class="section__heading">Tutorials Manager</h2>
                     <a href="javascript:;" class="section__sub-link">Sub Nav<span class="icon fa fa-angle-down"></span></a>
@@ -549,7 +557,7 @@
                                     </div>
                                 </div>
                             </li>
-                            <li>
+                            <li class="approved">
                                 <figure>
                                     <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
                                 </figure>
@@ -560,7 +568,7 @@
                                     </div>
                                 </div>
                             </li>
-                            <li>
+                            <li class="re-approved">
                                 <figure>
                                     <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
                                 </figure>
@@ -572,7 +580,7 @@
                                     </div>
                                 </div>
                             </li>
-                            <li>
+                            <li class="rejected">
                                 <figure>
                                     <img src="https://elevenews.com/wp-content/uploads/2018/03/jbareham_170504_1691_0020.0.0.jpg" alt="image">
                                 </figure>
