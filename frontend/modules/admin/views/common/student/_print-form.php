@@ -82,24 +82,17 @@
                                                             </tr>
                                                         <?php } ?>
                                                         
-                                                        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
-                                                            <tr>
-                                                                <td><strong>Email</strong> <span>: <?= $student->email; ?> </span></td>
-                                                            </tr>
-                                                        <?php else: ?>
-                                                            <tr>
-                                                                <td><strong>Email</strong> 
-                                                                    <span>: 
-                                                                    <?php
-                                                                    if (!empty($student->email)) {
-                                                                        $emailArr = explode('@', $student->email);
-                                                                        $maskData = \components\Helper::mask($emailArr[0], 0, (strlen($emailArr[0]) - 3));
-                                                                        echo $maskData . '@' . $emailArr[1];
-                                                                    }
-                                                                    ?></span></td>
-                                                            </tr>
-
-                                                        <?php endif; ?>
+                                                        <tr>
+                                                            <td><strong>Email</strong> 
+                                                                <span>: 
+                                                                <?php
+                                                                if (!empty($student->email)) {
+                                                                    $emailArr = explode('@', $student->email);
+                                                                    $maskData = \components\Helper::mask($emailArr[0], 0, (strlen($emailArr[0]) - 3));
+                                                                    echo $maskData . '@' . $emailArr[1];
+                                                                }
+                                                                ?></span></td>
+                                                        </tr>
                                                         <tr>
                                                             <td><strong>Father's Name</strong> <span>: <?= $student->father_name; ?> </span></td>
                                                         </tr>
@@ -221,11 +214,7 @@
                                         <table width="100%" cellpadding="0" cellspacing="0" class="detailTable threeColumn">
                                             <tr>
                                                 <td><strong>Aadhaar No</strong> <span>: <?= \components\Helper::mask($student->aadhaar_number, 0, 7); ?></span></td>
-                                                <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
-                                                    <td><strong>Mobile No</strong> <span>: <?= $student->mobile_no; ?></span></td>
-                                                <?php else: ?>
-                                                    <td><strong>Mobile No</strong> <span>: <?= \components\Helper::mask($student->mobile_no, 0, 7) ?></span></td>
-                                                <?php endif; ?>
+                                                <td><strong>Mobile No</strong> <span>: <?= \components\Helper::mask($student->mobile_no, 0, 7) ?></span></td>
                                                 <td><strong>Date of Birth</strong> <span>: <?= date('d-m-Y', strtotime($student->date_of_birth)); ?></span></td>
                                             </tr>
                                             <tr>
