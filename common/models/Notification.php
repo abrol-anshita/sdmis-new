@@ -67,6 +67,10 @@ class Notification extends BaseNotification
          if (isset($params['studentCreatedBy'])) {
             $modelAQ->andWhere('notification.student_created_by =:studentCreatedBy', [':studentCreatedBy' => $params['studentCreatedBy']]);
         }
+        
+        if (isset($params['type'])) {
+            $modelAQ->andWhere('notification.type =:type', [':type' => $params['type']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -118,6 +122,25 @@ class Notification extends BaseNotification
         $data[$modelData['student_document_id']] = $modelData['message'];
         
         return $data;
+    }
+    
+    public static function getStudentOtherComments($studentId = NULL, $params = [])
+    {
+        $data = [];
+        if(empty($studentId)){
+            return $data;
+        }
+        
+        $postParams = [
+            'studentId' => $studentId,
+            'orderBy' => ['id' => SORT_DESC],
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ];
+        $modelData = self::findByParams($postParams);
+        if(empty($modelData)){
+            return $data;
+        }
+        return $modelData;
     }
 
 }

@@ -17,18 +17,20 @@
                             <li class="menu-icon">
                                 <a href="javascript:;"><span class="fa fa-bars"></span> Menu</a>
                             </li>
-                            <li class="dropdown notify"> 
+                            <li class="dropdown notify">
+                                <?php $comments = \common\models\Notification::getStudentOtherComments(Yii::$app->student->identity->id) ?>
                                 <a class="dropdown-toggle" data-toggle="dropdown">
                                     <div class="icon">
                                         <span class="fa fa-bell"></span>
-                                        <span class="notify--counter">1</span>
+                                        <span class="notify--counter"><?= count($comments); ?></span>
                                     </div> 
                                     Notifications
                                 </a>
                                 <div class="dropdown-menu dropdown-menu-right">
                                     <h5 class="dropdown-header">Notifications</h5>
-                                    <a class="dropdown-item newnotify" href="#">Online Admission starting from 13 June 2018<span class="date">Tuesday, 10 Jun , 4:30PM</span></a>
-                                    
+                                    <?php foreach (array_slice($comments, 0, 3) as $key => $comment) { ?>
+                                        <a class="dropdown-item newnotify" href="#"><?= $comment['message']?><span class="date"><?= date('D M d Y H:i:s', $comment['created_on']);?></span></a>
+                                    <?php }?>
                                 </div> 
                             </li>
                         </ul>
