@@ -1293,15 +1293,10 @@ class RegistrationController extends AppController {
             }
             
             $feeParams['onDemand'] = \common\models\Subject::IS_ON_DEMAND_YES;
-            $studentFeeModel = \common\models\StudentFee::calculateReAppearStudentFees($subjectCode, $feeParams);
-            
-            $reAppearFee = \common\models\StudentFee::findByStudentId($this->studentId, [
-                'module' => \common\models\StudentFee::MODULE_RE_APPEAR,
-                'payStatus' => 0
-            ]);
+            $reAppearFee = \common\models\StudentFee::calculateReAppearStudentFees($subjectCode, $feeParams);
 
             if(empty($reAppearFee)){
-                throw new \components\exceptions\AppException('No Short Fee found !!', 404);
+                throw new \components\exceptions\AppException('No Fee found !!', 404);
             }
             
             Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_RE_APPEAR, $reAppearFee['total_fee']);

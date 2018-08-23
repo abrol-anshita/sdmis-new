@@ -537,8 +537,40 @@ class StudentFee extends BaseStudentFee
                 }
             }
             $list['totalFees'] = $totalFees;
-//            print"<pre>";print_r($list);die;
-            return self::addFees($list);
+
+            if (empty($list)) {
+                throw new \components\exceptions\AppException('No fee data found !!');
+            }
+            
+            $model = new StudentFee();
+            $model->student_id = Yii::$app->student->identity->id;
+            $model->stream_code = Yii::$app->student->identity->stream_code;
+            $model->module = self::MODULE_RE_APPEAR;
+            $model->total_fee = $list['totalFees'];
+
+            if ($model->save()) {
+                $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
+                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                ]);
+                if (!empty($feeDetails)) {
+                    foreach ($feeDetails as $key => $value) {
+                        $value->delete();
+                    }
+                }
+                foreach ($list as $key => $value) {
+                    if (array_key_exists($key, \common\models\FeeDetail::getFeeType())) {
+                        $feeDetailsModel = new StudentFeeDetail();
+                        $feeDetailsModel->student_fees_id = $model->id;
+                        $feeDetailsModel->component_type = $key;
+                        $feeDetailsModel->component_amount = $value[0];
+                        $feeDetailsModel->unit_rate = $value[1];
+                        $feeDetailsModel->no_of_unit = $value[2];
+                        $feeDetailsModel->save();
+                    }
+                }
+                return $model;
+            }
         }
     }
 

@@ -33,9 +33,17 @@ $form = ActiveForm::begin([
                             ?>
                                 <?php foreach ($studentExamCentes as $examCenter): ?>
                                     <div class="is__review-section--title"><span class="text">Exam Center: <?= $examCenter['name'] ?></span> 
-
-                                        <?php if(empty($examCenter['confirm_date']) || (!ArrayHelper::isIn($examCenter['subject_code'], $rebook) && strtotime($examCenter['confirm_date']) < strtotime(date('Y-m-d')))): ?>
-                                            <a class="icon" title="<?= (!empty($examCenter['confirm_date'])) ? 'Re-Book this subject' : 'Confirm Date' ?>" href="<?= Url::toRoute(['book-exam-date', 'subjectCode' => $examCenter['subject_code']]) ?>"><?= (!empty($examCenter['confirm_date'])) ? '' : 'Confirm Date' ?></a>
+                                        
+                                        <?php
+                                            $rebookFlag = TRUE;
+                                            foreach ($studentExamCentes as $checkRebook){
+                                                if($examCenter['subject_code'] == $checkRebook['subject_code'] && strtotime($checkRebook['proposed_date']) > strtotime($examCenter['proposed_date'])) {
+                                                    $rebookFlag = FALSE;
+                                                }
+                                            }
+                                        ?>
+                                        <?php if(empty($examCenter['confirm_date']) || ($rebookFlag && strtotime($examCenter['confirm_date']) < strtotime(date('Y-m-d')))): ?>
+                                            <a class="icon" title="<?= (!empty($examCenter['confirm_date'])) ? 'Re-Book this subject' : 'Confirm Date' ?>" href="<?= Url::toRoute(['book-exam-date', 'subjectCode' => $examCenter['subject_code']]) ?>"><?= (!empty($examCenter['confirm_date'])) ? 'Re-Book Subject' : 'Confirm Date' ?></a>
                                         <?php endif; 
                                         
                                             $rebookText = (in_array($examCenter['subject_code'], $rebook)) ? ' (Re-appear)' : '';
