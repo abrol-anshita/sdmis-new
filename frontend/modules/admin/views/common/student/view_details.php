@@ -166,9 +166,14 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
                     <span class="is__review-section__list--detail"><?= $model->guardian_name ?></span>
                 </li>
             </ul>
-            <?= $this->render('partials/_optional-details', ['model' => $model]) ?>
-            <?= $this->render('partials/_parmanent_address.php', ['model' => $model]) ?>
-            <?= $this->render('partials/_cross_address.php', ['model' => $model]) ?>
+            <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole()
+                                    || \Yii::$app->user->hasMakerRole()): ?>
+                <?= $this->render('partials/_optional-details', ['model' => $model]) ?>
+                <?= $this->render('partials/_parmanent_address.php', ['model' => $model]) ?>
+                <?= $this->render('partials/_cross_address.php', ['model' => $model]) ?>
+            <?php endif; ?>
+            
+            
             <?php if(yii\helpers\ArrayHelper::isIn($model->stream_code, [common\models\Stream::STREAM_1CODE, common\models\Stream::STREAM_2CODE])):?>
                 <?= $this->render('partials/_study_center_details.php', ['model' => $model]) ?>
             <?php endif;?>
