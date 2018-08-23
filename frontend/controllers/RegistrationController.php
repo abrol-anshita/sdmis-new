@@ -1353,13 +1353,34 @@ class RegistrationController extends AppController {
         $type = '';
         if(empty($examOnDemandData)){
             $examOnDemandData = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
-                'subjectCode' => $postData['subjectCode']
+                'subjectCode' => $postData['subjectCode'],
+                'orderBy' => ['proposed_date' => SORT_DESC]
             ]);
             
             if(empty($examOnDemandData)){
                 return [
                     'status' => 0,
                     'message' => 'Invalid Subject'
+                ];
+            }
+            
+            $recordDate = strtotime($examOnDemandData['proposed_date']);
+            $firstDate = strtotime(date('Y-m-01')); // hard-coded '01' for first day
+            $lastDate  = strtotime(date('Y-m-t'));
+            $midDate  = strtotime(date('Y-m-15'));
+            
+            $blockFlag = true;
+            if($recordDate >= $firstDate && $recordDate <= $midDate && strtotime($proposeDate) >= $firstDate && strtotime($proposeDate) <= $midDate) {
+                $blockFlag = FALSE;
+            }
+            if($recordDate >= $midDate && $recordDate <= $lastDate && strtotime($proposeDate) >= $midDate && strtotime($proposeDate) <= $lastDate) {
+                $blockFlag = FALSE;
+            }
+            
+            if(!$blockFlag) {
+                return [
+                    'status' => 0,
+                    'message' => "You can't select same block date!"
                 ];
             }
             
