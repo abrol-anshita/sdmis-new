@@ -2,12 +2,26 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Registration Summary</title>
-    <?php /**
-    <link rel="stylesheet" type="text/css" media="screen" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/css/style.css" />
-    <link rel="stylesheet" type="text/css" media="print" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/css/print.css" />
-     **/
-     ?>
+    <title>Print Form</title>
+    <link rel="apple-touch-icon" sizes="57x57" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="<?= \Yii::$app->params['staticHttpPath'] ?>admin//dist/images/favicon/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192"  href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/favicon-16x16.png">
+    <link rel="manifest" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" type="text/css" media="screen" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/deploy/print/style.css" />
+    <link rel="stylesheet" type="text/css" media="print" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/deploy/print/print.css" />
     <style type="text/css" media="print">
         @page {
             size: auto;   /* auto is the initial value */
@@ -51,9 +65,24 @@
                                                             <td><strong>Stream</strong> <span>: <?= $student->stream_code; ?> </span></td>
                                                         </tr>
                                                         <tr>
+                                                            <td><strong>Course</strong> <span>: <?= \common\models\Course::getNameByCode($student->course_code); ?> </span></td>
+                                                        </tr>
+                                                        <tr>
                                                             <td><strong>Reference No.</strong> <span>: <?= $student->reference_no; ?> </span></td>
                                                         </tr>
-                                                         <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+                                                        <?php if(!empty($student->enrollment_no)){ ?>
+                                                            <tr>
+                                                                <td><strong>Enrollment No.</strong> <span>: <?= $student->enrollment_no; ?> </span></td>
+                                                            </tr>
+                                                        <?php } ?>
+                                                            
+                                                        <?php if($student->stream_code == \common\models\Stream::STREAM_3CODE || $student->stream_code == \common\models\Stream::STREAM_4CODE){ ?>
+                                                            <tr>
+                                                                <td><strong>Existing Learner</strong> <span>: <?= $student->existing_learner == 1 ? 'Yes': 'No'; ?> </span></td>
+                                                            </tr>
+                                                        <?php } ?>
+                                                        
+                                                        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
                                                             <tr>
                                                                 <td><strong>Email</strong> <span>: <?= $student->email; ?> </span></td>
                                                             </tr>
@@ -122,63 +151,63 @@
 
                             <!-- Head Section end--> 
                             <!--....................-->
-
-                            <table cellpadding="0" cellspacing="0" width="100%">
-                                <tr>
-                                    <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
-                                            <tr>
-                                                <td width="50%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Permanent Address Details</td>
-                                                <td width="50%" style="background:#e3e4e4; border-left:solid 0.264583333mm #000000; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Correspondence Address Details</td>
-                                            </tr>
-                                        </table>
-                                        <table width="100%" cellpadding="0" cellspacing="0">
-                                            <tr>
-                                                <td style="width:49.5%"><table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
-                                                        <tr>
-                                                            <td><strong>House / Flat No</strong> <span>: <?= $student->house_number; ?> </span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>Street / Village</strong> <span>: <?= $student->street; ?>, <?= $student->village; ?> </span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>State/UT</strong> <span>: <?= \common\models\location\State::getName($student->state_code); ?></span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>District</strong> <span>: <?= \common\models\location\District::getName($student->district_code); ?> </span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>Pin Code</strong> <span>: <?= $student->pincode; ?></span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>Telephone</strong> <span>: <?= $student->std_code; ?> <?= $student->telephone ? $student->telephone : 'N/A'; ?> </span></td>
-                                                        </tr>
-                                                    </table></td>
-                                                <td style="width:1%"></td>
-                                                <td style="width:49.5%"><table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
-                                                        <tr>
-                                                            <td><strong>House / Flat No</strong> <span>: <?= $student->cros_house_number; ?> </span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>Street / Village</strong> <span>: <?= $student->cros_street; ?>, <?= $student->cros_village; ?> </span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>State/UT</strong> <span>: <?= \common\models\location\State::getName($student->cros_state_code); ?></span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>District</strong> <span>: <?= \common\models\location\District::getName($student->cros_district_code); ?> </span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>Pin Code</strong> <span>: <?= $student->cros_pincode; ?></span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>Telephone</strong> <span>: <?= $student->cros_std_code; ?> <?= $student->cros_telephone ? $student->cros_telephone : 'N/A'; ?> </span></td>
-                                                        </tr>
-                                                    </table></td>
-                                            </tr>
-                                        </table></td>
-                                </tr>
-                            </table>
-
+                            <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+                                <table cellpadding="0" cellspacing="0" width="100%">
+                                    <tr>
+                                        <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
+                                                <tr>
+                                                    <td width="50%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Permanent Address Details</td>
+                                                    <td width="50%" style="background:#e3e4e4; border-left:solid 0.264583333mm #000000; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Correspondence Address Details</td>
+                                                </tr>
+                                            </table>
+                                            <table width="100%" cellpadding="0" cellspacing="0">
+                                                <tr>
+                                                    <td style="width:49.5%"><table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
+                                                            <tr>
+                                                                <td><strong>House / Flat No</strong> <span>: <?= $student->house_number; ?> </span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>Street / Village</strong> <span>: <?= $student->street; ?>, <?= $student->village; ?> </span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>State/UT</strong> <span>: <?= \common\models\location\State::getName($student->state_code); ?></span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>District</strong> <span>: <?= \common\models\location\District::getName($student->district_code); ?> </span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>Pin Code</strong> <span>: <?= $student->pincode; ?></span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>Telephone</strong> <span>: <?= $student->std_code; ?> <?= $student->telephone ? $student->telephone : 'N/A'; ?> </span></td>
+                                                            </tr>
+                                                        </table></td>
+                                                    <td style="width:1%"></td>
+                                                    <td style="width:49.5%"><table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
+                                                            <tr>
+                                                                <td><strong>House / Flat No</strong> <span>: <?= $student->cros_house_number; ?> </span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>Street / Village</strong> <span>: <?= $student->cros_street; ?>, <?= $student->cros_village; ?> </span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>State/UT</strong> <span>: <?= \common\models\location\State::getName($student->cros_state_code); ?></span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>District</strong> <span>: <?= \common\models\location\District::getName($student->cros_district_code); ?> </span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>Pin Code</strong> <span>: <?= $student->cros_pincode; ?></span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>Telephone</strong> <span>: <?= $student->cros_std_code; ?> <?= $student->cros_telephone ? $student->cros_telephone : 'N/A'; ?> </span></td>
+                                                            </tr>
+                                                        </table></td>
+                                                </tr>
+                                            </table></td>
+                                    </tr>
+                                </table>
+                            <?php endif; ?>
                             <!--....................--> 
                             <!--....................-->
 
@@ -191,7 +220,7 @@
                                         </table>
                                         <table width="100%" cellpadding="0" cellspacing="0" class="detailTable threeColumn">
                                             <tr>
-                                                <td><strong>Aadhaar No</strong> <span>: <?= $student->aadhaar_number; ?></span></td>
+                                                <td><strong>Aadhaar No</strong> <span>: <?= \components\Helper::mask($student->aadhaar_number, 0, 7); ?></span></td>
                                                 <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
                                                     <td><strong>Mobile No</strong> <span>: <?= $student->mobile_no; ?></span></td>
                                                 <?php else: ?>
@@ -202,7 +231,7 @@
                                             <tr>
                                                 <td><strong>Gender</strong> <span>: <?= $student->gender; ?></span></td>
                                                 <td><strong>Identity Type</strong> <span>: <?= $student->identity_type; ?></span></td>
-                                                <td><strong>Identity No</strong> <span>: <?= $student->identity_no; ?></span></td>
+                                                <td><strong>Identity No</strong> <span>: <?= \components\Helper::mask($student->identity_no, 0, 7); ?></span></td>
                                             </tr>
                                             <tr>
                                                 <td><strong>Social Category / Caste</strong> <span>: <?= \common\models\ListType::getListTypeName($student->social_class_id); ?></span></td>
@@ -260,39 +289,39 @@
                             <!--....................--> 
 
                             <!--....................-->
-
-                            <table cellpadding="0" cellspacing="0" width="100%">
-                                <tr>
-                                    <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
-                                            <tr>
-                                                <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Optional Details</td>
-                                            </tr>
-                                        </table>
-                                        <table width="100%" cellpadding="0" cellspacing="0" class="detailTable threeColumn">
-                                            <tr>
-                                                <td><strong>Disadvantaged Group</strong> <span>: <?= \common\models\ListType::getListTypeName($student->disadvantage_group_id); ?></span></td>
-                                                <td><strong>Mother Tongue</strong> <span>: <?= \common\models\ListType::getListTypeName($student->mother_tongue_id); ?></span></td>
-                                                <td><strong>Nationality</strong> <span>: <?= \common\models\ListType::getListTypeName($student->nationality_id); ?></span></td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Religion</strong> <span>: <?= \common\models\ListType::getListTypeName($student->religion_id); ?></span></td>
-                                                <td><strong>Father's Edu. Qualification</strong> <span>: <?= \common\models\ListType::getListTypeName($student->father_educational_qualification_id); ?></span></td>
-                                                <td><strong>Mother's Edu. Qualification</strong> <span>: <?= \common\models\ListType::getListTypeName($student->mother_educational_qualification_id); ?></span></td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Place of Residence</strong> <span>: <?= \common\models\ListType::getListTypeName($student->residence_place_id); ?></span></td>
-                                                <td><strong>Your Geographical Area</strong> <span>: <?= \common\models\ListType::getListTypeName($student->geographical_area_id); ?></span></td>
-                                                <td><strong>Employment</strong> <span>: <?= \common\models\ListType::getListTypeName($student->employment_id); ?></span></td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Extra Curricular</strong> <span>: <?= \common\models\ListType::getListTypeName($student->extra_curricular_id); ?></span></td>
-                                                <td><strong>Annual Family Income</strong> <span>: <?= \common\models\ListType::getListTypeName($student->annual_family_income_id); ?></span></td>
-                                                <td><strong>Economically Backward Class</strong> <span>: <?= \common\models\ListType::getListTypeName($student->economically_backward_class_id); ?></span></td>
-                                            </tr>
-                                        </table></td>
-                                </tr>
-                            </table>
-
+                            <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+                                <table cellpadding="0" cellspacing="0" width="100%">
+                                    <tr>
+                                        <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
+                                                <tr>
+                                                    <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Optional Details</td>
+                                                </tr>
+                                            </table>
+                                            <table width="100%" cellpadding="0" cellspacing="0" class="detailTable threeColumn">
+                                                <tr>
+                                                    <td><strong>Disadvantaged Group</strong> <span>: <?= \common\models\ListType::getListTypeName($student->disadvantage_group_id); ?></span></td>
+                                                    <td><strong>Mother Tongue</strong> <span>: <?= \common\models\ListType::getListTypeName($student->mother_tongue_id); ?></span></td>
+                                                    <td><strong>Nationality</strong> <span>: <?= \common\models\ListType::getListTypeName($student->nationality_id); ?></span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Religion</strong> <span>: <?= \common\models\ListType::getListTypeName($student->religion_id); ?></span></td>
+                                                    <td><strong>Father's Edu. Qualification</strong> <span>: <?= \common\models\ListType::getListTypeName($student->father_educational_qualification_id); ?></span></td>
+                                                    <td><strong>Mother's Edu. Qualification</strong> <span>: <?= \common\models\ListType::getListTypeName($student->mother_educational_qualification_id); ?></span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Place of Residence</strong> <span>: <?= \common\models\ListType::getListTypeName($student->residence_place_id); ?></span></td>
+                                                    <td><strong>Your Geographical Area</strong> <span>: <?= \common\models\ListType::getListTypeName($student->geographical_area_id); ?></span></td>
+                                                    <td><strong>Employment</strong> <span>: <?= \common\models\ListType::getListTypeName($student->employment_id); ?></span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Extra Curricular</strong> <span>: <?= \common\models\ListType::getListTypeName($student->extra_curricular_id); ?></span></td>
+                                                    <td><strong>Annual Family Income</strong> <span>: <?= \common\models\ListType::getListTypeName($student->annual_family_income_id); ?></span></td>
+                                                    <td><strong>Economically Backward Class</strong> <span>: <?= \common\models\ListType::getListTypeName($student->economically_backward_class_id); ?></span></td>
+                                                </tr>
+                                            </table></td>
+                                    </tr>
+                                </table>
+                            <?php endif; ?>
                             <!--....................--> 
 
                             <!--....................-->
@@ -394,7 +423,7 @@
                             </table>
 
                             <!--....................-->
-                            <?php if ($student->stream_code <= 2) { ?>
+                            <?php if ($student->stream_code <= \common\models\Stream::STREAM_2CODE) { ?>
                                 <table cellpadding="0" cellspacing="0" width="100%">
                                     <tr>
                                         <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
@@ -419,7 +448,7 @@
                                 </table>
                             <?php } ?>
 
-                            <?php if ($student->stream_code >= 3) { ?>
+                            <?php if ($student->stream_code >= \common\models\Stream::STREAM_3CODE) { ?>
                                 <table cellpadding="0" cellspacing="0" width="100%">
                                     <tr>
                                         <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
@@ -444,57 +473,74 @@
                                 </table>
                             <?php } ?>
                             <!--....................-->
+                            <?php if(!empty($studentFees)) { ?>
+                                <table cellpadding="0" cellspacing="0" width="100%">
+                                    <tr>
+                                        <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;">
 
+                                            <table width="100%" cellpadding="0" cellspacing="0">
+                                                <tr>
+                                                    <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Fee Details</td>
+                                                </tr>
+                                            </table>
+
+                                            <table width="100%" cellpadding="0" cellspacing="0" class="detailTable threeColumn">
+                                                <tr>
+                                                    <td><strong>Registration Fees</strong> <span>: <?= $studentFees['registrationFees'] . '.00' ?></span></td>
+                                                    <td><strong>Online Application Fees</strong> <span>: <?= $studentFees['applicationFees'] ?></span></td>
+                                                    <td><strong>Total Fees</strong> <span>: <?= $studentFees['totalFees'] ?></span></td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </table>
+                            <?php } ?>
+                            
                             <table cellpadding="0" cellspacing="0" width="100%">
                                 <tr>
                                     <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;">
-
                                         <table width="100%" cellpadding="0" cellspacing="0">
                                             <tr>
-                                                <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Fee Details</td>
+                                                <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Transaction Details</td>
                                             </tr>
                                         </table>
-
-                                        <table width="100%" cellpadding="0" cellspacing="0" class="detailTable threeColumn">
-                                            <tr>
-                                                <td><strong>Registration Fees</strong> <span>: <?= $studentFees['registrationFees'] . '.00' ?></span></td>
-                                                <td><strong>Online Application Fees</strong> <span>: <?= $studentFees['applicationFees'] ?></span></td>
-                                                <td><strong>Total Fees</strong> <span>: <?= $studentFees['totalFees'] ?></span></td>
-                                            </tr>
-                                        </table>
-                                    </td>
+                                        <table width="100%" cellpadding="0" cellspacing="0" class="detailTable subjectsColumn">
+                                            <thead>
+                                                <tr>
+                                                    <td><span>#</span></td>
+                                                    <td><span>Transaction Id</span></td>
+                                                    <td><span>Bank</span></td>
+                                                    <td><span>Amount</span></td>
+                                                    <td><span>Mode</span></td>
+                                                    <td><span>Transaction Date</span></td>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <?php
+                                                    if (!empty($studentTransaction)) {
+                                                        $i = 1;
+                                                        ?>
+                                                        <?php foreach ($studentTransaction as $key => $value): ?>
+                                                            <tr>
+                                                                <td><?= $i++; ?></td>
+                                                                <td><?= $value['transaction_id']; ?></td>
+                                                                <td><?= $value['type']; ?></td>
+                                                                <td><?= $value['amount'] ?></td>
+                                                                <td><?= $value['payment_mode'] ?></td>
+                                                                <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
+                                                            </tr>
+                                                        <?php endforeach; ?>
+                                                    <?php } ?>
+                                            </tbody>
+                                            
+                                        </table></td>
                                 </tr>
                             </table>
-
                             <!--....................-->
 
 
                             <!--....................-->
-
-<!--            <table cellpadding="0" cellspacing="0" width="100%">
-  <tr>
-    <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;">
-   
-   
-      <table width="100%" cellpadding="0" cellspacing="0">
-        <tr>
-          <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Payment Mode</td>
-        </tr>
-      </table>
-      
-      <table width="100%" cellpadding="0" cellspacing="0" class="detailTable paycolumn ">
-        <tr>
-          <td><strong>UBI</strong> <span>: &#10006;</span></td>
-          <td><strong>IDBI</strong> <span>: &#10004;</span></td>
-          <td><strong>ICICI</strong> <span>: &#10006;</span></td>
-          <td><strong>CSC Wallet</strong> <span>: &#10006;</span></td>
-        </tr>
-        </table>
-   
-    </td>
-    </tr>
-    </table>-->
-                            <!--....................-->
+                            
 
                         </td>
                     </tr>

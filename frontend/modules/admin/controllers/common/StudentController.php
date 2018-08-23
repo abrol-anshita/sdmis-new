@@ -765,6 +765,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($student->id, [
                     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ]);
+        $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($student->id);
         return $this->renderAjax('/common/student/_print-form', [
                     'student' => $student,
                     'subjects' => $subjects,
@@ -772,7 +773,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                     'studentStudyCentes' => $studentStudyCentes,
                     'studentExamCentes' => $studentExamCentes,
                     'studentDocuments' => $studentDocuments,
-                    'studentFees' => $studentFees
+                    'studentFees' => $studentFees,
+                    'studentTransaction' => $studentTransaction
         ]);
     }
 
