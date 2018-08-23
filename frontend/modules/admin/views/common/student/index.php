@@ -47,16 +47,16 @@ $this->registerJs('CommonStudentController.export();');
                             ],
                             'rowOptions' => function ($model) {
                                 if ($model->application_status == common\models\Student::APPLICATION_STATUS_VERIFIED) {
-                                    return ['class' => 'success'];
+                                    return ['class' => 'bg__green'];
                                 }
                                 if ($model->application_status == common\models\Student::APPLICATION_STATUS_REJECTED) {
-                                    return ['class' => 'danger'];
+                                    return ['class' => 'bg__red'];
                                 }
                                 if (common\models\StudentDocument::isRejectedDocument($model->id)) {
-                                    return ['class' => 'danger'];
+                                    return ['class' => 'bg__yellow'];
                                 }
                                 else if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
-                                    return ['class' => 'primary'];
+                                    return ['class' => 'bg__orange'];
                                 }
                             },
                             'columns' => [
