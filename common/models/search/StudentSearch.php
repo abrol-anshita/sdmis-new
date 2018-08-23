@@ -39,6 +39,8 @@ class StudentSearch extends \common\models\Student
     public $exam_from_date;
     public $exam_to_date;
     public $aadhaar_number;
+    public $transaction_id;
+    public $transaction_date;
     
     public $paid = FALSE;
     public $approved = FALSE;
@@ -51,7 +53,7 @@ class StudentSearch extends \common\models\Student
     public function rules()
     {
         return [
-            [['name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number'], 'string'],
+            [['name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number', 'transaction_id', 'transaction_date'], 'string'],
             [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status'], 'integer']
         ];
     }
@@ -115,6 +117,18 @@ class StudentSearch extends \common\models\Student
             }
             else {
                $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);  
+            }  
+        }
+        
+        if (Yii::$app->user->hasAccountantRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
+            if (!empty($this->transaction_id) || !empty($this->transaction_date)) {
+                $query->innerJoin('transaction', 'transaction.student_id = student.id');
+            }
+            if (!empty($this->transaction_id)) {
+                $query->andWhere('transaction.transaction_id = :transactionId', [':transactionId' => $this->transaction_id]);
+            }
+            if (!empty($this->transaction_date)) {
+                //$query->andWhere("FROM_UNIXTIME(transaction.created_on, 'YYYY-MM-DD') = :createdAt", [':createdAt' => date('Y-m-d', strtotime($this->transaction_date))]);
             }
         }
 

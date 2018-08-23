@@ -204,6 +204,24 @@ $form = yii\bootstrap\ActiveForm::begin([
                 ?>
             </li>
         <?php endif; ?>
+        <?php if (\Yii::$app->user->hasAccountantRole() || \Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+            <li>
+                <?=
+                $form->field($model, 'transaction_id')->textInput([
+                    'class' => 'c9n-ippt',
+                    'placeholder' => 'Transaction ID'
+                ])->label(FALSE);
+                ?>
+            </li>
+            <li>
+                <?=
+                $form->field($model, 'transaction_date')->textInput([
+                    'class' => 'c9n-ippt from__date',
+                    'placeholder' => 'Transaction Date'
+                ])->label(FALSE);
+                ?>
+            </li>
+        <?php endif; ?>
         <?php if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
             <li>
                 <?=

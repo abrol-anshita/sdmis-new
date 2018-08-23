@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "National Institute of Open Schooling (NIOS)",
   "dependencies": {
-    "grunt-contrib-concat": "*"
+    "grunt-contrib-concat": "*",
+    "grunt-sass": "^3.0.1",
+    "node-sass": "^4.9.3"
   },
   "repository": {
     "type": "git",
