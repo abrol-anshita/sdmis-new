@@ -328,7 +328,7 @@ class StudentFee extends BaseStudentFee
             }
         } elseif (Yii::$app->student->identity->stream_code == 2 || Yii::$app->student->identity->stream_code == 3 || Yii::$app->student->identity->stream_code == 4) {
             foreach ($feeDetail as $value) {
-                if ($value['fee_type_id'] == 'registration_fee_per_subject') {
+                if ($value['fee_type_id'] == 'registration_fee_per_subject' && Yii::$app->student->identity->existing_learner != 1) {
                     $list[$value['fee_type_id']][] = $amount = ($value['amount'] * $mainSubjectsCount);
                     $list[$value['fee_type_id']][] = $value['amount'];
                     $list[$value['fee_type_id']][] = $mainSubjectsCount;
