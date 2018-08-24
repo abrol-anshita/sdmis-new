@@ -16,8 +16,9 @@ $studentPrevSubjects = \common\models\StudentPreviousSubject::findByStudentId($m
                     <th>#</th>
                     <th>Subject</th>
                     <th>Toc</th>
-                    <th>Thory Marks</th>
-                    <th>Practical Marks</th>
+                    <th class="text-right">Thory Marks</th>
+                    <th class="text-right">Practical Marks</th>
+                    <th class="text-right">Total</th>
                 </tr>
             </thead>
             <tbody>
@@ -30,8 +31,9 @@ $studentPrevSubjects = \common\models\StudentPreviousSubject::findByStudentId($m
                             <td><?= $i ?></td>
                             <td><?= isset($subject->subjectCode->name) ? $subject->subjectCode->name : $subject->subject_name ?>-<?= $subject->subject_code ?></td>
                             <td><?= $subject->is_transfer_of_credit ? 'YES' : 'NO' ?></td>
-                            <td><?= $subject->transfer_of_credit_thory_mark ?></td>
-                            <td><?= $subject->transfer_of_credit_practical_mark ?></td>
+                            <td class="text-right"><?= $subject->transfer_of_credit_thory_mark ?></td>
+                            <td class="text-right"><?= $subject->transfer_of_credit_practical_mark ?></td>
+                            <td class="text-right"><?= $subject->transfer_of_credit_practical_mark +  $subject->transfer_of_credit_thory_mark?></td>
                         </tr>
                         <?php
                         $i++;

@@ -157,9 +157,9 @@ $this->title = 'Admission Status';
                                                 <th>#</th>
                                                 <th>Subject</th>
                                                 <th>TOC</th>
-                                                <th>Theory Marks</th>
-                                                <th>Practical Marks</th>
-                                                <th>Total</th>
+                                                <th class="text-right">Theory Marks</th>
+                                                <th class="text-right">Practical Marks</th>
+                                                <th class="text-right">Total</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -168,9 +168,9 @@ $this->title = 'Admission Status';
                                                     <td><?= ++$key; ?></td>
                                                     <td><?= $studentPrevSubject['subject_name']; ?></td>
                                                     <td><?= $studentPrevSubject['is_transfer_of_credit'] == 1 ? 'Yes' : 'No'; ?></td>
-                                                    <td><?= $studentPrevSubject['transfer_of_credit_thory_mark'] ?></td>
-                                                    <td><?= $studentPrevSubject['transfer_of_credit_practical_mark'] ?></td>
-                                                    <td><?= ($studentPrevSubject['transfer_of_credit_thory_mark'] + $studentPrevSubject['transfer_of_credit_practical_mark']).'.00' ?></td>
+                                                    <td class="text-right"><?= $studentPrevSubject['transfer_of_credit_thory_mark'] ?></td>
+                                                    <td class="text-right"><?= $studentPrevSubject['transfer_of_credit_practical_mark'] ?></td>
+                                                    <td class="text-right"><?= ($studentPrevSubject['transfer_of_credit_thory_mark'] + $studentPrevSubject['transfer_of_credit_practical_mark']).'.00' ?></td>
                                                 </tr>
                                             <?php endforeach; ?>
                                         </tbody>
