@@ -7,6 +7,11 @@ use \yii\helpers\Url;
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 
+$queryString = '';
+if(!empty(\Yii::$app->request->queryParams)) {
+    $queryString = '?'.http_build_query(\Yii::$app->request->queryParams);
+}
+
 $this->registerJs('CommonStudentController.export();');
 ?>
 <div class="row">
@@ -22,7 +27,7 @@ $this->registerJs('CommonStudentController.export();');
                              <?php if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
                                 <div class="section-head__optionSets--dropdown cog-select">
 
-                                    <select class="chzn-select moreActionPerform" data-url="<?= isset($exportUrl) ? $exportUrl : Url::toRoute(['student/download']) ?>">
+                                    <select class="chzn-select moreActionPerform" data-url="<?= isset($exportUrl) ? $exportUrl.''.$queryString : Url::toRoute(['student/download']) ?>">
                                         <option value="">More Action</option>
                                         <option value="export">Export</option>
                                     </select>
@@ -64,6 +69,28 @@ $this->registerJs('CommonStudentController.export();');
                             'columns' => [
                                 ['class' => 'yii\grid\SerialColumn'],
                                 [
+                                    'attribute' => 'application_status',
+                                    'label' => 'Adm. Status',
+                                    'format' => 'raw',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        switch($model->application_status) {
+                                            case common\models\Student::APPLICATION_STATUS_PENDING:
+                                                return '<div class="check-status red__color">Pending</div>';
+                                            case common\models\Student::APPLICATION_STATUS_APPROVED:
+                                                return '<div class="check-status green__color">Approved</div>';
+                                            case common\models\Student::APPLICATION_STATUS_REJECTED:
+                                                return '<div class="check-status red__color">Rejected</div>';
+                                            case common\models\Student::APPLICATION_STATUS_VERIFIED:
+                                                return '<div class="check-status orange__color">Verified</div>';
+                                            case common\models\Student::APPLICATION_STATUS_DOC_REQUIRED:
+                                                return '<div class="check-status red__color">Doc Required</div>';
+                                        }
+                                        return '-';
+                                     },
+                                ],
+                                [
                                     'attribute' => 'registration_date',
                                     'label' => 'Date',
                                     'filter' => false,
@@ -84,15 +111,6 @@ $this->registerJs('CommonStudentController.export();');
                                     'sortLinkOptions' => ['class' => 'sort'],
                                 ],
                                 [
-                                    'attribute' => 'state_code',
-                                    'label' => 'State',
-                                    'filter' => false,
-                                    'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return  isset($model->stateCode->name) ? $model->stateCode->name : '';
-                                    }
-                                ],
-                                [
                                     'attribute' => 'stream_code',
                                     'label' => 'Stream',
                                     'filter' => false,
@@ -110,6 +128,17 @@ $this->registerJs('CommonStudentController.export();');
                                         return isset($model->courseCode->name) ? $model->courseCode->name : '';
                                     }
                                 ],
+                                        
+                                [
+                                    'attribute' => 'state_code',
+                                    'label' => 'State',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return  isset($model->stateCode->name) ? $model->stateCode->name : '';
+                                    }
+                                ],
+                                
                                 [
                                     'attribute' => 'medium_code',
                                     'label' => 'Medium',
@@ -157,28 +186,7 @@ $this->registerJs('CommonStudentController.export();');
                                         return '<div class="check-status"><i class="fa fa-close red__color"></i></div>';
                                     },
                                 ],
-                                [
-                                    'attribute' => 'application_status',
-                                    'label' => 'Status',
-                                    'format' => 'raw',
-                                    'filter' => false,
-                                    'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        switch($model->application_status) {
-                                            case common\models\Student::APPLICATION_STATUS_PENDING:
-                                                return '<div class="check-status red__color">Pending</div>';
-                                            case common\models\Student::APPLICATION_STATUS_APPROVED:
-                                                return '<div class="check-status green__color">Approved</div>';
-                                            case common\models\Student::APPLICATION_STATUS_REJECTED:
-                                                return '<div class="check-status red__color">Rejected</div>';
-                                            case common\models\Student::APPLICATION_STATUS_VERIFIED:
-                                                return '<div class="check-status orange__color">Verified</div>';
-                                            case common\models\Student::APPLICATION_STATUS_DOC_REQUIRED:
-                                                return '<div class="check-status red__color">Doc Required</div>';
-                                        }
-                                        return '-';
-                                     },
-                                ],
+                                
                                 [
                                     'header' => 'Action',
                                     'class' => 'yii\grid\ActionColumn',
@@ -192,7 +200,7 @@ $this->registerJs('CommonStudentController.export();');
                                                     Yii::$app->user->hasOnDemandMakerRole(),
                                         'transaction' => Yii::$app->user->hasAccountantRole()
                                     ],
-                                    'template' => '{view}{bookStatus}{delete}{print}{hall-ticket}{id-card}{transaction}',
+                                    'template' => '{view}{bookStatus}{delete}{hall-ticket}{id-card}{transaction}',
                                     'buttons' => [
                                         'view' => function ($url, $model, $key) use($actionUrl) {
                                             return Html::a('<i class="fa fa-eye"></i>', (isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ), [
@@ -230,13 +238,13 @@ $this->registerJs('CommonStudentController.export();');
                                                         'class' => 'delete deleteRecord'
                                             ]);
                                         },
-                                        'print' => function ($url, $model, $key) {
-                                            return Html::a('<i class="fa fa-file"></i>', yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]), [
-                                                        'title' => Yii::t('yii', 'Print'),
-                                                        'target' => '_blank',
-                                                        'class' => 'icons__edit'
-                                            ]);
-                                        },
+//                                        'print' => function ($url, $model, $key) {
+//                                            return Html::a('<i class="fa fa-file"></i>', yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]), [
+//                                                        'title' => Yii::t('yii', 'Print'),
+//                                                        'target' => '_blank',
+//                                                        'class' => 'icons__edit'
+//                                            ]);
+//                                        },
                                         'transaction' => function ($url, $model, $key) {
                                             return Html::a('<i class="fa fa-money"></i>', yii\helpers\Url::toRoute(['view-transaction', 'guid' => $model->guid]), [
                                                         'title' => Yii::t('yii', 'Transaction'),

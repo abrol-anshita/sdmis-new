@@ -94,7 +94,7 @@ class Regional extends BaseRegional
         $list = [];
         if ($regionalCenterModel !== NULL) {
             foreach ($regionalCenterModel as $regionalCenter) {
-                $list[$regionalCenter['code']] = $regionalCenter['name'];
+                $list[$regionalCenter['code']] = $regionalCenter['name'].'('.$regionalCenter['code'].')';
             }
         }
         return $list;

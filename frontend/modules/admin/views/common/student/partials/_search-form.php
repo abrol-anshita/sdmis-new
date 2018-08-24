@@ -112,15 +112,6 @@ $form = yii\bootstrap\ActiveForm::begin([
         <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
             <li>
                 <?=
-                $form->field($model, 'regional_code')->textInput([
-                    'class' => 'c9n-ippt',
-                    'placeholder' => 'Regional Code',
-                    'autocomplete' => 'off'
-                ])->label(FALSE);
-                ?>
-            </li>
-            <li>
-                <?=
                         $form->field($model, 'academic_year_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
