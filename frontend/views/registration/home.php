@@ -109,16 +109,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id ="sub13C">
-                                        <div class="stream__data"> 
-                                            <div class="data--table">
-                                                <table class="table table-bordered table-responsive"> 
-                                                    <tbody>
-                                                        <tr>
-                                                            <td><strong>Date of Examination</strong> in which the students can appear first time - April/May, 2019</td> 
-                                                        </tr> 
-                                                    </tbody>
-                                                </table>
-                                            </div>
+                                        <div class="stream__data">  
                                             <h4>Date of admission block - I</h4>
                                             <div class="data--table">
                                                 <table class="table table-bordered table-responsive"> 
@@ -151,7 +142,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                             <td rowspan="4">Block-II</td> 
                                                             <td>16th Sept. to 31st January</td> 
                                                             <td>Normal Fee</td> 
-                                                            <td rowspan="4">April/May, 2019</td> 
+                                                            <td rowspan="4">October/November, 2019</td> 
                                                         </tr>
                                                         <tr> 
                                                             <td>1st January to 15th February</td> 
@@ -837,15 +828,15 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     </div>
                                     <div class="sub-content--area" id="sub42C">
                                         <div class="stream__data"> 
-                                            <h4 class="text-center">Books</h4> 
+                                            <h4 class="text-center">For any query related Books / Study Material contact</h4> 
                                             <div class="data--table">
                                                 <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
                                                             <td class="text-center"><strong>National Institute of Open Schooling</strong>
-                                                                <br>Material Distribution Unitarianize<br>
-                                                                4B, Central Wareshousing Corporation Rana Pratap Bagh, Opp. State Bank Colony, G.T. Karnal Road New Delhi - 110 033
-                                                                <br>E-mail:mpdd@nios.ac.in, Phone: 011-27416329, 27462690
+                                                                <br>Material Distribution Unit<br>
+                                                                4B, Central Wareshousing Corporation<br>Rana Pratap Bagh, Opp. State Bank Colony,<br>G.T. Karnal Road New Delhi - 110 033
+                                                                <br>E-mail:mpdd@nios.ac.in<br>Phone: 011-27416329, 27462690
                                                             </td> 
                                                         </tr> 
                                                     </tbody>
@@ -855,32 +846,61 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     </div>
                                     <div class="sub-content--area" id="sub43C">
                                         <div class="stream__data"> 
-                                            <h4>Fee related queries</h4>  
+                                            <h4>Fee related queries</h4> 
+                                            <div class="otherlinks__wrapper">
+                                                <a href="/home/fees" target="_blank">Fees at a Glance</a> 
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id="sub44C">
                                         <div class="stream__data"> 
-                                            <h4>Regional Centers</h4>  
+                                            <h4>Regional Centers</h4>
+                                            <div class="otherlinks__wrapper"> 
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional Centre</a>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id="sub45C">
                                         <div class="stream__data"> 
-                                            <h4>Study Centers</h4>  
+                                            <h4>Study Centers</h4> 
+                                            <div class="otherlinks__wrapper">
+                                                <a href="/registration/locate-study-center" target="_blank">Locate<span>(Study centre)</span></a> 
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id="sub46C">
                                         <div class="stream__data"> 
-                                            <h4>Student Support Services</h4>  
+                                            <h4>Student Support Services</h4>   
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id="sub47C">
                                         <div class="stream__data"> 
                                             <h4>Call Us - Toll Free</h4>  
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>Call Us:</strong> 1800-180-9393
+                                                            </td> 
+                                                        </tr> 
+                                                    </tbody>
+                                                </table>
+                                            </div> 
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id="sub48C">
                                         <div class="stream__data"> 
-                                            <h4>Technical Support</h4> 
+                                            <h4>Technical Support</h4>
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>Mail Us:</strong> <a href="mailto:sap.nios@gmail.com">sap.nios@gmail.com</a>
+                                                            </td> 
+                                                        </tr> 
+                                                    </tbody>
+                                                </table>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id="sub49C">

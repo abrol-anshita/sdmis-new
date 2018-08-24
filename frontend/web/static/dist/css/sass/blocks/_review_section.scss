@@ -16,7 +16,7 @@
             }
         }
         &--title {
-            background: darken($white,5%) none repeat scroll 0 0;
+            background: $blue none repeat scroll 0 0;
             @include padding(12 20);
             @extend .font-bold;
             position: relative;
@@ -28,7 +28,7 @@
             .icon {
                 position: absolute;
                 right: 10px;
-                color: $blue;
+                color: $zblack;
                 cursor: pointer;
                 top: 50%;
                 @include translate(0,-50%);
