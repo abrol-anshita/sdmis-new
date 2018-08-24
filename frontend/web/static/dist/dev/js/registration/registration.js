@@ -33,9 +33,9 @@ RegistrationController.CreateUpdate = (function ($) {
         });
         var courseCode = $(".date_of_birth").data('course');
         var initialDate = '';
-        if (courseCode && courseCode == "1") {
+        if (courseCode && courseCode == "2") {
             initialDate = '07-31-2004';
-        } else if (courseCode && courseCode == "2") {
+        } else if (courseCode && courseCode == "3") {
             initialDate = '07-31-2003';
         } else {
             initialDate = '07-31-2003';
@@ -796,13 +796,21 @@ RegistrationController.CreateUpdate = (function ($) {
     function validateSubject() {
         var board = null;
         var eligibleForToc;
+        var isToc = $('#registrationform-is_toc').val();
         $('#registrationform-previous_passing_year').on('change', function () {
             var boardVal = $('#registrationform-previous_board').val();
             var passingYear = $('#registrationform-previous_passing_year').val();
             if (!passingYear) {
                 return false;
             }
-            if (!boardVal && passingYear) {
+            if(isToc == 1 && !boardVal){
+                alert('Select Board');
+                $('#registrationform-previous_passing_year').val('');
+                $("#registrationform-previous_passing_year").trigger("chosen:updated");
+                return false;
+            }
+            
+            if (isToc == 1 && !boardVal && passingYear) {
                 alert('Select Board');
                 $('#registrationform-previous_passing_year').val('');
                 $("#registrationform-previous_passing_year").trigger("chosen:updated");
@@ -1084,9 +1092,34 @@ RegistrationController.CreateUpdate = (function ($) {
            return result;
         }
         
+        $('#registrationform-is_toc').on("change", function(){
+            var elem = $(this);
+            if(elem.val() == 1){
+                $('#previous__subject').removeClass('hide');
+                $('#previous_board').removeClass('hide');
+                $('#previous_passing_year').removeClass('hide');
+                $('#previous_roll_number').removeClass('hide');
+            }else{
+                $('#registrationform-previous_board').val('');
+                $("#registrationform-previous_board").trigger("chosen:updated");
+                
+                $('#registrationform-previous_passing_year').val('');
+                $("#registrationform-previous_passing_year").trigger("chosen:updated");
+                
+                $('#registrationform-previous_roll_number').val('');
+                
+                $('#previous__subject').addClass('hide');
+                $('#previous_board').addClass('hide');
+                $('#previous_passing_year').addClass('hide');
+                $('#previous_roll_number').addClass('hide');
+            }
+        });
+        $('#registrationform-is_toc').trigger("change");
+        
         $('#SubjectDetailForm').on('beforeSubmit', function () {
             var tocCount = 0;
             var subjectCount = 0;
+            var subjectCountsingle = 0;
             if (!eligibleForToc) {
                 $('.prev_toc').each(function () {
                     if ($(this).val() == 1) {
@@ -1100,7 +1133,7 @@ RegistrationController.CreateUpdate = (function ($) {
                     tocCount += 1;
                 }
             });
-            if (tocCount > board.toc_subjects_limit) {
+            if (isToc == 1 && tocCount > board.toc_subjects_limit) {
                 alert('You are eligible for ' + board.toc_subjects_limit + ' Transfer of credit');
                 return false;
             }
@@ -1149,20 +1182,24 @@ RegistrationController.CreateUpdate = (function ($) {
                 return false;
             }
             $('.main__subject').each(function () {
+//                console.log($(this).val());
                 if ($(this).val()) {
                     subjectCount += $(this).val().length;
                 }
             });
+//            console.log(subjectCount);
             $('.main__subject_single').each(function () {
                 if ($(this).val()) {
-                    subjectCount += 1;
+                    subjectCountsingle += 1;
                 }
             });
-            if (subjectCount + tocCount > 7) {
+//            console.log(subjectCountsingle);
+            if (subjectCountsingle + subjectCount + tocCount > 7) {
                 alert('You can apply in maximum of 7 subjects including TOC subjects');
                 return false;
             }
-            if (subjectCount === 0) {
+//            console.log(subjectCount + tocCount);
+            if (subjectCountsingle + subjectCount === 0) {
                 alert('You have to apply in atleast one subject');
                 return false;
             }

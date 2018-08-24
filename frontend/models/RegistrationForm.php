@@ -162,6 +162,8 @@ class RegistrationForm extends \yii\base\Model {
     public $is_nepia;
     public $is_army_ward;
     public $command_id;
+    
+    public $is_toc;
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
@@ -347,7 +349,13 @@ class RegistrationForm extends \yii\base\Model {
             [['previous_theory1', 'previous_theory2', 'previous_theory3', 'previous_theory4', 'previous_theory5',
             'previous_theory5', 'previous_theory7', 'previous_practical1', 'previous_practical2', 'previous_practical3',
             'previous_practical4', 'previous_practical5', 'previous_practical6', 'previous_practical7'], 'number'],
-            [['previous_board', 'previous_passing_year', 'previous_roll_number'], 'required', 'on' => self::SCENARIO_FOURTH_STEP],
+            [['is_toc'], 'integer'],            
+            [['previous_board', 'previous_passing_year', 'previous_roll_number'], 'required','when' => function ($model) {
+                    return $model->is_toc == 1;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-is_toc').val() == '1';
+                }"
+                ,  'on' => self::SCENARIO_FOURTH_STEP],
             [['previous_marksheet'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
             ['previous_theory1', 'required', 'when' => function ($model) {
                     return $model->previous_toc1 == 1;
@@ -424,7 +432,7 @@ class RegistrationForm extends \yii\base\Model {
             , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
             'family_income', 'economically_backward'];
 
-        $scenarios[self::SCENARIO_FOURTH_STEP] = ['previous_board', 'previous_subject1', 'previous_subject2', 'previous_subject3', 'previous_subject4', 'previous_subject5',
+        $scenarios[self::SCENARIO_FOURTH_STEP] = ['is_toc', 'course_code', 'previous_board', 'previous_subject1', 'previous_subject2', 'previous_subject3', 'previous_subject4', 'previous_subject5',
             'previous_subject6', 'previous_subject7', 'previous_toc1', 'previous_toc2', 'previous_toc3', 'previous_toc4', 'previous_toc5',
             'previous_toc6', 'previous_toc7', 'previous_group_aa', 'previous_group_ab', 'previous_group_b', 'previous_passing_year', 'previous_roll_number', 'previous_other_subject1', 'previous_other_subject2', 'previous_other_subject3',
             'previous_other_subject4', 'previous_other_subject5', 'previous_other_subject6', 'previous_other_subject7'
@@ -786,6 +794,7 @@ class RegistrationForm extends \yii\base\Model {
         $this->previous_board = $student['previous_board'];
         $this->previous_passing_year = $student['previous_year_of_passing'];
         $this->previous_roll_number = $student['previous_roll_number'];
+        $this->is_toc = $student['is_toc'];
 
         $params = [
             'resultCount' => 'all'
@@ -918,9 +927,12 @@ class RegistrationForm extends \yii\base\Model {
         if (!empty($data['ssCourseF'])) {
             $this->ss_group_f = $data['ssCourseF'][0];
         }
-        if (!empty($data['ssCoursePilot'])) {
-            $this->ss_pilot = $data['ssCoursePilot'];
+        if(!empty(Yii::$app->student->identity->persuing_pilot_licence)){
+            if (!empty($data['ssCoursePilot'])) {
+                $this->ss_pilot = $data['ssCoursePilot'];
+            }
         }
+        
         if (!empty($data['ondemand_subject'])) {
             $this->ondemand_subject = $data['ondemand_subject'];
         }
@@ -939,6 +951,8 @@ class RegistrationForm extends \yii\base\Model {
         $student->previous_board = $this->previous_board;
         $student->previous_year_of_passing = $this->previous_passing_year;
         $student->previous_roll_number = $this->previous_roll_number;
+        $student->is_toc = $this->is_toc;
+        
         if (Yii::$app->student->identity->form_step < 3) {
             $student->form_step = 3;
         }
@@ -1320,24 +1334,28 @@ class RegistrationForm extends \yii\base\Model {
     }
 
     public function validateSubject() {
-
+        
         $board = \common\models\Board::findByCode($this->previous_board);
         $eligibleForToc = false;
         $tocCount = [];
         $mainSubjectCount = [];
-        if (empty($board)) {
+        if ($this->is_toc == 1 && empty($board)) {
             throw new \components\exceptions\AppException('Board can\'t be empty');
         }
-        $diff = date('Y') - $this->previous_passing_year;
-        if ($diff == 0) {
-            $eligibleForToc = true;
-        } elseif ($diff < $board['toc_min_year_limit']) {
-            $eligibleForToc = true;
-        } elseif ($diff >= $board['toc_min_year_limit'] && $diff < $board['toc_max_year_limit']) {
-            $eligibleForToc = true;
-        } else {
-            $eligibleForToc = false;
+        
+        if($this->is_toc == 1){
+            $diff = date('Y') - $this->previous_passing_year;
+            if ($diff == 0) {
+                $eligibleForToc = true;
+            } elseif ($diff < $board['toc_min_year_limit']) {
+                $eligibleForToc = true;
+            } elseif ($diff >= $board['toc_min_year_limit'] && $diff < $board['toc_max_year_limit']) {
+                $eligibleForToc = true;
+            } else {
+                $eligibleForToc = false;
+            }
         }
+        
         if (!$eligibleForToc) {
             if (!empty($this->previous_toc1) || !empty($this->previous_toc2) || !empty($this->previous_toc3) || !empty($this->previous_toc4) || !empty($this->previous_toc5) || !empty($this->previous_toc6) || !empty($this->previous_toc7)) {
                 throw new \components\exceptions\AppException('You are not eligible for TOC');

@@ -38,28 +38,37 @@ $form = ActiveForm::begin([
                             <div class="card-body">
                                 <div class="is__form white--bg">
                                     <div class="row">
-                                        <div class="col-12">
+                                        <div class="col-12 col-lg-6 col-md-6">
+                                            <?=
+                                                    $form->field($model, 'is_toc', [
+                                                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->dropDownList([0 => 'No', 1 => 'Yes'], ['class' => 'chzn-search chznSearchSingle'])
+                                                    ->label('<span class="is__form__label--title">Apply For TOC</span>');
+                                            ?>
+                                        </div>
+                                        <div id="previous_board" class="col-12 col-lg-6 col-md-6">
                                             <?=
                                                     $form->field($model, 'previous_board', [
                                                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
-                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                        'labelOptions' => ['class' => 'is__form__label']])
                                                     ->dropDownList(\common\models\Board::getBoardDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Board'])
                                                     ->label('<span class="is__form__label--title">Select The Board From Which You Appeared</span>');
                                             ?>
                                         </div>
-                                        <div class="col-12 col-lg-6 col-md-6">
+                                        <div id="previous_passing_year" class="col-12 col-lg-6 col-md-6">
                                             <?=
                                                     $form->field($model, 'previous_passing_year', [
                                                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
-                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                        'labelOptions' => ['class' => 'is__form__label']])
                                                     ->dropDownList($model->getYear(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Year'])
                                                     ->label('<span class="is__form__label--title">Year You Appeared</span>');
                                             ?>	
                                         </div>
-                                        <div class="col-12 col-lg-6 col-md-6">
+                                        <div id="previous_roll_number" class="col-12 col-lg-6 col-md-6">
                                             <?=
                                                     $form->field($model, 'previous_roll_number', [
-                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__with-info']])
                                                     ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Roll Number'])
                                                     ->label('<span class="is__form__label--title">Enter Roll No</span>');
                                             ?>
