@@ -68,11 +68,20 @@ $this->title = 'Admission Status';
                             </li>
                             <li>
                                 <span class="is__review-section__list--field">Email</span>
-                                <span class="is__review-section__list--detail"><?= $studentModel['email']; ?></span>
+                                <span class="is__review-section__list--detail">
+                                 <?php
+                                    if (!empty($studentModel['email'])) {
+                                        $emailArr = explode('@', $studentModel['email']);
+                                        $maskData = \components\Helper::mask($emailArr[0], 0, (strlen($emailArr[0]) - 3));
+                                        echo $maskData . '@' . $emailArr[1];
+                                    }
+                            ?>
+                            </span>
                             </li> 
                             <li>
                                 <span class="is__review-section__list--field">Mobile No</span>
-                                <span class="is__review-section__list--detail"><?= $studentModel['mobile_no']; ?> </span>
+                                <span class="is__review-section__list--detail">
+                                    <?= !empty($studentModel['mobile_no'])?  \components\Helper::mask($studentModel['mobile_no'], 0, 7) : '' ?>
                             </li> 
                             <li>
                                 <span class="is__review-section__list--field">Date of Birth</span>
