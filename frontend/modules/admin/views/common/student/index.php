@@ -52,11 +52,13 @@ $this->registerJs('CommonStudentController.export();');
                                 'nextPageLabel' => 'Next',
                             ],
                             'rowOptions' => function ($model) {
-                                if ($model->application_status == common\models\Student::APPLICATION_STATUS_VERIFIED) {
+                                if ($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED) {
+                                    return ['class' => ''];
+                                }
+                                elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_VERIFIED) {
                                     return ['class' => 'bg__green'];
                                 }
-                                else
-                                if ($model->application_status == common\models\Student::APPLICATION_STATUS_REJECTED) {
+                                elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_REJECTED) {
                                     return ['class' => 'bg__red'];
                                 }
                                 else if (common\models\StudentDocument::isRejectedDocument($model->id)) {
@@ -75,20 +77,24 @@ $this->registerJs('CommonStudentController.export();');
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        switch($model->application_status) {
-                                            case common\models\Student::APPLICATION_STATUS_PENDING:
-                                                return '<div class="check-status red__color">Pending</div>';
-                                            case common\models\Student::APPLICATION_STATUS_APPROVED:
-                                                return '<div class="check-status green__color">Approved</div>';
-                                            case common\models\Student::APPLICATION_STATUS_REJECTED:
-                                                return '<div class="check-status red__color">Rejected</div>';
-                                            case common\models\Student::APPLICATION_STATUS_VERIFIED:
-                                                return '<div class="check-status orange__color">Verified</div>';
-                                            case common\models\Student::APPLICATION_STATUS_DOC_REQUIRED:
-                                                return '<div class="check-status red__color">Doc Required</div>';
+                                       if ($model->application_status === common\models\Student::APPLICATION_STATUS_APPROVED) {
+                                            return '<div class="check-status green__color">Approved</div>';
                                         }
+                                        elseif ($model->application_status === common\models\Student::APPLICATION_STATUS_VERIFIED) {
+                                            return '<div class="check-status orange__color">Verified</div>';
+                                        }
+                                        elseif ($model->application_status === common\models\Student::APPLICATION_STATUS_REJECTED) {
+                                            return '<div class="check-status red__color">Rejected</div>';
+                                        }
+                                        elseif ($model->application_status === common\models\Student::APPLICATION_STATUS_PENDING) {
+                                            return '<div class="check-status red__color">Pending</div>';
+                                        }
+                                        elseif ($model->application_status === common\models\Student::APPLICATION_STATUS_DOC_REQUIRED) {
+                                            return '<div class="check-status red__color">Doc Required</div>';
+                                        }
+
                                         return '-';
-                                     },
+                                    },
                                 ],
                                 [
                                     'attribute' => 'registration_date',
