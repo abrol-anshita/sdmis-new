@@ -1131,47 +1131,47 @@ class RegistrationController extends AppController {
     public function actionCheckAdmissionStatus()
     {
         $model = new \frontend\models\CheckStatus();
-        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() && $model->validateForm()) {
-            if(!empty($model->email) || !empty($model->reference_no)){
-                $params = [];$studentData = [];
-                if($model->reference_no){
-                    $params['referenceNo'] = $model->reference_no;
-                }
-                if($model->email){
-                    $params['emailId'] = $model->email;
-                }
-                if($model->enrollment_no){
-                    $params['enrollmentNumber'] = $model->enrollment_no;
-                }
-                
-                $studentModel = \common\models\Student::findByKeys($params);
-                
-                if(empty($studentModel)){
-                    throw new \components\exceptions\AppException('No student found with the given details !!', 404);
-                }
-                
-                $studentData['applicationStatus'] = \common\models\Student::getApplicationStatusNameById($studentModel);
-                $studentData['applicationRcComment'] = $studentModel['application_status'] == 0 ? 'Verification is in process' : '';
-                $studentData['documentComments'] = \common\models\StudentDocument::getStudentDocumentComment($studentModel['id']);
-                
-                $subjects = \common\models\StudentSubject::getStudentSubject($studentModel['id']);
-                $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($studentModel['id']);
-                $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($studentModel['id']);
-                $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($studentModel['id'], [
-                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
-                ]);
-                $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($studentModel['id']);
-                
-                return $this->render('partials/_application-status', [
-                            'studentData' => $studentData,
-                            'studentModel' => $studentModel,
-                            'subjects' => $subjects,
-                            'studentStudyCentes' => $studentStudyCentes,
-                            'studentExamCentes' => $studentExamCentes,
-                            'studentPreviousSubjects' => $studentPreviousSubjects,
-                            'studentTransaction' => $studentTransaction
-                ]);
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() && 
+            $model->validateForm()) {
+
+            $params = [];$studentData = [];
+            if($model->reference_no){
+                $params['referenceNo'] = $model->reference_no;
             }
+            if($model->email){
+                $params['emailId'] = $model->email;
+            }
+            if($model->enrollment_no){
+                $params['enrollmentNumber'] = $model->enrollment_no;
+            }
+
+            $studentModel = \common\models\Student::findByKeys($params);
+
+            if(empty($studentModel)){
+                throw new \components\exceptions\AppException('No student found with the given details !!', 404);
+            }
+
+            $studentData['applicationStatus'] = \common\models\Student::getApplicationStatusNameById($studentModel);
+            $studentData['applicationRcComment'] = $studentModel['application_status'] == 0 ? 'Verification is in process' : '';
+            $studentData['documentComments'] = \common\models\StudentDocument::getStudentDocumentComment($studentModel['id']);
+            $studentData['comments'] = \common\models\Notification::getStudentOtherComments($studentModel['id']);
+            $subjects = \common\models\StudentSubject::getStudentSubject($studentModel['id']);
+            $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($studentModel['id']);
+            $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($studentModel['id']);
+            $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($studentModel['id'], [
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+            ]);
+            $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($studentModel['id']);
+
+            return $this->render('partials/_application-status', [
+                        'studentData' => $studentData,
+                        'studentModel' => $studentModel,
+                        'subjects' => $subjects,
+                        'studentStudyCentes' => $studentStudyCentes,
+                        'studentExamCentes' => $studentExamCentes,
+                        'studentPreviousSubjects' => $studentPreviousSubjects,
+                        'studentTransaction' => $studentTransaction
+            ]);
         }
         return $this->render('_check_admission_status', [
             'model' => $model

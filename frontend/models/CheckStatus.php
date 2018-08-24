@@ -25,11 +25,11 @@ class CheckStatus extends Model
             ['email', 'email'],
             ['reference_no', 'string'],
             ['enrollment_no', 'string'],
-            ['email', 'required', 'when' => function ($model) {
-                return $model->reference_no == NULL;
-            }, 'whenClient' => "function (attribute, value) {
-                return $('#checkstatus-reference_no').val() == '';
-            }"],
+//            ['email', 'required', 'when' => function ($model) {
+//                return $model->reference_no == NULL;
+//            }, 'whenClient' => "function (attribute, value) {
+//                return $('#checkstatus-reference_no').val() == '';
+//            }"],
             ['email', 'exist',
                 'targetClass' => '\common\models\Student',
                 'filter' => ['is_active' => \common\models\caching\ModelCache::IS_ACTIVE_YES],
@@ -52,7 +52,7 @@ class CheckStatus extends Model
     public function validateForm()
     {
         if(empty($this->email) && empty($this->reference_no) && empty($this->enrollment_no)){
-            return false;
+            throw new \components\exceptions\AppException('Please fill atleast on of email, Reference No or Enrollment No');
         }
         
         return true;

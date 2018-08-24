@@ -19,6 +19,7 @@ RegistrationController.CreateUpdate = (function ($) {
         getStudyCenterData();
         checkExistingStudent();
         chooseExamDate();
+        checkAdmissionStatus();
         $('#state-reset').on('click', function(){
            location.reload(); 
         });
@@ -82,6 +83,20 @@ RegistrationController.CreateUpdate = (function ($) {
         });
     };
     
+    function checkAdmissionStatus()
+    {
+        $('#check-admission-status').on('beforeSubmit', function(e){
+            var email = $('#checkstatus-email').val();
+            var enrollmentNo = $('#checkstatus-enrollment_no').val();
+            var referenceNo = $('#checkstatus-reference_no').val();
+            if((email === 'undefined' || email === '') && (enrollmentNo === 'undefined' || enrollmentNo === '') &&
+                    (referenceNo === 'undefined' || referenceNo === '')){
+                    alert('Please fill atleast on of email, Reference No or Enrollment No');
+                    return false;
+                }
+            return true;
+        });
+    }
     function checkExistingStudent()
     {
         $('#StateSelection').on('beforeSubmit', function(e){

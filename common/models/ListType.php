@@ -171,6 +171,9 @@ class ListType extends BaseListType
     
     public static function getListTypeName($id, $params = [])
     {
+        if(empty($id)){
+            return '';
+        }
         $data = self::findById($id, $params);
         if(!empty($data)){
             return $data['name'];

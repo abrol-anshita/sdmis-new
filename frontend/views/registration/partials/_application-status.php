@@ -12,30 +12,61 @@ $this->title = 'Admission Status';
             <div class="is__list-section">
                 <div class="is__section-head d2"><span class="fa fa-list-alt"></span><?= $this->title; ?></div>
                 <div class="is__review-container">
+                    <div class="is__button__container">
+                        <?= Html::a('Back', Yii::$app->homeUrl, ['class' => 'button button--right-res-full button--small button--radius blue', 'name' => 'button', 'id' => 'state-reset']) ?>
+                    </div>
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">Admission Details</span></div>
                         <ul class="is__review-section__list">
                             <li>
-                                <span class="is__review-section__list--field">Status</span>
-                                <span class="is__review-section__list--detail"><?= !empty($studentData['applicationStatus']) ? $studentData['applicationStatus'] : ''; ?></span>
+                                <span class="is__review-section__list--field">Course</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\Course::getNameByCode($studentModel['course_code']) ?></span>
                             </li>
                             <li>
-                                <span class="is__review-section__list--field">RC Comments</span>
-                                <span class="is__review-section__list--detail"><?= !empty($studentData['applicationRcComment']) ? $studentData['applicationRcComment'] : ''; ?></span>
+                                <span class="is__review-section__list--field">Stream</span>
+                                <span class="is__review-section__list--detail"><?= $studentModel['stream_code'] ?></span>
+                            </li>
+                            <li>
+                                <span class="is__review-section__list--field">Reference No</span>
+                                <span class="is__review-section__list--detail"><?= $studentModel['reference_no'] ?></span>
+                            </li>
+                            <li>
+                                <span class="is__review-section__list--field">Enrollment No</span>
+                                <span class="is__review-section__list--detail"><?= $studentModel['enrollment_no'] ?></span>
+                            </li>
+                            <li>
+                                <span class="is__review-section__list--field">Admission Status</span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentData['applicationStatus']) ? $studentData['applicationStatus'] : '';?></span>
+                            </li>
+                            <li>
+                                <span class="is__review-section__list--field">Academic Year</span>
+                                <span class="is__review-section__list--detail"><?= $studentModel['academic_year_code'] ?></span>
                             </li>
                         </ul>    
                     </div>
-                    <?php if (!empty($studentData['documentComments'])) { ?>
+                    <?php if (!empty($studentData['comments'])) { ?>
                         <div class="is__review-section">
-                            <div class="is__review-section--title"><span class="text">Document Comments</span></div>
-                            <ul class="is__review-section__list">
-                                <?php foreach($studentData['documentComments'] as $key => $value):?>
-                                    <li>
-                                        <span class="is__review-section__list--field"><?= \common\models\StudentDocument::getTypeName($key)?></span>
-                                        <span class="is__review-section__list--detail"><?= $value; ?></span>
-                                    </li>
-                                <?php endforeach; ?>
-                            </ul>    
+                            <div class="is__review-section--title"><span class="text">RC Comments</span></div>
+                            <div class="table__structure">
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Comment</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php $i = 0; foreach($studentData['comments'] as $key => $value): ?>
+                                                <tr>
+                                                    <td><?= ++$key; ?></td>
+                                                    <td><?= $value['message']; ?></td>
+                                                </tr>
+                                            <?php endforeach; ?>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
                         </div>
                     <?php } ?>
                     
@@ -47,16 +78,8 @@ $this->title = 'Admission Status';
                                 <span class="is__review-section__list--detail"><?= $studentModel['name']; ?></span>
                             </li>
                             <li>
-                                <span class="is__review-section__list--field">Stream</span>
-                                <span class="is__review-section__list--detail"><?= $studentModel['stream_code']; ?></span>
-                            </li>
-                            <li>
-                                <span class="is__review-section__list--field">Reference No</span>
-                                <span class="is__review-section__list--detail"><?= $studentModel['reference_no']; ?></span>
-                            </li>
-                            <li>
-                                <span class="is__review-section__list--field">Enrollment No</span>
-                                <span class="is__review-section__list--detail"><?= $studentModel['enrollment_no']; ?></span>
+                                <span class="is__review-section__list--field">Date of Birth</span>
+                                <span class="is__review-section__list--detail"><?= date('d-m-Y', strtotime($studentModel['date_of_birth'])); ?> </span>
                             </li>
                             <li>
                                 <span class="is__review-section__list--field">Father's Name</span>
@@ -69,23 +92,38 @@ $this->title = 'Admission Status';
                             <li>
                                 <span class="is__review-section__list--field">Email</span>
                                 <span class="is__review-section__list--detail">
-                                 <?php
-                                    if (!empty($studentModel['email'])) {
-                                        $emailArr = explode('@', $studentModel['email']);
-                                        $maskData = \components\Helper::mask($emailArr[0], 0, (strlen($emailArr[0]) - 3));
-                                        echo $maskData . '@' . $emailArr[1];
-                                    }
-                            ?>
-                            </span>
+                                    <?php
+                                       if (!empty($studentModel['email'])) {
+                                           $emailArr = explode('@', $studentModel['email']);
+                                           $maskData = \components\Helper::mask($emailArr[0], 0, (strlen($emailArr[0]) - 3));
+                                           echo $maskData . '@' . $emailArr[1];
+                                       }
+                                    ?>
+                                </span>
                             </li> 
                             <li>
                                 <span class="is__review-section__list--field">Mobile No</span>
                                 <span class="is__review-section__list--detail">
                                     <?= !empty($studentModel['mobile_no'])?  \components\Helper::mask($studentModel['mobile_no'], 0, 7) : '' ?>
+                                </span>
                             </li> 
                             <li>
-                                <span class="is__review-section__list--field">Date of Birth</span>
-                                <span class="is__review-section__list--detail"><?= date('d-m-Y', strtotime($studentModel['date_of_birth'])); ?> </span>
+                                <span class="is__review-section__list--field">Gender</span>
+                                <span class="is__review-section__list--detail">
+                                    <?= $studentModel['gender'] ?>
+                                </span>
+                            </li> 
+                            <li>
+                                <span class="is__review-section__list--field">Social Category</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentModel['social_class_id']); ?></span>
+                            </li>
+                            <li>
+                                <span class="is__review-section__list--field">Previous Qualification</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentModel['previous_qualification_id']); ?> </span>
+                            </li> 
+                            <li>
+                                <span class="is__review-section__list--field">Medium of Study</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\Medium::getName($studentModel['medium_code']); ?> </span>
                             </li> 
                         </ul>  
                     </div>
@@ -132,7 +170,7 @@ $this->title = 'Admission Status';
                                                     <td><?= $studentPrevSubject['is_transfer_of_credit'] == 1 ? 'Yes' : 'No'; ?></td>
                                                     <td><?= $studentPrevSubject['transfer_of_credit_thory_mark'] ?></td>
                                                     <td><?= $studentPrevSubject['transfer_of_credit_practical_mark'] ?></td>
-                                                    <td><?= $studentPrevSubject['transfer_of_credit_thory_mark'] + $studentPrevSubject['transfer_of_credit_practical_mark'] ?></td>
+                                                    <td><?= ($studentPrevSubject['transfer_of_credit_thory_mark'] + $studentPrevSubject['transfer_of_credit_practical_mark']).'.00' ?></td>
                                                 </tr>
                                             <?php endforeach; ?>
                                         </tbody>
@@ -147,7 +185,7 @@ $this->title = 'Admission Status';
                             <?php $i = 0 ?>
                                 <ul class="is__review-section__list">
                                     <?php foreach ($subjects as $value): ?>
-                                        <li class="third">
+                                        <li>
                                             <span class="is__review-section__list--field">Subject <?= ++$i ?></span>
                                             <span class="is__review-section__list--detail"><?= $value ?></span>
                                         </li>
@@ -180,23 +218,33 @@ $this->title = 'Admission Status';
                     
                     <?php if ($studentModel['stream_code'] >= 3 && !empty($studentExamCentes)) { ?>
                         <div class="is__review-section">
-                            <div class="is__review-section--title"><span class="text">Exam Centers</span></div>
-                                <?php foreach ($studentExamCentes as $examCenter): ?>
-                                    <ul class="is__review-section__list">
-                                        <li class="single">
-                                            <span class="is__review-section__list--field">Exam Center</span>
-                                            <span class="is__review-section__list--detail"><?= $examCenter['name'] ?></span>
-                                        </li>
-                                        <li>
-                                            <span class="is__review-section__list--field">Subject</span>
-                                            <span class="is__review-section__list--detail"><?= $examCenter['subject_code'] ?> - <?= $examCenter['subjectName'] ?></span>
-                                        </li>
-                                        <li>
-                                            <span class="is__review-section__list--field">Proposed Date</span>
-                                            <span class="is__review-section__list--detail"><?= date('d-M-Y', strtotime($examCenter['proposed_date'])) ?></span>
-                                        </li>
-                                    </ul>
-                                <?php endforeach; ?>
+                            <div class="is__review-section--title"><span class="text">Exam Center</span></div>
+                            <div class="table__structure">
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Exam Center Name</th>
+                                                <th>Subject Name</th>
+                                                <th>Proposed Date</th>
+                                                <th>Confirm Date</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php foreach($studentExamCentes as $key => $examCenter): ?>
+                                                <tr>
+                                                    <td><?= ++$key; ?></td>
+                                                    <td><?= $examCenter['name']; ?></td>
+                                                    <td><?= $examCenter['subject_code'] ?> - <?= $examCenter['subjectName'] ?></td>
+                                                    <td><?= date('d-M-Y', strtotime($examCenter['proposed_date'])) ?></td>
+                                                    <td><?= date('d-M-Y', strtotime($examCenter['confirm_date'])) ?></td>
+                                                </tr>
+                                            <?php endforeach; ?>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>   
                         </div>
                     <?php } ?>
                     
@@ -224,7 +272,7 @@ $this->title = 'Admission Status';
                                                     <td><?= $value['type'] ?></td>
                                                     <td><?= $value['amount'] ?></td>
                                                     <td><?= $value['payment_mode'] ?></td>
-                                                    <td><?= !empty($value['modified_on']) ? date('d-m-Y', $value['modified_on']) : '' ?></td>
+                                                    <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
                                                 </tr>
                                             <?php endforeach; ?>
                                         </tbody>
