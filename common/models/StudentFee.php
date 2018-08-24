@@ -159,6 +159,9 @@ class StudentFee extends BaseStudentFee
         $list = [];
         $totalFees = 0;
         $lateFees = 0;
+        if(Yii::$app->student->identity->stream_code >= 3 && Yii::$app->student->identity->existing_learner == 1){
+            $changeSubjectCount = 0;
+        }
         if (Yii::$app->student->identity->stream_code == 1) {
             if (Yii::$app->student->identity->part_admission == 131 || $totalSubjectCount < 5) {
                 foreach ($feeDetail as $value) {
