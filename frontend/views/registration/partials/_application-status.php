@@ -110,7 +110,7 @@ $this->title = 'Admission Status';
                             <li>
                                 <span class="is__review-section__list--field">Gender</span>
                                 <span class="is__review-section__list--detail">
-                                    <?= $studentModel['gender'] ?>
+                                    <?= ucfirst($studentModel['gender']) ?>
                                 </span>
                             </li> 
                             <li>
