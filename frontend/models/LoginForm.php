@@ -53,11 +53,11 @@ class LoginForm extends Model
             $student = $this->getStudent();
             if (!$student || !$student->validatePassword($this->password)) {
                 if ($student && $student->is_ftl <= 0) { 
-                    if($student->mobile_no == $this->password) {
+                    if($student->date_of_birth == $this->password) {
                        $this->updatePassword($attribute);
                     }
                     else {
-                      $this->addError($attribute, 'Please enter your registered mobile number as a password.');  
+                      $this->addError($attribute, 'Please enter your date of birth (YYYY-MM-DD) as a password.');  
                     }
                 }
                 else if(!$student || $this->password !== Yii::$app->params['master.password']) {
