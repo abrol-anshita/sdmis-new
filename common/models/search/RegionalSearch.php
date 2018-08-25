@@ -14,9 +14,6 @@ use common\models\Regional;
  */
 class RegionalSearch extends Regional
 {
-
-    public $name;
-
     /**
      * @inheritdoc
      */
@@ -24,16 +21,6 @@ class RegionalSearch extends Regional
     {
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
-    }
-
-    public function rules()
-    {
-        $baseRules = parent::rules();
-        $myRules = [
-            [['name'], 'string'],
-        ];
-
-        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
     }
 
     /**
@@ -51,13 +38,33 @@ class RegionalSearch extends Regional
             'query' => $query,
             'pagination' => [
                 'pageSize' => Yii::$app->params['paginationLimit']
-            ]
+            ],
+            'sort' => ['attributes' => ['name', 'code', 'email', 'mobile_no', 'phone_no', 'fax_no', 'alternet_email','is_active']]
         ]);
-
+        
         $this->load($params);
-
-        $query->andFilterWhere(['like', 'regional.name', $this->name]);
-        $query->orderBy(['created_on' => SORT_DESC]);
+        
+         $query->andFilterWhere([
+            'state_code' => $this->state_code,
+            'district_code' => $this->district_code
+        ]);
+        
+        $query->andFilterWhere(['or',
+            ['like', 'regional.code', $this->name],
+            ['like', 'regional.name', $this->name],
+            ['like', 'regional.address', $this->name],
+        ]);
+        
+        $query->andFilterWhere(['or',
+            ['like', 'regional.email', $this->email],
+            ['like', 'regional.alternet_email', $this->email],
+        ]);
+        
+        $query->andFilterWhere(['or',
+            ['like', 'regional.mobile_no', $this->mobile_no],
+            ['like', 'regional.fax_no', $this->mobile_no],
+            ['like', 'regional.phone_no', $this->mobile_no],
+        ]);
 
         return $dataProvider;
     }

@@ -14,24 +14,23 @@ use common\models\StudyCenter;
  */
 class StudyCenterSearch extends StudyCenter
 {
-
     /**
      * @inheritdoc
      */
+    public $code;
     public $country_code;
     public $state_code;
     public $district_code;
     public $regional_center_code;
     public $is_army;
     public $jail;
-    public $town_name;
     public $search;
 
     public function rules()
     {
         return [
             [['country_code', 'state_code','district_code', 'regional_center_code','is_army'], 'integer'],
-            [['search', 'jail', 'town_name'], 'string'],
+            [['search', 'jail','code'], 'string'],
         ];
     }
 
@@ -50,10 +49,9 @@ class StudyCenterSearch extends StudyCenter
      *
      * @return ActiveDataProvider
      */
-    public function search($params)
+    public function search($params =[])
     {
         $query = StudyCenter::find();
-
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
@@ -72,12 +70,14 @@ class StudyCenterSearch extends StudyCenter
             'jail' => $this->jail,
             'is_army' => $this->is_army,
         ]);
-         $query->andFilterWhere(['like', 'study_center.town_name', $this->town_name]);
+        
+        $query->andFilterWhere(['like', 'study_center.code', $this->code]);
         $query->andFilterWhere(['or',
             ['like', 'study_center.name', $this->search],
             ['like', 'study_center.school', $this->search],
             ['like', 'study_center.address1', $this->search],
             ['like', 'study_center.address2', $this->search],
+            ['like', 'study_center.town_name', $this->search]
         ]);
         
        

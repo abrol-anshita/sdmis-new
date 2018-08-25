@@ -84,6 +84,8 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                             [
                                                 'header' => 'Phone',
                                                 'attribute' => 'phone_no',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                             ],
                                             [
                                                 'label' => 'Fax',

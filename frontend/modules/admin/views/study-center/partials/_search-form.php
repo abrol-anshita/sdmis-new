@@ -47,15 +47,6 @@ $form = \yii\bootstrap\ActiveForm::begin([
             ?>
 
         </li>
-       
-         <li>
-            <?=
-            $form->field($model, 'town_name')->textInput([
-                'placeholder' => 'Town Name',
-                'autocomplete' => 'off'
-            ])->label(false)
-            ?>
-        </li>
         <li>
 
             <?=
@@ -100,9 +91,17 @@ $form = \yii\bootstrap\ActiveForm::begin([
             ?>
 
         </li>
-         <li>
+        <li>
             <?=
-            $form->field($model, 'name')->textInput([
+            $form->field($model, 'code')->textInput([
+                'placeholder' => 'Study Center Code',
+                'autocomplete' => 'off'
+            ])->label(false)
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'search')->textInput([
                 'placeholder' => 'Search Name & address',
                 'autocomplete' => 'off'
             ])->label(false)

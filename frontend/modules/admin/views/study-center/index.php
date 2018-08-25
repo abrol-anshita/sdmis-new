@@ -52,39 +52,42 @@ $this->registerJs('ExamCenterController.getDistrict();');
                                             'class' => 'table'
                                         ],
                                         'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                        'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                        'layout' => "<div class='table__bottom-section table__bottom-section--border-bottom'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>\n<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                                         'dataProvider' => $dataProvider,
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [
                                             'prevPageLabel' => 'Previous',
                                             'nextPageLabel' => 'Next',
+                                            'firstPageLabel' => '<<',
+                                            'lastPageLabel' => '>>',
                                         ],
                                         'columns' => [
-                                              [
-                                                'header' => 'S.no',
+                                            [
                                                 'class' => 'yii\grid\SerialColumn'
-                                               ],
+                                            ],
                                             [
                                                 'attribute' => 'code',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                             ],
                                             [
                                                 'attribute' => 'country_code',
-                                                'header'=>'Country',
+                                                'label'=>'Country',
                                                 'value'=>function($model){
                                                  return isset($model->country_code) ? $model->countryCode->name : '-';
                                                 }
                                             ],
                                             [
                                                 'attribute' => 'state_code',
-                                                'header'=>'State',
+                                                'label'=>'State',
                                                 'value'=>function($model){
                                                 return isset($model->state_code) ? $model->stateCode->name : '-';
                                                 
                                                 }
                                             ],
-                                                     [
+                                            [
                                                 'attribute' => 'district_code',
-                                                'header'=>'District',
+                                                'label'=>'District',
                                                 'value'=>function($model){
                                                 return isset($model->district_code) ? $model->districtCode->name : '-';
                                              
@@ -92,14 +95,18 @@ $this->registerJs('ExamCenterController.getDistrict();');
                                             ],
                                             [
                                                 'attribute' => 'name',
-                                                'header'=>'Regional Center',
+                                                'label'=>'Regional Center',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return isset($model->name) ? strtoupper($model->name) :'-';
                                                 },
                                             ],
                                             [
                                                 'attribute' => 'gender_for',
-                                                'header'=>'Gender',
+                                                'label'=>'Gender',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return isset($model->gender_for) ? $model->gender_for :'-';
                                                 },
@@ -107,14 +114,18 @@ $this->registerJs('ExamCenterController.getDistrict();');
                                             [
                                                 'attribute' => 'jail',
                                                 'format'=>'html',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return ($model->jail=='Y') ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
                                                 },
                                             ],
                                             [
                                                 'attribute' => 'is_science',
-                                                'header' => 'Science',
+                                                'label' => 'Science',
                                                 'format'=>'html',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return ($model->jail=='Y') ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
                                                 },

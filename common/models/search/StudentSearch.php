@@ -211,7 +211,7 @@ class StudentSearch extends \common\models\Student
             ['like', 'student.name', $this->name],
         ]);
         
-         $query->andFilterWhere(['or',
+        $query->andFilterWhere(['or',
             ['like', 'student.reference_no', $this->reference_no],
             ['like', 'student.enrollment_no', $this->enrollment_no],
             ['like', 'student.email', $this->email],
