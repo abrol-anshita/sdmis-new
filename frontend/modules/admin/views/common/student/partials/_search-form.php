@@ -130,7 +130,16 @@ $form = yii\bootstrap\ActiveForm::begin([
                 ?>
             </li>
         <?php endif; ?>
-        
+            
+        <li>
+            <?=
+                $form->field($model, 'previous_board', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(common\models\Board::getBoardDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Board']
+                )->label(FALSE);
+            ?>
+        </li>
          <li>
             <?=
                 $form->field($model, 'stream_code', [

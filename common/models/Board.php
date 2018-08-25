@@ -13,6 +13,9 @@ use common\models\base\Board as BaseBoard;
 class Board extends BaseBoard
 {
 
+    const ALLOW_FILTER_YES = 1;
+    const ALLOW_FILTER_NO = 0;
+    
     /**
      * @inheritdoc
      */
@@ -55,6 +58,11 @@ class Board extends BaseBoard
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
         }
+        
+        if (isset($params['isFilter'])) {
+            $modelAQ->andWhere($tableName.'.is_filter =:isFilter', [':isFilter' => $params['isFilter']]);
+        }
+        
         $modelAQ->orderBy(['board.name' => (isset($params['sort']) ? $params['sort'] : SORT_ASC)]);
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
@@ -75,15 +83,18 @@ class Board extends BaseBoard
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
     }
     
-    public static function getBoardDropdown($code = NULL)
+    public static function getBoardDropdown($code = NULL, $params =[])
     {
-        $boards = self::findByParams([
-                    'isDeleted' => caching\ModelCache::IS_DELETED_NO,
-                    'status' => caching\ModelCache::IS_ACTIVE_YES,
-                    'resultCount' => caching\ModelCache::RETURN_ALL,
-                    'code' => $code,
-                    'forceCache' => TRUE
-        ]);
+        $queryParams = [
+            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+            'status' => caching\ModelCache::IS_ACTIVE_YES,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'code' => $code,
+            'forceCache' => TRUE
+        ];
+
+
+        $boards = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
 
         $board = [];
         foreach ($boards as $list) {
