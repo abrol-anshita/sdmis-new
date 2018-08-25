@@ -3,6 +3,7 @@ $params = [
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
 ];
 $studentFeeModel = \common\models\StudentFee::findByStudentId($model->id, $params);
+$feeLabels = \common\models\FeeDetail::getFeeType();
 ?>
 <div class="clearfix"></div>
 <div class="is__review-section--title has-margin-top-10"><span class="text">Fees Details</span></div> 
@@ -11,23 +12,24 @@ $studentFeeModel = \common\models\StudentFee::findByStudentId($model->id, $param
 
         <?php if ($studentFeeModel !== NULL) : ?>
             <?php foreach ($studentFeeModel as $studentFee): ?>
-                <?php $studentFeeDetails = common\models\StudentFeeDetail::findByStudentFeesId($studentFee['id'], $params); ?>
+                <?php $studentFeeDetails = common\models\StudentFeeDetail::findByKeys($studentFee['id'], $params); ?>
                 <?php if ($studentFeeDetails !== NULL): ?>
+                <?php krsort($studentFeeDetails) ?>
                     <table class="table">
                         <tr>
                             <th>#</th>
                             <th>Component</th>
-                            <th>Amount</th>
+                            <th class="text-right">Amount</th>
                         </tr>
                         <tbody>
                         <?php
                         $i = 1;
-                        foreach ($studentFeeDetails as $studentFeeDetail):
+                        foreach ($studentFeeDetails as $key => $studentFeeDetail):
                             ?>
                             <tr>
                                 <td><?= $i ?></td>
-                                <td><?= ucwords(str_replace("_", " ", $studentFeeDetail['component_type'])) ?> </td>
-                                <td><?= $studentFeeDetail['component_amount'] ?> </td>
+                                <td><?= $feeLabels[$key] ?> </td>
+                                <td class="text-right"><?= $studentFeeDetail ?> </td>
                             </tr>
                             <?php
                             $i++;
@@ -38,7 +40,7 @@ $studentFeeModel = \common\models\StudentFee::findByStudentId($model->id, $param
                             <tr>
                                 <td>Total</td>
                                 <td><?= ucfirst(strtolower($studentFee['module'])) ?></td>
-                                <td><?= $studentFee['total_fee'] ?></td>
+                                <td class="text-right"><?= $studentFee['total_fee'] ?></td>
                             </tr>
                         </tfoot>
                     </table>   

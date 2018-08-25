@@ -36,7 +36,7 @@ class FeeDetail extends \yii\db\ActiveRecord
     {
         return [
             [['fee_id', 'fee_type_id', 'amount'], 'required'],
-            [['fee_id', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['fee_id', 'created_on', 'created_by', 'modified_on', 'modified_by', 'display_order'], 'integer'],
             [['is_active', 'is_deleted'], 'integer'],
             [['amount', 'no_of_days'], 'number'],
             [['fee_type_id'], 'string'],

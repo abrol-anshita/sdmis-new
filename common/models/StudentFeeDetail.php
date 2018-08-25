@@ -46,4 +46,18 @@ class StudentFeeDetail extends BaseStudentFeeDetail
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentFeesId' => $studentFeesId], $params));
     }
+    
+    public static function findByKeys($studentFeesId, $params = [])
+    {
+        $data = self::findByParams(\yii\helpers\ArrayHelper::merge(['studentFeesId' => $studentFeesId], $params));
+        $list = [];
+        if(empty($data)){
+            return $list; 
+        }
+        
+        foreach ($data as $key => $value) {
+            $list[$value['component_type']] = $value['component_amount'];
+        }
+        return $list;
+    }
 }

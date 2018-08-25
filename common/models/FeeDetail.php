@@ -80,15 +80,15 @@ class FeeDetail extends BaseFeeDetail
             'gen_category_male_fee_additional_subject' => 'General category male fees additional subject', 
             'gen_category_female_fee_addtional_subject' => 'General category female fees addtional subject', 
             'extemped_category_fee_additional_subject' => 'Extemped category fees additional subject', 
-            'toc_fee_per_subject' => 'TOC fee per subject', 
-            'part_admission_registration_fee_per_subject' => 'Part admission registration fees per subject', 
-            'cost_of_course_material_per_subject' => 'Cost of course material per subject', 
+            'toc_fee_per_subject' => 'TOC fee ', 
+            'part_admission_registration_fee_per_subject' => 'Part admission registration fees ', 
+            'cost_of_course_material_per_subject' => 'Cost of course material ', 
             'application_form_fee' => 'Application form fees', 
             'late_fee' => 'Late fees',
-            'registration_fee_per_subject' => 'Registration fees per subject',
-            'exam_fee_per_subject' => 'Exam fees per subject',
-            'additional_fee_per_subject' => 'Change of subject fees',
-            'practical_fee_per_subject' => 'Practical fees per subject'
+            'registration_fee_per_subject' => 'Registration fees ',
+            'exam_fee_per_subject' => 'Exam fees ',
+            'additional_fee_per_subject' => 'Additional/Change of subject fees',
+            'practical_fee_per_subject' => 'Practical fees '
         ];
     }
 }
