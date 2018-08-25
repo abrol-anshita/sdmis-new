@@ -1254,6 +1254,13 @@ class RegistrationController extends AppController {
                 ];
             }
             
+            if($student == 2){
+                return [
+                    'status' => 2,
+                    'message' => 'You have already registered with this enrollment number, Please login complete your application'
+                ];
+            }
+            
             return [
                 'status' => 1
             ];

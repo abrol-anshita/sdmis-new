@@ -88,7 +88,7 @@ class ExistingStudent extends BaseExistingStudent
                     'existOnly' => true,
         ]);
         if ($data) {
-            return false;
+            return 2;
         }
 
         $student = self::findByEnrollmentNo($params['enrollmentNo']);

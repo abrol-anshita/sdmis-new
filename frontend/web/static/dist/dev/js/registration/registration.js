@@ -125,6 +125,9 @@ RegistrationController.CreateUpdate = (function ($) {
                         if(data.status == 0){
                             alert(data.message);
                         }
+                        if(data.status == 2){
+                            alert(data.message);
+                        }
                     },
                     async: false
                 });

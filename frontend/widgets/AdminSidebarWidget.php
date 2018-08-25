@@ -91,6 +91,11 @@ class AdminSidebarWidget extends Widget
                     ],
                 ]
             ];
+            $this->menu['deleted-student'] = [
+                'icon' => 'fa fa-trash',
+                'url' => Url::toRoute(['/admin/student/deleted-index']),
+                'name' => 'Deleted Student Manager',
+            ];
         }
         if (Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
             $this->menu['study-center'] = [

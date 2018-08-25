@@ -200,7 +200,7 @@ $this->registerJs('CommonStudentController.export();');
                                     'class' => 'yii\grid\ActionColumn',
                                     'visibleButtons'=>[
                                         'view' => !Yii::$app->user->hasAccountantRole(),
-                                        'delete' => Yii::$app->user->hasAdminRole(),
+                                        'delete' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                         'hall-ticket' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                         'id-card' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole(),
 //                                        'print' => Yii::$app->user->hasSuperAdminRole() || Yii::$app->user->hasAdminRole() || 
