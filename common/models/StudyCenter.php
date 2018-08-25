@@ -219,7 +219,7 @@ class StudyCenter extends BaseStudyCenter {
             'orderBy' => ['study_center.name' => SORT_ASC],
         ];
         
-        if(Yii::$app->student->identity->disability_id !== 33){
+        if(Yii::$app->student->identity->disability_id !== 33 || Yii::$app->student->identity->disadvantage_group_id !== 26){
             $params['isDisabled'] = 1;
         }
         
