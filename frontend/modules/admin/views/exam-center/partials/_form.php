@@ -107,7 +107,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        [], ['class' => 'chzn-select district', 'prompt' => 'Select District']
+                        $districtList, ['class' => 'chzn-select district', 'prompt' => 'Select District']
                 )->label('District');
         ?>
     </div>

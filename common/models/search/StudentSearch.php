@@ -200,20 +200,12 @@ class StudentSearch extends \common\models\Student
         }
 
         if(isset($this->from_date) && !empty($this->from_date)) {
-           // $query->andWhere('student.created_on >= :fromDate', [':fromDate' => strtotime($this->from_date)]); 
-            $query->andWhere(new \yii\db\Expression('FROM_UNIXTIME(student.created_on,"%Y-%m-%d")').'>= :fromDate', [':fromDate' => date('Y-m-d', strtotime($this->from_date))]);
-       
-           
+            $query->andWhere('student.created_on >= :fromDate', [':fromDate' => strtotime(date('Y-m-d H:i:s', strtotime($this->from_date)))]); 
         }
-        // Not working // Remove Regional code and regional center show dropdown with code
-        // approve replace with confirmed
-        // Mozila deisgn issue
-        // pagination on top also
-        //status  - ADM Status
+
         if(isset($this->to_date) && !empty($this->to_date)) {
-           //$query->andWhere('student.created_on <= :toDate', [':toDate' => strtotime($this->to_date)]);
-           $query->andWhere(new \yii\db\Expression('FROM_UNIXTIME(student.created_on,"%Y-%m-%d")').'<= :toDate', [':toDate' => date('Y-m-d', strtotime($this->to_date))]);
-        }
+           $query->andWhere('student.created_on <= :toDate', [':toDate' => strtotime(date('Y-m-d 23:59:59', strtotime($this->to_date)))]);
+         }
                 
         $query->andFilterWhere(['or',
             ['like', 'student.name', $this->name],

@@ -36,7 +36,7 @@ class ExamCenterForm extends \yii\base\Model
     public function rules()
     {
         return [
-            [['name', 'code', 'address', 'regional_code', 'country_code', 'state_code', 'pincode', 'seats_available'], 'required'],
+            [['name', 'code', 'address', 'regional_code', 'country_code', 'state_code', 'district_code', 'pincode', 'seats_available'], 'required'],
             [['regional_code', 'country_code', 'state_code', 'district_code', 'pincode', 'seats_available', 'is_active', 'modified_by', 'created_by'], 'integer'],
             [['name', 'address', 'address1', 'address2'], 'string'],
             [['guid'], 'string', 'max' => 36],

@@ -6,7 +6,8 @@ $form = yii\bootstrap\ActiveForm::begin([
     'action' => (isset($url) && !empty($url)) ? yii\helpers\Url::toRoute([$url]) : '',
     'method' => 'GET',
     'options' => [
-        'autocomplete' => 'off'
+        'autocomplete' => 'off',
+        'id' => 'StudentSearchForm',
     ]
     
 ]);

@@ -71,7 +71,15 @@ $this->registerJs('CommonStudentController.export();');
                                 }
                             },
                             'columns' => [
-                                ['class' => 'yii\grid\SerialColumn'],
+                                [
+                                    'class' => 'yii\grid\SerialColumn',
+                                    'contentOptions' => function($model) {
+                                       return [
+                                            'class' => $model->course_code == common\models\Course::SECONDARY ? 'course-secondary' : 'course-senior-secondary',
+                                        ];
+                                     }
+            
+                                ],
                                 [
                                     'attribute' => 'application_status',
                                     'label' => 'Adm. Status',
