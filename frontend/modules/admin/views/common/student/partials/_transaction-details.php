@@ -32,7 +32,7 @@ $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($m
                                 <td><?= $value['status'] ?></td>
                                 <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
                             </tr>
-                        <?php $i++; endforeach; ?>
+                        <?php endforeach; ?>
                     <?php endif; ?>
                 </tbody>
             </table>

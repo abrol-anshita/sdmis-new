@@ -324,6 +324,9 @@
             @include justify-content(space-between);
             @include align-items(center);
             @include padding(10px);
+            &--border-bottom {
+               border-bottom: 3px solid #f2f4f6; 
+            }
             &--pagination {
                 .pagination {
                     margin: 0px;

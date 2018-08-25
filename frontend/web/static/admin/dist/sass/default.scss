@@ -97,6 +97,9 @@ body {
 @import 'elements/key_elements/review-section';
 @import 'elements/key_elements/counters';
 
+//@developer scss file
+@import 'elements/key_elements/_custom-element';
+
 /* Pages Includes
    ================================ */
 @import 'pages/dashboard';  

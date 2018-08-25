@@ -42,7 +42,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             $model->approved = $this->approved;
             $model->unpaid = $this->unpaid;
             $dataProvider = $model->search(\Yii::$app->request->queryParams);
-            return $this->render('index', [
+            return $this->render((!$this->approved ? 'index' : 'approved'), [
                         'searchModel' => $model,
                         'dataProvider' => $dataProvider
             ]);
