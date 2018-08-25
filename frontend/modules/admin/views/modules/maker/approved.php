@@ -11,7 +11,7 @@ $this->title = 'Approved Student Manager';
                 'dataProvider' => $dataProvider,
                 'title' => $this->title,
                 'actionUrl' => 'modules/maker/view-details',
-                'searchUrl' => 'modules/maker/index'
+                'searchUrl' => 'modules/maker/approved'
             ]);
             ?>
         </div>
