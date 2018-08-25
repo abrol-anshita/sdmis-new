@@ -16,6 +16,7 @@ if($model->is_nepia != 1){
 }
 $disableClassAddr = !empty($model->same_as_permanent_address) ? 'disabled' : '';
 $courseCode = Yii::$app->student->isGuest ? Yii::$app->session->get('course_code') : Yii::$app->student->identity->course_code;
+$streamCode = Yii::$app->student->isGuest ? Yii::$app->session->get('stream_code') : Yii::$app->student->identity->stream_code;
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -31,7 +32,8 @@ $form = ActiveForm::begin([
     <div class="row">
         <div class="col-12">
             <?= $this->render('partials/_tabs.php', ['filled_state' => $filled_state, 'basicDetail' => 1]) ?>
-            <div class="is__section-head">Online Registration Form For <?= \common\models\Course::getNameByCode($courseCode) ?></div>
+            <div class="is__section-head">Online Registration Form For Stream <?= $streamCode ?> | 
+            <?= \common\models\Course::getNameByCode($courseCode) ?></div>
             <div class="is__accordion">
                 <div id="accordion">
                     <div class="card">

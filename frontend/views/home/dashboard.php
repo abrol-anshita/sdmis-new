@@ -61,7 +61,7 @@
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <li>Dispatched</li> 
+<!--                                                <li>Dispatched</li> -->
                                             </ul>
                                             <a class="counters__wrapper__main--tile__action--item" href="http://nios.ac.in/online-course-material/secondary-courses.aspx" target="_blank"><span class="fa fa-download"></span>Download Online</a>
                                         </div>
@@ -83,7 +83,7 @@
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/hall-ticket'])?>" target="_blank">Hall Ticket</a></li>
                                                 <?php endif;  ?>
                                             </ul>
-                                            <a class="counters__wrapper__main--tile__action--item" href="javascript:;"><span class="fa fa-eye"></span>View All</a>
+<!--                                            <a class="counters__wrapper__main--tile__action--item" href="javascript:;"><span class="fa fa-eye"></span>View All</a>-->
                                         </div>
                                     </div>
                                     <div class="counters__wrapper__main--tile clr6 digilocker">  

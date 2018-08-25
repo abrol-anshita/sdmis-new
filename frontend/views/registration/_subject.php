@@ -22,6 +22,8 @@ $form = ActiveForm::begin([
             <?=
             $this->render('partials/_tabs.php', ['subject' => 1])
             ?>
+            <div class="is__section-head">Online Registration Form For Stream <?= Yii::$app->student->identity->stream_code ?> | 
+            <?= \common\models\Course::getNameByCode(Yii::$app->student->identity->course_code) ?></div>
             <div class="is__accordion">
                 <div id="accordion">
                     <div class="card">
