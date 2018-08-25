@@ -1,11 +1,12 @@
 <?php
 use yii\helpers\ArrayHelper;
 $currentMonth = date("n", strtotime(Date('Y-m-d')));
+$currentDatePlusSixDays = date('Y-m-d', strtotime("+6 days"));
 ?>
 
 <div class="is__calendar-view p-0">
     <div class="is__calendar-view__header">
-        <div class="is__calendar-view__header--ls"><?= date('F', mktime(0, 0, 0, $month, 1, $year)); ?>, <?= $year ?></div>
+        <div class="is__calendar-view__header--ls"><?= date('F', mktime(0, 0, 0, (int)$month, 1, $year)); ?>, <?= $year ?></div>
         <div class="is__calendar-view__header--rs">
             <div class="is__calendar-view__header--rs--arrows">
                 <?php if($currentMonth < $month){ ?>
@@ -56,12 +57,17 @@ $currentMonth = date("n", strtotime(Date('Y-m-d')));
                             $span = '<span class="badge-area selected__subject" data-date='. $date .' data-code= '.$studentExamDates[$date][0].'>' . $studentExamDates[$date][1] . ' </span>';
                             $class = "purpose";
                         }elseif (ArrayHelper::keyExists($date, $examCenterDates)) {
-                            if($examCenterDates[$date] == 0){
-                                $class = "booked";
+                            if($date < $currentDatePlusSixDays){
+                                $span = '';
                             }else{
-                                $class = "available show__subject";
+                                if($examCenterDates[$date] == 0){
+                                    $class = "booked";
+                                }else{
+                                    $class = "available show__subject";
+                                }
+                                $span = '<span class="badge-area">' . $examCenterDates[$date] . ' seats</span>';
                             }
-                            $span = '<span class="badge-area">' . $examCenterDates[$date] . ' seats</span>';
+                            
                             
                         }
                         echo '<li  class="allocation ' . $class . '" data-date="' . date('d-m-Y', mktime(0, 0, 0, $month, $list_day, $year)) . '">'

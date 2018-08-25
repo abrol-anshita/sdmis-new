@@ -248,4 +248,23 @@ class ExamOnDemand extends BaseExamOnDemand
             ];
         }
     }
+    
+    public static function checkStudentExamSubjects($studentId = NULL)
+    {
+        $subjects = \common\models\StudentSubject::findByStudentId($studentId, [
+                        'resultCount' => 'all'
+            ]);
+            $subjects = \yii\helpers\ArrayHelper::getColumn($subjects, 'subject_code');
+
+            $examSubjects = \common\models\ExamOnDemand::findByStudentId($studentId, [
+                        'resultCount' => 'all'
+            ]);
+            $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
+
+            $result = array_diff($subjects, $examSubjects);
+
+            if(!empty($result)){
+                throw new \components\exceptions\AppException('Please select exam dates for all your subjects');
+            }
+    }
 }

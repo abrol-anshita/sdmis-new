@@ -395,6 +395,9 @@ class RegistrationController extends AppController {
             if($this->_studentModel->stream_code < 3){
                 \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId);
             }
+            if($this->_studentModel->stream_code >= 3){
+                \common\models\ExamOnDemand::checkStudentExamSubjects($this->studentId);
+            }
             if ($this->_studentModel->stream_code < 3) {
                 if($this->_studentModel->is_nepia != 1){
                     \common\models\StudentStudyCenter::checkStudyCenterData();

@@ -1,7 +1,8 @@
 <?php
 $params = [
     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
-    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+    'orderBy' => ['proposed_date' => SORT_ASC]
 ];
 $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($model->id, $params);
 ?>
