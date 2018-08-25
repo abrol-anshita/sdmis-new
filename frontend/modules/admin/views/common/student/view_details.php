@@ -166,8 +166,7 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
                     <span class="is__review-section__list--detail"><?= $model->guardian_name ?></span>
                 </li>
             </ul>
-            <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole()
-                                    || \Yii::$app->user->hasMakerRole()): ?>
+            <?php if (\Yii::$app->user->hasAdminRole()): ?>
                 <?= $this->render('partials/_optional-details', ['model' => $model]) ?>
                 <?= $this->render('partials/_parmanent_address.php', ['model' => $model]) ?>
                 <?= $this->render('partials/_cross_address.php', ['model' => $model]) ?>
