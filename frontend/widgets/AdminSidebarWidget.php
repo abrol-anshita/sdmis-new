@@ -89,12 +89,17 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/admin/student/unpaid']),
                         'name' => 'Unpaid',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/student/deleted-index']),
+                        'name' => 'Deleted Student',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/student/secrecy']),
+                        'name' => 'Secrecy Export',
+                    ],
                 ]
-            ];
-            $this->menu['deleted-student'] = [
-                'icon' => 'fa fa-trash',
-                'url' => Url::toRoute(['/admin/student/deleted-index']),
-                'name' => 'Deleted Student Manager',
             ];
         }
         if (Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
@@ -285,12 +290,22 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/admin/student/unpaid']),
                         'name' => 'Unpaid',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/existing-student/index']),
+                        'name' => 'Existing Student'
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/student/deleted-index']),
+                        'name' => 'Deleted Student',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/student/secrecy']),
+                        'name' => 'Secrecy Export',
+                    ],
                 ]
-            ],
-            'deleted-student' => [
-                'icon' => 'fa fa-trash',
-                'url' => Url::toRoute(['/admin/student/deleted-index']),
-                'name' => 'Deleted Student Manager',
             ],
             'regional' => [
                 'icon' => 'fa fa-ravelry',

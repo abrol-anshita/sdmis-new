@@ -20,6 +20,8 @@ for ($i = 0; $i <= 4; ++$i) {
     $label = date('F Y', $time);
     $monthPickerList[$value] = $label;
 }
+
+$model->exam_center_code = $examCenterModel['code'];
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -81,7 +83,8 @@ $form = ActiveForm::begin([
     <div class="col-md-12 col-xs-12">
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
-                <?= Html::submitButton('Create', ['class' => 'button blue small', 'name' => 'button']) ?>         
+                <?= Html::submitButton('Create', ['class' => 'button blue small', 'name' => 'button']) ?> 
+                <a href="<?= yii\helpers\Url::toRoute(['exam-center/calendar',  'guid' => $examCenterModel['guid']]) ?>" class="button small grey">Back</a>
             </div>
         </div>
     </div>

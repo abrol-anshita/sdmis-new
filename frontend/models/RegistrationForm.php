@@ -1604,7 +1604,7 @@ class RegistrationForm extends \yii\base\Model {
             $student->exam_center_state = $this->exam_center_state;
             $student->exam_center_district = $this->exam_center_district;
             $student->exam_center = $this->exam_center;
-            $student->regional_code = \common\models\ExamCenter::getRegionalCode($this->exam_center);
+            $student->regional_code = \common\models\ExamCenter::findByRegionalCode($this->exam_center);
             if (Yii::$app->student->identity->form_step < 4) {
                 if (Yii::$app->student->identity->existing_learner == 1) {
                     $student->form_step = 5;

@@ -11,7 +11,7 @@ use common\models\caching\ModelCache;
  *
  * @author Ravi Sikarwar
  */
-class MessageTemplateController extends AdminController
+class TemplateController extends AdminController
 {
 
     /**

@@ -22,6 +22,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
     protected $approved = FALSE;
     protected $unpaid = FALSE;
     
+    use \frontend\modules\admin\controllers\traits\StudentTrait;
+    
     public function beforeAction($action)
     {
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {

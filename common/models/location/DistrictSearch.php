@@ -20,13 +20,11 @@ class DistrictSearch extends District
 
     public function rules()
     {
-        $baseRules = parent::rules();
         return [
             [['id'], 'integer'],
             [['name', 'guid', 'search'], 'string'],
             [['status', 'state'], 'safe'],
         ];
-        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
     }
 
     /**
@@ -50,6 +48,13 @@ class DistrictSearch extends District
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
+            ],
+             'sort' => [
+                'attributes' => [
+                    'name', 'is_active','code',
+            ]]
         ]);
 
         $this->load($params);

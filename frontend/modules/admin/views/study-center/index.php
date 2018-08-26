@@ -71,13 +71,6 @@ $this->registerJs('ExamCenterController.getDistrict();');
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                             ],
                                             [
-                                                'attribute' => 'country_code',
-                                                'label'=>'Country',
-                                                'value'=>function($model){
-                                                 return isset($model->country_code) ? $model->countryCode->name : '-';
-                                                }
-                                            ],
-                                            [
                                                 'attribute' => 'state_code',
                                                 'label'=>'State',
                                                 'value'=>function($model){

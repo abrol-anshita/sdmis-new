@@ -51,12 +51,20 @@ class StudyCenterSearch extends StudyCenter
      */
     public function search($params =[])
     {
-        $query = StudyCenter::find();
+        $query = StudyCenter::find()->innerJoin('regional', 'regional.code = study_center.regional_center_code');
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
                 'pageSize' => Yii::$app->params['paginationLimit']
-            ]
+            ],
+            'sort' => [
+                'attributes' => [
+                    'name', 'code','is_army', 'is_science','jail',
+                    'regional_code' => [
+                        'asc' => ['regional.name' => SORT_ASC],
+                        'desc' => ['regional.name' => SORT_DESC],
+                    ], 
+            ]]
         ]);
 
         $this->load($params);

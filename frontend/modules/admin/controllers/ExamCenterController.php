@@ -18,12 +18,12 @@ class ExamCenterController extends AdminController
 
     public function actionIndex()
     {
-        if (!Yii::$app->user->hasAdminRole()) {
+        if (!Yii::$app->user->hasAdminRole() ) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        
         $searchModel = new ExamCenterSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-
         return $this->render('index', [
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider
@@ -125,8 +125,9 @@ class ExamCenterController extends AdminController
         ]);
     }
 
-    public function actionCreateCalendar()
+    public function actionCreateCalendar($guid)
     {
+        $examCenterModel = $this->__validateExamCenterModel(['guid' => $guid]);
         $model = new \frontend\modules\admin\models\CalenderForm;
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
@@ -134,7 +135,7 @@ class ExamCenterController extends AdminController
                 return $this->redirect(\yii\helpers\Url::toRoute(['exam-center/index']));
             }
         }
-        return $this->render('calendar', ['model' => $model]);
+        return $this->render('calendar', ['model' => $model, 'examCenterModel' => $examCenterModel]);
     }
 
     /**

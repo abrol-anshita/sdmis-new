@@ -71,7 +71,7 @@ $this->registerJs('LocationController.createUpdate();');
                                                 },
                                             ],
                                             [
-                                                'attribute' => 'status',
+                                                'attribute' => 'is_active',
                                                 'label' => 'Status',
                                                 'format' => 'html',
                                                 'filter' => false,

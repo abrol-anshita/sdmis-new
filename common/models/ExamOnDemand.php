@@ -53,6 +53,14 @@ class ExamOnDemand extends BaseExamOnDemand
             $modelAQ->andWhere($tableName . '.confirm_date =:confirmDate', [':confirmDate' => $params['confirmDate']]);
         }
         
+        if (isset($params['gtEqFromDate'])) {
+            $modelAQ->andWhere($tableName . '.confirm_date >= :gtEqFromDate', [':gtEqFromDate' => $params['gtEqFromDate']]);
+        }
+        
+        if (isset($params['lsEqToDate'])) {
+            $modelAQ->andWhere($tableName . '.confirm_date <= :lsEqToDate', [':lsEqToDate' => $params['lsEqToDate']]);
+        }
+        
         if (isset($params['joinSubject'])) {
             $modelAQ->innerJoin('subject', 'subject.code = exam_on_demand.subject_code');
 
@@ -80,8 +88,16 @@ class ExamOnDemand extends BaseExamOnDemand
                 $modelAQ->andWhere('student.pay_status =:payStatus', [':payStatus' => $params['payStatus']]);
             }
             
+            if (isset($params['studentStatus'])) {
+                $modelAQ->andWhere('student.is_active =:studentStatus', [':studentStatus' => $params['studentStatus']]);
+            }
+            
+            if (isset($params['studentIsDeleted'])) {
+                $modelAQ->andWhere('student.is_deleted =:studentIsDeleted', [':studentIsDeleted' => $params['studentIsDeleted']]);
+            }
+            
             if (isset($params['enrollmentIsNotNull'])) {
-                $modelAQ->andWhere(['not', ['student.enrollment_no' => null]]);
+                $modelAQ->andWhere('student.enrollment_no IS NOT NULL');
             }
         }
         
@@ -249,22 +265,30 @@ class ExamOnDemand extends BaseExamOnDemand
         }
     }
     
-    public static function checkStudentExamSubjects($studentId = NULL)
+    public static function checkStudentExamSubjects($studentId)
     {
-        $subjects = \common\models\StudentSubject::findByStudentId($studentId, [
-                        'resultCount' => 'all'
-            ]);
-            $subjects = \yii\helpers\ArrayHelper::getColumn($subjects, 'subject_code');
-
-            $examSubjects = \common\models\ExamOnDemand::findByStudentId($studentId, [
-                        'resultCount' => 'all'
-            ]);
-            $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
-
-            $result = array_diff($subjects, $examSubjects);
-
-            if(!empty($result)){
-                throw new \components\exceptions\AppException('Please select exam dates for all your subjects');
-            }
+        $subjects = StudentSubject::findByStudentId($studentId, [
+                    'resultCount' => caching\ModelCache::RETURN_ALL
+        ]);
+        $subjects = \yii\helpers\ArrayHelper::getColumn($subjects, 'subject_code');
+        $examSubjects = ExamOnDemand::findByStudentId($studentId, [
+                    'resultCount' => caching\ModelCache::RETURN_ALL
+        ]);
+        $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
+        $result = array_diff($subjects, $examSubjects);
+        if (!empty($result)) {
+            throw new \components\exceptions\AppException('Please select exam dates for all your subjects');
+        }
     }
+
+    public static function findByFromDateAndToDate($fromDate, $toDate, $params = [])
+    {
+        $queryParams = [
+            'gtEqFromDate' => $fromDate,
+            'lsEqToDate' => $toDate,
+        ];
+
+        return ExamOnDemand::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
+
 }

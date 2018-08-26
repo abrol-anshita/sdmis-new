@@ -3,7 +3,7 @@ $countryDropDownList = common\models\location\Country::getCountryDropdown();
 $stateDropDownList = common\models\location\State::getStateDropdown();
 $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'SearchForm',
-            'action' => \yii\helpers\Url::toRoute(['message-template/index']),
+            'action' => \yii\helpers\Url::toRoute(['template/index']),
             'method' => 'GET',
         ]);
 ?>

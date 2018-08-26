@@ -77,7 +77,8 @@ module.exports = function (grunt) {
                         "frontend/web/static/admin/dev/js/regional/regional.js", 
                         "frontend/web/static/admin/dev/js/verifier/verifier.js", 
                         "frontend/web/static/admin/dev/js/mpdd/mpdd.js", 
-                        "frontend/web/static/admin/dev/js/csc-wallet/csc-wallet.js"
+                        "frontend/web/static/admin/dev/js/csc-wallet/csc-wallet.js",
+                        "frontend/web/static/admin/dev/js/examcenter/admin-exam-center.js"
                     ],
                     'frontend/web/static/dist/deploy/app.min.js': [
                         "frontend/web/static/dist/plugins/jquery/js/jquery.min.js",

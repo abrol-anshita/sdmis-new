@@ -71,7 +71,7 @@ $this->registerJs('LocationController.createUpdate();');
                                                 },
                                             ],
                                             [
-                                                'attribute' => 'status',
+                                                'attribute' => 'is_active',
                                                 'label' => 'Status',
                                                 'format' => 'html',
                                                 'filter' => false,
@@ -104,7 +104,7 @@ $this->registerJs('LocationController.createUpdate();');
                                                                     'class' => 'update'
                                                         ]);
                                                     },
-                                                            'delete' => function ($url, $model, $key) {
+                                                    'delete' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-trash"></i>','javascript:;', [
                                                                     'title' => Yii::t('yii', 'Delete'),
                                                                     'data-url' => Url::toRoute(['location/delete', 'guid' => $model->guid ,'type'=>'district']),
@@ -125,11 +125,11 @@ $this->registerJs('LocationController.createUpdate();');
 
                                     $gridView->end();
                                     ?>
-                                            <?php Pjax::end() ?>
-                                        </div>
-                                    </section>
-                                </div> 
-                            </div>
-                        </div>
-                    </section>
+                                <?php Pjax::end() ?>
+                                </div>
+                            </section>
+                        </div> 
+                    </div>
                 </div>
+            </section>
+        </div>

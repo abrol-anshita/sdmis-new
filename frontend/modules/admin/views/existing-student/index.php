@@ -32,12 +32,13 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                         ],
                                         'dataProvider' => $dataProvider,
                                         'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                        'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
-                                        'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
+                                        'layout' => "<div class='table__bottom-section table__bottom-section--border-bottom'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>\n<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [
                                             'prevPageLabel' => 'Previous',
                                             'nextPageLabel' => 'Next',
+                                            'firstPageLabel' => '<<',
+                                            'lastPageLabel' => '>>',
                                         ],
                                         'columns' => [
                                             [
@@ -72,9 +73,9 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                 'template' => '{view}',
                                                 'buttons' => [
                                                     'view' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['existing-student/view', 'enrollment' => $model->ENROL_N]), [
+                                                        return Html::a('<i class="fa fa-eye"></i>', yii\helpers\Url::toRoute(['existing-student/view', 'enrollment' => $model->ENROL_N]), [
                                                                     'title' => Yii::t('yii', 'View Details'),
-                                                                    'class' => 'eye'
+                                                                    'class' => 'update'
                                                         ]);
                                                     },
                                                 ],

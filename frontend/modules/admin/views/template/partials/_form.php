@@ -69,7 +69,7 @@ $form = ActiveForm::begin([
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
                 <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'button blue small', 'name' => 'button']) ?>
-                <a href="<?= Url::toRoute(['message-template/index']) ?>" class="button grey small">Cancel</a>            
+                <a href="<?= Url::toRoute(['template/index']) ?>" class="button grey small">Cancel</a>            
             </div>
         </div>
     </div>

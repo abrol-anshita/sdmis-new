@@ -26,6 +26,10 @@ use Yii;
  * @property int $modified_on
  * @property int $created_on
  *
+ * @property District $districtCode
+ * @property Country $countryCode
+ * @property Regional $regionalCode
+ * @property State $stateCode
  * @property ExamCenterCalendar[] $examCenterCalendars
  * @property ExamOnDemand[] $examOnDemands
  * @property UserConnection[] $userConnections
@@ -46,12 +50,17 @@ class ExamCenter extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['code'], 'required'],
+            [['code', 'regional_code', 'country_code', 'state_code', 'district_code'], 'required'],
             [['code', 'regional_code', 'country_code', 'state_code', 'district_code', 'pincode', 'seats_available', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
             [['address', 'address1', 'address2'], 'string'],
             [['guid'], 'string', 'max' => 36],
             [['name'], 'string', 'max' => 255],
+            [['guid'], 'unique'],
             [['code'], 'unique'],
+            [['district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['district_code' => 'code']],
+            [['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['country_code' => 'code']],
+            [['regional_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_code' => 'code']],
+            [['state_code'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['state_code' => 'code']],
         ];
     }
 
@@ -80,6 +89,38 @@ class ExamCenter extends \yii\db\ActiveRecord
             'modified_on' => Yii::t('app', 'Modified On'),
             'created_on' => Yii::t('app', 'Created On'),
         ];
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getDistrictCode()
+    {
+        return $this->hasOne(District::className(), ['code' => 'district_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCountryCode()
+    {
+        return $this->hasOne(Country::className(), ['code' => 'country_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getRegionalCode()
+    {
+        return $this->hasOne(Regional::className(), ['code' => 'regional_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStateCode()
+    {
+        return $this->hasOne(State::className(), ['code' => 'state_code']);
     }
 
     /**

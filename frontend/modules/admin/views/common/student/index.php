@@ -107,7 +107,7 @@ $this->registerJs('CommonStudentController.export();');
                                     },
                                 ],
                                 [
-                                    'attribute' => 'registration_date',
+                                    'attribute' => 'created_on',
                                     'label' => 'Date',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
@@ -233,17 +233,17 @@ $this->registerJs('CommonStudentController.export();');
                                             ]) : '';
                                         },
                                         'hall-ticket' => function ($url, $model, $key) {
-                                            return ($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED) ? Html::a('<i class="fa fa-file-o"></i>', yii\helpers\Url::toRoute(['student/hall-ticket', 'guid' => $model->guid]), [
+                                            return ($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED) ? Html::a('<i class="fa fa-ticket"></i>', yii\helpers\Url::toRoute(['student/hall-ticket', 'guid' => $model->guid]), [
                                                         'target' => '_blank',
                                                         'title' => Yii::t('yii', 'Hall Ticket'),
-                                                        'class' => 'icons__edit',
+                                                        'class' => 'icons__mark',
                                             ]) : '';
                                         },
                                         'id-card' => function ($url, $model, $key) {
-                                            return ($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED && empty($model->existing_learner)) ? Html::a('<i class="fa fa-file"></i>', yii\helpers\Url::toRoute(['student/id-card', 'guid' => $model->guid]), [
+                                            return ($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED && empty($model->existing_learner)) ? Html::a('<i class="fa fa-print"></i>', yii\helpers\Url::toRoute(['student/id-card', 'guid' => $model->guid]), [
                                                         'target' => '_blank',
                                                         'title' => Yii::t('yii', 'I Card'),
-                                                        'class' => 'icons__edit',
+                                                        'class' => 'icons__download',
                                             ]) : '';
                                         },
                                         'delete' => function ($url, $model, $key) {
@@ -264,7 +264,6 @@ $this->registerJs('CommonStudentController.export();');
                                         'transaction' => function ($url, $model, $key) {
                                             return Html::a('<i class="fa fa-money"></i>', yii\helpers\Url::toRoute(['view-transaction', 'guid' => $model->guid]), [
                                                         'title' => Yii::t('yii', 'Transaction'),
-                                                        'target' => '_blank',
                                                         'class' => 'icons__edit'
                                             ]);
                                         },

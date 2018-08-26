@@ -1,9 +1,29 @@
 <?php
 $this->title = 'Student Details';
 ?>
+<?php
+
+if($student['COURSE'] == 2) {
+    $url = Yii::$app->params['existing_learner.s3.uri'].Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/'.$student['ENROL_N'].'.jpg';
+}
+else {
+    $url = Yii::$app->params['existing_learner.s3.uri'].Yii::$app->params['existing_learner.s3.sec_photo'].'/'.$student['ENROL_N'].'.jpg';
+}
+
+?>
 <section class="widget__wrapper">
     <div class="is__review-container">
         <div class="is__review-section">
+            <?php if(@getimagesize($url)):?>
+                <div class="is__review-section--title"><span class="text">Student Photo</span></div>
+                <ul class="is__review-section__img-wrap">
+                    <li>
+                        <figure>
+                            <img src="<?= $url ?>" style="object-fit:none;" alt="image">
+                        </figure>
+                    </li>
+                </ul>
+            <?php endif;?>
             <div class="clearfix"></div>
             <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span></div> 
             <ul class="is__review-section__list">

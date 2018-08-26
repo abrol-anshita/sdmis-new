@@ -116,7 +116,7 @@ class ExamCenter extends BaseExamCenter
         return $list;
     }
     
-    public static function getRegionalCode($examCenterCode)
+    public static function findByRegionalCode($examCenterCode)
     {
         $data = self::findByCode($examCenterCode);
         

@@ -265,7 +265,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
         <li class="action-button">
-            <button type="reset" value="Reset" class="button grey small has-margin-left-10 reset">Reset</button>
+            <a href="<?= yii\helpers\Url::toRoute(['/'.Yii::$app->request->getPathInfo()]) ?>" class="button grey small has-margin-left-10">Reset</a>
         </li>
         <?php if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
         <li class="action-button">

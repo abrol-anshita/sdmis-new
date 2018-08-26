@@ -72,9 +72,11 @@ $this->registerJs('LocationController.createUpdate();');
                                                 },
                                             ],
                                             [
-                                                'attribute' => 'status',
+                                                'attribute' => 'is_active',
                                                 'label' => 'Status',
                                                 'format' => 'html',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($data) {
                                                     return (($data->is_active) == 1) ? "<div class='check-status'><span class='badge badge-success'>Active</span><i class='fa fa-spin fa-spinner hide'></i></div>" : "<div class='check-status'><span class='badge badge-danger'>Inactive</span><i class='fa fa-spin fa-spinner hide'></i></div>";
                                                 },

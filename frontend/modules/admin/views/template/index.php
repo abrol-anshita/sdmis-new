@@ -35,7 +35,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter" style="flex: none"></div>
                                         <div class="section-head__optionSets--addButton">
-                                            <a class="" href="<?= yii\helpers\Url::toRoute(['message-template/add']) ?>"><i class="fa fa-plus"></i> New</a>
+                                            <a class="" href="<?= yii\helpers\Url::toRoute(['template/add']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
                                     </div>
                                 </div>
@@ -86,7 +86,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                     return array(
                                                     'align' => 'center',
                                                     'class' => 'updateStatus',
-                                                    'data-url' => Url::toRoute(['message-template/status', 'guid' => $model->guid])
+                                                    'data-url' => Url::toRoute(['template/status', 'guid' => $model->guid])
                                                 );
                                                 }
                                                  ,
@@ -98,7 +98,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'template' => '{update} {delete}',
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['message-template/update', 'guid' => $model->guid]), [
+                                                        return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['template/update', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),
                                                                     'data-pjax' => '0',
                                                                     'class' => 'update'
@@ -107,7 +107,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                             'delete' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-trash"></i>','javascript:;', [
                                                                     'title' => Yii::t('yii', 'Delete'),
-                                                                    'data-url' => Url::toRoute(['location/delete', 'guid' => $model->guid ,'type'=>'district']),
+                                                                    'data-url' => Url::toRoute(['template/delete', 'guid' => $model->guid ]),
                                                                     'class' => 'deleteRecord',
                                                                     'data-method' => 'post',
                                                                     'data-pjax' => '0',

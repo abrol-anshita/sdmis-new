@@ -25,7 +25,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                         </div>
                                     </div>
                                 </div>
-                                <?php // $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                                <?=  $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
                             </div>
                             <?php
                             $gridView = GridView::begin([
@@ -45,18 +45,30 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                             [
                                                 'attribute' => 'code',
                                                 'format' => 'raw',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return '<a href="'.\yii\helpers\Url::toRoute(['exam-center/view', 'guid' => $model->guid]).'" class="link-blue" target="_blank">'.$model->code.'</a>';
                                                 }
                                             ],
                                             [
                                                 'attribute' => 'name',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                             ],
                                             [
                                                 'attribute' => 'regional_code',
+                                                'label' => 'Regional Center',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return $model->regionalCode->name. '(' . $model->regional_code . ')';
+                                                }
                                             ],
                                             [
                                                 'attribute' => 'seats_available',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                             ],
                                             [
                                                 'attribute' => 'address',
@@ -65,8 +77,22 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                 }
                                             ],
                                             [
+                                                'attribute' => 'state_code',
+                                                'label' => 'State',
+                                                'value' => function ($model) {
+                                                    return $model->stateCode->name;
+                                                }
+                                            ],
+                                            [
+                                                'attribute' => 'district_code',
+                                                'label' => 'District',
+                                                'value' => function ($model) {
+                                                    return $model->districtCode->name;
+                                                }
+                                            ],
+                                            [
                                                 'attribute' => 'is_active',
-                                                'header' => 'Status',
+                                                'label' => 'Status',
                                                 'format' => 'raw',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],

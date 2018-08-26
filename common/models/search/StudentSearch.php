@@ -79,12 +79,23 @@ class StudentSearch extends \common\models\Student
     {
        
         $query = Student::find()
+                ->leftJoin('state', 'state.code = student.state_code')
                 ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
                 'pageSize' => Yii::$app->params['paginationLimit']
+            ],
+            'sort' => [
+                'attributes' => [
+                    'application_status', 'created_on','reference_no', 'name', 'stream_code', 'course_code', 'medium_code', 'enrollment_no', 'email', 'mobile_no',
+                    'state_code' => [
+                        'asc' => ['state.name' => SORT_ASC],
+                        'desc' => ['state.name' => SORT_DESC],
+                    ],
+                ],
+                'defaultOrder' => [ 'created_on' => SORT_DESC ],
             ]
         ]);
         
@@ -218,8 +229,7 @@ class StudentSearch extends \common\models\Student
             ['like', 'student.aadhaar_number', $this->aadhaar_number]
         ]);
 
-        $query->orderBy(['student.created_on' => SORT_DESC]);
-
+    
         //echo $query->createCommand()->rawSql; die;
         if(isset($isArray) && !empty($isArray)) {
             return $query->all();

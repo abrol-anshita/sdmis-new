@@ -46,6 +46,7 @@ class UserSearch extends User
     public function search($params)
     {
         $query = User::find()
+                ->innerJoin('role', 'role.id = user.role_id')
                 ->select(['user.*'])
                 ->where('user.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
@@ -53,7 +54,15 @@ class UserSearch extends User
             'query' => $query,
             'pagination' => [
                 'pageSize' => Yii::$app->params['paginationLimit']
-            ]
+            ],
+             'sort' => [
+                'attributes' => [
+                    'email', 'firstname','username', 'role','status',
+                    'role_id' => [
+                        'asc' => ['role.name' => SORT_ASC],
+                        'desc' => ['role.name' => SORT_DESC],
+                    ], 
+            ]]
         ]);
 
         $this->load($params);
@@ -68,7 +77,6 @@ class UserSearch extends User
             ['like', 'user.lastname', $this->search],
             ['like', 'user.username', $this->search]
         ]);
-        $query->orderBy(['user.created_on' => SORT_DESC]);
 
         return $dataProvider;
     }

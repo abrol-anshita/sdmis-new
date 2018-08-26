@@ -22,13 +22,11 @@ class CountrySearch extends Country
     
     public function rules()
     {
-        $baseRules = parent::rules();
         return [
             [['id'], 'integer'],
             [['name', 'guid','search'], 'string'],
             [['status'], 'safe'],
         ];
-        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
     }
 
     /**
@@ -52,6 +50,13 @@ class CountrySearch extends Country
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
+            ],
+             'sort' => [
+                'attributes' => [
+                    'name', 'is_active','code',
+            ]]
         ]);
 
         $this->load($params);

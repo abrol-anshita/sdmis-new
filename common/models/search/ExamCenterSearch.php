@@ -13,6 +13,12 @@ use yii\data\ActiveDataProvider;
  */
 class ExamCenterSearch extends \common\models\ExamCenter
 {
+    
+    public $regional_code;
+    public $state_code;
+    public $district_code;
+    public $code;
+    public $name;
 
     /** @inheritdoc
      */
@@ -43,23 +49,39 @@ class ExamCenterSearch extends \common\models\ExamCenter
     public function search($params)
     {
         $query = \common\models\ExamCenter::find()
+                ->innerJoin('regional', 'regional.code = exam_center.regional_code')
                 ->where('exam_center.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
                 'pageSize' => Yii::$app->params['paginationLimit']
-            ]
+            ],
+            'sort' => [
+                'attributes' => [
+                    'name', 'code','is_active', 'seats_available',
+                    'regional_code' => [
+                        'asc' => ['regional.name' => SORT_ASC],
+                        'desc' => ['regional.name' => SORT_DESC],
+                    ], 
+                ]]
         ]);
 
         $this->load($params);
 
         $query->andFilterWhere([
             'regional_code' => $this->regional_code,
-            'code' => $this->code
+            'state_code' => $this->state_code,
+            'district_code' => $this->district_code
         ]);
-        $query->andFilterWhere(['like', 'exam_center.name', $this->name]);
-        $query->orderBy(['exam_center.created_on' => SORT_DESC]);
+        
+        $query->andFilterWhere(['OR',
+            ['LIKE', 'exam_center.name', $this->name],
+            ['LIKE', 'exam_center.address', $this->name],
+            ['LIKE', 'exam_center.address1', $this->name],
+            ['LIKE', 'exam_center.address2', $this->name],
+            ['LIKE', 'exam_center.code', $this->name]
+        ]);
 
         return $dataProvider;
     }
