@@ -1,6 +1,7 @@
 <?php
 namespace common\components\workers;
 
+use components\Helper;
 /**
  * Description of StudyCenterWorker
  *
@@ -178,7 +179,7 @@ class StudyCenterWorker
                             $studyCenterSeatModel->saveStudyCenterSeat($studyCenterModel->id, $seats);
                         }
                     }else{
-                        print"<pre>";var_dump($studyCenterModel->getErrors());die;
+                        $errors[] = Helper::convertModelErrorsToString($studyCenterModel->getErrors());
                     }
                     $transaction->commit();
                     $successRecords++;
