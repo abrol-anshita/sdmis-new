@@ -31,16 +31,16 @@ $form = ActiveForm::begin([
                                 <span class="is__review-section__list--field">Amount</span>
                                 <span class="is__review-section__list--detail"><?= $shortFee['total_fee']; ?></span>
                             </li>
-                            <?php if(!empty($comments)): ?>
-                                <li class="single">
+                            <?php // if(!empty($comments)): ?>
+<!--                                <li class="single">
                                     <span class="is__review-section__list--field">Comment</span>
-                                    <span class="is__review-section__list--detail">
-                                        <?php  foreach ($comments as $comment): ?>
-                                            <?= $comment->message; ?>
-                                        <?php endforeach; ?>
-                                    </span>
-                                </li>
-                            <?php endif; ?>
+                                    <span class="is__review-section__list--detail">-->
+                                        <?php //  foreach ($comments as $comment): ?>
+                                            <?php //echo $comment->message; ?>
+                                        <?php // endforeach; ?>
+<!--                                    </span>
+                                </li>-->
+                            <?php // endif; ?>
                         </ul>  
                     </div>
                     <?php if ($shortFee['status'] != 1) { ?>
