@@ -183,6 +183,7 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
                 <?= $this->render('partials/_exam-center-details', ['model' => $model]) ?>
             <?php endif;?>
             <?= $this->render('partials/_fee-details', ['model' => $model]) ?>
+            <?= $this->render('partials/_short-fee-details', ['model' => $model]) ?>
             
             <?= $this->render('partials/_transaction-details', ['model' => $model]) ?>
            

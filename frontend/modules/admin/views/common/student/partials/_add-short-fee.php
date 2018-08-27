@@ -46,6 +46,7 @@ $this->title = 'Short Fee';
                             <div class="form-group">
                                 <div class="grouping equal-button grouping__leftAligned">
                                     <?= Html::submitButton('Submit', ['class' => 'button blue small', 'name' => 'button']) ?>
+                                    <a href="<?= yii\helpers\Url::toRoute([$backUrl]) ?>" class="button small grey">Back</a>
                                 </div>
                             </div>
                         </div>

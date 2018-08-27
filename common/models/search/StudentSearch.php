@@ -42,10 +42,15 @@ class StudentSearch extends \common\models\Student
     public $transaction_id;
     public $transaction_date;
     public $previous_board;
+    public $short_fee;
     
     public $paid = FALSE;
     public $approved = FALSE;
     public $unpaid = FALSE;
+    
+    
+    const SHORT_FEE_PAID = 1;
+    const SHORT_FEE_UNPAID = 2;
     
 
     /**
@@ -55,7 +60,7 @@ class StudentSearch extends \common\models\Student
     {
         return [
             [['name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number', 'transaction_id', 'transaction_date'], 'string'],
-            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board'], 'integer']
+            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee'], 'integer']
         ];
     }
 
@@ -128,6 +133,18 @@ class StudentSearch extends \common\models\Student
             else {
                $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);  
             }  
+        }
+        
+        if(isset($this->short_fee) && $this->short_fee == self::SHORT_FEE_PAID) {
+            $query->innerJoin('student_fee', 'student_fee.student_id = student.id');
+            $query->andWhere('student_fee.status != :feeStatus', [':feeStatus' => \common\models\StudentFee::STATUS_UNPAID]);
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_SHORT_FEE]);  
+        }
+        
+        if(isset($this->short_fee) && $this->short_fee == self::SHORT_FEE_UNPAID) {
+            $query->innerJoin('student_fee', 'student_fee.student_id = student.id');
+            $query->andWhere('student_fee.status = :feeStatus', [':feeStatus' => \common\models\StudentFee::STATUS_UNPAID]);
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_SHORT_FEE]);
         }
         
         if (Yii::$app->user->hasAccountantRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {

@@ -261,6 +261,17 @@ $form = yii\bootstrap\ActiveForm::begin([
                 </div>
             </li>
         <?php endif; ?>
+        <li>
+            <div class="cog-select">
+                <?=
+                    $form->field($model, 'short_fee', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList([1 => 'Paid', 2 => 'Unpaid'], ['class' => 'chzn-select', 'prompt' => 'Select Short Fee Status']
+                    )->label(FALSE);
+                ?>
+            </div>
+        </li>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>

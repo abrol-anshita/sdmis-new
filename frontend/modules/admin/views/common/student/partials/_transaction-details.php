@@ -1,7 +1,5 @@
 <?php
-
 $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($model->id);
-
 ?>
 
     <div class="is__review-section">

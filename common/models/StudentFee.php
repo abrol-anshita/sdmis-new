@@ -63,6 +63,9 @@ class StudentFee extends BaseStudentFee
         if (isset($params['module'])) {
             $modelAQ->andWhere($tableName . '.module =:module', [':module' => $params['module']]);
         }
+        if (isset($params['inModule'])) {
+            $modelAQ->andWhere(['IN', $tableName . '.module', $params['inModule']]);
+        }
 
         if (isset($params['payStatus'])) {
             $modelAQ->andWhere($tableName . '.status =:payStatus', [':payStatus' => $params['payStatus']]);
@@ -575,6 +578,16 @@ class StudentFee extends BaseStudentFee
                 return $model;
             }
         }
+    }
+    
+    public static function otherFeeComponentName($module)
+    {
+        $modulesList = [
+            self::MODULE_SHORT_FEE => 'Short Fee',
+            self::MODULE_E_SERVICES => 'E Service',
+            self::MODULE_RE_APPEAR => 'Re Appear'
+        ];
+        return (isset($modulesList[$module])) ? $modulesList[$module] : '';
     }
 
 }

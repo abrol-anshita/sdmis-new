@@ -1,19 +1,8 @@
 <?php
-$this->title = 'Add Short Fee';
+
+echo $this->render('/common/student/short_fee.php', [
+    'model' => $model,
+    'saved' => $saved,
+    'backUrl' => 'student/index'
+]);
 ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <?=
-                    $this->render('/common/student/partials/_add-short-fee.php', [
-                        'model' => $model
-                    ]);
-                    ?>
-                </div>
-            </div>
-        </div>
-    </section>
-</div>
