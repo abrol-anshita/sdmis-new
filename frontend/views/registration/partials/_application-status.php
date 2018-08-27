@@ -238,7 +238,7 @@ $this->title = 'Admission Status';
                                                     <td><?= $examCenter['name']; ?></td>
                                                     <td><?= $examCenter['subject_code'] ?> - <?= $examCenter['subjectName'] ?></td>
                                                     <td><?= date('d-M-Y', strtotime($examCenter['proposed_date'])) ?></td>
-                                                    <td><?= date('d-M-Y', strtotime($examCenter['confirm_date'])) ?></td>
+                                                    <td><?= !empty($examCenter['confirm_date']) ? date('d-M-Y', strtotime($examCenter['confirm_date'])) : '' ?></td>
                                                 </tr>
                                             <?php endforeach; ?>
                                         </tbody>

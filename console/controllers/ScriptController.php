@@ -22,11 +22,28 @@ class ScriptController extends \yii\console\Controller
         $students = Student::find()
                 ->select('id')
                 ->where(['pay_status' => 1, 'existing_learner' => 0])
+                ->andWhere('reference_no IS NULL')
                 ->andWhere('regional_code is NOT NULL')
-                ->andWhere('reference_no IS NULL')->asArray()->all();
+//                ->andWhere(['>', 'id', 436482])
+//                ->orderBy(['stream_code' => SORT_ASC])
+                ->asArray()->all();
+//        var_dump($students->createCommand()->getRawSql());die;
 //        var_dump(count($students));die;
         foreach ($students as $value) {
             Student::generateReferenceNumber($value['id']);
+        }
+    }
+    
+    public function actionGenerateSingleReferenceNo($id)
+    {
+        $student = Student::find()
+                ->select('id')
+                ->where(['pay_status' => 1, 'existing_learner' => 0, 'id' => $id])
+                ->andWhere('regional_code is NOT NULL')
+                ->andWhere('reference_no IS NULL')->asArray()->one();
+        var_dump(count($student));die;
+        if(!empty($student['id'])) {
+            Student::generateReferenceNumber($student['id']);
         }
     }
 
