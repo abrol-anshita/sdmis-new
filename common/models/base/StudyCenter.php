@@ -74,6 +74,7 @@ class StudyCenter extends \yii\db\ActiveRecord
                 'modified_by', 'created_on', 'modified_on', 'is_disabled', 'is_army'], 'integer'],
             [['is_science', 'jail'], 'string'],
             [['code', 'pincode', 'std_code'], 'string', 'max' => 6],
+            [['code', 'pincode'], 'string', 'min' => 6],
             [['guid', 'gender_for'], 'string', 'max' => 36],
             [['name', 'town_name'], 'string', 'max' => 100],
             [['type', 'command_id'], 'integer'],

@@ -106,6 +106,11 @@ class StudyCenterController extends AdminController
         $params = [
             'resultCount' => 'all'
         ];
+        $courseCodes = explode(',', $courseCode);
+        $courseCodesCount = count($courseCodes);
+        if($courseCodesCount > 1){
+            $courseCode = NULL;
+        }
         $mediums = \common\models\CourseMedium::getMediumDropdown($courseCode);
         if (!empty($studyCenterId)) {
             $selectedMediums = \common\models\StudyCenterMedium::findByStudyCenterId($studyCenterId, $params);

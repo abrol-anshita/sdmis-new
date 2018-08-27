@@ -88,7 +88,7 @@ $this->registerJs('ExamCenterController.getDistrict();');
                                             ],
                                             [
                                                 'attribute' => 'name',
-                                                'label'=>'Regional Center',
+                                                'label'=>'Name',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {

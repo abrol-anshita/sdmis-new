@@ -477,7 +477,7 @@ $form = ActiveForm::begin([
                                                     <td><?= $value['type'] ?></td>
                                                     <td><?= $value['amount'] ?></td>
                                                     <td><?= $value['payment_mode'] ?></td>
-                                                    <td><?= !empty($value['modified_on']) ? date('d-m-Y', $value['modified_on']) : '' ?></td>
+                                                    <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
                                                 </tr>
                                             <?php endforeach; ?>
                                         </tbody>
