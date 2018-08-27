@@ -109,16 +109,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id ="sub13C">
-                                        <div class="stream__data"> 
-                                            <div class="data--table">
-                                                <table class="table table-bordered table-responsive"> 
-                                                    <tbody>
-                                                        <tr>
-                                                            <td><strong>Date of Examination</strong> in which the students can appear first time - April/May, 2019</td> 
-                                                        </tr> 
-                                                    </tbody>
-                                                </table>
-                                            </div>
+                                        <div class="stream__data">  
                                             <h4>Date of admission block - I</h4>
                                             <div class="data--table">
                                                 <table class="table table-bordered table-responsive"> 
@@ -151,7 +142,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                             <td rowspan="4">Block-II</td> 
                                                             <td>16th Sept. to 31st January</td> 
                                                             <td>Normal Fee</td> 
-                                                            <td rowspan="4">April/May, 2019</td> 
+                                                            <td rowspan="4">October/November, 2019</td> 
                                                         </tr>
                                                         <tr> 
                                                             <td>1st January to 15th February</td> 
@@ -813,14 +804,15 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     <li>
                                         <a class="sub-tabs--links selected" id="sub41" href="javascript:;">Related Links</a>
                                         <a class="sub-tabs--links" id="sub42" href="javascript:;">For Books / Study Material</a>
-                                        <a class="sub-tabs--links" id="sub43" href="javascript:;">Fee related queries</a>
-                                        <a class="sub-tabs--links" id="sub44" href="javascript:;">Regional Centers</a>
-                                        <a class="sub-tabs--links" id="sub45" href="javascript:;">Study Centers</a>
-                                        <a class="sub-tabs--links" id="sub46" href="javascript:;">Student Support Services</a>
-                                        <a class="sub-tabs--links" id="sub47" href="javascript:;">Call Us - Toll Free</a>
-                                        <a class="sub-tabs--links" id="sub48" href="javascript:;">Technical Support</a> 
-                                        <a class="sub-tabs--links" id="sub49" href="javascript:;">Important Instructions</a> 
-                                        <a class="sub-tabs--links" id="sub410" href="javascript:;">FAQ</a> 
+                                        <a class="sub-tabs--links" id="sub43" href="javascript:;">TMA</a>
+                                        <a class="sub-tabs--links" id="sub44" href="javascript:;">Fee related queries</a>
+                                        <a class="sub-tabs--links" id="sub45" href="javascript:;">Regional Centers</a>
+                                        <a class="sub-tabs--links" id="sub46" href="javascript:;">Study Centers</a>
+                                        <a class="sub-tabs--links" id="sub47" href="javascript:;">Student Support Services</a>
+                                        <a class="sub-tabs--links" id="sub48" href="javascript:;">Call Us - Toll Free</a>
+                                        <a class="sub-tabs--links" id="sub49" href="javascript:;">Technical Support</a> 
+                                        <a class="sub-tabs--links" id="sub410" href="javascript:;">Important Instructions</a> 
+                                        <a class="sub-tabs--links" id="sub411" href="javascript:;">FAQ</a> 
                                     </li>
                                 </ul>
                                 <div class="sub-content">
@@ -837,15 +829,15 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     </div>
                                     <div class="sub-content--area" id="sub42C">
                                         <div class="stream__data"> 
-                                            <h4 class="text-center">Books</h4> 
+                                            <h4 class="text-center">For any query related Books / Study Material contact</h4> 
                                             <div class="data--table">
                                                 <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
                                                             <td class="text-center"><strong>National Institute of Open Schooling</strong>
-                                                                <br>Material Distribution Unitarianize<br>
-                                                                4B, Central Wareshousing Corporation Rana Pratap Bagh, Opp. State Bank Colony, G.T. Karnal Road New Delhi - 110 033
-                                                                <br>E-mail:mpdd@nios.ac.in, Phone: 011-27416329, 27462690
+                                                                <br>Material Distribution Unit<br>
+                                                                4B, Central Wareshousing Corporation<br>Rana Pratap Bagh, Opp. State Bank Colony,<br>G.T. Karnal Road New Delhi - 110 033
+                                                                <br>E-mail:mpdd@nios.ac.in<br>Phone: 011-27416329, 27462690
                                                             </td> 
                                                         </tr> 
                                                     </tbody>
@@ -855,35 +847,115 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     </div>
                                     <div class="sub-content--area" id="sub43C">
                                         <div class="stream__data"> 
-                                            <h4>Fee related queries</h4>  
+                                            <h4 class="text-center">Tutor Mark Assignment</h4> 
+                                            <h5>Schedule of Submission of TMA for the session 2018-19</h5>
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>For April/May & Oct/Nov</strong></td>  
+                                                        </tr>
+                                                        <tr>  
+                                                            <td>TMA - By Learners to Study centres - 31st January</td>  
+                                                        </tr>
+                                                        <tr> 
+                                                            <td>TMA - Feedback by the Subject Teacher to the Learner - 15th February</td> 
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div> 
+                                            <br>
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>For October/November Exam</strong></td>  
+                                                        </tr>
+                                                        <tr>  
+                                                            <td>TMA - By Learners to Study centres - 31st July</td>  
+                                                        </tr>
+                                                        <tr> 
+                                                            <td>TMA - Feedback by the Subject Teacher to the Learner - 15th August</td> 
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div> 
+                                            <br>
+                                            <h5>Secondary Assignments - 2018-19</h5>
+                                            <div class="stream__data"> 
+                                                <div class="is__button--left">
+                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/tma/Tutor_Marked_Assignment_(TMA)_Secondary_Course_2018_19.pdf" target="_blank" class="button blue">Assignment of all the Subject of Secondary</a>
+                                                </div>
+                                            </div>
+                                            <br>
+                                            <h5>Secondary Assignments - 2018-19</h5>
+                                            <div class="stream__data"> 
+                                                <div class="is__button--left">
+                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/tma/Tutor_Marked_Assignment_(TMA)_SR_Secondary_2018_19.pdf" target="_blank" class="button orange">Assignment of all the Subject of Senior Secondary</a>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id="sub44C">
                                         <div class="stream__data"> 
-                                            <h4>Regional Centers</h4>  
+                                            <h4>Fee related queries</h4> 
+                                            <div class="otherlinks__wrapper">
+                                                <a href="/home/fees" target="_blank">Fees at a Glance</a> 
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id="sub45C">
                                         <div class="stream__data"> 
-                                            <h4>Study Centers</h4>  
+                                            <h4>Regional Centers</h4>
+                                            <div class="otherlinks__wrapper"> 
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional Centre</a>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id="sub46C">
                                         <div class="stream__data"> 
-                                            <h4>Student Support Services</h4>  
+                                            <h4>Study Centers</h4> 
+                                            <div class="otherlinks__wrapper">
+                                                <a href="/registration/locate-study-center" target="_blank">Locate<span>(Study centre)</span></a> 
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id="sub47C">
                                         <div class="stream__data"> 
-                                            <h4>Call Us - Toll Free</h4>  
+                                            <h4>Student Support Services</h4>   
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id="sub48C">
                                         <div class="stream__data"> 
-                                            <h4>Technical Support</h4> 
+                                            <h4>Call Us - Toll Free</h4>  
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>Call Us:</strong> 1800-180-9393
+                                                            </td> 
+                                                        </tr> 
+                                                    </tbody>
+                                                </table>
+                                            </div> 
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id="sub49C">
+                                        <div class="stream__data"> 
+                                            <h4>Technical Support</h4>
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>Mail Us:</strong> <a href="mailto:sap.nios@gmail.com">sap.nios@gmail.com</a>
+                                                            </td> 
+                                                        </tr> 
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="sub-content--area" id="sub410C">
                                         <div class="stream__data"> 
                                             <h4>Important Instructions</h4> 
                                             <ul class="listview__numerical">
@@ -902,7 +974,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                             </ul> 
                                         </div>
                                     </div>
-                                    <div class="sub-content--area" id="sub410C">
+                                    <div class="sub-content--area" id="sub411C">
                                         <div class="stream__data"> 
                                             <h4>Frequently Asked Questions (FAQs)</h4> 
                                             <div class="data--table">
