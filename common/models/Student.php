@@ -368,6 +368,7 @@ class Student extends BaseStudent implements IdentityInterface
         $studentCenterCode = $studyCenterModel['code'];
         $academicYearCode = substr($studentModel->academic_year_code, -2);
         $courseCode = $studentModel->course_code;
+        $streamCode = $studentModel->stream_code;
 
         if (empty($studentCenterCode) ) {
             throw new \components\exceptions\AppException("Oops! Student study center details can not be blank. While generating enrollment number.");
@@ -379,6 +380,10 @@ class Student extends BaseStudent implements IdentityInterface
         if (empty($courseCode)) {
             throw new \components\exceptions\AppException("Oops! Student course details can not be blank. While generating enrollment number.");
         }
+        
+        if (empty($streamCode)) {
+            throw new \components\exceptions\AppException("Oops! Student stream details can not be blank. While generating enrollment number.");
+        }
 
         $transaction = \Yii::$app->db->beginTransaction();
         try {
@@ -386,7 +391,7 @@ class Student extends BaseStudent implements IdentityInterface
             $buildStr = $studentCenterCode . '' . $academicYearCode . '' . $courseCode;
             
             if ($preview) {
-                $queryData = "SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0)+1, 3, 0)) AS newEnrollment FROM student WHERE course_code = {$courseCode} AND study_center_id = {$studyCenterModel['study_center_id']}";
+                $queryData = "SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0)+1, 3, 0)) AS newEnrollment FROM student WHERE course_code = {$courseCode} AND study_center_id = {$studyCenterModel['study_center_id']} AND stream_code = '{$streamCode}'";
                 $student = Yii::$app->db->createCommand($queryData)->queryOne();
                 return [
                     'studyCenterId' => $studyCenterModel['study_center_id'],
@@ -394,7 +399,7 @@ class Student extends BaseStudent implements IdentityInterface
                 ];
             }
 
-            $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0)+1, 3, 0)) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' AND study_center_id = '{$studyCenterModel['study_center_id']}' ) as mu
+            $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0)+1, 3, 0)) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' AND study_center_id = '{$studyCenterModel['study_center_id']}' AND stream_code = '{$streamCode}' ) as mu
                   SET s.enrollment_no = mu.newEnrollment, s.study_center_id = {$studyCenterModel['study_center_id']} WHERE s.id = $studentModel->id";
 
             Yii::$app->db->createCommand($query)->execute();
@@ -511,7 +516,7 @@ class Student extends BaseStudent implements IdentityInterface
                 ];
             }
             
-            $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0))+1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' and regional_code = '{$studentModel->regional_code}' AND stream_code = '{$streamCode}' and existing_learner = 0) AS mu
+            $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0))+1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' and regional_code = '{$studentModel->regional_code}' AND stream_code = '{$streamCode}' AND existing_learner = 0) AS mu
                     SET s.enrollment_no = mu.newEnrollment, s.study_center_id = {$studentStudyCenter['study_center_id']}  WHERE s.id = $studentModel->id";
 
             Yii::$app->db->createCommand($query)->execute();
