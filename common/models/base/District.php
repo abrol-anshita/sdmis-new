@@ -44,7 +44,7 @@ class District extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['state_code', 'code', 'is_study_center_district', 'is_permanent', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
+            [['country_code', 'state_code', 'code', 'is_study_center_district', 'is_permanent', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['name', 'code'], 'required'],
             [['guid'], 'string', 'max' => 36],
             [['name'], 'string', 'max' => 100],
@@ -64,7 +64,8 @@ class District extends \yii\db\ActiveRecord
     {
         return [
             'guid' => Yii::t('app', 'Guid'),
-            'state_code' => Yii::t('app', 'State Code'),
+            'state_code' => Yii::t('app', 'State Name'),
+            'country_code' => Yii::t('app', 'Country Name'),
             'name' => Yii::t('app', 'Name'),
             'code' => Yii::t('app', 'Code'),
             'is_study_center_district' => Yii::t('app', 'Is Study Center District'),

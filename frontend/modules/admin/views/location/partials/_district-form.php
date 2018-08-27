@@ -7,6 +7,7 @@ use yii\bootstrap\ActiveForm;
 
 $hide = (isset($model->code) && ($model->code) > 0 ) ? 'hide' : '';
 $stateDropDownList = common\models\location\State::getStateDropdown();
+$countryDropDownList = common\models\location\Country::getCountryDropdown();
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -17,6 +18,19 @@ $form = ActiveForm::begin([
             ],
         ]);
 ?>
+<div class="row">
+    <div class="col-md-12 col-xs-12">
+        <?=
+                $form->field($model, 'country_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList($countryDropDownList, ['class' => 'chzn-select']
+                )->label('Country')
+        ?>
+    </div>
+
+
+</div>
 <div class="row">
     <div class="col-md-12 col-xs-12">
         <?=

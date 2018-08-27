@@ -38,8 +38,13 @@ class StudyCenterWorker
                         \common\models\StudyCenter::checkTemplate($studyCenterData);
                         continue;
                     }
-
-                    $code = $studyCenterData[0];
+                    
+                    if(strlen($studyCenterData[0]) == 5){
+                        $code = '0'.$studyCenterData[0];
+                    }else{
+                        $code = $studyCenterData[0];
+                    }
+                    
                     $regionalCenterCode = $studyCenterData[1];
                     $countryCode = $studyCenterData[2];
                     $stateCode = $studyCenterData[3];
