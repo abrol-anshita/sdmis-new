@@ -11,7 +11,7 @@
                                 <li>
                                     <span><?= $exam['courseName'] ?></span>
                                     <span><?= $exam['name'] ?>(<?= $exam['subject_code'] ?>)</span>
-                                    <span><?= date('d F Y', strtotime($exam['confirm_date'])) ?></span>
+                                    <span><?= $exam['count'] ?></span>
                                 </li>
                             <?php endforeach; ?>
                         <?php else: ?> 

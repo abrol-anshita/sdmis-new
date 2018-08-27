@@ -60,11 +60,12 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
         }
 
         $examCenterParams = [
-            'selectCols' => ['subject.name', 'exam_on_demand.*', 'course.name AS courseName'],
+            'selectCols' => ['subject.name', 'exam_on_demand.*', 'count(exam_on_demand.id) as count', 'course.name AS courseName'],
             'confirmDate' => date('Y-m-d'),
             'joinSubject' => TRUE,
             'joinCourse' => TRUE,
-            'resultCount' => ModelCache::RETURN_ALL
+            'resultCount' => ModelCache::RETURN_ALL,
+            'groupBy' => 'exam_on_demand.subject_code'
         ];
 
         $todayExamList = \common\models\ExamOnDemand::findByExamCenterCode($this->examCenterCode, $examCenterParams);
@@ -90,11 +91,12 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
 
 
         $examCenterParams = [
-            'selectCols' => ['subject.name', 'exam_on_demand.*', 'course.name AS courseName'],
-            'confirmDate' => $postParams['date'],
+            'selectCols' => ['subject.name', 'exam_on_demand.*', 'count(exam_on_demand.id) as count', 'course.name AS courseName'],
+            'confirmDate' => date('Y-m-d', strtotime($postParams['date'])),
             'joinSubject' => TRUE,
             'joinCourse' => TRUE,
-            'resultCount' => ModelCache::RETURN_ALL
+            'resultCount' => ModelCache::RETURN_ALL,
+            'groupBy' => 'exam_on_demand.subject_code'
         ];
 
         $todayExamList = \common\models\ExamOnDemand::findByExamCenterCode($this->examCenterCode, $examCenterParams);

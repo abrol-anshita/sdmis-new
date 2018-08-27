@@ -22,6 +22,9 @@ $this->registerJs('AdminExamCenterController.summary()');
                         <?= $this->render('partials/_calendar.php', ['dates' => $dates, 'calendarDates' => $calendarDates, 'code' => $code]) ?>
                     </div>
                     <!-- End calendar view -->
+                    <div class="examCenterSubjects">
+                        <?= $this->render('partials/_subject-list.php', ['exams' => $todayExams]) ?>
+                    </div>
                 </div> 
             </div>
         </div>

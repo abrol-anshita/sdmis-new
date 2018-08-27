@@ -65,6 +65,40 @@ var AdminExamCenterController = (function ($) {
             }).on('clearDate', function (selected) {
                 $('.start__date').datepicker('setEndDate', null);
             });
+        },
+        getExamCenterSubject: function () {
+            $('.exam_center__dashboard').on('click', '.allocation', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var code = elem.data('code');
+                if (typeof code === 'undefined' || code === '') {
+                    return;
+                }
+                var date = elem.data('date');
+                if (typeof date === 'undefined' || date === '') {
+                    return;
+                }
+
+                $.ajax({type: 'post',
+                    url: baseHttpPath + '/exam-center/today-exam',
+                    dataType: 'json',
+                    data: {code: code, date: date, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.examCenterSubjects').html(data.template);
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().ShowFlashMessages({type: 'error', message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                        $().showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $().hideScreenLoader();
+                    }
+                });
+            });
         }
     };
 }(jQuery));
@@ -75,6 +109,7 @@ AdminExamCenterController.Summary = (function ($) {
         ExamCenterController.getDistrict();
         AdminExamCenterController.calendar();
         AdminExamCenterController.pagination();
+        AdminExamCenterController.getExamCenterSubject();
     };
     return {
         init: function () {
