@@ -77,11 +77,11 @@ class ExistingStudent extends BaseExistingStudent
     public static function checkValidity($params = [])
     {
         if ($params['enrollmentNo'] == NULL) {
-            return false;
+            return 0;
         }
 
         if ($params['courseCode'] == NULL) {
-            return false;
+            return 0;
         }
         $data = \common\models\Student::findByKeys([
                     'enrolmentNo' => $params['enrollmentNo'],
@@ -94,11 +94,11 @@ class ExistingStudent extends BaseExistingStudent
         $student = self::findByEnrollmentNo($params['enrollmentNo']);
 
         if (empty($student)) {
-            return false;
+            return 0;
         }
 //        print"<pre>";var_dump($student['COURSE']);die;
         if ($student['TOT_RES'] == 'RW') {
-            return false;
+            return 0;
         }
         if($params['courseCode'] == 2){
             $courseCode = 1;
@@ -107,7 +107,7 @@ class ExistingStudent extends BaseExistingStudent
         }
         
         if ($student['COURSE'] != $courseCode) {
-            return false;
+            return 0;
         }
 
         $currentDate = date("Y-m-d");
@@ -126,31 +126,31 @@ class ExistingStudent extends BaseExistingStudent
             $odes = $student['ODESValidUpto'];
             
             if ($examDate > $currentDate) {
-                return true;
+                return 1;
             }
             
             if ($odesDate > $currentDate) {
-                return true;
+                return 1;
             }
             
             if ($examDate < $odesDate) {
-                return false;
+                return 0;
             }
 
             if ($examDate < $currentDate) {
-                return false;
+                return 0;
             }
 
-            return true;
+            return 1;
         }
         if (!empty($exam)) {
             $examMonth = substr($exam, 0, 2);
             $examYear = substr($exam, 2, 5);
             $examDate = date("Y-m-d", mktime(0, 0, 0, $examMonth + 1, 0, $examYear));
             if ($examDate < $currentDate) {
-                return false;
+                return 0;
             }
-            return true;
+            return 1;
         }
 
         if (!empty($odes)) {
@@ -158,9 +158,9 @@ class ExistingStudent extends BaseExistingStudent
             $odesYear = substr($odes, 2, 5);
             $odesDate = date("Y-m-d", mktime(0, 0, 0, $odesMonth + 1, 0, $odesYear));
             if ($odesDate < $currentDate) {
-                return false;
+                return 0;
             }
-            return true;
+            return 1;
         }
     }
 

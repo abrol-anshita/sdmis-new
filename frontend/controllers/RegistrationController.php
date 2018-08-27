@@ -1249,8 +1249,7 @@ class RegistrationController extends AppController {
             }
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             $student = \common\models\ExistingStudent::checkValidity($postData);
-            
-            if($student == false){
+            if($student == 0){
                 return [
                     'status' => 0,
                     'message' => 'Invalid Enrollment Number'
@@ -1260,13 +1259,15 @@ class RegistrationController extends AppController {
             if($student == 2){
                 return [
                     'status' => 2,
-                    'message' => 'You have already registered with this enrollment number, Please login complete your application'
+                    'message' => 'You have already registered with this enrollment number, Please login and complete your application'
+                ];
+            }
+            if($student == 1){
+                return [
+                    'status' => 1
                 ];
             }
             
-            return [
-                'status' => 1
-            ];
         }
     }
     
