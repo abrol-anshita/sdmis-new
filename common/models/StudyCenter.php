@@ -153,6 +153,7 @@ class StudyCenter extends BaseStudyCenter {
     public static function buildStudyCenterData($params = [])
     {
         $params['forceCache'] = true;
+        $params['status'] = 1;
         $data = self::findByParams($params);
         if (empty($data)) {
             return [];
