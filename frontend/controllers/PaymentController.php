@@ -21,7 +21,7 @@ class PaymentController extends HomeController {
             $this->_setPayuConfig();
         }
         $this->_setIciciConfig();
-
+        
         $parentAction = parent::beforeAction($action);
         return $parentAction;
     }
@@ -36,7 +36,7 @@ class PaymentController extends HomeController {
         if (Yii::$app->student->isGuest) {
             throw new \components\exceptions\AppException("Oops! you are not allowed to perform this action");
         }
-        
+        $this->checkRegistrationBeforePay();
         $transactionModel = new \common\models\Transaction;
         $orderId = $transactionModel->createTransactionId('PU');
         
@@ -852,6 +852,47 @@ class PaymentController extends HomeController {
         }
 
         return $this->render('thank-you', ['transactionId' => $transactionId]);
+    }
+    
+    private function checkRegistrationBeforePay(){
+        $studentId = Yii::$app->student->identity->id;
+        $studentFee = \common\models\StudentFee::findByStudentId($studentId, [
+            'payStatus' => 0,
+            'module' => \common\models\StudentFee::MODULE_REGISTRATION,
+        ]);
+        
+        if(empty($studentFee)){
+            throw new \components\exceptions\AppException('No pending fee found');
+        }
+        
+        $payStatus = [
+            \common\models\Transaction::TYPE_STATUS_FAILED,
+            \common\models\Transaction::TYPE_STATUS_PENDING,
+            \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
+            \common\models\Transaction::TYPE_STATUS_FOR_APPROVAL
+        ];
+        $bankType = [
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            \common\models\StudentFee::PAYMENT_MODE_HDFC
+        ];
+        $studentTransaction = \common\models\Transaction::findByStudentId($studentId, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'studentFeeId' => $studentFee['id'],
+            'inPayStatus' => $payStatus,
+            'inBankType' => $bankType
+        ]);
+        
+        if(empty($studentTransaction)){
+            return true;
+        }
+        
+        foreach ($studentTransaction as $key => $value) {
+            $data = $this->payuObj->checkPayment($value['transaction_id']);
+        }
+        
+        print"<pre>";var_dump($studentTransaction);die;
+        
     }
 
     /**

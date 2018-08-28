@@ -15,7 +15,8 @@ $studentDocStatus = [
 ];
 $studentAppStatus = [
     Student::APPLICATION_STATUS_APPROVED,
-    Student::APPLICATION_STATUS_VERIFIED
+    Student::APPLICATION_STATUS_VERIFIED,
+    Student::APPLICATION_STATUS_REJECTED,
 ];
 ?>
 <?php

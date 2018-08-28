@@ -88,5 +88,26 @@ class PayuMoney extends \yii\base\Component
         curl_close($ch);
         $this->response = \yii\helpers\Json::decode($response);
     }
+    
+    public function checkPayment($transactionId = NULL)
+    {
+        if($transactionId == NULL){
+            return;
+        }
+        var_dump($transactionId);die;
+        $r = array('key' => $key , 'hash' => $hash , 'var1' => $var1, 'command' => $command);   
+        $wsUrl = "https://test.payu.in/merchant/postservice.php?form=2";
+        $qs= http_build_query($r);
+
+        $c = curl_init();
+        curl_setopt($c, CURLOPT_URL, $wsUrl);
+        curl_setopt($c, CURLOPT_POST, 1);
+        curl_setopt($c, CURLOPT_POSTFIELDS, $qs);
+        curl_setopt($c, CURLOPT_CONNECTTIMEOUT, 30);
+        curl_setopt($c, CURLOPT_RETURNTRANSFER, 1);
+        curl_setopt($c, CURLOPT_SSL_VERIFYHOST, 0);
+        curl_setopt($c, CURLOPT_SSL_VERIFYPEER, 0);
+        $o = curl_exec($c);
+    }
 
 }

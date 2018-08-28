@@ -69,6 +69,10 @@ class Transaction extends BaseTransaction
         if (isset($params['studentId'])) {
             $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
         }
+        
+        if (isset($params['studentFeeId'])) {
+            $modelAQ->andWhere($tableName . '.student_fees_id =:studentFeeId', [':studentFeeId' => $params['studentFeeId']]);
+        }
 
         if (isset($params['type'])) {
             $modelAQ->andWhere($tableName . '.type =:type', [':type' => $params['type']]);
@@ -80,6 +84,10 @@ class Transaction extends BaseTransaction
         
         if (isset($params['inPayStatus'])) {
             $modelAQ->andWhere(['IN', $tableName.'.status', $params['inPayStatus']]);
+        }
+        
+        if (isset($params['inBankType'])) {
+            $modelAQ->andWhere(['IN', $tableName.'.type', $params['inBankType']]);
         }
 
         if (isset($params['guid'])) {
@@ -366,5 +374,5 @@ class Transaction extends BaseTransaction
         }
         return $transactionData;
     }
-
+    
 }
