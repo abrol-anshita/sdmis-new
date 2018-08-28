@@ -46,6 +46,28 @@ class ScriptController extends \yii\console\Controller
             Student::generateReferenceNumber($student['id']);
         }
     }
+    
+    public function actionCopyCountryName()
+    {
+        $district = \common\models\location\District::find()->all();
+//        var_dump(count($district));
+        foreach ($district as $key => $value) {
+//            var_dump($value, $value->country_code);die;
+            if(empty($value->country_code)){
+                $countryCode = substr($value->state_code, 0, 2);
+                if($countryCode == '91'){
+                    $value->country_code = (int)$countryCode;
+//                    if($value->validate()){
+//                        var_dump($value);die;
+//                    }else{
+//                        var_dump($value->getErrors());die;
+//                    }
+                    $value->save();
+                }
+//                var_dump($countryCode);die;
+            }//die('here');
+        }
+    }
 
 }
 

@@ -54,6 +54,7 @@ class District extends \yii\db\ActiveRecord
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
             [['state_code'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['state_code' => 'code']],
+            [['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['country_code' => 'code']],
         ];
     }
 
@@ -101,6 +102,14 @@ class District extends \yii\db\ActiveRecord
     public function getStateCode()
     {
         return $this->hasOne(State::className(), ['code' => 'state_code']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCountryCode()
+    {
+        return $this->hasOne(Country::className(), ['code' => 'country_code']);
     }
 
     /**
