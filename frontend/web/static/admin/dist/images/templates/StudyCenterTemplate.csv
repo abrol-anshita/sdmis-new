@@ -1,1 +1,5 @@
 code,regional_center_code,country_code,state_code,district_code,name,is_science,jail,type,school,address1,address2,address3,pincode,phone_no,std_code,email,gender_for,town_name,is_disabled,is_army,command_id,course_code,medium_code,seat,is_active,is_deleted
+N45789,100,91,9101,910101,Test Study Center,1,0,1,Test Study Center,test address,,,110019,7827220601,145,test@gmail.com,1,Test Name,0,0,,"2, 3","1,2",150,1,0
+N45787,100,91,9101,910101,Test Study Center,0,1,2,Test Study Center,test address,test address,,110019,7827220601,145,test@gmail.com,2,Test Name,1,1,1,"2, 3","1,2",150,1,0
+N45787,100,91,9101,910101,Test Study Center,1,0,3,Test Study Center,test address,test address,,110019,7827220601,145,test@gmail.com,3,Test Name,0,0,,"2, 3","1,2",150,1,0
+N45787,100,91,9101,910101,Test Study Center,0,1,1,Test Study Center,test address,test address,,110019,7827220601,145,test@gmail.com,1,Test Name,0,0,,"2, 3","1,2",150,1,0
