@@ -18,18 +18,22 @@ return [
             'identityClass' => 'common\models\User',
             'enableAutoLogin' => false,
             'loginUrl' => ['admin/auth/login'],
+            'identityCookie' => ['name' => 'NIOSUSERSID'],
+            // 'enableSession' => TRUE
         ],
         'student' => [
             'class' => 'yii\web\User',
             'identityClass' => 'common\models\Student',
             'enableAutoLogin' => false,
             'loginUrl' => ['auth/login'],
+            'identityCookie' => ['name' => 'NIOSSTUDENTSID'],
+            //'enableSession' => TRUE
         ],
         'session' => [
             'class' => 'yii\web\Session',
             'cookieParams' => ['httponly' => true, 'lifetime' => 3600 * 24 * 3],
             'timeout' => 3600 * 24 * 3,
-            'useCookies' => true,
+            'useCookies' => true,  
         ],
         'mailer' => [
             'class' => 'yii\swiftmailer\Mailer',
