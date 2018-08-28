@@ -19,6 +19,7 @@ class AdminController extends \yii\web\Controller
         return [
             'access' => [
                 'class' => \yii\filters\AccessControl::className(),
+                'user' => 'user',
                 'rules' => [
                     [
                         'allow' => true,
@@ -37,16 +38,9 @@ class AdminController extends \yii\web\Controller
 
     protected function restrictEndUser()
     {
-//        var_dump(Yii::$app->student->isGuest);
-//        var_dump(Yii::$app->user->isGuest);
-//        echo 'pawan'; die;
-//        print "<pre>";
-//        print_r();die;
-//        if (!Yii::$app->student->isGuest) {
-//            Yii::$app->student->logout();
-//            Yii::$app->response->redirect('/', 301)->send();
-//            exit;
-//        }
+        if (!\Yii::$app->session->has('niosAdmin')) {
+            \Yii::$app->response->redirect('/', 301)->send();
+        }
     }
 
     public function setSuccessMessage($message)

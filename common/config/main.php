@@ -18,8 +18,7 @@ return [
             'identityClass' => 'common\models\User',
             'enableAutoLogin' => false,
             'loginUrl' => ['admin/auth/login'],
-            'identityCookie' => ['name' => 'NIOSUSERSID'],
-            // 'enableSession' => TRUE
+            'identityCookie' => ['name' => 'NIOSUSERSID']
         ],
         'student' => [
             'class' => 'yii\web\User',
@@ -27,7 +26,6 @@ return [
             'enableAutoLogin' => false,
             'loginUrl' => ['auth/login'],
             'identityCookie' => ['name' => 'NIOSSTUDENTSID'],
-            //'enableSession' => TRUE
         ],
         'session' => [
             'class' => 'yii\web\Session',

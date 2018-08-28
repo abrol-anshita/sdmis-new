@@ -86,7 +86,8 @@ class AuthController extends AdminController
      */
     public function actionLogout()
     {
-        Yii::$app->user->logout();
+        \Yii::$app->session->remove('niosAdmin');
+        \Yii::$app->user->logout();
 
         return $this->goHome();
     }
