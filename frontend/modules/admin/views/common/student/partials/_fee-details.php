@@ -46,7 +46,7 @@ $feeLabels = \common\models\FeeDetail::getFeeType();
                             <tr class="bg__grey">
                                 <td>Total</td>
                                 <td><?= ucfirst(strtolower($studentFee['module'])) ?></td>
-                                <td>  <?= ($studentFee['status'] == common\models\StudentFee::STATUS_PAID) ? '<span class="badge badge-success">Paid</span>' :   '<span class="badge badge-danger">Panding</span>';?>
+                                <td>  <?= ($studentFee['status'] == common\models\StudentFee::STATUS_PAID) ? '<span class="badge badge-success">Paid</span>' :   '<span class="badge badge-danger">Pending</span>';?>
                                 </td>
                                 <td class="text-right"><?= $studentFee['total_fee'] ?></td>
                             </tr>
