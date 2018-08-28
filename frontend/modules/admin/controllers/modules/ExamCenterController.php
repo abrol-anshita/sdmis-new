@@ -64,7 +64,11 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
             'confirmDate' => date('Y-m-d'),
             'joinSubject' => TRUE,
             'joinCourse' => TRUE,
+            'joinStudent' => TRUE,
             'resultCount' => ModelCache::RETURN_ALL,
+            'payStatus' => \common\models\Student::PAY_STATUS_PAID,
+            'applicationStatus' => \common\models\Student::APPLICATION_STATUS_APPROVED,
+            'enrollmentIsNotNull' => true,
             'groupBy' => 'exam_on_demand.subject_code'
         ];
 
@@ -95,7 +99,11 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
             'confirmDate' => date('Y-m-d', strtotime($postParams['date'])),
             'joinSubject' => TRUE,
             'joinCourse' => TRUE,
+            'joinStudent' => TRUE,
             'resultCount' => ModelCache::RETURN_ALL,
+            'payStatus' => \common\models\Student::PAY_STATUS_PAID,
+            'applicationStatus' => \common\models\Student::APPLICATION_STATUS_APPROVED,
+            'enrollmentIsNotNull' => true,
             'groupBy' => 'exam_on_demand.subject_code'
         ];
 
