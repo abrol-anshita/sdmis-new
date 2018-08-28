@@ -420,6 +420,8 @@ $form = ActiveForm::begin([
                                             </div>
                                         </div>
                                     </div>
+                                    <div id="part-admission" data-partadmission="<?= Yii::$app->student->identity->part_admission == 131 ? 1 : 0 ?>"> 
+                                    </div>
                                     <?php if (Yii::$app->student->identity->stream_code < 3) { ?>
                                         <?php if (Yii::$app->student->identity->course_code == \common\models\Course::SECONDARY) { ?>
                                             <div class="row">

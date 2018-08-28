@@ -1221,6 +1221,11 @@ RegistrationController.CreateUpdate = (function ($) {
                 alert('You have to apply in atleast one subject');
                 return false;
             }
+            
+            if ((subjectCountsingle + subjectCount) > 4 && $('#part-admission').data('partadmission') == 1) {
+                alert('You can apply in maximum of 4 subjects in Part Admission');
+                return false;
+            }
             if (pilot && !$('#registrationform-ss_pilot').val()) {
                 alert('Please Select one pilot subject');
                 return false;

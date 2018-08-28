@@ -1473,6 +1473,11 @@ class RegistrationForm extends \yii\base\Model {
                 throw new \components\exceptions\AppException('You have to apply in atleast one pilot subject');
             }
         }
+        
+        if(Yii::$app->student->identity->part_admission == 131 && count($mainSubjectCount) > 4){
+            throw new \components\exceptions\AppException('You can apply in maximum of 4 subjects in Part Admission');
+        }
+        
         if(!empty($this->previous_subject1) && !empty($this->previous_toc1)){
             $result = $this->checkIsPractical($this->previous_subject1);
             if($result && empty($this->previous_practical1)){
