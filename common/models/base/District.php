@@ -45,7 +45,7 @@ class District extends \yii\db\ActiveRecord
     {
         return [
             [['country_code', 'state_code', 'code', 'is_study_center_district', 'is_permanent', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
-            [['name', 'code'], 'required'],
+            [['country_code', 'state_code', 'name', 'code'], 'required'],
             [['guid'], 'string', 'max' => 36],
             [['name'], 'string', 'max' => 100],
             [['guid'], 'unique'],

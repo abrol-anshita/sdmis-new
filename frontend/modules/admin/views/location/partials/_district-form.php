@@ -24,7 +24,7 @@ $form = ActiveForm::begin([
                 $form->field($model, 'country_code', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList($countryDropDownList, ['class' => 'chzn-select']
+                ->dropDownList($countryDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Country']
                 )->label('Country')
         ?>
     </div>
@@ -37,7 +37,7 @@ $form = ActiveForm::begin([
                 $form->field($model, 'state_code', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList($stateDropDownList, ['class' => 'chzn-select']
+                ->dropDownList($stateDropDownList, ['class' => 'chzn-select', 'prompt' => 'Select Country']
                 )->label('State')
         ?>
     </div>
@@ -106,3 +106,17 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <?php ActiveForm::end(); ?>
+<?php
+$this->registerJs('
+    $("#district-country_code").on("change", function(){
+        if(!$(this).val()){
+            return;
+        }
+        var id = $(this).data("id");
+        $.post( "' . Yii::$app->urlManager->createUrl('admin/common/location/get-state') . '", { countrycode: $(this).val() }, function( data ) {  
+            $("#district-state_code").html(data.template);
+            $("#district-state_code").trigger("chosen:updated");
+        });
+    });
+    
+');
