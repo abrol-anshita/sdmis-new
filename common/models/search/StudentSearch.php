@@ -292,7 +292,7 @@ class StudentSearch extends \common\models\Student
             'course_code' => $this->course_code
         ]);
 
-        $query->andFilterWhere(['or',
+        $query->andFilterWhere(['AND',
             ['like', 'deleted_paid_student.name', $this->name],
             ['like', 'deleted_paid_student.reference_no', $this->reference_no],
             ['like', 'deleted_paid_student.email', $this->email],

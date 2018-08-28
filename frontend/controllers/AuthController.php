@@ -114,11 +114,11 @@ class AuthController extends AppController
         if ($model->load(Yii::$app->request->post()) && $model->validate()) {
             if ($model->sendEmail()) {
                 Yii::$app->session->setFlash('success', 'Check your email for further instructions.');
-                return $this->goHome();
             }
             else {
                 Yii::$app->session->setFlash('error', 'Sorry, we are unable to reset password for the provided email address.');
             }
+            return $this->redirect('/auth/request-password-reset');
         }
 
         return $this->render('requestPasswordResetToken', [
@@ -143,8 +143,7 @@ class AuthController extends AppController
         }
 
         if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->resetPassword()) {
-            Yii::$app->session->setFlash('success', 'New password saved.');
-
+            Yii::$app->session->setFlash('success', 'Your Password has been updated successfully.');
             return $this->redirect(['login']);
         }
 
@@ -156,18 +155,18 @@ class AuthController extends AppController
     public function actionChangePassword()
     {
         $model = new \frontend\models\ChangePasswordForm();
-        if(Yii::$app->request->isPost){
+        if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
-            if($model->validate()){
-                $result = $model->resetPassword();
-                if($result){
-                    Yii::$app->session->setFlash('success', 'Password has been changed successfully');
-                    return $this->redirect(['/home/dashboard']);
-                }
+            if ($model->validate() && $model->resetPassword()) {
+                Yii::$app->session->setFlash('success', 'Your Password has been changed successfully.');
+                return $this->redirect(['/home/dashboard']);
+            }
+            else {
+                Yii::$app->session->setFlash('error', \yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
         }
         return $this->render('_change-password', [
-            'model' => $model,
+                    'model' => $model,
         ]);
     }
 

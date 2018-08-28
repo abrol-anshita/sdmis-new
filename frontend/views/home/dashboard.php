@@ -4,8 +4,12 @@
             <div class="col-12">
                 <div class="student-dashboard__content">
                     <?= $this->render('partials/_dashboard-header.php'); ?>
+                    
                     <div class="counters__wrapper">
                         <div class="row">
+                            <div class="col-12" style="margin-top:40px;">
+                            <?= $this->render('/layouts/partials/flash-message.php') ?>
+                            </div>
                             <div class="col-12">
                                 <div class="page__head">
                                     Admission Form

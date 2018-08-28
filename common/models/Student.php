@@ -237,6 +237,10 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $params['regionalCodeStudent']]);
         }
         
+        if (isset($params['joinPreviousBoard'])) {
+            $modelAQ->{$params['joinPreviousBoard']}('board', 'board.code = student.previous_board');
+        }
+        
         if (isset($params['joinCourse'])) {
             $modelAQ->{$params['joinCourse']}('course', 'course.code = student.course_code');
         }
@@ -271,6 +275,21 @@ class Student extends BaseStudent implements IdentityInterface
         
         if (isset($params['isNotNullStudyCenter'])) {
             $modelAQ->andWhere($tableName.'.study_center_id IS NOT NULL');
+        }
+        
+        if (isset($params['fromDate'])) {
+            $modelAQ->andWhere('student.created_on >= :fromDate', [':fromDate' => strtotime(date('Y-m-d H:i:s', strtotime($params['fromDate'])))]);
+        }
+
+        if (isset($params['toDate'])) {
+            $modelAQ->andWhere('student.created_on <= :toDate', [':toDate' => strtotime(date('Y-m-d 23:59:59', strtotime($params['toDate'])))]);
+        }
+        
+        if (isset($params['joinStudentPreviousSubject'])) {
+            $modelAQ->innerJoin('student_previous_subject', 'student_previous_subject.student_id = student.id');
+            if (isset($params['isToc'])) {
+                $modelAQ->andWhere('student_previous_subject.is_transfer_of_credit = :isToc', [':isToc' => $params['isToc']]);
+            }
         }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
@@ -1072,5 +1091,10 @@ class Student extends BaseStudent implements IdentityInterface
             \common\models\ExamOnDemand::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
         return $data;
+    }
+    
+    public static function findByFromDateAndToDate($fromDate, $toDate, $params =[])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['fromDate' => $fromDate, 'toDate' => $toDate], $params));
     }
 }

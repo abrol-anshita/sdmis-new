@@ -72,8 +72,13 @@ class ExamOnDemand extends BaseExamOnDemand
                 $modelAQ->andWhere('subject.is_practical =:isPractical', [':isPractical' => $params['subjectIsPractical']]);
             }
         }
+        
         if(isset($params['joinExaminationPaper'])) {
             $modelAQ->innerJoin('examination_paper', 'examination_paper.subject_code = exam_on_demand.subject_code');
+        }
+        
+        if(isset($params['joinExamCenter'])) {
+            $modelAQ->innerJoin('exam_center', 'exam_center.code = exam_on_demand.exam_center_code');
         }
         
 
@@ -98,6 +103,10 @@ class ExamOnDemand extends BaseExamOnDemand
             
             if (isset($params['enrollmentIsNotNull'])) {
                 $modelAQ->andWhere('student.enrollment_no IS NOT NULL');
+            }
+            
+            if (isset($params['joinRegionalCenter'])) {
+                $modelAQ->innerJoin('regional', 'regional.code = student.regional_code');
             }
         }
         
