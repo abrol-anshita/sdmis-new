@@ -144,7 +144,8 @@
 
                             <!-- Head Section end--> 
                             <!--....................-->
-                            <?php if (\Yii::$app->user->hasAdminRole()): ?>
+                            <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() 
+                    || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()): ?>
                                 <table cellpadding="0" cellspacing="0" width="100%">
                                     <tr>
                                         <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
@@ -278,7 +279,8 @@
                             <!--....................--> 
 
                             <!--....................-->
-                            <?php if (\Yii::$app->user->hasAdminRole()): ?>
+                            <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() 
+                    || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()): ?>
                                 <table cellpadding="0" cellspacing="0" width="100%">
                                     <tr>
                                         <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
