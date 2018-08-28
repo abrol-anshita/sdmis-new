@@ -30,7 +30,7 @@ $studentFeeModel = \common\models\StudentFee::findByStudentId($model->id, $param
                             <td><?= $i ?></td>
                             <td><?= common\models\StudentFee::otherFeeComponentName($studentFee['module']) ?></td>
                             <td>
-                              <?= ($studentFee['status'] == common\models\StudentFee::STATUS_PAID) ? '<span class="badge badge-success">Paid</span>' :   '<span class="badge badge-danger">Panding</span>';?>
+                              <?= ($studentFee['status'] == common\models\StudentFee::STATUS_PAID) ? '<span class="badge badge-success">Paid</span>' :   '<span class="badge badge-danger">Pending</span>';?>
                             </td>
                             <td class="text-right"><?= $studentFee['total_fee'] ?></td>
                         </tr>
