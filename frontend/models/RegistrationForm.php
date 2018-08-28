@@ -567,10 +567,13 @@ class RegistrationForm extends \yii\base\Model {
             'courseCode' => $this->course_code
         ]);
         
-        if(empty($student)){
+        if($student == 0){
             throw new \components\exceptions\AppException('Invalid Enrollment Number !!');
         }
         
+        if($student == 2){
+            throw new \components\exceptions\AppException('You have already registered with this enrollment number, Please login and complete your application !!');
+        }
         $studentData = \common\models\ExistingStudent::findByEnrollmentNo($this->enrolment_no);
         $bdate = date('d-m-Y', strtotime($studentData['BDATE']));
         $this->name = $studentData['NAME'];
