@@ -69,6 +69,7 @@ class ShortFee extends \yii\base\Model
                 $notification->student_id = $this->student_id;
                 $notification->user_id = Yii::$app->user->identity->id;
                 $notification->message = $this->comment;
+                $notification->type = 'SHORT_FEE';
                 $notification->save();
             }
             

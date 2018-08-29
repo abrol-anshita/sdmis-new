@@ -265,6 +265,37 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                     'saved' => 0,
         ]);
     }
+    
+    public function actionEditBasicDetails($guid)
+    {
+        $model = $this->findByModel($guid);
+        $this->__validateAccess($model);
+
+        $feeModel = new \frontend\modules\admin\models\ShortFee;
+        $feeModel->student_id = $model->id;
+        $feeModel->stream_code = $model->stream_code;
+
+        $studentFeeModel = \common\models\StudentFee::findByStudentId($model->id, [
+                    'module' => \common\models\StudentFee::MODULE_SHORT_FEE,
+                    'payStatus' => 0
+        ]);
+
+        if (!empty($studentFeeModel)) {
+            $feeModel->amount = $studentFeeModel['total_fee'];
+        }
+
+        if (Yii::$app->request->isPost) {
+            if ($feeModel->load(Yii::$app->request->post()) && $feeModel->validate() && $feeModel->save()) {
+                $this->setSuccessMessage('Short fee Added successfully.');
+                return $this->redirect(['view-details', 'guid' => $guid]);
+            }
+        }
+
+        return $this->render('short_fee', [
+                    'model' => $feeModel,
+                    'saved' => 0,
+        ]);
+    }
 
 
     
