@@ -549,15 +549,19 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 || Yii::$app->user->hasOnDemandMakerRole()
                 || Yii::$app->user->hasSubAdminRole()
                 || Yii::$app->user->hasAdminRole()) {
-            if($postParams['applicationStatus'] == \common\models\Student::APPLICATION_STATUS_APPROVED){
-                $applicationStatus = \common\models\Student::APPLICATION_STATUS_APPROVED;
-            }else if($postParams['applicationStatus'] == \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED){
+            
+            if(!Yii::$app->user->hasOnDemandMakerRole() 
+                    && $model->stream_code == Stream::STREAM_2CODE && $postParams['status'] == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
                 $applicationStatus = \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED;
+            }
+            else {
+               $applicationStatus = Student::APPLICATION_STATUS_APPROVED; 
             }
             
             if ($model->application_status == $applicationStatus) {
                 throw new \components\exceptions\AppException('Oops! Student admission has been already approved.');
             }
+            
             $model->approved_by = Yii::$app->user->id;
             $model->approved_on = time();
             $model->application_status = $applicationStatus;
