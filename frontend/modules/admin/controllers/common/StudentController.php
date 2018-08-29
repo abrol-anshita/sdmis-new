@@ -518,12 +518,18 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 || Yii::$app->user->hasOnDemandMakerRole()
                 || Yii::$app->user->hasSubAdminRole()
                 || Yii::$app->user->hasAdminRole()) {
-            if ($model->application_status == \common\models\Student::APPLICATION_STATUS_APPROVED) {
+            if($postParams['applicationStatus'] == \common\models\Student::APPLICATION_STATUS_APPROVED){
+                $applicationStatus = \common\models\Student::APPLICATION_STATUS_APPROVED;
+            }else if($postParams['applicationStatus'] == \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED){
+                $applicationStatus = \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED;
+            }
+            
+            if ($model->application_status == $applicationStatus) {
                 throw new \components\exceptions\AppException('Oops! Student admission has been already approved.');
             }
             $model->approved_by = Yii::$app->user->id;
             $model->approved_on = time();
-            $model->application_status = \common\models\Student::APPLICATION_STATUS_APPROVED;
+            $model->application_status = $applicationStatus;
             $updateAttr = ['approved_by', 'approved_on', 'application_status'];
         }
 
@@ -540,13 +546,13 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                       $data = [
                         'student_id' => $model->id,
                         'type' => \common\models\Notification::TYPE_CONFIRM_ADMISSION,
-                        'message' => isset($postParams['message']) ? $postParams['message'] : 'Admission confirmed',
+                        'message' => isset($postParams['message']) && !empty($postParams['message']) ? $postParams['message'] : 'Admission confirmed',
                         'user_created_by' => Yii::$app->user->id
                     ];
                     (new \common\models\Notification)->saveNotification($data);
 
 
-                    if (empty($model->enrollment_no) && $model->application_status == Student::APPLICATION_STATUS_APPROVED) {
+                    if (empty($model->enrollment_no) && ($model->application_status == Student::APPLICATION_STATUS_APPROVED || $model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED)) {
 
                         if ($model->stream_code === Stream::STREAM_1CODE) {
                             if (!(new Student)->assignFirstStreamEnrollment($model->id)) {

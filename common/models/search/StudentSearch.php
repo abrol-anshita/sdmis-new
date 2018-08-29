@@ -179,10 +179,10 @@ class StudentSearch extends \common\models\Student
             $query->andFilterWhere(['student.is_nepia' => Student::IS_NEPIA_NO]);
 
             if ($this->approved) {
-                $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
+                $query->andWhere(['IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
             }
             else {
-                $query->andWhere('student.application_status != :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
+                $query->andWhere(['NOT IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
             }
         }
 
@@ -191,10 +191,10 @@ class StudentSearch extends \common\models\Student
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
             
             if ($this->approved) {
-                $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
+                $query->andWhere(['IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
             }
-            else { 
-              $query->andWhere('student.application_status != :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
+            else {
+                $query->andWhere(['NOT IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
             }  
         }
     

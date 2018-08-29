@@ -77,7 +77,7 @@
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <?php if(Yii::$app->student->identity->pay_status === \common\models\Student::PAY_STATUS_PAID && \common\models\StudentPreviousSubject::checkTocSubject()): ?>
+                                                <?php if(Yii::$app->student->identity->pay_status === \common\models\Student::PAY_STATUS_PAID && Yii::$app->student->identity->application_status === \common\models\Student::APPLICATION_STATUS_APPROVED && \common\models\StudentPreviousSubject::checkTocSubject()): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/print-form'])?>" target="_blank">Admission Form</a></li>
                                                 <?php endif;  ?>
                                                 <?php if(Yii::$app->student->identity->application_status === \common\models\Student::APPLICATION_STATUS_APPROVED && Yii::$app->student->identity->existing_learner == 0): ?>

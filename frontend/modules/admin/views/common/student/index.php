@@ -108,6 +108,9 @@ $this->registerJs('CommonStudentController.export();');
                                         elseif ($model->application_status === common\models\Student::APPLICATION_STATUS_DOC_REQUIRED) {
                                             return '<div class="check-status red__color">Doc Required</div>';
                                         }
+                                        elseif ($model->application_status === common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
+                                            return '<div class="check-status green__color">Provisional Approved</div>';
+                                        }
 
                                         return '-';
                                     },

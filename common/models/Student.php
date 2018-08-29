@@ -23,6 +23,7 @@ class Student extends BaseStudent implements IdentityInterface
     const APPLICATION_STATUS_REJECTED = 2; // 3
     const APPLICATION_STATUS_DOC_REQUIRED = 3; //4
     const APPLICATION_STATUS_VERIFIED = 4; //5
+    const APPLICATION_STATUS_PROVISIONAL_APPROVED = 5; //5
     
     const IS_NEPIA_YES = 1;
     const IS_NEPIA_NO = 0;
@@ -172,6 +173,9 @@ class Student extends BaseStudent implements IdentityInterface
             }
             elseif (isset($changedAttributes['application_status']) && $this->application_status == self::APPLICATION_STATUS_DOC_REQUIRED) {
                 Yii::$app->email->sendDocumentRejectEmail($this->id);
+            }
+            elseif (isset($changedAttributes['application_status']) && $this->application_status == self::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
+                Yii::$app->email->sendProvisonalApprovedEmail($this->id);
             }
         }
 
@@ -660,6 +664,7 @@ class Student extends BaseStudent implements IdentityInterface
     {
         return [
             self::APPLICATION_STATUS_APPROVED => 'Approved',
+            self::APPLICATION_STATUS_PROVISIONAL_APPROVED => 'Provisional Approved',
             self::APPLICATION_STATUS_VERIFIED => 'Verified',
             self::APPLICATION_STATUS_PENDING => 'Pending',
             self::APPLICATION_STATUS_REJECTED => 'Rejected',
@@ -670,6 +675,7 @@ class Student extends BaseStudent implements IdentityInterface
     public static function getOnDemandStatusDropdown()
     {
         return [
+            self::APPLICATION_STATUS_PROVISIONAL_APPROVED => 'Provisional Approved',
             self::APPLICATION_STATUS_PENDING => 'Pending',
             self::APPLICATION_STATUS_REJECTED => 'Rejected',
             self::APPLICATION_STATUS_VERIFIED => 'Verified',
