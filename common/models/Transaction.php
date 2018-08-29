@@ -28,7 +28,10 @@ class Transaction extends BaseTransaction
     const RECORD_IS_PROCESSED_FAILED = -1;
 
     public $error;
+    
     private $payuPrefix = 'PU-';
+    
+    public $schedulerJobError;
 
     /**
      * @inheritdoc
@@ -365,6 +368,21 @@ class Transaction extends BaseTransaction
             }
         }
         return $transactionData;
+    }
+    
+    public function processPayuScheduler($transactionIds)
+    {
+        if (empty($transactionIds)) {
+            return FALSE;
+        }
+
+        $transactionModel = Transaction::findByParams(['inTransactionIds' => $transactionIds]);
+        if ($transactionModel == NULL || empty($transactionModel)) {
+            return FALSE;
+        }
+        
+        
+        
     }
 
 }
