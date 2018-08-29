@@ -34,9 +34,7 @@ $this->registerJs('ExamCenterController.calendar();');
                                         <?=
                                         yii\bootstrap\Html::dropDownList('stream_code', NULL,
                                         \common\models\Stream::getStreamDropdown(), [
-                                           'prompt' => 'Select Stream',
                                            'class' => 'chzn-select',
-                                           //'required' => TRUE 
                                         ]);
                                         ?>
                                     </div>
