@@ -67,7 +67,7 @@ var VerifierController = (function ($) {
                 var term = elem.html();
                 var url = elem.closest('.action-btn').data('url');
                 var message;
-                var applicationStatus = elem.data('app_status');
+                var status = elem.data('status');
                 if (typeof url === 'undefined' || url === '') {
                     url = 'student';
                 }
@@ -121,7 +121,7 @@ var VerifierController = (function ($) {
                                             type: 'POST',
                                             url: baseHttpPath + '/' + url + '/verify-admission',
                                             dataType: 'json',
-                                            data: {studentGuid: guid, message: message, applicationStatus: applicationStatus,  _csrf: yii.getCsrfToken()},
+                                            data: {studentGuid: guid, message: message, status: status,  _csrf: yii.getCsrfToken()},
                                             success: function (data, textStatus, jqXHR) {
                                                 if (data.success == "1") {
                                                     window.location = window.location;
