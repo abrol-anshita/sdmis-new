@@ -175,7 +175,24 @@ CommonStudentController.CreateUpdate = (function ($) {
         $('.reset').on('click', function () {
             $('.chzn-select').val('').trigger('chosen:updated');
         });
-
+        
+        var courseCode = $(".date_of_birth").data('course');
+        if(courseCode){
+            var initialDate = '';
+            if (courseCode && courseCode == "2") {
+                initialDate = '31-07-2004';
+            } else if (courseCode && courseCode == "3") {
+                initialDate = '31-07-2003';
+            } else {
+                initialDate = '31-07-2003';
+            }
+            $(".date_of_birth").datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                endDate: initialDate
+            });
+        }
+        
         $(".exam__fromDate").datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true

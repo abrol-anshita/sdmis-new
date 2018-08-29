@@ -266,33 +266,38 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         ]);
     }
     
-    public function actionEditBasicDetails($guid)
+    public function actionEditBasicDetail($guid)
     {
-        $model = $this->findByModel($guid);
-        $this->__validateAccess($model);
-
-        $feeModel = new \frontend\modules\admin\models\ShortFee;
-        $feeModel->student_id = $model->id;
-        $feeModel->stream_code = $model->stream_code;
-
-        $studentFeeModel = \common\models\StudentFee::findByStudentId($model->id, [
-                    'module' => \common\models\StudentFee::MODULE_SHORT_FEE,
-                    'payStatus' => 0
-        ]);
-
-        if (!empty($studentFeeModel)) {
-            $feeModel->amount = $studentFeeModel['total_fee'];
+        $studentModel = $this->findByModel($guid);
+        if($studentModel->pay_status !== \common\models\Student::PAY_STATUS_PAID){
+            throw new \components\exceptions\AppException('You can not update this student\'s record!!');
+        }
+        
+        if(!in_array($studentModel->application_status, [
+            \common\models\Student::APPLICATION_STATUS_PENDING,
+            \common\models\Student::APPLICATION_STATUS_DOC_REQUIRED
+        ])){
+            throw new \components\exceptions\AppException('You can not update this student\'s record!!');
         }
 
+        if (!\Yii::$app->user->hasSuperAdminRole() && !\Yii::$app->user->hasAdminRole() && !\Yii::$app->user->hasSubAdminRole() 
+                    && !\Yii::$app->user->hasVerifierRole() && !\Yii::$app->user->hasMakerRole() 
+                            && !\Yii::$app->user->hasOnDemandCheckerRole() && !\Yii::$app->user->hasOnDemandMakerRole()){
+            throw new \components\exceptions\AppException('You can not update this student\'s record!!');
+        }
+        
+        $model = new \frontend\modules\admin\models\BasicDetailForm;
+        $model->setAttributes($studentModel->getAttributes(), false);
+        $model->date_of_birth = date('d-m-Y', strtotime($studentModel->date_of_birth));
         if (Yii::$app->request->isPost) {
-            if ($feeModel->load(Yii::$app->request->post()) && $feeModel->validate() && $feeModel->save()) {
-                $this->setSuccessMessage('Short fee Added successfully.');
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('Basic Details updated successfully.');
                 return $this->redirect(['view-details', 'guid' => $guid]);
             }
         }
 
-        return $this->render('short_fee', [
-                    'model' => $feeModel,
+        return $this->render('basic_detail', [
+                    'model' => $model,
                     'saved' => 0,
         ]);
     }

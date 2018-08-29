@@ -91,7 +91,16 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
                 <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
             <?php endif;?>
             <div class="clearfix"></div>
-            <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span></div> 
+            <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span>
+                <?php if($model->pay_status == \common\models\Student::PAY_STATUS_PAID && ($model->application_status == \common\models\Student::APPLICATION_STATUS_PENDING || $model->application_status == \common\models\Student::APPLICATION_STATUS_DOC_REQUIRED )): ?>
+                    <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() 
+                    || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole() 
+                            || \Yii::$app->user->hasOnDemandCheckerRole() || \Yii::$app->user->hasOnDemandMakerRole()): ?>
+                        <a class="icon" href="<?= \yii\helpers\Url::toRoute(['edit-basic-detail', 'guid' => $model->guid]) ?>"><span class="fa fa-pencil"></span></a>
+                    <?php endif;?>
+                    
+                <?php endif;?>
+            </div> 
             <ul class="is__review-section__list">
                 <li>
                     <span class="is__review-section__list--field">Reference No</span>
