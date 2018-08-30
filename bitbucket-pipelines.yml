@@ -1,25 +1,25 @@
 image: amazonlinux:1
 
 pipelines:
-    branches:
-       master:
-            - step:
-                script:
-                    - export BITBUCKET_BRANCH_CHECK=master
-                    - bash miscellaneous/bitbucket-pipelines/check
-                    - bash miscellaneous/bitbucket-pipelines/prerequisite
-                    - bash miscellaneous/bitbucket-pipelines/s3_sync
-                    - bash miscellaneous/bitbucket-pipelines/codedeploy
-                    
-    tags:
-        release-*:
-            - step:
-                script:
-                    - export BITBUCKET_BRANCH_CHECK=master
-                    - bash miscellaneous/bitbucket-pipelines/check
-                    - bash miscellaneous/bitbucket-pipelines/prerequisite
-                    - bash miscellaneous/bitbucket-pipelines/s3_sync
-                    - bash miscellaneous/bitbucket-pipelines/codedeploy
+#    branches:
+#       master:
+#            - step:
+#                script:
+#                    - export BITBUCKET_BRANCH_CHECK=master
+#                    - bash miscellaneous/bitbucket-pipelines/check
+#                    - bash miscellaneous/bitbucket-pipelines/prerequisite
+#                    - bash miscellaneous/bitbucket-pipelines/s3_sync
+#                    - bash miscellaneous/bitbucket-pipelines/codedeploy
+#                    
+#    tags:
+#        release-*:
+#            - step:
+#                script:
+#                    - export BITBUCKET_BRANCH_CHECK=master
+#                    - bash miscellaneous/bitbucket-pipelines/check
+#                    - bash miscellaneous/bitbucket-pipelines/prerequisite
+#                    - bash miscellaneous/bitbucket-pipelines/s3_sync
+#                    - bash miscellaneous/bitbucket-pipelines/codedeploy
     custom:
         push-to-master:
             - step:
