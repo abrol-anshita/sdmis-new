@@ -20,6 +20,7 @@ RegistrationController.CreateUpdate = (function ($) {
         checkExistingStudent();
         chooseExamDate();
         checkAdmissionStatus();
+        locateStudyCenter();
         $('#state-reset').on('click', function(){
            location.reload(); 
         });
@@ -135,6 +136,48 @@ RegistrationController.CreateUpdate = (function ($) {
                     return false;
                 }
             }
+        });
+    }
+    
+    function locateStudyCenter()
+    {
+        $('#locatestudycenter-country_code').on('change', function () {
+            var country = $(this).val();
+            if (!country) {
+                $('#locatestudycenter-state_code').html('');
+                $('#locatestudycenter-state_code').trigger('chosen:updated');
+
+                $('#locatestudycenter-district_code').html('');
+                $('#locatestudycenter-district_code').trigger('chosen:updated');
+                return false;
+            }
+            $.ajax({
+                url: 'get-state',
+                method: 'post',
+                data: {country: country, showStudyCenter: 1},
+                success: function (data) {
+                    $('select#locatestudycenter-state_code').html(data);
+                    $('#locatestudycenter-state_code').trigger('chosen:updated');
+                }
+            });
+        });
+
+        $('#locatestudycenter-state_code').on('change', function () {
+            var state = $(this).val();
+            if (!state) {
+                $('#locatestudycenter-district_code').html('');
+                $('#locatestudycenter-district_code').trigger('chosen:updated');
+                return false;
+            }
+            $.ajax({
+                url: 'get-district',
+                method: 'post',
+                data: {state: state},
+                success: function (data) {
+                    $('select#locatestudycenter-district_code').html(data);
+                    $('#locatestudycenter-district_code').trigger('chosen:updated');
+                }
+            });
         });
     }
     function chooseExamDate() {

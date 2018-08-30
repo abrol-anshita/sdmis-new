@@ -18,7 +18,8 @@ use yii\helpers\Url;
         <div class="ai-otherinfo">
             <span class="ai-pincode"><strong>Pincode</strong> <?= $value['pincode']?></span>
             <span class="ai-total-seats"><strong>Total Seats</strong> <?= $value['seat']['total']?></span>
-            <span class="ai-balancs-seats"><strong>Balance Seats</strong> <?=  $value['seat']['total'] - $value['seat']['consumed']?></span>
+            <?php $balanceSeats = ($value['seat']['total'] - $value['seat']['consumed']); ?>
+            <span class="ai-balancs-seats"><strong>Balance Seats</strong> <?=  $balanceSeats < 0 ? 0 : $balanceSeats ?></span>
             <span class="ai-course"><strong>Course</strong> <?= $value['course'] ?></span>
             <span class="ai-gender"><strong>Study Medium</strong> <?= $value['medium'] ?></span> 
             <span class="ai-gender"><strong>Gender</strong> <?= $value['gender_for'] ?></span> 

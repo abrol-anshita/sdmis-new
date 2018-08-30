@@ -699,6 +699,8 @@ class Student extends BaseStudent implements IdentityInterface
             return 'Document verification in progress';
         }else if($applicationStatus == self::APPLICATION_STATUS_APPROVED){
             return 'Admission Confirmed';
+        }else if($applicationStatus == self::APPLICATION_STATUS_PROVISIONAL_APPROVED){
+            return 'Admission Provisionally Confirmed';
         }else if($applicationStatus == self::APPLICATION_STATUS_VERIFIED){
             return 'Admission Verified';
         }else if($applicationStatus == self::APPLICATION_STATUS_REJECTED){

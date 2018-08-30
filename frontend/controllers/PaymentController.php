@@ -304,29 +304,30 @@ class PaymentController extends HomeController {
                     $studentFeesModel->status = 1;
                     $studentFeesModel->save();
                 }
-            }
-            if($studentModel->pay_status == \common\models\Student::PAY_STATUS_PAID){
-                // save into transaction log
-                $transactionLogModel = new \common\models\base\TransactionLog;
-                $transactionLogModel->isNewRecord = TRUE;
-                $transactionLogModel->transaction_id = $transactionId;
-                $transactionLogModel->request_type = 'RESPONSE';
-                $transactionLogModel->log = \yii\helpers\Json::encode($params);
-                $transactionLogModel->save();
                 
-                if(Yii::$app->student->identity->stream_code < 3){
-                    \common\models\StudyCenterSeat::calculateSeats($studentModel->study_center_id);
-                    \common\models\Student::generateReferenceNumber(Yii::$app->student->identity->id);
-                    \common\models\Student::sendPaymentSuccessEmail(Yii::$app->student->identity->id);
+                if($studentModel->pay_status == \common\models\Student::PAY_STATUS_PAID){
+                    // save into transaction log
+                    $transactionLogModel = new \common\models\base\TransactionLog;
+                    $transactionLogModel->isNewRecord = TRUE;
+                    $transactionLogModel->transaction_id = $transactionId;
+                    $transactionLogModel->request_type = 'RESPONSE';
+                    $transactionLogModel->log = \yii\helpers\Json::encode($params);
+                    $transactionLogModel->save();
 
-                }else{
-                    \common\models\ExamOnDemand::calculateSeats(Yii::$app->student->identity->id);
-                    \common\models\Student::sendPaymentSuccessEmail(Yii::$app->student->identity->id);
-                    if (Yii::$app->student->identity->existing_learner == 1) {
-                        $studentModel->application_status = \common\models\Student::APPLICATION_STATUS_APPROVED;
-                        $res = $studentModel->save();
+                    if(Yii::$app->student->identity->stream_code < 3){
+                        \common\models\StudyCenterSeat::calculateSeats($studentModel->study_center_id);
+                        \common\models\Student::generateReferenceNumber(Yii::$app->student->identity->id);
+                        \common\models\Student::sendPaymentSuccessEmail(Yii::$app->student->identity->id);
+
                     }else{
-                       \common\models\Student::generateReferenceNumber(Yii::$app->student->identity->id);
+                        \common\models\ExamOnDemand::calculateSeats(Yii::$app->student->identity->id);
+                        \common\models\Student::sendPaymentSuccessEmail(Yii::$app->student->identity->id);
+                        if (Yii::$app->student->identity->existing_learner == 1) {
+                            $studentModel->application_status = \common\models\Student::APPLICATION_STATUS_APPROVED;
+                            $res = $studentModel->save();
+                        }else{
+                           \common\models\Student::generateReferenceNumber(Yii::$app->student->identity->id);
+                        }
                     }
                 }
             }

@@ -162,7 +162,9 @@ class StudyCenter extends BaseStudyCenter {
         foreach ($data as $key => $value) {
         
             $seats = \common\models\StudyCenterSeat::findByStudyCenterId($value['id'], [
-                        'forceCache' => TRUE
+                        'forceCache' => TRUE,
+                        'streamCode' => \common\models\Stream::STREAM_1ID,
+                        'blockCode' => 1
                         
             ]);
             $mediums = \common\models\StudyCenterMedium::findByStudyCenterId($value['id'], [
@@ -181,7 +183,7 @@ class StudyCenter extends BaseStudyCenter {
             $data[$key]['course'] = '';
             if (!empty($seats)) {
                 $data[$key]['seat']['total'] = $seats['seats_available'];
-                $data[$key]['seat']['consumed'] = $seats['seats_consumed'];
+                $data[$key]['seat']['consumed'] = ($seats['seats_consumed']+$seats['preference1']);
             }
 
             if (!empty($mediums)) {
