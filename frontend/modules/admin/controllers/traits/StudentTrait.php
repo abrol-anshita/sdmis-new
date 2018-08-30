@@ -228,7 +228,7 @@ trait StudentTrait
         try {
 
             $output = "";
-            $headerFields = ['SN','ENROLLMENT', 'STUDENT NAME', 'SUBJECT NAME', 'SUBJECT DATE', 'EXAM CENTER', 'EXAM CENTER CODE','REGIONAL CENTER'];
+            $headerFields = ['SN','ENROLLMENT', 'STUDENT NAME', 'SUBJECT NAME', 'SUBJECT CODE','SUBJECT DATE', 'EXAM CENTER', 'EXAM CENTER CODE', 'REGIONAL CODE','REGIONAL CENTER'];
             for ($f = 0; $f < count($headerFields); $f++) {
                 $output .= '"' . $headerFields[$f] . '",';
             }
@@ -238,11 +238,13 @@ trait StudentTrait
                 $output .= '"' . $i . '",';
                 $output .= '"' . $student['enrollment_no'] . '",';
                 $output .= '"' . $student['name'] . '",';
-                $output .= '"' . $student['subjectName'].'('.$student['code'].')' . '",';
+                $output .= '"' . $student['subjectName']. '",';
+                $output .= '"' . $student['code'] . '",';
                 $output .= '"' . $student['confirm_date'] . '",';
                 $output .= '"' . $student['examCenterName'] . '",';
                 $output .= '"' . $student['examCenterCode'] . '",';
-                $output .= '"' . $student['regionalName'].'('.$student['regionalCode'].')' . '",';
+                $output .= '"' . $student['regionalCode'] . '",';
+                $output .= '"' . $student['regionalName']. '",';
                 $output .= "\r\n";
                 $i++;
             }
@@ -264,7 +266,7 @@ trait StudentTrait
 
             $output = "";
             $headerFields = [ 
-                'SN','ENROLLMENT', 'REFERENCE NO.','STUDENT NAME', 'REGIONAL CENTER', 'PREVIOUS BOARD NAME', 'PREVIOUS BOARD ENROLLMENT','YEAR OF PASSING'
+                'SL','OLROLL', 'REF_NO','NAME', 'R_CODE', 'BOARD_CODE', 'BOARD NAME', 'OLD_ROLL','YR_PASS'
                 ];
             
             if($allowExamDate) {
@@ -272,9 +274,13 @@ trait StudentTrait
             }
             
             $headerSubjectFields = [
-                'SUB1', 'TH1', 'PR1', 'TOT1','SUB2', 'TH2', 'PR2', 'TOT2','SUB3', 'TH3', 'PR3', 'TOT3', 'SUB4', 'TH4', 'PR4', 'TOT4', 'SUB5', 'TH5', 'PR5', 'TOT5', 'SUB6', 'TH6', 'PR6', 'TOT6'
+                'OLSUB1', 'SUBNAME1', 'OLMR11', 'OLMR31', 'OLTOT1',
+                'OLSUB2', 'SUBNAME2', 'OLMR12', 'OLMR32', 'OLTOT2',
+                'OLSUB3', 'SUBNAME3', 'OLMR13', 'OLMR33', 'OLTOT3',
+                'OLSUB4', 'SUBNAME4', 'OLMR14', 'OLMR34', 'OLTOT4',
+                'OLSUB5', 'SUBNAME5', 'OLMR15', 'OLMR35', 'OLTOT5',
             ];
-            
+
             $headerFields = \yii\helpers\ArrayHelper::merge($headerFields, $headerSubjectFields);
             for ($f = 0; $f < count($headerFields); $f++) {
                 $output .= '"' . $headerFields[$f] . '",';
@@ -287,8 +293,9 @@ trait StudentTrait
                 $output .= '"' . $student['enrollment_no'] . '",';
                 $output .= '"' . $student['reference_no'] . '",';
                 $output .= '"' . $student['name'] . '",';
-                $output .= '"' . $student['regionalName'] .'('.$student['regionalCode'].')' .  '",';
-                $output .= '"' . $student['boardName']  .'('.$student['boardCode'].')' .  '",';
+                $output .= '"' . $student['regionalCode'].  '",';
+                $output .= '"' . $student['boardCode'].  '",';
+                $output .= '"' . $student['boardName'] .  '",';
                 $output .= '"' . $student['previous_roll_number']. '",';
                 $output .= '"' . $student['previous_year_of_passing'] . '",';
                 if($allowExamDate) {
@@ -296,7 +303,8 @@ trait StudentTrait
                 }
                 if(!empty($student['toc'])) {
                     foreach($student['toc'] as $subject) {
-                        $output .= '"' . $subject['subject_name'] .'('.$subject['subject_code'].')' . '",';
+                        $output .= '"' . $subject['subject_code'] . '",';
+                        $output .= '"' . $subject['subject_name'] . '",';
                         $output .= '"' . $subject['transfer_of_credit_thory_mark'] . '",';
                         $output .= '"' . $subject['transfer_of_credit_practical_mark'] . '",';
                         $output .= '"' . $subject['total'] . '",';
