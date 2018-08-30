@@ -215,19 +215,32 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         if (!isset($postParams['reason']) || empty($postParams['reason'])) {
             throw new \components\exceptions\AppException('Oops! Document rejection reason can not be empty.');
         }
+        
+        if (!Yii::$app->user->hasMakerRole() 
+                && !Yii::$app->user->hasOnDemandMakerRole() 
+                && !Yii::$app->user->hasSubAdminRole() 
+                && !Yii::$app->user->hasAdminRole() 
+                && !Yii::$app->user->hasVerifierRole() 
+                && !Yii::$app->user->hasOnDemandCheckerRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
 
         $model = $this->findByModel($postParams['studentGuid']);
         $this->__validateAccess($model);
 
         try {
-            $data = [
-                'student_id' => $model->id,
-                'message' => $postParams['reason'],
-                'type' => \common\models\Notification::TYPE_DOC_REQUIRED,
-                'user_created_by' => Yii::$app->user->id
-            ];
+            
+            $model->application_status = Student::APPLICATION_STATUS_DOC_REQUIRED;
+            if ($model->save(TRUE, ['application_status'])) {
+                $data = [
+                    'student_id' => $model->id,
+                    'message' => $postParams['reason'],
+                    'type' => \common\models\Notification::TYPE_DOC_REQUIRED,
+                    'user_created_by' => Yii::$app->user->id
+                ];
 
-            (new \common\models\Notification)->saveNotification($data);
+                (new \common\models\Notification)->saveNotification($data);
+            }
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
@@ -685,6 +698,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             }
         }
         catch (\Exception $ex) {
+            print_r($ex->getMessage());die;
             throw new \components\exceptions\AppException($ex->getMessage());
         }
 
