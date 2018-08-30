@@ -6,6 +6,15 @@ NIOS_BACKUP_DIR="/var/www/nios_old"
 service php-fpm stop
 service httpd stop
 
+#############################################
+# FOR SQS WORKER SUPERVISORD SERVICE STOP 
+##############################################
+service supervisord stop
+
+###############################################
+#   END SQS WORKER SUPERVISORD SERVICE
+###############################################
+
 if [ -f /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl ]; then
     /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -m ec2 -a stop
 fi

@@ -22,10 +22,13 @@ class Transaction extends BaseTransaction
     const TYPE_STATUS_FOR_CREATED = 'CREATED';
     const MODULE_FEE = 'FEE';
     const MODULE_REGISTRATION = 'REGISTRATION';
-    const RECORD_IS_PROCESSED = 1;
-    const RECORD_IS_NOT_PROCESS = 0;
-    const RECORD_IS_READY_TO_PROCESS = 2;
-    const RECORD_IS_PROCESSED_FAILED = -1;
+    
+    const IS_NOT_PROCESS = 0;
+    const IS_PROCESSED = 1;
+    const IS_READY_TO_PROCESS = 2;
+    const IS_PROCESSED_FAILED = -1;
+    
+    const LIMIT = 100;
 
     public $error;
     
@@ -107,6 +110,10 @@ class Transaction extends BaseTransaction
 
         if (isset($params['toDate'])) {
             $modelAQ->andWhere(['<=', $tableName.'.created_on', strtotime($params['toDate'])]);
+        }
+        
+         if (isset($params['isProcessed'])) {
+            $modelAQ->andWhere($tableName . '.is_processed =:isProcessed', [':isProcessed' => $params['isProcessed']]);
         }
 
 
@@ -370,7 +377,42 @@ class Transaction extends BaseTransaction
         return $transactionData;
     }
     
-    public function processPayuScheduler($transactionIds)
+    public function createSchedulerJob($paymentGateway)
+    {
+        try {
+            $params = [
+                'selectCols' => 'id',
+                'isProcessed' => self::IS_NOT_PROCESS,
+                'inPayStatus' => [
+                    self::TYPE_STATUS_FOR_CREATED,
+                    self::TYPE_STATUS_PENDING,
+                    self::TYPE_STATUS_FOR_APPROVAL,
+                    self::TYPE_STATUS_FAILED
+                ],
+                'type' => $paymentGateway,
+                'limit' => self::LIMIT,
+                'resultCount' => caching\ModelCache::RETURN_ALL
+            ];
+
+            $transactionModel = self::findByParams($params);
+            if ($transactionModel == NULL) {
+                return FALSE;
+            }
+
+            $transactionData = ArrayHelper::getColumn($transactionModel, 'id');
+            $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob(['transactionData' => $transactionData]);
+
+            Transaction::updateAll([
+                'is_processed' => self::IS_READY_TO_PROCESS,
+                'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $transactionData) . ')');
+        }
+        catch (\Exception $ex) {
+            \Yii::error('Transaction Scheduler Job Error-' . $ex->getMessage());
+        }
+        return TRUE;
+    }
+
+    public function processScheduler($transactionIds)
     {
         if (empty($transactionIds)) {
             return FALSE;

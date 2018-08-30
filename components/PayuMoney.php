@@ -28,6 +28,9 @@ class PayuMoney extends \yii\base\Component
     public $furlShortFee;
     public $surlReAppearFee;
     public $furlReAppearFee;
+    
+    public $verifyPaymentTestUrl = "https://test.payu.in/merchant/postservice.php?form=1";
+    public $verifyPaymentProdUrl = "https://info.payu.in/merchant/postservice?form=1";
 
     public function __construct($config = [])
     {
@@ -87,6 +90,47 @@ class PayuMoney extends \yii\base\Component
         $response = curl_exec($ch);
         curl_close($ch);
         $this->response = \yii\helpers\Json::decode($response);
+    }
+    
+    public function verifyPayment($transactionId)
+    {
+        $command = "verify_payment";
+        $transactionDetails = is_array($transactionId) ? implode('|', $transactionId) : $transactionId;
+        $hashStr = $this->merchantKey . '|' . $command . '|' . $transactionDetails . '|' . $this->merchantSalt;
+
+        $hash = strtolower(hash('sha512', $hashStr));
+        $postParams = [
+            'key' => $this->merchantKey,
+            'hash' => $hash,
+            'var1' => $transactionDetails,
+            'command' => $command
+        ];
+
+        $postQueryString = http_build_query($postParams);
+        $apiUrl = ($this->environment == 'dev') ? $this->verifyPaymentTestUrl : $this->verifyPaymentProdUrl;
+
+        try {
+            
+            $curl = curl_init();
+            curl_setopt($curl, CURLOPT_URL, $apiUrl);
+            curl_setopt($curl, CURLOPT_POST, 1);
+            curl_setopt($curl, CURLOPT_POSTFIELDS, $postQueryString);
+            curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, 30);
+            curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
+            $response = curl_exec($curl);
+            if (curl_errno($curl)) {
+                throw new exceptions\AppException(curl_error($curl));
+            }
+
+            curl_close($curl);
+        }
+        catch (\Exception $ex) {
+            \Yii::error('Payu Verify Payment Error - ' . $ex->getMessage());
+        }
+
+        return $response;
     }
 
 }

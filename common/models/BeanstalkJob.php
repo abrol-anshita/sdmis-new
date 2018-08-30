@@ -20,7 +20,7 @@ class BeanstalkJob extends BaseBeanstalkJob
     const JOB_ERROR = -1;
     const JOB_IN_PROCESS = 2;
     const SERVICE_TYPE_AMAZONSQS = 'amazonsqs';
-    const PAYU_SCHEDULER = 'payu-scheduler';
+    const PAYMENT_SCHEDULER = 'payment-scheduler';
 
     /**
      * @inheritdoc
@@ -40,7 +40,7 @@ class BeanstalkJob extends BaseBeanstalkJob
     public static function getBeanstalkTubeNames()
     {
         return [
-            self::PAYU_CALLBACK,
+            self::PAYMENT_SCHEDULER,
         ];
     }
 
@@ -137,8 +137,8 @@ class BeanstalkJob extends BaseBeanstalkJob
         BeanstalkJob::updateAll(['logs' => new \yii\db\Expression("CONCAT_WS('\n', logs, " . \Yii::$app->db->quoteValue($log) . ")")], $cols, [':jobId' => $id]);
     }
 
-    public static function createPayuSchedulerJob($data)
+    public static function createSchedulerJob($data)
     {
-        return self::_createJob(self::PAYU_SCHEDULER, $data);
+        return self::_createJob(self::PAYMENT_SCHEDULER, $data);
     }
 }
