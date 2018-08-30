@@ -610,10 +610,17 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                         || Yii::$app->user->hasAdminRole()) {
                     
                     // Add notification 
-                      $data = [
+                    $message = 'Admission confirmed';
+                    $type = \common\models\Notification::TYPE_CONFIRM_ADMISSION;
+                    if ($model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
+                        $message = 'Admission provisionally confirmed';
+                        $type = \common\models\Notification::TYPE_PROVISIONAL_CONFIRM_ADMISSION;
+                    }
+
+                    $data = [
                         'student_id' => $model->id,
-                        'type' => \common\models\Notification::TYPE_CONFIRM_ADMISSION,
-                        'message' => isset($postParams['message']) && !empty($postParams['message']) ? $postParams['message'] : 'Admission confirmed',
+                        'type' => $type,
+                        'message' => isset($postParams['message']) && !empty($postParams['message']) ? $postParams['message'] : $message,
                         'user_created_by' => Yii::$app->user->id
                     ];
                     (new \common\models\Notification)->saveNotification($data);
