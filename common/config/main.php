@@ -102,5 +102,8 @@ return [
         'amazons3' => [
             'class' => 'components\AmazonS3'
         ],
+        'amazonSqs' => [
+            'class' => 'components\amazon\AmazonSqs'
+        ],
     ]
 ];

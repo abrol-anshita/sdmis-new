@@ -23,6 +23,7 @@ class Student extends BaseStudent implements IdentityInterface
     const APPLICATION_STATUS_REJECTED = 2; // 3
     const APPLICATION_STATUS_DOC_REQUIRED = 3; //4
     const APPLICATION_STATUS_VERIFIED = 4; //5
+    const APPLICATION_STATUS_PROVISIONAL_APPROVED = 5; //5
     
     const IS_NEPIA_YES = 1;
     const IS_NEPIA_NO = 0;
@@ -173,6 +174,9 @@ class Student extends BaseStudent implements IdentityInterface
             elseif (isset($changedAttributes['application_status']) && $this->application_status == self::APPLICATION_STATUS_DOC_REQUIRED) {
                 Yii::$app->email->sendDocumentRejectEmail($this->id);
             }
+            elseif (isset($changedAttributes['application_status']) && $this->application_status == self::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
+                Yii::$app->email->sendProvisonalApprovedEmail($this->id);
+            }
         }
 
         return parent::afterSave($insert, $changedAttributes);
@@ -237,6 +241,10 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $params['regionalCodeStudent']]);
         }
         
+        if (isset($params['joinPreviousBoard'])) {
+            $modelAQ->{$params['joinPreviousBoard']}('board', 'board.code = student.previous_board');
+        }
+        
         if (isset($params['joinCourse'])) {
             $modelAQ->{$params['joinCourse']}('course', 'course.code = student.course_code');
         }
@@ -271,6 +279,21 @@ class Student extends BaseStudent implements IdentityInterface
         
         if (isset($params['isNotNullStudyCenter'])) {
             $modelAQ->andWhere($tableName.'.study_center_id IS NOT NULL');
+        }
+        
+        if (isset($params['fromDate'])) {
+            $modelAQ->andWhere('student.created_on >= :fromDate', [':fromDate' => strtotime(date('Y-m-d H:i:s', strtotime($params['fromDate'])))]);
+        }
+
+        if (isset($params['toDate'])) {
+            $modelAQ->andWhere('student.created_on <= :toDate', [':toDate' => strtotime(date('Y-m-d 23:59:59', strtotime($params['toDate'])))]);
+        }
+        
+        if (isset($params['joinStudentPreviousSubject'])) {
+            $modelAQ->innerJoin('student_previous_subject', 'student_previous_subject.student_id = student.id');
+            if (isset($params['isToc'])) {
+                $modelAQ->andWhere('student_previous_subject.is_transfer_of_credit = :isToc', [':isToc' => $params['isToc']]);
+            }
         }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
@@ -641,6 +664,7 @@ class Student extends BaseStudent implements IdentityInterface
     {
         return [
             self::APPLICATION_STATUS_APPROVED => 'Approved',
+            self::APPLICATION_STATUS_PROVISIONAL_APPROVED => 'Provisional Approved',
             self::APPLICATION_STATUS_VERIFIED => 'Verified',
             self::APPLICATION_STATUS_PENDING => 'Pending',
             self::APPLICATION_STATUS_REJECTED => 'Rejected',
@@ -651,6 +675,7 @@ class Student extends BaseStudent implements IdentityInterface
     public static function getOnDemandStatusDropdown()
     {
         return [
+            self::APPLICATION_STATUS_PROVISIONAL_APPROVED => 'Provisional Approved',
             self::APPLICATION_STATUS_PENDING => 'Pending',
             self::APPLICATION_STATUS_REJECTED => 'Rejected',
             self::APPLICATION_STATUS_VERIFIED => 'Verified',
@@ -674,6 +699,8 @@ class Student extends BaseStudent implements IdentityInterface
             return 'Document verification in progress';
         }else if($applicationStatus == self::APPLICATION_STATUS_APPROVED){
             return 'Admission Confirmed';
+        }else if($applicationStatus == self::APPLICATION_STATUS_PROVISIONAL_APPROVED){
+            return 'Admission Provisionally Confirmed';
         }else if($applicationStatus == self::APPLICATION_STATUS_VERIFIED){
             return 'Admission Verified';
         }else if($applicationStatus == self::APPLICATION_STATUS_REJECTED){
@@ -1072,5 +1099,10 @@ class Student extends BaseStudent implements IdentityInterface
             \common\models\ExamOnDemand::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
         return $data;
+    }
+    
+    public static function findByFromDateAndToDate($fromDate, $toDate, $params =[])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['fromDate' => $fromDate, 'toDate' => $toDate], $params));
     }
 }

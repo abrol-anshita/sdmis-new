@@ -89,6 +89,11 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
+                                        'attribute' => 'last_confirm_date',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                    ],
+                                    [
                                         'attribute' => 'is_active',
                                         'label' => 'Status',
                                         'format' => 'raw',

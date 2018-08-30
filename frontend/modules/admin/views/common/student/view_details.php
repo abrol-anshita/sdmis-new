@@ -87,11 +87,20 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
                 </ul>
             <?php endif; ?>
             
-            <?php if($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_REJECTED):?>
+            <?php if($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED):?>
                 <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
             <?php endif;?>
             <div class="clearfix"></div>
-            <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span></div> 
+            <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span>
+                <?php if($model->pay_status == \common\models\Student::PAY_STATUS_PAID && ($model->application_status == \common\models\Student::APPLICATION_STATUS_PENDING || $model->application_status == \common\models\Student::APPLICATION_STATUS_DOC_REQUIRED )): ?>
+                    <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() 
+                    || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole() 
+                            || \Yii::$app->user->hasOnDemandCheckerRole() || \Yii::$app->user->hasOnDemandMakerRole()): ?>
+                        <a class="icon" href="<?= \yii\helpers\Url::toRoute(['edit-basic-detail', 'guid' => $model->guid]) ?>"><span class="fa fa-pencil"></span></a>
+                    <?php endif;?>
+                    
+                <?php endif;?>
+            </div> 
             <ul class="is__review-section__list">
                 <li>
                     <span class="is__review-section__list--field">Reference No</span>
@@ -165,7 +174,31 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
                     <span class="is__review-section__list--field">Guardian's/Institution's Name</span>
                     <span class="is__review-section__list--detail"><?= $model->guardian_name ?></span>
                 </li>
+                <li>
+                    <span class="is__review-section__list--field">Medium of Study</span>
+                    <span class="is__review-section__list--detail"><?= \common\models\Medium::getName($model->medium_code); ?></span>
+                </li>
             </ul>
+            <?php if ($model->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
+                <div class="is__review-section">
+                    <div class="is__review-section--title"><span class="text">Xth Board Exam Details</span></div>
+                    <ul class="is__review-section__list">
+                        <li>
+                            <span class="is__review-section__list--field">Year of Passing</span>
+                            <span class="is__review-section__list--detail"><?= $model->x_passing_year; ?></span>
+                        </li>
+                        <li>
+                            <span class="is__review-section__list--field">Roll Number</span>
+                            <span class="is__review-section__list--detail"><?= $model->x_roll_number; ?></span>
+                        </li> 
+                        <li class="single">
+                            <span class="is__review-section__list--field">Board</span>
+                            <span class="is__review-section__list--detail"><?= \common\models\Board::getName($model->x_board); ?></span>
+                        </li>
+
+                    </ul>    
+                </div>
+            <?php } ?>
             <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() 
                     || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()): ?>
                 <?= $this->render('partials/_optional-details', ['model' => $model]) ?>

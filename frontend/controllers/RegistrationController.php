@@ -1100,8 +1100,7 @@ class RegistrationController extends AppController {
 
     public function actionLocateStudyCenter() {
         $studyCenterData = [];
-        $model = new \common\models\StudyCenter;
-        $model->scenario = \common\models\StudyCenter::SCENARIO_LOCATE_AI;
+        $model = new \frontend\models\LocateStudyCenter;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             $params = [

@@ -162,6 +162,7 @@ class RegistrationForm extends \yii\base\Model {
     public $is_nepia;
     public $is_army_ward;
     public $command_id;
+    public $regional_code;
     
     public $is_toc;
 
@@ -426,7 +427,7 @@ class RegistrationForm extends \yii\base\Model {
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
-            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'reference_no'];
+            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'reference_no', 'regional_code'];
 
         $scenarios[self::SCENARIO_THIRD_STEP] = ['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
             , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
@@ -555,6 +556,7 @@ class RegistrationForm extends \yii\base\Model {
         $this->pursuing_pilot_licence = $studentModel['persuing_pilot_licence'];
         $this->previous_qualification = $studentModel['previous_qualification_id'];
         $this->reference_no = $studentModel['reference_no'];
+        $this->regional_code = $studentModel['regional_code'];
         $this->is_nepia = $studentModel['is_nepia'];
         $this->command_id = $studentModel['command_id'];
         $this->is_army_ward = $studentModel['is_army_ward'];
@@ -594,6 +596,7 @@ class RegistrationForm extends \yii\base\Model {
         }
         
         $this->aadhaar_no = $studentData['AADHAAR'];
+        $this->regional_code = '1'.substr($studentData['REGION'], -2);
     }
 
     public function validateBasicDetail() {
@@ -692,6 +695,7 @@ class RegistrationForm extends \yii\base\Model {
         $student->persuing_pilot_licence = $this->pursuing_pilot_licence;
         $student->previous_qualification_id = $this->previous_qualification;
         $student->reference_no = $this->reference_no;
+        $student->regional_code = $this->regional_code;
         $student->is_nepia = $this->is_nepia;
         $student->command_id = $this->command_id;
         $student->is_army_ward = $this->is_army_ward;
@@ -701,6 +705,18 @@ class RegistrationForm extends \yii\base\Model {
         if(empty($student->reference_no)){
             $student->reference_no = NULL;
         }
+        if(empty($student->regional_code)){
+            $student->regional_code = NULL;
+        }
+        
+        if(empty($student->is_nepia)){
+            $student->is_nepia = 0;
+        }
+        
+        if(empty($student->is_army_ward)){
+            $student->is_army_ward = 0;
+        }
+        
         if (empty($student->guid)) {
             $student->is_ftl = 1;
             if($student->existing_learner == 1){

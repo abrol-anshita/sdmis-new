@@ -9,6 +9,7 @@ use yii\bootstrap\ActiveForm;
 $this->title = 'Login';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
+ <?= $this->render('/layouts/partials/flash-message.php') ?>
 <?php $form = ActiveForm::begin([
     'id' => 'request-reset-password-form', 
     'options'=>[

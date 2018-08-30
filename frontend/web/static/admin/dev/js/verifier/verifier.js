@@ -60,17 +60,24 @@ var VerifierController = (function ($) {
             });
         },
         confirmAdmission: function () {
-            $('.confirmAdmission').on('click', function (e) {
+            $('.confirmAdmission, .provisionalConfirmAdmission').on('click', function (e) {
                 e.preventDefault();
                 var elem = $(this);
                 var guid = elem.data('guid');
                 var term = elem.html();
                 var url = elem.closest('.action-btn').data('url');
+                var message;
+                var status = elem.data('status');
                 if (typeof url === 'undefined' || url === '') {
                     url = 'student';
                 }
                 if (typeof guid === 'undefined' || guid === '') {
                     return;
+                }
+                if(elem.hasClass('confirmAdmission')){
+                    message = "Do you really want to confirm this admission ?";
+                }else if(elem.hasClass('provisionalConfirmAdmission')){
+                    message = "Do you really want to provisionally confirm this admission ?";
                 }
                 // Show Enrollment Number and Study Center Information
                 $.ajax({
@@ -80,8 +87,7 @@ var VerifierController = (function ($) {
                     data: {studentGuid: guid, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
-                          
-                            var message = "Do you really want to confirm this admission ?";
+                            
                             if(typeof data.studyCenter !== "undefined" && data.studyCenter !== "") {
                                message += "<br/><br/><strong>Study Center : </strong>"+data.studyCenter; 
                             }
@@ -115,7 +121,7 @@ var VerifierController = (function ($) {
                                             type: 'POST',
                                             url: baseHttpPath + '/' + url + '/verify-admission',
                                             dataType: 'json',
-                                            data: {studentGuid: guid, message: message,  _csrf: yii.getCsrfToken()},
+                                            data: {studentGuid: guid, message: message, status: status,  _csrf: yii.getCsrfToken()},
                                             success: function (data, textStatus, jqXHR) {
                                                 if (data.success == "1") {
                                                     window.location = window.location;

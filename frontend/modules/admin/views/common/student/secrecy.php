@@ -20,7 +20,7 @@ $this->registerJs('ExamCenterController.calendar();');
                             </div>
                             <?php
                             $form = \yii\bootstrap\ActiveForm::begin([
-                                        'id' => 'StudentTocForm',
+                                        'id' => 'StudentSecrecyForm',
                                         'options' => [
                                             'class' => 'widget__wrapper-searchFilter',
                                             'autocomplete' => 'off'

@@ -72,10 +72,23 @@ class ExamOnDemand extends BaseExamOnDemand
                 $modelAQ->andWhere('subject.is_practical =:isPractical', [':isPractical' => $params['subjectIsPractical']]);
             }
         }
+        
         if(isset($params['joinExaminationPaper'])) {
             $modelAQ->innerJoin('examination_paper', 'examination_paper.subject_code = exam_on_demand.subject_code');
         }
         
+        if(isset($params['joinExamCenter'])) {
+            $modelAQ->innerJoin('exam_center', 'exam_center.code = exam_on_demand.exam_center_code');
+        }
+        
+        if (isset($params['isStudentFirstExamBelongTheseDates'])) {
+            $subModelAQ = ExamOnDemand::find()
+                    ->select(['student_id'])
+                    ->where('confirm_date < :confirmDate', [':confirmDate' => $params['isStudentFirstExamBelongTheseDates']])
+                    ->andWhere('confirm_date IS NOT NULL');
+                    
+            $modelAQ->andWhere(['NOT IN', 'exam_on_demand.student_id', $subModelAQ]);
+        }
 
         if (isset($params['joinStudent'])) {
             $modelAQ->innerJoin('student', 'student.id = exam_on_demand.student_id');
@@ -98,6 +111,25 @@ class ExamOnDemand extends BaseExamOnDemand
             
             if (isset($params['enrollmentIsNotNull'])) {
                 $modelAQ->andWhere('student.enrollment_no IS NOT NULL');
+            }
+            
+            if (isset($params['joinRegionalCenter'])) {
+                $modelAQ->innerJoin('regional', 'regional.code = student.regional_code');
+            }
+            
+            if (isset($params['studentStreamCode'])) {
+                $modelAQ->andWhere('student.stream_code =:studentStreamCode', [':studentStreamCode' => $params['studentStreamCode']]);
+            }
+            
+            if (isset($params['joinStudentPreviousSubject'])) {
+                $modelAQ->innerJoin('student_previous_subject', 'student_previous_subject.student_id = student.id');
+                if (isset($params['isToc'])) {
+                    $modelAQ->andWhere('student_previous_subject.is_transfer_of_credit = :isToc', [':isToc' => $params['isToc']]);
+                }
+            }
+            
+            if (isset($params['joinPreviousBoard'])) {
+                $modelAQ->{$params['joinPreviousBoard']}('board', 'board.code = student.previous_board');
             }
         }
         

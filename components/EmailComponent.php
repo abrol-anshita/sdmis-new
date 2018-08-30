@@ -75,6 +75,37 @@ class EmailComponent extends \yii\base\Component
         return $this->__sendEmail($emailParams);
     }
     
+    public  function sendProvisonalApprovedEmail($studentId)
+    {
+        $studentModel = $this->findStudentModel($studentId);
+        if ($studentModel === FALSE) {
+            return FALSE;
+        }
+  
+        $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
+                        'service' => \common\models\MessageTemplate::SERVICE_PROVISIONAL_APPROVE
+        ]);
+        
+        if(empty($templateModel)){
+            return false;
+        }
+        
+        $templateParams = [
+            'name' => $studentModel->name,
+            'comment' => 'Application Provisionally Approved.',
+            'staticPath' => Yii::$app->params['staticHttpPath'],
+            'content' => $templateModel['template']
+        ];
+        $emailParams = [
+            'toName' => $studentModel->name,
+            'toEmail' => $studentModel->email,
+            'template' => Yii::$app->template->GenerateTemplate($templateParams),
+            'subject' => 'Application Provisionally Approved !!'
+        ];
+        
+        return $this->__sendEmail($emailParams);
+    }
+    
     private function findStudentModel($studentId)
     {
         if (empty($studentId)) {

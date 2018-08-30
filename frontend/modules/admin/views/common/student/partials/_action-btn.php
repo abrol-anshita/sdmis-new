@@ -9,6 +9,8 @@ $isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole()|| 
             <a href="javascript:void(0);" class="button blue small pull-right">Admission Verified</a>
         <?php elseif ($model->application_status == Student::APPLICATION_STATUS_APPROVED): ?>
             <a href="javascript:void(0);" class="button blue small pull-right">Admission Confirmed</a>
+        <?php elseif ($model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED): ?>
+            <a href="javascript:void(0);" class="button blue small pull-right">Provisional Admission Confirmed</a>
         <?php elseif ($model->application_status == Student::APPLICATION_STATUS_REJECTED): ?>
             <a href="javascript:void(0);" class="button red small pull-right has-margin-right-10">Admission Rejected</a>
         <?php else: ?>
@@ -22,10 +24,15 @@ $isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole()|| 
     <div class="action-btn" data-url="modules/maker">
         <?php if ($model->application_status == Student::APPLICATION_STATUS_APPROVED): ?>
             <a href="javascript:void(0);" class="button blue small pull-right">Admission Confirmed</a>
+        <?php elseif ($model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED): ?>
+            <a href="javascript:void(0);" class="button blue small pull-right">Provisional Admission Confirmed</a>
         <?php elseif ($model->application_status == Student::APPLICATION_STATUS_REJECTED): ?>
             <a href="javascript:void(0);" class="button red small pull-right has-margin-right-10">Admission Rejected</a>
         <?php else: ?>
-            <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission" data-guid='<?= $model->guid ?>'> Confirm Admission</a>
+            <?php if($model->stream_code == \common\models\Stream::STREAM_2CODE):?>
+                <a href="javascript:void(0);" class="button black small pull-right provisionalConfirmAdmission" data-status='<?= Student::APPLICATION_STATUS_PROVISIONAL_APPROVED ?>' data-guid='<?= $model->guid ?>'> Provisional Confirm Admission</a>
+            <?php endif; ?>
+            <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission has-margin-right-10" data-status='<?= Student::APPLICATION_STATUS_APPROVED ?>' data-guid='<?= $model->guid ?>'> Confirm Admission</a>
             <a href="javascript:void(0);" class="button red small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</a>
             <a href="javascript:void(0);" class="button grey small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</a>
         <?php endif; ?>
@@ -35,10 +42,12 @@ $isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole()|| 
     <div class="action-btn" data-url="ondemand/maker">
         <?php if ($model->application_status == Student::APPLICATION_STATUS_APPROVED): ?>
             <a href="javascript:void(0);" class="button blue small pull-right">Admission Confirmed</a>
+        <?php elseif ($model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED): ?>
+            <a href="javascript:void(0);" class="button blue small pull-right">Provisional Admission Confirmed</a>
         <?php elseif ($model->application_status == Student::APPLICATION_STATUS_REJECTED): ?>
             <a href="javascript:void(0);" class="button red small pull-right has-margin-right-10">Admission Rejected</a>
         <?php else: ?>
-            <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission" data-guid='<?= $model->guid ?>'> Confirm Admission</a>
+            <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission has-margin-right-10" data-status="<?= Student::APPLICATION_STATUS_APPROVED ?>" data-guid='<?= $model->guid ?>'> Confirm Admission</a>
             <a href="javascript:void(0);" class="button red small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</a>
             <a href="javascript:void(0);" class="button grey small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</a>
        <?php endif; ?>
@@ -50,6 +59,8 @@ $isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole()|| 
             <a href="javascript:void(0);" class="button blue small pull-right">Admission Verified</a>
         <?php elseif ($model->application_status == Student::APPLICATION_STATUS_APPROVED): ?>
             <a href="javascript:void(0);" class="button blue small pull-right">Admission Confirmed</a>
+        <?php elseif ($model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED): ?>
+            <a href="javascript:void(0);" class="button blue small pull-right">Provisional Admission Confirmed</a>
         <?php elseif ($model->application_status == Student::APPLICATION_STATUS_REJECTED): ?>
             <a href="javascript:void(0);" class="button red small pull-right has-margin-right-10">Admission Rejected</a>
         <?php else: ?>
@@ -62,11 +73,16 @@ $isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole()|| 
     <div class="action-btn" data-url="student">
         <?php if ($model->application_status == Student::APPLICATION_STATUS_APPROVED): ?>
             <a href="javascript:void(0);" class="button blue small pull-right">Admission Confirmed</a>
+        <?php elseif ($model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED): ?>
+            <a href="javascript:void(0);" class="button blue small pull-right">Provisional Admission Confirmed</a>
         <?php elseif ($model->application_status == Student::APPLICATION_STATUS_REJECTED): ?>
             <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission" data-guid='<?= $model->guid ?>'>Re Confirm Admission</a>
             <a href="javascript:void(0);" class="button red small pull-right has-margin-right-10">Admission Rejected</a>
         <?php else: ?>
-            <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission" data-guid='<?= $model->guid ?>'> Confirm Admission</a>
+            <?php if($model->stream_code == \common\models\Stream::STREAM_2CODE):?>
+                <a href="javascript:void(0);" class="button black small pull-right provisionalConfirmAdmission" data-status='<?= Student::APPLICATION_STATUS_PROVISIONAL_APPROVED ?>' data-guid='<?= $model->guid ?>'> Provisional Confirm Admission</a>
+            <?php endif;?>
+            <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission has-margin-right-10" data-status='<?= Student::APPLICATION_STATUS_APPROVED ?>' data-guid='<?= $model->guid ?>'> Confirm Admission</a>
             <a href="javascript:void(0);" class="button red small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</a>
             <a href="javascript:void(0);" class="button grey small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</a>
         <?php endif; ?>

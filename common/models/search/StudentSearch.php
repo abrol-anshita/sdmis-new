@@ -176,13 +176,13 @@ class StudentSearch extends \common\models\Student
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
 
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
-            $query->andFilterWhere(['student.is_nepia' => Student::IS_NEPIA_NO]);
+            $query->andWhere('student.is_nepia IS NULL OR student.is_nepia = :isNepia', [':isNepia' => Student::IS_NEPIA_NO]);
 
             if ($this->approved) {
-                $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
+                $query->andWhere(['IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
             }
             else {
-                $query->andWhere('student.application_status != :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
+                $query->andWhere(['NOT IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
             }
         }
 
@@ -191,10 +191,10 @@ class StudentSearch extends \common\models\Student
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
             
             if ($this->approved) {
-                $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
+                $query->andWhere(['IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
             }
-            else { 
-              $query->andWhere('student.application_status != :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
+            else {
+                $query->andWhere(['NOT IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
             }  
         }
     
@@ -292,7 +292,7 @@ class StudentSearch extends \common\models\Student
             'course_code' => $this->course_code
         ]);
 
-        $query->andFilterWhere(['or',
+        $query->andFilterWhere(['AND',
             ['like', 'deleted_paid_student.name', $this->name],
             ['like', 'deleted_paid_student.reference_no', $this->reference_no],
             ['like', 'deleted_paid_student.email', $this->email],

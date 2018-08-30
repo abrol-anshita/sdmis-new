@@ -35,10 +35,14 @@ trait StudentTrait
 
                 $params = [
                     'selectCols' => [
-                        'exam_on_demand.confirm_date', 'student.name', 'student.enrollment_no', 'subject.name AS subjectName', 'subject.code'
+                        'exam_on_demand.confirm_date', 'student.name', 'student.enrollment_no', 'subject.name AS subjectName', 'subject.code',
+                        'exam_center.code AS examCenterCode', 'exam_center.name AS examCenterName',
+                        'regional.code AS regionalCode', 'regional.name AS regionalName'
                     ],
                     'joinStudent' => TRUE,
                     'joinSubject' => TRUE,
+                    'joinExamCenter' => TRUE,
+                    'joinRegionalCenter' => TRUE,
                     'applicationStatus' => \common\models\Student::APPLICATION_STATUS_APPROVED,
                     'payStatus' => \common\models\Student::PAY_STATUS_PAID,
                     'studentStatus' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
@@ -61,7 +65,162 @@ trait StudentTrait
 
     public function actionToc()
     {
-        return $this->render('student-toc');
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $validate = TRUE;
+        if (Yii::$app->request->isPost) {
+            $postParams = Yii::$app->request->post();
+            $streamCode = $postParams['stream_code'];
+            $fromDate = $postParams['from_date'];
+            $toDate = $postParams['to_date'];
+            if (empty($fromDate) || empty($toDate)) {
+                $validate = FALSE;
+                $this->setErrorMessage("Oops! From date or To date can not be blank.");
+            }
+            
+            $streamModel = \common\models\Stream::findByCode($streamCode);
+            if ($streamModel == NULL) {
+                $validate = FALSE;
+                $this->setErrorMessage("Oops! You are trying to export invalid stream data.");
+            }
+
+            if ($validate) {
+                $networkFromDate = \components\Helper::convertNetworkTimeZone(strtotime($fromDate), 'Y-m-d', Yii::$app->timeZone, 'UTC');
+                $networkToDate = \components\Helper::convertNetworkTimeZone(strtotime($toDate), 'Y-m-d', Yii::$app->timeZone, 'UTC');
+
+                $allowExamDate = FALSE;
+                if (\yii\helpers\ArrayHelper::isIn($streamModel['code'], [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE])) {
+                    $exportData = $this->streamFirstOrSecondData($networkFromDate, $networkToDate, $streamModel['code']);
+                }
+                else {
+                    $allowExamDate = TRUE;
+                    $exportData = $this->streamThreeOrFourData($networkFromDate, $networkToDate, $streamModel['code']); 
+                }
+                $this->exportTocData($exportData, $allowExamDate);
+            }
+        }
+        return $this->render('toc');
+    }
+    
+    private function streamFirstOrSecondData($fromDate, $toDate, $streamCode)
+    {
+        $params = [
+            'selectCols' => [
+                'student.name', 'student.enrollment_no', 'student.reference_no', 'previous_board', 'student.previous_roll_number', 'previous_year_of_passing',
+                'board.name AS boardName', 'board.code AS boardCode',
+                'regional.name AS regionalName', 'regional.code AS regionalCode',
+                'student_previous_subject.subject_code', 'student_previous_subject.subject_name',
+                'student_previous_subject.transfer_of_credit_thory_mark', 'student_previous_subject.transfer_of_credit_practical_mark'
+            ],
+            'joinRegional' => 'innerJoin',
+            'joinStudentPreviousSubject' => TRUE,
+            'isToc' => \common\models\StudentPreviousSubject::IS_TOC_YES,
+            'joinPreviousBoard' => 'leftJoin',
+            'streamCode' => $streamCode,
+            'applicationStatus' => \common\models\Student::APPLICATION_STATUS_APPROVED,
+            'payStatus' => \common\models\Student::PAY_STATUS_PAID,
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+        ];
+
+        $studentModel = \common\models\Student::findByFromDateAndToDate($fromDate, $toDate, $params);
+        if ($studentModel == NULL || empty($studentModel)) {
+            $this->setErrorMessage("Sorry, No Student toc records found.");
+            return FALSE;
+        }
+
+        $studentArr = [];
+        foreach ($studentModel as $student) {
+            if (!\yii\helpers\ArrayHelper::keyExists($student['enrollment_no'], $studentArr)) {
+                $studentArr[$student['enrollment_no']] = [
+                    'name' => $student['name'],
+                    'enrollment_no' => $student['enrollment_no'],
+                    'reference_no' => $student['reference_no'],
+                    'regionalCode' => $student['regionalCode'],
+                    'regionalName' => $student['regionalName'],
+                    'boardName' => $student['boardName'],
+                    'boardCode' => $student['boardCode'],
+                    'previous_board' => $student['previous_board'],
+                    'previous_roll_number' => $student['previous_roll_number'],
+                    'previous_year_of_passing' => $student['previous_year_of_passing'],
+                ];
+            }
+
+            $studentArr[$student['enrollment_no']]['toc'][$student['subject_code']] = [
+                'subject_code' => $student['subject_code'],
+                'subject_name' => $student['subject_name'],
+                'transfer_of_credit_thory_mark' => $student['transfer_of_credit_thory_mark'],
+                'transfer_of_credit_practical_mark' => $student['transfer_of_credit_practical_mark'],
+                'total' => number_format(($student['transfer_of_credit_thory_mark'] + $student['transfer_of_credit_practical_mark']), 2)
+            ];
+        }
+        return $studentArr;
+    }
+    
+    private function streamThreeOrFourData($fromDate, $toDate, $streamCode)
+    {
+        $params = [
+            'selectCols' => [
+                'exam_on_demand.confirm_date',
+                'student.name', 'student.enrollment_no', 'student.reference_no', 'previous_board', 'student.previous_roll_number', 'previous_year_of_passing',
+                'board.name AS boardName', 'board.code AS boardCode',
+                'regional.name AS regionalName', 'regional.code AS regionalCode',
+                'student_previous_subject.subject_code', 'student_previous_subject.subject_name',
+                'student_previous_subject.transfer_of_credit_thory_mark', 'student_previous_subject.transfer_of_credit_practical_mark'
+            ],
+            'joinStudent' => TRUE,
+            'joinRegionalCenter' => 'innerJoin',
+            'joinStudentPreviousSubject' => TRUE,
+            'isToc' => \common\models\StudentPreviousSubject::IS_TOC_YES,
+            'joinPreviousBoard' => 'leftJoin',
+            'studentStreamCode' => $streamCode,
+            'isStudentFirstExamBelongTheseDates' => $fromDate,
+            'applicationStatus' => \common\models\Student::APPLICATION_STATUS_APPROVED,
+            'payStatus' => \common\models\Student::PAY_STATUS_PAID,
+            'studentStatus' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'studentIsDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'orderBy' => [
+                'exam_on_demand.confirm_date' => SORT_ASC
+            ]
+        ];
+
+        $studentModel = \common\models\ExamOnDemand::findByFromDateAndToDate($fromDate, $toDate, $params);
+        if ($studentModel == NULL || empty($studentModel)) {
+            $this->setErrorMessage("Sorry, No Student toc records found.");
+            return FALSE;
+        }
+
+        $studentArr = [];
+        foreach ($studentModel as $student) {
+            if (!\yii\helpers\ArrayHelper::keyExists($student['enrollment_no'], $studentArr)) {
+                $studentArr[$student['enrollment_no']] = [
+                    'name' => $student['name'],
+                    'enrollment_no' => $student['enrollment_no'],
+                    'reference_no' => $student['reference_no'],
+                    'regionalCode' => $student['regionalCode'],
+                    'regionalName' => $student['regionalName'],
+                    'boardName' => $student['boardName'],
+                    'boardCode' => $student['boardCode'],
+                    'previous_board' => $student['previous_board'],
+                    'previous_roll_number' => $student['previous_roll_number'],
+                    'previous_year_of_passing' => $student['previous_year_of_passing'],
+                    'confirm_date' => $student['confirm_date'],
+                ];
+            }
+
+            $studentArr[$student['enrollment_no']]['toc'][$student['subject_code']] = [
+                'subject_code' => $student['subject_code'],
+                'subject_name' => $student['subject_name'],
+                'transfer_of_credit_thory_mark' => $student['transfer_of_credit_thory_mark'],
+                'transfer_of_credit_practical_mark' => $student['transfer_of_credit_practical_mark'],
+                'total' => number_format(($student['transfer_of_credit_thory_mark'] + $student['transfer_of_credit_practical_mark']), 2)
+            ];
+        }
+        return $studentArr;
     }
 
     private function exportSecrecyData($students)
@@ -69,7 +228,7 @@ trait StudentTrait
         try {
 
             $output = "";
-            $headerFields = ['SN','ENROLLMENT', 'STUDENT NAME', 'SUBJECT','CONFIRM DATE'];
+            $headerFields = ['SN','ENROLLMENT', 'STUDENT NAME', 'SUBJECT NAME', 'SUBJECT DATE', 'EXAM CENTER', 'EXAM CENTER CODE','REGIONAL CENTER'];
             for ($f = 0; $f < count($headerFields); $f++) {
                 $output .= '"' . $headerFields[$f] . '",';
             }
@@ -81,11 +240,73 @@ trait StudentTrait
                 $output .= '"' . $student['name'] . '",';
                 $output .= '"' . $student['subjectName'].'('.$student['code'].')' . '",';
                 $output .= '"' . $student['confirm_date'] . '",';
+                $output .= '"' . $student['examCenterName'] . '",';
+                $output .= '"' . $student['examCenterCode'] . '",';
+                $output .= '"' . $student['regionalName'].'('.$student['regionalCode'].')' . '",';
                 $output .= "\r\n";
                 $i++;
             }
 
             $filename = "secrecy_students_" . time() . '.csv';
+            header('Content0-type: text/csv');
+            header('Content-Disposition: attachment; filename=' . $filename);
+            print $output;
+            exit;
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+    private function exportTocData($students, $allowExamDate)
+    {
+        try {
+
+            $output = "";
+            $headerFields = [ 
+                'SN','ENROLLMENT', 'REFERENCE NO.','STUDENT NAME', 'REGIONAL CENTER', 'PREVIOUS BOARD NAME', 'PREVIOUS BOARD ENROLLMENT','YEAR OF PASSING'
+                ];
+            
+            if($allowExamDate) {
+               $headerFields[] =  'EXAM DATE';
+            }
+            
+            $headerSubjectFields = [
+                'SUB1', 'TH1', 'PR1', 'TOT1','SUB2', 'TH2', 'PR2', 'TOT2','SUB3', 'TH3', 'PR3', 'TOT3', 'SUB4', 'TH4', 'PR4', 'TOT4', 'SUB5', 'TH5', 'PR5', 'TOT5', 'SUB6', 'TH6', 'PR6', 'TOT6'
+            ];
+            
+            $headerFields = \yii\helpers\ArrayHelper::merge($headerFields, $headerSubjectFields);
+            for ($f = 0; $f < count($headerFields); $f++) {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+            $output .= "\r\n";
+            $i = 1;
+            
+            foreach ($students as $student) {
+                $output .= '"' . $i . '",';
+                $output .= '"' . $student['enrollment_no'] . '",';
+                $output .= '"' . $student['reference_no'] . '",';
+                $output .= '"' . $student['name'] . '",';
+                $output .= '"' . $student['regionalName'] .'('.$student['regionalCode'].')' .  '",';
+                $output .= '"' . $student['boardName']  .'('.$student['boardCode'].')' .  '",';
+                $output .= '"' . $student['previous_roll_number']. '",';
+                $output .= '"' . $student['previous_year_of_passing'] . '",';
+                if($allowExamDate) {
+                     $output .= '"' . $student['confirm_date'] . '",';
+                }
+                if(!empty($student['toc'])) {
+                    foreach($student['toc'] as $subject) {
+                        $output .= '"' . $subject['subject_name'] .'('.$subject['subject_code'].')' . '",';
+                        $output .= '"' . $subject['transfer_of_credit_thory_mark'] . '",';
+                        $output .= '"' . $subject['transfer_of_credit_practical_mark'] . '",';
+                        $output .= '"' . $subject['total'] . '",';
+                    }
+                }
+                $output .= "\r\n";
+                $i++;
+            }
+
+            $filename = "toc_students_" . time() . '.csv';
             header('Content0-type: text/csv');
             header('Content-Disposition: attachment; filename=' . $filename);
             print $output;

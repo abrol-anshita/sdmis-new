@@ -9,6 +9,7 @@ use yii\bootstrap\ActiveForm;
 $this->title = 'Login';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
+<?= $this->render('/layouts/partials/flash-message.php') ?>
 <?php $form = ActiveForm::begin(['id' => 'login-form', 'options'=>['class'=> 'login__main', 'autocomplete' => 'off']]); ?>
 <div class="login__content is__form">
     <form class="login__content-form">

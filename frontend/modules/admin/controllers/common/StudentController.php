@@ -215,19 +215,32 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         if (!isset($postParams['reason']) || empty($postParams['reason'])) {
             throw new \components\exceptions\AppException('Oops! Document rejection reason can not be empty.');
         }
+        
+        if (!Yii::$app->user->hasMakerRole() 
+                && !Yii::$app->user->hasOnDemandMakerRole() 
+                && !Yii::$app->user->hasSubAdminRole() 
+                && !Yii::$app->user->hasAdminRole() 
+                && !Yii::$app->user->hasVerifierRole() 
+                && !Yii::$app->user->hasOnDemandCheckerRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
 
         $model = $this->findByModel($postParams['studentGuid']);
         $this->__validateAccess($model);
 
         try {
-            $data = [
-                'student_id' => $model->id,
-                'message' => $postParams['reason'],
-                'type' => \common\models\Notification::TYPE_DOC_REQUIRED,
-                'user_created_by' => Yii::$app->user->id
-            ];
+            
+            $model->application_status = Student::APPLICATION_STATUS_DOC_REQUIRED;
+            if ($model->save(TRUE, ['application_status'])) {
+                $data = [
+                    'student_id' => $model->id,
+                    'message' => $postParams['reason'],
+                    'type' => \common\models\Notification::TYPE_DOC_REQUIRED,
+                    'user_created_by' => Yii::$app->user->id
+                ];
 
-            (new \common\models\Notification)->saveNotification($data);
+                (new \common\models\Notification)->saveNotification($data);
+            }
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
@@ -262,6 +275,46 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
 
         return $this->render('short_fee', [
                     'model' => $feeModel,
+                    'saved' => 0,
+        ]);
+    }
+    
+    public function actionEditBasicDetail($guid)
+    {
+        $studentModel = $this->findByModel($guid);
+        if($studentModel->pay_status !== \common\models\Student::PAY_STATUS_PAID){
+            throw new \components\exceptions\AppException('You can not update this student\'s record!!');
+        }
+        
+        if($studentModel->existing_learner != 0){
+            throw new \components\exceptions\AppException('You can not update this student\'s record. This student is an existing learner !!');
+        }
+        
+        if(!in_array($studentModel->application_status, [
+            \common\models\Student::APPLICATION_STATUS_PENDING,
+            \common\models\Student::APPLICATION_STATUS_DOC_REQUIRED
+        ])){
+            throw new \components\exceptions\AppException('You can not update this student\'s record!!');
+        }
+
+        if (!\Yii::$app->user->hasSuperAdminRole() && !\Yii::$app->user->hasAdminRole() && !\Yii::$app->user->hasSubAdminRole() 
+                    && !\Yii::$app->user->hasVerifierRole() && !\Yii::$app->user->hasMakerRole() 
+                            && !\Yii::$app->user->hasOnDemandCheckerRole() && !\Yii::$app->user->hasOnDemandMakerRole()){
+            throw new \components\exceptions\AppException('You can not update this student\'s record!!');
+        }
+        
+        $model = new \frontend\modules\admin\models\BasicDetailForm;
+        $model->setAttributes($studentModel->getAttributes(), false);
+        $model->date_of_birth = date('d-m-Y', strtotime($studentModel->date_of_birth));
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('Basic Details updated successfully.');
+                return $this->redirect(['view-details', 'guid' => $guid]);
+            }
+        }
+
+        return $this->render('basic_detail', [
+                    'model' => $model,
                     'saved' => 0,
         ]);
     }
@@ -518,12 +571,32 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 || Yii::$app->user->hasOnDemandMakerRole()
                 || Yii::$app->user->hasSubAdminRole()
                 || Yii::$app->user->hasAdminRole()) {
-            if ($model->application_status == \common\models\Student::APPLICATION_STATUS_APPROVED) {
+            
+            if($model->stream_code == Stream::STREAM_2CODE){
+                $checkConfirmDate = \common\models\BlockDate::checkConfirmDate([
+                    'streamCode' => $model->stream_code,
+                    'blockCode' => $model->block_code
+                ]);
+                if($checkConfirmDate){
+                    throw new \components\exceptions\AppException('Student approval is now closed  for stream -'.$model->stream_code);
+                }
+            }
+            
+            if(!Yii::$app->user->hasOnDemandMakerRole() 
+                    && $model->stream_code == Stream::STREAM_2CODE && $postParams['status'] == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
+                $applicationStatus = \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED;
+            }
+            else {
+               $applicationStatus = Student::APPLICATION_STATUS_APPROVED; 
+            }
+            
+            if ($model->application_status == $applicationStatus) {
                 throw new \components\exceptions\AppException('Oops! Student admission has been already approved.');
             }
+            
             $model->approved_by = Yii::$app->user->id;
             $model->approved_on = time();
-            $model->application_status = \common\models\Student::APPLICATION_STATUS_APPROVED;
+            $model->application_status = $applicationStatus;
             $updateAttr = ['approved_by', 'approved_on', 'application_status'];
         }
 
@@ -537,16 +610,23 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                         || Yii::$app->user->hasAdminRole()) {
                     
                     // Add notification 
-                      $data = [
+                    $message = 'Admission confirmed';
+                    $type = \common\models\Notification::TYPE_CONFIRM_ADMISSION;
+                    if ($model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
+                        $message = 'Admission provisionally confirmed';
+                        $type = \common\models\Notification::TYPE_PROVISIONAL_CONFIRM_ADMISSION;
+                    }
+
+                    $data = [
                         'student_id' => $model->id,
-                        'type' => \common\models\Notification::TYPE_CONFIRM_ADMISSION,
-                        'message' => isset($postParams['message']) ? $postParams['message'] : 'Admission confirmed',
+                        'type' => $type,
+                        'message' => isset($postParams['message']) && !empty($postParams['message']) ? $postParams['message'] : $message,
                         'user_created_by' => Yii::$app->user->id
                     ];
                     (new \common\models\Notification)->saveNotification($data);
 
 
-                    if (empty($model->enrollment_no) && $model->application_status == Student::APPLICATION_STATUS_APPROVED) {
+                    if (empty($model->enrollment_no) && ($model->application_status == Student::APPLICATION_STATUS_APPROVED || $model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED)) {
 
                         if ($model->stream_code === Stream::STREAM_1CODE) {
                             if (!(new Student)->assignFirstStreamEnrollment($model->id)) {
@@ -635,6 +715,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             }
         }
         catch (\Exception $ex) {
+            print_r($ex->getMessage());die;
             throw new \components\exceptions\AppException($ex->getMessage());
         }
 

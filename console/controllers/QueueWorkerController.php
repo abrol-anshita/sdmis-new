@@ -1,0 +1,144 @@
+<?php
+namespace console\controllers;
+
+use Yii;
+use common\models\BeanstalkJob;
+
+/**
+ * Description of AmazonSqsController
+ *
+ * @author Pawan Kumar
+ */
+class QueueWorkerController extends \yii\console\Controller
+{
+    const JOB_ERROR = 0;
+    const JOB_SUCCESS = 1;
+    const MAX_COUNT_GC = 2; //To avoid memory leaks, the process will exist after MAX_COUNT_GC executions
+    
+    public function actionIndex()
+    {
+        $gcCounter = 0;
+        while(TRUE) {
+            
+            //Retrive a message/job from queue. there is a long polling of 15 seconds enabled at queue level.
+            $result = Yii::$app->amazonSqs->receiveMessages();
+            
+            //lets close the db connection after getting the messags
+            Yii::$app->db->close();
+            
+            //increasing the number of times a process has executed.
+            $gcCounter++;
+            
+            if(isset($result['Messages']) && !empty($result['Messages'])) {
+                $messages = $result['Messages'];
+                foreach ($messages as $message) {
+                    if(!isset($message['MessageId']) || empty($message['Body'])) {
+                        continue;
+                    }
+                    
+                    $messageId = $message['MessageId'];
+                    $receiptHandle = $message['ReceiptHandle']; // Required to delete a message
+                    $body = \yii\helpers\Json::decode($message['Body']);
+                    
+                    if(!isset($body['tubeName']) || empty($body['tubeName'])) {
+                        continue;
+                    }
+
+                    $tube = $body['tubeName'];
+                    $beanstalkJobId = $body['beanstalkJobId'];
+
+                    try {
+                        
+                        //Check job is in waiting condition
+                        $checkBeanstalkCount = 0;
+                        while($checkBeanstalkCount < 3) {
+                            $beanstalkJobArr = BeanstalkJob::getJobByBeanstalkID($beanstalkJobId);
+                            if(empty($beanstalkJobArr) && $beanstalkJobId > 0) {
+                                sleep(2);                                
+                                $checkBeanstalkCount++;
+                            } 
+                            else {
+                                break;
+                            }
+                        }                        
+                        
+                        //Delete from amazon if db record absent, or job has error, or job is completed
+                        if(empty($beanstalkJobArr) || $beanstalkJobArr['is_completed'] == BeanstalkJob::JOB_ERROR || $beanstalkJobArr['is_completed'] == BeanstalkJob::JOB_COMPLETED) {
+                            if(isset($receiptHandle) && !empty($receiptHandle)) {
+                                Yii::$app->amazonSqs->deleteMessage($receiptHandle);
+                            }
+                            continue;
+                        }
+                        //Job is in process && created less then 15 mins ago then skip
+                        if($beanstalkJobArr['is_completed'] == BeanstalkJob::JOB_IN_PROCESS &&  time() < ($beanstalkJobArr['created_at'] + 15*60) ) {
+                            continue;
+                        }
+                        
+                        //Update job to in process
+                        BeanstalkJob::setJobInProcess($messageId, $beanstalkJobId);
+                        
+                        //Execute specific worker based on tube
+                        switch($tube) {
+                            case BeanstalkJob::SOCIAL_PULL_TUBE_NAME:
+                                self::processSocialPull($body, $messageId);
+                                break;
+                            default:
+                                throw new \components\exceptions\LogException("Invalid SQS Queue Message Tube Name : " . $tube);
+                        }
+                    } 
+                    catch (\Exception $ex) {
+                        BeanstalkJob::appendJobLog($messageId, $beanstalkJobId, $ex->getMessage());
+                        BeanstalkJob::setJobAsError($messageId, $beanstalkJobId);
+                    }
+
+                    //Delete a message, deletion is mandatory else message will be returned again & again
+                    //NOTE: message will never be deleted by amazon                    
+                    if(isset($receiptHandle) && !empty($receiptHandle)) {
+                        Yii::$app->amazonSqs->deleteMessage($receiptHandle);
+                    }
+                    
+                    //lets close the db connection if any model opened any connection
+                    Yii::$app->db->close();
+                }
+            }
+            else if(Yii::$app->amazonSqs->error !== null) {
+                throw new \components\exceptions\LogException("SQS Queue Error : " . Yii::$app->amazonSqs->error);
+            }
+            
+            if($gcCounter >= self::MAX_COUNT_GC) {
+                break;
+            }
+        }
+    }
+    
+    private static function processPayuScheduler($data, $jobId)
+    {
+        if (empty($data) || empty($jobId)) {
+            return self::JOB_ERROR;
+        }
+
+        if (!isset($data['transactionIds']) || empty($data['transactionIds'])) {
+            return self::JOB_ERROR;
+        }
+
+        $beanstalkJobId = $data['beanstalkJobId'];
+        try {
+            $transactionModel = new \common\models\Transaction;
+            if (!$transactionModel->processPayuScheduler($data['transactionIds'])) {
+                BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
+                BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $transactionModel->schedulerJobError);
+                return self::JOB_ERROR;
+            }
+            else {
+                BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);
+            }
+        }
+        catch (\Exception $ex) {
+            BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ex->getMessage());
+            BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
+            return self::JOB_ERROR;
+        }
+        
+        return self::JOB_SUCCESS;
+    }
+}

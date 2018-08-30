@@ -300,41 +300,42 @@ class PaymentController extends HomeController {
                 $studentFeesModel = \common\models\StudentFee::findById($transactionModel->student_fees_id, [
                     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                 ]);
-                if(!empty($studentFeesModel)){
+                if(!empty($studentFeesModel) && $studentModel->pay_status == \common\models\Student::PAY_STATUS_PAID){
                     $studentFeesModel->status = 1;
                     $studentFeesModel->save();
                 }
+                
+                if($studentModel->pay_status == \common\models\Student::PAY_STATUS_PAID){
+                    // save into transaction log
+                    $transactionLogModel = new \common\models\base\TransactionLog;
+                    $transactionLogModel->isNewRecord = TRUE;
+                    $transactionLogModel->transaction_id = $transactionId;
+                    $transactionLogModel->request_type = 'RESPONSE';
+                    $transactionLogModel->log = \yii\helpers\Json::encode($params);
+                    $transactionLogModel->save();
+
+                    if(Yii::$app->student->identity->stream_code < 3){
+                        \common\models\StudyCenterSeat::calculateSeats($studentModel->study_center_id);
+                        \common\models\Student::generateReferenceNumber(Yii::$app->student->identity->id);
+                        \common\models\Student::sendPaymentSuccessEmail(Yii::$app->student->identity->id);
+
+                    }else{
+                        \common\models\ExamOnDemand::calculateSeats(Yii::$app->student->identity->id);
+                        \common\models\Student::sendPaymentSuccessEmail(Yii::$app->student->identity->id);
+                        if (Yii::$app->student->identity->existing_learner == 1) {
+                            $studentModel->application_status = \common\models\Student::APPLICATION_STATUS_APPROVED;
+                            $res = $studentModel->save();
+                        }else{
+                           \common\models\Student::generateReferenceNumber(Yii::$app->student->identity->id);
+                        }
+                    }
+                }
             }
-            // save into transaction log
-            $transactionLogModel = new \common\models\base\TransactionLog;
-            $transactionLogModel->isNewRecord = TRUE;
-            $transactionLogModel->transaction_id = $transactionId;
-            $transactionLogModel->request_type = 'RESPONSE';
-            $transactionLogModel->log = \yii\helpers\Json::encode($params);
-            $transactionLogModel->save();
-            
             $transaction->commit();
             $session->setFlash($message['type'], $message['message']);
             $session->remove($payuSessionKey);
             $session->remove(Yii::$app->student->identity->id.'-'. \common\models\StudentFee::MODULE_REGISTRATION);
             $session->remove(Yii::$app->student->identity->id.'-'. 'studentFeeId');
-            
-            if(Yii::$app->student->identity->stream_code < 3){
-
-                \common\models\StudyCenterSeat::calculateSeats($studentModel->study_center_id);
-                \common\models\Student::generateReferenceNumber(Yii::$app->student->identity->id);
-                \common\models\Student::sendPaymentSuccessEmail(Yii::$app->student->identity->id);
-
-            }else{
-                \common\models\ExamOnDemand::calculateSeats(Yii::$app->student->identity->id);
-                \common\models\Student::sendPaymentSuccessEmail(Yii::$app->student->identity->id);
-                if (Yii::$app->student->identity->existing_learner == 1) {
-                    $studentModel->application_status = \common\models\Student::APPLICATION_STATUS_APPROVED;
-                    $res = $studentModel->save();
-                }else{
-                   \common\models\Student::generateReferenceNumber(Yii::$app->student->identity->id);
-                }
-            }
             
         } catch (Exception $ex) {
             $transaction->rollBack();

@@ -4,8 +4,12 @@
             <div class="col-12">
                 <div class="student-dashboard__content">
                     <?= $this->render('partials/_dashboard-header.php'); ?>
+                    
                     <div class="counters__wrapper">
                         <div class="row">
+                            <div class="col-12" style="margin-top:40px;">
+                            <?= $this->render('/layouts/partials/flash-message.php') ?>
+                            </div>
                             <div class="col-12">
                                 <div class="page__head">
                                     Admission Form
@@ -31,7 +35,7 @@
                                         <div class="counters__wrapper__main--tile__action">
                                             <?php if(\common\models\StudentFee::checkShortFee(Yii::$app->student->identity->id)): ?>
                                                 <ul> 
-                                                    <a href="<?= \yii\helpers\Url::toRoute(['/registration/short-fee'])?>"><li>Pay Short Fee</li></a>
+                                                    <a href="<?= \yii\helpers\Url::toRoute(['/registration/short-fee'])?>"><li><strong>Pay Short Fee</strong></li></a>
                                                 </ul>
                                             <?php endif; ?>
                                             <ul> 
@@ -73,7 +77,7 @@
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <?php if(Yii::$app->student->identity->pay_status === \common\models\Student::PAY_STATUS_PAID && \common\models\StudentPreviousSubject::checkTocSubject()): ?>
+                                                <?php if(Yii::$app->student->identity->pay_status === \common\models\Student::PAY_STATUS_PAID && Yii::$app->student->identity->application_status === \common\models\Student::APPLICATION_STATUS_APPROVED && \common\models\StudentPreviousSubject::checkTocSubject()): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/print-form'])?>" target="_blank">Admission Form</a></li>
                                                 <?php endif;  ?>
                                                 <?php if(Yii::$app->student->identity->application_status === \common\models\Student::APPLICATION_STATUS_APPROVED && Yii::$app->student->identity->existing_learner == 0): ?>

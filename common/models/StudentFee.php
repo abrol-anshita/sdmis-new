@@ -245,7 +245,7 @@ class StudentFee extends BaseStudentFee
                 }else{
                     foreach ($feeDetail as $value) {
                         if ($value['fee_type_id'] == 'gen_category_male_fee' && Yii::$app->student->identity->gender == 'male' 
-                                && Yii::$app->student->identity->social_class_id == 1) {
+                                && (Yii::$app->student->identity->social_class_id == 1 || Yii::$app->student->identity->social_class_id == 4)) {
                             $list[$value['fee_type_id']][] = $amount = ($value['amount']);
                             $list[$value['fee_type_id']][] = $value['amount'];
                             $list[$value['fee_type_id']][] = 1;
@@ -253,7 +253,7 @@ class StudentFee extends BaseStudentFee
                         }
 
                         if ($value['fee_type_id'] == 'gen_category_female_fee' && Yii::$app->student->identity->gender == 'female' 
-                                && Yii::$app->student->identity->social_class_id == 1) {
+                                && (Yii::$app->student->identity->social_class_id == 1 || Yii::$app->student->identity->social_class_id == 4)) {
                             $list[$value['fee_type_id']][] = $amount = ($value['amount']);
                             $list[$value['fee_type_id']][] = $value['amount'];
                             $list[$value['fee_type_id']][] = 1;
@@ -261,14 +261,15 @@ class StudentFee extends BaseStudentFee
                         }
 
                         if ($value['fee_type_id'] == 'gen_category_female_fee' && Yii::$app->student->identity->gender == 'transgender' 
-                                && Yii::$app->student->identity->social_class_id == 1) {
+                                && (Yii::$app->student->identity->social_class_id == 1 || Yii::$app->student->identity->social_class_id == 4)) {
                             $list[$value['fee_type_id']][] = $amount = ($value['amount']);
                             $list[$value['fee_type_id']][] = $value['amount'];
                             $list[$value['fee_type_id']][] = 1;
                             $totalFees += $amount;
                         }
 
-                        if ($value['fee_type_id'] == 'exempted_category_fee' && Yii::$app->student->identity->social_class_id !== 1) {
+                        if ($value['fee_type_id'] == 'exempted_category_fee' 
+                                && !in_array(Yii::$app->student->identity->social_class_id, [1, 4])) {
                             $list[$value['fee_type_id']][] = $amount = ($value['amount']);
                             $list[$value['fee_type_id']][] = $value['amount'];
                             $list[$value['fee_type_id']][] = 1;
@@ -276,7 +277,8 @@ class StudentFee extends BaseStudentFee
                         }
 
                         if ($value['fee_type_id'] == 'gen_category_male_fee_additional_subject' && $additionalSubjectCount > 0 
-                                && Yii::$app->student->identity->gender == 'male' && Yii::$app->student->identity->social_class_id == 1) {
+                                && Yii::$app->student->identity->gender == 'male' 
+                                && (Yii::$app->student->identity->social_class_id == 1 || Yii::$app->student->identity->social_class_id == 4)) {
                             $list[$value['fee_type_id']][] = $amount = ($value['amount'] * $additionalSubjectCount);
                             $list[$value['fee_type_id']][] = $value['amount'];
                             $list[$value['fee_type_id']][] = $additionalSubjectCount;
@@ -284,7 +286,8 @@ class StudentFee extends BaseStudentFee
                         }
 
                         if ($value['fee_type_id'] == 'gen_category_female_fee_addtional_subject' && $additionalSubjectCount > 0 
-                                && Yii::$app->student->identity->gender == 'female' && Yii::$app->student->identity->social_class_id == 1) {
+                                && Yii::$app->student->identity->gender == 'female' 
+                                && (Yii::$app->student->identity->social_class_id == 1 || Yii::$app->student->identity->social_class_id == 4)) {
                             $list[$value['fee_type_id']][] = $amount = ($value['amount'] * $additionalSubjectCount);
                             $list[$value['fee_type_id']][] = $value['amount'];
                             $list[$value['fee_type_id']][] = $additionalSubjectCount;
@@ -292,7 +295,8 @@ class StudentFee extends BaseStudentFee
                         }
 
                         if ($value['fee_type_id'] == 'gen_category_female_fee_addtional_subject' && $additionalSubjectCount > 0 
-                                && Yii::$app->student->identity->gender == 'transgender' && Yii::$app->student->identity->social_class_id == 1) {
+                                && Yii::$app->student->identity->gender == 'transgender' 
+                                && (Yii::$app->student->identity->social_class_id == 1 || Yii::$app->student->identity->social_class_id == 4)) {
                             $list[$value['fee_type_id']][] = $amount = ($value['amount'] * $additionalSubjectCount);
                             $list[$value['fee_type_id']][] = $value['amount'];
                             $list[$value['fee_type_id']][] = $additionalSubjectCount;
@@ -300,10 +304,17 @@ class StudentFee extends BaseStudentFee
                         }
 
                         if ($value['fee_type_id'] == 'extemped_category_fee_additional_subject' && $additionalSubjectCount > 0 
-                                && Yii::$app->student->identity->social_class_id !== 1) {
+                                && !in_array(Yii::$app->student->identity->social_class_id, [1, 4])) {
                             $list[$value['fee_type_id']][] = $amount = ($value['amount'] * $additionalSubjectCount);
                             $list[$value['fee_type_id']][] = $value['amount'];
                             $list[$value['fee_type_id']][] = $additionalSubjectCount;
+                            $totalFees += $amount;
+                        }
+                        
+                        if ($value['fee_type_id'] == 'toc_fee_per_subject' && $previousTocSubjectsCount > 0) {
+                            $list[$value['fee_type_id']][] = $amount = ($value['amount'] * $previousTocSubjectsCount);
+                            $list[$value['fee_type_id']][] = $value['amount'];
+                            $list[$value['fee_type_id']][] = $previousTocSubjectsCount;
                             $totalFees += $amount;
                         }
 
