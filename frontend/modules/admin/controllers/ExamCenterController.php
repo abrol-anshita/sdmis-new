@@ -207,7 +207,7 @@ class ExamCenterController extends AdminController
         ];
 
         $todayExamList = \common\models\ExamOnDemand::findByExamCenterCode($examCenterModel['code'], $examCenterParams);
-        $template = $this->renderPartial('partials/_subject-list.php', ['exams' => $todayExamList]);
+        $template = $this->renderPartial('partials/_subject-list.php', ['exams' => $todayExamList, 'examCenterModel' => $examCenterModel]);
 
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
     }

@@ -18,7 +18,7 @@ $this->registerJs('ExamCenterController.summary()');
                     </div>
                     <!-- End calendar view -->
                     <div class="examCenterSubjects">
-                        <?= $this->render('partials/_subject-list.php', ['exams' => $todayExams]) ?>
+                        <?= $this->render('partials/_subject-list.php', ['exams' => $todayExams, 'examCenterModel' => $examCenterModel]) ?>
                     </div>
                 </div> 
             </div>
