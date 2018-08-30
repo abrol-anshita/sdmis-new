@@ -176,7 +176,7 @@ class StudentSearch extends \common\models\Student
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
 
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
-            $query->andFilterWhere(['student.is_nepia' => Student::IS_NEPIA_NO]);
+            $query->andWhere('student.is_nepia IS NULL OR student.is_nepia = :isNepia', [':isNepia' => Student::IS_NEPIA_NO]);
 
             if ($this->approved) {
                 $query->andWhere(['IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
