@@ -713,6 +713,10 @@ class RegistrationForm extends \yii\base\Model {
             $student->is_nepia = 0;
         }
         
+        if(empty($student->is_army_ward)){
+            $student->is_army_ward = 0;
+        }
+        
         if (empty($student->guid)) {
             $student->is_ftl = 1;
             if($student->existing_learner == 1){
