@@ -273,6 +273,10 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             throw new \components\exceptions\AppException('You can not update this student\'s record!!');
         }
         
+        if($studentModel->existing_learner != 0){
+            throw new \components\exceptions\AppException('You can not update this student\'s record. This student is an existing learner !!');
+        }
+        
         if(!in_array($studentModel->application_status, [
             \common\models\Student::APPLICATION_STATUS_PENDING,
             \common\models\Student::APPLICATION_STATUS_DOC_REQUIRED
