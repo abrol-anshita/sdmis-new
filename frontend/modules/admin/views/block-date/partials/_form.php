@@ -83,7 +83,16 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <div class="row">
-    <div class="col-md-12 col-sm-12 col-xs-12">
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+            $form->field($model, 'last_confirm_date')->textInput([
+                'autofocus' => false,
+                'class' => 'c9n-ippt extension__date',
+                'placeholder' => 'From Date'
+            ]);
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'is_active', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
