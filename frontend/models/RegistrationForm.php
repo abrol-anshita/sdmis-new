@@ -708,6 +708,11 @@ class RegistrationForm extends \yii\base\Model {
         if(empty($student->regional_code)){
             $student->regional_code = NULL;
         }
+        
+        if(empty($student->is_nepia)){
+            $student->is_nepia = 0;
+        }
+        
         if (empty($student->guid)) {
             $student->is_ftl = 1;
             if($student->existing_learner == 1){
