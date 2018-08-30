@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <title>Registration Summary</title>
-    <link rel="stylesheet" type="text/css" media="screen" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/css/style.css" />
-    <link rel="stylesheet" type="text/css" media="print" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/css/print.css" />
+    <link rel="stylesheet" type="text/css" media="screen" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/deploy/style.css?rel=<?= Yii::$app->params['cacheBustingTimestamp']?>" />
+    <link rel="stylesheet" type="text/css" media="print" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/deploy/print.css?rel=<?= Yii::$app->params['cacheBustingTimestamp']?>" />
     <style type="text/css" media="print">
         @page {
             size: auto;   /* auto is the initial value */

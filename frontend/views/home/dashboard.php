@@ -6,13 +6,17 @@
                     <?= $this->render('partials/_dashboard-header.php'); ?>
                     
                     <div class="counters__wrapper">
-                        <div class="row">
-                            <div class="col-12" style="margin-top:40px;">
-                            <?= $this->render('/layouts/partials/flash-message.php') ?>
-                            </div>
+                        <div class="row">  
                             <div class="col-12">
+                                <?= $this->render('/layouts/partials/flash-message.php') ?> 
                                 <div class="page__head">
-                                    Admission Form
+                                    <div class="page__head-category">
+                                        Admission
+                                    </div>
+                                    <div class="page__head-applied">
+                                        <span class="stream-for">Stream <?= Yii::$app->student->identity->stream_code ?></span>
+                                        <span class="course-for"><?= \common\models\course::getNameByCode(Yii::$app->student->identity->course_code) ?></span>
+                                    </div>
                                 </div>
                                 <div class="counters__wrapper__main">
                                     <div class="counters__wrapper__main--tile clr1"> 
