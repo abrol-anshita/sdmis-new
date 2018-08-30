@@ -1,4 +1,4 @@
-<div class="col-12" style="margin-top:40px;">
+<div class="flash--message">
     <?php
     foreach (Yii::$app->session->getAllFlashes() as $key => $message):
         ?>

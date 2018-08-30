@@ -301,6 +301,10 @@
         @include margin-top(15);  
     }
 } 
+.flash--message {
+    width: $viewportSize;
+    @include margin-top(30);
+}
 .otp-highlight {
     width: $viewportSize;
     text-align: center;
