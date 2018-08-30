@@ -92,4 +92,29 @@ class BlockDate extends BaseBlockDate
         return self::findByParams($params);
     }
     
+    public static function checkConfirmDate($params = [])
+    {
+        if(empty($params)){
+            return false;
+        }
+        if(empty($params['streamCode']) || empty($params['blockCode'])){
+            return false;
+        }
+        $blockDateModel = self::findByStreamCode($params['streamCode'], [
+            'blockCode' => $params['blockCode']
+        ]);
+        
+        if(empty($blockDateModel) || empty($blockDateModel['last_confirm_date'])){
+            return false;
+        }
+        
+        $currentDateTime = date('Y-m-d H:i:s');
+        $confirmDateTime = date('Y-m-d 24:00:00', strtotime($blockDateModel['last_confirm_date']));
+        if($currentDateTime > $confirmDateTime){
+            return true;
+        }
+        
+        return false;
+    }
+    
 }

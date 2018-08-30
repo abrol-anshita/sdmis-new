@@ -220,12 +220,11 @@ $this->registerJs('CommonStudentController.export();');
                                         'delete' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                         'hall-ticket' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                         'id-card' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole(),
-//                                        'print' => Yii::$app->user->hasSuperAdminRole() || Yii::$app->user->hasAdminRole() || 
-//                                                    Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || 
-//                                                    Yii::$app->user->hasOnDemandMakerRole(),
+                                        'print' => Yii::$app->user->hasSuperAdminRole() || Yii::$app->user->hasAdminRole() ||
+                                                    Yii::$app->user->hasOnDemandMakerRole(),
                                         'transaction' => Yii::$app->user->hasAccountantRole()
                                     ],
-                                    'template' => '{view}{bookStatus}{delete}{hall-ticket}{id-card}{transaction}',
+                                    'template' => '{view}{bookStatus}{delete}{hall-ticket}{id-card}{transaction}{print}',
                                     'buttons' => [
                                         'view' => function ($url, $model, $key) use($actionUrl) {
                                             return Html::a('<i class="fa fa-eye"></i>', (isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ), [
@@ -263,13 +262,13 @@ $this->registerJs('CommonStudentController.export();');
                                                         'class' => 'delete deleteRecord'
                                             ]);
                                         },
-//                                        'print' => function ($url, $model, $key) {
-//                                            return Html::a('<i class="fa fa-file"></i>', yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]), [
-//                                                        'title' => Yii::t('yii', 'Print'),
-//                                                        'target' => '_blank',
-//                                                        'class' => 'icons__edit'
-//                                            ]);
-//                                        },
+                                        'print' => function ($url, $model, $key) {
+                                            return Html::a('<i class="fa fa-file"></i>', yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]), [
+                                                        'title' => Yii::t('yii', 'Print'),
+                                                        'target' => '_blank',
+                                                        'class' => 'icons__edit'
+                                            ]);
+                                        },
                                         'transaction' => function ($url, $model, $key) {
                                             return Html::a('<i class="fa fa-money"></i>', yii\helpers\Url::toRoute(['view-transaction', 'guid' => $model->guid]), [
                                                         'title' => Yii::t('yii', 'Transaction'),

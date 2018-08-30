@@ -310,6 +310,13 @@ class StudentFee extends BaseStudentFee
                             $list[$value['fee_type_id']][] = $additionalSubjectCount;
                             $totalFees += $amount;
                         }
+                        
+                        if ($value['fee_type_id'] == 'toc_fee_per_subject' && $previousTocSubjectsCount > 0) {
+                            $list[$value['fee_type_id']][] = $amount = ($value['amount'] * $previousTocSubjectsCount);
+                            $list[$value['fee_type_id']][] = $value['amount'];
+                            $list[$value['fee_type_id']][] = $previousTocSubjectsCount;
+                            $totalFees += $amount;
+                        }
 
                         if ($value['fee_type_id'] == 'application_form_fee') {
                             $list[$value['fee_type_id']][] = $amount = $value['amount'];

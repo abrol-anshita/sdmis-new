@@ -572,6 +572,16 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 || Yii::$app->user->hasSubAdminRole()
                 || Yii::$app->user->hasAdminRole()) {
             
+            if($model->stream_code == Stream::STREAM_2CODE){
+                $checkConfirmDate = \common\models\BlockDate::checkConfirmDate([
+                    'streamCode' => $model->stream_code,
+                    'blockCode' => $model->block_code
+                ]);
+                if($checkConfirmDate){
+                    throw new \components\exceptions\AppException('Student approval is now closed  for stream -'.$model->stream_code);
+                }
+            }
+            
             if(!Yii::$app->user->hasOnDemandMakerRole() 
                     && $model->stream_code == Stream::STREAM_2CODE && $postParams['status'] == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
                 $applicationStatus = \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED;
