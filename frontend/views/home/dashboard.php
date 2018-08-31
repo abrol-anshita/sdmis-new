@@ -15,7 +15,7 @@
                                     </div>
                                     <div class="page__head-applied">
                                         <span class="stream-for">Stream <?= Yii::$app->student->identity->stream_code ?></span>
-                                        <span class="course-for"><?= \common\models\course::getNameByCode(Yii::$app->student->identity->course_code) ?></span>
+                                        <span class="course-for"><?= common\models\Course::getNameByCode(Yii::$app->student->identity->course_code) ?></span>
                                     </div>
                                 </div>
                                 <div class="counters__wrapper__main">
