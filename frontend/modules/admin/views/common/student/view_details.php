@@ -90,6 +90,9 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
             <?php if($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED):?>
                 <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
             <?php endif;?>
+            <div class="fullwidth">
+                <a class="button blue pull-left small" href="<?= \yii\helpers\Url::toRoute(['admin-comment', 'guid' => $model->guid]) ?>" target="_blank"> <i class="fa fa-list" aria-hidden="true"></i> Admin Comments </a>
+            </div>
             <div class="clearfix"></div>
             <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span>
                 <?php if($model->pay_status == \common\models\Student::PAY_STATUS_PAID && ($model->application_status == \common\models\Student::APPLICATION_STATUS_PENDING || $model->application_status == \common\models\Student::APPLICATION_STATUS_DOC_REQUIRED )): ?>
