@@ -28,7 +28,7 @@ class HomeController extends AppController
                                 'roles' => ['?'],
                             ],
                             [
-                                'actions' => ['dashboard', 'print-form', 'payment-receipt', 'fees'],
+                                'actions' => ['dashboard', 'print-form', 'payment-receipt', 'fees', 'notification'],
                                 'allow' => true,
                                 'roles' => ['@'],
                             ],
@@ -92,6 +92,14 @@ class HomeController extends AppController
         return $this->render('fees'); 
     }
     
+    public function actionNotification()
+    {
+        $comments = \common\models\Notification::getStudentOtherComments(Yii::$app->student->identity->id);
+        return $this->render('notification', [
+            'comments' => $comments
+        ]);
+    }
+    
     public function actionFirst()
     {
         return $this->render('first');
@@ -122,10 +130,7 @@ class HomeController extends AppController
     {
         return $this->render('e-services');
     }
-    public function actionNotification()
-    {
-        return $this->render('notification');
-    }
+   
     public function actionNotificationDetail()
     {
         return $this->render('notification-detail');

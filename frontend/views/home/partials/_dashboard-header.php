@@ -33,7 +33,7 @@ use yii\helpers\Html;
                     <?php foreach (array_slice($comments, 0, 3) as $key => $comment) { ?>
                         <a class="dropdown-item" href="#"><?= $comment['message']?><span class="date"><?= date('D M d Y H:i:s', $comment['created_on']);?></span></a>
                     <?php }?>
-                    <a class="dropdown-item all--notify" href="#">View All</a>    
+                        <a class="dropdown-item all--notify" href="<?= \yii\helpers\Url::toRoute(['/home/notification']) ?>">View All</a>    
                 <?php endif; ?>
             </div> 
         </li>
