@@ -9,6 +9,7 @@
 namespace frontend\controllers;
 
 use Yii;
+use common\models\Student;
 /**
  * Description of TestController
  *
@@ -78,6 +79,20 @@ class TestController extends \yii\web\Controller
     public function actionPrint()
     {
         print_r(\Yii::$app->user->identity); die;
+    }
+    
+    public function actionGenerateReferenceNo()
+    {
+        $students = Student::find()
+                ->select('id')
+                ->where(['pay_status' => 1, 'existing_learner' => 0])
+                ->andWhere('reference_no IS NULL')
+                ->andWhere('regional_code is NOT NULL')
+                ->asArray()->all();
+
+        foreach ($students as $value) {
+            Student::generateReferenceNumber($value['id']);
+        }
     }
 
 }
