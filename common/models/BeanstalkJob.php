@@ -96,6 +96,15 @@ class BeanstalkJob extends BaseBeanstalkJob
 
         return $messageId;
     }
+    
+       
+    public static function getJobByBeanstalkID($beanstalkId)
+    {
+        return BeanstalkJob::find()
+                        ->where('id=:id', [':id' => $beanstalkId])
+                        ->asArray()
+                        ->one();
+    }
 
     public static function setJobInProcess($jobId, $beanstalkJobId = NULL)
     {

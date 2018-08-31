@@ -18,7 +18,7 @@ class PaymentController extends HomeController {
         $this->enableCsrfValidation = FALSE;
         
         if(\Yii::$app->session->get('paymentMethod') == 'UBI' || \Yii::$app->session->get('paymentMethod') == 'IDBI' || \Yii::$app->session->get('paymentMethod') == 'HDFC'){
-            $this->_setPayuConfig();
+            $this->_setPayuConfig(Yii::$app->session->get('paymentMethod'));
         }
         $this->_setIciciConfig();
 
@@ -858,10 +858,8 @@ class PaymentController extends HomeController {
     /**
      * Set payu configuration
      */
-    private function _setPayuConfig() {
-        $mode = Yii::$app->params['payu.enabled.payment.gateway'];
-        $payuParams = Yii::$app->params['payu'];
-        $this->payuObj = new \components\PayuMoney($payuParams);
+    private function _setPayuConfig($paymentMethod) {
+        $this->payuObj = new \components\PayuMoney(['paymentMethod' => $paymentMethod]);
     }
 
     /**

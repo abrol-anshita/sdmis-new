@@ -35,22 +35,9 @@ class AppController extends \yii\web\Controller
         Yii::$app->session->setFlash('error', $message);
     }
     
-    public function actionImportStudent()
+    public function actionDemo()
     {
-        ini_set("memory_limit", "-1");
-        set_time_limit(0);
-        $studentModel = \common\models\Student::find()
-                ->where('password_hash IS NULL')
-                ->limit(10000)
-                ->all();
-        if ($studentModel !== NULL) {
-            foreach ($studentModel as $student) {
-                $student->generateAuthKey();
-                $student->api_auth_token = \Yii::$app->security->generateRandomString();
-                $student->setPassword($student->mobile_no);
-                $student->save();
-            }
-        }
+        (new \common\models\Transaction)->processPayuScheduler([450802,450803,450801]);
         echo 'done'; die;
     }
     public function actionImportStudent1()

@@ -68,6 +68,10 @@ class Transaction extends BaseTransaction
             $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
         }
         
+        if (isset($params['guid'])) {
+            $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
+        }
+        
         if (isset($params['joinStudentFee'])) {
             $modelAQ->leftJoin('student_fee', 'student_fee.id = transaction.student_fees_id');
         } 
@@ -84,13 +88,15 @@ class Transaction extends BaseTransaction
             $modelAQ->andWhere($tableName . '.status =:payStatus', [':payStatus' => $params['payStatus']]);
         }
         
-        if (isset($params['inPayStatus'])) {
+        if (isset($params['inIds'])) {
+            $modelAQ->andWhere(['IN', $tableName.'.id', $params['inIds']]);
+        }
+
+         if (isset($params['inPayStatus'])) {
             $modelAQ->andWhere(['IN', $tableName.'.status', $params['inPayStatus']]);
         }
 
-        if (isset($params['guid'])) {
-            $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
-        }
+       
         
         if (isset($params['likeTransactionId'])) {
           $modelAQ->andFilterWhere(['like', $tableName.'.transaction_id', $params['likeTransactionId']]);
@@ -400,7 +406,7 @@ class Transaction extends BaseTransaction
             }
 
             $transactionData = ArrayHelper::getColumn($transactionModel, 'id');
-            $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob(['transactionData' => $transactionData]);
+            $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob(['transactionData' => $transactionData, 'paymentApi' => $paymentGateway]);
 
             Transaction::updateAll([
                 'is_processed' => self::IS_READY_TO_PROCESS,
@@ -412,19 +418,67 @@ class Transaction extends BaseTransaction
         return TRUE;
     }
 
-    public function processScheduler($transactionIds)
+    public function processScheduler($transactionIds, $paymentApi)
     {
         if (empty($transactionIds)) {
             return FALSE;
         }
-
-        $transactionModel = Transaction::findByParams(['inTransactionIds' => $transactionIds]);
+        
+        switch($paymentApi) {
+            case self::TYPE_PAYU:
+                $this->processPayuScheduler($transactionIds);
+            break;
+                
+        }
+        
+        return TRUE;
+    }
+    
+    public function processPayuScheduler($transactionIds)
+    {
+        $transactionModel = Transaction::findByParams([
+                    'selectCols' => [
+                        'id', 'transaction_id'
+                    ],
+                    'inIds' => $transactionIds,
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ]);
         if ($transactionModel == NULL || empty($transactionModel)) {
             return FALSE;
         }
         
-        
-        
+        $payuObj = new \components\PayuMoney();
+        $pendingTransactionIds = \yii\helpers\ArrayHelper::getColumn($transactionModel, 'transaction_id');
+        $payuResponse = $payuObj->verifyPayment($pendingTransactionIds);
+        if($payuResponse !== NULL && !empty($payuResponse)) {
+            foreach ($payuResponse['transaction_details'] as $response) {
+                $transactionId = $response['txnid'];
+                $paymentStatus = $response['status'];
+                
+                $model = Transaction::findByParams(['transactionId' => $transactionId]);
+                if ($model === NULL) {
+                    continue;
+                }
+                
+                //Success Transaction Captured Only
+                if ($paymentStatus === 'success') {
+
+                    $updateAttr = [
+                        'response_amount' => $response['amt'],
+                        'status' => self::TYPE_STATUS_PAID,
+                        'response' => \yii\helpers\Json::encode($response)
+                    ];
+
+                    Transaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
+                }
+                elseif ($paymentStatus == 'Not Found') {
+                    Transaction::updateAll([
+                        'status' => self::TYPE_STATUS_FAILED,
+                        'beanstalk_job_id' => self::IS_PROCESSED,
+                            ], 'id=:id', [':id' => $model['id']]);
+                }
+            }
+        }
     }
 
 }

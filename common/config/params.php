@@ -101,8 +101,10 @@ return [
         ]
     ],
     
+    'payment.gateway.env' => 'dev',
     'icici.enabled.payment.gateway' => 'dev',
-    'payu.enabled.payment.gateway' => 'prod',
+    'payu.enabled.payment.gateway' => 'dev',
+    
     'template' => [
         'keywords' => [
             '{{username}}', '{{date}}', '{{age}}', '{{password}}', '{{firstname}}', '{{lastname}}'
