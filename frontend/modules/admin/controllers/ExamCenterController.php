@@ -211,5 +211,24 @@ class ExamCenterController extends AdminController
 
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
     }
-
+    
+    
+    /**
+     * Exam seats summary
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionExamSeats() {
+        
+        if (!Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException("Forbidden Access.");
+        }
+        
+        $searchModel = new \common\models\search\ExamCenterCalendarSearch;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        return $this->render('exam-seats', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider
+        ]);
+    }
 }
