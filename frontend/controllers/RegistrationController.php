@@ -354,7 +354,7 @@ class RegistrationController extends AppController {
             $model->x_certificate = UploadedFile::getInstance($model, 'x_certificate');
             $model->previous_marksheet = UploadedFile::getInstance($model, 'previous_marksheet');
             
-            if ($model->validate() && $model->UploadFiles()) {
+            if ($model->validate() && $model->validateUploads() && $model->UploadFiles()) {
                 $model->postDocumentUpload();
                 return $this->redirect(['review']);
             }

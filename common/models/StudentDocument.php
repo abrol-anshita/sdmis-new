@@ -110,7 +110,11 @@ class StudentDocument extends BaseStudentDocument
             $model = new \common\models\StudentDocument();
             $model->student_id = $studentId;
             $model->type = $type;
-            $model->is_approved = 0;
+            if(Yii::$app->student->identity->application_status == \common\models\Student::APPLICATION_STATUS_DOC_REQUIRED){
+                $model->is_approved = self::IS_RE_UPLOADED;
+            }else{
+                $model->is_approved = self::IS_APPROVED_NO;
+            }
         }else{
             if($model->is_approved == self::IS_REJECTED_YES || $model->is_approved == self::IS_RE_UPLOADED || $model->is_approved == self::IS_APPROVED_NO){
                 $model->is_approved = self::IS_RE_UPLOADED;

@@ -1951,6 +1951,68 @@ class RegistrationForm extends \yii\base\Model {
         
     }
     
+    public function validateUploads()
+    {
+        $studentRejectedDocument = \common\models\StudentDocument::findByStudentId(Yii::$app->student->identity->id, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'rejectedOnly' => \common\models\StudentDocument::IS_REJECTED_YES
+        ]);
+        
+        if(empty($studentRejectedDocument)){
+            return true;
+        }
+        
+        $rejectedType = \yii\helpers\ArrayHelper::getColumn($studentRejectedDocument, 'type');
+        $uploadedDocs = [];
+        
+        if(!empty($this->category_certificate)){
+            $uploadedDocs[] = \common\models\StudentDocument::CATEGORY_CERTIFICATE;
+        }
+        if(!empty($this->disability_certificate)){
+            $uploadedDocs[] = \common\models\StudentDocument::DISABILITY_CERTIFICATE;
+        }
+        if(!empty($this->ex_serviceman_certificate)){
+            $uploadedDocs[] = \common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE;
+        }
+        if(!empty($this->photo)){
+            $uploadedDocs[] = \common\models\StudentDocument::PHOTO;
+        }
+        if(!empty($this->identity_document)){
+            $uploadedDocs[] = \common\models\StudentDocument::IDENTITY_DOCUMENT;
+        }
+        if(!empty($this->signature)){
+            $uploadedDocs[] = \common\models\StudentDocument::SIGNATURE;
+        }
+        if(!empty($this->birth_certificate)){
+            $uploadedDocs[] = \common\models\StudentDocument::BIRTH_CERTIFICATE;
+        }
+        if(!empty($this->previous_qualification_certificate)){
+            $uploadedDocs[] = \common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE;
+        }
+        if(!empty($this->correspondence_certificate)){
+            $uploadedDocs[] = \common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE;
+        }
+        if(!empty($this->other_certificate)){
+            $uploadedDocs[] = \common\models\StudentDocument::OTHER_CERTIFICATE;
+        }
+        if(!empty($this->x_certificate)){
+            $uploadedDocs[] = \common\models\StudentDocument::X_CERTIFICATE;
+        }
+        if(!empty($this->previous_marksheet)){
+            $uploadedDocs[] = \common\models\StudentDocument::PREV_CERTIFICATE;
+        }
+
+        foreach ($rejectedType as $value) {
+            if(!in_array($value, $uploadedDocs)){
+                throw new \components\exceptions\AppException('Please upload all the rejected documents !!');
+            }
+        }
+        return true;
+        
+        
+    }
+
+
     public function postDocumentUpload() 
     {
         $StudentGuid = Yii::$app->student->identity->guid;
