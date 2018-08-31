@@ -265,24 +265,27 @@ $form = ActiveForm::begin([
                         </ul>    
                     </div>
                     <?php } ?>
-                    <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Previous Qualification Details</span> <a class="icon" href="<?= Url::toRoute(['subject']) ?>"><span class="fa fa-pencil"></span></a></div>
-                        <ul class="is__review-section__list">
-                            <li>
-                                <span class="is__review-section__list--field">Roll No</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->previous_roll_number; ?></span>
-                            </li>
-                            <li>
-                                <span class="is__review-section__list--field">Year of Passing</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->previous_year_of_passing; ?></span>
-                            </li> 
-                            <li class="single">
-                                <span class="is__review-section__list--field">Board</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\Board::getName(Yii::$app->student->identity->previous_board); ?></span>
-                            </li>
+                    <?php if(!empty(Yii::$app->student->identity->is_toc)): ?>
+                        <div class="is__review-section">
+                            <div class="is__review-section--title"><span class="text">Previous Qualification Details</span> <a class="icon" href="<?= Url::toRoute(['subject']) ?>"><span class="fa fa-pencil"></span></a></div>
+                            <ul class="is__review-section__list">
+                                <li>
+                                    <span class="is__review-section__list--field">Roll No</span>
+                                    <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->previous_roll_number; ?></span>
+                                </li>
+                                <li>
+                                    <span class="is__review-section__list--field">Year of Passing</span>
+                                    <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->previous_year_of_passing; ?></span>
+                                </li> 
+                                <li class="single">
+                                    <span class="is__review-section__list--field">Board</span>
+                                    <span class="is__review-section__list--detail"><?= \common\models\Board::getName(Yii::$app->student->identity->previous_board); ?></span>
+                                </li>
 
-                        </ul>    
-                    </div>
+                            </ul>    
+                        </div>
+                    <?php endif; ?>
+                    
                     <?php if(!empty($studentPreviousSubjects)): ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Previous Subject Details</span></div>
