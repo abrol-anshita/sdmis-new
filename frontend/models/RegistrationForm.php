@@ -717,6 +717,14 @@ class RegistrationForm extends \yii\base\Model {
             $student->is_army_ward = 0;
         }
         
+        if(empty($student->same_as_permanent_address)){
+            $student->same_as_permanent_address = 0;
+        }
+        
+        if(empty($student->persuing_pilot_licence)){
+            $student->persuing_pilot_licence = 0;
+        }
+        
         if (empty($student->guid)) {
             $student->is_ftl = 1;
             if($student->existing_learner == 1){
