@@ -32,8 +32,8 @@ $currentDatePlusSixDays = date('Y-m-d', strtotime("+6 days"));
                 </ul>
             </div>
             <?php
-            $running_day = date('w', mktime(0, 0, 0, $month, 1, $year));
-            $days_in_month = date('t', mktime(0, 0, 0, $month, 1, $year));
+            $running_day = date('w', mktime(0, 0, 0, (int)$month, 1, $year));
+            $days_in_month = date('t', mktime(0, 0, 0, (int)$month, 1, $year));
             $days_in_this_week = 1;
             ?>
             <div class="is__calendar-view__list--days-count">
@@ -49,7 +49,7 @@ $currentDatePlusSixDays = date('Y-m-d', strtotime("+6 days"));
                     $day_counter = 0;
                     for ($list_day = 1; $list_day <= $days_in_month; $list_day++) {
 
-                        $date = date('Y-m-d', mktime(0, 0, 0, $month, $list_day, $year));
+                        $date = date('Y-m-d', mktime(0, 0, 0, (int)$month, $list_day, $year));
                         $weekday = date('l', strtotime($date));
                         //echo $weekday; die;
                         $class = ''; $span = '';
@@ -60,17 +60,18 @@ $currentDatePlusSixDays = date('Y-m-d', strtotime("+6 days"));
                             if($date < $currentDatePlusSixDays){
                                 $span = '';
                             }else{
-                                if($examCenterDates[$date] == 0){
+                                if($examCenterDates[$date] <= 0){
                                     $class = "booked";
                                 }else{
                                     $class = "available show__subject";
                                 }
-                                $span = '<span class="badge-area">' . $examCenterDates[$date] . ' seats</span>';
+                                $seats = $examCenterDates[$date] <= 0 ? 0 : $examCenterDates[$date];
+                                $span = '<span class="badge-area">' . $seats . ' seats</span>';
                             }
                             
                             
                         }
-                        echo '<li  class="allocation ' . $class . '" data-date="' . date('d-m-Y', mktime(0, 0, 0, $month, $list_day, $year)) . '">'
+                        echo '<li  class="allocation ' . $class . '" data-date="' . date('d-m-Y', mktime(0, 0, 0, (int)$month, $list_day, $year)) . '">'
                                 . '<a href="javascript:;">' . $list_day . $span . '</a></li>';
 
 

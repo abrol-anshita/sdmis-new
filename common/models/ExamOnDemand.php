@@ -261,10 +261,12 @@ class ExamOnDemand extends BaseExamOnDemand
                     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                 ]);
                 if(!empty($examCenterCalendarData)){
-                    $examCenterCalendarData->seats_consume +=1;
-                    if($examCenterCalendarData->save()){
-                        $value->confirm_date = $value->proposed_date;
-                        $value->save();
+                    if($examCenterCalendarData->seats_available > $examCenterCalendarData->seats_consume){
+                        $examCenterCalendarData->seats_consume +=1;
+                        if($examCenterCalendarData->save()){
+                            $value->confirm_date = $value->proposed_date;
+                            $value->save();
+                        }
                     }
                 }
             }
