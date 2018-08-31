@@ -81,9 +81,11 @@ class StudentStudyCenter extends BaseStudentStudyCenter
         }
         
         foreach ($model as $key => $value) {
-            $studyCenterSeat = \common\models\StudyCenterSeat::findByStudyCenterId($value['study_center_id']);
-            if($studyCenterSeat['seats_available'] <= ($studyCenterSeat['seats_consumed'] + $studyCenterSeat['preference1'])){
-                throw new \components\exceptions\AppException('Seats in selected study center ('. \common\models\StudyCenter::getName($value['study_center_id']). ') has been filled. Please change your study center Preference', 501);
+            if($value['perference'] == 1){
+               $studyCenterSeat = \common\models\StudyCenterSeat::findByStudyCenterId($value['study_center_id']);
+                if($studyCenterSeat['seats_available'] <= ($studyCenterSeat['seats_consumed'] + $studyCenterSeat['preference1'])){
+                    throw new \components\exceptions\AppException('Seats in selected study center ('. \common\models\StudyCenter::getName($value['study_center_id']). ') has been filled. Please change your study center Preference', 501);
+                } 
             }
         }
         return true;

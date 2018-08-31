@@ -1564,7 +1564,7 @@ RegistrationController.CreateUpdate = (function ($) {
             });
         }
         var commandId = $('#studyCenterList').data('commandid');
-        if(commandId != 'undefined' && commandId != ''){
+        if(commandId != 'undefined' && commandId !== '' && commandId){
             getNepiaStudyCenter()
         }
         $('#registrationform-study_center_district').on('change', function () {
