@@ -54,13 +54,29 @@ $this->title = 'Admission Status';
                                             <tr>
                                                 <th>#</th>
                                                 <th>Comment</th>
+                                                <th>Date</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             <?php $i = 0; foreach($studentData['comments'] as $key => $value): ?>
+                                                <?php
+                                                    $class = '';
+                                                    if($value['type'] == 'DOC_REQUIRED'){
+                                                        $class = 'bg__red';
+                                                    }elseif($value['type'] == 'CONFIRM'){
+                                                        $class = 'bg__green';
+                                                    }elseif($value['type'] == 'PROVISIONAL_CONFIRM'){
+                                                        $class = 'bg__green';
+                                                    }elseif($value['type'] == 'REJECT'){
+                                                        $class = 'bg__red';
+                                                    }elseif($value['type'] == 'SHORT_FEE'){
+                                                        $class = 'bg__orange';
+                                                    }
+                                                ?>
                                                 <tr>
-                                                    <td><?= ++$key; ?></td>
-                                                    <td><?= $value['message']; ?></td>
+                                                    <td class="<?= $class ?>"><?= ++$key; ?></td>
+                                                    <td class="<?= $class ?>"><?= !empty($value['message']) ? $value['message']: $value['type'] ; ?></td>
+                                                    <td class="<?= $class ?>"><?= date('d-m-Y', $value['created_on']); ?></td>
                                                 </tr>
                                             <?php endforeach; ?>
                                         </tbody>
