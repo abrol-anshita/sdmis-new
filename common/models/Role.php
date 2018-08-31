@@ -139,5 +139,25 @@ class Role extends BaseRole
             self::ROLE_CSCWALLETMIS => 'CSC WALLET MIS',
         ];
     }
+    
+    public static function getRoleNameByUserId($userId = NULL)
+    {
+        if($userId == NULL){
+            return '';
+        }
+        
+        $userModel = \common\models\User::findById($userId);
+        if(empty($userModel)){
+           return '';
+        }
+        
+        $role = self::findById($userModel['role_id']);
+        
+        if(empty($role)){
+            return '';
+        }
+        
+        return $role['name'];
+    }
 
 }

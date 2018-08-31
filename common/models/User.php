@@ -389,4 +389,18 @@ class User extends BaseUser implements IdentityInterface
         return FALSE;
     }
     
+    public static function getUserNameById($userId = NULL)
+    {
+        if($userId == NULL){
+            return '';
+        }
+        
+        $model = self::findById($userId);
+        if(!empty($model)){
+           return $model['username'];
+        }
+        
+        return '';
+    }
+    
 }
