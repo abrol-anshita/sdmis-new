@@ -725,6 +725,10 @@ class RegistrationForm extends \yii\base\Model {
             $student->persuing_pilot_licence = 0;
         }
         
+        if(empty($student->aadhaar_number)){
+            $student->aadhaar_number = NULL;
+        }
+        
         if (empty($student->guid)) {
             $student->is_ftl = 1;
             if($student->existing_learner == 1){
