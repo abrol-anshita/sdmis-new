@@ -74,11 +74,13 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
 
         $todayExamList = \common\models\ExamOnDemand::findByExamCenterCode($this->examCenterCode, $examCenterParams);
 
+        $examCenterModel = ExamCenter::findByCode($this->examCenterCode);
         return $this->render('index', [
                     'calendarDates' => $calendarExamDates,
                     'dates' => $queryParams,
                     'todayExams' => $todayExamList,
-                    'code' => $this->examCenterCode
+                    'code' => $this->examCenterCode,
+                    'examCenterModel' => $examCenterModel
         ]);
     }
 
@@ -108,7 +110,8 @@ class ExamCenterController extends \frontend\modules\admin\controllers\AdminCont
         ];
 
         $todayExamList = \common\models\ExamOnDemand::findByExamCenterCode($this->examCenterCode, $examCenterParams);
-        $template = $this->renderPartial('partials/_subject-list.php', ['exams' => $todayExamList]);
+        $examCenterModel = ExamCenter::findByCode($this->examCenterCode);
+        $template = $this->renderPartial('partials/_subject-list.php', ['exams' => $todayExamList, 'examCenterModel' => $examCenterModel]);
 
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
     }

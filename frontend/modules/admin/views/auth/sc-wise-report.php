@@ -191,14 +191,9 @@ $rcList = \common\models\Regional::getRegionalCenterDropdown();
                                         <th>SR NO.</th>
                                         <th>STUDY CENTER</th>
                                         <th>REGIONAL CENTER</th>
-                                        <th>TOTAL</th>
                                         <th>APPROVED</th>
-                                        <th>VERIFIED</th>
-                                        <th>PAID</th>
-                                        <th>APPROVED(%)</th>
-                                        <th>VERIFIED(%)</th>
-                                        <th>UNPAID</th>
-                                        <th>REJECTED</th>
+                                        <th>PROVISIONAL APPROVED</th>
+                                        <th>TOTAL</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -209,24 +204,16 @@ $rcList = \common\models\Regional::getRegionalCenterDropdown();
                                     $grandTotal = [];
                                     foreach ($records as $key => $record): 
                                         $grandTotal['total'] = (isset($grandTotal['total'])) ? $grandTotal['total'] +  $record['total'] : $record['total'];
-                                        $grandTotal['paid'] = (isset($grandTotal['paid'])) ? $grandTotal['paid'] +  $record['paid'] : $record['paid'];
                                         $grandTotal['approved'] = (isset($grandTotal['approved'])) ? $grandTotal['approved'] +  $record['approved'] : $record['approved'];
-                                        $grandTotal['verified'] = (isset($grandTotal['verified'])) ? $grandTotal['verified'] +  $record['verified'] : $record['verified'];
-                                        $grandTotal['unpaid'] = (isset($grandTotal['unpaid'])) ? $grandTotal['unpaid'] +  $record['unpaid'] : $record['unpaid'];
-                                        $grandTotal['rejected'] = (isset($grandTotal['rejected'])) ? $grandTotal['rejected'] +  $record['rejected'] : $record['rejected'];
+                                        $grandTotal['provisionalApproved'] = (isset($grandTotal['provisionalApproved'])) ? $grandTotal['provisionalApproved'] +  $record['provisionalApproved'] : $record['provisionalApproved'];
                                     ?>
                                     <tr>
                                         <td align="right"><?= $count++; ?></td>
                                         <td><?= $record['study_center']; ?></td>
                                         <td align="right"><?= $record['regional'].'-'.$rcList[$record['regional']]; ?></td>
-                                        <td align="right"><?= $record['total']; ?></td>
                                         <td align="right"><?= $record['approved']; ?></td>
-                                        <td align="right"><?= $record['verified']; ?></td>
-                                        <td align="right"><?= $record['paid']; ?></td>                                        
-                                        <td align="right"><?= (!empty($record['paid'])) ? round(sprintf('%0.2f', (($record['approved']/$record['paid'])*100))) . '%' : 0 . '%'; ?></td>
-                                        <td align="right"><?= (!empty($record['paid'])) ? round(sprintf('%0.2f', (($record['verified']/$record['paid'])*100))) . '%' : 0 . '%'; ?></td>
-                                        <td align="right"><?= $record['unpaid']; ?></td>
-                                        <td align="right"><?= $record['rejected']; ?></td>
+                                        <td align="right"><?= $record['provisionalApproved']; ?></td>
+                                        <td align="right"><?= $record['total']; ?></td>
                                     </tr>
                                     <?php 
                                         endforeach; 
@@ -234,30 +221,19 @@ $rcList = \common\models\Regional::getRegionalCenterDropdown();
                                     <?php if(isset($nonAllocated['total'])&& !empty($nonAllocated['total'])): ?>
                                     <tr>
                                         <td colspan="3" align="center"><strong>Non-Allocated Study Center</strong></td>
+                                        <td align="right">0</td>
+                                        <td align="right">0</td>
                                         <td align="right"><?= $nonAllocated['total'] ?></td>
-                                        <td align="right">0</td>
-                                        <td align="right">0</td>
-                                        <td align="right">0</td>
-                                        <td align="right">0%</td>
-                                        <td align="right">0%</td>
-                                        <td align="right"><?= $nonAllocated['total'] ?></td>
-                                        <td align="right">0</td>
                                     </tr>
                                     <?php 
                                         $grandTotal['total'] =  ($grandTotal['total'] + $nonAllocated['total']);
-                                        $grandTotal['unpaid'] =  ($grandTotal['unpaid'] + $nonAllocated['total']);
                                         endif; 
                                     ?>
                                     <tr>
                                         <td colspan="3" align="center" class="total-highlight"><strong>TOTAL</strong></td>
-                                        <td align="right" class="total-highlight"><?= $grandTotal['total'] ?></td>
                                         <td align="right" class="total-highlight"><?= $grandTotal['approved'] ?></td>
-                                        <td align="right" class="total-highlight"><?= $grandTotal['verified'] ?></td>
-                                        <td align="right" class="total-highlight"><?= $grandTotal['paid'] ?></td>
-                                        <td align="right" class="total-highlight"><?= (!empty($grandTotal['paid'])) ? round(sprintf('%0.2f', (($grandTotal['approved']/$grandTotal['paid'])*100))) . '%' : 0 . '%'; ?></td>
-                                        <td align="right" class="total-highlight"><?= (!empty($grandTotal['paid'])) ? round(sprintf('%0.2f', (($grandTotal['verified']/$grandTotal['paid'])*100))) . '%' : 0 . '%'; ?></td>
-                                        <td align="right" class="total-highlight"><?= $grandTotal['unpaid'] ?></td>
-                                        <td align="right" class="total-highlight"><?= $grandTotal['rejected'] ?></td>
+                                        <td align="right" class="total-highlight"><?= $grandTotal['provisionalApproved'] ?></td>
+                                        <td align="right" class="total-highlight"><?= $grandTotal['total'] ?></td>
                                     </tr>
                                     <?php else: ?>
                                     <tr>
