@@ -470,6 +470,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                     'student_id' => $model->id,
                     'student_document_id' => $documentModel['id'],
                     'message' => $postParams['reason'],
+                    'type' => \common\models\Notification::TYPE_DOC_REJECTED,
                     'user_created_by' => Yii::$app->user->id
                 ];
 
