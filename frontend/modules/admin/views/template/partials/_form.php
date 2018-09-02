@@ -33,7 +33,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(['EMAIL' => 'EMAIL', 'SMS' => 'SMS', 'DOC' => 'DOC'], ['class' => 'chzn-select']
-                )->label('Select Template Type')
+                )->label('Select Type')
         ?>
     </div>
     <div class="col-md-6 col-xs-12">
@@ -61,7 +61,7 @@ $form = ActiveForm::begin([
         $form->field($model, 'template')->textarea([
             'id' => 'editor',
             'class' => 'form-control',
-            'rows' => 20,
+            'rows' => 10,
             'style' => 'height:auto !important;' 
         ])->label(false);
         ?> 

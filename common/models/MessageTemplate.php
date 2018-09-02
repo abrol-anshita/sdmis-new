@@ -21,6 +21,7 @@ class MessageTemplate extends BaseMessageTemplate
     const SERVICE_DOCUMENT_REQUIRED = 'document_required';
     const SERVICE_SHORT_FEE = 'short_fee';
     const SERVICE_PROVISIONAL_APPROVE = 'provisional_approve';
+    const SERVICE_CONFIRM_ADMISSION = 'confirm_admission';
 
     /**
      * @inheritdoc

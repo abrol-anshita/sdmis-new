@@ -610,23 +610,6 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                         || Yii::$app->user->hasSubAdminRole()
                         || Yii::$app->user->hasAdminRole()) {
                     
-                    // Add notification 
-                    $message = 'Admission confirmed';
-                    $type = \common\models\Notification::TYPE_CONFIRM_ADMISSION;
-                    if ($model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
-                        $message = 'Admission provisionally confirmed';
-                        $type = \common\models\Notification::TYPE_PROVISIONAL_CONFIRM_ADMISSION;
-                    }
-
-                    $data = [
-                        'student_id' => $model->id,
-                        'type' => $type,
-                        'message' => isset($postParams['message']) && !empty($postParams['message']) ? $postParams['message'] : $message,
-                        'user_created_by' => Yii::$app->user->id
-                    ];
-                    (new \common\models\Notification)->saveNotification($data);
-
-
                     if (empty($model->enrollment_no) && ($model->application_status == Student::APPLICATION_STATUS_APPROVED || $model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED)) {
 
                         if ($model->stream_code === Stream::STREAM_1CODE) {
@@ -644,6 +627,22 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                                 throw new \components\exceptions\AppException("Sorry, While creating enrollment number raised error");
                             }
                         }
+                        
+                        $message = 'Admission confirmed';
+                        $type = \common\models\Notification::TYPE_CONFIRM_ADMISSION;
+                        if ($model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
+                            $message = 'Admission provisionally confirmed';
+                            $type = \common\models\Notification::TYPE_PROVISIONAL_CONFIRM_ADMISSION;
+                        }
+
+                        $data = [
+                            'student_id' => $model->id,
+                            'type' => $type,
+                            'message' => isset($postParams['message']) && !empty($postParams['message']) ? $postParams['message'] : $message,
+                            'user_created_by' => Yii::$app->user->id
+                        ];
+                        (new \common\models\Notification)->saveNotification($data);
+                        
                     }
                 }
             }
@@ -785,12 +784,12 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         $model = $this->findByModel($guid);
         $this->__validateAccess($model);
 
-        if ($model->application_status !== \common\models\Student::APPLICATION_STATUS_APPROVED) {
-            throw new \components\exceptions\AppException('This user not approved yet!', 401);
+        if (!\yii\helpers\ArrayHelper::isIn($model->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+            throw new \components\exceptions\AppException('Sorry, Student admission not comfirmed yet.');
         }
 
         if (!empty($model->existing_learner)) {
-            throw new \components\exceptions\AppException('This is existing student!', 401);
+            throw new \components\exceptions\AppException('Sorry, Selected student is existing learner.');
         }
 
         $document = [];
@@ -810,7 +809,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                     'subjects' => $subjects
         ]);
     }
-    
+
     private function __validateAccess($model)
     {
         //Validation against regional verifier and maker
@@ -827,31 +826,22 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         }
     }
     
-    public function actionPrintForm($guid = NULL)
+    public function actionPrintForm($guid)
     {
-        if($guid == NULL){
-            throw new \components\exceptions\AppException('guid can not be null');
-        }
-        
-        $student = Student::findByGuid($guid, [
-            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-        ]);
-        
-        if(empty($student)){
-            throw new \components\exceptions\AppException('No student found with guid');
-        }
-        
-        $subjects = \common\models\StudentSubject::getStudentSubject($student->id);
-        $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($student->id);
-        $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($student->id);
-        $studentDocuments = \yii\helpers\ArrayHelper::map(\common\models\StudentDocument::getDocuments($student->id), 'type', 'cdn_path');
-        $studentFees = \common\models\StudentFee::getStudentFeesByStudentId($student->id);
-        $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($student->id, [
+        $model = $this->findByModel($guid);
+        $this->__validateAccess($model);
+
+        $subjects = \common\models\StudentSubject::getStudentSubject($model->id);
+        $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($model->id);
+        $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($model->id);
+        $studentDocuments = \yii\helpers\ArrayHelper::map(\common\models\StudentDocument::getDocuments($model->id), 'type', 'cdn_path');
+        $studentFees = \common\models\StudentFee::getStudentFeesByStudentId($model->id);
+        $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($model->id, [
                     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ]);
-        $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($student->id);
+        $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($model->id);
         return $this->renderAjax('/common/student/_print-form', [
-                    'student' => $student,
+                    'student' => $model,
                     'subjects' => $subjects,
                     'studentPreviousSubjects' => $studentPreviousSubjects,
                     'studentStudyCentes' => $studentStudyCentes,
@@ -861,11 +851,16 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                     'studentTransaction' => $studentTransaction
         ]);
     }
-    
+
     public function actionViewTransaction($guid)
     {
         $model = $this->findByModel($guid);
+        $this->__validateAccess($model);
         
+        if (!Yii::$app->user->hasAccountantRole() && !Yii::$app->user->hasAdminRole()  && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
         $params = [];
         $queryParams = \Yii::$app->request->queryParams;
         if(isset($queryParams['Transaction']['id']) && !empty($queryParams['Transaction']['id'])) {
