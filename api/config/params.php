@@ -1,4 +1,4 @@
 <?php
 return [
-   'AwsLambdaAuthCode' => 'AOSU675446OUDQP468LJ09B8SAM'
+   'AwsLambdaAuthCode' => 'aopU67QP468LJSAMWxMx65TeF35446sc09B89YTw'
 ];

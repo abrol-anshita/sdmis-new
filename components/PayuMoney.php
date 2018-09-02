@@ -6,7 +6,7 @@ use Yii;
 /**
  * Description of PayuMoney
  *
- * @author Ravi
+ * @author Pawan Kumar
  */
 class PayuMoney extends \yii\base\Component
 {

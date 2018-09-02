@@ -29,6 +29,7 @@ return [
     'amazons3.secret' => 'ys4efy+RpZpMXmU7+3nTTX2Hwl3dj6jrcV4wHqGR',//'qG8MUZt9g3qbjNM0w0DDF5Jbc1gTQXeuryCHIqD5a2',
     'amazons3.bucket' => 'nios-vocational', //'redox-uat',
     'amazons3.region' => 'ap-south-1',
+    'amazons3.sqs.url' => 'https://sqs.ap-south-1.amazonaws.com/517800542635/nios-production',
     
     'paper.downloading.time' => '10:00',
     'ondemand.confirm.date.allow' => '10:00',
@@ -39,7 +40,7 @@ return [
     'existing_learner.s3.uri' => 'https://s3.ap-south-1.amazonaws.com/nios-existing-students/',
     'existing_learner.s3.sec_photo' => 'nios-10ph',
     'existing_learner.s3.sr_sec_photo' => 'nios-12ph',
-    
+     
     'payu' => [
         'dev' => [
             'url' => 'https://test.payu.in/_payment',

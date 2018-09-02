@@ -27,5 +27,41 @@ class TransactionLog extends BaseTransactionLog
             ],
         ];
     }
+    
+    public function saveRequestedData($transactionId, $dataParams = [])
+    {
+        try {
+            $model = new TransactionLog;
+            $model->isNewRecord = TRUE;
+            $model->transaction_id = $transactionId;
+            $model->request_type = self::TYPE_REQUEST;
+            $model->log = \yii\helpers\Json::encode($dataParams);
+            if (!$model->save()) {
+                throw new \components\exceptions\AppException(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+        }
+        catch (\Exception $ex) {
+            throw $ex;
+        }
+        return TRUE;
+    }
+    
+    public function saveResponseData($transactionId, $dataParams = [])
+    {
+        try {
+            $model = new TransactionLog;
+            $model->isNewRecord = TRUE;
+            $model->transaction_id = $transactionId;
+            $model->request_type = self::TYPE_RESPONSE;
+            $model->log = \yii\helpers\Json::encode($dataParams);
+            if (!$model->save()) {
+                throw new \components\exceptions\AppException(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+        }
+        catch (\Exception $ex) {
+            throw $ex;
+        }
+        return TRUE;
+    }
 
 }
