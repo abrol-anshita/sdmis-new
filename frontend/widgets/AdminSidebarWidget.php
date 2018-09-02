@@ -97,13 +97,8 @@ class AdminSidebarWidget extends Widget
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/student/secrecy']),
-                        'name' => 'Secrecy Export',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/admin/student/toc']),
-                        'name' => 'Toc Export',
-                    ],
+                        'name' => 'Export',
+                    ]
                 ]
             ];
         }
@@ -308,13 +303,8 @@ class AdminSidebarWidget extends Widget
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/student/secrecy']),
-                        'name' => 'Secrecy Export',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/admin/student/toc']),
-                        'name' => 'Toc Export',
-                    ],
+                        'name' => 'Export',
+                    ]
                 ]
             ],
             'regional' => [
@@ -442,6 +432,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/list-type']),
                         'name' => 'List Type'
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/template']),
+                        'name' => 'Email/Doc Template'
                     ],
                 ]
             ]

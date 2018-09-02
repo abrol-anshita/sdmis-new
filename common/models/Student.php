@@ -295,7 +295,14 @@ class Student extends BaseStudent implements IdentityInterface
                 $modelAQ->andWhere('student_previous_subject.is_transfer_of_credit = :isToc', [':isToc' => $params['isToc']]);
             }
         }
-
+        
+        if (isset($params['joinStudentSubject'])) {
+            $modelAQ->{$params['joinStudentSubject']}('student_subject', 'student_subject.student_id = student.id');
+        }
+        if (isset($params['joinMedium'])) {
+            $modelAQ->{$params['joinMedium']}('medium', 'medium.code = student.medium_code');
+        }
+        //echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
