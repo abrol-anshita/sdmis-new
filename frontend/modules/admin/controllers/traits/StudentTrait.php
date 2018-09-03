@@ -162,10 +162,11 @@ trait StudentTrait
                 'student.academic_year_code', 'student.enrollment_no', 'student.reference_no', 'student.course_code','student.regional_code',
                 'student.name', 'student.father_name', 'student.mother_name', 'student.guardian_name', 'student.gender',
                 'medium.name AS mediumName', 'previous_year_of_passing',
-                'student_subject.subject_code'
+                'student_subject.subject_code', 'study_center.code AS studyCenterCode'
             ],
             'joinMedium' => 'innerJoin',
             'joinStudentSubject' => 'innerJoin',
+            'joinStudyCenter' => 'leftJoin',
             'streamCode' => $streamCode,
             'academicYearCode' => $academicYearCode,
             'applicationStatus' => \common\models\Student::APPLICATION_STATUS_APPROVED,
@@ -419,9 +420,9 @@ trait StudentTrait
 
             $output = "";
             $headerFields = [ 
-                'SL', 'SESSION', 'REGION CODE', 'REF_NO','ENROLLMENT',
+                'SL', 'SESSION', 'REGION CODE', 'AI CENTER CODE','REF_NO','ENROLLMENT',
                 'NAME','FNAME', 'MNAME', 'GNAME', 'GENDER', 'COURSE', 'YR OF PASSING 10TH', 'MEDIUM',
-                'OLSUB1', 'OLSUB2', 'OLSUB3', 'OLSUB4', 'OLSUB5', 'OLSUB6', 'OLSUB7'
+                'SUBJECT1', 'SUBJECT2', 'SUBJECT3', 'SUBJECT4', 'SUBJECT5', 'SUBJECT6', 'SUBJECT7'
                 ];
             for ($f = 0; $f < count($headerFields); $f++) {
                 $output .= '"' . $headerFields[$f] . '",';
@@ -433,6 +434,7 @@ trait StudentTrait
                 $output .= '"' . $i . '",';
                 $output .= '"' . $student['academic_year_code'] . '",';
                 $output .= '"' . $student['regional_code'] . '",';
+                $output .= '"' . $student['studyCenterCode'] . '",';
                 $output .= '"' . $student['reference_no'] . '",';
                 $output .= '"' . $student['enrollment_no'] . '",';
                 $output .= '"' . $student['name'] . '",';
