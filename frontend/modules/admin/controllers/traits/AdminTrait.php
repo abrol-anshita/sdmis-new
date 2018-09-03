@@ -22,7 +22,7 @@ trait AdminTrait {
             $toDate = $postParams['to_date'];
             if (empty($fromDate) || empty($toDate)) {
                 $validate = FALSE;
-                $this->setErrorMessage("Oops! From date or To date can not be blank.");
+                $this->setErrorMessage("Oops! From date or To date cannot be blank.");
             }
 
             if ($validate) {
