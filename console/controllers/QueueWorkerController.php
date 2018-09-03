@@ -128,7 +128,7 @@ class QueueWorkerController extends \yii\console\Controller
         $beanstalkJobId = $data['beanstalkJobId'];
         try {
             $transactionModel = new \common\models\Transaction;
-            if (!$transactionModel->processPayuScheduler($data['transactionIds'], $data['paymentApi'])) {
+            if (!$transactionModel->processScheduler($data['transactionIds'], $data['paymentApi'])) {
                 BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
                 BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $transactionModel->schedulerJobError);
                 return self::JOB_ERROR;

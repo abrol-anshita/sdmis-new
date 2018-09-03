@@ -3,6 +3,7 @@
 namespace components;
 
 use Yii;
+use common\models\MessageTemplate;
 use common\models\caching\ModelCache;
 
 /**
@@ -19,8 +20,8 @@ class EmailComponent extends \yii\base\Component
             return FALSE;
         }
 
-        $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
-                    'service' => \common\models\MessageTemplate::SERVICE_REGISTRATION_REJECT
+        $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
+                    'service' => MessageTemplate::SERVICE_REGISTRATION_REJECT
         ]);
 
         if ($templateModel === NULL) {
@@ -50,8 +51,8 @@ class EmailComponent extends \yii\base\Component
             return FALSE;
         }
   
-        $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
-                        'service' => \common\models\MessageTemplate::SERVICE_DOCUMENT_REQUIRED
+        $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
+                        'service' => MessageTemplate::SERVICE_DOCUMENT_REQUIRED
         ]);
         
         if(empty($templateModel)){
@@ -82,8 +83,8 @@ class EmailComponent extends \yii\base\Component
             return FALSE;
         }
   
-        $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
-                        'service' => \common\models\MessageTemplate::SERVICE_PROVISIONAL_APPROVE
+        $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
+                        'service' => MessageTemplate::SERVICE_PROVISIONAL_APPROVE
         ]);
         
         if(empty($templateModel)){
@@ -106,6 +107,51 @@ class EmailComponent extends \yii\base\Component
         return $this->__sendEmail($emailParams);
     }
     
+    public function sendPaymentSuccessEmail($studentId)
+    {
+        $studentModel = $this->findStudentModel($studentId);
+        if ($studentModel === FALSE) {
+            return FALSE;
+        }
+
+
+        $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
+                    'service' => MessageTemplate::SERVICE_PAYMENT_SUCCESS
+        ]);
+
+        if (empty($templateModel)) {
+            return FALSE;
+        }
+
+        $transaction = \common\models\Transaction::getStudentTransactions($studentId);
+        if (empty($transaction)) {
+            return FALSE;
+        }
+
+        $templateParams = [
+            'name' => $studentModel->name,
+            'referenceNo' => $studentModel->reference_no,
+            'stream' => \common\models\Stream::getStreamName($studentModel->stream_code),
+            'transactionId' => $transaction['transaction_id'],
+            'amount' => $transaction['amount'],
+            'mode' => $transaction['payment_mode'],
+            'date' => date('d-m-Y H:i:s', $transaction['created_on']),
+            'staticPath' => Yii::$app->params['staticHttpPath'],
+            'content' => $templateModel['template']
+        ];
+
+        $emailParams = [
+            'fromName' => 'NIOS TEAM',
+            'fromEmail' => 'admin@nios.ac.in',
+            'toName' => $studentModel->name,
+            'toEmail' => $studentModel->email,
+            'template' => Yii::$app->template->GenerateTemplate($templateParams),
+            'subject' => 'Payment Details'
+        ];
+
+        return $this->__sendEmail($emailParams);
+    }
+
     private function findStudentModel($studentId)
     {
         if (empty($studentId)) {

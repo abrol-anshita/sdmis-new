@@ -249,28 +249,32 @@ class ExamOnDemand extends BaseExamOnDemand
     
     public static function calculateSeats($studentId)
     {
-        $studentData = self::findByStudentId($studentId, [
-            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
-            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        $studentModel = self::findByStudentId($studentId, [
+                    'resultCount' => caching\ModelCache::RETURN_ALL,
+                    'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
-        if(!empty($studentData)){
-            foreach($studentData as $value){
-                $examCenterCalendarData = \common\models\ExamCenterCalendar::findByExamCenterCode($value->exam_center_code, [
-                    'date' => $value->proposed_date,
-                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-                ]);
-                if(!empty($examCenterCalendarData)){
-                    $examCenterCalendarData->seats_consume +=1;
-                    if($examCenterCalendarData->save()){
-                        $value->confirm_date = $value->proposed_date;
-                        $value->save();
-                    }
+
+        if (empty($studentModel)) {
+            return FALSE;
+        }
+
+        foreach ($studentModel as $student) {
+            $examCenterCalendarModel = ExamCenterCalendar::findByExamCenterCode($student->exam_center_code, [
+                        'date' => $student->proposed_date,
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            if (!empty($examCenterCalendarModel)) {
+                $examCenterCalendarModel->seats_consume += 1;
+                if ($examCenterCalendarModel->save(TRUE, ['seats_consume'])) {
+                    $student->confirm_date = $student->proposed_date;
+                    $student->save(TRUE, ['confirm_date']);
                 }
             }
         }
+
+        return TRUE;
     }
-    
+
     public static function confirmedExamDate($params = []) {
         
         $transaction = \Yii::$app->db->beginTransaction();

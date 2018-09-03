@@ -58,7 +58,7 @@ class PaymentController extends HomeController
                 \common\models\ExamOnDemand::checkStudentExamSubjects($this->studentId);
             }
             if ($this->_studentModel->stream_code < \common\models\Stream::STREAM_3CODE) {
-                if($this->_studentModel->is_nepia != 1){
+                if($this->_studentModel->is_nepia !== \common\models\Student::IS_NEPIA_YES){
                     \common\models\StudentStudyCenter::checkStudyCenterData();
                 }
             }
@@ -83,11 +83,6 @@ class PaymentController extends HomeController
                 'productinfo' => \common\models\StudentFee::MODULE_REGISTRATION,
                 'firstname' => $this->_studentModel->name,
                 'email' => $this->_studentModel->email,
-    //            'udf1' => $postParams['udf1'],
-    //            'udf2' => $postParams['udf2'],
-    //            'udf3' => $postParams['udf3'],
-    //            'udf4' => $postParams['udf4'],
-    //            'udf5' => $postParams['udf5'],
             ];
 
             $hash = $this->payuObj->hashSalt($requestedParams);
@@ -96,7 +91,6 @@ class PaymentController extends HomeController
             $requestedParams['phone'] = $this->_studentModel->mobile_no;
             $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-success']); //$this->payuObj->surl; //$postParams['surl'];
             $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-failed']); //$this->payuObj->furl; //$postParams['furl'];
-    //        $requestedParams['service_provider'] = $postParams['service_provider'];
 
             // Create Order In Table while generate transaction
             $transactionData = [
@@ -120,8 +114,6 @@ class PaymentController extends HomeController
             
         }
 
-        
-
         return $this->renderPartial('payu-redirect', [
                     'action' => Yii::$app->params['payu']['url'] . '/_payment',
                     'paramList' => $requestedParams
@@ -144,12 +136,12 @@ class PaymentController extends HomeController
                 'module' => \common\models\StudentFee::MODULE_SHORT_FEE,
                 'payStatus' => 0
             ]);
-            $postParams = Yii::$app->request->post();
             
             if(empty($shortFee) || empty($shortFee['total_fee'])){
                 throw new \components\exceptions\AppException('Fee not found');
             }
             
+            $postParams = Yii::$app->request->post();
             if (empty($postParams['paymentMethod'])) {
                 throw new \components\exceptions\AppException('Please select a payment method !!');
             }
@@ -162,7 +154,7 @@ class PaymentController extends HomeController
             $fees = $shortFee['total_fee'];
             $studentFeesId = $shortFee['id'];
             if (empty($fees)) {
-                throw new \components\exceptions\AppException("Oops! No fees found", 404);
+                throw new \components\exceptions\AppException("Oops! No fees found");
             }
 
             $requestedParams = [
@@ -172,11 +164,6 @@ class PaymentController extends HomeController
                 'productinfo' => \common\models\StudentFee::MODULE_SHORT_FEE,
                 'firstname' => $this->_studentModel->name,
                 'email' => $this->_studentModel->email,
-    //            'udf1' => $postParams['udf1'],
-    //            'udf2' => $postParams['udf2'],
-    //            'udf3' => $postParams['udf3'],
-    //            'udf4' => $postParams['udf4'],
-    //            'udf5' => $postParams['udf5'],
             ];
             
             $hash = $this->payuObj->hashSalt($requestedParams);
@@ -185,8 +172,7 @@ class PaymentController extends HomeController
             $requestedParams['phone'] = $this->_studentModel->mobile_no;
             $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-short-fee-success']);// $this->payuObj->surlShortFee; //$postParams['surl'];
             $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-short-fee-failed']);//$this->payuObj->furlShortFee; //$postParams['furl'];
-    //        $requestedParams['service_provider'] = $postParams['service_provider'];
-    //        print"<pre>";print_r($requestedParams);die;
+
             //Create Order In Table while generate transaction
             $transactionData = [
                 'transaction_id' => $orderId,
@@ -236,7 +222,7 @@ class PaymentController extends HomeController
             $reAppearFee = \common\models\StudentFee::calculateReAppearStudentFees($subjectCode, $feeParams);
 
             if(empty($reAppearFee) || empty($reAppearFee['total_fee'])){
-                throw new \components\exceptions\AppException('No Fee found !!', 404);
+                throw new \components\exceptions\AppException('No Fee found !!');
             }
             
             if (empty($postParams['paymentMethod'])) {
@@ -290,8 +276,6 @@ class PaymentController extends HomeController
             (new \common\models\TransactionLog)->saveRequestedData($transactionId, $requestedParams);
             Yii::$app->session->set($orderId, $transactionId);
         }
-
-        
 
         return $this->renderPartial('payu-redirect', [
                     'action' => Yii::$app->params['payu']['url'] . '/_payment',
@@ -348,13 +332,7 @@ class PaymentController extends HomeController
             $result = $transactionModel->save();
             
             // save into transaction log
-            $transactionLogModel = new \common\models\base\TransactionLog;
-            $transactionLogModel->isNewRecord = TRUE;
-            $transactionLogModel->transaction_id = $transactionId;
-            $transactionLogModel->request_type = 'RESPONSE';
-            $transactionLogModel->log = \yii\helpers\Json::encode($params);
-            $transactionLogModel->save();
-                    
+            (new \common\models\TransactionLog)->saveResponseData($transactionId, $params);     
             if ($params['status'] == 'success' && $result) {
                 \common\models\Student::processAfterRegistrationPayment([
                     'studentId' => $this->studentId, 

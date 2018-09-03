@@ -420,21 +420,28 @@ class Transaction extends BaseTransaction
 
     public function processScheduler($transactionIds, $paymentApi)
     {
-        if (empty($transactionIds)) {
+        if (empty($transactionIds) || empty($paymentApi)) {
             return FALSE;
         }
         
         switch($paymentApi) {
             case self::TYPE_PAYU:
-                $this->processPayuScheduler($transactionIds);
-            break;
-                
+                $this->processPayuScheduler($transactionIds, $paymentApi);
+            break;   
         }
         
         return TRUE;
     }
     
-    public function processPayuScheduler($transactionIds)
+    /**
+     * Payment Verification by payu
+     * https://documentation.payubiz.in/check-status-apis/
+     * 
+     * @param type $transactionIds
+     * @param type $paymentApi
+     * @return boolean
+     */
+    public function processPayuScheduler($transactionIds, $paymentApi)
     {
         $transactionModel = Transaction::findByParams([
                     'selectCols' => [
@@ -443,11 +450,13 @@ class Transaction extends BaseTransaction
                     'inIds' => $transactionIds,
             'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
+        
         if ($transactionModel == NULL || empty($transactionModel)) {
+            $this->schedulerJobError = 'Sorry, Transaction Model Can not be null';
             return FALSE;
         }
-        
-        $payuObj = new \components\PayuMoney();
+     
+        $payuObj = new \components\PayuMoney(['paymentMethod' => $paymentApi]);
         $pendingTransactionIds = \yii\helpers\ArrayHelper::getColumn($transactionModel, 'transaction_id');
         $payuResponse = $payuObj->verifyPayment($pendingTransactionIds);
         if($payuResponse !== NULL && !empty($payuResponse)) {
@@ -463,15 +472,29 @@ class Transaction extends BaseTransaction
                 //Success Transaction Captured Only
                 if ($paymentStatus === 'success') {
 
-                    $updateAttr = [
-                        'response_amount' => $response['amt'],
-                        'status' => self::TYPE_STATUS_PAID,
-                        'response' => \yii\helpers\Json::encode($response)
-                    ];
+                    $transaction = \Yii::$app->db->beginTransaction();
+                    try {
+                        $updateAttr = [
+                            'response_amount' => $response['amt'],
+                            'status' => self::TYPE_STATUS_PAID,
+                            'response' => \yii\helpers\Json::encode($response)
+                        ];
 
-                    Transaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
+                        Transaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
+
+                        (new TransactionLog)->saveResponseData($transactionId, $response);
+                        Student::processAfterRegistrationPayment([
+                            'studentId' => $model['student_id'],
+                            'studentFeeId' => $model['student_fees_id']
+                        ]);
+                        $transaction->commit();
+                    }
+                    catch (\Exception $ex) {
+                        $transaction->rollBack();
+                        continue;
+                    }
                 }
-                elseif ($paymentStatus == 'Not Found') {
+                else {
                     Transaction::updateAll([
                         'status' => self::TYPE_STATUS_FAILED,
                         'beanstalk_job_id' => self::IS_PROCESSED,

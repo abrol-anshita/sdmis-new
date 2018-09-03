@@ -73,10 +73,6 @@ class PayuMoney extends \yii\base\Component
 
     public function verifyPayment($transactionId)
     {
-
-        $this->merchantKey = 'J8nizU';
-        $this->merchantSalt = 'jZx9FYGq';
-
         $command = "verify_payment";
         $transactionDetails = is_array($transactionId) ? implode('|', $transactionId) : $transactionId;
         $hashStr = $this->merchantKey . '|' . $command . '|' . $transactionDetails . '|' . $this->merchantSalt;

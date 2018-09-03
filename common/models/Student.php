@@ -796,21 +796,19 @@ class Student extends BaseStudent implements IdentityInterface
     public static function generateReferenceNumber($studentId)
     {
         if(empty($studentId)){
-            return false;
+            return FALSE;
         }
-        $studentModel = Student::findById($studentId, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
-        if ($studentModel == NULL) {
-            return false;
-        }
-
-        $regional = $studentModel['regional_code'];
-        $regionalCode = substr($studentModel['regional_code'], -2);
-
         
-        $stream = \common\models\Stream::getStreamReference($studentModel->stream_code);
+        $studentModel = Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if ($studentModel == NULL) {
+            return FALSE;
+        }
+
+        $regional = $studentModel->regional_code;
+        $regionalCode = substr($studentModel->regional_code, -2);
+        $stream = Stream::getStreamReference($studentModel->stream_code);
         $academicYearCode = substr($studentModel->academic_year_code, -2);
         $courseCode = $studentModel->course_code;
-        $studyCenterId = $studentModel->study_center_id;
 
         $buildStr = $stream. '' . $regionalCode . '' . $academicYearCode. '' . $courseCode;
         
@@ -1108,35 +1106,41 @@ class Student extends BaseStudent implements IdentityInterface
     
     public static function processAfterRegistrationPayment($params = [])
     {
-        $studentModel = \common\models\Student::findById($params['studentId'], [
-                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        $studentModel = Student::findById($params['studentId'], [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        $studentModel->pay_status = 1;
-        $studentModel->save();
+        
+        $studentModel->pay_status = Student::PAY_STATUS_PAID;
+        if ($studentModel->save(TRUE, ['pay_status'])) {
+            
+            $studentFeesModel = StudentFee::findById($params['studentFeeId'], [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            if (!empty($studentFeesModel)) {
+                $studentFeesModel->status = StudentFee::STATUS_PAID;
+                $studentFeesModel->save(TRUE, ['status']);
+            }
 
-        $studentFeesModel = \common\models\StudentFee::findById($params['studentFeeId'], [
-                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-        ]);
-        if (!empty($studentFeesModel) && $studentModel->pay_status == \common\models\Student::PAY_STATUS_PAID) {
-            $studentFeesModel->status = 1;
-            $studentFeesModel->save();
-        }
-        if ($studentModel->pay_status == \common\models\Student::PAY_STATUS_PAID) {
-            if ($studentModel->stream_code < \common\models\Stream::STREAM_3CODE) {
-                \common\models\StudyCenterSeat::calculateSeats($studentModel->study_center_id);
-                \common\models\Student::generateReferenceNumber($studentModel->id);
+            if ($studentModel->stream_code < Stream::STREAM_3CODE) {
+                StudyCenterSeat::calculateSeats($studentModel->study_center_id, $studentModel->stream_code, $studentModel->block_code);
+                Student::generateReferenceNumber($studentModel->id);
             }
             else {
-                \common\models\ExamOnDemand::calculateSeats($studentModel->id);
+                ExamOnDemand::calculateSeats($studentModel->id);
                 if ($studentModel->existing_learner == 1) {
-                    $studentModel->application_status = \common\models\Student::APPLICATION_STATUS_APPROVED;
-                    $res = $studentModel->save();
+                    $studentModel->application_status = Student::APPLICATION_STATUS_APPROVED;
+                    $$studentModel->save(TRUE, ['application_status']);
                 }
                 else {
-                    \common\models\Student::generateReferenceNumber($studentModel->id);
+                    Student::generateReferenceNumber($studentModel->id);
                 }
             }
-            \common\models\Student::sendPaymentSuccessEmail($studentModel->id);
+            // Send Confirmation Payment Email
+            Yii::$app->email->sendPaymentSuccessEmail($studentModel->id);
+            return TRUE;
         }
+        
+        return FALSE;
     }
+
 }
