@@ -33,7 +33,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(['EMAIL' => 'EMAIL', 'SMS' => 'SMS', 'DOC' => 'DOC'], ['class' => 'chzn-select']
-                )->label('Select Template Type')
+                )->label('Select Type')
         ?>
     </div>
     <div class="col-md-6 col-xs-12">
@@ -48,7 +48,7 @@ $form = ActiveForm::begin([
     </div>
 </div>
 
-<div class="row">
+<div class="row hide">
     <div class="col-md-12 col-sm-12 col-xs-12">
         <span>Tags : <?= implode(' || ',array_values(\Yii::$app->params['template']['keywords'])); ?></span>   
     </div>
@@ -59,7 +59,10 @@ $form = ActiveForm::begin([
 
         <?=
         $form->field($model, 'template')->textarea([
-            'id' => 'editor'
+            'id' => 'editor',
+            'class' => 'form-control',
+            'rows' => 10,
+            'style' => 'height:auto !important;' 
         ])->label(false);
         ?> 
     </div>

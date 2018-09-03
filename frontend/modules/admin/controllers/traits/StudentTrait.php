@@ -60,7 +60,7 @@ trait StudentTrait
             }
         }
 
-        return $this->render('secrecy');
+        return $this->render('export', ['tab' => 'secrecyTab']);
     }
 
     public function actionToc()
@@ -98,12 +98,101 @@ trait StudentTrait
                     $allowExamDate = TRUE;
                     $exportData = $this->streamThreeOrFourData($networkFromDate, $networkToDate, $streamModel['code']); 
                 }
-                $this->exportTocData($exportData, $allowExamDate);
+                if(!empty($exportData)) {
+                   $this->exportTocData($exportData, $allowExamDate); 
+                }
+                else {
+                    $this->setErrorMessage("Oops! No record found.");
+                }
             }
         }
-        return $this->render('toc');
+        return $this->render('export', ['tab' => 'tocTab']);
     }
     
+    public function actionAdmissionExport()
+    {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $validate = TRUE;
+        if (Yii::$app->request->isPost) {
+            $postParams = Yii::$app->request->post();
+            $fromDate = $postParams['from_date'];
+            $toDate = $postParams['to_date'];
+            $academicYearCode = $postParams['academic_year_code'];
+
+            if (empty($fromDate) || empty($toDate)) {
+                $validate = FALSE;
+                $this->setErrorMessage("Oops! From date or To date can not be blank.");
+            }
+
+            if (empty($postParams['stream_code'])) {
+                $validate = FALSE;
+                $this->setErrorMessage("Oops! Stream can not be blank.");
+            }
+            
+            if (empty($academicYearCode)) {
+                $validate = FALSE;
+                $this->setErrorMessage("Oops! Academic year can not be blank.");
+            }
+
+            $streamCode = $postParams['stream_code'];
+            $streamModel = \common\models\Stream::findByCode($streamCode);
+            if ($streamModel == NULL) {
+                $validate = FALSE;
+                $this->setErrorMessage("Oops! You are trying to export invalid stream data.");
+            }
+            
+            if($validate) {
+                $studentArr = $this->admissionExportBuildData($fromDate, $toDate, $streamCode, $academicYearCode);
+                if(!empty($studentArr)) {
+                    $this->exportAdmission($studentArr);
+                }
+            }
+        }
+        
+        return $this->render('export', ['tab' => 'admissionTab']);
+    }
+    
+    private function admissionExportBuildData($fromDate, $toDate, $streamCode, $academicYearCode)
+    {
+        $params = [
+            'selectCols' => [
+                'student.academic_year_code', 'student.enrollment_no', 'student.reference_no', 'student.course_code','student.regional_code',
+                'student.name', 'student.father_name', 'student.mother_name', 'student.guardian_name', 'student.gender',
+                'medium.name AS mediumName', 'x_passing_year',
+                'student_subject.subject_code', 'study_center.code AS studyCenterCode'
+            ],
+            'joinMedium' => 'innerJoin',
+            'joinStudentSubject' => 'innerJoin',
+            'joinStudyCenter' => 'leftJoin',
+            'streamCode' => $streamCode,
+            'academicYearCode' => $academicYearCode,
+            'applicationStatus' => \common\models\Student::APPLICATION_STATUS_APPROVED,
+            'payStatus' => \common\models\Student::PAY_STATUS_PAID,
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+        ];
+
+        $studentModel = \common\models\Student::findByFromDateAndToDate($fromDate, $toDate, $params);
+        if (empty($studentModel)) {
+            $this->setErrorMessage("Sorry, No Student records found.");
+            return FALSE;
+        }
+
+        $studentArr = [];
+        foreach ($studentModel as $student) {
+            if (!\yii\helpers\ArrayHelper::keyExists($student['enrollment_no'], $studentArr)) {
+                $studentArr[$student['enrollment_no']] = $student;
+            }
+            $studentArr[$student['enrollment_no']]['subjects'][$student['subject_code']] = $student['subject_code'];
+        }
+
+        return $studentArr;
+    }
+
     private function streamFirstOrSecondData($fromDate, $toDate, $streamCode)
     {
         $params = [
@@ -315,6 +404,57 @@ trait StudentTrait
             }
 
             $filename = "toc_students_" . time() . '.csv';
+            header('Content0-type: text/csv');
+            header('Content-Disposition: attachment; filename=' . $filename);
+            print $output;
+            exit;
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+    private function exportAdmission($students)
+    {
+        try {
+
+            $output = "";
+            $headerFields = [ 
+                'SL', 'SESSION', 'REGION CODE', 'AI CENTER CODE','REF_NO','ENROLLMENT',
+                'NAME','FNAME', 'MNAME', 'GNAME', 'GENDER', 'COURSE', 'YR OF PASSING 10TH', 'MEDIUM',
+                'SUBJECT1', 'SUBJECT2', 'SUBJECT3', 'SUBJECT4', 'SUBJECT5', 'SUBJECT6', 'SUBJECT7'
+                ];
+            for ($f = 0; $f < count($headerFields); $f++) {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+            $output .= "\r\n";
+            $i = 1;
+            
+            foreach ($students as $student) {
+                $output .= '"' . $i . '",';
+                $output .= '"' . $student['academic_year_code'] . '",';
+                $output .= '"' . $student['regional_code'] . '",';
+                $output .= '"' . $student['studyCenterCode'] . '",';
+                $output .= '"' . $student['reference_no'] . '",';
+                $output .= '"' . $student['enrollment_no'] . '",';
+                $output .= '"' . $student['name'] . '",';
+                $output .= '"' . $student['father_name'].  '",';
+                $output .= '"' . $student['mother_name'].  '",';
+                $output .= '"' . $student['guardian_name'] .  '",';
+                $output .= '"' . $student['gender']. '",';
+                $output .= '"' . (($student['course_code'] == \common\models\Course::SECONDARY) ? 'Secondary' : 'Sr Secondary'). '",';
+                $output .= '"' . $student['x_passing_year'] . '",';
+                $output .= '"' . $student['mediumName'] . '",';
+                if(!empty($student['subjects'])) {
+                    foreach($student['subjects'] as $subject) {
+                        $output .= '"' . $subject . '",';
+                    }
+                }
+                $output .= "\r\n";
+                $i++;
+            }
+
+            $filename = "adm_student_" . time() . '.csv';
             header('Content0-type: text/csv');
             header('Content-Disposition: attachment; filename=' . $filename);
             print $output;

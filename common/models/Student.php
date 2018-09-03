@@ -167,24 +167,7 @@ class Student extends BaseStudent implements IdentityInterface
         $expire = Yii::$app->params['user.passwordResetTokenExpire'];
         return $timestamp + $expire >= time();
     }
-    
-    public function afterSave($insert, $changedAttributes)
-    {
-        if (Yii::$app->id === 'app-frontend') {
-            if (isset($changedAttributes['application_status']) && $this->application_status == self::APPLICATION_STATUS_REJECTED) {
-                Yii::$app->email->sendRejectAdmissionEmail($this->id);
-            }
-            elseif (isset($changedAttributes['application_status']) && $this->application_status == self::APPLICATION_STATUS_DOC_REQUIRED) {
-                Yii::$app->email->sendDocumentRejectEmail($this->id);
-            }
-            elseif (isset($changedAttributes['application_status']) && $this->application_status == self::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
-                Yii::$app->email->sendProvisonalApprovedEmail($this->id);
-            }
-        }
-
-        return parent::afterSave($insert, $changedAttributes);
-    }
-
+   
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -298,7 +281,14 @@ class Student extends BaseStudent implements IdentityInterface
                 $modelAQ->andWhere('student_previous_subject.is_transfer_of_credit = :isToc', [':isToc' => $params['isToc']]);
             }
         }
-
+        
+        if (isset($params['joinStudentSubject'])) {
+            $modelAQ->{$params['joinStudentSubject']}('student_subject', 'student_subject.student_id = student.id');
+        }
+        if (isset($params['joinMedium'])) {
+            $modelAQ->{$params['joinMedium']}('medium', 'medium.code = student.medium_code');
+        }
+        //echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 

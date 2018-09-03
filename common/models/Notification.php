@@ -34,6 +34,30 @@ class Notification extends BaseNotification
             ],
         ];
     }
+    
+    public function afterSave($insert, $changedAttributes)
+    {
+        if ($insert) {
+            if (\yii\helpers\ArrayHelper::isIn($this->type, [self::TYPE_DOC_REQUIRED, self::TYPE_DOC_REJECTED])) {
+                Yii::$app->email->sendDocumentRejectEmail($this->student_id, $this->id);
+            }
+
+            if ($this->type === self::TYPE_PROVISIONAL_CONFIRM_ADMISSION) {
+                Yii::$app->email->sendProvisonalApprovedEmail($this->student_id, $this->id);
+            }
+
+            if ($this->type === self::TYPE_REJECT_ADMISSION) {
+                \Yii::$app->email->sendRejectAdmissionEmail($this->student_id, $this->id);
+            }
+            
+            if ($this->type === self::TYPE_CONFIRM_ADMISSION) {
+                //\Yii::$app->email->sendConfirmAdmissionEmail($this->student_id, $this->id);
+            }
+        }
+
+        return parent::afterSave($insert, $changedAttributes);
+    }
+
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
