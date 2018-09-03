@@ -4,33 +4,30 @@ namespace common\models;
 
 use Yii;
 use common\models\base\ExamOnDemand as BaseExamOnDemand;
+
 /**
  * Description of ExamOnDemand
  *
  * @author Pawan Kumar
  */
-class ExamOnDemand extends BaseExamOnDemand
-{
+class ExamOnDemand extends BaseExamOnDemand {
+
     public $totalStudent;
-    
+
     const TYPE_CONFIRMED = 'confirmed';
     const TYPE_RE_APPEAR = 're-appear';
 
-
-    public static function primaryKey()
-    {
+    public static function primaryKey() {
         return ['exam_center_code', 'student_id', 'subject_code', 'confirm_date'];
     }
-    
-    private static function findByParams($params = [])
-    {
+
+    private static function findByParams($params = []) {
         $modelAQ = self::find();
         $tableName = self::tableName();
 
         if (isset($params['selectCols']) && !empty($params['selectCols'])) {
             $modelAQ->select($params['selectCols']);
-        }
-        else {
+        } else {
             $modelAQ->select($tableName . '.*');
         }
 
@@ -52,15 +49,15 @@ class ExamOnDemand extends BaseExamOnDemand
         if (isset($params['confirmDate'])) {
             $modelAQ->andWhere($tableName . '.confirm_date =:confirmDate', [':confirmDate' => $params['confirmDate']]);
         }
-        
+
         if (isset($params['gtEqFromDate'])) {
             $modelAQ->andWhere($tableName . '.confirm_date >= :gtEqFromDate', [':gtEqFromDate' => $params['gtEqFromDate']]);
         }
-        
+
         if (isset($params['lsEqToDate'])) {
             $modelAQ->andWhere($tableName . '.confirm_date <= :lsEqToDate', [':lsEqToDate' => $params['lsEqToDate']]);
         }
-        
+
         if (isset($params['joinSubject'])) {
             $modelAQ->innerJoin('subject', 'subject.code = exam_on_demand.subject_code');
 
@@ -72,123 +69,126 @@ class ExamOnDemand extends BaseExamOnDemand
                 $modelAQ->andWhere('subject.is_practical =:isPractical', [':isPractical' => $params['subjectIsPractical']]);
             }
         }
-        
-        if(isset($params['joinExaminationPaper'])) {
+
+        if (isset($params['joinExaminationPaper'])) {
             $modelAQ->innerJoin('examination_paper', 'examination_paper.subject_code = exam_on_demand.subject_code');
         }
-        
-        if(isset($params['joinExamCenter'])) {
+
+        if (isset($params['joinExamCenter'])) {
             $modelAQ->innerJoin('exam_center', 'exam_center.code = exam_on_demand.exam_center_code');
         }
-        
+
         if (isset($params['isStudentFirstExamBelongTheseDates'])) {
             $subModelAQ = ExamOnDemand::find()
                     ->select(['student_id'])
                     ->where('confirm_date < :confirmDate', [':confirmDate' => $params['isStudentFirstExamBelongTheseDates']])
                     ->andWhere('confirm_date IS NOT NULL');
-                    
+
             $modelAQ->andWhere(['NOT IN', 'exam_on_demand.student_id', $subModelAQ]);
         }
 
         if (isset($params['joinStudent'])) {
             $modelAQ->innerJoin('student', 'student.id = exam_on_demand.student_id');
-            
+
             if (isset($params['applicationStatus'])) {
                 $modelAQ->andWhere('student.application_status =:applicationStatus', [':applicationStatus' => $params['applicationStatus']]);
             }
             
+            if (isset($params['inApplicationStatus'])) {
+                $modelAQ->andWhere(['IN', 'student.application_status', $params['inApplicationStatus']]);
+            }
+
             if (isset($params['payStatus'])) {
                 $modelAQ->andWhere('student.pay_status =:payStatus', [':payStatus' => $params['payStatus']]);
             }
-            
+
             if (isset($params['studentStatus'])) {
                 $modelAQ->andWhere('student.is_active =:studentStatus', [':studentStatus' => $params['studentStatus']]);
             }
-            
+
             if (isset($params['studentIsDeleted'])) {
                 $modelAQ->andWhere('student.is_deleted =:studentIsDeleted', [':studentIsDeleted' => $params['studentIsDeleted']]);
             }
-            
+
             if (isset($params['enrollmentIsNotNull'])) {
                 $modelAQ->andWhere('student.enrollment_no IS NOT NULL');
             }
-            
+
             if (isset($params['joinRegionalCenter'])) {
                 $modelAQ->innerJoin('regional', 'regional.code = student.regional_code');
             }
-            
+
             if (isset($params['studentStreamCode'])) {
                 $modelAQ->andWhere('student.stream_code =:studentStreamCode', [':studentStreamCode' => $params['studentStreamCode']]);
             }
-            
+
             if (isset($params['joinStudentPreviousSubject'])) {
                 $modelAQ->innerJoin('student_previous_subject', 'student_previous_subject.student_id = student.id');
                 if (isset($params['isToc'])) {
                     $modelAQ->andWhere('student_previous_subject.is_transfer_of_credit = :isToc', [':isToc' => $params['isToc']]);
                 }
             }
-            
+
             if (isset($params['joinPreviousBoard'])) {
                 $modelAQ->{$params['joinPreviousBoard']}('board', 'board.code = student.previous_board');
             }
+            
+            if (isset($params['existingLearner'])) {
+                $modelAQ->andWhere('student.existing_learner =:existingLearner', [':existingLearner' => $params['existingLearner']]);
+            }
         }
-        
+
         if (isset($params['inMonthYearDates'])) {
             $modelAQ->andWhere(['IN', new \yii\db\Expression('DATE_FORMAT(`confirm_date`,"%m-%Y")'), $params['inMonthYearDates']]);
         }
-        
-       
+
+
         if (isset($params['monthlyDate'])) {
-            $modelAQ->andWhere(new \yii\db\Expression('MONTH('.$tableName.'.confirm_date)').'='.new \yii\db\Expression('MONTH("'.$params['monthlyDate'].'")'));
+            $modelAQ->andWhere(new \yii\db\Expression('MONTH(' . $tableName . '.confirm_date)') . '=' . new \yii\db\Expression('MONTH("' . $params['monthlyDate'] . '")'));
         }
-        
+
         if (isset($params['yearlyDate'])) {
-            $modelAQ->andWhere('YEAR('.$tableName.'.confirm_date) = YEAR("'.$params['yearlyDate'].'")');
+            $modelAQ->andWhere('YEAR(' . $tableName . '.confirm_date) = YEAR("' . $params['yearlyDate'] . '")');
         }
 
         if (isset($params['confirmFromDate'])) {
-            $modelAQ->andWhere(['>=', $tableName.'.confirm_date', date('Y-m-d', strtotime($params['confirmFromDate']))]);
+            $modelAQ->andWhere(['>=', $tableName . '.confirm_date', date('Y-m-d', strtotime($params['confirmFromDate']))]);
         }
 
         if (isset($params['confirmToDate'])) {
-            $modelAQ->andWhere(['<=', $tableName.'.confirm_date', date('Y-m-d', strtotime($params['confirmToDate']))]);
+            $modelAQ->andWhere(['<=', $tableName . '.confirm_date', date('Y-m-d', strtotime($params['confirmToDate']))]);
         }
-        
+
         if (isset($params['confirmIsNull'])) {
-            $modelAQ->andWhere([$tableName.'.confirm_date' => null]);
+            $modelAQ->andWhere([$tableName . '.confirm_date' => null]);
         }
-        
+
         if (isset($params['groupBy'])) {
             $modelAQ->groupBy($params['groupBy']);
         }
-        
+
         //echo $modelAQ->createCommand()->rawSql; die;
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
-    
-    public static function findByExamCenterCode($examCenterCode, $params =[])
-    {
+
+    public static function findByExamCenterCode($examCenterCode, $params = []) {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['examCenterCode' => $examCenterCode], $params));
     }
-    
-    public static function findById($id, $params =[])
-    {
+
+    public static function findById($id, $params = []) {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
-    
-    public static function findByStudentId($studentId, $params =[])
-    {
-      return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));  
+
+    public static function findByStudentId($studentId, $params = []) {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
     }
-    
-    public static function findBySubjectCode($subjectCode, $params = [])
-    {
-      return self::findByParams(\yii\helpers\ArrayHelper::merge(['subjectCode' => $subjectCode], $params));  
+
+    public static function findBySubjectCode($subjectCode, $params = []) {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['subjectCode' => $subjectCode], $params));
     }
-    
-    public static function groupByMonthlyExamCalendar($dates)
-    {
+
+    public static function groupByMonthlyExamCalendar($dates) {
         $params = [
             'selectCols' => [
                 'exam_on_demand.*', 'subject.name', 'course.name AS courseName', 'course.code AS courseCode'
@@ -201,10 +201,9 @@ class ExamOnDemand extends BaseExamOnDemand
         ];
         return self::findByParams($params);
     }
-    
-    public static function getStudentExamDates($centerCode)
-    {
-        $data =  self::find()
+
+    public static function getStudentExamDates($centerCode) {
+        $data = self::find()
                 ->select('exam_on_demand.*, subject.name')
                 ->leftJoin('subject', 'exam_on_demand.subject_code = subject.code')
                 ->where('exam_on_demand.exam_center_code=:centerCode', [':centerCode' => $centerCode])
@@ -215,25 +214,22 @@ class ExamOnDemand extends BaseExamOnDemand
         $list = [];
         if ($data !== NULL) {
             foreach ($data as $value) {
-                $list[$value['proposed_date']] = [$value['subject_code'], $value['name'].'-'.$value['subject_code'],];
+                $list[$value['proposed_date']] = [$value['subject_code'], $value['name'] . '-' . $value['subject_code'],];
             }
         }
         return $list;
     }
-    
-    public static function findByConfirmDate($date, $params =[])
-    {
-      return self::findByParams(\yii\helpers\ArrayHelper::merge(['confirmDate' => $date], $params));  
+
+    public static function findByConfirmDate($date, $params = []) {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['confirmDate' => $date], $params));
     }
 
-    public static function findByKeys($params = [])
-    {
+    public static function findByKeys($params = []) {
         return self::findByParams($params);
     }
-    
-    public static function getSelectedCenters($studentId, $params = [])
-    {
-        $data =  self::find()
+
+    public static function getSelectedCenters($studentId, $params = []) {
+        $data = self::find()
                 ->select('exam_on_demand.*, subject.name as subjectName, exam_center.name, exam_center.address, exam_center.address1, exam_center.address2')
                 ->leftJoin('exam_center', 'exam_on_demand.exam_center_code = exam_center.code')
                 ->leftJoin('subject', 'exam_on_demand.subject_code = subject.code')
@@ -246,24 +242,23 @@ class ExamOnDemand extends BaseExamOnDemand
         }
         return [];
     }
-    
-    public static function calculateSeats($studentId)
-    {
+
+    public static function calculateSeats($studentId) {
         $studentData = self::findByStudentId($studentId, [
-            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
-            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-        ]);
-        
-        if(!empty($studentData)){
-            foreach($studentData as $value){
-                $examCenterCalendarData = \common\models\ExamCenterCalendar::findByExamCenterCode($value->exam_center_code, [
-                    'date' => $value->proposed_date,
+                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
                     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if (!empty($studentData)) {
+            foreach ($studentData as $value) {
+                $examCenterCalendarData = \common\models\ExamCenterCalendar::findByExamCenterCode($value->exam_center_code, [
+                            'date' => $value->proposed_date,
+                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                 ]);
-                if(!empty($examCenterCalendarData)){
-                    if($examCenterCalendarData->seats_available > $examCenterCalendarData->seats_consume){
+                if (!empty($examCenterCalendarData)) {
+                    if ($examCenterCalendarData->seats_available > $examCenterCalendarData->seats_consume) {
                         $examCenterCalendarData->seats_consume +=1;
-                        if($examCenterCalendarData->save()){
+                        if ($examCenterCalendarData->save()) {
                             $value->confirm_date = $value->proposed_date;
                             $value->save();
                         }
@@ -272,35 +267,33 @@ class ExamOnDemand extends BaseExamOnDemand
             }
         }
     }
-    
+
     public static function confirmedExamDate($params = []) {
-        
+
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-            
-            $query = " UPDATE exam_center_calendar ecc, exam_on_demand od set ecc.seats_consume = (ecc.seats_consume + 1), od.proposed_date = '" . $params['proposeDate'] . "', od.confirm_date = '" . $params['proposeDate'] . "', od.exam_center_code = '" . $params['examCenterCode'] . "' WHERE ecc.exam_center_code = od.exam_center_code and ecc.date = '" . $params['proposeDate'] . "' and od.subject_code = '" . $params['subjectCode'] . "' and ecc.seats_available > ecc.seats_consume and od.student_id = ". $params['studentId'] . " and od.confirm_date IS NULL;";
+
+            $query = " UPDATE exam_center_calendar ecc, exam_on_demand od set ecc.seats_consume = (ecc.seats_consume + 1), od.proposed_date = '" . $params['proposeDate'] . "', od.confirm_date = '" . $params['proposeDate'] . "', od.exam_center_code = '" . $params['examCenterCode'] . "' WHERE ecc.exam_center_code = od.exam_center_code and ecc.date = '" . $params['proposeDate'] . "' and od.subject_code = '" . $params['subjectCode'] . "' and ecc.seats_available > ecc.seats_consume and od.student_id = " . $params['studentId'] . " and od.confirm_date IS NULL;";
             Yii::$app->db->createCommand($query)->execute();
 
             $transaction->commit();
-            
+
             return [
                 'status' => 1,
                 'type' => self::TYPE_CONFIRMED,
                 'message' => 'subject saved !!'
             ];
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             $transaction->rollBack();
-            
+
             return [
                 'status' => 0,
                 'message' => 'Invalid Exception!!'
             ];
         }
     }
-    
-    public static function checkStudentExamSubjects($studentId)
-    {
+
+    public static function checkStudentExamSubjects($studentId) {
         $subjects = StudentSubject::findByStudentId($studentId, [
                     'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
@@ -315,8 +308,7 @@ class ExamOnDemand extends BaseExamOnDemand
         }
     }
 
-    public static function findByFromDateAndToDate($fromDate, $toDate, $params = [])
-    {
+    public static function findByFromDateAndToDate($fromDate, $toDate, $params = []) {
         $queryParams = [
             'gtEqFromDate' => $fromDate,
             'lsEqToDate' => $toDate,

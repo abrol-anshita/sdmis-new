@@ -43,7 +43,10 @@ trait StudentTrait
                     'joinSubject' => TRUE,
                     'joinExamCenter' => TRUE,
                     'joinRegionalCenter' => TRUE,
-                    'applicationStatus' => \common\models\Student::APPLICATION_STATUS_APPROVED,
+                    'inApplicationStatus' => [
+                        \common\models\Student::APPLICATION_STATUS_APPROVED,
+                        \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
+                    ],
                     'payStatus' => \common\models\Student::PAY_STATUS_PAID,
                     'studentStatus' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
                     'studentIsDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
@@ -169,12 +172,29 @@ trait StudentTrait
             'joinStudyCenter' => 'leftJoin',
             'streamCode' => $streamCode,
             'academicYearCode' => $academicYearCode,
-            'applicationStatus' => \common\models\Student::APPLICATION_STATUS_APPROVED,
+            'inApplicationStatus' => [
+                \common\models\Student::APPLICATION_STATUS_APPROVED,
+                \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
+            ],
             'payStatus' => \common\models\Student::PAY_STATUS_PAID,
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
         ];
+        
+        if (Yii::$app->user->hasMakerRole()) {
+            $params['regionalCode'] = $this->regionalCode;
+            $params['isNotNullRegional'] = TRUE;
+            $params['isNepia'] = \common\models\Student::IS_NEPIA_NO;
+        }
+
+        if (Yii::$app->user->hasOnDemandMakerRole()) {
+            $params['inStreamCode'] = [
+                \common\models\Stream::STREAM_3CODE,
+                \common\models\Stream::STREAM_4CODE
+            ];
+            $params['isNepia'] = \common\models\Student::IS_NEPIA_NO;
+        }
 
         $studentModel = \common\models\Student::findByFromDateAndToDate($fromDate, $toDate, $params);
         if (empty($studentModel)) {
@@ -208,7 +228,10 @@ trait StudentTrait
             'isToc' => \common\models\StudentPreviousSubject::IS_TOC_YES,
             'joinPreviousBoard' => 'leftJoin',
             'streamCode' => $streamCode,
-            'applicationStatus' => \common\models\Student::APPLICATION_STATUS_APPROVED,
+            'inApplicationStatus' => [
+                \common\models\Student::APPLICATION_STATUS_APPROVED,
+                \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
+            ],
             'payStatus' => \common\models\Student::PAY_STATUS_PAID,
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
@@ -267,7 +290,10 @@ trait StudentTrait
             'joinPreviousBoard' => 'leftJoin',
             'studentStreamCode' => $streamCode,
             'isStudentFirstExamBelongTheseDates' => $fromDate,
-            'applicationStatus' => \common\models\Student::APPLICATION_STATUS_APPROVED,
+            'inApplicationStatus' => [
+                \common\models\Student::APPLICATION_STATUS_APPROVED,
+                \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
+            ],
             'payStatus' => \common\models\Student::PAY_STATUS_PAID,
             'studentStatus' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'studentIsDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,

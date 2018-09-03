@@ -28,6 +28,9 @@ class Student extends BaseStudent implements IdentityInterface
     const IS_NEPIA_YES = 1;
     const IS_NEPIA_NO = 0;
     
+    const IS_EXISTING_LEARNER_YES = 1;
+    const IS_EXISTING_LEARNER_NO = 0;
+    
     /**
      * @inheritdoc
      */
@@ -208,6 +211,10 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName . '.application_status =:applicationStatus', [':applicationStatus' => $params['applicationStatus']]);
         }
         
+        if (isset($params['inApplicationStatus'])) {
+                $modelAQ->andWhere(['IN', 'student.application_status', $params['inApplicationStatus']]);
+        }
+        
         if (isset($params['courseCode'])) {
             $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
         }
@@ -258,6 +265,10 @@ class Student extends BaseStudent implements IdentityInterface
         
         if (isset($params['isNullStudyCenter'])) {
             $modelAQ->andWhere($tableName.'.study_center_id IS NULL');
+        }
+        
+        if (isset($params['isNepia'])) {
+            $modelAQ->andWhere($tableName.'.is_nepia = :isNepia', [':isNepia' => $params['isNepia']]);
         }
         
         if (isset($params['isNotNullStudyCenter'])) {
