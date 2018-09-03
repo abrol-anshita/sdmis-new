@@ -11,7 +11,7 @@ use Yii;
 trait StudentPhotoTrait
 {
 
-    public function actionExportPhoto()
+    public function actionPhotoExport()
     {
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -38,7 +38,7 @@ trait StudentPhotoTrait
             }
         }
 
-        return $this->render('student_photo');
+        return $this->render('export', ['tab' => 'studentPhotoTab']);
     }
 
     /**
@@ -58,7 +58,6 @@ trait StudentPhotoTrait
                 'student.enrollment_no',
             ],
             'joinStudent' => TRUE,
-            'joinStudent.StudentDocument' => TRUE,
             'inApplicationStatus' => [
                 \common\models\Student::APPLICATION_STATUS_APPROVED,
                 \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED

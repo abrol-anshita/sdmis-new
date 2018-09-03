@@ -211,6 +211,10 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName . '.application_status =:applicationStatus', [':applicationStatus' => $params['applicationStatus']]);
         }
         
+        if (isset($params['inApplicationStatus'])) {
+                $modelAQ->andWhere(['IN', 'student.application_status', $params['inApplicationStatus']]);
+        }
+        
         if (isset($params['courseCode'])) {
             $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
         }
@@ -261,6 +265,10 @@ class Student extends BaseStudent implements IdentityInterface
         
         if (isset($params['isNullStudyCenter'])) {
             $modelAQ->andWhere($tableName.'.study_center_id IS NULL');
+        }
+        
+        if (isset($params['isNepia'])) {
+            $modelAQ->andWhere($tableName.'.is_nepia = :isNepia', [':isNepia' => $params['isNepia']]);
         }
         
         if (isset($params['isNotNullStudyCenter'])) {
