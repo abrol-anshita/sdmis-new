@@ -1107,4 +1107,9 @@ class Student extends BaseStudent implements IdentityInterface
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['fromDate' => $fromDate, 'toDate' => $toDate], $params));
     }
+    
+    public static function findByStreamCode($streamCode, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['streamCode' => $streamCode], $params));
+    }
 }

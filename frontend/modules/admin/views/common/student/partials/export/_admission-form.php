@@ -6,6 +6,41 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 'autocomplete' => 'off'
             ],
         ]);
+
+$params = [
+    'selectCols' => [
+        new yii\db\Expression('MIN(student.created_on) AS minTimestamp')
+    ],
+    'inApplicationStatus' => [
+        \common\models\Student::APPLICATION_STATUS_APPROVED,
+        \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
+    ],
+    'payStatus' => \common\models\Student::PAY_STATUS_PAID,
+    'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+    'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+];
+
+$minDate = '';
+$minimumTimestamp = \common\models\Student::findByStreamCode(common\models\Stream::STREAM_2CODE, $params);
+if(!empty($minimumTimestamp)) {
+  $minDate = \components\Helper::convertNetworkTimeZone($minimumTimestamp['minTimestamp'], 'd-m-Y', Yii::$app->timeZone, 'UTC');
+}
+
+$params['selectCols'] = [
+    new yii\db\Expression('MAX(student.created_on) AS maxTimestamp')
+];
+
+$maxDate = '';
+$maximumTimestamp = \common\models\Student::findByStreamCode(common\models\Stream::STREAM_2CODE, $params);
+if(!empty($maximumTimestamp)) {
+  $maxDate = \components\Helper::convertNetworkTimeZone($maximumTimestamp['maxTimestamp'], 'd-m-Y', Yii::$app->timeZone, 'UTC');
+}
+
+
+
+
+
+
 ?>
 
 <div class="row">
@@ -22,7 +57,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
     <div class="col-md-6 col-sm-12 col-xs-12">
         <div class="form-group cog-select">
             <?=
-            yii\bootstrap\Html::dropDownList('stream_code', NULL, \common\models\Stream::getStreamDropdown(['excludeStream' => \common\models\Stream::STREAM_1ID]), [
+            yii\bootstrap\Html::dropDownList('stream_code', NULL, [common\models\Stream::STREAM_2CODE => 'Stream 2'], [
                 'prompt' => 'Select Stream',
                 'class' => 'chzn-select',
             ]);
@@ -32,7 +67,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
     <div class="col-md-6 col-sm-12 col-xs-12">
         <div class="form-group">
             <?=
-            yii\bootstrap\Html::textInput('from_date', '', [
+            yii\bootstrap\Html::textInput('from_date', $minDate, [
                 'autofocus' => false,
                 'class' => 'c9n-ippt start__date',
                 'placeholder' => 'From Date',
@@ -44,7 +79,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
     <div class="col-md-6 col-sm-12 col-xs-12">
         <div class="form-group">
             <?=
-            yii\bootstrap\Html::textInput('to_date', '', [
+            yii\bootstrap\Html::textInput('to_date', $maxDate, [
                 'autofocus' => false,
                 'class' => 'c9n-ippt end__date',
                 'placeholder' => 'To Date',

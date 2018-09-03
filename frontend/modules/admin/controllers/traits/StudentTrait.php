@@ -114,7 +114,9 @@ trait StudentTrait
     
     public function actionAdmissionExport()
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+        if (!Yii::$app->user->hasAdminRole() 
+                && !Yii::$app->user->hasSubAdminRole()
+                && !Yii::$app->user->hasMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -185,14 +187,6 @@ trait StudentTrait
         if (Yii::$app->user->hasMakerRole()) {
             $params['regionalCode'] = $this->regionalCode;
             $params['isNotNullRegional'] = TRUE;
-            $params['isNepia'] = \common\models\Student::IS_NEPIA_NO;
-        }
-
-        if (Yii::$app->user->hasOnDemandMakerRole()) {
-            $params['inStreamCode'] = [
-                \common\models\Stream::STREAM_3CODE,
-                \common\models\Stream::STREAM_4CODE
-            ];
             $params['isNepia'] = \common\models\Student::IS_NEPIA_NO;
         }
 

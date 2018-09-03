@@ -82,9 +82,6 @@ class Stream extends BaseStream
         
         $stream = [];
         foreach($streams as $list) {
-            if(isset($params['excludeStream']) && $params['excludeStream'] == $list['code']) {
-                continue;
-            }
             $stream[$list['code']] = $list['name'];
         }
         
