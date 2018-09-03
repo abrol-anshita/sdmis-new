@@ -23,7 +23,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
     protected $unpaid = FALSE;
     
     use \frontend\modules\admin\controllers\traits\StudentTrait;
-    use \frontend\modules\admin\controllers\traits\AdminTrait;
+    use \frontend\modules\admin\controllers\traits\StudentPhotoTrait;
     
     public function beforeAction($action)
     {

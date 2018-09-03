@@ -66,9 +66,7 @@ $this->registerJs('ExamCenterController.calendar();');
                                 </div>
                             </div>
                             <?php \yii\bootstrap\ActiveForm::end(); ?>
-
                         </div>
-
                 </section>
             </div>
         </div>

@@ -93,6 +93,10 @@ class ExamOnDemand extends BaseExamOnDemand {
             if (isset($params['applicationStatus'])) {
                 $modelAQ->andWhere('student.application_status =:applicationStatus', [':applicationStatus' => $params['applicationStatus']]);
             }
+            
+            if (isset($params['inApplicationStatus'])) {
+                $modelAQ->andWhere(['IN', 'student.application_status', $params['inApplicationStatus']]);
+            }
 
             if (isset($params['payStatus'])) {
                 $modelAQ->andWhere('student.pay_status =:payStatus', [':payStatus' => $params['payStatus']]);
