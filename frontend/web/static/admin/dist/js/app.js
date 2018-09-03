@@ -224,3 +224,9 @@ $('.skew-menu').on('click', function() {
 });
 
 
+$(document).ready(function () {
+    $('.is__calendar-view__list--days-count ul li.active').click(function () {
+        $('.is__calendar-view__list--days-count ul li.active').removeClass('date--selected'); 
+        $(this).addClass('date--selected');
+   });  
+});  
