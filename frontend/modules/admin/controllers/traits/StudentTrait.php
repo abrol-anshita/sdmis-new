@@ -440,8 +440,8 @@ trait StudentTrait
                 $output .= '"' . $student['mother_name'].  '",';
                 $output .= '"' . $student['guardian_name'] .  '",';
                 $output .= '"' . $student['gender']. '",';
-                $output .= '"' . $student['course_code']. '",';
-                $output .= '"' . $student['previous_year_of_passing'] . '",';
+                $output .= '"' . (($student['course_code'] == \common\models\Course::SECONDARY) ? 'Secondary' : 'Sr Secondary'). '",';
+                $output .= '"' . $student['x_passing_year'] . '",';
                 $output .= '"' . $student['mediumName'] . '",';
                 if(!empty($student['subjects'])) {
                     foreach($student['subjects'] as $subject) {
