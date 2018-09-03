@@ -11,7 +11,8 @@ $this->title = 'Approved Student Manager';
                 'dataProvider' => $dataProvider,
                 'title' => $this->title,
                 'actionUrl' => 'ondemand/checker/view-details',
-                'searchUrl' => 'ondemand/checker/approved'
+                'searchUrl' => 'ondemand/checker/approved',
+                'exportUrl' => 'ondemand/checker/download',
             ]);
             ?>
         </div>
