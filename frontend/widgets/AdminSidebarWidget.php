@@ -104,6 +104,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/admin/student/toc']),
                         'name' => 'Toc Export',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/student/student-photo']),
+                        'name' => 'Student Photos',
+                    ],
                 ]
             ];
         }
@@ -314,6 +319,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/student/toc']),
                         'name' => 'Toc Export',
+                    ],
+                     [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/student/student-photo']),
+                        'name' => 'Student Photos',
                     ],
                 ]
             ],
