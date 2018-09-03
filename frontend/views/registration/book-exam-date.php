@@ -9,6 +9,7 @@ $this->registerJs('RegistrationController.createUpdate();');
 ?>
 <?php
 $form = ActiveForm::begin([
+            'action' => ['/payment/payu-re-appear-payment', 'subjectCode' => $subjectCode],
             'id' => 'ExamCenterForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',

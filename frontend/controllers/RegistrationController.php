@@ -383,41 +383,6 @@ class RegistrationController extends AppController {
             $fees = \common\models\StudentFee::calculateStudentFees();
         }
         $studentFees = \common\models\StudentFee::getStudentFees();
-        Yii::$app->session->remove($this->studentId . '-' . \common\models\StudentFee::MODULE_REGISTRATION);
-        Yii::$app->session->remove($this->studentId . '-' . 'studentFeeId');
-        Yii::$app->session->remove('paymentMethod');
-
-        if (Yii::$app->request->isPost) {
-            $postParams = Yii::$app->request->post();
-            if (empty($postParams['paymentMethod'])) {
-                throw new \components\exceptions\AppException('Please select a payment method !!');
-            }
-            if($this->_studentModel->stream_code < 3){
-                \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId);
-            }
-            if($this->_studentModel->stream_code >= 3){
-                \common\models\ExamOnDemand::checkStudentExamSubjects($this->studentId);
-            }
-            if ($this->_studentModel->stream_code < 3) {
-                if($this->_studentModel->is_nepia != 1){
-                    \common\models\StudentStudyCenter::checkStudyCenterData();
-                }
-            }
-            
-            if ($this->_studentModel->stream_code == 2) {
-                throw new \components\exceptions\AppException('Payment for stream 2 is now closed !!');
-            }
-            
-            Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_REGISTRATION, $studentFees['totalFees']);
-            Yii::$app->session->set($this->studentId . '-' . 'studentFeeId', $studentFees['id']);
-            Yii::$app->session->set('paymentMethod', $postParams['paymentMethod']);
-            if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                return $this->redirect(['payment/icici-payment']);
-            }
-            if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_UBI || $postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_IDBI || $postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_HDFC) {
-                return $this->redirect(['payment/payu-payment']);
-            }
-        }
         return $this->render('_review', [
                     'subjects' => $subjects,
                     'studentPreviousSubjects' => $studentPreviousSubjects,
@@ -1218,18 +1183,7 @@ class RegistrationController extends AppController {
                 ->where(['student_id' => $this->studentId])
                 ->andWhere('student_document_id IS NULL')
                 ->all();
-        if (Yii::$app->request->isPost) {
-            $postParams = Yii::$app->request->post();
-            if (empty($postParams['paymentMethod'])) {
-                throw new \components\exceptions\AppException('Please select a payment method !!');
-            }
-            Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_SHORT_FEE, $shortFee['total_fee']);
-            Yii::$app->session->set($this->studentId . '-' . 'studentFeeId', $shortFee['id']);
-            Yii::$app->session->set('paymentMethod', $postParams['paymentMethod']);
-            if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_UBI || $postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_IDBI) {
-                return $this->redirect(['payment/payu-short-fee-payment']);
-            }
-        }
+        
         return $this->render('_view-short-fee', [
             'shortFee' => $shortFee,
             'comments' => $comments
@@ -1290,34 +1244,6 @@ class RegistrationController extends AppController {
     public function actionBookExamDate($subjectCode) {
         if (!\yii\helpers\ArrayHelper::isIn($this->_studentModel->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
-        }
-        
-        if (Yii::$app->request->isPost) {
-            $postParams = Yii::$app->request->post();
-            if (empty($postParams['paymentMethod'])) {
-                throw new \components\exceptions\AppException('Please select a payment method !!');
-            }
-            
-            if (!isset($subjectCode) || empty($subjectCode)) {
-                throw new \components\exceptions\AppException('Invalid Args supplied !!');
-            }
-            
-            $feeParams['onDemand'] = \common\models\Subject::IS_ON_DEMAND_YES;
-            $reAppearFee = \common\models\StudentFee::calculateReAppearStudentFees($subjectCode, $feeParams);
-
-            if(empty($reAppearFee)){
-                throw new \components\exceptions\AppException('No Fee found !!', 404);
-            }
-            
-            Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_RE_APPEAR, $reAppearFee['total_fee']);
-            Yii::$app->session->set($this->studentId . '-' . 'studentFeeId', $reAppearFee->id);
-            Yii::$app->session->set('paymentMethod', $postParams['paymentMethod']);
-            if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                //return $this->redirect(['payment/icici-payment']);
-            }
-            if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_UBI || $postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_IDBI || $postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_HDFC) {
-                return $this->redirect(['payment/payu-re-appear-payment']);
-            }
         }
         
         $examOnDemandData = \common\models\ExamOnDemand::findByStudentId($this->studentId, [

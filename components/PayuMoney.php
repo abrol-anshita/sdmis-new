@@ -30,8 +30,8 @@ class PayuMoney extends \yii\base\Component
         }
         
         $this->paymentMethod = $config['paymentMethod'];
-        $this->merchantKey = Yii::$app->params[$this->paymentMethod]['merchantKey'];
-        $this->merchantSalt = Yii::$app->params[$this->paymentMethod]['merchantSalt'];
+        $this->merchantKey = Yii::$app->params['payu'][$this->paymentMethod]['merchantKey'];
+        $this->merchantSalt = Yii::$app->params['payu'][$this->paymentMethod]['merchantSalt'];
 
 //        $this->environment = \Yii::$app->params['payu.enabled.payment.gateway'];
 //        $this->merchantKey = $config[\Yii::$app->params['payu.enabled.payment.gateway']][\Yii::$app->session->get('paymentMethod')]['merchantKey'];

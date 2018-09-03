@@ -8,6 +8,7 @@ $this->title = 'Online Admission-NIOS';
 ?>
 <?php
 $form = ActiveForm::begin([
+            'action' => ['/payment/payu-short-fee-payment'],
             'id' => 'ShortFeeFOrm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
