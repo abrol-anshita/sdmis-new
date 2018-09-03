@@ -1105,4 +1105,38 @@ class Student extends BaseStudent implements IdentityInterface
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['fromDate' => $fromDate, 'toDate' => $toDate], $params));
     }
+    
+    public static function processAfterRegistrationPayment($params = [])
+    {
+        $studentModel = \common\models\Student::findById($params['studentId'], [
+                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        $studentModel->pay_status = 1;
+        $studentModel->save();
+
+        $studentFeesModel = \common\models\StudentFee::findById($params['studentFeeId'], [
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        if (!empty($studentFeesModel) && $studentModel->pay_status == \common\models\Student::PAY_STATUS_PAID) {
+            $studentFeesModel->status = 1;
+            $studentFeesModel->save();
+        }
+        if ($studentModel->pay_status == \common\models\Student::PAY_STATUS_PAID) {
+            if ($studentModel->stream_code < \common\models\Stream::STREAM_3CODE) {
+                \common\models\StudyCenterSeat::calculateSeats($studentModel->study_center_id);
+                \common\models\Student::generateReferenceNumber($studentModel->id);
+            }
+            else {
+                \common\models\ExamOnDemand::calculateSeats($studentModel->id);
+                if ($studentModel->existing_learner == 1) {
+                    $studentModel->application_status = \common\models\Student::APPLICATION_STATUS_APPROVED;
+                    $res = $studentModel->save();
+                }
+                else {
+                    \common\models\Student::generateReferenceNumber($studentModel->id);
+                }
+            }
+            \common\models\Student::sendPaymentSuccessEmail($studentModel->id);
+        }
+    }
 }

@@ -19,8 +19,8 @@ class PaymentController extends HomeController
 
     public function beforeAction($action)
     {
-        $parentAction = parent::beforeAction($action);
         $this->enableCsrfValidation = FALSE;
+        $parentAction = parent::beforeAction($action);
         $this->studentId = Yii::$app->student->identity->id;
         $this->_studentModel = Yii::$app->student->identity;
         return $parentAction;
@@ -70,7 +70,7 @@ class PaymentController extends HomeController
             $transactionModel = new \common\models\Transaction;
             $orderId = $transactionModel->createTransactionId('PU');
 
-            $fees = $studentFees['totalFees'];
+            $fees = 1;//$studentFees['totalFees'];
             $studentFeesId = $studentFees['id'];
             if (empty($fees)) {
                 throw new \components\exceptions\AppException("Oops! No fees found");
@@ -346,47 +346,20 @@ class PaymentController extends HomeController
             $transactionModel->status = $status;
             $transactionModel->response = \yii\helpers\Json::encode($params);
             $result = $transactionModel->save();
+            
+            // save into transaction log
+            $transactionLogModel = new \common\models\base\TransactionLog;
+            $transactionLogModel->isNewRecord = TRUE;
+            $transactionLogModel->transaction_id = $transactionId;
+            $transactionLogModel->request_type = 'RESPONSE';
+            $transactionLogModel->log = \yii\helpers\Json::encode($params);
+            $transactionLogModel->save();
+                    
             if ($params['status'] == 'success' && $result) {
-                $studentModel = \common\models\Student::findById(Yii::$app->student->identity->id, [
-                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                \common\models\Student::processAfterRegistrationPayment([
+                    'studentId' => $this->studentId, 
+                    'studentFeeId' => $transactionModel->student_fees_id
                 ]);
-                $studentModel->pay_status = 1;
-                $studentModel->save();
-
-                $studentFeesModel = \common\models\StudentFee::findById($transactionModel->student_fees_id, [
-                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-                ]);
-                if (!empty($studentFeesModel) && $studentModel->pay_status == \common\models\Student::PAY_STATUS_PAID) {
-                    $studentFeesModel->status = 1;
-                    $studentFeesModel->save();
-                }
-
-                if ($studentModel->pay_status == \common\models\Student::PAY_STATUS_PAID) {
-                    // save into transaction log
-                    $transactionLogModel = new \common\models\base\TransactionLog;
-                    $transactionLogModel->isNewRecord = TRUE;
-                    $transactionLogModel->transaction_id = $transactionId;
-                    $transactionLogModel->request_type = 'RESPONSE';
-                    $transactionLogModel->log = \yii\helpers\Json::encode($params);
-                    $transactionLogModel->save();
-
-                    if (Yii::$app->student->identity->stream_code < 3) {
-                        \common\models\StudyCenterSeat::calculateSeats($studentModel->study_center_id);
-                        \common\models\Student::generateReferenceNumber(Yii::$app->student->identity->id);
-                        \common\models\Student::sendPaymentSuccessEmail(Yii::$app->student->identity->id);
-                    }
-                    else {
-                        \common\models\ExamOnDemand::calculateSeats(Yii::$app->student->identity->id);
-                        \common\models\Student::sendPaymentSuccessEmail(Yii::$app->student->identity->id);
-                        if (Yii::$app->student->identity->existing_learner == 1) {
-                            $studentModel->application_status = \common\models\Student::APPLICATION_STATUS_APPROVED;
-                            $res = $studentModel->save();
-                        }
-                        else {
-                            \common\models\Student::generateReferenceNumber(Yii::$app->student->identity->id);
-                        }
-                    }
-                }
             }
             $transaction->commit();
             $session->setFlash($message['type'], $message['message']);
