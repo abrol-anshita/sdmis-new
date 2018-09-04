@@ -79,6 +79,10 @@ class Transaction extends BaseTransaction
         if (isset($params['studentId'])) {
             $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
         }
+        
+        if (isset($params['studentFeeId'])) {
+            $modelAQ->andWhere($tableName . '.student_fees_id =:studentFeeId', [':studentFeeId' => $params['studentFeeId']]);
+        }
 
         if (isset($params['type'])) {
             $modelAQ->andWhere($tableName . '.type =:type', [':type' => $params['type']]);
@@ -526,10 +530,10 @@ class Transaction extends BaseTransaction
         $studentTransactions = \common\models\Transaction::findByStudentId($params['studentId'], [
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             'studentFeeId' => $studentFee['id'],
-            'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
+            'payStatus' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
             'isProcessed' => \common\models\Transaction::IS_NOT_PROCESS
         ]);
-        
+
         if(empty($studentTransactions)){
             return;
         }

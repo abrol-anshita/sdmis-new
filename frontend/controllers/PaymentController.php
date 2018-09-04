@@ -847,11 +847,10 @@ class PaymentController extends HomeController
         if(empty($studentTransactions)){
             return;
         }
-        
-        foreach ($studentTransactions as $key => $value) {
+        foreach ($studentTransactions as $key => $studentTransaction) {
             \common\models\BeanstalkJob::createSchedulerJob([
-                'transactionData' => [$studentTransactions['transaction_id']], 
-                'paymentApi' => $studentTransactions['type']
+                'transactionData' => [$studentTransaction['transaction_id']], 
+                'paymentApi' => $studentTransaction['type']
             ]);
         }
         
@@ -872,10 +871,10 @@ class PaymentController extends HomeController
             return;
         }
         
-        foreach ($studentTransactions as $key => $value) {
+        foreach ($studentTransactions as $key => $studentTransaction) {
             \common\models\BeanstalkJob::createSchedulerJob([
-                'transactionData' => [$studentTransactions['transaction_id']], 
-                'paymentApi' => $studentTransactions['type']
+                'transactionData' => [$studentTransaction['transaction_id']], 
+                'paymentApi' => $studentTransaction['type']
             ]);
         }
         
