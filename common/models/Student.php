@@ -27,6 +27,8 @@ class Student extends BaseStudent implements IdentityInterface
     
     const IS_NEPIA_YES = 1;
     const IS_NEPIA_NO = 0;
+    const IS_EXISTING_LEARNER_YES = 1;
+    const IS_EXISTING_LEARNER_NO = 0;
     
     /**
      * @inheritdoc
@@ -1127,7 +1129,7 @@ class Student extends BaseStudent implements IdentityInterface
             }
             else {
                 ExamOnDemand::calculateSeats($studentModel->id);
-                if ($studentModel->existing_learner == 1) {
+                if ($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
                     $studentModel->application_status = Student::APPLICATION_STATUS_APPROVED;
                     $$studentModel->save(TRUE, ['application_status']);
                 }
@@ -1141,6 +1143,22 @@ class Student extends BaseStudent implements IdentityInterface
         }
         
         return FALSE;
+    }
+    
+    public static function processAfterShortFeePayment($studentFeeId = NULL)
+    {
+        if($studentFeeId === NULL){
+            return;
+        }
+        $studentFeesModel = \common\models\StudentFee::findById($studentFeeId, [
+                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($studentFeesModel)){
+            return;
+        }
+        $studentFeesModel->status = 1;
+        $studentFeesModel->save();
     }
 
 }

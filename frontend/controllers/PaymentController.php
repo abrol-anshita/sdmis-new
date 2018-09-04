@@ -399,19 +399,14 @@ class PaymentController extends HomeController
             $transactionModel->status = $status;
             $transactionModel->response = \yii\helpers\Json::encode($params);
             $result = $transactionModel->save();
-            if ($params['status'] == 'success' && $result) {
-                $studentFeesModel = \common\models\StudentFee::findById($transactionModel->student_fees_id, [
-                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-                ]);
-                if (!empty($studentFeesModel)) {
-                    $studentFeesModel->status = 1;
-                    $studentFeesModel->save();
-                }
-            }
             
             // Save Payment response parameter in transaction log table
             (new \common\models\TransactionLog)->saveResponseData($transactionId, $params);
-
+            
+            if ($params['status'] == 'success' && $result) {
+                \common\models\Student::processAfterShortFeePayment($transactionModel->student_fees_id);
+            }
+            
             $transaction->commit();
             $session->setFlash($message['type'], $message['message']);
             $session->remove($payuSessionKey);
