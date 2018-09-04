@@ -23,10 +23,10 @@ class AmazonSqs extends Component
     
     public function init()
     {
-        $this->amazons3Key = Yii::$app->params['amazons3.key'];
-        $this->amazons3Secret = Yii::$app->params['amazons3.secret'];
+        $this->amazons3Key = Yii::$app->params['amazons3.sqs.key'];
+        $this->amazons3Secret = Yii::$app->params['amazons3.sqs.secret'];
         $this->sqsQueueUrl = Yii::$app->params['amazons3.sqs.url'];
-        $this->region = Yii::$app->params['amazons3.region'];
+        $this->region = Yii::$app->params['amazons3.sqs.region'];
 
         //Initilize sqs client
         $this->sqsClient = new SqsClient(array(

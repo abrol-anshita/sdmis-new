@@ -14,7 +14,7 @@ class PayuMoney extends \yii\base\Component
     public $merchantSalt;
     public $paymentMethod;
        
-    public $verifyPaymentUrl = "https://info.payu.in/merchant/postservice?form=1";
+    public $verifyPaymentUrl = "https://info.payu.in/merchant/postservice?form=2";
     
     public $response;
 
@@ -98,7 +98,7 @@ class PayuMoney extends \yii\base\Component
             curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
             curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
             curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
-            $this->response = curl_exec($curl);
+            $this->response = \yii\helpers\Json::decode(curl_exec($curl), TRUE);
             if (curl_errno($curl)) {
                 throw new exceptions\AppException(curl_error($curl));
             }

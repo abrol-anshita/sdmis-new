@@ -51,7 +51,7 @@ class TransactionLog extends BaseTransactionLog
         try {
             $model = new TransactionLog;
             $model->isNewRecord = TRUE;
-            $model->transaction_id = $transactionId;
+            $model->transaction_id = (int)$transactionId;
             $model->request_type = self::TYPE_RESPONSE;
             $model->log = \yii\helpers\Json::encode($dataParams);
             if (!$model->save()) {
