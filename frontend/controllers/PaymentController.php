@@ -51,6 +51,8 @@ class PaymentController extends HomeController
             
             $this->_setPayuConfig($postParams['paymentMethod']);
             
+            $this->_checkExistingRegistrationPayment();
+            
             if($this->_studentModel->stream_code < \common\models\Stream::STREAM_3CODE){
                 \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId);
             }
@@ -147,6 +149,8 @@ class PaymentController extends HomeController
             }
             
             $this->_setPayuConfig($postParams['paymentMethod']);
+            
+            $this->_checkExistingShortFeePayment();
             
             $transactionModel = new \common\models\Transaction;
             $orderId = $transactionModel->createTransactionId('PU');
@@ -831,6 +835,76 @@ class PaymentController extends HomeController
     {
         $iciciParams = Yii::$app->params['icici'];
         $this->iciciObj = new \components\Icici($iciciParams);
+    }
+    
+    private function _checkExistingRegistrationPayment()
+    {
+        $studentFee = \common\models\StudentFee::findByStudentId($this->studentId, [
+            'payStatus' => 0,
+            'module' => \common\models\StudentFee::MODULE_REGISTRATION,
+        ]);
+        
+        if(empty($studentFee)){
+            throw new \components\exceptions\AppException('No pending fee found');
+        }
+        
+        $studentTransactions = \common\models\Transaction::findByStudentId($this->studentId, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'studentFeeId' => $studentFee['id'],
+            'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
+            'isProcessed' => \common\models\Transaction::IS_NOT_PROCESS
+        ]);
+        
+        if(empty($studentTransactions)){
+            return;
+        }
+        
+        foreach ($studentTransactions as $key => $value) {
+            \common\models\BeanstalkJob::createSchedulerJob([
+                'transactionData' => [$studentTransactions['transaction_id']], 
+                'paymentApi' => $studentTransactions['type']
+            ]);
+        }
+        
+        throw new \components\exceptions\AppException('You have already initiated Payment and your payment is under process. '
+                . 'if your payment does not get updated within 10 minutes. Then reinitiate the payment process again');
+        
+        return false;
+    }
+    
+    private function _checkExistingShortFeePayment()
+    {
+        $studentFee = \common\models\StudentFee::findByStudentId($this->studentId, [
+            'payStatus' => 0,
+            'module' => \common\models\StudentFee::MODULE_SHORT_FEE,
+        ]);
+        
+        if(empty($studentFee)){
+            throw new \components\exceptions\AppException('No pending shot fee found');
+        }
+        
+        $studentTransactions = \common\models\Transaction::findByStudentId($this->studentId, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'studentFeeId' => $studentFee['id'],
+            'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
+            'isProcessed' => \common\models\Transaction::IS_NOT_PROCESS
+        ]);
+        
+        if(empty($studentTransactions)){
+            return;
+        }
+        
+        foreach ($studentTransactions as $key => $value) {
+            \common\models\BeanstalkJob::createSchedulerJob([
+                'transactionData' => [$studentTransactions['transaction_id']], 
+                'paymentApi' => $studentTransactions['type']
+            ]);
+        }
+        
+        throw new \components\exceptions\AppException('You have already initiated Payment and your payment is under process. '
+                . 'if your payment does not get updated within 10 minutes. Then reinitiate the payment process again');
+        
+        return false;
     }
 
 }
