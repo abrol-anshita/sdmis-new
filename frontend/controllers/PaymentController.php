@@ -880,7 +880,7 @@ class PaymentController extends HomeController
         ]);
         
         if(empty($studentFee)){
-            throw new \components\exceptions\AppException('No pending shot fee found');
+            throw new \components\exceptions\AppException('No pending short fee found');
         }
         
         $studentTransactions = \common\models\Transaction::findByStudentId($this->studentId, [
