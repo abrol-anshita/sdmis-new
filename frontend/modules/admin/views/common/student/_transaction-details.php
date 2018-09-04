@@ -32,6 +32,35 @@ $this->title = 'Transaction Details';
                         <table class="table">
                             <thead>
                                 <tr>
+                                    <th>Reference No</th>
+                                    <th>Name</th>
+                                    <th>Stream</th>
+                                    <th>Course</th>
+                                    <th>State</th>
+                                    <th>Medium</th>
+                                    <th>Enrollment No</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><?= $model->reference_no; ?></td>
+                                    <td><?= $model->name; ?></td>
+                                    <td><?= (isset($model->streamCode->name)) ? $model->streamCode->name : ''; ?></td>
+                                    <td><?= isset($model->courseCode->name) ? $model->courseCode->name : ''; ?></td>
+                                    <td><?= isset($model->stateCode->name) ? $model->stateCode->name : ''; ?></td>
+                                    <td><?= isset($model->mediumCode->name) ? $model->mediumCode->name: ''; ?></td>
+                                    <td><?= $model->enrollment_no ?></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="is__review-section--title"><span class="text">Transaction Details</span></div>
+                <div class="table__structure">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
                                     <th>#</th>
                                     <th>Transaction ID</th>
                                     <th>Module</th>
