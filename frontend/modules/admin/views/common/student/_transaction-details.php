@@ -68,6 +68,7 @@ $this->title = 'Transaction Details';
                                     <th>Amount</th>
                                     <th>Status</th>
                                     <th>Mode</th>
+                                    <th>Consumed</th>
                                     <th>Transaction Date</th>
                                 </tr>
                             </thead>
@@ -87,8 +88,9 @@ $this->title = 'Transaction Details';
                                                 <td class="text__green"><?= $transaction['status'] ?></td>
                                             <?php else: ?>
                                                 <td class="text__red"><?= $transaction['status'] ?></td>
-        <?php endif; ?>
+                                            <?php endif; ?>
                                             <td><?= $transaction['payment_mode'] ?></td>
+                                            <td><?= $transaction['is_refund'] == 1 ? 'Yes' : 'No' ?></td>
                                             <td><?= !empty($transaction['modified_on']) ? date('d-m-Y H:i:s', $transaction['modified_on']) : '' ?></td>
                                         </tr>
                                         <?php
@@ -97,7 +99,7 @@ $this->title = 'Transaction Details';
                                     ?>
                                 <?php else: ?> 
                                     <tr><td colspan="8" class="text-center">No Transaction history found.</td></tr>
-<?php endif; ?>
+                                <?php endif; ?>
                             </tbody>
                         </table>
                     </div>
