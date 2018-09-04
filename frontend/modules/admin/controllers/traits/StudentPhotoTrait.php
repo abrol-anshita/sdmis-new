@@ -63,7 +63,7 @@ trait StudentPhotoTrait
                 \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
             ],
             'payStatus' => \common\models\Student::PAY_STATUS_PAID,
-            'existingLearner' => \common\models\Student::IS_EXISTING_LEARNER_YES,
+            'existingLearner' => \common\models\Student::IS_EXISTING_LEARNER_NO,
             'studentStatus' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'studentIsDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
