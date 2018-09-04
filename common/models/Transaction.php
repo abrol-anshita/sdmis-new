@@ -503,5 +503,38 @@ class Transaction extends BaseTransaction
             }
         }
     }
+    
+    public static function getExistingTransaction($params = [])
+    {
+        if(empty($params)){
+            return;
+        }
+        
+        if(empty($params['studentId']) || empty($params['module'])){
+            return;
+        }
+        
+        $studentFee = \common\models\StudentFee::findByStudentId($params['studentId'], [
+            'payStatus' => \common\models\StudentFee::STATUS_UNPAID,
+            'module' => $params['module'],
+        ]);
+        
+        if(empty($studentFee)){
+            throw new \components\exceptions\AppException("No Pending {$params['module']} Fee found");
+        }
+        
+        $studentTransactions = \common\models\Transaction::findByStudentId($params['studentId'], [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'studentFeeId' => $studentFee['id'],
+            'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
+            'isProcessed' => \common\models\Transaction::IS_NOT_PROCESS
+        ]);
+        
+        if(empty($studentTransactions)){
+            return;
+        }
+        
+        return $studentTransactions;
+    }
 
 }

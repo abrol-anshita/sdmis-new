@@ -839,20 +839,9 @@ class PaymentController extends HomeController
     
     private function _checkExistingRegistrationPayment()
     {
-        $studentFee = \common\models\StudentFee::findByStudentId($this->studentId, [
-            'payStatus' => 0,
-            'module' => \common\models\StudentFee::MODULE_REGISTRATION,
-        ]);
-        
-        if(empty($studentFee)){
-            throw new \components\exceptions\AppException('No pending fee found');
-        }
-        
-        $studentTransactions = \common\models\Transaction::findByStudentId($this->studentId, [
-            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
-            'studentFeeId' => $studentFee['id'],
-            'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
-            'isProcessed' => \common\models\Transaction::IS_NOT_PROCESS
+        $studentTransactions = \common\models\Transaction::getExistingTransaction([
+            'studentId' => $this->studentId,
+            'module' => \common\models\StudentFee::MODULE_REGISTRATION
         ]);
         
         if(empty($studentTransactions)){
@@ -874,20 +863,9 @@ class PaymentController extends HomeController
     
     private function _checkExistingShortFeePayment()
     {
-        $studentFee = \common\models\StudentFee::findByStudentId($this->studentId, [
-            'payStatus' => 0,
+        $studentTransactions = \common\models\Transaction::getExistingTransaction([
+            'studentId' => $this->studentId,
             'module' => \common\models\StudentFee::MODULE_SHORT_FEE,
-        ]);
-        
-        if(empty($studentFee)){
-            throw new \components\exceptions\AppException('No pending short fee found');
-        }
-        
-        $studentTransactions = \common\models\Transaction::findByStudentId($this->studentId, [
-            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
-            'studentFeeId' => $studentFee['id'],
-            'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
-            'isProcessed' => \common\models\Transaction::IS_NOT_PROCESS
         ]);
         
         if(empty($studentTransactions)){
