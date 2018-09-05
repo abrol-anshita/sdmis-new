@@ -115,4 +115,42 @@ return [
    
     'otp.enabled.api' => 'sendGrid.apiKey1',
     'user.passwordResetTokenExpire' => 3600,
+    'student_fields' => [
+        'reference_no' => 'Reference No',
+        'stream_code' => 'Stream Code',
+        'course_code' => 'Course Code',
+        'regional_code' => 'Regional Code',
+        'study_center_id' => 'Study Center',
+        'name' => 'Name',
+        'father_name' => 'Father Name',
+        'mother_name' => 'Mother Name',
+        'guardian_name' => 'Guardian Name',
+        'date_of_birth' => 'Date of Birth',
+        'gender' => 'Gender',
+        'house_number' => 'House No',
+        'street' => 'Street',
+        'village' =>'Village',
+        'country_code' => 'Country Code',
+        'state_code' => 'State Code',
+        'district_code' => 'District Code',
+        'medium_code' => 'Medium Code',
+        'std_code' => 'STD Code',
+        'telephone' => 'Telephone',
+        'pincode' => 'Pincode',
+        'cros_house_number' => 'Corresponding House No',
+        'cros_village' => 'Corresponding Village',
+        'cros_state_code' => 'Corresponding State Code',
+        'cros_district_code' => 'Corresponding District Code',
+        'cros_std_code' => 'Corresponding STD Code',
+        'cros_telephone' => 'Corresponding Telephone',
+        'cros_pincode' => 'Corresponding Pincode',
+        'social_class_id' => 'Social Class',
+        'is_exserviceman' => 'Ex Serviceman',
+        'disability_id' => 'Disability',
+        'disadvantage_group_id' => 'Disadvantage Group',
+        'orphan_id' => 'Orphan',
+        'mother_tongue_id' => 'Mother Tongue'
+        
+        
+    ]
 ];
