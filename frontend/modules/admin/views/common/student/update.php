@@ -1,5 +1,5 @@
 <?php
-$this->title = "Update Basic Detail";
+$this->title = "Update Student";
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -10,9 +10,8 @@ $this->title = "Update Basic Detail";
                 <section class="widget__wrapper">
                     <?=  $this->render('partials/_edit-basic-detail.php', [
                     'model' => $model,
-                    'saved' => $saved,
-                    'backUrl' => $backUrl
-                    ]); ?>
+                    ]); 
+                    ?>
                 </section>
             </div>
         </div>

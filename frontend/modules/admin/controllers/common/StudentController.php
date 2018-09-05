@@ -280,48 +280,36 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         ]);
     }
     
-    public function actionEditBasicDetail($guid)
+    public function actionUpdate($guid)
     {
-        $studentModel = $this->findByModel($guid);
-        if($studentModel->pay_status !== \common\models\Student::PAY_STATUS_PAID){
-            throw new \components\exceptions\AppException('You can not update this student\'s record!!');
-        }
-        
-        if($studentModel->existing_learner != 0){
-            throw new \components\exceptions\AppException('You can not update this student\'s record. This student is an existing learner !!');
-        }
-        
-        if(!in_array($studentModel->application_status, [
-            \common\models\Student::APPLICATION_STATUS_PENDING,
-            \common\models\Student::APPLICATION_STATUS_DOC_REQUIRED
-        ])){
-            throw new \components\exceptions\AppException('You can not update this student\'s record!!');
+
+        if (!\Yii::$app->user->hasAdminRole() && !\Yii::$app->user->hasSubAdminRole() && !\Yii::$app->user->hasVerifierRole() && !\Yii::$app->user->hasMakerRole() && !\Yii::$app->user->hasOnDemandCheckerRole() && !\Yii::$app->user->hasOnDemandMakerRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
-        if (!\Yii::$app->user->hasSuperAdminRole() && !\Yii::$app->user->hasAdminRole() && !\Yii::$app->user->hasSubAdminRole() 
-                    && !\Yii::$app->user->hasVerifierRole() && !\Yii::$app->user->hasMakerRole() 
-                            && !\Yii::$app->user->hasOnDemandCheckerRole() && !\Yii::$app->user->hasOnDemandMakerRole()){
-            throw new \components\exceptions\AppException('You can not update this student\'s record!!');
+        $studentModel = $this->findByModel($guid);
+        if ($studentModel->pay_status !== Student::PAY_STATUS_UNPAID && $studentModel->existing_learner !== 1) {
+            throw new \components\exceptions\AppException("Oops! You cannot update student basic information.");
         }
-        
+ 
+        if (in_array($studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+            throw new \components\exceptions\AppException("Oops! You cannot update student basic information.");
+        }
+
         $model = new \frontend\modules\admin\models\BasicDetailForm;
-        $model->setAttributes($studentModel->getAttributes(), false);
-        $model->date_of_birth = date('d-m-Y', strtotime($studentModel->date_of_birth));
+        $model->attributes = $studentModel->attributes;
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage('Basic Details updated successfully.');
+                $this->setSuccessMessage('Student basic details has been updated successfully.');
                 return $this->redirect(['view-details', 'guid' => $guid]);
             }
         }
-
-        return $this->render('basic_detail', [
-                    'model' => $model,
-                    'saved' => 0,
+        $model->date_of_birth = date('d-m-Y', strtotime($studentModel->date_of_birth));
+        return $this->render('update', [
+                    'model' => $model
         ]);
     }
 
-
-    
     public function actionDelete($guid)
     {
         if (!Yii::$app->user->hasModulePermission(Permission::STUDENT)) {
