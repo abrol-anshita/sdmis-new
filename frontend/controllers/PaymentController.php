@@ -3,6 +3,11 @@
 namespace frontend\controllers;
 
 use Yii;
+use common\models\StudentFee;
+use common\models\Stream;
+use common\models\Student;
+use common\models\Transaction;
+use components\exceptions\AppException;
 
 /**
  * Description of PaymentController
@@ -16,6 +21,34 @@ class PaymentController extends HomeController
     private $iciciObj;
     private $studentId = 0;
     private $_studentModel = NULL;
+    const PAYMENT_SUCCESS = 'success';
+    
+     public function behaviors()
+    {
+        return [
+            'access' => [
+                'class' =>  \components\behaviors\AccessControl::className(),
+                'rules' => [
+                    [
+                        'allow' => true,
+                        'roles' => ['@'],
+                    ]
+                ],
+            ],
+            'verbs' => [
+                'class' => \yii\filters\VerbFilter::className(),
+                'actions' => [
+                    'payu-success' => ['POST'],
+                    'payu-short-fee-success' => ['POST'],
+                    'payu-reappear-fee-success' => ['POST'],
+                    'payu-failed' => ['POST'],
+                    'Payu-short-fee-failed' => ['POST'],
+                    'payu-reappear-fee-failed' => ['POST'],
+                    'icici-response' => ['POST'],
+                ],
+            ],
+        ];
+    }
 
     public function beforeAction($action)
     {
@@ -33,49 +66,44 @@ class PaymentController extends HomeController
      */
     public function actionPayuPayment()
     {
-        if (Yii::$app->student->isGuest) {
-            throw new \components\exceptions\AppException("Oops! you are not allowed to perform this action");
-        }
-        
         if(Yii::$app->request->isPost){
-            $studentFees = \common\models\StudentFee::getStudentFees();
+            $studentFees = StudentFee::getStudentFees();
             $postParams = Yii::$app->request->post();
             
             if(empty($studentFees) || empty($studentFees['totalFees'])){
-                throw new \components\exceptions\AppException('Fee not found');
+                throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
             }
             
             if (empty($postParams['paymentMethod'])) {
-                throw new \components\exceptions\AppException('Please select a payment method !!');
+                throw new AppException('Before payment please select a payment method.');
             }
             
             $this->_setPayuConfig($postParams['paymentMethod']);
-            
             $this->_checkExistingRegistrationPayment();
             
-            if($this->_studentModel->stream_code < \common\models\Stream::STREAM_3CODE){
+            if($this->_studentModel->stream_code < Stream::STREAM_3CODE){
                 \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId);
             }
-            if($this->_studentModel->stream_code >= \common\models\Stream::STREAM_3CODE){
+            
+            if($this->_studentModel->stream_code >= Stream::STREAM_3CODE){
                 \common\models\ExamOnDemand::checkStudentExamSubjects($this->studentId);
             }
-            if ($this->_studentModel->stream_code < \common\models\Stream::STREAM_3CODE) {
-                if($this->_studentModel->is_nepia !== \common\models\Student::IS_NEPIA_YES){
-                    \common\models\StudentStudyCenter::checkStudyCenterData();
-                }
+            
+            if ($this->_studentModel->stream_code < Stream::STREAM_3CODE && $this->_studentModel->is_nepia !== Student::IS_NEPIA_YES) {
+                \common\models\StudentStudyCenter::checkStudyCenterData();
             }
             
-            if ($this->_studentModel->stream_code == \common\models\Stream::STREAM_2CODE) {
-                throw new \components\exceptions\AppException('Payment for stream 2 is now closed !!');
+            if ($this->_studentModel->stream_code == Stream::STREAM_2CODE) {
+                throw new AppException('Sorry, Payment for stream 2 is now closed.');
             }
             
-            $transactionModel = new \common\models\Transaction;
+            $transactionModel = new Transaction;
             $orderId = $transactionModel->createTransactionId('PU');
 
-            $fees = 1;//$studentFees['totalFees'];
+            $fees = $studentFees['totalFees'];
             $studentFeesId = $studentFees['id'];
             if (empty($fees)) {
-                throw new \components\exceptions\AppException("Oops! No fees found");
+                throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
             }
 
             $requestedParams = [
@@ -91,8 +119,8 @@ class PaymentController extends HomeController
 
             $requestedParams['hash'] = $hash;
             $requestedParams['phone'] = $this->_studentModel->mobile_no;
-            $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-success']); //$this->payuObj->surl; //$postParams['surl'];
-            $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-failed']); //$this->payuObj->furl; //$postParams['furl'];
+            $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-success']);
+            $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-failed']);
 
             // Create Order In Table while generate transaction
             $transactionData = [
@@ -109,11 +137,8 @@ class PaymentController extends HomeController
             if (!$transactionId) {
                 throw new \components\exceptions\AppException("Sorry, While processing payment has been raise error. Please try again.");
             }
-
-            // save into transaction log
-            (new \common\models\TransactionLog)->saveRequestedData($transactionId, $requestedParams);
-            Yii::$app->session->set($orderId, $transactionId);
             
+            Yii::$app->session->set($orderId, $transactionId);
         }
 
         return $this->renderPartial('payu-redirect', [
@@ -129,53 +154,49 @@ class PaymentController extends HomeController
      */
     public function actionPayuShortFeePayment()
     {
-        if (Yii::$app->student->isGuest) {
-            throw new \components\exceptions\AppException("Oops! you are not allowed to perform this action");
-        }
-        
-        if(Yii::$app->request->isPost){
-            $shortFee = \common\models\StudentFee::findByStudentId($this->studentId, [
-                'module' => \common\models\StudentFee::MODULE_SHORT_FEE,
-                'payStatus' => 0
-            ]);
-            
-            if(empty($shortFee) || empty($shortFee['total_fee'])){
-                throw new \components\exceptions\AppException('Fee not found');
-            }
-            
+        if (Yii::$app->request->isPost) {
+
             $postParams = Yii::$app->request->post();
             if (empty($postParams['paymentMethod'])) {
-                throw new \components\exceptions\AppException('Please select a payment method !!');
+                throw new AppException('Please select a payment method.');
             }
-            
+
+            $studentFeeModel = StudentFee::findByStudentId($this->studentId, [
+                        'module' => StudentFee::MODULE_SHORT_FEE,
+                        'payStatus' => StudentFee::STATUS_UNPAID
+            ]);
+
+            if (empty($studentFeeModel) || empty($studentFeeModel['total_fee'])) {
+                throw new AppException("Sorry, student short fees doesn't exist or deleted.");
+            }
+
             $this->_setPayuConfig($postParams['paymentMethod']);
-            
             $this->_checkExistingShortFeePayment();
-            
-            $transactionModel = new \common\models\Transaction;
+
+            $transactionModel = new Transaction;
             $orderId = $transactionModel->createTransactionId('PU');
 
-            $fees = $shortFee['total_fee'];
-            $studentFeesId = $shortFee['id'];
+            $fees = $studentFeeModel['total_fee'];
+            $studentFeesId = $studentFeeModel['id'];
             if (empty($fees)) {
-                throw new \components\exceptions\AppException("Oops! No fees found");
+                throw new AppException("Oops! No student short fees found.");
             }
 
             $requestedParams = [
                 'key' => $this->payuObj->merchantKey,
                 'txnid' => $orderId,
                 'amount' => $fees,
-                'productinfo' => \common\models\StudentFee::MODULE_SHORT_FEE,
+                'productinfo' => StudentFee::MODULE_SHORT_FEE,
                 'firstname' => $this->_studentModel->name,
                 'email' => $this->_studentModel->email,
             ];
-            
+
             $hash = $this->payuObj->hashSalt($requestedParams);
 
             $requestedParams['hash'] = $hash;
             $requestedParams['phone'] = $this->_studentModel->mobile_no;
-            $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-short-fee-success']);// $this->payuObj->surlShortFee; //$postParams['surl'];
-            $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-short-fee-failed']);//$this->payuObj->furlShortFee; //$postParams['furl'];
+            $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-short-fee-success']);
+            $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-short-fee-failed']);
 
             //Create Order In Table while generate transaction
             $transactionData = [
@@ -183,7 +204,7 @@ class PaymentController extends HomeController
                 'type' => $postParams['paymentMethod'],
                 'student_fees_id' => $studentFeesId,
                 'student_id' => $this->_studentModel->id,
-                'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
+                'status' => Transaction::TYPE_STATUS_FOR_CREATED,
                 'amount' => $fees,
                 'requested_data' => \yii\helpers\Json::encode($requestedParams)
             ];
@@ -193,8 +214,6 @@ class PaymentController extends HomeController
                 throw new \components\exceptions\AppException("Sorry, While processing payment has been raise error. Please try again.");
             }
 
-            // save into transaction log
-            (new \common\models\TransactionLog)->saveRequestedData($transactionId, $requestedParams);
             Yii::$app->session->set($orderId, $transactionId);
         }
 
@@ -211,45 +230,37 @@ class PaymentController extends HomeController
      */
     public function actionPayuReAppearPayment($subjectCode)
     {
-        if (Yii::$app->student->isGuest) {
-            throw new \components\exceptions\AppException("Oops! you are not allowed to perform this action");
-        }
-        
         $session = Yii::$app->session;
-        if(Yii::$app->request->isPost){
+        if (Yii::$app->request->isPost) {
+
             $postParams = Yii::$app->request->post();
-
-            if (!isset($subjectCode) || empty($subjectCode)) {
-                throw new \components\exceptions\AppException('Invalid Args supplied !!');
-            }
-            
             $feeParams['onDemand'] = \common\models\Subject::IS_ON_DEMAND_YES;
-            $reAppearFee = \common\models\StudentFee::calculateReAppearStudentFees($subjectCode, $feeParams);
+            $reAppearFee = StudentFee::calculateReAppearStudentFees($subjectCode, $feeParams);
 
-            if(empty($reAppearFee) || empty($reAppearFee['total_fee'])){
-                throw new \components\exceptions\AppException('No Fee found !!');
+            if (empty($reAppearFee) || empty($reAppearFee['total_fee'])) {
+                throw new AppException('Sorry, No student re-appear fees details found.');
             }
-            
+
             if (empty($postParams['paymentMethod'])) {
-                throw new \components\exceptions\AppException('Please select a payment method !!');
+                throw new AppException('Please select a payment method.');
             }
-            
-            $this->_setPayuConfig($postParams['paymentMethod']);
-            
-            $transactionModel = new \common\models\Transaction;
-            $orderId = $transactionModel->createTransactionId('PU');
 
             $fees = $reAppearFee['total_fee'];
             $studentFeesId = $reAppearFee['id'];
             if (empty($fees)) {
-                throw new \components\exceptions\AppException("Oops! No fees found", 404);
+                throw new AppException("Sorry, No student re-appear fees details found.");
             }
+
+            $this->_setPayuConfig($postParams['paymentMethod']);
+
+            $transactionModel = new \common\models\Transaction;
+            $orderId = $transactionModel->createTransactionId('PU');
 
             $requestedParams = [
                 'key' => $this->payuObj->merchantKey,
                 'txnid' => $orderId,
                 'amount' => $fees,
-                'productinfo' => \common\models\StudentFee::MODULE_RE_APPEAR,
+                'productinfo' => StudentFee::MODULE_RE_APPEAR,
                 'firstname' => Yii::$app->student->identity->name,
                 'email' => Yii::$app->student->identity->email
             ];
@@ -258,10 +269,10 @@ class PaymentController extends HomeController
 
             $requestedParams['hash'] = $hash;
             $requestedParams['phone'] = Yii::$app->student->identity->mobile_no;
-            $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-success']);//$this->payuObj->surlReAppearFee; //$postParams['surl'];
-            $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-failed']);//$this->payuObj->furlReAppearFee; //$postParams['furl'];
+            $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-success']);
+            $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-failed']);
             $requestedParams['onDemandData'] = $session->get(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_RE_APPEAR . '-data');
-    //        $requestedParams['service_provider'] = $postParams['service_provider'];
+
             //Create Order In Table while generate transaction
             $transactionData = [
                 'transaction_id' => $orderId,
@@ -278,11 +289,9 @@ class PaymentController extends HomeController
                 throw new \components\exceptions\AppException("Sorry, While processing payment has been raise error. Please try again.");
             }
 
-            // save into transaction log
-            (new \common\models\TransactionLog)->saveRequestedData($transactionId, $requestedParams);
             Yii::$app->session->set($orderId, $transactionId);
         }
-        
+
         unset($requestedParams['onDemandData']);
         return $this->renderPartial('payu-redirect', [
                     'action' => Yii::$app->params['payu']['url'] . '/_payment',
@@ -297,50 +306,46 @@ class PaymentController extends HomeController
      */
     public function actionPayuSuccess()
     {
-        if (!Yii::$app->request->isPost) {
-            new \components\exceptions\AppException('Invalid Request.');
-        }
+        
         $params = Yii::$app->request->post();
         if (empty($params)) {
-            throw new \components\exceptions\AppException("Invalid Payu Response.");
-        }
-        $session = Yii::$app->session;
-//        print"<pre>";print_r($params);die;
-        $payuSessionKey = $params["txnid"];
-//        print"<pre>";print_r($params);die;
-        if (!$session->has($payuSessionKey)) {
-            throw new \components\exceptions\AppException("Invalid Payu Response.");
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
         }
 
-        $transactionId = 0;
+        $session = Yii::$app->session;
+        $payuSessionKey = $params["txnid"];
+        if (!$session->has($payuSessionKey)) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        }
+
+        $transactionId = $session->get($payuSessionKey);
+        if (empty($transactionId)) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        }
+        
         $transaction = \Yii::$app->db->beginTransaction();
 
         try {
-            $transactionId = $session->get($payuSessionKey);
-
-            $status = \common\models\Transaction::TYPE_STATUS_FAILED;
+            
             $message = [
                 'type' => 'error',
                 'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
             ];
-
-            if ($params['status'] == 'success') {
+            
+            $status = Transaction::TYPE_STATUS_FAILED;
+            if ($params['status'] == self::PAYMENT_SUCCESS) {
                 $message = ['type' => 'success', 'message' => 'Payment has been recieved successfully.'];
-                $status = \common\models\Transaction::TYPE_STATUS_PAID;
+                $status = Transaction::TYPE_STATUS_PAID;
             }
 
-            $transactionModel = \common\models\Transaction::findById($transactionId, [
+            $transactionModel = Transaction::findById($transactionId, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
 
             $transactionModel->response_amount = $params['amount'];
             $transactionModel->status = $status;
             $transactionModel->response = \yii\helpers\Json::encode($params);
-            $result = $transactionModel->save();
-            
-            // save into transaction log
-            (new \common\models\TransactionLog)->saveResponseData($transactionId, $params);     
-            if ($params['status'] == 'success' && $result) {
+            if ($transactionModel->save() && $params['status'] == self::PAYMENT_SUCCESS) {
                 \common\models\Student::processAfterRegistrationPayment([
                     'studentId' => $this->studentId, 
                     'studentFeeId' => $transactionModel->student_fees_id
@@ -366,54 +371,48 @@ class PaymentController extends HomeController
      */
     public function actionPayuShortFeeSuccess()
     {
-        if (!Yii::$app->request->isPost) {
-            new \components\exceptions\AppException('Invalid Request.');
-        }
         $params = Yii::$app->request->post();
         if (empty($params)) {
-            throw new \components\exceptions\AppException("Invalid Payu Response.");
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
         }
+        
         $session = Yii::$app->session;
-//        print"<pre>";print_r($params);die;
         $payuSessionKey = $params["txnid"];
-//        print"<pre>";print_r($params);die;
         if (!$session->has($payuSessionKey)) {
-            throw new \components\exceptions\AppException("Invalid Payu Response.");
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
         }
 
-        $transactionId = 0;
+        $transactionId = $session->get($payuSessionKey);
+        if (empty($transactionId)) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        }
+        
         $transaction = \Yii::$app->db->beginTransaction();
 
         try {
-            $transactionId = $session->get($payuSessionKey);
-
-            $status = \common\models\Transaction::TYPE_STATUS_FAILED;
+            
+            $status = Transaction::TYPE_STATUS_FAILED;
             $message = [
                 'type' => 'error',
                 'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
             ];
 
-            if ($params['status'] == 'success') {
+            if ($params['status'] == self::PAYMENT_SUCCESS) {
                 $message = ['type' => 'success', 'message' => 'Payment has been recieved successfully.'];
-                $status = \common\models\Transaction::TYPE_STATUS_PAID;
+                $status = Transaction::TYPE_STATUS_PAID;
             }
 
-            $transactionModel = \common\models\Transaction::findById($transactionId, [
+            $transactionModel = Transaction::findById($transactionId, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
 
             $transactionModel->response_amount = $params['amount'];
             $transactionModel->status = $status;
             $transactionModel->response = \yii\helpers\Json::encode($params);
-            $result = $transactionModel->save();
-            
-            // Save Payment response parameter in transaction log table
-            (new \common\models\TransactionLog)->saveResponseData($transactionId, $params);
-            
-            if ($params['status'] == 'success' && $result) {
-                \common\models\Student::processAfterShortFeePayment($transactionModel->student_fees_id);
+            if ($transactionModel->save() && $params['status'] == self::PAYMENT_SUCCESS) {
+                Student::processAfterShortFeePayment($transactionModel->student_fees_id);
             }
-            
+
             $transaction->commit();
             $session->setFlash($message['type'], $message['message']);
             $session->remove($payuSessionKey);
@@ -434,73 +433,75 @@ class PaymentController extends HomeController
      */
     public function actionPayuReappearFeeSuccess()
     {
-        if (!Yii::$app->request->isPost) {
-            new \components\exceptions\AppException('Invalid Request.');
-        }
         $params = Yii::$app->request->post();
         if (empty($params)) {
-            throw new \components\exceptions\AppException("Invalid Payu Response.");
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
         }
+
         $session = Yii::$app->session;
         $payuSessionKey = $params["txnid"];
 
         if (!$session->has($payuSessionKey)) {
-            throw new \components\exceptions\AppException("Invalid Payu Response.");
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
         }
 
-        $transactionId = 0;
+        $transactionId = $session->get($payuSessionKey);
+        if (empty($transactionId)) {
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
+        }
+
         $transaction = \Yii::$app->db->beginTransaction();
 
         try {
-            $transactionId = $session->get($payuSessionKey);
 
-            $status = \common\models\Transaction::TYPE_STATUS_FAILED;
+
             $message = [
                 'type' => 'error',
                 'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
             ];
 
-            if ($params['status'] == 'success') {
+            $status = Transaction::TYPE_STATUS_FAILED;
+            if ($params['status'] == self::PAYMENT_SUCCESS) {
                 $message = ['type' => 'success', 'message' => 'Payment has been recieved successfully.'];
                 $status = \common\models\Transaction::TYPE_STATUS_PAID;
             }
 
-            $transactionModel = \common\models\Transaction::findById($transactionId, [
+            $transactionModel = Transaction::findById($transactionId, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
 
             $transactionModel->response_amount = $params['amount'];
             $transactionModel->status = $status;
             $transactionModel->response = \yii\helpers\Json::encode($params);
-            $result = $transactionModel->save();
-            if ($params['status'] == 'success' && $result) {
+            if ($transactionModel->save() && $params['status'] == self::PAYMENT_SUCCESS) {
 
-                $studentFeesModel = \common\models\StudentFee::findById($transactionModel->student_fees_id, [
+                $studentFeesModel = StudentFee::findById($transactionModel->student_fees_id, [
                             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                 ]);
+
                 if (!empty($studentFeesModel)) {
                     $studentFeesModel->status = 1;
-                    $studentFeesModel->save();
+                    $studentFeesModel->save(TRUE, ['status']);
                 }
-                
+
                 // add record in examOnDemand
-                \common\models\ExamOnDemand::addReappearRecord($transactionModel->requested_data);                
+                \common\models\ExamOnDemand::addReappearRecord($transactionModel->requested_data);
             }
-            
-            // save into transaction log
-            (new \common\models\TransactionLog)->saveResponseData($transactionId, $params);
+
 
             $transaction->commit();
+
             $session->setFlash($message['type'], $message['message']);
             $session->remove($payuSessionKey);
-            $session->remove(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_RE_APPEAR . '-data');
+            $session->remove(Yii::$app->student->identity->id . '-' . StudentFee::MODULE_RE_APPEAR . '-data');
 
-            \common\models\Student::sendPaymentSuccessEmail(Yii::$app->student->identity->id);
+            // Send email notification to student regrading payment
+            Student::sendPaymentSuccessEmail(Yii::$app->student->identity->id);
         }
         catch (Exception $ex) {
             $transaction->rollBack();
             $session->remove($payuSessionKey);
-            $session->remove(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_RE_APPEAR . '-data');
+            $session->remove(Yii::$app->student->identity->id . '-' . StudentFee::MODULE_RE_APPEAR . '-data');
             throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
         }
 
@@ -514,49 +515,47 @@ class PaymentController extends HomeController
      */
     public function actionPayuFailed()
     {
-        if (!Yii::$app->request->isPost) {
-            new \components\exceptions\AppException('Invalid Request.');
-        }
         $params = Yii::$app->request->post();
         if (empty($params)) {
-            throw new \components\exceptions\AppException("Invalid Payu Response.");
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
         }
+        
         $session = Yii::$app->session;
-//        print"<pre>";print_r($params);die;
         $payuSessionKey = $params["txnid"];
-//        print"<pre>";print_r($params);die;
         if (!$session->has($payuSessionKey)) {
-            throw new \components\exceptions\AppException("Invalid Payu Response.");
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
         }
 
-        $transactionId = 0;
+        $transactionId = $session->get($payuSessionKey);
+        if (empty($transactionId)) {
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
+        }
+        
         $transaction = \Yii::$app->db->beginTransaction();
 
         try {
-            $transactionId = $session->get($payuSessionKey);
-
-            $status = \common\models\Transaction::TYPE_STATUS_FAILED;
+            
             $message = [
                 'type' => 'error',
                 'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
             ];
-            $transactionModel = \common\models\Transaction::findById($transactionId, [
+            
+            $status = Transaction::TYPE_STATUS_FAILED;
+            $transactionModel = Transaction::findById($transactionId, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
+            
             $transactionModel->response_amount = $params['amount'];
             $transactionModel->status = $status;
             $transactionModel->response = \yii\helpers\Json::encode($params);
             $transactionModel->failed_msg = $params['error_Message'];
             $transactionModel->save();
 
-            // save into transaction log
-            (new \common\models\TransactionLog)->saveResponseData($transactionId, $params);
-            
             $transaction->commit();
             Yii::$app->session->setFlash($message['type'], $message['message']);
             $session->remove($payuSessionKey);
         }
-        catch (Exception $ex) {
+        catch (\Exception $ex) {
             $transaction->rollBack();
             $session->remove($payuSessionKey);
             throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
@@ -572,44 +571,42 @@ class PaymentController extends HomeController
      */
     public function actionPayuShortFeeFailed()
     {
-        if (!Yii::$app->request->isPost) {
-            new \components\exceptions\AppException('Invalid Request.');
-        }
         $params = Yii::$app->request->post();
         if (empty($params)) {
-            throw new \components\exceptions\AppException("Invalid Payu Response.");
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
         }
+        
         $session = Yii::$app->session;
-//        print"<pre>";print_r($params);die;
         $payuSessionKey = $params["txnid"];
-//        print"<pre>";print_r($params);die;
         if (!$session->has($payuSessionKey)) {
-            throw new \components\exceptions\AppException("Invalid Payu Response.");
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
         }
 
-        $transactionId = 0;
+        $transactionId = $session->get($payuSessionKey);
+        if (empty($transactionId)) {
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
+        }
+        
         $transaction = \Yii::$app->db->beginTransaction();
 
         try {
-            $transactionId = $session->get($payuSessionKey);
-
-            $status = \common\models\Transaction::TYPE_STATUS_FAILED;
+            
             $message = [
                 'type' => 'error',
                 'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
             ];
-            $transactionModel = \common\models\Transaction::findById($transactionId, [
+            
+            $status = Transaction::TYPE_STATUS_FAILED;
+            $transactionModel = Transaction::findById($transactionId, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
+            
             $transactionModel->response_amount = $params['amount'];
             $transactionModel->status = $status;
             $transactionModel->response = \yii\helpers\Json::encode($params);
             $transactionModel->failed_msg = $params['error_Message'];
             $transactionModel->save();
 
-            // save into transaction log
-            (new \common\models\TransactionLog)->saveResponseData($transactionId, $params);
-        
             $transaction->commit();
             Yii::$app->session->setFlash($message['type'], $message['message']);
             $session->remove($payuSessionKey);
@@ -619,7 +616,7 @@ class PaymentController extends HomeController
             $session->remove($payuSessionKey);
             throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
         }
-        return $this->redirect(['/home/dashboard']);
+        return $this->redirect(\yii\helpers\Url::toRoute(['home/dashboard']));
     }
 
     /**
@@ -629,56 +626,56 @@ class PaymentController extends HomeController
      */
     public function actionPayuReappearFeeFailed()
     {
-        if (!Yii::$app->request->isPost) {
-            new \components\exceptions\AppException('Invalid Request.');
-        }
         $params = Yii::$app->request->post();
         if (empty($params)) {
-            throw new \components\exceptions\AppException("Invalid Payu Response.");
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
         }
+
         $session = Yii::$app->session;
         $payuSessionKey = $params["txnid"];
 
         if (!$session->has($payuSessionKey)) {
-            throw new \components\exceptions\AppException("Invalid Payu Response.");
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
         }
 
-        $transactionId = 0;
+        $transactionId = $session->get($payuSessionKey);
+        if (empty($transactionId)) {
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
+        }
+
+
         $transaction = \Yii::$app->db->beginTransaction();
-
         try {
-            $transactionId = $session->get($payuSessionKey);
 
-            $status = \common\models\Transaction::TYPE_STATUS_FAILED;
             $message = [
                 'type' => 'error',
                 'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
             ];
-            $transactionModel = \common\models\Transaction::findById($transactionId, [
+
+            $status = Transaction::TYPE_STATUS_FAILED;
+            $transactionModel = Transaction::findById($transactionId, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
+
             $transactionModel->response_amount = $params['amount'];
             $transactionModel->status = $status;
             $transactionModel->response = \yii\helpers\Json::encode($params);
             $transactionModel->failed_msg = $params['error_Message'];
             $transactionModel->save();
 
-            // save into transaction log
-            (new \common\models\TransactionLog)->saveResponseData($transactionId, $params);
-
             $transaction->commit();
             Yii::$app->session->setFlash($message['type'], $message['message']);
             $session->remove($payuSessionKey);
-            $session->remove(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_RE_APPEAR . '-data');
+            $session->remove(Yii::$app->student->identity->id . '-' . StudentFee::MODULE_RE_APPEAR . '-data');
         }
-        catch (Exception $ex) {
+        catch (\Exception $ex) {
             $transaction->rollBack();
             $session->remove($payuSessionKey);
-            $session->remove(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_RE_APPEAR . '-data');
-            throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
+            $session->remove(Yii::$app->student->identity->id . '-' . StudentFee::MODULE_RE_APPEAR . '-data');
+            throw new AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
         }
 
-        return $this->redirect(['/home/dashboard']);
+        return $this->redirect(\yii\helpers\Url::toRoute(['home/dashboard']));
     }
 
     /**
@@ -688,23 +685,20 @@ class PaymentController extends HomeController
      */
     public function actionIciciPayment()
     {
-//        print"<pre>";print_r($this->iciciObj);die;
-        if (Yii::$app->student->isGuest) {
-            throw new \components\exceptions\AppException("Oops! you are not allowed to perform this action");
-        }
-        $transactionModel = new \common\models\Transaction;
+        $transactionModel = new Transaction;
         $orderId = $transactionModel->createTransactionId('IC');
 
         $fees = Yii::$app->session->get(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_REGISTRATION);
         $studentFeesId = Yii::$app->session->get(Yii::$app->student->identity->id . '-' . 'studentFeeId');
         if (empty($fees)) {
-            throw new \components\exceptions\AppException("Oops! No fees found", 404);
+            throw new AppException("Oops! Student fee details doesn't exists.");
         }
+
         $transaction = \Yii::$app->db->beginTransaction();
         try {
+
             $amount = $fees;
             $studentId = \Yii::$app->student->identity->id;
-            $mobile = \Yii::$app->student->identity->mobile_no;
             $mandatory_fields = $orderId . "|" . $this->iciciObj->submerchantKey . "|" . $amount;
 
             $course = \Yii::$app->student->identity->course_code;
@@ -730,9 +724,9 @@ class PaymentController extends HomeController
 
             $transactionData = [
                 'transaction_id' => $orderId,
-                'type' => \common\models\Transaction::TYPE_ICICI,
+                'type' => Transaction::TYPE_ICICI,
                 'student_fees_id' => $studentFeesId,
-                'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
+                'status' => Transaction::TYPE_STATUS_FOR_CREATED,
                 'amount' => $amount,
                 'student_id' => $studentId,
             ];
@@ -742,19 +736,13 @@ class PaymentController extends HomeController
                 throw new \components\exceptions\AppException("Sorry, While processing payment has been raise error. Please try again.");
             }
 
-            // save into transaction log
-            (new \common\models\Transaction)->saveRequestedData($transactionId, $postParams);
-
             $transaction->commit();
         }
-        catch (Exception $ex) {
+        catch (\Exception $ex) {
             $transaction->rollBack();
-            //throw exception 
         }
+
         $this->iciciObj->getPaymentUrl($postParams);
-        $url = $this->iciciObj->url;
-//        print"<pre>";print_r($this->iciciObj);
-//        print"<pre>";print_r($postParams);die;
 //        'https://eazypay.icicibank.com/EazyPG?merchantid=166859&mandatory fields=' . $enrt_mandacory_fields1 . '&optional fields=' . $enrt_optional_fieldss . '&returnurl=' . $enrt_return_url . '&Reference No=' . $enrt_ref_nol . '&submerchantid=' . $enr1_sub_merchant_id . '&transaction amount=' . $enrt_amount1 . '&paymode=' . $enrt_paymode;
 //        $this->redirect('https://eazypay.icicibank.com/EazyPG?'.$url);
         return $this->renderPartial('icici-redirect', [
@@ -765,51 +753,53 @@ class PaymentController extends HomeController
 
     public function actionIciciResponse()
     {
-        if (!\Yii::$app->request->isPost) {
-            new \components\exceptions\AppException('Invalid Response From Icici.');
-        }
-
-        $postParams = Yii::$app->request->post();
+        $params = Yii::$app->request->post();
         $iciciSessionKey = $params["ReferenceNo"];
-        if (!$session->has($iciciSessionKey)) {
-            throw new \components\exceptions\AppException("Invalid Icici Response.");
+        if (!Yii::$app->session->has($iciciSessionKey)) {
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
         }
 
-        $transactionId = 0;
+        $transactionId = Yii::$app->session->get($iciciSessionKey);
+        if (empty($transactionId)) {
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
+        }
+
         $transaction = \Yii::$app->db->beginTransaction();
+
         try {
-            $transactionId = $session->get($iciciSessionKey);
-            $status = \common\models\Transaction::TYPE_STATUS_FAILED;
+
+
             $message = [
                 'type' => 'error',
                 'message' => 'Payment declined by icici due to cancelation or some error. please try again.'
             ];
 
-            if (in_array($postParams['Response_Code'], ['E000', 'E006'])) {
+            $status = Transaction::TYPE_STATUS_FAILED;
+            if (in_array($params['Response_Code'], ['E000', 'E006'])) {
                 $message = ['type' => 'success', 'message' => 'Payment has been recieved successfully.'];
-                $status = \common\models\Transaction::TYPE_STATUS_PAID;
+                $status = Transaction::TYPE_STATUS_PAID;
             }
 
-            $transactionModel = \common\models\Transaction::findById($transactionId, [
+            $transactionModel = Transaction::findById($transactionId, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
-            $transactionModel->response_amount = $postParams['amount'];
-            $transactionModel->status = $status;
-            $transactionModel->save();
 
-            // update transaction log table also
-            (new \common\models\TransactionLog)->saveResponseData($transactionId, $postParams);
+            $transactionModel->response_amount = $params['amount'];
+            $transactionModel->response = $params['amount'];
+            $transactionModel->status = $status;
+            $transactionModel->response = \yii\helpers\Json::encode($params);
+            $transactionModel->save();
 
             $transaction->commit();
             Yii::$app->session->setFlash($message['type'], $message['message']);
-            $session->remove($iciciSessionKey);
-            Yii::$app->session->remove(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_REGISTRATION);
+            Yii::$app->session->remove($iciciSessionKey);
+            Yii::$app->session->remove(Yii::$app->student->identity->id . '-' . StudentFee::MODULE_REGISTRATION);
             Yii::$app->session->remove(Yii::$app->student->identity->id . '-' . 'studentFeeId');
         }
         catch (\Exception $ex) {
             $transaction->rollBack();
-            $session->remove($iciciSessionKey);
-            throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
+            Yii::$app->session->remove($iciciSessionKey);
+            throw new AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
         }
 
         return $this->render('thank-you', ['transactionId' => $transactionId]);
@@ -834,49 +824,45 @@ class PaymentController extends HomeController
     
     private function _checkExistingRegistrationPayment()
     {
-        $studentTransactions = \common\models\Transaction::getExistingTransaction([
-            'studentId' => $this->studentId,
-            'module' => \common\models\StudentFee::MODULE_REGISTRATION
+        $studentTransactions = Transaction::getExistingTransaction([
+                    'studentId' => $this->studentId,
+                    'module' => StudentFee::MODULE_REGISTRATION
         ]);
-        
-        if(empty($studentTransactions)){
-            return;
+
+        if (empty($studentTransactions)) {
+            return FALSE;
         }
-        foreach ($studentTransactions as $key => $studentTransaction) {
+        foreach ($studentTransactions as $studentTransaction) {
             \common\models\BeanstalkJob::createSchedulerJob([
-                'transactionData' => [$studentTransaction['transaction_id']], 
+                'transactionData' => [$studentTransaction['transaction_id']],
                 'paymentApi' => $studentTransaction['type']
             ]);
         }
-        
-        throw new \components\exceptions\AppException('You have already initiated Payment and your payment is under process. '
-                . 'if your payment does not get updated within 10 minutes. Then reinitiate the payment process again');
-        
-        return false;
+
+        throw new AppException('You have already initiated Payment and your payment is under process. '
+        . 'if your payment does not get updated within 10 minutes. Then reinitiate the payment process again');
     }
-    
+
     private function _checkExistingShortFeePayment()
     {
-        $studentTransactions = \common\models\Transaction::getExistingTransaction([
-            'studentId' => $this->studentId,
-            'module' => \common\models\StudentFee::MODULE_SHORT_FEE,
+        $studentTransactions = Transaction::getExistingTransaction([
+                    'studentId' => $this->studentId,
+                    'module' => StudentFee::MODULE_SHORT_FEE,
         ]);
-        
-        if(empty($studentTransactions)){
+
+        if (empty($studentTransactions)) {
             return;
         }
-        
-        foreach ($studentTransactions as $key => $studentTransaction) {
+
+        foreach ($studentTransactions as $studentTransaction) {
             \common\models\BeanstalkJob::createSchedulerJob([
-                'transactionData' => [$studentTransaction['transaction_id']], 
+                'transactionData' => [$studentTransaction['transaction_id']],
                 'paymentApi' => $studentTransaction['type']
             ]);
         }
-        
-        throw new \components\exceptions\AppException('You have already initiated Payment and your payment is under process. '
-                . 'if your payment does not get updated within 10 minutes. Then reinitiate the payment process again');
-        
-        return false;
+
+        throw new AppException('You have already initiated Payment and your payment is under process. '
+        . 'if your payment does not get updated within 10 minutes. Then reinitiate the payment process again');
     }
 
 }
