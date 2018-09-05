@@ -68,10 +68,13 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                             ],
                                             
                                             [
-                                                'header' => 'Action',
-                                                'class' => 'yii\grid\ActionColumn',
-                                                'template' => '{view}{update}',
-                                                'buttons' => [
+                                                    'header' => 'Action',
+                                                    'class' => 'yii\grid\ActionColumn',
+                                                    'template' => '{view}{update}',
+                                                    'visibleButtons'=>[
+                                                        'update' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
+                                                    ],
+                                                    'buttons' => [
                                                     'view' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-eye"></i>', yii\helpers\Url::toRoute(['existing-student/view', 'enrollment' => $model->ENROL_N]), [
                                                                     'title' => Yii::t('yii', 'View Details'),
@@ -81,7 +84,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                     'update' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['existing-student/update', 'enrollment' => $model->ENROL_N]), [
                                                             'title' => Yii::t('yii', 'Update'),
-                                                            'class' => 'update'
+                                                            'class' => 'icons__edit'
                                                         ]);
                                                     },
                                                 ],
