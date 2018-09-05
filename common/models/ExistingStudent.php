@@ -163,5 +163,10 @@ class ExistingStudent extends BaseExistingStudent
             return 1;
         }
     }
+    
+    public static function primaryKey()
+    {
+        return array('ENROL_N');
+    }   
 
 }
