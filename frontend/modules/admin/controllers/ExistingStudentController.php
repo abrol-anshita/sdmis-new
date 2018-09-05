@@ -32,14 +32,17 @@ class ExistingStudentController extends AdminController
         ]);
     }
 
-     public function actionUpdate($enrollment)
+    public function actionUpdate($enrollment)
     {
-        $model = \common\models\ExistingStudent::findByEnrollmentNo($enrollment);
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $model = \common\models\ExistingStudent::findByEnrollmentNo($enrollment, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
         if ($model == NULL) {
             throw new \components\exceptions\AppException("Sorry, the record does not exist");
         }
-        
-       if (Yii::$app->request->isPost) {
+
+        if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
             if ($model->load($postData) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Existing Student saved successfully.');
@@ -47,7 +50,7 @@ class ExistingStudentController extends AdminController
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        
+
         return $this->render('update', ['model' => $model]);
     }
     

@@ -70,12 +70,18 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                             [
                                                 'header' => 'Action',
                                                 'class' => 'yii\grid\ActionColumn',
-                                                'template' => '{view}',
+                                                'template' => '{view}{update}',
                                                 'buttons' => [
                                                     'view' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-eye"></i>', yii\helpers\Url::toRoute(['existing-student/view', 'enrollment' => $model->ENROL_N]), [
                                                                     'title' => Yii::t('yii', 'View Details'),
                                                                     'class' => 'update'
+                                                        ]);
+                                                    },
+                                                    'update' => function ($url, $model, $key) {
+                                                        return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['existing-student/update', 'enrollment' => $model->ENROL_N]), [
+                                                            'title' => Yii::t('yii', 'Update'),
+                                                            'class' => 'update'
                                                         ]);
                                                     },
                                                 ],
