@@ -45,12 +45,17 @@
                         flex: 0 0 #{$viewportSize / 7};
                         text-align: center;
                         border: 1px solid darken($white,5%);
+                        position: relative;
+                        @include flexbox();
+                        @include align-items(center);
+                        @include justify-content(center);
+                        height: 90px;
                         a {
                             @include flexbox();
-                            @include align-items(flex-start);
-                            @include justify-content(flex-end);
-                            height: 90px;
-                            @include padding(15px 10px);
+                            @include align-items(center);
+                            @include justify-content(center);
+/*                            height: 90px;
+                            @include padding(15px 10px);*/
                             background: $white none repeat scroll 0 0;
                             font-size: ($baseFontSize * 1) + 4;
                             position: relative;
@@ -79,8 +84,47 @@
                             cursor: not-allowed;
                         }
                         &.active, &.active a {
-                            background: lighten($green,8%) none repeat scroll 0 0;
-                            color: $white;
+/*                            background: lighten($green,8%) none repeat scroll 0 0;
+                            color: $white;*/ 
+                        }
+                        &.active {
+                            a {
+                                border: 2px solid $border; 
+                                border-radius: 100%; 
+                                width: 40px; 
+                                height: 40px;
+                                
+                                &:hover, &:focus {
+                                    border-color: lighten($green,8%);
+                                }
+                            }
+/*                            &:after {
+                                content:'';
+                                display: block;
+                                width: 40px;
+                                height: 4px;
+                                background: lighten($green,8%) none repeat scroll 0 0;
+                                position: absolute;
+                                bottom: 10px;
+                                left: 0;
+                            }*/
+                            &.date--selected {
+                                a {
+                                    background: lighten($green,5%) none repeat scroll 0 0;
+                                    border-color: darken($green,8%);
+                                    color: white; 
+                                    &:after { 
+                                        display: none; 
+                                    }
+                                }
+                            } 
+                        } 
+                        
+                        &:hover {
+                            cursor: pointer;
+                            a {
+                                border-color: darken($green,8%);
+                            }
                         }
                     }
                 }
