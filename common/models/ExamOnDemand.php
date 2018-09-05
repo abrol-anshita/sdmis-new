@@ -326,5 +326,39 @@ class ExamOnDemand extends BaseExamOnDemand
 
         return ExamOnDemand::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
     }
+    
+    /**
+     * Add record after Reappear Payment success
+     * @param type $requestData
+     */
+    public static function addReappearRecord($requestData) {
+        
+        $decodeData = \yii\helpers\Json::decode($requestData);
+        $onDemand = $decodeData['onDemandData'];
+        
+        $studentSubjects = StudentSubject::getStudentSubject($onDemand['studentId']);
+        
+        // if existing subject add in studentSubject model
+        if (!array_key_exists($onDemand['subjectCode'], $studentSubjects)) {
+            $studentSubjectModel = new StudentSubject();
+            $studentSubjectModel->student_id = $onDemand['studentId'];
+            $studentSubjectModel->subject_code = $onDemand['subjectCode'];
+            $studentSubjectModel->course_group_id = CourseGroupSubject::getCode($onDemand['subjectCode']);
+            $studentSubjectModel->created_by = $onDemand['studentId'];
+            if(!$studentSubjectModel->save()) {
+                throw new \components\exceptions\AppException("Invalid Student Subject.");
+            }
+        }
+        
+        $examOnDemandModel = new ExamOnDemand();
+        $examOnDemandModel->exam_center_code = $onDemand['examCenterCode'];
+        $examOnDemandModel->student_id = $onDemand['studentId'];
+        $examOnDemandModel->subject_code = $onDemand['subjectCode'];
+        $examOnDemandModel->proposed_date = $onDemand['proposeDate'];
+        if(!$examOnDemandModel->save()) {
+            throw new \components\exceptions\AppException("Invalid Exam on demand.");
+        }
 
+        \common\models\ExamOnDemand::confirmedExamDate($onDemand);
+    }
 }

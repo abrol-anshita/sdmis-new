@@ -1235,9 +1235,18 @@ class RegistrationController extends AppController {
         }
         
         $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
+        $existingSubject = $this->_getExistingSubject();
+        
+        foreach ($existingSubject as $code => $text) {
+            foreach ($studentExamCentes as $record) {
+                if($record['subject_code'] == $code) 
+                    unset($existingSubject[$code]);
+            }
+        }
         
         return $this->render('exam-dates', [
-            'studentExamCentes' => $studentExamCentes
+            'studentExamCentes' => $studentExamCentes,
+            'existingSubject' => $existingSubject
         ]);
     }
     
@@ -1247,16 +1256,17 @@ class RegistrationController extends AppController {
         }
         
         $examOnDemandData = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
-                'subjectCode' => $subjectCode
-            ]);
+            'subjectCode' => $subjectCode
+        ]);
         
-        if(empty($examOnDemandData)){
+        $existingSubject = $this->_getExistingSubject();
+        
+        if(empty($examOnDemandData) && !array_key_exists($subjectCode, $existingSubject)){
             throw new \components\exceptions\AppException('Invalid SubjectCode !!');
         }
 
         $model = new \frontend\models\RegistrationForm;
         $model->loadExamCenter();
-        //echo '<pre>'; print_r($this->_studentModel);die;
         return $this->render('book-exam-date', ['model' => $model, 'subjectCode' => $subjectCode]);
     }
     
@@ -1293,7 +1303,8 @@ class RegistrationController extends AppController {
                 'orderBy' => ['proposed_date' => SORT_DESC]
             ]);
             
-            if(empty($examOnDemandData)){
+            $existingSubject = $this->_getExistingSubject();
+            if(empty($examOnDemandData) && !array_key_exists($postData['subjectCode'], $existingSubject)){
                 return [
                     'status' => 0,
                     'message' => 'Invalid Subject'
@@ -1373,5 +1384,16 @@ class RegistrationController extends AppController {
             'status' => 0,
             'message' => 'subject saved !!'
         ];
+    }
+    
+    /**
+     * private function get exisiting subjects
+     * @return type
+     */
+    private function _getExistingSubject() {
+        $params = [];
+        $params['courseCode'] = $this->_studentModel->course_code;
+        $params['enrollmentNo'] = $this->_studentModel->enrollment_no;
+        return \common\models\Subject::getExistingLearnerSubject($params);
     }
 }

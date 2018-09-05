@@ -215,6 +215,7 @@ class PaymentController extends HomeController
             throw new \components\exceptions\AppException("Oops! you are not allowed to perform this action");
         }
         
+        $session = Yii::$app->session;
         if(Yii::$app->request->isPost){
             $postParams = Yii::$app->request->post();
 
@@ -259,6 +260,7 @@ class PaymentController extends HomeController
             $requestedParams['phone'] = Yii::$app->student->identity->mobile_no;
             $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-success']);//$this->payuObj->surlReAppearFee; //$postParams['surl'];
             $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-failed']);//$this->payuObj->furlReAppearFee; //$postParams['furl'];
+            $requestedParams['onDemandData'] = $session->get(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_RE_APPEAR . '-data');
     //        $requestedParams['service_provider'] = $postParams['service_provider'];
             //Create Order In Table while generate transaction
             $transactionData = [
@@ -280,7 +282,8 @@ class PaymentController extends HomeController
             (new \common\models\TransactionLog)->saveRequestedData($transactionId, $requestedParams);
             Yii::$app->session->set($orderId, $transactionId);
         }
-
+        
+        unset($requestedParams['onDemandData']);
         return $this->renderPartial('payu-redirect', [
                     'action' => Yii::$app->params['payu']['url'] . '/_payment',
                     'paramList' => $requestedParams
@@ -479,17 +482,9 @@ class PaymentController extends HomeController
                     $studentFeesModel->status = 1;
                     $studentFeesModel->save();
                 }
-
-                $ondemandDetail = $session->get(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_RE_APPEAR . '-data');
-
-                $examOnDemandModel = new \common\models\ExamOnDemand();
-                $examOnDemandModel->exam_center_code = $ondemandDetail['examCenterCode'];
-                $examOnDemandModel->student_id = Yii::$app->student->identity->id;
-                $examOnDemandModel->subject_code = $ondemandDetail['subjectCode'];
-                $examOnDemandModel->proposed_date = $ondemandDetail['proposeDate'];
-                $examOnDemandModel->save();
-
-                \common\models\ExamOnDemand::confirmedExamDate($ondemandDetail);
+                
+                // add record in examOnDemand
+                \common\models\ExamOnDemand::addReappearRecord($transactionModel->requested_data);                
             }
             
             // save into transaction log
