@@ -181,4 +181,26 @@ class ListType extends BaseListType
         
         return 'Invalid Value';
     }
+    
+    
+    public static function getAllLists($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'list_type.id', 'list_type.name'
+            ],
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => 'all',
+        ];
+        $listModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if ($listModel !== NULL) {
+            foreach ($listModel as $value) {
+                $list[$value['id']] = $value['name'];
+            }
+        }
+       
+        return $list;
+    }
 }

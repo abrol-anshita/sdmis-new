@@ -1107,15 +1107,4 @@ class Student extends BaseStudent implements IdentityInterface
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['fromDate' => $fromDate, 'toDate' => $toDate], $params));
     }
     
-    public function getSocialClassId()
-    {
-        return $this->hasOne(ListType::className(), ['id' => 'social_class_id']);
-    }
-    
-    public function getIsExserviceman()
-    {
-        return $this->hasOne(ListType::className(), ['id' => 'is_exserviceman']);
-    }
-    
-    
 }

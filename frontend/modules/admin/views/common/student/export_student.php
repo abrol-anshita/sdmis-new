@@ -27,7 +27,13 @@ $this->title = 'Student Export';
                             ?>
 
                             <div class="row">
-                                <?php $student_fields = Yii::$app->params['student_fields']; ?>
+                                <?php $student_fields = Yii::$app->params['student_fields'];
+                                      if(Yii::$app->user->hasSubAdminRole()){
+                                          unset($student_fields['mobile_no']);
+                                          unset($student_fields['email']);
+                                          unset($student_fields['aadhaar_number']);
+                                      }
+                                ?>
                             </div>
                             <div class="row">
                                 <?php foreach ($student_fields as $key => $val): ?>
