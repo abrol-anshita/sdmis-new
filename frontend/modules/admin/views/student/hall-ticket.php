@@ -33,7 +33,7 @@ img.sign {
 @media print {
  @page {
 background:#CCC;
-size:landscape;
+size:portrait;
 }
 }
 

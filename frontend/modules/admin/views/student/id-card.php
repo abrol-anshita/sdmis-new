@@ -156,7 +156,7 @@ use yii\helpers\ArrayHelper;
                               <tr>
                                 <td valign="top" align="left"><div style="width:49px; font-size: 8.5pt; color:#000000;">Address</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" colspan="4" align="left"><div style="width:200px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= 'H.No.-' . $model->house_number . ' St.No. ' . $model->street. ', ' . $model->village; ?></strong></div></td>
+                                <td valign="top" colspan="4" align="left"><div style="width:200px; height:35px; overflow: hidden; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= 'H.No.-' . $model->house_number . ' St.No. ' . $model->street. ', ' . $model->village; ?></strong></div></td>
                               </tr>
                             </table>
                           </div></td>
@@ -245,7 +245,7 @@ use yii\helpers\ArrayHelper;
               
               <table width="100%" cellspacing="0" cellpadding="0">
                 <tr>
-                  <td valign="top" width="100%" style="width:100%;">
+                  <td valign="top" width="100%" style="width:100%; height:145px;">
                   <table style="width:100%; padding-bottom:4mm;" cellspacing="0" cellpadding="0">
                       <tr>
                         <td style="width: 68%; padding-left:2mm; padding-top:2mm; font-size:10pt;" valign="top"  align="left">
