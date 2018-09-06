@@ -293,9 +293,9 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             throw new \components\exceptions\AppException("Oops! You cannot update student basic information.");
         }
  
-        if (in_array($studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED, Student::APPLICATION_STATUS_REJECTED])) {
-            throw new \components\exceptions\AppException("Oops! You cannot update student basic information.");
-        }
+//        if (in_array($studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED, Student::APPLICATION_STATUS_REJECTED])) {
+//            throw new \components\exceptions\AppException("Oops! You cannot update student basic information.");
+//        }
 
         $model = new \frontend\modules\admin\models\BasicDetailForm;
         $model->attributes = $studentModel->attributes;

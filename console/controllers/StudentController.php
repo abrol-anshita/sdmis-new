@@ -13,7 +13,7 @@ class StudentController extends \yii\console\Controller
   
     public function actionJob()
     {
-       $data =  (new \common\models\Transaction)->processScheduler([458985, 458984], 'UBI');
+       $data =  (new \common\models\Transaction)->processScheduler([210885,210864,210863], 'UBI');
        var_dump($data); die;
     }
 

@@ -139,7 +139,11 @@ class Transaction extends BaseTransaction
             $modelAQ->andWhere(['<=', $tableName.'.created_on', strtotime($params['toDate'])]);
         }
         
-         if (isset($params['isProcessed'])) {
+        if (isset($params['lessCreatedOn'])) {
+            $modelAQ->andWhere(['<=', $tableName.'.created_on', $params['lessCreatedOn']]);
+        }
+        
+        if (isset($params['isProcessed'])) {
             $modelAQ->andWhere($tableName . '.is_processed =:isProcessed', [':isProcessed' => $params['isProcessed']]);
         }
 
@@ -318,6 +322,7 @@ class Transaction extends BaseTransaction
                 'orderBy' => [
                     'id' => SORT_DESC
                 ],
+                'lessCreatedOn' => (time()- 1800),
                 'resultCount' => caching\ModelCache::RETURN_ALL
             ];
 
@@ -345,11 +350,18 @@ class Transaction extends BaseTransaction
             return FALSE;
         }
 
+        $response = FALSE;
         if ($paymentApi == self::PAYMENT_TYPE_UBI) {
-            return $this->processPayuScheduler($transactionIds, $paymentApi);
+            $response = $this->processPayuScheduler($transactionIds, $paymentApi);
+        }
+        elseif ($paymentApi == self::PAYMENT_TYPE_IDBI) {
+            $response = $this->processPayuScheduler($transactionIds, $paymentApi);
+        }
+        elseif ($paymentApi == self::PAYMENT_TYPE_HDFC) {
+            $response = $this->processPayuScheduler($transactionIds, $paymentApi);
         }
 
-        return FALSE;
+        return $response;
     }
 
     /**
@@ -380,20 +392,31 @@ class Transaction extends BaseTransaction
         $payuObj->verifyPayment($pendingTransactionIds);
         if($payuObj->response !== NULL && !empty($payuObj->response)) {
             
-          
             foreach ($payuObj->response['transaction_details'] as $response) {
-                $transactionId = $response['txnid'];
-                $paymentStatus = $response['status'];
                 
+                //Transaction Id missing
+                if(!isset($response['txnid']) || empty($response['txnid'])) {
+                    continue;
+                }
+                
+                $transactionId = $response['txnid'];
+                
+                // Captured transaction id removed from array
+                $index = array_search($response['txnid'], $pendingTransactionIds);
+                unset($pendingTransactionIds[$index]);
+                
+                $paymentStatus = $response['status'];
                 $model = Transaction::findByParams(['transactionId' => $transactionId]);
                 if ($model === NULL) {
                     continue;
                 }
-  
+                
                 //Success Transaction Captured Only
                 if ($paymentStatus === 'success') {
-                    $transaction = \Yii::$app->db->beginTransaction();
+                    
+                    $lockTransaction = \Yii::$app->db->beginTransaction();
                     try {
+                        
                         $updateAttr = [
                             'response_amount' => $response['amt'],
                             'status' => self::TYPE_STATUS_PAID,
@@ -402,21 +425,31 @@ class Transaction extends BaseTransaction
                         ];
 
                         Transaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
-                        (new TransactionLog)->saveResponseData($model['id'], $response);
+                        
+                        // Update Student Registration Process
                         Student::processAfterRegistrationPayment([
                             'studentId' => $model['student_id'],
                             'studentFeeId' => $model['student_fees_id']
                         ]);
-                        $transaction->commit();
+
+                        $lockTransaction->commit();
                     }
                     catch (\Exception $ex) {
-                        $transaction->rollBack();
+                        \Yii::error('SQS Transaction Error - '.$ex->getMessage());
+                        $lockTransaction->rollBack();
                         $this->updateFailedTransaction($model['id'], $ex->getMessage());
                         continue;
                     }
                 }
                 else {
                    $this->updateProcessedTransaction($model['id'], self::TYPE_STATUS_FAILED, $response['field9']); 
+                }
+            }
+            
+            // Captured transaction those response not found.
+            if (!empty($pendingTransactionIds)) {
+                foreach ($pendingTransactionIds as $missingTransactionId) {
+                    $this->updateFailedTransaction($missingTransactionId, 'Payu Response not captured.');
                 }
             }
         }
