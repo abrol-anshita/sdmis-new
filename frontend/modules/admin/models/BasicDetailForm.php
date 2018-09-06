@@ -15,9 +15,8 @@ namespace frontend\modules\admin\models;
  */
 class BasicDetailForm extends \yii\base\Model
 {
-
+    public $guid;
     public $name;
-    public $course_code;
     public $father_name;
     public $mother_name;
     public $date_of_birth;
@@ -25,16 +24,14 @@ class BasicDetailForm extends \yii\base\Model
     public $guardian_name;
     public $social_class_id;
     public $disadvantage_group_id;
-    public $isNewRecord;
-    public $guid;
-
+    
     /**
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['name', 'father_name', 'mother_name', 'date_of_birth', 'gender', 'social_class_id', 'disadvantage_group_id'], 'required'],
+            [['guid', 'name', 'father_name', 'mother_name', 'date_of_birth', 'gender', 'social_class_id', 'disadvantage_group_id'], 'required'],
             [['name', 'father_name', 'mother_name', 'guardian_name', 'date_of_birth', 'gender'], 'string'],
             [['social_class_id', 'disadvantage_group_id'], 'integer'],
             [['name'], 'compare', 'compareAttribute' => 'father_name', 'operator' => '!=', 'message' => 'Name should not exactly match with Father\'s Name.'],
@@ -49,31 +46,32 @@ class BasicDetailForm extends \yii\base\Model
     {
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-            $studentModel = \common\models\Student::findByGuid($this->guid, [
-                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            $model = \common\models\Student::findByGuid($this->guid, [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
-            
-            if ($studentModel === NULL) {
-                throw new \components\exceptions\AppException("Invalid Guid !!");
+
+            if ($model === NULL) {
+                throw new \components\exceptions\AppException("Oops! You are trying to access this student doesn't exist or deleted.");
             }
 
-            $studentModel->name = $this->name;
-            $studentModel->father_name = $this->father_name;
-            $studentModel->mother_name = $this->mother_name;
-            $studentModel->date_of_birth = date('Y-m-d', strtotime($this->date_of_birth));;
-            $studentModel->gender = $this->gender;;
-            $studentModel->guardian_name = $this->guardian_name;;
-            $studentModel->social_class_id = $this->social_class_id;;
-            $studentModel->disadvantage_group_id = $this->disadvantage_group_id;
-            $studentModel->save();
-            
+            $model->attributes = $this->attributes;
+            $model->date_of_birth = date('Y-m-d', strtotime($this->date_of_birth));
+
+            $attributes = $this->getAttributes();
+            unset($attributes['guid']);
+            $updateAttrs = array_keys($attributes);
+            if (!$model->save(TRUE, $updateAttrs)) {
+                return FALSE;
+            }
+
             $transaction->commit();
-            return TRUE;
         }
         catch (\Exception $ex) {
             $transaction->rollBack();
             throw $ex;
         }
+
+        return TRUE;
     }
 
 }

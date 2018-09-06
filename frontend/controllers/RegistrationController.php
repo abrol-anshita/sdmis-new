@@ -383,41 +383,6 @@ class RegistrationController extends AppController {
             $fees = \common\models\StudentFee::calculateStudentFees();
         }
         $studentFees = \common\models\StudentFee::getStudentFees();
-        Yii::$app->session->remove($this->studentId . '-' . \common\models\StudentFee::MODULE_REGISTRATION);
-        Yii::$app->session->remove($this->studentId . '-' . 'studentFeeId');
-        Yii::$app->session->remove('paymentMethod');
-
-        if (Yii::$app->request->isPost) {
-            $postParams = Yii::$app->request->post();
-            if (empty($postParams['paymentMethod'])) {
-                throw new \components\exceptions\AppException('Please select a payment method !!');
-            }
-            if($this->_studentModel->stream_code < 3){
-                \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId);
-            }
-            if($this->_studentModel->stream_code >= 3){
-                \common\models\ExamOnDemand::checkStudentExamSubjects($this->studentId);
-            }
-            if ($this->_studentModel->stream_code < 3) {
-                if($this->_studentModel->is_nepia != 1){
-                    \common\models\StudentStudyCenter::checkStudyCenterData();
-                }
-            }
-            
-            if ($this->_studentModel->stream_code == 2) {
-                throw new \components\exceptions\AppException('Payment for stream 2 is now closed !!');
-            }
-            
-            Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_REGISTRATION, $studentFees['totalFees']);
-            Yii::$app->session->set($this->studentId . '-' . 'studentFeeId', $studentFees['id']);
-            Yii::$app->session->set('paymentMethod', $postParams['paymentMethod']);
-            if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                return $this->redirect(['payment/icici-payment']);
-            }
-            if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_UBI || $postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_IDBI || $postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_HDFC) {
-                return $this->redirect(['payment/payu-payment']);
-            }
-        }
         return $this->render('_review', [
                     'subjects' => $subjects,
                     'studentPreviousSubjects' => $studentPreviousSubjects,
@@ -1218,18 +1183,7 @@ class RegistrationController extends AppController {
                 ->where(['student_id' => $this->studentId])
                 ->andWhere('student_document_id IS NULL')
                 ->all();
-        if (Yii::$app->request->isPost) {
-            $postParams = Yii::$app->request->post();
-            if (empty($postParams['paymentMethod'])) {
-                throw new \components\exceptions\AppException('Please select a payment method !!');
-            }
-            Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_SHORT_FEE, $shortFee['total_fee']);
-            Yii::$app->session->set($this->studentId . '-' . 'studentFeeId', $shortFee['id']);
-            Yii::$app->session->set('paymentMethod', $postParams['paymentMethod']);
-            if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_UBI || $postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_IDBI) {
-                return $this->redirect(['payment/payu-short-fee-payment']);
-            }
-        }
+        
         return $this->render('_view-short-fee', [
             'shortFee' => $shortFee,
             'comments' => $comments
@@ -1281,9 +1235,18 @@ class RegistrationController extends AppController {
         }
         
         $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
+        $existingSubject = $this->_getExistingSubject();
+        
+        foreach ($existingSubject as $code => $text) {
+            foreach ($studentExamCentes as $record) {
+                if($record['subject_code'] == $code) 
+                    unset($existingSubject[$code]);
+            }
+        }
         
         return $this->render('exam-dates', [
-            'studentExamCentes' => $studentExamCentes
+            'studentExamCentes' => $studentExamCentes,
+            'existingSubject' => $existingSubject
         ]);
     }
     
@@ -1292,45 +1255,18 @@ class RegistrationController extends AppController {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
         
-        if (Yii::$app->request->isPost) {
-            $postParams = Yii::$app->request->post();
-            if (empty($postParams['paymentMethod'])) {
-                throw new \components\exceptions\AppException('Please select a payment method !!');
-            }
-            
-            if (!isset($subjectCode) || empty($subjectCode)) {
-                throw new \components\exceptions\AppException('Invalid Args supplied !!');
-            }
-            
-            $feeParams['onDemand'] = \common\models\Subject::IS_ON_DEMAND_YES;
-            $reAppearFee = \common\models\StudentFee::calculateReAppearStudentFees($subjectCode, $feeParams);
-
-            if(empty($reAppearFee)){
-                throw new \components\exceptions\AppException('No Fee found !!', 404);
-            }
-            
-            Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_RE_APPEAR, $reAppearFee['total_fee']);
-            Yii::$app->session->set($this->studentId . '-' . 'studentFeeId', $reAppearFee->id);
-            Yii::$app->session->set('paymentMethod', $postParams['paymentMethod']);
-            if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                //return $this->redirect(['payment/icici-payment']);
-            }
-            if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_UBI || $postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_IDBI || $postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_HDFC) {
-                return $this->redirect(['payment/payu-re-appear-payment']);
-            }
-        }
-        
         $examOnDemandData = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
-                'subjectCode' => $subjectCode
-            ]);
+            'subjectCode' => $subjectCode
+        ]);
         
-        if(empty($examOnDemandData)){
+        $existingSubject = $this->_getExistingSubject();
+        
+        if(empty($examOnDemandData) && !array_key_exists($subjectCode, $existingSubject)){
             throw new \components\exceptions\AppException('Invalid SubjectCode !!');
         }
 
         $model = new \frontend\models\RegistrationForm;
         $model->loadExamCenter();
-        //echo '<pre>'; print_r($this->_studentModel);die;
         return $this->render('book-exam-date', ['model' => $model, 'subjectCode' => $subjectCode]);
     }
     
@@ -1367,7 +1303,8 @@ class RegistrationController extends AppController {
                 'orderBy' => ['proposed_date' => SORT_DESC]
             ]);
             
-            if(empty($examOnDemandData)){
+            $existingSubject = $this->_getExistingSubject();
+            if(empty($examOnDemandData) && !array_key_exists($postData['subjectCode'], $existingSubject)){
                 return [
                     'status' => 0,
                     'message' => 'Invalid Subject'
@@ -1447,5 +1384,16 @@ class RegistrationController extends AppController {
             'status' => 0,
             'message' => 'subject saved !!'
         ];
+    }
+    
+    /**
+     * private function get exisiting subjects
+     * @return type
+     */
+    private function _getExistingSubject() {
+        $params = [];
+        $params['courseCode'] = $this->_studentModel->course_code;
+        $params['enrollmentNo'] = $this->_studentModel->enrollment_no;
+        return \common\models\Subject::getExistingLearnerSubject($params);
     }
 }

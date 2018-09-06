@@ -18,7 +18,7 @@
                         <?php foreach ($item['children'] as $child): ?>
 
                             <li>
-                                <a href="<?= $child['url'] ?>">
+                                <a href="<?= $child['url'] ?>" target="<?= (isset($child['target'])) ? $child['target'] : '_self'?>">
                                     <i class="<?= $child['icon'] ?>"></i>
                                     <span class="title"><?= $child['name'] ?></span>
                                 </a>

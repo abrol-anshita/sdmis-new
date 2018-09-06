@@ -12,6 +12,11 @@ use common\models\base\ExistingStudent as BaseExistingStudent;
  */
 class ExistingStudent extends BaseExistingStudent
 {
+    
+    public static function primaryKey()
+    {
+        return ['ENROL_N'];
+    }
 
     private static function findByParams($params = [])
     {
@@ -163,10 +168,4 @@ class ExistingStudent extends BaseExistingStudent
             return 1;
         }
     }
-    
-    public static function primaryKey()
-    {
-        return array('ENROL_N');
-    }   
-
 }

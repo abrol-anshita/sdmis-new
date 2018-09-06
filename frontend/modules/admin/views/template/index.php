@@ -5,7 +5,7 @@ use yii\grid\GridView;
 use \yii\helpers\Url;
 use yii\widgets\Pjax;
 
-$this->title = 'Message Template Manager';
+$this->title = 'Template Manager';
 $this->params['breadcrumbs'][] = ['label' => 'Message Template'];
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 

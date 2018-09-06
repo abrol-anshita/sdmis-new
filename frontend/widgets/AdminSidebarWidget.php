@@ -97,18 +97,8 @@ class AdminSidebarWidget extends Widget
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/student/secrecy']),
-                        'name' => 'Secrecy Export',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/admin/student/toc']),
-                        'name' => 'Toc Export',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/admin/student/student-photo']),
-                        'name' => 'Student Photos',
-                    ],
+                        'name' => 'Export',
+                    ]
                 ]
             ];
         }
@@ -140,6 +130,26 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Exam Center'
             ];
         }
+        
+        $this->menu['report'] = [
+            'icon' => 'fa fa-list-alt',
+            'url' => 'javascript:void()',
+            'name' => 'Report Manager',
+            'children' => [
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/admin/auth/rc-wise-report']),
+                    'name' => 'Regional Center Wise',
+                    'target' => '_blank',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/admin/auth/study-center-wise-report']),
+                    'name' => 'Study Center Wise',
+                    'target' => '_blank',
+                ]
+            ]
+        ];
     }
 
     public function onDemandCheckerMenu()
@@ -192,7 +202,7 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/ondemand/maker/approved']),
                         'name' => 'Approved',
-                    ],
+                    ]
                 ]
             ],
         ];
@@ -313,18 +323,8 @@ class AdminSidebarWidget extends Widget
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/student/secrecy']),
-                        'name' => 'Secrecy Export',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/admin/student/toc']),
-                        'name' => 'Toc Export',
-                    ],
-                     [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/admin/student/student-photo']),
-                        'name' => 'Student Photos',
-                    ],
+                        'name' => 'Export',
+                    ]
                 ]
             ],
             'regional' => [
@@ -453,6 +453,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/admin/list-type']),
                         'name' => 'List Type'
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/template']),
+                        'name' => 'Email/Doc Template'
+                    ],
                 ]
             ]
         ];
@@ -520,6 +525,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/modules/maker/approved']),
                         'name' => 'Approved',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/modules/maker/admission-export']),
+                        'name' => 'Admission Export',
                     ],
                 ]
             ],

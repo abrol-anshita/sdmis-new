@@ -3,6 +3,7 @@
 namespace frontend\modules\admin\controllers;
 
 use Yii;
+use common\models\Permission;
 /**
  * Description of ExistingStudentController
  *
@@ -10,6 +11,15 @@ use Yii;
  */
 class ExistingStudentController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasModulePermission(Permission::EXISTING_STUDENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        return parent::beforeAction($action);
+    }
+
     public function actionIndex()
     {
         $searchModel = new \common\models\search\ExistingStudentSearch;
@@ -22,11 +32,7 @@ class ExistingStudentController extends AdminController
 
     public function actionView($enrollment)
     {
-        $model = \common\models\ExistingStudent::findByEnrollmentNo($enrollment);
-        if ($model == NULL) {
-            throw new \components\exceptions\AppException("Sorry, You are trying to access student doesn't exists or deleted.");
-        }
-        
+        $model = $this->findByModel($enrollment);
         return $this->render('view', [
                     'student' => $model,
         ]);
@@ -34,18 +40,11 @@ class ExistingStudentController extends AdminController
 
     public function actionUpdate($enrollment)
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
-        $model = \common\models\ExistingStudent::findByEnrollmentNo($enrollment, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
-        if ($model == NULL) {
-            throw new \components\exceptions\AppException("Sorry, the record does not exist");
-        }
-
+        $model = $this->findByModel($enrollment, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
         if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
             if ($model->load($postData) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage('Existing Student saved successfully.');
+                $this->setSuccessMessage('Existing student updated successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['existing-student/index']));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -54,4 +53,14 @@ class ExistingStudentController extends AdminController
         return $this->render('update', ['model' => $model]);
     }
     
+    private function findByModel($enrollment, $params = [])
+    {
+        $model = \common\models\ExistingStudent::findByEnrollmentNo($enrollment, $params);
+        if ($model == NULL) {
+            throw new \components\exceptions\AppException("Sorry, You are trying to access student doesn't exists or deleted.");
+        }
+        
+        return $model;
+    }
+
 }

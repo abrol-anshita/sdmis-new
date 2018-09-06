@@ -23,7 +23,7 @@ class LocateStudyCenter extends Model
     {
         return [
             [['country_code', 'state_code', 'district_code'], 'integer'],
-            [['country_code', 'state_code', 'district_code'], 'required'],
+            
             [['code'], 'string', 'max' => 6],
         ];
     }

@@ -8,9 +8,11 @@ use Yii;
  *
  * @author Anshita
  */
-trait AdminTrait {
+trait StudentPhotoTrait
+{
 
-    public function actionStudentPhoto() {
+    public function actionPhotoExport()
+    {
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -26,49 +28,52 @@ trait AdminTrait {
             }
 
             if ($validate) {
-               $examOnDemandModel = $this->getExamOnDemandData($fromDate, $toDate);
+                $examOnDemandModel = $this->getExamOnDemandData($fromDate, $toDate);
                 if ($examOnDemandModel == NULL || empty($examOnDemandModel)) {
                     $this->setErrorMessage("Sorry, No Data found.");
-                } else {
+                }
+                else {
                     $this->createStudentPhotosZip($examOnDemandModel);
                 }
             }
         }
 
-        return $this->render('student_photo');
+        return $this->render('export', ['tab' => 'studentPhotoTab']);
     }
-    
+
     /**
      * Get Student Exam Data between From Date & To Date
      * @param type $fromDate
      * @param type $toDate
      * @return type
      */
-    private function getExamOnDemandData($fromDate, $toDate){
-         $networkFromDate = \components\Helper::convertNetworkTimeZone(strtotime($fromDate), 'Y-m-d', Yii::$app->timeZone, 'UTC');
-                $networkToDate = \components\Helper::convertNetworkTimeZone(strtotime($toDate), 'Y-m-d', Yii::$app->timeZone, 'UTC');
-                $params = [
-                    'selectCols' => [
-                        'exam_on_demand.confirm_date',
-                        'student.id',
-                        'student.enrollment_no',
-                    ],
-                    'joinStudent' => TRUE,
-                    'joinStudent.StudentDocument' => TRUE,
-                    'applicationStatus' => \common\models\Student::APPLICATION_STATUS_APPROVED,
-                    'payStatus' => \common\models\Student::PAY_STATUS_PAID,
-                    'existingLearner'=> False,
-                    'studentStatus' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
-                    'studentIsDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
-                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
-                    'orderBy' => [
-                        'exam_on_demand.confirm_date' => SORT_ASC
-                    ]
-                ];
+    private function getExamOnDemandData($fromDate, $toDate)
+    {
+        $networkFromDate = \components\Helper::convertNetworkTimeZone(strtotime($fromDate), 'Y-m-d', Yii::$app->timeZone, 'UTC');
+        $networkToDate = \components\Helper::convertNetworkTimeZone(strtotime($toDate), 'Y-m-d', Yii::$app->timeZone, 'UTC');
+        $params = [
+            'selectCols' => [
+                'exam_on_demand.confirm_date',
+                'student.id',
+                'student.enrollment_no',
+            ],
+            'joinStudent' => TRUE,
+            'inApplicationStatus' => [
+                \common\models\Student::APPLICATION_STATUS_APPROVED,
+                \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
+            ],
+            'payStatus' => \common\models\Student::PAY_STATUS_PAID,
+            'existingLearner' => \common\models\Student::IS_EXISTING_LEARNER_NO,
+            'studentStatus' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'studentIsDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'orderBy' => [
+                'exam_on_demand.confirm_date' => SORT_ASC
+            ]
+        ];
 
-                $examOnDemandModel = \common\models\ExamOnDemand::findByFromDateAndToDate($networkFromDate, $networkToDate, $params);
-                return $examOnDemandModel;
-
+        $examOnDemandModel = \common\models\ExamOnDemand::findByFromDateAndToDate($networkFromDate, $networkToDate, $params);
+        return $examOnDemandModel;
     }
 
     /**
@@ -76,23 +81,24 @@ trait AdminTrait {
      * on Exam Data and download it
      * @param type $examOnDemandModel
      */
-    private function createStudentPhotosZip($examOnDemandModel) {
-        $student_params = [
+    private function createStudentPhotosZip($examOnDemandModel)
+    {
+        $studentParams = [
             'selectCols' => [
                 'media.cdn_path',
                 'student_document.id',
             ],
             'joinMedia' => TRUE,
-            'type' =>  \common\models\StudentDocument::PHOTO
+            'type' => \common\models\StudentDocument::PHOTO
         ];
 
         $zip = new \ZipArchive();
         $tempFile = tempnam('.', '');
         $zip->open($tempFile, \ZipArchive::CREATE);
-        foreach ($examOnDemandModel as $key => $val) {
-            $studentDocumentModel = \common\models\StudentDocument::findByStudentId($val['id'], $student_params);
+        foreach ($examOnDemandModel as $examOnDemand) {
+            $studentDocumentModel = \common\models\StudentDocument::findByStudentId($examOnDemand['id'], $studentParams);
             if (!empty($studentDocumentModel['cdn_path'])) {
-                $name = $val['enrollment_no'] . ".png";
+                $name = $examOnDemand['enrollment_no'] . ".png";
                 $file = file_get_contents($studentDocumentModel['cdn_path']);
                 $zip->addFromString($name, $file);
             }

@@ -11,7 +11,8 @@ $this->title = 'Approved Student Manager';
                 'dataProvider' => $dataProvider,
                 'title' => $this->title,
                 'actionUrl' => 'modules/verifier/view-details',
-                'searchUrl' => 'modules/verifier/approved'
+                'searchUrl' => 'modules/verifier/approved',
+                'exportUrl' => 'modules/verifier/download',
             ]);
             ?>
         </div>

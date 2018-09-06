@@ -127,4 +127,29 @@ class StudentSubject extends BaseStudentSubject
         
         return true;
     }
+    
+    /**
+     * save record
+     * @param type $data
+     * @return boolean
+     * @throws \Exception
+     * @throws \components\exceptions\AppException
+     */
+    public function saveRecord($data) {
+        
+        try {
+            $model = new StudentSubject;
+            $model->student_id = $data['studentId'];
+            $model->subject_code = $data['subjectCode'];
+            $model->course_group_id = CourseGroupSubject::getCode($data['subjectCode']);
+            $model->created_by = $data['studentId'];
+            if(!$model->save()) {
+                throw new \components\exceptions\AppException(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+        }
+        catch (\Exception $ex) {
+            throw $ex;
+        }
+        return TRUE;
+    }
 }

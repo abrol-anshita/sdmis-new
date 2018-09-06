@@ -102,23 +102,26 @@ class StudyCenterSeat extends BaseStudyCenterSeat
         return FALSE;
     }
     
-    public static function calculateSeats($studyCenterId) 
+    public static function calculateSeats($studyCenterId, $streamCode, $blockCode)
     {
-        if (empty($studyCenterId)) {
-            return;
+        try {
+            $seatModel = self::findByStudyCenterId($studyCenterId, [
+                        'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
+                        'streamCode' => $streamCode,
+                        'blockCode' => $blockCode
+            ]);
+
+            if (empty($seatModel)) {
+                return FALSE;
+            }
+
+            $seatModel->preference1 += 1;
+            $seatModel->save(TRUE, ['preference1']);
         }
-        $seatModel = self::findByStudyCenterId($studyCenterId, [
-                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
-                    'streamCode' => Yii::$app->student->identity->stream_code,
-                    'blockCode' => Yii::$app->student->identity->block_code
-        ]);
-        
-        if (empty($seatModel)) {
-            return;
+        catch (\Exception $ex) {
+            \Yii::error('Student Model calculateSeats-' . $ex->getMessage());
         }
-        $seatModel->preference1 += 1;
-        $seatModel->save(false);
+        return TRUE;
     }
-    
-    
+
 }

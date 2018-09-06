@@ -70,7 +70,7 @@ class QueueWorkerController extends \yii\console\Controller
                             continue;
                         }
                         //Job is in process && created less then 15 mins ago then skip
-                        if($beanstalkJobArr['is_completed'] == BeanstalkJob::JOB_IN_PROCESS &&  time() < ($beanstalkJobArr['created_at'] + 15*60) ) {
+                        if($beanstalkJobArr['is_completed'] == BeanstalkJob::JOB_IN_PROCESS &&  time() < ($beanstalkJobArr['created_at'] + 15 * 60) ) {
                             continue;
                         }
                         
@@ -79,8 +79,8 @@ class QueueWorkerController extends \yii\console\Controller
                         
                         //Execute specific worker based on tube
                         switch($tube) {
-                            case BeanstalkJob::SOCIAL_PULL_TUBE_NAME:
-                                self::processSocialPull($body, $messageId);
+                            case BeanstalkJob::PAYMENT_SCHEDULER:
+                                self::processScheduler($body, $messageId);
                                 break;
                             default:
                                 throw new \components\exceptions\LogException("Invalid SQS Queue Message Tube Name : " . $tube);
@@ -111,7 +111,7 @@ class QueueWorkerController extends \yii\console\Controller
         }
     }
     
-    private static function processPayuScheduler($data, $jobId)
+    private static function processScheduler($data, $jobId)
     {
         if (empty($data) || empty($jobId)) {
             return self::JOB_ERROR;
@@ -120,11 +120,15 @@ class QueueWorkerController extends \yii\console\Controller
         if (!isset($data['transactionIds']) || empty($data['transactionIds'])) {
             return self::JOB_ERROR;
         }
+        
+        if (!isset($data['paymentApi']) || empty($data['paymentApi'])) {
+            return self::JOB_ERROR;
+        }
 
         $beanstalkJobId = $data['beanstalkJobId'];
         try {
             $transactionModel = new \common\models\Transaction;
-            if (!$transactionModel->processPayuScheduler($data['transactionIds'])) {
+            if (!$transactionModel->processScheduler($data['transactionIds'], $data['paymentApi'])) {
                 BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
                 BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $transactionModel->schedulerJobError);
                 return self::JOB_ERROR;

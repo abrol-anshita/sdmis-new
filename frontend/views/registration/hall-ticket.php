@@ -33,7 +33,7 @@ img.sign {
 @media print {
  @page {
 background:#CCC;
-size:landscape;
+size:portrait;
 }
 }
 
@@ -46,7 +46,8 @@ size:landscape;
     <tr>
       <td width="100%"  valign="top" align="left"><table style="width:100%;" cellspacing="0" cellpadding="0">
           <tr>
-            <td style="width:20%;" valign="middle" align="left"></td>
+            <td style="width:20%;" valign="middle" align="left"><img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/qr-code-big.png" style="margin-left:10mm;"
+              /></td>
             <td style="width:80%;" valign="middle" align="left"><img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/nios-logo-hall-ticket.png" style="margin-left:10mm;"
               /></td>
           </tr>
@@ -63,7 +64,7 @@ size:landscape;
                 </tr>
               </table></td>
             <td style="width:1%; background:#fff;" valign="top" align="left"></td>
-            <td style="width:28%; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e;" valign="middle">Hall Ticket (On Demand)</td>
+            <td style="width:28%; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle">Hall Ticket (On Demand)</td>
           </tr>
         </table></td>
     </tr>

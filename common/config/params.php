@@ -20,7 +20,7 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '15321478064110',
+    'cacheBustingTimestamp' => '15321478064111',
     'master.password' => 'ispl@nios!20!*!',
     
     'paginationLimit' => 50,
@@ -29,6 +29,11 @@ return [
     'amazons3.secret' => 'ys4efy+RpZpMXmU7+3nTTX2Hwl3dj6jrcV4wHqGR',//'qG8MUZt9g3qbjNM0w0DDF5Jbc1gTQXeuryCHIqD5a2',
     'amazons3.bucket' => 'nios-vocational', //'redox-uat',
     'amazons3.region' => 'ap-south-1',
+
+    'amazons3.sqs.key' => 'AKIAI5FI6G2CGWMA2YVA ',
+    'amazons3.sqs.secret' => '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',
+    'amazons3.sqs.region' => 'ap-south-1',
+    'amazons3.sqs.url' => 'https://sqs.ap-south-1.amazonaws.com/517800542635/nios-production',
     
     'paper.downloading.time' => '10:00',
     'ondemand.confirm.date.allow' => '10:00',
@@ -39,34 +44,32 @@ return [
     'existing_learner.s3.uri' => 'https://s3.ap-south-1.amazonaws.com/nios-existing-students/',
     'existing_learner.s3.sec_photo' => 'nios-10ph',
     'existing_learner.s3.sr_sec_photo' => 'nios-12ph',
-    
+     
     'payu' => [
-        'dev' => [
-            'url' => 'https://test.payu.in/_payment',
-            'surl' => 'http://'.$domain.'/payment/payu-success',
-            'furl' => 'http://'.$domain.'/payment/payu-failed',
-            'surlShortFee' => 'http://'.$domain.'/payment/payu-short-fee-success',
-            'furlShortFee' => 'http://'.$domain.'/payment/payu-short-fee-failed',
-            'surlReAppearFee' => 'http://'.$domain.'/payment/payu-reappear-fee-success',
-            'furlReAppearFee' => 'http://'.$domain.'/payment/payu-reappear-fee-failed',
-            'merchantID' => 4991634,
-            'UBI' => [
-                'merchantKey' => 'gtKFFx',
-                'merchantSalt' => 'eCwWELxi'
-            ],
-            'IDBI' => [
-                'merchantKey' => 'gtKFFx',
-                'merchantSalt' => 'eCwWELxi'
-            ],
-            'HDFC' => [
-                'merchantKey' => 'IewMtu',
-                'merchantSalt' => 'yJ8OC2bS'
-            ]           
-        ],
-        'prod' => [
+//        'dev' => [
+//            'url' => 'https://test.payu.in/_payment',
+//            'surl' => 'http://'.$domain.'/payment/payu-success',
+//            'furl' => 'http://'.$domain.'/payment/payu-failed',
+//            'surlShortFee' => 'http://'.$domain.'/payment/payu-short-fee-success',
+//            'furlShortFee' => 'http://'.$domain.'/payment/payu-short-fee-failed',
+//            'surlReAppearFee' => 'http://'.$domain.'/payment/payu-reappear-fee-success',
+//            'furlReAppearFee' => 'http://'.$domain.'/payment/payu-reappear-fee-failed',
+//            'merchantID' => 4991634,
+//            'UBI' => [
+//                'merchantKey' => 'gtKFFx',
+//                'merchantSalt' => 'eCwWELxi'
+//            ],
+//            'IDBI' => [
+//                'merchantKey' => 'gtKFFx',
+//                'merchantSalt' => 'eCwWELxi'
+//            ],
+//            'HDFC' => [
+//                'merchantKey' => 'IewMtu',
+//                'merchantSalt' => 'yJ8OC2bS'
+//            ]           
+//        ],
+//        'prod' => [
             'url' => 'https://secure.payu.in/_payment',
-            'surl' => 'http://'.$domain.'/payment/payu-success',
-            'furl' => 'http://'.$domain.'/payment/payu-failed',
             'surlShortFee' => 'http://'.$domain.'/payment/payu-short-fee-success',
             'furlShortFee' => 'http://'.$domain.'/payment/payu-short-fee-failed',
             'surlReAppearFee' => 'http://'.$domain.'/payment/payu-reappear-fee-success',
@@ -84,7 +87,7 @@ return [
                 'merchantKey' => 'IewMtu',
                 'merchantSalt' => 'yJ8OC2bS'
             ]
-        ]
+//        ]
     ],
     'icici' => [
         'url' => 'https://eazypay.icicibank.com/EazyPG',
@@ -101,8 +104,10 @@ return [
         ]
     ],
     
+    'payment.gateway.env' => 'dev',
     'icici.enabled.payment.gateway' => 'dev',
-    'payu.enabled.payment.gateway' => 'prod',
+    'payu.enabled.payment.gateway' => 'dev',
+    
     'template' => [
         'keywords' => [
             '{{username}}', '{{date}}', '{{age}}', '{{password}}', '{{firstname}}', '{{lastname}}'
