@@ -55,8 +55,11 @@ $this->title = 'Student Export';
                                 <div class="col-md-12 col-xs-12">
                                     <div class="form-group">
                                         <div class="grouping equal-button grouping__leftAligned">
+                                            <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?> 
+                                                <a class="button grey pull-right small has-margin-left-10" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
+                                            <?php endif; ?>
                                             <?= \yii\helpers\Html::submitButton('Export', ['class' => 'button blue small pull-right', 'name' => 'button']) ?>
-
+                                            
                                         </div>
                                     </div>
                                 </div>

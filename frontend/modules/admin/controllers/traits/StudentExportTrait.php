@@ -37,26 +37,26 @@ trait StudentExportTrait {
         try {
             $list_types = \common\models\ListType::getAllLists();
             $identity_types = \frontend\models\RegistrationForm::getIdentityType();
-            $list_type_fields = array(
-                                    'social_class_id',
-                                    'is_exserviceman',
-                                    'disability_id',
-                                    'disadvantage_group_id',
-                                    'orphan_id',
-                                    'mother_tongue_id',
-                                    'nationality_id',
-                                    'religion_id',
-                                    'previous_qualification_id',
-                                    'part_admission',
-                                    'father_educational_qualification_id',
-                                    'mother_educational_qualification_id',
-                                    'residence_place_id',
-                                    'geographical_area_id',
-                                    'employment_id',
-                                    'extra_curricular_id',
-                                    'annual_family_income_id',
-                                    'economically_backward_class_id',
-                                    );
+            $list_type_fields = [
+                'social_class_id',
+                'is_exserviceman',
+                'disability_id',
+                'disadvantage_group_id',
+                'orphan_id',
+                'mother_tongue_id',
+                'nationality_id',
+                'religion_id',
+                'previous_qualification_id',
+                'part_admission',
+                'father_educational_qualification_id',
+                'mother_educational_qualification_id',
+                'residence_place_id',
+                'geographical_area_id',
+                'employment_id',
+                'extra_curricular_id',
+                'annual_family_income_id',
+                'economically_backward_class_id',
+            ];
             $output = "";
             $headerFields = array_values($fields);
             $dataFields = array_keys($fields);
