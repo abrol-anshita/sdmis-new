@@ -873,16 +873,12 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         ]);
     }
     
-    public function actionAdminComment($guid)
+    public function actionComment($guid)
     {
         $model = $this->findByModel($guid);
-        if(empty($model)){
-            throw new \components\exceptions\AppException('Student not found!!');
-        }
-        
         $comments = \common\models\Notification::getStudentOtherComments($model->id);
-        
-        return $this->render('admin-comment', [
+
+        return $this->render('comment', [
                     'comments' => $comments
         ]);
     }
