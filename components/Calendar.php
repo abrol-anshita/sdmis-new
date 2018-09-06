@@ -71,7 +71,8 @@ class Calendar
               $cls .= ' active';
               $examCenterCode = 'data-code="'.$params['code'].'"';
             }
-            $calendar .= '<li  class="allocation '.$cls.'" data-date="' . date('d-m-Y', mktime(0, 0, 0, $month, $list_day, $year)) . '" '.$examCenterCode.'>'
+            $seletedClass = (date('d-m-Y', mktime(0, 0, 0, $month, $list_day, $year)) == date('d-m-Y')) ? ' date--selected' : '';
+            $calendar .= '<li  class="allocation '.$cls.$seletedClass.'" data-date="' . date('d-m-Y', mktime(0, 0, 0, $month, $list_day, $year)) . '" '.$examCenterCode.'>'
                     . '<a href="javascript:;">' . $list_day . $span.'</a></li>';
             
             

@@ -342,6 +342,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/admin/exam-center/index']),
                 'name' => 'Exam Center'
             ],
+            'exam-seats' => [
+                'icon' => 'fa fa-server',
+                'url' => Url::toRoute(['/admin/exam-center/exam-seats']),
+                'name' => 'Exam Seats'
+            ],
             'user' => [
                 'icon' => 'fa fa-user-plus',
                 'url' => 'javascript:void(0);',
