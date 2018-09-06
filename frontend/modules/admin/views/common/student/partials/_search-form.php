@@ -281,7 +281,6 @@ $form = yii\bootstrap\ActiveForm::begin([
         <?php if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
         <li class="action-button">
             <input type="submit" class="button blue small exportStudent" value="Export" formaction="/admin/student/export-student">
-<!--            <a href="javascript:;" class="button blue small exportStudent">Export</a>-->
         </li>
         <?php endif; ?>
     </ul>
