@@ -147,5 +147,30 @@
                 }
             }
         }
+        
+        &.highlighted--link {
+            .icon {
+                padding: 12px 11px 11px 11px !important;
+                right: 0  !important;
+                background: #158ebf none repeat scroll 0 0 !important;
+                color: $white  !important;
+                min-width: 150px;
+                text-align: center;
+                
+                @media #{$media-ipadSmall} {
+                    min-width: auto !important;
+                    position: relative !important; 
+                    top: 0 !important; 
+                    transform: none !important;
+                    display: block !important;
+                }
+            }
+            .text {
+                @media #{$media-ipadSmall} {
+                    width: $viewportSize !important; 
+                    text-align: center; 
+                }
+            }
+        }
     }
 }
