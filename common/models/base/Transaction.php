@@ -42,7 +42,7 @@ class Transaction extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['student_id', 'is_processed', 'beanstalk_job_id', 'created_on', 'modified_on', 'student_fees_id', 'is_refund'], 'integer'],
+            [['student_id', 'is_processed', 'beanstalk_job_id', 'created_on', 'modified_on', 'student_fees_id', 'is_consumed'], 'integer'],
             [['type', 'response', 'requested_data', 'failed_msg'], 'string'],
             [['amount', 'response_amount'], 'number'],
             [['transaction_id'], 'string', 'max' => 100],

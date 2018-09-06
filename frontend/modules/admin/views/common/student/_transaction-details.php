@@ -90,7 +90,7 @@ $this->title = 'Transaction Details';
                                                 <td class="text__red"><?= $transaction['status'] ?></td>
                                             <?php endif; ?>
                                             <td><?= $transaction['payment_mode'] ?></td>
-                                            <td><?= $transaction['is_refund'] == 1 ? 'Yes' : 'No' ?></td>
+                                            <td><?= $transaction['is_consumed'] == 1 ? 'Yes' : 'No' ?></td>
                                             <td><?= !empty($transaction['modified_on']) ? date('d-m-Y H:i:s', $transaction['modified_on']) : '' ?></td>
                                         </tr>
                                         <?php
