@@ -32,6 +32,9 @@ class Transaction extends BaseTransaction
     const PAYMENT_TYPE_IDBI = 'IDBI';
     const PAYMENT_TYPE_HDFC = 'HDFC';
     
+    const IS_CONSUMED_YES = 1;
+    const IS_CONSUMED_NO = 0;
+    
     const LIMIT = 500;
 
     public $error;

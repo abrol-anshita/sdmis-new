@@ -344,6 +344,11 @@ class PaymentController extends HomeController
 
             $transactionModel->response_amount = $params['amount'];
             $transactionModel->status = $status;
+            
+            if($transactionModel->status == self::PAYMENT_SUCCESS){
+                $transactionModel->is_consumed = Transaction::IS_CONSUMED_YES;
+            }
+            
             $transactionModel->response = \yii\helpers\Json::encode($params);
             if ($transactionModel->save() && $params['status'] == self::PAYMENT_SUCCESS) {
                 \common\models\Student::processAfterRegistrationPayment([
