@@ -26,7 +26,7 @@ $form = ActiveForm::begin([
 
                     <?php 
                     if (\yii\helpers\ArrayHelper::isIn(Yii::$app->student->identity->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE])) { ?>
-                        <div class="is__review-section">
+                        <div class="is__review-section highlighted--link">
                             <?php if (!empty($studentExamCentes)) { 
                                 
                                 $rebook = [];
