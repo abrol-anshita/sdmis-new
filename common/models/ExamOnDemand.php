@@ -336,29 +336,49 @@ class ExamOnDemand extends BaseExamOnDemand
         $decodeData = \yii\helpers\Json::decode($requestData);
         $onDemand = $decodeData['onDemandData'];
         
-        $studentSubjects = StudentSubject::getStudentSubject($onDemand['studentId']);
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+            $studentSubjects = StudentSubject::getStudentSubject($onDemand['studentId']);
+
+            // if existing subject add in studentSubject model
+            if (!array_key_exists($onDemand['subjectCode'], $studentSubjects)) {
+                (new StudentSubject)->saveRecord($onDemand);
+            }
+
+            (new ExamOnDemand)->saveRecord($onDemand);
+            
+            // update confirm date
+            \common\models\ExamOnDemand::confirmedExamDate($onDemand);
+            
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+        }
+    }
+    
+    /**
+     * save record
+     * @param type $data
+     * @return boolean
+     * @throws \Exception
+     * @throws \components\exceptions\AppException
+     */
+    public function saveRecord($data) {
         
-        // if existing subject add in studentSubject model
-        if (!array_key_exists($onDemand['subjectCode'], $studentSubjects)) {
-            $studentSubjectModel = new StudentSubject();
-            $studentSubjectModel->student_id = $onDemand['studentId'];
-            $studentSubjectModel->subject_code = $onDemand['subjectCode'];
-            $studentSubjectModel->course_group_id = CourseGroupSubject::getCode($onDemand['subjectCode']);
-            $studentSubjectModel->created_by = $onDemand['studentId'];
-            if(!$studentSubjectModel->save()) {
-                throw new \components\exceptions\AppException("Invalid Student Subject.");
+        try {
+            $model = new ExamOnDemand;
+            $model->exam_center_code = $data['examCenterCode'];
+            $model->student_id = $data['studentId'];
+            $model->subject_code = $data['subjectCode'];
+            $model->proposed_date = $data['proposeDate'];
+            if(!$model->save()) {
+                throw new \components\exceptions\AppException(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
         }
-        
-        $examOnDemandModel = new ExamOnDemand();
-        $examOnDemandModel->exam_center_code = $onDemand['examCenterCode'];
-        $examOnDemandModel->student_id = $onDemand['studentId'];
-        $examOnDemandModel->subject_code = $onDemand['subjectCode'];
-        $examOnDemandModel->proposed_date = $onDemand['proposeDate'];
-        if(!$examOnDemandModel->save()) {
-            throw new \components\exceptions\AppException("Invalid Exam on demand.");
+        catch (\Exception $ex) {
+            throw $ex;
         }
-
-        \common\models\ExamOnDemand::confirmedExamDate($onDemand);
+        return TRUE;
     }
 }
