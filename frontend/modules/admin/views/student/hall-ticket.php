@@ -46,7 +46,8 @@ size:portrait;
     <tr>
       <td width="100%"  valign="top" align="left"><table style="width:100%;" cellspacing="0" cellpadding="0">
           <tr>
-            <td style="width:20%;" valign="middle" align="left"></td>
+            <td style="width:20%;" valign="middle" align="left"><img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/qr-code-big.png" style="margin-left:10mm;"
+              /></td>
             <td style="width:80%;" valign="middle" align="left"><img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/nios-logo-hall-ticket.png" style="margin-left:10mm;"
               /></td>
           </tr>
