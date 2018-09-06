@@ -38,7 +38,7 @@ img.code {
 @media print {
  @page {
 background:#CCC;
-size:landscape;
+size:portrait;
 }
 }
 
@@ -156,7 +156,7 @@ use yii\helpers\ArrayHelper;
                               <tr>
                                 <td valign="top" align="left"><div style="width:49px; font-size: 8.5pt; color:#000000;">Address</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" colspan="4" align="left"><div style="width:200px; height:35px; overflow: hidden; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= 'H.No.-' . $model->house_number . ' St.No. ' . $model->street. ', ' . $model->village; ?></strong></div></td>
+                                <td valign="top" colspan="4" align="left"><div style="width:200px; height:37px; overflow: hidden; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= 'H.No.-' . $model->house_number . ' St.No. ' . $model->street. ', ' . $model->village; ?></strong></div></td>
                               </tr>
                             </table>
                           </div></td>
