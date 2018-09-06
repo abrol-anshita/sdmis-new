@@ -35,7 +35,7 @@ class Transaction extends BaseTransaction
     const IS_CONSUMED_YES = 1;
     const IS_CONSUMED_NO = 0;
     
-    const LIMIT = 500;
+    const LIMIT = 50;
 
     public $error;
     

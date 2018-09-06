@@ -289,7 +289,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         }
 
         $studentModel = $this->findByModel($guid);
-        if ($studentModel->pay_status !== Student::PAY_STATUS_UNPAID && $studentModel->existing_learner !== 1) {
+
+        if ($studentModel->pay_status == Student::PAY_STATUS_UNPAID || $studentModel->existing_learner == 1) {
             throw new \components\exceptions\AppException("Oops! You cannot update student basic information.");
         }
  
