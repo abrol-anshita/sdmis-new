@@ -32,7 +32,7 @@ class Transaction extends BaseTransaction
     const PAYMENT_TYPE_IDBI = 'IDBI';
     const PAYMENT_TYPE_HDFC = 'HDFC';
     
-    const LIMIT = 100;
+    const LIMIT = 500;
 
     public $error;
     
@@ -187,114 +187,6 @@ class Transaction extends BaseTransaction
             return FALSE;
         }
         return $model->id;
-    }
-
-    public function createImportJob($limit = 500)
-    {
-        try {
-            $params = [
-                'selectCols' => 'id,created_at',
-                'isProcessed' => self::RECORD_IS_NOT_PROCESS,
-                'status' => self::TYPE_STATUS_FOR_CREATED,
-                'limit' => $limit
-            ];
-
-            $transactionModel = self::findByParams($params);
-            if ($transactionModel == NULL) {
-                return FALSE;
-            }
-            
-            $transactionList =[];
-            
-            foreach($transactionModel as $transaction){
-
-                $currentTime = time();
-                $transactionTime = $transaction['created_at'];
-                $fetchedTime = 1800 + $transactionTime;
-                if ($fetchedTime < $currentTime) {
-                    $transactionList[$i] = $transaction['id'];
-                }
-            }
-
-            $transactionData = $transactionList;//\yii\helpers\ArrayHelper::getColumn($transactionModel, 'id');
-
-            //Create a Job
-            $jobData = [
-                'transactionIds' => $transactionData
-            ];
-
-            $jobId = \common\models\BeanstalkJob::createSyncTransactionJob($jobData);
-            $updateArrs = [
-                'is_processed' => self::RECORD_IS_READY_TO_PROCESS,
-                'beanstalk_job_id' => $jobId,
-            ];
-
-            Transaction::updateAll($updateArrs);
-        }
-        catch (\Exception $ex) {
-            return FALSE;
-        }
-        return TRUE;
-    }
-
-    public function saveFailedMessage($ids, $message)
-    {
-        $condition = (is_array($ids)) ? "id IN (" . implode(',', $ids) . ")" : "id = $ids";
-        self::updateAll(['is_processed' => self::RECORD_IS_PROCESSED_FAILED, 'failed_msg' => $message], $condition);
-    }
-
-    public function retreiveTransactionDetails($transactionList)
-    {
-        if (empty($transactionList)) {
-            return FALSE;
-        }
-        
-        // intialize component for payu model
-         Yii::$app->set('payu', [
-            'class' => 'components\PayuMoney',
-            'environment' => $integrationModel['field1'],
-            'merchantKey' => $integrationModel['field2'],
-            'merchantSalt' => $integrationModel['field3'],
-        ]);
-
-        foreach ($transactionList as $transactionId) {
-            try {
-
-                $params = [
-                    'resultFormat' => 'array'
-                ];
-                $transactionModel = self::findById($transactionId, $params);
-                if ($transactionModel === NULL) {
-                    throw new \components\exceptions\AppException("Transaction Id not found.");
-                }
-
-                $status = self::TYPE_STATUS_FAILED;
-                $isProcessed = self::RECORD_IS_PROCESSED_FAILED;
-
-                if ($transactionModel['type'] === self::TYPE_PAYU) {
-
-                    \Yii::$app->payu->retrievesOrder($transactionModel['transaction_id']);
-                    $response = \yii\helpers\Json::encode(\Yii::$app->response); // response from payu
-                    if (\Yii::$app->response['status']['statusCode'] == 'SUCCESS') { // success
-                        $status = self::TYPE_STATUS_PAID;
-                        $isProcessed = self::RECORD_IS_PROCESSED;
-                    }
-                    else if (\Yii::$app->response['status']['statusCode'] == 'DATA_NOT_FOUND') { // if blank
-                        continue;
-                    }
-                }
-                else {
-                    //  icici bank
-                    
-                }
-
-                Transaction::updateAll(['response' => $response, 'is_processed' => $isProcessed, 'status' => $status], 'id = :id', [':id' => $transactionModel['id']]);
-            }
-            catch (\Exception $ex) {
-                $this->processFailed($transactionModel['id'], $ex->getMessage());
-            }
-        }
-        return TRUE;
     }
     
     public static function getStudentTransactions($studentId)
