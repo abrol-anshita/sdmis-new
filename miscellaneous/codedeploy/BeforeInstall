@@ -55,6 +55,7 @@ rsync -azq $CONF_DIR/apache/conf.modules.d/ /etc/httpd/conf.modules.d/
 #PHP
 ###########
 cp -f $CONF_DIR/php/php-7.0.ini /etc/php-7.0.ini
+cp -f $CONF_DIR/php/php-7.0.ini /etc/php-worker-7.0
 
 ##################################################################
 
@@ -78,3 +79,24 @@ then
 fi
 
 cp -f $CONF_DIR/aws/cloudwatch/$DEPLOYMENT_GROUP_NAME_ENV/amazon-cloudwatch-agent.json /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json
+
+#####################################
+# INSTALL SUPERVISORD FOR SQS WORKER
+#####################################
+if [ ! -f /usr/local/bin/supervisord ]; then
+    easy_install supervisor
+    mkdir -p /etc/supervisord.d/
+fi
+
+cp $currentDir/conf/supervisord/supervisord /etc/rc.d/init.d/supervisord
+chmod +x /etc/rc.d/init.d/supervisord
+
+cp -f $CONF_DIR/supervisord/supervisord.conf /etc/supervisord.conf
+
+SUPERVISOR_CONF_FILE="nios_workers.conf"
+
+cp -f $CONF_DIR/supervisord/LIVE/$SUPERVISOR_CONF_FILE /etc/supervisord.d/$SUPERVISOR_CONF_FILE
+
+###########################################
+#  END INSTALL SUPERVISORD FOR SQS WORKER
+############################################

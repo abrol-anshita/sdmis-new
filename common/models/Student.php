@@ -27,6 +27,8 @@ class Student extends BaseStudent implements IdentityInterface
     
     const IS_NEPIA_YES = 1;
     const IS_NEPIA_NO = 0;
+    const IS_EXISTING_LEARNER_YES = 1;
+    const IS_EXISTING_LEARNER_NO = 0;
     
     const IS_EXISTING_LEARNER_YES = 1;
     const IS_EXISTING_LEARNER_NO = 0;
@@ -798,21 +800,19 @@ class Student extends BaseStudent implements IdentityInterface
     public static function generateReferenceNumber($studentId)
     {
         if(empty($studentId)){
-            return false;
+            return FALSE;
         }
-        $studentModel = Student::findById($studentId, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
-        if ($studentModel == NULL) {
-            return false;
-        }
-
-        $regional = $studentModel['regional_code'];
-        $regionalCode = substr($studentModel['regional_code'], -2);
-
         
-        $stream = \common\models\Stream::getStreamReference($studentModel->stream_code);
+        $studentModel = Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if ($studentModel == NULL) {
+            return FALSE;
+        }
+
+        $regional = $studentModel->regional_code;
+        $regionalCode = substr($studentModel->regional_code, -2);
+        $stream = Stream::getStreamReference($studentModel->stream_code);
         $academicYearCode = substr($studentModel->academic_year_code, -2);
         $courseCode = $studentModel->course_code;
-        $studyCenterId = $studentModel->study_center_id;
 
         $buildStr = $stream. '' . $regionalCode . '' . $academicYearCode. '' . $courseCode;
         
@@ -1108,8 +1108,65 @@ class Student extends BaseStudent implements IdentityInterface
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['fromDate' => $fromDate, 'toDate' => $toDate], $params));
     }
     
+
     public static function findByStreamCode($streamCode, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['streamCode' => $streamCode], $params));
     }
+
+    public static function processAfterRegistrationPayment($params = [])
+    {
+        $studentModel = Student::findById($params['studentId'], [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        $studentModel->pay_status = Student::PAY_STATUS_PAID;
+        if ($studentModel->save(TRUE, ['pay_status'])) {
+            
+            $studentFeesModel = StudentFee::findById($params['studentFeeId'], [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            if (!empty($studentFeesModel)) {
+                $studentFeesModel->status = StudentFee::STATUS_PAID;
+                $studentFeesModel->save(TRUE, ['status']);
+            }
+
+            if ($studentModel->stream_code < Stream::STREAM_3CODE) {
+                StudyCenterSeat::calculateSeats($studentModel->study_center_id, $studentModel->stream_code, $studentModel->block_code);
+                Student::generateReferenceNumber($studentModel->id);
+            }
+            else {
+                ExamOnDemand::calculateSeats($studentModel->id);
+                if ($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
+                    $studentModel->application_status = Student::APPLICATION_STATUS_APPROVED;
+                    $$studentModel->save(TRUE, ['application_status']);
+                }
+                else {
+                    Student::generateReferenceNumber($studentModel->id);
+                }
+            }
+            // Send Confirmation Payment Email
+            Yii::$app->email->sendPaymentSuccessEmail($studentModel->id);
+            return TRUE;
+        }
+        
+        return FALSE;
+    }
+    
+    public static function processAfterShortFeePayment($studentFeeId = NULL)
+    {
+        if($studentFeeId === NULL){
+            return;
+        }
+        $studentFeesModel = \common\models\StudentFee::findById($studentFeeId, [
+                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($studentFeesModel)){
+            return;
+        }
+        $studentFeesModel->status = 1;
+        $studentFeesModel->save();
+    }
+
 }

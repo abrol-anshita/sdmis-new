@@ -9,7 +9,7 @@ use common\models\caching\ModelCache;
 /**
  * Description of EmailComponent
  *
- * @author Ravi
+ * @author Ravi 
  */
 class EmailComponent extends \yii\base\Component
 {
@@ -56,7 +56,7 @@ class EmailComponent extends \yii\base\Component
         if ($studentModel === FALSE) {
             return FALSE;
         }
-        
+ 
         $comment = 'Document Rejected.';
         if($commentId > 0) {
             $notificationModel = $this->findNotificationModel($commentId);
@@ -150,11 +150,55 @@ class EmailComponent extends \yii\base\Component
             'staticPath' => Yii::$app->params['staticHttpPath'],
             'content' => $templateModel['template']
         ];
+
         $emailParams = [
             'toName' => $studentModel->name,
             'toEmail' => $studentModel->email,
             'template' => Yii::$app->template->GenerateTemplate($templateParams),
-            'subject' => 'Application Provisionally Approved !!'
+            'subject' => 'Application  Approved !!'
+        ];
+
+        return $this->__sendEmail($emailParams);
+    }
+
+    public function sendPaymentSuccessEmail($studentId)
+    {
+        $studentModel = $this->findStudentModel($studentId);
+        if ($studentModel === FALSE) {
+            return FALSE;
+        }
+
+        $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
+                    'service' => MessageTemplate::SERVICE_PAYMENT_SUCCESS
+        ]);
+
+        if (empty($templateModel)) {
+            return FALSE;
+        }
+
+        $transaction = \common\models\Transaction::getStudentTransactions($studentId);
+        if (empty($transaction)) {
+            return FALSE;
+        }
+
+        $templateParams = [
+            'referenceNo' => $studentModel->reference_no,
+            'stream' => \common\models\Stream::getStreamName($studentModel->stream_code),
+            'transactionId' => $transaction['transaction_id'],
+            'amount' => $transaction['amount'],
+            'mode' => $transaction['payment_mode'],
+            'date' => date('d-m-Y H:i:s', $transaction['created_on']),
+            'staticPath' => Yii::$app->params['staticHttpPath'],
+            'content' => $templateModel['template']
+        ];
+
+        $emailParams = [
+            'fromName' => 'NIOS TEAM',
+            'fromEmail' => 'admin@nios.ac.in',
+            'toName' => $studentModel->name,
+            'toEmail' => $studentModel->email,
+            'template' => Yii::$app->template->GenerateTemplate($templateParams),
+            'subject' => 'Payment Details'
         ];
 
         return $this->__sendEmail($emailParams);

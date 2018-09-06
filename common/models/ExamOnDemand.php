@@ -242,30 +242,33 @@ class ExamOnDemand extends BaseExamOnDemand {
         }
         return [];
     }
-
-    public static function calculateSeats($studentId) {
-        $studentData = self::findByStudentId($studentId, [
-                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
-                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+    
+    public static function calculateSeats($studentId)
+    {
+        $studentModel = self::findByStudentId($studentId, [
+                    'resultCount' => caching\ModelCache::RETURN_ALL,
+                    'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
 
-        if (!empty($studentData)) {
-            foreach ($studentData as $value) {
-                $examCenterCalendarData = \common\models\ExamCenterCalendar::findByExamCenterCode($value->exam_center_code, [
-                            'date' => $value->proposed_date,
-                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-                ]);
-                if (!empty($examCenterCalendarData)) {
-                    if ($examCenterCalendarData->seats_available > $examCenterCalendarData->seats_consume) {
-                        $examCenterCalendarData->seats_consume +=1;
-                        if ($examCenterCalendarData->save()) {
-                            $value->confirm_date = $value->proposed_date;
-                            $value->save();
-                        }
-                    }
+        if (empty($studentModel)) {
+            return FALSE;
+        }
+
+        foreach ($studentModel as $student) {
+            $examCenterCalendarModel = ExamCenterCalendar::findByExamCenterCode($student->exam_center_code, [
+                        'date' => $student->proposed_date,
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            if (!empty($examCenterCalendarModel)) {
+                $examCenterCalendarModel->seats_consume += 1;
+                if ($examCenterCalendarModel->save(TRUE, ['seats_consume'])) {
+                    $student->confirm_date = $student->proposed_date;
+                    $student->save(TRUE, ['confirm_date']);
                 }
             }
         }
+
+        return TRUE;
     }
 
     public static function confirmedExamDate($params = []) {
@@ -316,5 +319,59 @@ class ExamOnDemand extends BaseExamOnDemand {
 
         return ExamOnDemand::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
     }
+    
+    /**
+     * Add record after Reappear Payment success
+     * @param type $requestData
+     */
+    public static function addReappearRecord($requestData) {
+        
+        $decodeData = \yii\helpers\Json::decode($requestData);
+        $onDemand = $decodeData['onDemandData'];
+        
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+            $studentSubjects = StudentSubject::getStudentSubject($onDemand['studentId']);
 
+            // if existing subject add in studentSubject model
+            if (!array_key_exists($onDemand['subjectCode'], $studentSubjects)) {
+                (new StudentSubject)->saveRecord($onDemand);
+            }
+
+            (new ExamOnDemand)->saveRecord($onDemand);
+            
+            // update confirm date
+            \common\models\ExamOnDemand::confirmedExamDate($onDemand);
+            
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+        }
+    }
+    
+    /**
+     * save record
+     * @param type $data
+     * @return boolean
+     * @throws \Exception
+     * @throws \components\exceptions\AppException
+     */
+    public function saveRecord($data) {
+        
+        try {
+            $model = new ExamOnDemand;
+            $model->exam_center_code = $data['examCenterCode'];
+            $model->student_id = $data['studentId'];
+            $model->subject_code = $data['subjectCode'];
+            $model->proposed_date = $data['proposeDate'];
+            if(!$model->save()) {
+                throw new \components\exceptions\AppException(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+        }
+        catch (\Exception $ex) {
+            throw $ex;
+        }
+        return TRUE;
+    }
 }
