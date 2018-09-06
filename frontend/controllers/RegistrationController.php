@@ -654,12 +654,12 @@ class RegistrationController extends AppController {
                 $year = date("Y", strtotime($date));
                 $prevMonth = $month - 1;
                 $nextMonth = $month + 1;
-                if (!empty($postData['nextMonth'])) {
+                if (!empty($postData['nextMonth']) && is_int($postData['nextMonth'])) {
                     $month = $postData['nextMonth'];
                     $prevMonth = $month - 1;
                     $nextMonth = $month + 1;
                 }
-                if (!empty($postData['prevMonth'])) {
+                if (!empty($postData['prevMonth']) && is_int($postData['prevMonth'])) {
                     $month = $postData['prevMonth'];
                     $prevMonth = $month - 1;
                     $nextMonth = $month + 1;

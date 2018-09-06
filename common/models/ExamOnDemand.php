@@ -300,14 +300,35 @@ class ExamOnDemand extends BaseExamOnDemand {
         $subjects = StudentSubject::findByStudentId($studentId, [
                     'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
-        $subjects = \yii\helpers\ArrayHelper::getColumn($subjects, 'subject_code');
+        
+        if (empty($subjects)) {
+            throw new \components\exceptions\AppException('No subjects found !!');
+        }
+        
+        $mainSubjectCodes = \yii\helpers\ArrayHelper::getColumn($subjects, 'subject_code');
+        
         $examSubjects = ExamOnDemand::findByStudentId($studentId, [
                     'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
-        $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
-        $result = array_diff($subjects, $examSubjects);
+        
+        if (empty($examSubjects)) {
+            throw new \components\exceptions\AppException('No exam dates found !!');
+        }
+        
+        $examSubjectCodes = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
+        
+        $result = array_diff($mainSubjectCodes, $examSubjectCodes);
+        
         if (!empty($result)) {
             throw new \components\exceptions\AppException('Please select exam dates for all your subjects');
+        }
+        $currentDatePlusSixDays = date('Y-m-d', strtotime("+6 days"));
+        $formattedCurrentDatePlusSixDays = date('d-m-Y', strtotime($currentDatePlusSixDays));
+        foreach ($examSubjects as $key => $examSubject) {
+            if($examSubject['proposed_date'] <= $currentDatePlusSixDays){
+                throw new \components\exceptions\AppException("Please change your exam dates. You can take dates after "
+                        . "{$formattedCurrentDatePlusSixDays}");
+            }
         }
     }
 
