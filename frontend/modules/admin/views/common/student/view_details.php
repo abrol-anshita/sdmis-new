@@ -95,11 +95,19 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
             </div>
             <div class="clearfix"></div>
             <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span>
-                <?php if($model->pay_status == \common\models\Student::PAY_STATUS_PAID && ($model->application_status == \common\models\Student::APPLICATION_STATUS_PENDING || $model->application_status == \common\models\Student::APPLICATION_STATUS_DOC_REQUIRED )): ?>
+                <?php
+                if ($model->pay_status == \common\models\Student::PAY_STATUS_PAID && $studentModel->existing_learner !== 1 && 
+                        !in_array($model->application_status, [
+                            \common\models\Student::APPLICATION_STATUS_APPROVED,
+                            \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED,
+                            \common\models\Student::APPLICATION_STATUS_REJECTED,
+                            common\models\Student::APPLICATION_STATUS_VERIFIED
+                        ])):
+                    ?>
                     <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() 
                     || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole() 
                             || \Yii::$app->user->hasOnDemandCheckerRole() || \Yii::$app->user->hasOnDemandMakerRole()): ?>
-                        <a class="icon" href="<?= \yii\helpers\Url::toRoute(['edit-basic-detail', 'guid' => $model->guid]) ?>"><span class="fa fa-pencil"></span></a>
+                        <a class="icon" href="<?= \yii\helpers\Url::toRoute(['update', 'guid' => $model->guid]) ?>"><span class="fa fa-pencil"></span></a>
                     <?php endif;?>
                     
                 <?php endif;?>
