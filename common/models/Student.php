@@ -1118,40 +1118,41 @@ class Student extends BaseStudent implements IdentityInterface
         $studentModel = Student::findById($params['studentId'], [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
-        $studentModel->pay_status = Student::PAY_STATUS_PAID;
-        if ($studentModel->save(TRUE, ['pay_status'])) {
-            
-            $studentFeesModel = StudentFee::findById($params['studentFeeId'], [
-                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            if (!empty($studentFeesModel)) {
-                $studentFeesModel->status = StudentFee::STATUS_PAID;
-                $studentFeesModel->save(TRUE, ['status']);
-            }
 
-            if ($studentModel->stream_code < Stream::STREAM_3CODE) {
-                StudyCenterSeat::calculateSeats($studentModel->study_center_id, $studentModel->stream_code, $studentModel->block_code);
-                Student::generateReferenceNumber($studentModel->id);
+        $studentModel->pay_status = Student::PAY_STATUS_PAID;
+        if (!$studentModel->save(TRUE, ['pay_status'])) {
+            return FALSE;
+        }
+
+        $studentFeesModel = StudentFee::findById($params['studentFeeId'], [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if (!empty($studentFeesModel)) {
+            $studentFeesModel->status = StudentFee::STATUS_PAID;
+            $studentFeesModel->save(TRUE, ['status']);
+        }
+
+        if ($studentModel->stream_code < Stream::STREAM_3CODE) {
+            StudyCenterSeat::calculateSeats($studentModel->study_center_id, $studentModel->stream_code, $studentModel->block_code);
+            Student::generateReferenceNumber($studentModel->id);
+        }
+        else {
+            ExamOnDemand::calculateSeats($studentModel->id);
+            if ($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
+                $studentModel->application_status = Student::APPLICATION_STATUS_APPROVED;
+                $studentModel->save(TRUE, ['application_status']);
             }
             else {
-                ExamOnDemand::calculateSeats($studentModel->id);
-                if ($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
-                    $studentModel->application_status = Student::APPLICATION_STATUS_APPROVED;
-                    $$studentModel->save(TRUE, ['application_status']);
-                }
-                else {
-                    Student::generateReferenceNumber($studentModel->id);
-                }
+                Student::generateReferenceNumber($studentModel->id);
             }
-            // Send Confirmation Payment Email
-            Yii::$app->email->sendPaymentSuccessEmail($studentModel->id);
-            return TRUE;
         }
+        // Send Confirmation Payment Email
+        Yii::$app->email->sendPaymentSuccessEmail($studentModel->id);
         
-        return FALSE;
+        return TRUE;
     }
-    
+
     public static function processAfterShortFeePayment($studentFeeId = NULL)
     {
         if($studentFeeId === NULL){

@@ -381,42 +381,45 @@ class Transaction extends BaseTransaction
                     'inIds' => $transactionIds,
                     'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
-        
+
         if ($transactionModel == NULL || empty($transactionModel)) {
             $this->schedulerJobError = 'Sorry, Transaction Model cannot be null';
             return FALSE;
         }
-     
+
+        //Set Email Component
+        \Yii::$app->set('email', [
+            'class' => 'components\EmailComponent',
+        ]);
+
         $payuObj = new \components\PayuMoney(['paymentMethod' => $paymentApi]);
         $pendingTransactionIds = \yii\helpers\ArrayHelper::getColumn($transactionModel, 'transaction_id');
         $payuObj->verifyPayment($pendingTransactionIds);
-        if($payuObj->response !== NULL && !empty($payuObj->response)) {
-            
+        if (!empty($payuObj->response)) {
+
             foreach ($payuObj->response['transaction_details'] as $response) {
-                
+
                 //Transaction Id missing
-                if(!isset($response['txnid']) || empty($response['txnid'])) {
+                if (!isset($response['txnid']) || empty($response['txnid'])) {
                     continue;
                 }
-                
+
                 $transactionId = $response['txnid'];
-                
                 // Captured transaction id removed from array
                 $index = array_search($response['txnid'], $pendingTransactionIds);
                 unset($pendingTransactionIds[$index]);
-                
-                $paymentStatus = $response['status'];
+
                 $model = Transaction::findByParams(['transactionId' => $transactionId]);
                 if ($model === NULL) {
                     continue;
                 }
-                
+
                 //Success Transaction Captured Only
-                if ($paymentStatus === 'success') {
-                    
+                if ($response['status'] == 'success') {
+
                     $lockTransaction = \Yii::$app->db->beginTransaction();
                     try {
-                        
+
                         $updateAttr = [
                             'response_amount' => $response['amt'],
                             'status' => self::TYPE_STATUS_PAID,
@@ -425,7 +428,7 @@ class Transaction extends BaseTransaction
                         ];
 
                         Transaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
-                        
+
                         // Update Student Registration Process
                         Student::processAfterRegistrationPayment([
                             'studentId' => $model['student_id'],
@@ -435,27 +438,27 @@ class Transaction extends BaseTransaction
                         $lockTransaction->commit();
                     }
                     catch (\Exception $ex) {
-                        \Yii::error('SQS Transaction Error - '.$ex->getMessage());
+                        \Yii::error('SQS Transaction Error - ' . $ex->getMessage());
                         $lockTransaction->rollBack();
                         $this->updateFailedTransaction($model['id'], $ex->getMessage());
                         continue;
                     }
                 }
                 else {
-                   $this->updateProcessedTransaction($model['id'], self::TYPE_STATUS_FAILED, $response['field9']); 
-                }
-            }
-            
-            // Captured transaction those response not found.
-            if (!empty($pendingTransactionIds)) {
-                foreach ($pendingTransactionIds as $missingTransactionId) {
-                    $this->updateFailedTransaction($missingTransactionId, 'Payu Response not captured.');
+                    $this->updateProcessedTransaction($model['id'], self::TYPE_STATUS_FAILED, $response['field9']);
                 }
             }
         }
+        // Captured transaction those response not found.
+        if (!empty($pendingTransactionIds)) {
+            foreach ($pendingTransactionIds as $txnId) {
+                $this->updateFailedTransaction($txnId, 'Payu Response not captured.');
+            }
+        }
+
         return TRUE;
     }
-    
+
     public function updateProcessedTransaction($id, $status, $message = NULL)
     {
         Transaction::updateAll(['status' => $status, 'is_processed' => self::IS_PROCESSED, 'failed_msg' => $message], 'id=:id', [':id' => $id]);
