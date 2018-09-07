@@ -9,6 +9,7 @@ var VerifierController = (function ($) {
                 var elem = $(this);
                 var guid = elem.data('guid');
                 var term = elem.html();
+                var message;
                 if (typeof guid === 'undefined' || guid === '') {
                     return;
                 }
@@ -16,11 +17,14 @@ var VerifierController = (function ($) {
                 if (typeof url === 'undefined' || url === '') {
                     url = 'student';
                 }
-
-
+                message = "Do you really want to "+ term +" ?";
+                
+                message += '<div class="form-group has-margin-top-20">'+
+                                '<textarea class="form-conrol confirm-message" placeholder="Write a message..."></textarea>'+
+                            '</div>';
                 bootbox.confirm({
                     title: "Confirm",
-                    message: "Do you really want to "+ term +" ?",
+                    message: message,
                     className: "modal__wrapper",
                     buttons: {
                         confirm: {
@@ -34,11 +38,12 @@ var VerifierController = (function ($) {
                     },
                     callback: function (result) {
                         if (result == true) {
+                            var message = $('.confirm-message').val();
                             $.ajax({
                                 type: 'POST',
                                 url: baseHttpPath + '/'+url+'/verify-admission',
                                 dataType: 'json',
-                                data: {studentGuid: guid,  _csrf: yii.getCsrfToken()},
+                                data: {studentGuid: guid, message: message,  _csrf: yii.getCsrfToken()},
                                 success: function (data, textStatus, jqXHR) {
                                     if (data.success == "1") {
                                       window.location = window.location;

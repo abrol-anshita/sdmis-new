@@ -636,6 +636,19 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                         
                     }
                 }
+                
+                if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
+                    $message = 'Admission Verified';
+                    $type = \common\models\Notification::TYPE_VERIFIED_ADMISSION;
+
+                    $data = [
+                        'student_id' => $model->id,
+                        'type' => $type,
+                        'message' => isset($postParams['message']) && !empty($postParams['message']) ? $postParams['message'] : $message,
+                        'user_created_by' => Yii::$app->user->id
+                    ];
+                    (new \common\models\Notification)->saveNotification($data);
+                }
             }
             $transaction->commit();
         }
