@@ -45,7 +45,7 @@ $form = ActiveForm::begin([
         <?=
                 $form->field($model, 'date_of_birth', [
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                ->textInput(['maxlength' => true, 'class' => 'date_of_birth form-control is__form__field', 'placeholder' => 'dd-mm-yyyy'])
+                ->textInput(['maxlength' => true, 'class' => 'date_of_birth form-control is__form__field', 'placeholder' => 'dd-mm-yyyy', 'data-course' => $model->course_code])
                 ->label('<span class="is__form__label--title">Date of Birth</span>');
         ?>
     </div>
