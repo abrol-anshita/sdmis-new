@@ -589,5 +589,20 @@
                 line-height: 1.5;
             }
         }
-    } 
+    }  
+}
+
+
+/* marquee wrapper */
+.marquee__wrapper {
+    background: #fb4d66 none repeat scroll 0 0;
+    @include padding(12 20);
+    @include margin-top(10);
+    color: $white !important;
+    
+    a {
+        color: $white !important;
+        text-transform: uppercase;
+        @include font-size(14);
+    }
 }
