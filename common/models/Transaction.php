@@ -350,7 +350,7 @@ class Transaction extends BaseTransaction
             return FALSE;
         }
         
-        \Yii::error('Payu Transaction Ids:', $transactionIds);
+        \Yii::error('Payu Transaction Ids:', json_encode($transactionIds));
 
         $response = FALSE;
         if ($paymentApi == self::PAYMENT_TYPE_UBI) {
