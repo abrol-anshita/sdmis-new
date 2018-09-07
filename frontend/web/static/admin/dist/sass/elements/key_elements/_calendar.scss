@@ -89,7 +89,8 @@
                         }
                         &.active {
                             a {
-                                border: 2px solid $border; 
+                                background: lighten($green,5%) none repeat scroll 0 0;
+                                border: 2px solid darken($green,8%);
                                 border-radius: 100%; 
                                 width: 40px; 
                                 height: 40px;
@@ -109,14 +110,15 @@
                                 left: 0;
                             }*/
                             &.date--selected {
-                                a {
-                                    background: lighten($green,5%) none repeat scroll 0 0;
-                                    border-color: darken($green,8%);
+                                background: darken($green,5%) none repeat scroll 0 0; 
+                                color: $white;
+/*                                a {
+                                    
                                     color: white; 
                                     &:after { 
                                         display: none; 
                                     }
-                                }
+                                }*/
                             } 
                         } 
                         
