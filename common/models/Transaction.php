@@ -395,6 +395,7 @@ class Transaction extends BaseTransaction
         $payuObj = new \components\PayuMoney(['paymentMethod' => $paymentApi]);
         $pendingTransactionIds = \yii\helpers\ArrayHelper::getColumn($transactionModel, 'transaction_id');
         $payuObj->verifyPayment($pendingTransactionIds);
+        \Yii::error('Payu Response:', $payuObj->response);
         if (!empty($payuObj->response)) {
 
             foreach ($payuObj->response['transaction_details'] as $response) {
@@ -445,6 +446,7 @@ class Transaction extends BaseTransaction
                     }
                 }
                 else {
+                    \Yii::error('Payu FAILED');
                     $this->updateProcessedTransaction($model['id'], self::TYPE_STATUS_FAILED, $response['field9']);
                 }
             }
@@ -452,10 +454,14 @@ class Transaction extends BaseTransaction
         // Captured transaction those response not found.
         if (!empty($pendingTransactionIds)) {
             foreach ($pendingTransactionIds as $txnId) {
-                $this->updateFailedTransaction($txnId, 'Payu Response not captured.');
+                Transaction::updateAll([
+                    'status' => self::TYPE_STATUS_FAILED,
+                    'is_processed' => self::IS_PROCESSED,
+                    'failed_msg' => 'Response not captured.'], 'transaction_id =:transactionId', ['transactionId' => $txnId]);
             }
         }
 
+        \Yii::error('Payu Done');
         return TRUE;
     }
 
