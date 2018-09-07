@@ -349,6 +349,8 @@ class Transaction extends BaseTransaction
         if (empty($transactionIds) || empty($paymentApi)) {
             return FALSE;
         }
+        
+        \Yii::error('Payu Transaction Ids:', $transactionIds);
 
         $response = FALSE;
         if ($paymentApi == self::PAYMENT_TYPE_UBI) {
@@ -381,7 +383,7 @@ class Transaction extends BaseTransaction
                     'inIds' => $transactionIds,
                     'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
-
+\Yii::error('Payu Transaction Model:', $transactionModel);
         if ($transactionModel == NULL || empty($transactionModel)) {
             $this->schedulerJobError = 'Sorry, Transaction Model cannot be null';
             return FALSE;
