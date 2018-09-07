@@ -348,6 +348,26 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <div class="row">
+    <div class="col-md-6 col-sm-12 col-xs-12">
+        <?=
+        $form->field($model, 'TOT_RES')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'TOT_RES'
+        ])->label('TOT_RES');
+        ?>
+    </div>  
+    <div class="col-md-6 col-sm-12 col-xs-12">
+        <?=
+        $form->field($model, 'PREX')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'PREX'
+        ])->label('PREX');
+        ?>
+    </div>
+</div>
+<div class="row">
     <div class="col-md-12 col-xs-12">
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
