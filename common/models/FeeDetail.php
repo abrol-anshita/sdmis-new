@@ -74,12 +74,12 @@ class FeeDetail extends BaseFeeDetail
     public static function getFeeType()
     {
         return [ 
-            'gen_category_male_fee' => 'General category male fees', 
-            'gen_category_female_fee' => 'General category female fees', 
-            'exempted_category_fee' => 'Exempted category fees', 
-            'gen_category_male_fee_additional_subject' => 'General category male fees additional subject', 
-            'gen_category_female_fee_addtional_subject' => 'General category female fees addtional subject', 
-            'extemped_category_fee_additional_subject' => 'Extemped category fees additional subject', 
+            'gen_category_male_fee' => 'Registration Fee', 
+            'gen_category_female_fee' => 'Registration Fee', 
+            'exempted_category_fee' => 'Registration Fee', 
+            'gen_category_male_fee_additional_subject' => 'Additional Subject Fee', 
+            'gen_category_female_fee_addtional_subject' => 'Additional Subject Fee', 
+            'extemped_category_fee_additional_subject' => 'Additional Subject Fee', 
             'toc_fee_per_subject' => 'TOC fee ', 
             'part_admission_registration_fee_per_subject' => 'Part admission registration fees ', 
             'cost_of_course_material_per_subject' => 'Cost of course material ', 
