@@ -95,6 +95,12 @@ class StudentFee extends BaseStudentFee
             throw new \components\exceptions\AppException('Block date data not found');
         }
         
+        //Return late days = 0 if permanent and correspondance state are Kerala
+        if(Yii::$app->student->identity->state_code == \common\models\location\State::KERALA_STATE 
+                && Yii::$app->student->identity->cros_state_code == \common\models\location\State::KERALA_STATE){
+            return $days;
+        }
+        
         $currentDateTimestamp = time();
         $endDateTimestamp = strtotime($blockDateModel['end_date']);
         

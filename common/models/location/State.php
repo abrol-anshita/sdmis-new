@@ -14,6 +14,7 @@ use common\components\caching\base\Cache as BaseCache;
 class State extends BaseState
 {
     const APO_STATE = 9137;
+    const KERALA_STATE = 9132;
 
     public static function primaryKey()
     {
