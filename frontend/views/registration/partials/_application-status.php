@@ -278,6 +278,7 @@ $this->title = 'Admission Status';
                                                 <th>Amount</th>
                                                 <th>Mode</th>
                                                 <th>Status</th>
+                                                <th>Consumed</th>
                                                 <th>Transaction Date</th>
                                             </tr>
                                         </thead>
@@ -290,6 +291,7 @@ $this->title = 'Admission Status';
                                                     <td><?= $value['amount'] ?></td>
                                                     <td><?= $value['payment_mode'] ?></td>
                                                     <td><?= $value['status'] ?></td>
+                                                    <td><?= $value['is_consumed'] == 1 ? 'Yes' : 'No' ?></td>
                                                     <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
                                                 </tr>
                                             <?php endforeach; ?>
