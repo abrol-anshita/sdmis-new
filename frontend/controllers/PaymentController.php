@@ -837,15 +837,15 @@ class PaymentController extends HomeController
         if (empty($studentTransactions)) {
             return FALSE;
         }
-        foreach ($studentTransactions as $studentTransaction) {
-            \common\models\BeanstalkJob::createSchedulerJob([
-                'transactionData' => [$studentTransaction['transaction_id']],
-                'paymentApi' => $studentTransaction['type']
-            ]);
-        }
+//        foreach ($studentTransactions as $studentTransaction) {
+//            \common\models\BeanstalkJob::createSchedulerJob([
+//                'transactionData' => [$studentTransaction['transaction_id']],
+//                'paymentApi' => $studentTransaction['type']
+//            ]);
+//        }
 
         throw new AppException('You have already initiated Payment and your payment is under process. '
-        . 'if your payment does not get updated within 10 minutes. Then reinitiate the payment process again');
+        . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
     }
 
     private function _checkExistingShortFeePayment()
@@ -859,12 +859,12 @@ class PaymentController extends HomeController
             return;
         }
 
-        foreach ($studentTransactions as $studentTransaction) {
+     //   foreach ($studentTransactions as $studentTransaction) {
 //            \common\models\BeanstalkJob::createSchedulerJob([
 //                'transactionData' => [$studentTransaction['transaction_id']],
 //                'paymentApi' => $studentTransaction['type']
 //            ]);
-        }
+    //    }
 
         throw new AppException('You have already initiated Payment and your payment is under process. '
         . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
