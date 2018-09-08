@@ -860,10 +860,10 @@ class PaymentController extends HomeController
         }
 
         foreach ($studentTransactions as $studentTransaction) {
-            \common\models\BeanstalkJob::createSchedulerJob([
-                'transactionData' => [$studentTransaction['transaction_id']],
-                'paymentApi' => $studentTransaction['type']
-            ]);
+//            \common\models\BeanstalkJob::createSchedulerJob([
+//                'transactionData' => [$studentTransaction['transaction_id']],
+//                'paymentApi' => $studentTransaction['type']
+//            ]);
         }
 
         throw new AppException('You have already initiated Payment and your payment is under process. '
