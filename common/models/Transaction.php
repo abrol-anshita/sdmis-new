@@ -37,7 +37,7 @@ class Transaction extends BaseTransaction
     const IS_CONSUMED_YES = 1;
     const IS_CONSUMED_NO = 0;
     
-    const LIMIT = 50;
+    const LIMIT = 150;
 
     public $error;
     
@@ -149,6 +149,9 @@ class Transaction extends BaseTransaction
             $modelAQ->andWhere($tableName . '.is_processed =:isProcessed', [':isProcessed' => $params['isProcessed']]);
         }
 
+        if (isset($params['isConsumed'])) {
+            $modelAQ->andWhere($tableName . '.is_consumed =:isConsumed', [':isConsumed' => $params['isConsumed']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
 
@@ -390,13 +393,6 @@ class Transaction extends BaseTransaction
             return FALSE;
         }
 
-//        //Set Email Component
-//        \Yii::$app->set('email', [
-//            'class' => 'components\EmailComponent',
-//        ]);
-//
-//        Yii::$app->params['staticHttpPath'] = '';
-
         $payuObj = new \components\PayuMoney(['paymentMethod' => $paymentApi]);
         $pendingTransactionIds = \yii\helpers\ArrayHelper::getColumn($transactionModel, 'transaction_id');
         $payuObj->verifyPayment($pendingTransactionIds);
@@ -417,26 +413,27 @@ class Transaction extends BaseTransaction
                     continue;
                 }
 
-                if ($response['status'] !== self::PAYMENT_SUCCESS) {
-                    $this->updateProcessedTransaction($model['id'], self::TYPE_STATUS_FAILED, $response['field9']);
+                if ($response['status'] == self::PAYMENT_SUCCESS) {
+
+                    try {
+                        $updateAttr = [
+                            'response_amount' => $response['amt'],
+                            'status' => self::TYPE_STATUS_PAID,
+                            'response' => \yii\helpers\Json::encode($response),
+                            'is_processed' => self::IS_PROCESSED
+                        ];
+
+                        Transaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
+
+                        self::updateStudentFee($model['student_id'], $model['student_fees_id'], $model['id']);
+                    }
+                    catch (\Exception $ex) {
+                        \Yii::error('SQS Transaction Error - ' . $model['id'] . ':' . $ex->getMessage());
+                        $this->updateFailedTransaction($model['id'], $ex->getMessage());
+                    }
                 }
-                
-                try {
-
-                    $updateAttr = [
-                        'response_amount' => $response['amt'],
-                        'status' => self::TYPE_STATUS_PAID,
-                        'response' => \yii\helpers\Json::encode($response),
-                        'is_processed' => self::IS_PROCESSED
-                    ];
-
-                    Transaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
-
-                    self::updateStudentFee($model['student_id'], $model['student_fees_id']);
-                }
-                catch (\Exception $ex) {
-                    \Yii::error('SQS Transaction Error - ' . $model['id'] . ':' . $ex->getMessage());
-                    $this->updateFailedTransaction($model['id'], $ex->getMessage());
+                else {
+                    $this->updateProcessedTransaction($model['id'], self::TYPE_STATUS_FAILED, $response['error_Message']);
                 }
             }
         }
@@ -453,34 +450,54 @@ class Transaction extends BaseTransaction
        Transaction::updateAll(['status' =>  self::TYPE_STATUS_FAILED, 'is_processed' => self::IS_PROCESSED_FAILED, 'failed_msg' => $message], 'id=:id', [':id' => $id]);  
     }
     
-    public static function updateStudentFee($studentId, $studentFeeId)
+    public static function updateStudentFee($studentId, $studentFeeId, $transactionId)
     {
-        $studentModel = Student::findById($studentId, [
+        $studentFeeModel = StudentFee::findById($studentFeeId, [
                     'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
 
-        if ($studentModel == NULL) {
-            $this->schedulerJobError = 'Student ID :' . $studentId . ' not found.';
+        if ($studentFeeModel == NULL) {
+            $this->schedulerJobError = 'Student Fee ID :' . $studentFeeId . ' not found.';
             return FALSE;
         }
 
-        $studentModel->pay_status = Student::PAY_STATUS_PAID;
-        if (!$studentModel->save(TRUE, ['pay_status'])) {
-            $this->schedulerJobError = \yii\helpers\Json::errorSummary($studentModel->errors);
+        $studentFeeModel->status = StudentFee::STATUS_PAID;
+        if (!$studentFeeModel->save(TRUE, ['status'])) {
+            $this->schedulerJobError = \yii\helpers\Json::errorSummary($studentFeeModel->errors);
             return FALSE;
         }
 
-        $studentFeesModel = StudentFee::findById($studentFeeId, [
-                    'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
-        ]);
+        // Check Payment type is admission or registeration then update student paid flag
+        if ($studentFeeModel->module == StudentFee::MODULE_REGISTRATION) {
 
-        if (!empty($studentFeesModel)) {
-            $studentFeesModel->status = StudentFee::STATUS_PAID;
-            if (!$studentFeesModel->save(TRUE, ['status'])) {
+            $studentModel = Student::findById($studentId, [
+                        'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+
+            if ($studentModel == NULL) {
+                $this->schedulerJobError = 'Student ID :' . $studentId . ' not found.';
+                return FALSE;
+            }
+
+            $studentModel->pay_status = Student::PAY_STATUS_PAID;
+            if (!$studentModel->save(TRUE, ['pay_status'])) {
                 $this->schedulerJobError = \yii\helpers\Json::errorSummary($studentModel->errors);
                 return FALSE;
             }
+
+            //Check student transaction already consumed or not.
+            $transParams = [
+                'joinStudentFee' => 'innerJoin',
+                'module' => StudentFee::MODULE_REGISTRATION,
+                'isConsumed' => self::IS_CONSUMED_YES
+            ];
+
+            $transactionModel = Transaction::findByStudentId($studentId, $transParams);
+            if ($transactionModel == NULL) {
+                Transaction::updateAll(['is_consumed' => self::IS_CONSUMED_YES], 'id=:id', [':id' => $transactionId]);
+            }
         }
+
         return TRUE;
     }
 

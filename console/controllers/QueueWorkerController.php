@@ -13,7 +13,7 @@ class QueueWorkerController extends \yii\console\Controller
 {
     const JOB_ERROR = 0;
     const JOB_SUCCESS = 1;
-    const MAX_COUNT_GC = 2; //To avoid memory leaks, the process will exist after MAX_COUNT_GC executions
+    const MAX_COUNT_GC = 3; //To avoid memory leaks, the process will exist after MAX_COUNT_GC executions
     
     public function actionIndex()
     {
