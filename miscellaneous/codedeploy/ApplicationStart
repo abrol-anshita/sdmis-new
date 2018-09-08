@@ -11,4 +11,4 @@ fi
 #############################################
 #  FOR SQS WORKER SUPERVISORD SERVICE START
 #############################################
-#service supervisord start
+service supervisord start
