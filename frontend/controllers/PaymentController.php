@@ -867,7 +867,7 @@ class PaymentController extends HomeController
         }
 
         throw new AppException('You have already initiated Payment and your payment is under process. '
-        . 'if your payment does not get updated within 10 minutes. Then reinitiate the payment process again');
+        . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
     }
 
 }
