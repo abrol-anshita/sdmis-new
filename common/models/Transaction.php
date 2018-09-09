@@ -320,7 +320,8 @@ class Transaction extends BaseTransaction
                 'joinStudentFee' => 'innerJoin',
                 'inModule' => [
                     StudentFee::MODULE_ADMISSION,
-                    StudentFee::MODULE_REGISTRATION
+                    StudentFee::MODULE_REGISTRATION,
+                    StudentFee::MODULE_SHORT_FEE
                 ],
                 'limit' => self::LIMIT,
                 'orderBy' => [
@@ -495,6 +496,15 @@ class Transaction extends BaseTransaction
             if ($transactionModel == NULL) {
                 Transaction::updateAll(['is_consumed' => self::IS_CONSUMED_YES], 'id=:id', [':id' => $transactionId]);
             }
+        }
+        else if ($studentFeeModel->module == StudentFee::MODULE_SHORT_FEE) {
+            Student::processAfterShortFeePayment($studentFeeId);
+        }
+        elseif ($studentFeeModel->module == StudentFee::MODULE_RE_APPEAR) {
+//            $transactionModel = Transaction::findById($transactionId);
+//            if ($transactionModel !== NULL) {
+//                ExamOnDemand::addReappearRecord($transactionModel->requested_data);
+//            }
         }
 
         return TRUE;

@@ -459,7 +459,6 @@ class PaymentController extends HomeController
 
         try {
 
-
             $message = [
                 'type' => 'error',
                 'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
@@ -485,7 +484,7 @@ class PaymentController extends HomeController
                 ]);
 
                 if (!empty($studentFeesModel)) {
-                    $studentFeesModel->status = 1;
+                    $studentFeesModel->status = StudentFee::STATUS_PAID;
                     $studentFeesModel->save(TRUE, ['status']);
                 }
 

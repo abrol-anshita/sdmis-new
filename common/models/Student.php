@@ -1211,22 +1211,20 @@ class Student extends BaseStudent implements IdentityInterface
         return TRUE;
     }
 
-    public static function processAfterShortFeePayment($studentFeeId = NULL)
+    public static function processAfterShortFeePayment($studentFeeId)
     {
-        if($studentFeeId === NULL){
-            return;
-        }
-        $studentFeesModel = \common\models\StudentFee::findById($studentFeeId, [
-                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        $studentFeesModel = StudentFee::findById($studentFeeId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
-        if(empty($studentFeesModel)){
-            return;
+
+        if (!empty($studentFeesModel)) {
+            $studentFeesModel->status = StudentFee::STATUS_PAID;
+            $studentFeesModel->save(TRUE, ['status']);
         }
-        $studentFeesModel->status = 1;
-        $studentFeesModel->save();
+        
+        return TRUE;
     }
-    
+
     public function createStudentRefGeneratorJob()
     {
         try {

@@ -345,12 +345,17 @@ class ExamOnDemand extends BaseExamOnDemand {
      * Add record after Reappear Payment success
      * @param type $requestData
      */
-    public static function addReappearRecord($requestData) {
+    public static function addReappearRecord($requestData)
+    {
         
-        $decodeData = \yii\helpers\Json::decode($requestData);
-        $onDemand = $decodeData['onDemandData'];
-        
-        $transaction = \Yii::$app->db->beginTransaction();
+        $isJsonData = \components\Helper::isJSON($requestData);
+        if(!$isJsonData) {
+            return FALSE;
+        }
+
+        $transactionData = \yii\helpers\Json::decode($requestData, TRUE);
+        $onDemand = $transactionData['onDemandData'];
+
         try {
             $studentSubjects = StudentSubject::getStudentSubject($onDemand['studentId']);
 
@@ -360,17 +365,16 @@ class ExamOnDemand extends BaseExamOnDemand {
             }
 
             (new ExamOnDemand)->saveRecord($onDemand);
-            
+
             // update confirm date
             \common\models\ExamOnDemand::confirmedExamDate($onDemand);
-            
-            $transaction->commit();
         }
         catch (\Exception $ex) {
-            $transaction->rollBack();
+            return FALSE;
         }
+        return TRUE;
     }
-    
+
     /**
      * save record
      * @param type $data
