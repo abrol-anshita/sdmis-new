@@ -501,7 +501,7 @@ class PaymentController extends HomeController
             $session->remove(Yii::$app->student->identity->id . '-' . StudentFee::MODULE_RE_APPEAR . '-data');
 
             // Send email notification to student regrading payment
-            Student::sendPaymentSuccessEmail(Yii::$app->student->identity->id);
+            Yii::$app->email->sendPaymentSuccessEmail(Yii::$app->student->identity->id);
         }
         catch (Exception $ex) {
             $transaction->rollBack();

@@ -21,6 +21,7 @@ class BeanstalkJob extends BaseBeanstalkJob
     const JOB_IN_PROCESS = 2;
     const SERVICE_TYPE_AMAZONSQS = 'amazonsqs';
     const PAYMENT_SCHEDULER = 'payment-scheduler';
+    const STUDENT_SCHEDULER = 'student-reference-scheduler';
 
     /**
      * @inheritdoc
@@ -41,6 +42,7 @@ class BeanstalkJob extends BaseBeanstalkJob
     {
         return [
             self::PAYMENT_SCHEDULER,
+            self::STUDENT_SCHEDULER
         ];
     }
 
@@ -82,6 +84,7 @@ class BeanstalkJob extends BaseBeanstalkJob
         if (isset($options['delaySeconds']) && $options['delaySeconds'] > 0) {
             $delaySeconds = $options['delaySeconds'];
         }
+        
         //max 3 tries 
         for ($i = 0; $i <= 2; $i++) {
             $results = \Yii::$app->amazonSqs->sendMessage($data, [], $delaySeconds);
@@ -149,5 +152,10 @@ class BeanstalkJob extends BaseBeanstalkJob
     public static function createSchedulerJob($data)
     {
         return self::_createJob(self::PAYMENT_SCHEDULER, $data);
+    }
+    
+    public static function createStudentSchedulerJob($data)
+    {
+        return self::_createJob(self::STUDENT_SCHEDULER, $data);
     }
 }

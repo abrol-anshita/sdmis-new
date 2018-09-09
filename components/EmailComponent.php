@@ -181,35 +181,37 @@ class EmailComponent extends \yii\base\Component
             return FALSE;
         }
 
-        $transaction = \common\models\Transaction::getStudentTransactions($studentId);
-        if (empty($transaction)) {
+        $transParams = [
+            'joinStudentFee' => 'innerJoin',
+            'module' => \common\models\StudentFee::MODULE_REGISTRATION,
+            'orderBy' => 'transaction.is_consumed DESC',
+            'limit' => 1
+        ];
+        $transactionModel = \common\models\Transaction::findByStudentId($studentId, $transParams);
+        if (empty($transactionModel)) {
             return FALSE;
         }
 
         $templateParams = [
             'referenceNo' => $studentModel->reference_no,
             'stream' => \common\models\Stream::getStreamName($studentModel->stream_code),
-            'transactionId' => $transaction['transaction_id'],
-            'amount' => $transaction['amount'],
-            'mode' => $transaction['payment_mode'],
-            'date' => date('d-m-Y H:i:s', $transaction['created_on']),
-            'staticPath' => Yii::$app->params['staticHttpPath'],
+            'transactionId' => $transactionModel['transaction_id'],
+            'amount' => $transactionModel['amount'],
+            'date' => date('d-m-Y H:i:s', $transactionModel['created_on']),
+            'staticPath' => $this->staticPath,
             'content' => $templateModel['template']
         ];
 
         $emailParams = [
-            'fromName' => 'NIOS TEAM',
-            'fromEmail' => 'admin@nios.ac.in',
             'toName' => $studentModel->name,
             'toEmail' => $studentModel->email,
-            'template' => Yii::$app->template->GenerateTemplate($templateParams),
+            'template' => $this->_buildTemplate($templateParams),
             'subject' => 'Payment Details'
         ];
 
         return $this->__sendEmail($emailParams);
     }
-    
-    
+
     public function sendTransactionSuccessEmail($transactionId)
     {
         $model = \common\models\Transaction::findById($transactionId);
