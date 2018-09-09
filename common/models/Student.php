@@ -847,42 +847,35 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         $buildStr = $stream . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
-
-//        $counter = 1;
-//        while (true) {
-//            $params = [
-//                'selectCols' => new \yii\db\Expression("CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 5), 0)+$counter, 5, 0)) AS newReferenceNo"),
-//                'courseCode' => $courseCode,
-//                'streamCode' => $studentModel->stream_code,
-//                'regionalCode' => $regional,
-//                'notExistingLearner' => TRUE
-//            ];
-//
-//            $studentData = Student::findByParams($params);
-//            if (empty($studentData)) {
-//                break;
-//            }
-//
-//            $existRefStudentModel = Student::findByParams(['referenceNo' => $studentData['newReferenceNo'], 'existOnly' => TRUE]);
-//            if (!$existRefStudentModel) {
-//                break;
-//            }
-//
-//            $counter++;
-//        }
-
-       // $transaction = \Yii::$app->db->beginTransaction();
+        $transaction = \Yii::$app->db->beginTransaction();
         try {
 
-            $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 5), 0)+1, 5, 0)) AS newReferenceNo FROM student WHERE course_code = '{$courseCode}' AND regional_code = '{$regional}' AND stream_code = '{$studentModel->stream_code}' AND existing_learner = 0) as mu
-                  SET s.reference_no = mu.newReferenceNo WHERE s.id = $studentId";
+            $counter = 1;
+            while (true) {
 
-            Yii::$app->db->createCommand($query)->execute();
+                $query = "SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 5), 0)+1, 5, 0)) AS newReferenceNo FROM student WHERE course_code = '{$courseCode}' AND regional_code = '{$regional}' AND stream_code = '{$studentModel->stream_code}' AND existing_learner = 0";
+                $studentData = Yii::$app->db->createCommand($query)->queryOne();
+                if (empty($studentData)) {
+                    break;
+                }
 
-           // $transaction->commit();
+                $existStudentModel = Student::find()
+                        ->where('reference_no =:referenceNo', [':referenceNo' => $studentData['newReferenceNo']])
+                        ->exists();
+                
+                if (!$existStudentModel) {
+                    $refQuery = "UPDATE student SET reference_no = '" . $studentData['newReferenceNo'] . "' WHERE id = $studentId";
+                    Yii::$app->db->createCommand($refQuery)->execute();
+                    break;
+                }
+
+                $counter++;
+            }
+
+             $transaction->commit();
         }
         catch (\Exception $ex) {
-           // $transaction->rollBack();
+             $transaction->rollBack();
             throw $ex;
         }
 
