@@ -871,7 +871,7 @@ class Student extends BaseStudent implements IdentityInterface
             $counter++;
         }
 
-        $transaction = \Yii::$app->db->beginTransaction();
+       // $transaction = \Yii::$app->db->beginTransaction();
         try {
 
             $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 5), 0)+$counter, 5, 0)) AS newReferenceNo FROM student WHERE course_code = '{$courseCode}' AND regional_code = '{$regional}' AND stream_code = '{$studentModel->stream_code}' AND existing_learner = 0) as mu
@@ -879,10 +879,10 @@ class Student extends BaseStudent implements IdentityInterface
 
             Yii::$app->db->createCommand($query)->execute();
 
-            $transaction->commit();
+           // $transaction->commit();
         }
         catch (\Exception $ex) {
-            $transaction->rollBack();
+           // $transaction->rollBack();
             throw $ex;
         }
 
