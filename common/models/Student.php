@@ -1236,7 +1236,7 @@ class Student extends BaseStudent implements IdentityInterface
                 'isNullRefNumber' => TRUE,
                 'notExistingLearner' => TRUE,
                 'isProcessed' => self::IS_NOT_PROCESS,
-                'limit' => 500,
+                'limit' => 1000,
                 'resultCount' => caching\ModelCache::RETURN_ALL
             ];
 
