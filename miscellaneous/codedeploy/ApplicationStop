@@ -9,7 +9,7 @@ service httpd stop
 #############################################
 # FOR SQS WORKER SUPERVISORD SERVICE STOP 
 ##############################################
-service supervisord stop
+#service supervisord stop
 
 ###############################################
 #   END SQS WORKER SUPERVISORD SERVICE
