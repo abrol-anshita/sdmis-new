@@ -319,7 +319,6 @@ class Transaction extends BaseTransaction
                 'type' => $paymentGateway,
                 'joinStudentFee' => 'innerJoin',
                 'inModule' => [
-                    StudentFee::MODULE_ADMISSION,
                     StudentFee::MODULE_REGISTRATION,
                     StudentFee::MODULE_SHORT_FEE
                 ],
