@@ -853,7 +853,7 @@ class Student extends BaseStudent implements IdentityInterface
             $counter = 1;
             while (true) {
 
-                $query = "SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 5), 0)+1, 5, 0)) AS newReferenceNo FROM student WHERE course_code = '{$courseCode}' AND regional_code = '{$regional}' AND stream_code = '{$studentModel->stream_code}' AND existing_learner = 0";
+                $query = "SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 5), 0)+$counter, 5, 0)) AS newReferenceNo FROM student WHERE course_code = '{$courseCode}' AND regional_code = '{$regional}' AND stream_code = '{$studentModel->stream_code}' AND existing_learner = 0";
                 $studentData = Yii::$app->db->createCommand($query)->queryOne();
                 if (empty($studentData)) {
                     break;
