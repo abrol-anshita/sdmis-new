@@ -37,7 +37,7 @@ class Transaction extends BaseTransaction
     const IS_CONSUMED_YES = 1;
     const IS_CONSUMED_NO = 0;
     
-    const LIMIT = 150;
+    const LIMIT = 200;
 
     public $error;
     
@@ -314,8 +314,7 @@ class Transaction extends BaseTransaction
                 'inPayStatus' => [
                     self::TYPE_STATUS_FOR_CREATED,
                     self::TYPE_STATUS_PENDING,
-                    self::TYPE_STATUS_FOR_APPROVAL,
-                    self::TYPE_STATUS_FAILED
+                    self::TYPE_STATUS_FOR_APPROVAL
                 ],
                 'type' => $paymentGateway,
                 'joinStudentFee' => 'innerJoin',
@@ -355,7 +354,6 @@ class Transaction extends BaseTransaction
             return FALSE;
         }
         
-
         $response = FALSE;
         if ($paymentApi == self::PAYMENT_TYPE_UBI) {
             $response = $this->processPayuScheduler($transactionIds, $paymentApi);
@@ -430,6 +428,7 @@ class Transaction extends BaseTransaction
                     catch (\Exception $ex) {
                         \Yii::error('SQS Transaction Error - ' . $model['id'] . ':' . $ex->getMessage());
                         $this->updateFailedTransaction($model['id'], $ex->getMessage());
+                        continue;
                     }
                 }
                 else {

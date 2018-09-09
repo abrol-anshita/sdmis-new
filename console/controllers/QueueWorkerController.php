@@ -156,10 +156,10 @@ class QueueWorkerController extends \yii\console\Controller
         if (!isset($data['studentData']) || empty($data['studentData'])) {
             return self::JOB_ERROR;
         }
-        
+
         $beanstalkJobId = isset($data['beanstalkJobId']) ? $data['beanstalkJobId'] : NULL;
         try {
-        
+
             $studentModel = new \common\models\Student;
             if (!$studentModel->processStudentData($data['studentData'])) {
                 BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
@@ -173,7 +173,8 @@ class QueueWorkerController extends \yii\console\Controller
             BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
             return self::JOB_ERROR;
         }
-        
+
         return self::JOB_SUCCESS;
     }
+
 }

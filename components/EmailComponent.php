@@ -184,7 +184,9 @@ class EmailComponent extends \yii\base\Component
         $transParams = [
             'joinStudentFee' => 'innerJoin',
             'module' => \common\models\StudentFee::MODULE_REGISTRATION,
-            'orderBy' => 'transaction.is_consumed DESC',
+            'orderBy' => [
+                'transaction.is_consumed' =>  SORT_DESC
+            ],
             'limit' => 1
         ];
         $transactionModel = \common\models\Transaction::findByStudentId($studentId, $transParams);

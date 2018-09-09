@@ -1289,12 +1289,12 @@ class Student extends BaseStudent implements IdentityInterface
             try {
                 $this->generateReferenceNumber($student['id']);
                 $this->updateProcessedSqsStudent($student['id']);
-                
+
                 //Generate Payment Email to Student
                 (new \components\EmailComponent)->sendPaymentSuccessEmail($student['id']);
             }
             catch (\Exception $ex) {
-                Yii::error('Student Ref no sqs error : ' . $ex->getMessage());
+                $this->jobError = 'Student Ref no sqs error : ' . $ex->getMessage();
                 $this->updateFailedSqsStudent($student['id']);
                 continue;
             }
