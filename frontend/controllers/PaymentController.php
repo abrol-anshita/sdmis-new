@@ -837,15 +837,27 @@ class PaymentController extends HomeController
         if (empty($studentTransactions)) {
             return FALSE;
         }
-//        foreach ($studentTransactions as $studentTransaction) {
-//            \common\models\BeanstalkJob::createSchedulerJob([
-//                'transactionData' => [$studentTransaction['transaction_id']],
-//                'paymentApi' => $studentTransaction['type']
-//            ]);
-//        }
+        
+        $transactionIds = [];
+        foreach ($studentTransactions as $studentTransaction) {
+            $transactionIds[$studentTransaction['type']][] = $studentTransaction['id'];
+        }
+        
+        if (!empty($transactionIds)) {
+            foreach ($transactionIds as $type => $ids) {
+                $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob([
+                            'transactionData' => $ids,
+                            'paymentApi' => $type
+                ]);
+
+                Transaction::updateAll([
+                    'is_processed' => self::IS_READY_TO_PROCESS,
+                    'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $ids) . ')');
+            }
+        }
 
         throw new AppException('You have already initiated Payment and your payment is under process. '
-        . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
+        . 'if your payment does not get updated within 10 minutes. Then reinitiate the payment process again');
     }
 
     private function _checkExistingShortFeePayment()
@@ -859,12 +871,23 @@ class PaymentController extends HomeController
             return;
         }
 
-     //   foreach ($studentTransactions as $studentTransaction) {
-//            \common\models\BeanstalkJob::createSchedulerJob([
-//                'transactionData' => [$studentTransaction['transaction_id']],
-//                'paymentApi' => $studentTransaction['type']
-//            ]);
-    //    }
+//        $transactionIds = [];
+//        foreach ($studentTransactions as $studentTransaction) {
+//            $transactionIds[$studentTransaction['type']][] = $studentTransaction['id'];
+//        }
+//
+//        if (!empty($transactionIds)) {
+//            foreach ($transactionIds as $type => $ids) {
+//                $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob([
+//                            'transactionData' => $ids,
+//                            'paymentApi' => $type
+//                ]);
+//
+//                Transaction::updateAll([
+//                    'is_processed' => self::IS_READY_TO_PROCESS,
+//                    'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $ids) . ')');
+//            }
+//        }
 
         throw new AppException('You have already initiated Payment and your payment is under process. '
         . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');

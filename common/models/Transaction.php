@@ -520,10 +520,10 @@ class Transaction extends BaseTransaction
         }
         
         $studentTransactions = \common\models\Transaction::findByStudentId($params['studentId'], [
-            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             'studentFeeId' => $studentFee['id'],
             'payStatus' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
-            'isProcessed' => \common\models\Transaction::IS_NOT_PROCESS
+            'isProcessed' => \common\models\Transaction::IS_NOT_PROCESS,
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
         ]);
 
         if(empty($studentTransactions)){
