@@ -1555,7 +1555,12 @@ class RegistrationForm extends \yii\base\Model {
                          . \common\models\Subject::getName($this->previous_subject7));
             }
         }
-        
+        if ($this->is_toc == 1) {
+            $tocLimit = $board['toc_subjects_limit'];
+            if(count($tocCount) > $tocLimit){
+                throw new \components\exceptions\AppException("You can not apply in more than {$tocLimit} for TOC.");
+            }
+        }
         return true;
     }
     
