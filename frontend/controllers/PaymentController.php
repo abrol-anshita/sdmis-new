@@ -850,7 +850,7 @@ class PaymentController extends HomeController
                 ]);
 
                 Transaction::updateAll([
-                    'is_processed' => self::IS_READY_TO_PROCESS,
+                    'is_processed' => Transaction::IS_READY_TO_PROCESS,
                     'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $ids) . ')');
             }
         }

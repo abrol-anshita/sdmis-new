@@ -536,9 +536,17 @@ class Transaction extends BaseTransaction
         ]);
 
         if(empty($studentTransactions)){
+            $readyToProcessTransactions = \common\models\Transaction::findByStudentId($params['studentId'], [
+                'studentFeeId' => $studentFee['id'],
+                'payStatus' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
+                'isProcessed' => \common\models\Transaction::IS_READY_TO_PROCESS,
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            ]);
+            if(!empty($readyToProcessTransactions)){
+                throw new \components\exceptions\AppException('Your Previous transactions are under process.');
+            }
             return;
         }
-        
         return $studentTransactions;
     }
 
