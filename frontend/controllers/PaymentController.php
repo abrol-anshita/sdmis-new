@@ -89,6 +89,10 @@ class PaymentController extends HomeController
                 \common\models\ExamOnDemand::checkStudentExamSubjects($this->studentId);
             }
             
+            if(empty($this->_studentModel->regional_code)){
+                throw new AppException('Oops!! Regional Center can\'t be blank, kindly fill the form correctly');
+            }
+            
             if ($this->_studentModel->stream_code < Stream::STREAM_3CODE && $this->_studentModel->is_nepia !== Student::IS_NEPIA_YES) {
                 \common\models\StudentStudyCenter::checkStudyCenterData();
             }
