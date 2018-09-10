@@ -293,6 +293,10 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName.'.study_center_id IS NOT NULL');
         }
         
+        if (isset($params['studyCenterId'])) {
+            $modelAQ->andWhere($tableName . '.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
+        }
+        
         if (isset($params['fromDate'])) {
             $modelAQ->andWhere('student.created_on >= :fromDate', [':fromDate' => strtotime(date('Y-m-d H:i:s', strtotime($params['fromDate'])))]);
         }

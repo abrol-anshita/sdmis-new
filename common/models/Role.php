@@ -137,6 +137,7 @@ class Role extends BaseRole
             self::ROLE_ONDEMAND_MAKER => 'On Demand Maker',
             self::ROLE_ONDEMAND_CHECKER => 'On Demand Checker',
             self::ROLE_CSCWALLETMIS => 'CSC WALLET MIS',
+            self::ROLE_STUDYCENTER => 'Study Center',
         ];
     }
     

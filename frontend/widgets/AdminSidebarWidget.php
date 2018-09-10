@@ -57,6 +57,9 @@ class AdminSidebarWidget extends Widget
         else if (Yii::$app->user->hasSubAdminRole()) {
             $this->subAdminMenu();
         }
+        else if (Yii::$app->user->hasStudyCenterRole()) {
+            $this->studyCenterMenu();
+        }
     }
     public function subAdminMenu()
     {
@@ -576,6 +579,29 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/admin/modules/csc-wallet/index']),
                 'name' => 'MIS CSC Wallet'
+            ],
+        ];
+    }
+    
+    public function studyCenterMenu()
+    {
+        $this->menu = [
+            'dashboard' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/admin/home/index']),
+                'name' => 'Dashboard'
+            ],
+            'student' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Student Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/modules/study-center/approved']),
+                        'name' => 'Approved',
+                    ],
+                ]
             ],
         ];
     }

@@ -119,6 +119,17 @@ $form = ActiveForm::begin([
                 ?>
             </div>
         </div>
+        <div class="col-md-6 col-sm-6 col-xs-12 studyCenter <?= (isset($model->study_center_id) && !empty($model->study_center_id)) ? '' : 'hide' ?>">
+            <div class="cog-select">
+                <?=
+                        $form->field($model, 'study_center_id', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(common\models\StudyCenter::getStudyCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Study Center']
+                        )->label('Study Center');
+                ?>
+            </div>
+        </div>
     </div>
 <?php endif;?>
 <div class="row">

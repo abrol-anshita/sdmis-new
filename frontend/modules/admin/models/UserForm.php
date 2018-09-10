@@ -27,6 +27,7 @@ class UserForm extends \yii\base\Model
     
     public $exam_center_code;
     public $regional_code;
+    public $study_center_id;
     
     const SCENARIO_USER_UPDATE = 'update';
     
@@ -38,7 +39,7 @@ class UserForm extends \yii\base\Model
         return [
             [['firstname', 'lastname', 'username', 'email', 'status'], 'required'],
             [['password', 'verifypassword','role_id' ], 'required', 'except' => self::SCENARIO_USER_UPDATE],
-            [['id', 'exam_center_code','regional_code', 'role_id'], 'integer'],
+            [['id', 'exam_center_code','regional_code', 'role_id', 'study_center_id'], 'integer'],
             ['regional_code', 'required', 'when' => function ($model) {
                     return ($model->role_id == '4' 
                             || $model->role_id == '9' 
@@ -56,6 +57,13 @@ class UserForm extends \yii\base\Model
             }, 
             'whenClient' => "function (attribute, value) {
                 return ($('#userform-role_id').val() == '3');
+            }",'except' => self::SCENARIO_USER_UPDATE],
+                    
+            ['study_center_id', 'required', 'when' => function ($model) {
+                return ($model->role_id == '12') ? TRUE : FALSE;
+            }, 
+            'whenClient' => "function (attribute, value) {
+                return ($('#userform-role_id').val() == '12');
             }",'except' => self::SCENARIO_USER_UPDATE],
                     
             [['guid'], 'string', 'max' => 39],
@@ -82,6 +90,7 @@ class UserForm extends \yii\base\Model
         return [
             'regional_code' => 'Regional Center',
             'exam_center_code' => 'Exam Center',
+            'study_center_id' => 'Study Center',
         ];
     }
 
@@ -123,6 +132,12 @@ class UserForm extends \yii\base\Model
                 //Delete Attach Role Before adding new Role
                 \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
                 (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'regional_code' => $this->regional_code]);
+            }
+            
+            if ($this->role_id == \common\models\Role::ROLE_STUDYCENTER && !empty($this->study_center_id)) {
+                //Delete Attach Role Before adding new Role
+                \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
+                (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'study_center_id' => $this->study_center_id]);
             }
 
             $transaction->commit();
