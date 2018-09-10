@@ -10,10 +10,8 @@ use Yii;
  */
 trait StudentTrait
 {
-
     public function actionSecrecy()
     {
-
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -68,7 +66,8 @@ trait StudentTrait
 
     public function actionToc()
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() 
+                && !Yii::$app->user->hasVerifierRole() && !Yii:: $app->user->hasMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -231,6 +230,16 @@ trait StudentTrait
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
         ];
+        
+        //Validation against regional verifier and maker
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            $params['regionalCode'] = (int) $this->regionalCode;
+            $params['isNotNullRegional'] = TRUE;
+            $params['inStreamCode'] = [
+                \common\models\Stream::STREAM_1CODE,
+                \common\models\Stream::STREAM_2CODE
+            ];
+        }
 
         $studentModel = \common\models\Student::findByFromDateAndToDate($fromDate, $toDate, $params);
         if ($studentModel == NULL || empty($studentModel)) {

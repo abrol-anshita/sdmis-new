@@ -322,7 +322,7 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['isProcessed'])) {
             $modelAQ->andWhere($tableName.'.is_processed = :isProcessed', [':isProcessed' => $params['isProcessed']]);
         }
-        
+               
         //echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

@@ -350,6 +350,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/admin/exam-center/exam-seats']),
                 'name' => 'Exam Seats'
             ],
+            'transaction' => [
+                'icon' => 'fa fa-money',
+                'url' => Url::toRoute(['/admin/transaction/index']),
+                'name' => 'Transaction Status'
+            ],
             'user' => [
                 'icon' => 'fa fa-user-plus',
                 'url' => 'javascript:void(0);',
@@ -537,8 +542,9 @@ class AdminSidebarWidget extends Widget
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/modules/maker/admission-export']),
-                        'name' => 'Admission Export',
-                    ],
+                        'name' => 'Export',
+                    ]
+                   
                 ]
             ],
         ];
@@ -566,6 +572,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/modules/verifier/approved']),
                         'name' => 'Approved',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/modules/verifier/toc']),
+                        'name' => 'Export',
                     ],
                 ]
             ],
