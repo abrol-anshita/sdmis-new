@@ -171,6 +171,11 @@ class HomeController extends AppController
     {
         return $this->render('new-home'); 
     }
+    public function actionEservicesNew()
+    {
+        return $this->render('eservices-new'); 
+    }
+    
     
 }
 
