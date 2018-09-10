@@ -1167,7 +1167,12 @@ class Student extends BaseStudent implements IdentityInterface
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['streamCode' => $streamCode], $params));
     }
-
+    
+    /**
+     * Process student, student_fee, set pay_status and status to 1
+     * @param type $params
+     * @return boolean
+     */
     public static function processAfterRegistrationPayment($params = [])
     {
         $studentModel = Student::findById($params['studentId'], [
@@ -1190,7 +1195,6 @@ class Student extends BaseStudent implements IdentityInterface
 
         if ($studentModel->stream_code < Stream::STREAM_3CODE) {
             StudyCenterSeat::calculateSeats($studentModel->study_center_id, $studentModel->stream_code, $studentModel->block_code);
-            Student::generateReferenceNumber($studentModel->id);
         }
         else {
             ExamOnDemand::calculateSeats($studentModel->id);
@@ -1198,13 +1202,7 @@ class Student extends BaseStudent implements IdentityInterface
                 $studentModel->application_status = Student::APPLICATION_STATUS_APPROVED;
                 $studentModel->save(TRUE, ['application_status']);
             }
-            else {
-                Student::generateReferenceNumber($studentModel->id);
-            }
         }
-        
-        // Send Confirmation Payment Email
-        Yii::$app->email->sendPaymentSuccessEmail($studentModel->id);
         
         return TRUE;
     }
@@ -1307,6 +1305,31 @@ class Student extends BaseStudent implements IdentityInterface
     public function updateFailedSqsStudent($id)
     {
        Student::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id=:id', [':id' => $id]);  
+    }
+    
+    
+    public static function generateReferenceNumberAndSendEmail($studentId)
+    {
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if(empty($studentModel)){
+            return false;
+        }
+        
+        if ($studentModel->stream_code < Stream::STREAM_3CODE) {
+            Student::generateReferenceNumber($studentModel->id);
+        }
+        else {
+            if ($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_NO) {
+                Student::generateReferenceNumber($studentModel->id);
+            }
+        }
+        
+        // Send Confirmation Payment Email
+        Yii::$app->email->sendPaymentSuccessEmail($studentModel->id);
+        return true;
     }
 
 }

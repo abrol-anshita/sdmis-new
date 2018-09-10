@@ -1377,7 +1377,7 @@ class RegistrationForm extends \yii\base\Model {
         do {
             $data[$year] = $year;
             $year--;
-        } while ($year != 1979);
+        } while ($year != 1959);
         return $data;
     }
 

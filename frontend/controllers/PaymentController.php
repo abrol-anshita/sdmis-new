@@ -98,7 +98,7 @@ class PaymentController extends HomeController
             }
             
             $transactionModel = new Transaction;
-            $orderId = $transactionModel->createTransactionId('PU');
+            $orderId = $this->payuObj->createTransactionId(); //$transactionModel->createTransactionId('PU');
 
             $fees = $studentFees['totalFees'];
             $studentFeesId = $studentFees['id'];
@@ -112,13 +112,14 @@ class PaymentController extends HomeController
                 'amount' => $fees,
                 'productinfo' => \common\models\StudentFee::MODULE_REGISTRATION,
                 'firstname' => $this->_studentModel->name,
-                'email' => $this->_studentModel->email,
+                'udf1' => $this->_studentModel->stream_code,
+                'udf2' => $this->_studentModel->course_code,
+                'udf3' => $this->_studentModel->father_name
             ];
 
             $hash = $this->payuObj->hashSalt($requestedParams);
 
             $requestedParams['hash'] = $hash;
-            $requestedParams['phone'] = $this->_studentModel->mobile_no;
             $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-success']);
             $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-failed']);
 
@@ -345,7 +346,7 @@ class PaymentController extends HomeController
             $transactionModel->response_amount = $params['amount'];
             $transactionModel->status = $status;
             
-            if($transactionModel->status == self::PAYMENT_SUCCESS){
+            if($params['status'] == self::PAYMENT_SUCCESS){
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_YES;
             }
             
@@ -357,6 +358,9 @@ class PaymentController extends HomeController
                 ]);
             }
             $transaction->commit();
+            if($params['status'] == self::PAYMENT_SUCCESS){
+                Student::generateReferenceNumberAndSendEmail($this->studentId);
+            }
             $session->setFlash($message['type'], $message['message']);
             $session->remove($payuSessionKey);
         }
