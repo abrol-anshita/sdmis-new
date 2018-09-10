@@ -10,6 +10,7 @@ use Yii;
  */
 trait StudentTrait
 {
+    protected $regionalCode;
 
     public function actionSecrecy()
     {
@@ -68,10 +69,18 @@ trait StudentTrait
 
     public function actionToc()
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+        $this->regionalCode = $userConnectionModel['regional_code'];
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() 
+                && !Yii::$app->user->hasVerifierRole() && !Yii:: $app->user->hasMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
+         //Validation against regional verifier and maker
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            $regional_code = (int)$this->regionalCode;
+        }
+        
         $validate = TRUE;
         if (Yii::$app->request->isPost) {
             $postParams = Yii::$app->request->post();
@@ -226,6 +235,7 @@ trait StudentTrait
                 \common\models\Student::APPLICATION_STATUS_APPROVED,
                 \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
             ],
+            'regional_code' => isset($this->regionalCode) ? $this->regionalCode : '' ,
             'payStatus' => \common\models\Student::PAY_STATUS_PAID,
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,

@@ -319,6 +319,11 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName.'.is_processed = :isProcessed', [':isProcessed' => $params['isProcessed']]);
         }
         
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() && isset($params['regional_code'])) {
+            $modelAQ->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $params['regional_code']]);
+            $modelAQ->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
+        }
+        
         //echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

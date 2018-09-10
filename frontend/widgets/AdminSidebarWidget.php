@@ -534,8 +534,9 @@ class AdminSidebarWidget extends Widget
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/modules/maker/admission-export']),
-                        'name' => 'Admission Export',
-                    ],
+                        'name' => 'Export',
+                    ]
+                   
                 ]
             ],
         ];
@@ -563,6 +564,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/modules/verifier/approved']),
                         'name' => 'Approved',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/student/toc']),
+                        'name' => 'Export',
                     ],
                 ]
             ],

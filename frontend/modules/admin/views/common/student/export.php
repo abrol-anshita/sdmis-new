@@ -16,7 +16,10 @@ $this->registerJs('ExamCenterController.calendar();');
                             <li class="<?= (isset($tab) && $tab === 'secrecyTab') ? 'active' : '' ?>"><a  href="<?= \yii\helpers\Url::toRoute(['student/secrecy']) ?>">SECRECY</a></li>
                             <li class="<?= (isset($tab) && $tab === 'tocTab') ? 'active' : '' ?>"><a  href="<?= \yii\helpers\Url::toRoute(['student/toc']) ?>">TOC</a></li>
                             <li class="<?= (isset($tab) && $tab === 'studentPhotoTab') ? 'active' : '' ?>"><a  href="<?= \yii\helpers\Url::toRoute(['student/photo-export']) ?>">STUDENT PHOTO</a></li>
-                        <?php endif;?>
+                        <?php endif; ?>
+                        <?php if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()): ?> 
+                            <li class="<?= (isset($tab) && $tab === 'tocTab') ? 'active' : '' ?>"><a  href="<?= \yii\helpers\Url::toRoute(['student/toc']) ?>">TOC</a></li>
+                        <?php endif; ?>
                     </ul>
                     <div class="tab-content">
                         <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?> 
@@ -40,6 +43,13 @@ $this->registerJs('ExamCenterController.calendar();');
                             <div id="admExport" class="tab-pane fade active in">
                                 <?= $this->render('partials/export/_admission-form.php') ?>
                             </div>
+                        <?php endif; ?>
+                        <?php if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()): ?> 
+                            <?php if (isset($tab) && $tab == 'tocTab'): ?>
+                                <div id="tocExport" class="tab-pane fade active in">
+                                    <?= $this->render('partials/export/_toc-form.php') ?>
+                                </div>
+                            <?php endif; ?>
                         <?php endif; ?>
                     </div>
                 </div>
