@@ -43,6 +43,11 @@ class EserviceDetail extends BaseEserviceDetail
         if (isset($params['eserviceId'])) {
             $modelAQ->andWhere($tableName.'.eservice_id =:eserviceId', [':eserviceId' => $params['eserviceId']]);
         }
+        
+        if (isset($params['joinEServiceDetail'])) {
+            $modelAQ->innerJoin('eservice', 'eservice_detail.eservice_id = eservice.id');
+            $modelAQ->andWhere('eservice_detail.with_effect_date >=:withEffectDate', [':withEffectDate' => date('Y-m-d')]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -67,5 +72,20 @@ class EserviceDetail extends BaseEserviceDetail
     {
         $this->with_effect_date = date('d-m-Y', strtotime($this->with_effect_date));
         return parent::afterFind();
+    }
+    
+    public static function getAllEservices($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'title', 'eservice.id', 'eservice_detail.fee'
+            ],
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => 'all',
+            'joinEServiceDetail' => TRUE
+        ];
+        $eservices = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        return $eservices;
     }
 }
