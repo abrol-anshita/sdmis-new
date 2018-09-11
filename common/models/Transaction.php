@@ -32,10 +32,12 @@ class Transaction extends BaseTransaction
     const PAYMENT_TYPE_IDBI = 'IDBI';
     const PAYMENT_TYPE_HDFC = 'HDFC';
     
+    const PAYMENT_SUCCESS = 'success';
+    
     const IS_CONSUMED_YES = 1;
     const IS_CONSUMED_NO = 0;
     
-    const LIMIT = 50;
+    const LIMIT = 200;
 
     public $error;
     
@@ -147,6 +149,9 @@ class Transaction extends BaseTransaction
             $modelAQ->andWhere($tableName . '.is_processed =:isProcessed', [':isProcessed' => $params['isProcessed']]);
         }
 
+        if (isset($params['isConsumed'])) {
+            $modelAQ->andWhere($tableName . '.is_consumed =:isConsumed', [':isConsumed' => $params['isConsumed']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
 
@@ -309,14 +314,13 @@ class Transaction extends BaseTransaction
                 'inPayStatus' => [
                     self::TYPE_STATUS_FOR_CREATED,
                     self::TYPE_STATUS_PENDING,
-                    self::TYPE_STATUS_FOR_APPROVAL,
-                    self::TYPE_STATUS_FAILED
+                    self::TYPE_STATUS_FOR_APPROVAL
                 ],
                 'type' => $paymentGateway,
                 'joinStudentFee' => 'innerJoin',
                 'inModule' => [
-                    StudentFee::MODULE_ADMISSION,
-                    StudentFee::MODULE_REGISTRATION
+                    StudentFee::MODULE_REGISTRATION,
+                    StudentFee::MODULE_SHORT_FEE
                 ],
                 'limit' => self::LIMIT,
                 'orderBy' => [
@@ -349,7 +353,7 @@ class Transaction extends BaseTransaction
         if (empty($transactionIds) || empty($paymentApi)) {
             return FALSE;
         }
-
+        
         $response = FALSE;
         if ($paymentApi == self::PAYMENT_TYPE_UBI) {
             $response = $this->processPayuScheduler($transactionIds, $paymentApi);
@@ -360,7 +364,7 @@ class Transaction extends BaseTransaction
         elseif ($paymentApi == self::PAYMENT_TYPE_HDFC) {
             $response = $this->processPayuScheduler($transactionIds, $paymentApi);
         }
-
+        
         return $response;
     }
 
@@ -381,42 +385,35 @@ class Transaction extends BaseTransaction
                     'inIds' => $transactionIds,
                     'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
-        
+
         if ($transactionModel == NULL || empty($transactionModel)) {
             $this->schedulerJobError = 'Sorry, Transaction Model cannot be null';
             return FALSE;
         }
-     
+
         $payuObj = new \components\PayuMoney(['paymentMethod' => $paymentApi]);
         $pendingTransactionIds = \yii\helpers\ArrayHelper::getColumn($transactionModel, 'transaction_id');
         $payuObj->verifyPayment($pendingTransactionIds);
-        if($payuObj->response !== NULL && !empty($payuObj->response)) {
-            
-            foreach ($payuObj->response['transaction_details'] as $response) {
-                
+        if (!empty($payuObj->response)) {
+
+            foreach ($payuObj->response['transaction_details'] as $txnId => $response) {
+
                 //Transaction Id missing
-                if(!isset($response['txnid']) || empty($response['txnid'])) {
-                    continue;
+                if (!isset($response['txnid']) || empty($response['txnid'])) {
+                    Transaction::updateAll([
+                        'status' => self::TYPE_STATUS_FAILED,
+                        'is_processed' => self::IS_PROCESSED,
+                        'failed_msg' => 'Txn ID not found.'], 'transaction_id =:transactionId', ['transactionId' => $txnId]);
                 }
-                
-                $transactionId = $response['txnid'];
-                
-                // Captured transaction id removed from array
-                $index = array_search($response['txnid'], $pendingTransactionIds);
-                unset($pendingTransactionIds[$index]);
-                
-                $paymentStatus = $response['status'];
-                $model = Transaction::findByParams(['transactionId' => $transactionId]);
+
+                $model = Transaction::findByParams(['transactionId' => $response['txnid']]);
                 if ($model === NULL) {
                     continue;
                 }
-                
-                //Success Transaction Captured Only
-                if ($paymentStatus === 'success') {
-                    
-                    $lockTransaction = \Yii::$app->db->beginTransaction();
+
+                if ($response['status'] == self::PAYMENT_SUCCESS) {
+
                     try {
-                        
                         $updateAttr = [
                             'response_amount' => $response['amt'],
                             'status' => self::TYPE_STATUS_PAID,
@@ -425,37 +422,23 @@ class Transaction extends BaseTransaction
                         ];
 
                         Transaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
-                        
-                        // Update Student Registration Process
-                        Student::processAfterRegistrationPayment([
-                            'studentId' => $model['student_id'],
-                            'studentFeeId' => $model['student_fees_id']
-                        ]);
 
-                        $lockTransaction->commit();
+                        self::updateStudentFee($model['student_id'], $model['student_fees_id'], $model['id']);
                     }
                     catch (\Exception $ex) {
-                        \Yii::error('SQS Transaction Error - '.$ex->getMessage());
-                        $lockTransaction->rollBack();
+                        \Yii::error('SQS Transaction Error - ' . $model['id'] . ':' . $ex->getMessage());
                         $this->updateFailedTransaction($model['id'], $ex->getMessage());
                         continue;
                     }
                 }
                 else {
-                   $this->updateProcessedTransaction($model['id'], self::TYPE_STATUS_FAILED, $response['field9']); 
-                }
-            }
-            
-            // Captured transaction those response not found.
-            if (!empty($pendingTransactionIds)) {
-                foreach ($pendingTransactionIds as $missingTransactionId) {
-                    $this->updateFailedTransaction($missingTransactionId, 'Payu Response not captured.');
+                    $this->updateProcessedTransaction($model['id'], self::TYPE_STATUS_FAILED, $response['error_Message']);
                 }
             }
         }
         return TRUE;
     }
-    
+
     public function updateProcessedTransaction($id, $status, $message = NULL)
     {
         Transaction::updateAll(['status' => $status, 'is_processed' => self::IS_PROCESSED, 'failed_msg' => $message], 'id=:id', [':id' => $id]);
@@ -464,6 +447,66 @@ class Transaction extends BaseTransaction
     public function updateFailedTransaction($id, $message = NULL)
     {
        Transaction::updateAll(['status' =>  self::TYPE_STATUS_FAILED, 'is_processed' => self::IS_PROCESSED_FAILED, 'failed_msg' => $message], 'id=:id', [':id' => $id]);  
+    }
+    
+    public static function updateStudentFee($studentId, $studentFeeId, $transactionId)
+    {
+        $studentFeeModel = StudentFee::findById($studentFeeId, [
+                    'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if ($studentFeeModel == NULL) {
+            $this->schedulerJobError = 'Student Fee ID :' . $studentFeeId . ' not found.';
+            return FALSE;
+        }
+
+        $studentFeeModel->status = StudentFee::STATUS_PAID;
+        if (!$studentFeeModel->save(TRUE, ['status'])) {
+            $this->schedulerJobError = \yii\helpers\Json::errorSummary($studentFeeModel->errors);
+            return FALSE;
+        }
+
+        // Check Payment type is admission or registeration then update student paid flag
+        if ($studentFeeModel->module == StudentFee::MODULE_REGISTRATION) {
+
+            $studentModel = Student::findById($studentId, [
+                        'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+
+            if ($studentModel == NULL) {
+                $this->schedulerJobError = 'Student ID :' . $studentId . ' not found.';
+                return FALSE;
+            }
+
+            $studentModel->pay_status = Student::PAY_STATUS_PAID;
+            if (!$studentModel->save(TRUE, ['pay_status'])) {
+                $this->schedulerJobError = \yii\helpers\Json::errorSummary($studentModel->errors);
+                return FALSE;
+            }
+
+            //Check student transaction already consumed or not.
+            $transParams = [
+                'joinStudentFee' => 'innerJoin',
+                'module' => StudentFee::MODULE_REGISTRATION,
+                'isConsumed' => self::IS_CONSUMED_YES
+            ];
+
+            $transactionModel = Transaction::findByStudentId($studentId, $transParams);
+            if ($transactionModel == NULL) {
+                Transaction::updateAll(['is_consumed' => self::IS_CONSUMED_YES], 'id=:id', [':id' => $transactionId]);
+            }
+        }
+        else if ($studentFeeModel->module == StudentFee::MODULE_SHORT_FEE) {
+            Student::processAfterShortFeePayment($studentFeeId);
+        }
+        elseif ($studentFeeModel->module == StudentFee::MODULE_RE_APPEAR) {
+//            $transactionModel = Transaction::findById($transactionId);
+//            if ($transactionModel !== NULL) {
+//                ExamOnDemand::addReappearRecord($transactionModel->requested_data);
+//            }
+        }
+
+        return TRUE;
     }
 
     public static function getExistingTransaction($params = [])
@@ -486,16 +529,24 @@ class Transaction extends BaseTransaction
         }
         
         $studentTransactions = \common\models\Transaction::findByStudentId($params['studentId'], [
-            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             'studentFeeId' => $studentFee['id'],
             'payStatus' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
-            'isProcessed' => \common\models\Transaction::IS_NOT_PROCESS
+            'isProcessed' => \common\models\Transaction::IS_NOT_PROCESS,
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
         ]);
 
         if(empty($studentTransactions)){
+            $readyToProcessTransactions = \common\models\Transaction::findByStudentId($params['studentId'], [
+                'studentFeeId' => $studentFee['id'],
+                'payStatus' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
+                'isProcessed' => \common\models\Transaction::IS_READY_TO_PROCESS,
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            ]);
+            if(!empty($readyToProcessTransactions)){
+                throw new \components\exceptions\AppException('Your Previous transactions are under process.');
+            }
             return;
         }
-        
         return $studentTransactions;
     }
 

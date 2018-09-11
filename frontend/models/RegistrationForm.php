@@ -1377,7 +1377,7 @@ class RegistrationForm extends \yii\base\Model {
         do {
             $data[$year] = $year;
             $year--;
-        } while ($year != 1979);
+        } while ($year != 1959);
         return $data;
     }
 
@@ -1555,7 +1555,12 @@ class RegistrationForm extends \yii\base\Model {
                          . \common\models\Subject::getName($this->previous_subject7));
             }
         }
-        
+        if ($this->is_toc == 1) {
+            $tocSubjectLimit = $board['toc_subjects_limit'];
+            if(count($tocCount) > $tocSubjectLimit){
+                throw new \components\exceptions\AppException("You can not apply in more than {$tocSubjectLimit} TOC subjects.");
+            }
+        }
         return true;
     }
     

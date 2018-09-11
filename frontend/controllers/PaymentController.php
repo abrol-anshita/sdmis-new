@@ -89,6 +89,10 @@ class PaymentController extends HomeController
                 \common\models\ExamOnDemand::checkStudentExamSubjects($this->studentId);
             }
             
+            if(empty($this->_studentModel->regional_code)){
+                throw new AppException('Oops!! Regional Center can\'t be blank, kindly fill the form correctly');
+            }
+            
             if ($this->_studentModel->stream_code < Stream::STREAM_3CODE && $this->_studentModel->is_nepia !== Student::IS_NEPIA_YES) {
                 \common\models\StudentStudyCenter::checkStudyCenterData();
             }
@@ -98,7 +102,7 @@ class PaymentController extends HomeController
             }
             
             $transactionModel = new Transaction;
-            $orderId = $transactionModel->createTransactionId('PU');
+            $orderId = $this->payuObj->createTransactionId(); //$transactionModel->createTransactionId('PU');
 
             $fees = $studentFees['totalFees'];
             $studentFeesId = $studentFees['id'];
@@ -112,13 +116,14 @@ class PaymentController extends HomeController
                 'amount' => $fees,
                 'productinfo' => \common\models\StudentFee::MODULE_REGISTRATION,
                 'firstname' => $this->_studentModel->name,
-                'email' => $this->_studentModel->email,
+                'udf1' => $this->_studentModel->stream_code,
+                'udf2' => $this->_studentModel->course_code,
+                'udf3' => $this->_studentModel->father_name
             ];
 
             $hash = $this->payuObj->hashSalt($requestedParams);
 
             $requestedParams['hash'] = $hash;
-            $requestedParams['phone'] = $this->_studentModel->mobile_no;
             $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-success']);
             $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-failed']);
 
@@ -174,7 +179,7 @@ class PaymentController extends HomeController
             $this->_checkExistingShortFeePayment();
 
             $transactionModel = new Transaction;
-            $orderId = $transactionModel->createTransactionId('PU');
+            $orderId = $this->payuObj->createTransactionId(); //$transactionModel->createTransactionId('PU');
 
             $fees = $studentFeeModel['total_fee'];
             $studentFeesId = $studentFeeModel['id'];
@@ -188,13 +193,14 @@ class PaymentController extends HomeController
                 'amount' => $fees,
                 'productinfo' => StudentFee::MODULE_SHORT_FEE,
                 'firstname' => $this->_studentModel->name,
-                'email' => $this->_studentModel->email,
+                'udf1' => $this->_studentModel->stream_code,
+                'udf2' => $this->_studentModel->course_code,
+                'udf3' => $this->_studentModel->father_name
             ];
 
             $hash = $this->payuObj->hashSalt($requestedParams);
 
             $requestedParams['hash'] = $hash;
-            $requestedParams['phone'] = $this->_studentModel->mobile_no;
             $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-short-fee-success']);
             $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-short-fee-failed']);
 
@@ -254,7 +260,7 @@ class PaymentController extends HomeController
             $this->_setPayuConfig($postParams['paymentMethod']);
 
             $transactionModel = new \common\models\Transaction;
-            $orderId = $transactionModel->createTransactionId('PU');
+            $orderId = $this->payuObj->createTransactionId(); //$transactionModel->createTransactionId('PU');
 
             $requestedParams = [
                 'key' => $this->payuObj->merchantKey,
@@ -262,13 +268,14 @@ class PaymentController extends HomeController
                 'amount' => $fees,
                 'productinfo' => StudentFee::MODULE_RE_APPEAR,
                 'firstname' => Yii::$app->student->identity->name,
-                'email' => Yii::$app->student->identity->email
+                'udf1' => $this->_studentModel->stream_code,
+                'udf2' => $this->_studentModel->course_code,
+                'udf3' => $this->_studentModel->father_name
             ];
 
             $hash = $this->payuObj->hashSalt($requestedParams);
 
             $requestedParams['hash'] = $hash;
-            $requestedParams['phone'] = Yii::$app->student->identity->mobile_no;
             $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-success']);
             $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-failed']);
             $requestedParams['onDemandData'] = $session->get(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_RE_APPEAR . '-data');
@@ -345,7 +352,7 @@ class PaymentController extends HomeController
             $transactionModel->response_amount = $params['amount'];
             $transactionModel->status = $status;
             
-            if($transactionModel->status == self::PAYMENT_SUCCESS){
+            if($params['status'] == self::PAYMENT_SUCCESS){
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_YES;
             }
             
@@ -357,6 +364,9 @@ class PaymentController extends HomeController
                 ]);
             }
             $transaction->commit();
+            if($params['status'] == self::PAYMENT_SUCCESS){
+                Student::generateReferenceNumberAndSendEmail($this->studentId);
+            }
             $session->setFlash($message['type'], $message['message']);
             $session->remove($payuSessionKey);
         }
@@ -459,7 +469,6 @@ class PaymentController extends HomeController
 
         try {
 
-
             $message = [
                 'type' => 'error',
                 'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
@@ -485,7 +494,7 @@ class PaymentController extends HomeController
                 ]);
 
                 if (!empty($studentFeesModel)) {
-                    $studentFeesModel->status = 1;
+                    $studentFeesModel->status = StudentFee::STATUS_PAID;
                     $studentFeesModel->save(TRUE, ['status']);
                 }
 
@@ -501,7 +510,7 @@ class PaymentController extends HomeController
             $session->remove(Yii::$app->student->identity->id . '-' . StudentFee::MODULE_RE_APPEAR . '-data');
 
             // Send email notification to student regrading payment
-            Student::sendPaymentSuccessEmail(Yii::$app->student->identity->id);
+            Yii::$app->email->sendPaymentSuccessEmail(Yii::$app->student->identity->id);
         }
         catch (Exception $ex) {
             $transaction->rollBack();
@@ -837,11 +846,23 @@ class PaymentController extends HomeController
         if (empty($studentTransactions)) {
             return FALSE;
         }
+        
+        $transactionIds = [];
         foreach ($studentTransactions as $studentTransaction) {
-            \common\models\BeanstalkJob::createSchedulerJob([
-                'transactionData' => [$studentTransaction['transaction_id']],
-                'paymentApi' => $studentTransaction['type']
-            ]);
+            $transactionIds[$studentTransaction['type']][] = $studentTransaction['id'];
+        }
+        
+        if (!empty($transactionIds)) {
+            foreach ($transactionIds as $type => $ids) {
+                $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob([
+                            'transactionData' => $ids,
+                            'paymentApi' => $type
+                ]);
+
+                Transaction::updateAll([
+                    'is_processed' => Transaction::IS_READY_TO_PROCESS,
+                    'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $ids) . ')');
+            }
         }
 
         throw new AppException('You have already initiated Payment and your payment is under process. '
@@ -859,15 +880,26 @@ class PaymentController extends HomeController
             return;
         }
 
-        foreach ($studentTransactions as $studentTransaction) {
-            \common\models\BeanstalkJob::createSchedulerJob([
-                'transactionData' => [$studentTransaction['transaction_id']],
-                'paymentApi' => $studentTransaction['type']
-            ]);
-        }
+//        $transactionIds = [];
+//        foreach ($studentTransactions as $studentTransaction) {
+//            $transactionIds[$studentTransaction['type']][] = $studentTransaction['id'];
+//        }
+//
+//        if (!empty($transactionIds)) {
+//            foreach ($transactionIds as $type => $ids) {
+//                $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob([
+//                            'transactionData' => $ids,
+//                            'paymentApi' => $type
+//                ]);
+//
+//                Transaction::updateAll([
+//                    'is_processed' => self::IS_READY_TO_PROCESS,
+//                    'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $ids) . ')');
+//            }
+//        }
 
         throw new AppException('You have already initiated Payment and your payment is under process. '
-        . 'if your payment does not get updated within 10 minutes. Then reinitiate the payment process again');
+        . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
     }
 
 }

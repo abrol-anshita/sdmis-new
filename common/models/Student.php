@@ -29,9 +29,14 @@ class Student extends BaseStudent implements IdentityInterface
     const IS_NEPIA_NO = 0;
     const IS_EXISTING_LEARNER_YES = 1;
     const IS_EXISTING_LEARNER_NO = 0;
+    
+    const IS_NOT_PROCESS = 0;
+    const IS_PROCESSED = 1;
+    const IS_READY_TO_PROCESS = 2;
+    const IS_PROCESSED_FAILED = -1;
+    
+    public $jobError;
 
-    
-    
     /**
      * @inheritdoc
      */
@@ -256,6 +261,10 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere(['IN', $tableName.'.stream_code', $params['inStreamCode']]);
         }
         
+        if (isset($params['inIds'])) {
+            $modelAQ->andWhere(['IN', $tableName.'.id', $params['inIds']]);
+        }
+        
         if (isset($params['isNullRegional'])) {
             $modelAQ->andWhere($tableName.'.regional_code IS NULL');
         }
@@ -268,12 +277,24 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName.'.study_center_id IS NULL');
         }
         
+        if (isset($params['isNullRefNumber'])) {
+            $modelAQ->andWhere($tableName.".reference_no IS NULL OR reference_no = ''");
+        }
+        
         if (isset($params['isNepia'])) {
             $modelAQ->andWhere($tableName.'.is_nepia = :isNepia', [':isNepia' => $params['isNepia']]);
         }
         
+        if (isset($params['notExistingLearner'])) {
+            $modelAQ->andWhere($tableName.'.existing_learner = :isExistingLearner', [':isExistingLearner' => self::IS_EXISTING_LEARNER_NO]);
+        }
+          
         if (isset($params['isNotNullStudyCenter'])) {
             $modelAQ->andWhere($tableName.'.study_center_id IS NOT NULL');
+        }
+        
+        if (isset($params['studyCenterId'])) {
+            $modelAQ->andWhere($tableName . '.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
         }
         
         if (isset($params['fromDate'])) {
@@ -297,6 +318,11 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['joinMedium'])) {
             $modelAQ->{$params['joinMedium']}('medium', 'medium.code = student.medium_code');
         }
+        
+        if (isset($params['isProcessed'])) {
+            $modelAQ->andWhere($tableName.'.is_processed = :isProcessed', [':isProcessed' => $params['isProcessed']]);
+        }
+               
         //echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -798,156 +824,189 @@ class Student extends BaseStudent implements IdentityInterface
     
     public static function generateReferenceNumber($studentId)
     {
-        if(empty($studentId)){
-            return FALSE;
-        }
-        
         $studentModel = Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
         if ($studentModel == NULL) {
             return FALSE;
         }
 
         $regional = $studentModel->regional_code;
+        if (empty($regional)) {
+            throw new \components\exceptions\AppException('Sorry, You are unable to generate reference number due to invalid or missing regional center.');
+        }
+
         $regionalCode = substr($studentModel->regional_code, -2);
         $stream = Stream::getStreamReference($studentModel->stream_code);
-        $academicYearCode = substr($studentModel->academic_year_code, -2);
-        $courseCode = $studentModel->course_code;
+        if (empty($stream)) {
+            throw new \components\exceptions\AppException('Sorry, You are unable to generate reference number due to invalid or missing stream.');
+        }
 
-        $buildStr = $stream. '' . $regionalCode . '' . $academicYearCode. '' . $courseCode;
-        
+        $academicYearCode = substr($studentModel->academic_year_code, -2);
+        if (empty($academicYearCode)) {
+            throw new \components\exceptions\AppException('Sorry, You are unable to generate reference number due to invalid or missing academic year.');
+        }
+
+        $courseCode = $studentModel->course_code;
+        if (empty($courseCode)) {
+            throw new \components\exceptions\AppException('Sorry, You are unable to generate reference number due to invalid or missing course.');
+        }
+
+        $buildStr = $stream . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
+
+//        $counter = 1;
+//        while (true) {
+//            $params = [
+//                'selectCols' => new \yii\db\Expression("CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 5), 0)+$counter, 5, 0)) AS newReferenceNo"),
+//                'courseCode' => $courseCode,
+//                'streamCode' => $studentModel->stream_code,
+//                'regionalCode' => $regional,
+//                'notExistingLearner' => TRUE
+//            ];
+//
+//            $studentData = Student::findByParams($params);
+//            if (empty($studentData)) {
+//                break;
+//            }
+//
+//            $existRefStudentModel = Student::findByParams(['referenceNo' => $studentData['newReferenceNo'], 'existOnly' => TRUE]);
+//            if (!$existRefStudentModel) {
+//                break;
+//            }
+//
+//            $counter++;
+//        }
+
         $transaction = \Yii::$app->db->beginTransaction();
         try {
+
             $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 5), 0)+1, 5, 0)) AS newReferenceNo FROM student WHERE course_code = '{$courseCode}' AND regional_code = '{$regional}' AND stream_code = '{$studentModel->stream_code}' AND existing_learner = 0) as mu
                   SET s.reference_no = mu.newReferenceNo WHERE s.id = $studentId";
-            
             Yii::$app->db->createCommand($query)->execute();
-            
             $transaction->commit();
-            
-        } catch (Exception $ex) {
+        }
+        catch (\Exception $ex) {
             $transaction->rollBack();
             throw $ex;
         }
-        
+
         return TRUE;
     }
+
+//    public static function sendPaymentSuccessEmail($studentId)
+//    {
+//        if(empty($studentId)){
+//            return false;
+//        }
+//        $student = Student::find()->where('id=:id', [':id' => $studentId])->one();
+//        if ($student == NULL) {
+//            return false;
+//        }
+//        
+//        $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
+//                        'service' => \common\models\MessageTemplate::SERVICE_PAYMENT_SUCCESS
+//        ]);
+//        
+//        $transaction = \common\models\Transaction::getStudentTransactions($studentId);
+//        
+//        if(empty($templateModel) || empty($transaction)){
+//            return false;
+//        }
+//        
+//        $templateParams = [
+//            'name' => $student->name,
+//            'referenceNo' => $student->reference_no,
+//            'stream' => \common\models\Stream::getStreamName($student->stream_code),
+//            'transactionId' => $transaction['transaction_id'],
+//            'amount' => $transaction['amount'],
+//            'mode' => $transaction['payment_mode'],
+//            'date' => date('d-m-Y H:i:s', $transaction['created_on']),
+//            'staticPath' => Yii::$app->params['staticHttpPath'],
+//            'content' => $templateModel['template']
+//        ];
+//        $emailParams = [
+//            'fromName' => 'NIOS TEAM',
+//            'fromEmail' => 'admin@nios.ac.in',
+//            'toName' => $student->name,
+//            'toEmail' => $student->email,
+//            'template' => Yii::$app->template->GenerateTemplate($templateParams),
+//            'subject' => 'Payment Details'
+//        ];
+//        $result = Yii::$app->sendgrid->sendEmail($emailParams);
+//        
+//    }
     
-    public static function sendPaymentSuccessEmail($studentId)
-    {
-        if(empty($studentId)){
-            return false;
-        }
-        $student = Student::find()->where('id=:id', [':id' => $studentId])->one();
-        if ($student == NULL) {
-            return false;
-        }
-        
-        $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
-                        'service' => \common\models\MessageTemplate::SERVICE_PAYMENT_SUCCESS
-        ]);
-        
-        $transaction = \common\models\Transaction::getStudentTransactions($studentId);
-        
-        if(empty($templateModel) || empty($transaction)){
-            return false;
-        }
-        
-        $templateParams = [
-            'name' => $student->name,
-            'referenceNo' => $student->reference_no,
-            'stream' => \common\models\Stream::getStreamName($student->stream_code),
-            'transactionId' => $transaction['transaction_id'],
-            'amount' => $transaction['amount'],
-            'mode' => $transaction['payment_mode'],
-            'date' => date('d-m-Y H:i:s', $transaction['created_on']),
-            'staticPath' => Yii::$app->params['staticHttpPath'],
-            'content' => $templateModel['template']
-        ];
-        $emailParams = [
-            'fromName' => 'NIOS TEAM',
-            'fromEmail' => 'admin@nios.ac.in',
-            'toName' => $student->name,
-            'toEmail' => $student->email,
-            'template' => Yii::$app->template->GenerateTemplate($templateParams),
-            'subject' => 'Payment Details'
-        ];
-        $result = Yii::$app->sendgrid->sendEmail($emailParams);
-        
-    }
+//    public static function sendEnrollmentSuccessEmail($studentId)
+//    {
+//        if(empty($studentId)){
+//            return false;
+//        }
+//        
+//        $student = Student::find()->where('id=:id', [':id' => $studentId])->one();
+//        if ($student == NULL) {
+//            return false;
+//        }
+//        
+//        $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
+//                        'service' => \common\models\MessageTemplate::SERVICE_ENROLLMENT_GENERATION
+//        ]);
+//        
+//        if(empty($templateModel)){
+//            return false;
+//        }
+//        
+//        $templateParams = [
+//            'name' => $student->name,
+//            'enrollmentNo' => $student->enrollment_no,
+//            'staticPath' => Yii::$app->params['staticHttpPath'],
+//            'content' => $templateModel['template']
+//        ];
+//        $emailParams = [
+//            'fromName' => 'NIOS TEAM',
+//            'fromEmail' => 'admin@nios.ac.in',
+//            'toName' => $student->name,
+//            'toEmail' => $student->email,
+//            'template' => Yii::$app->template->GenerateTemplate($templateParams),
+//            'subject' => 'Enrollment Number Generated'
+//        ];
+//        $result = Yii::$app->sendgrid->sendEmail($emailParams);
+//        
+//    }
     
-    public static function sendEnrollmentSuccessEmail($studentId)
-    {
-        if(empty($studentId)){
-            return false;
-        }
-        
-        $student = Student::find()->where('id=:id', [':id' => $studentId])->one();
-        if ($student == NULL) {
-            return false;
-        }
-        
-        $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
-                        'service' => \common\models\MessageTemplate::SERVICE_ENROLLMENT_GENERATION
-        ]);
-        
-        if(empty($templateModel)){
-            return false;
-        }
-        
-        $templateParams = [
-            'name' => $student->name,
-            'enrollmentNo' => $student->enrollment_no,
-            'staticPath' => Yii::$app->params['staticHttpPath'],
-            'content' => $templateModel['template']
-        ];
-        $emailParams = [
-            'fromName' => 'NIOS TEAM',
-            'fromEmail' => 'admin@nios.ac.in',
-            'toName' => $student->name,
-            'toEmail' => $student->email,
-            'template' => Yii::$app->template->GenerateTemplate($templateParams),
-            'subject' => 'Enrollment Number Generated'
-        ];
-        $result = Yii::$app->sendgrid->sendEmail($emailParams);
-        
-    }
-    
-    public static function sendRejectEmail($studentId)
-    {
-        if(empty($studentId)){
-            return false;
-        }
-        
-        $student = Student::find()->where('id=:id', [':id' => $studentId])->one();
-        if ($student == NULL) {
-            return false;
-        }
-        
-        $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
-                        'service' => \common\models\MessageTemplate::SERVICE_REGISTRATION_REJECT
-        ]);
-        
-        if(empty($templateModel)){
-            return false;
-        }
-        
-        $templateParams = [
-            'name' => $student->name,
-            'comment' => 'Registration has been cancelled due to criteria mismatch.',
-            'staticPath' => Yii::$app->params['staticHttpPath'],
-            'content' => $templateModel['template']
-        ];
-        $emailParams = [
-            'fromName' => 'NIOS TEAM',
-            'fromEmail' => 'admin@nios.ac.in',
-            'toName' => $student->name,
-            'toEmail' => $student->email,
-            'template' => Yii::$app->template->GenerateTemplate($templateParams),
-            'subject' => 'Your Registration has been rejected!!'
-        ];
-        $result = Yii::$app->sendgrid->sendEmail($emailParams);
-        
-    }
+//    public static function sendRejectEmail($studentId)
+//    {
+//        if(empty($studentId)){
+//            return false;
+//        }
+//        
+//        $student = Student::find()->where('id=:id', [':id' => $studentId])->one();
+//        if ($student == NULL) {
+//            return false;
+//        }
+//        
+//        $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
+//                        'service' => \common\models\MessageTemplate::SERVICE_REGISTRATION_REJECT
+//        ]);
+//        
+//        if(empty($templateModel)){
+//            return false;
+//        }
+//        
+//        $templateParams = [
+//            'name' => $student->name,
+//            'comment' => 'Registration has been cancelled due to criteria mismatch.',
+//            'staticPath' => Yii::$app->params['staticHttpPath'],
+//            'content' => $templateModel['template']
+//        ];
+//        $emailParams = [
+//            'fromName' => 'NIOS TEAM',
+//            'fromEmail' => 'admin@nios.ac.in',
+//            'toName' => $student->name,
+//            'toEmail' => $student->email,
+//            'template' => Yii::$app->template->GenerateTemplate($templateParams),
+//            'subject' => 'Your Registration has been rejected!!'
+//        ];
+//        $result = Yii::$app->sendgrid->sendEmail($emailParams);
+//        
+//    }
     
     public static function sendDocumentRejectEmail($studentId)
     {
@@ -1112,61 +1171,169 @@ class Student extends BaseStudent implements IdentityInterface
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['streamCode' => $streamCode], $params));
     }
-
+    
+    /**
+     * Process student, student_fee, set pay_status and status to 1
+     * @param type $params
+     * @return boolean
+     */
     public static function processAfterRegistrationPayment($params = [])
     {
         $studentModel = Student::findById($params['studentId'], [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
-        $studentModel->pay_status = Student::PAY_STATUS_PAID;
-        if ($studentModel->save(TRUE, ['pay_status'])) {
-            
-            $studentFeesModel = StudentFee::findById($params['studentFeeId'], [
-                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            if (!empty($studentFeesModel)) {
-                $studentFeesModel->status = StudentFee::STATUS_PAID;
-                $studentFeesModel->save(TRUE, ['status']);
-            }
 
-            if ($studentModel->stream_code < Stream::STREAM_3CODE) {
-                StudyCenterSeat::calculateSeats($studentModel->study_center_id, $studentModel->stream_code, $studentModel->block_code);
-                Student::generateReferenceNumber($studentModel->id);
-            }
-            else {
-                ExamOnDemand::calculateSeats($studentModel->id);
-                if ($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
-                    $studentModel->application_status = Student::APPLICATION_STATUS_APPROVED;
-                    $$studentModel->save(TRUE, ['application_status']);
-                }
-                else {
-                    Student::generateReferenceNumber($studentModel->id);
-                }
-            }
-            // Send Confirmation Payment Email
-            Yii::$app->email->sendPaymentSuccessEmail($studentModel->id);
-            return TRUE;
+        $studentModel->pay_status = Student::PAY_STATUS_PAID;
+        if (!$studentModel->save(TRUE, ['pay_status'])) {
+            return FALSE;
         }
-        
-        return FALSE;
-    }
-    
-    public static function processAfterShortFeePayment($studentFeeId = NULL)
-    {
-        if($studentFeeId === NULL){
-            return;
-        }
-        $studentFeesModel = \common\models\StudentFee::findById($studentFeeId, [
-                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+
+        $studentFeesModel = StudentFee::findById($params['studentFeeId'], [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
         
-        if(empty($studentFeesModel)){
-            return;
+        if (!empty($studentFeesModel)) {
+            $studentFeesModel->status = StudentFee::STATUS_PAID;
+            $studentFeesModel->save(TRUE, ['status']);
         }
-        $studentFeesModel->status = 1;
-        $studentFeesModel->save();
+
+        if ($studentModel->stream_code < Stream::STREAM_3CODE) {
+            StudyCenterSeat::calculateSeats($studentModel->study_center_id, $studentModel->stream_code, $studentModel->block_code);
+        }
+        else {
+            ExamOnDemand::calculateSeats($studentModel->id);
+            if ($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
+                $studentModel->application_status = Student::APPLICATION_STATUS_APPROVED;
+                $studentModel->save(TRUE, ['application_status']);
+            }
+        }
+        
+        return TRUE;
     }
 
+    public static function processAfterShortFeePayment($studentFeeId)
+    {
+        $studentFeesModel = StudentFee::findById($studentFeeId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if (!empty($studentFeesModel)) {
+            $studentFeesModel->status = StudentFee::STATUS_PAID;
+            $studentFeesModel->save(TRUE, ['status']);
+        }
+        
+        return TRUE;
+    }
+
+    public function createStudentRefGeneratorJob()
+    {
+        try {
+
+            $params = [
+                'payStatus' => Student::PAY_STATUS_PAID,
+                'isNullRefNumber' => TRUE,
+                'notExistingLearner' => TRUE,
+                'isProcessed' => self::IS_NOT_PROCESS,
+                'limit' => 1000,
+                'resultCount' => caching\ModelCache::RETURN_ALL
+            ];
+
+            $studentModel = Student::findByParams($params);
+            if (empty($studentModel)) {
+                return FALSE;
+            }
+
+            $studentData = \yii\helpers\ArrayHelper::getColumn($studentModel, 'id');
+            $beanstalkJobId = \common\models\BeanstalkJob::createStudentSchedulerJob(['studentData' => $studentData]);
+
+            Student::updateAll([
+                'is_processed' => self::IS_READY_TO_PROCESS,
+                'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $studentData) . ')');
+        }
+        catch (\Exception $ex) {
+            \Yii::error('Student Create Ref. Number Job Error - ' . $ex->getMessage());
+        }
+        return TRUE;
+    }
+    
+    public function processStudentData($studentData)
+    {
+        if (empty($studentData)) {
+            return FALSE;
+        }
+
+        $params = [
+            'selectCols' => 'id',
+            'inIds' => $studentData,
+            'payStatus' => Student::PAY_STATUS_PAID,
+            'isNullRefNumber' => TRUE,
+            'notExistingLearner' => TRUE,
+            'resultCount' => ModelCache::RETURN_ALL
+        ];
+
+        $studentModel = Student::findByParams($params);
+        if (empty($studentModel)) {
+            return FALSE;
+        }
+
+        $studentIds = \yii\helpers\ArrayHelper::getColumn($studentModel, 'id');
+        $alreadyGeneratedRefNo = array_diff($studentData, $studentIds);
+
+        if (!empty($alreadyGeneratedRefNo)) {
+            Student::updateAll(['is_processed' => self::IS_PROCESSED], 'id IN(' . implode(',', $alreadyGeneratedRefNo) . ')');
+        }
+
+        foreach ($studentModel as $student) {
+            try {
+                $this->generateReferenceNumber($student['id']);
+                $this->updateProcessedSqsStudent($student['id']);
+
+                //Generate Payment Email to Student
+                (new \components\EmailComponent)->sendPaymentSuccessEmail($student['id']);
+            }
+            catch (\Exception $ex) {
+                $this->jobError = 'Student Ref no sqs error : ' . $ex->getMessage();
+                $this->updateFailedSqsStudent($student['id']);
+                continue;
+            }
+        }
+
+        return TRUE;
+    }
+    
+    public function updateProcessedSqsStudent($id)
+    {
+        Student::updateAll(['is_processed' => self::IS_PROCESSED], 'id=:id', [':id' => $id]);
+    }
+
+    public function updateFailedSqsStudent($id)
+    {
+       Student::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id=:id', [':id' => $id]);  
+    }
+    
+    
+    public static function generateReferenceNumberAndSendEmail($studentId)
+    {
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if(empty($studentModel)){
+            return false;
+        }
+        
+        if ($studentModel->stream_code < Stream::STREAM_3CODE) {
+            Student::generateReferenceNumber($studentModel->id);
+        }
+        else {
+            if ($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_NO) {
+                Student::generateReferenceNumber($studentModel->id);
+            }
+        }
+        
+        // Send Confirmation Payment Email
+        Yii::$app->email->sendPaymentSuccessEmail($studentModel->id);
+        return true;
+    }
 
 }

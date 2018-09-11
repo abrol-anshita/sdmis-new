@@ -57,6 +57,9 @@ class AdminSidebarWidget extends Widget
         else if (Yii::$app->user->hasSubAdminRole()) {
             $this->subAdminMenu();
         }
+        else if (Yii::$app->user->hasStudyCenterRole()) {
+            $this->studyCenterMenu();
+        }
     }
     public function subAdminMenu()
     {
@@ -342,6 +345,16 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/admin/exam-center/index']),
                 'name' => 'Exam Center'
             ],
+            'exam-seats' => [
+                'icon' => 'fa fa-server',
+                'url' => Url::toRoute(['/admin/exam-center/exam-seats']),
+                'name' => 'Exam Seats'
+            ],
+            'transaction' => [
+                'icon' => 'fa fa-money',
+                'url' => Url::toRoute(['/admin/transaction/index']),
+                'name' => 'Transaction Status'
+            ],
             'user' => [
                 'icon' => 'fa fa-user-plus',
                 'url' => 'javascript:void(0);',
@@ -534,8 +547,9 @@ class AdminSidebarWidget extends Widget
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/modules/maker/admission-export']),
-                        'name' => 'Admission Export',
-                    ],
+                        'name' => 'Export',
+                    ]
+                   
                 ]
             ],
         ];
@@ -564,6 +578,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/admin/modules/verifier/approved']),
                         'name' => 'Approved',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/modules/verifier/admission-export']),
+                        'name' => 'Export',
+                    ],
                 ]
             ],
         ];
@@ -576,6 +595,29 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/admin/modules/csc-wallet/index']),
                 'name' => 'MIS CSC Wallet'
+            ],
+        ];
+    }
+    
+    public function studyCenterMenu()
+    {
+        $this->menu = [
+            'dashboard' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/admin/home/index']),
+                'name' => 'Dashboard'
+            ],
+            'student' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Student Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/modules/study-center/approved']),
+                        'name' => 'Approved',
+                    ],
+                ]
             ],
         ];
     }

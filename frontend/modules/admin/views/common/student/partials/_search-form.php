@@ -14,12 +14,13 @@ $form = yii\bootstrap\ActiveForm::begin([
 ?>
 <div class="filters-wrapper" <?= (isset($searchParams['StudentSearch']) && !empty($searchParams['StudentSearch'])) ? "style='display:block;'": "" ?>>
     <ul>
-        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()
+                || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()): ?>
             <li>
                 <?=
                 $form->field($model, 'from_date')->textInput([
                     'class' => 'c9n-ippt from__date',
-                    'placeholder' => 'From Date',
+                    'placeholder' => 'Registration From Date',
                     'autocomplete' => 'off'
                 ])->label(FALSE);
                 ?>
@@ -28,7 +29,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <?=
                 $form->field($model, 'to_date')->textInput([
                     'class' => 'c9n-ippt to__date',
-                    'placeholder' => 'To Date',
+                    'placeholder' => 'Registration To Date',
                     'autocomplete' => 'off'
                 ])->label(FALSE);
                 ?>

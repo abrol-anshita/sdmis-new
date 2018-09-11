@@ -211,7 +211,33 @@ $this->registerJs('CommonStudentController.export();');
                                         return '<div class="check-status"><i class="fa fa-close red__color"></i></div>';
                                     },
                                 ],
-                                
+                                [
+                                    'attribute' => 'verified_by',
+                                    'filter' => false,
+                                    'visible' => (Yii::$app->user->hasAdminRole()),
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return isset($model->verifiedBy->username) ? $model->verifiedBy->username: '';
+                                    }
+                                ],
+                                [
+                                    'attribute' => 'approved_by',
+                                    'filter' => false,
+                                    'visible' => (Yii::$app->user->hasAdminRole()),
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return isset($model->approvedBy->username) ? $model->approvedBy->username: '';
+                                    }
+                                ],
+                                [
+                                    'attribute' => 'rejected_by',
+                                    'filter' => false,
+                                    'visible' => (Yii::$app->user->hasAdminRole()),
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return isset($model->rejectedBy->username) ? $model->rejectedBy->username: '';
+                                    }
+                                ],
                                 [
                                     'header' => 'Action',
                                     'class' => 'yii\grid\ActionColumn',

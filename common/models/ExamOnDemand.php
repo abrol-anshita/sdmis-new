@@ -295,18 +295,25 @@ class ExamOnDemand extends BaseExamOnDemand {
             ];
         }
     }
-
-    public static function checkStudentExamSubjects($studentId) {
+    
+    /**
+     * Validates On Demand Student Data before pay.
+     * @param type $studentId
+     * @throws \components\exceptions\AppException
+     */
+    public static function checkStudentExamSubjects($studentId) 
+    {
+        $studentModel = Student::findById($studentId, [
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
         $subjects = StudentSubject::findByStudentId($studentId, [
                     'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
-        
         if (empty($subjects)) {
             throw new \components\exceptions\AppException('No subjects found !!');
         }
         
         $mainSubjectCodes = \yii\helpers\ArrayHelper::getColumn($subjects, 'subject_code');
-        
         $examSubjects = ExamOnDemand::findByStudentId($studentId, [
                     'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
@@ -316,16 +323,21 @@ class ExamOnDemand extends BaseExamOnDemand {
         }
         
         $examSubjectCodes = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
-        
         $result = array_diff($mainSubjectCodes, $examSubjectCodes);
         
         if (!empty($result)) {
             throw new \components\exceptions\AppException('Please select exam dates for all your subjects');
         }
-        $currentDatePlusSixDays = date('Y-m-d', strtotime("+6 days"));
-        $formattedCurrentDatePlusSixDays = date('d-m-Y', strtotime($currentDatePlusSixDays));
+        
+        if($studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES){
+            $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['existing.learner.exam.date']));
+        }else{
+            $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['nonexisting.learner.exam.date']));
+        }
+        
+        $formattedCurrentDatePlusSixDays = date('d-m-Y', strtotime($currentDatePlusDays));
         foreach ($examSubjects as $key => $examSubject) {
-            if($examSubject['proposed_date'] <= $currentDatePlusSixDays){
+            if($examSubject['proposed_date'] < $currentDatePlusDays){
                 throw new \components\exceptions\AppException("Please change your exam dates. You can take dates after "
                         . "{$formattedCurrentDatePlusSixDays}");
             }
@@ -345,12 +357,17 @@ class ExamOnDemand extends BaseExamOnDemand {
      * Add record after Reappear Payment success
      * @param type $requestData
      */
-    public static function addReappearRecord($requestData) {
+    public static function addReappearRecord($requestData)
+    {
         
-        $decodeData = \yii\helpers\Json::decode($requestData);
-        $onDemand = $decodeData['onDemandData'];
-        
-        $transaction = \Yii::$app->db->beginTransaction();
+        $isJsonData = \components\Helper::isJSON($requestData);
+        if(!$isJsonData) {
+            return FALSE;
+        }
+
+        $transactionData = \yii\helpers\Json::decode($requestData, TRUE);
+        $onDemand = $transactionData['onDemandData'];
+
         try {
             $studentSubjects = StudentSubject::getStudentSubject($onDemand['studentId']);
 
@@ -360,17 +377,16 @@ class ExamOnDemand extends BaseExamOnDemand {
             }
 
             (new ExamOnDemand)->saveRecord($onDemand);
-            
+
             // update confirm date
             \common\models\ExamOnDemand::confirmedExamDate($onDemand);
-            
-            $transaction->commit();
         }
         catch (\Exception $ex) {
-            $transaction->rollBack();
+            return FALSE;
         }
+        return TRUE;
     }
-    
+
     /**
      * save record
      * @param type $data

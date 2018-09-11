@@ -366,4 +366,30 @@ class StudyCenter extends BaseStudyCenter {
             }
         }
     }
+    
+    /**
+     * get list
+     * @param type $params
+     * @return type
+     */
+    public static function getStudyCenterDropdown($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'study_center.id', 'study_center.name'
+            ],
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => 'all',
+        ];
+        $studyCenterModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if ($studyCenterModel !== NULL) {
+            foreach ($studyCenterModel as $studyCenter) {
+                $list[$studyCenter['id']] = $studyCenter['name'];
+            }
+        }
+       
+        return $list;
+    }
 }

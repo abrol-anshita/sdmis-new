@@ -16,7 +16,9 @@ $isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole()|| 
         <?php else: ?>
             <a href="javascript:void(0);" class="button blue small pull-right verifyAdmission" data-guid='<?= $model->guid ?>'> Verify Admission</a>
             <a href="javascript:void(0);" class="button red small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</a>
-            <a href="javascript:void(0);" class="button grey small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</a>
+            <?php if(empty($studentDocuments)): ?>
+                <a href="javascript:void(0);" class="button grey small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</a>
+            <?php endif;?>
         <?php endif; ?>
     </div>
 <?php endif; ?>
@@ -34,7 +36,9 @@ $isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole()|| 
             <?php endif; ?>
             <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission has-margin-right-10" data-status='<?= Student::APPLICATION_STATUS_APPROVED ?>' data-guid='<?= $model->guid ?>'> Confirm Admission</a>
             <a href="javascript:void(0);" class="button red small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</a>
-            <a href="javascript:void(0);" class="button grey small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</a>
+            <?php if(empty($studentDocuments)): ?>
+                <a href="javascript:void(0);" class="button grey small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</a>
+            <?php endif;?>
         <?php endif; ?>
     </div>
 <?php endif; ?>
@@ -49,7 +53,9 @@ $isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole()|| 
         <?php else: ?>
             <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission has-margin-right-10" data-status="<?= Student::APPLICATION_STATUS_APPROVED ?>" data-guid='<?= $model->guid ?>'> Confirm Admission</a>
             <a href="javascript:void(0);" class="button red small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</a>
-            <a href="javascript:void(0);" class="button grey small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</a>
+            <?php if(empty($studentDocuments)): ?>
+                <a href="javascript:void(0);" class="button grey small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</a>
+            <?php endif;?>
        <?php endif; ?>
     </div>
 <?php endif; ?>
@@ -65,7 +71,9 @@ $isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole()|| 
             <a href="javascript:void(0);" class="button red small pull-right has-margin-right-10">Admission Rejected</a>
         <?php else: ?>
             <a href="javascript:void(0);" class="button blue small pull-right verifyAdmission" data-guid='<?= $model->guid ?>'> Verify Admission</a>
-            <a href="javascript:void(0);" class="button grey small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</a>
+            <?php if(empty($studentDocuments)): ?>
+                <a href="javascript:void(0);" class="button grey small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</a>
+            <?php endif;?>
         <?php endif; ?>
     </div>
 <?php endif; ?>
@@ -84,7 +92,9 @@ $isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole()|| 
             <?php endif;?>
             <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission has-margin-right-10" data-status='<?= Student::APPLICATION_STATUS_APPROVED ?>' data-guid='<?= $model->guid ?>'> Confirm Admission</a>
             <a href="javascript:void(0);" class="button red small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</a>
-            <a href="javascript:void(0);" class="button grey small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</a>
+            <?php if(empty($studentDocuments)): ?>
+                <a href="javascript:void(0);" class="button grey small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</a>
+            <?php endif;?>
         <?php endif; ?>
     </div>
 <?php endif; ?>
