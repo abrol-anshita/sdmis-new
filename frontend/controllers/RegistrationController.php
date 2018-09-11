@@ -6,6 +6,7 @@ use Yii;
 use frontend\models\RegistrationForm;
 use common\models\caching\ModelCache;
 use yii\web\UploadedFile;
+use common\models\Student;
 
 /**
  * Description of RegistrationController
@@ -673,6 +674,7 @@ class RegistrationController extends AppController {
                     'examCenterId' => $postData['examCenterId'],
                     'nextMonth' => $nextMonth,
                     'prevMonth' => $prevMonth,
+                    'studentModel' => $this->_studentModel,
                 ]);
                 return [
                     'status' => 1,
@@ -719,7 +721,12 @@ class RegistrationController extends AppController {
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
         $proposeDate = date('Y-m-d', strtotime($postData['date']));
         $currentDate = date('Y-m-d');
-        $currentDatePlusSixDays = date('Y-m-d', strtotime("+6 days"));
+        
+        if($this->_studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES){
+            $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['existing.learner.exam.date']));
+        }else{
+            $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['nonexisting.learner.exam.date']));
+        }
         
         $examCenterCalendarData = \common\models\ExamCenterCalendar::findByExamCenterCode($postData['centerId'], [
                     'date' => $proposeDate
@@ -744,7 +751,7 @@ class RegistrationController extends AppController {
                 'message' => 'You can not select this date'
             ];
         }
-        if($proposeDate < $currentDatePlusSixDays){
+        if($proposeDate < $currentDatePlusDays){
             return [
                 'status' => 0,
                 'message' => 'You can not select this date'

@@ -1,7 +1,16 @@
 <?php
 use yii\helpers\ArrayHelper;
+use common\models\Student;
+
 $currentMonth = date("n", strtotime(Date('Y-m-d')));
-$currentDatePlusSixDays = date('Y-m-d', strtotime("+6 days"));
+$currentDatePlusDays = '';
+if(!empty($studentModel)){
+    if($studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES){
+        $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['existing.learner.exam.date']));
+    }else{
+        $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['nonexisting.learner.exam.date']));
+    }
+}
 ?>
 
 <div class="is__calendar-view p-0">
@@ -57,7 +66,7 @@ $currentDatePlusSixDays = date('Y-m-d', strtotime("+6 days"));
                             $span = '<span class="badge-area selected__subject" data-date='. $date .' data-code= '.$studentExamDates[$date][0].'>' . $studentExamDates[$date][1] . ' </span>';
                             $class = "purpose";
                         }elseif (ArrayHelper::keyExists($date, $examCenterDates)) {
-                            if($date < $currentDatePlusSixDays){
+                            if(!empty($currentDatePlusDays) && $date < $currentDatePlusDays){
                                 $span = '';
                             }else{
                                 if($examCenterDates[$date] <= 0){
