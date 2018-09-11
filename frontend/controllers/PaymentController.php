@@ -193,13 +193,14 @@ class PaymentController extends HomeController
                 'amount' => $fees,
                 'productinfo' => StudentFee::MODULE_SHORT_FEE,
                 'firstname' => $this->_studentModel->name,
-                'email' => $this->_studentModel->email,
+                'udf1' => $this->_studentModel->stream_code,
+                'udf2' => $this->_studentModel->course_code,
+                'udf3' => $this->_studentModel->father_name
             ];
 
             $hash = $this->payuObj->hashSalt($requestedParams);
 
             $requestedParams['hash'] = $hash;
-            $requestedParams['phone'] = $this->_studentModel->mobile_no;
             $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-short-fee-success']);
             $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-short-fee-failed']);
 
@@ -267,13 +268,14 @@ class PaymentController extends HomeController
                 'amount' => $fees,
                 'productinfo' => StudentFee::MODULE_RE_APPEAR,
                 'firstname' => Yii::$app->student->identity->name,
-                'email' => Yii::$app->student->identity->email
+                'udf1' => $this->_studentModel->stream_code,
+                'udf2' => $this->_studentModel->course_code,
+                'udf3' => $this->_studentModel->father_name
             ];
 
             $hash = $this->payuObj->hashSalt($requestedParams);
 
             $requestedParams['hash'] = $hash;
-            $requestedParams['phone'] = Yii::$app->student->identity->mobile_no;
             $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-success']);
             $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-failed']);
             $requestedParams['onDemandData'] = $session->get(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_RE_APPEAR . '-data');
