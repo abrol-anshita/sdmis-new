@@ -35,50 +35,73 @@ class StudyCenterWorker
                 {
                     if ($row == 1) { // skip first column name row
                         $row++;
-                        \common\models\StudyCenter::checkTemplate($studyCenterData);
+//                        \common\models\StudyCenter::checkTemplate($studyCenterData);
                         continue;
                     }
                     
-                    if(strlen($studyCenterData[0]) == 5){
-                        $code = '0'.$studyCenterData[0];
+                    print"<pre>";var_dump($studyCenterData);die;
+                    
+                    $ncCode = trim($studyCenterData[24]);
+                    if(strlen($ncCode) == 5){
+                        $code = '0'.$ncCode;
                     }else{
-                        $code = $studyCenterData[0];
+                        $code = $ncCode;
                     }
                     
-                    $regionalCenterCode = $studyCenterData[1];
-                    $countryCode = $studyCenterData[2];
-                    $stateCode = $studyCenterData[3];
-                    $districtCode = $studyCenterData[4];
-                    $studyCenterName = $studyCenterData[5];
-                    $isScience = $studyCenterData[6] == 1 ? 'Y' : 'N';
-                    $isJail = $studyCenterData[7] == 1 ? 'Y' : 'N';
-                    $type = $studyCenterData[8];
-                    $school = $studyCenterData[9];
-                    $address1 = $studyCenterData[10];
-                    $address2 = $studyCenterData[11];
-                    $address3 = $studyCenterData[12];
-                    $pincode = $studyCenterData[13];
-                    $phoneNo = $studyCenterData[14];
-                    $stdCode = $studyCenterData[15];
-                    $email = $studyCenterData[16];
-
-                    if($studyCenterData[17] == 1){
+                    $regCode = trim($studyCenterData[2]);
+                    if(strlen($regCode) < 2){
+                        $regionalCenterCode = '10'.$regCode;
+                    }else{
+                        $regionalCenterCode = "1".$regCode;
+                    }
+                    
+                    $stateCode = $studyCenterData[49];
+                    
+                    $countryCode = substr($stateCode, 0, 2);
+                    $districtCode = $studyCenterData[48];
+                    
+                    $studyCenterName = $studyCenterData[44];
+                    $isScience = strtolower(trim($studyCenterData[10])) == 'y' ? 'Y' : 'N';
+                    $isJail = strtolower(trim($studyCenterData[12])) == 'y' ? 'Y' : 'N';
+                    
+                    $scType = trim($studyCenterData[23]);
+                    if($scType == 'A'){
+                        $type = 1;
+                    }else if($scType == 'B'){
+                        $type = 2;
+                    }else if($scType == 'C'){
+                        $type = 3;
+                    }
+                    
+                    $school = $studyCenterData[44];
+                    $address1 = $studyCenterData[45];
+                    $address2 = $studyCenterData[46];
+                    $address3 = $studyCenterData[47];
+                    $pincode = $studyCenterData[50];
+                    $phoneNo = $studyCenterData[51];
+                    $stdCode = $studyCenterData[57];
+                    $email = $studyCenterData[58];
+                    
+                    $scGenderFor = strtolower(trim($studyCenterData[64]));
+                    if($scGenderFor == 'boy'){
                         $genderFor = 'BOY';
-                    }else if($studyCenterData[17] == 2){
+                    }else if($scGenderFor == 'girl'){
                         $genderFor = 'GIRL';
-                    }else if($studyCenterData[17] == 3){
+                    }else if($scGenderFor == 'both'){
                         $genderFor = 'BOTH';
                     }
 
-                    $townName = $studyCenterData[18];
-                    $isDisabled = $studyCenterData[19];
-                    $isArmy = $studyCenterData[20];
-                    $commandId = $studyCenterData[21];
-                    $courseCode = $studyCenterData[22];
-                    $mediumCode = $studyCenterData[23];
-                    $seats = $studyCenterData[24];
-                    $isActive = $studyCenterData[25];
-                    $isDeleted = $studyCenterData[26];
+                    $townName = $studyCenterData[93];
+                    $isDisabled = strtolower($studyCenterData[20]) == 'y' ? 1 : 0;
+                    $isArmy = strtolower($studyCenterData[19]) == 'y' ? 1 : 0;
+                    $commandId = $studyCenterData[115];
+                    
+                    $courseCode = $studyCenterData[62];
+                    $mediumCode = $studyCenterData[63];
+                    
+                    $seats = 0;
+                    $isActive = $studyCenterData[116];
+                    $isDeleted = 0;
 
                     if (empty($code) && empty($regionalCenterCode) && empty($districtCode) && empty($mediumCode) && 
                             empty($courseCode)) {
@@ -92,6 +115,7 @@ class StudyCenterWorker
                         $failedRecords++;
                         continue;
                     }
+                    
                     if (empty($studyCenterName)) {
                         $errors[] = "Name can not be empty for code: {$code} .";
                         $failedRecords++;
