@@ -77,6 +77,8 @@ trait StudentTrait
             $streamCode = $postParams['stream_code'];
             $fromDate = $postParams['from_date'];
             $toDate = $postParams['to_date'];
+            $regionalCode = isset($postParams['regional_code']) ? $postParams['regional_code'] : '' ;
+            
             if (empty($fromDate) || empty($toDate)) {
                 $validate = FALSE;
                 $this->setErrorMessage("Oops! From date or To date can not be blank.");
@@ -94,7 +96,7 @@ trait StudentTrait
 
                 $allowExamDate = FALSE;
                 if (\yii\helpers\ArrayHelper::isIn($streamModel['code'], [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE])) {
-                    $exportData = $this->streamFirstOrSecondData($networkFromDate, $networkToDate, $streamModel['code']);
+                    $exportData = $this->streamFirstOrSecondData($networkFromDate, $networkToDate, $streamModel['code'], $regionalCode);
                 }
                 else {
                     $allowExamDate = TRUE;
@@ -115,7 +117,8 @@ trait StudentTrait
     {
         if (!Yii::$app->user->hasAdminRole() 
                 && !Yii::$app->user->hasSubAdminRole()
-                && !Yii::$app->user->hasMakerRole()) {
+                && !Yii::$app->user->hasMakerRole()
+                && !Yii::$app->user->hasVerifierRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -206,7 +209,7 @@ trait StudentTrait
         return $studentArr;
     }
 
-    private function streamFirstOrSecondData($fromDate, $toDate, $streamCode)
+    private function streamFirstOrSecondData($fromDate, $toDate, $streamCode, $regionalCode)
     {
         $params = [
             'selectCols' => [
@@ -231,6 +234,14 @@ trait StudentTrait
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
         ];
         
+        if(!empty($regionalCode)){
+            $params['regionalCode'] = $regionalCode;
+            $params['isNotNullRegional'] = TRUE;
+            $params['inStreamCode'] = [
+                \common\models\Stream::STREAM_1CODE,
+                \common\models\Stream::STREAM_2CODE
+            ];
+        }
         //Validation against regional verifier and maker
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             $params['regionalCode'] = (int) $this->regionalCode;

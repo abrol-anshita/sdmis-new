@@ -575,7 +575,7 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/admin/modules/verifier/toc']),
+                        'url' => Url::toRoute(['/admin/modules/verifier/admission-export']),
                         'name' => 'Export',
                     ],
                 ]

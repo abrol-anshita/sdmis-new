@@ -9,16 +9,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
 ?>
 
 <div class="row">
-    <div class="col-md-4 col-sm-12 col-xs-12">
-        <div class="form-group cog-select">
-            <?=
-            yii\bootstrap\Html::dropDownList('stream_code', NULL, \common\models\Stream::getStreamDropdown(), [
-                'class' => 'chzn-select',
-            ]);
-            ?>
-        </div>
-    </div>
-    <div class="col-md-4 col-sm-12 col-xs-12">
+    <div class="col-md-6 col-sm-12 col-xs-12">
         <div class="form-group">
             <?=
             yii\bootstrap\Html::textInput('from_date', '', [
@@ -30,7 +21,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             ?>
         </div>
     </div>
-    <div class="col-md-4 col-sm-12 col-xs-12">
+    <div class="col-md-6 col-sm-12 col-xs-12">
         <div class="form-group">
             <?=
             yii\bootstrap\Html::textInput('to_date', '', [
@@ -38,6 +29,27 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 'class' => 'c9n-ippt end__date',
                 'placeholder' => 'To Date',
                 'required' => TRUE
+            ]);
+            ?>
+        </div>
+    </div>
+    <?php if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+    <div class="col-md-6 col-sm-12 col-xs-12">
+        <div class="form-group cog-select">
+            <?=
+            yii\bootstrap\Html::dropDownList('regional_code', NULL, common\models\Regional::getRegionalCenterDropdown(), [
+                'prompt' => 'Select Regional Center',
+                'class' => 'chzn-select',
+            ]);
+            ?>
+        </div>
+    </div>
+     <?php endif; ?>
+    <div class="col-md-6 col-sm-12 col-xs-12">
+        <div class="form-group cog-select">
+            <?=
+            yii\bootstrap\Html::dropDownList('stream_code', NULL, \common\models\Stream::getStreamDropdown(), [
+                'class' => 'chzn-select',
             ]);
             ?>
         </div>

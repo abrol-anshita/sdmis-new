@@ -11,14 +11,19 @@ $this->registerJs('ExamCenterController.calendar();');
                 <!-- Begin tabbing section -->
                 <div class="tabbable__custom">
                     <ul class="nav nav-tabs">
-                         <li class="<?= (isset($tab) && $tab === 'admissionTab') ? 'active' : '' ?>"><a  href="<?= \yii\helpers\Url::toRoute(['student/admission-export']) ?>">ADMISSION</a></li>
                         <?php if(Yii::$app->user->hasAdminRole() ||  Yii::$app->user->hasSubAdminRole()):?> 
+                            <li class="<?= (isset($tab) && $tab === 'admissionTab') ? 'active' : '' ?>"><a  href="<?= \yii\helpers\Url::toRoute(['student/admission-export']) ?>">ADMISSION</a></li>
                             <li class="<?= (isset($tab) && $tab === 'secrecyTab') ? 'active' : '' ?>"><a  href="<?= \yii\helpers\Url::toRoute(['student/secrecy']) ?>">SECRECY</a></li>
                             <li class="<?= (isset($tab) && $tab === 'tocTab') ? 'active' : '' ?>"><a  href="<?= \yii\helpers\Url::toRoute(['student/toc']) ?>">TOC</a></li>
                             <li class="<?= (isset($tab) && $tab === 'studentPhotoTab') ? 'active' : '' ?>"><a  href="<?= \yii\helpers\Url::toRoute(['student/photo-export']) ?>">STUDENT PHOTO</a></li>
                         <?php endif; ?>
-                        <?php if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()): ?> 
-                            <li class="<?= (isset($tab) && $tab === 'tocTab') ? 'active' : '' ?>"><a  href="<?= \yii\helpers\Url::toRoute(['student/toc']) ?>">TOC</a></li>
+                        <?php if (Yii::$app->user->hasMakerRole()): ?> 
+                            <li class="<?= (isset($tab) && $tab === 'admissionTab') ? 'active' : '' ?>"><a  href="<?= \yii\helpers\Url::toRoute(['modules/maker/admission-export']) ?>">ADMISSION</a></li>
+                            <li class="<?= (isset($tab) && $tab === 'tocTab') ? 'active' : '' ?>"><a  href="<?= \yii\helpers\Url::toRoute(['modules/maker/toc']) ?>">TOC</a></li>
+                        <?php endif; ?>
+                        <?php if (Yii::$app->user->hasVerifierRole()): ?> 
+                            <li class="<?= (isset($tab) && $tab === 'admissionTab') ? 'active' : '' ?>"><a  href="<?= \yii\helpers\Url::toRoute(['modules/verifier/admission-export']) ?>">ADMISSION</a></li>
+                            <li class="<?= (isset($tab) && $tab === 'tocTab') ? 'active' : '' ?>"><a  href="<?= \yii\helpers\Url::toRoute(['modules/verifier/toc']) ?>">TOC</a></li>
                         <?php endif; ?>
                     </ul>
                     <div class="tab-content">
