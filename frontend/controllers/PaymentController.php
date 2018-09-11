@@ -179,7 +179,7 @@ class PaymentController extends HomeController
             $this->_checkExistingShortFeePayment();
 
             $transactionModel = new Transaction;
-            $orderId = $transactionModel->createTransactionId('PU');
+            $orderId = $this->payuObj->createTransactionId(); //$transactionModel->createTransactionId('PU');
 
             $fees = $studentFeeModel['total_fee'];
             $studentFeesId = $studentFeeModel['id'];
@@ -259,7 +259,7 @@ class PaymentController extends HomeController
             $this->_setPayuConfig($postParams['paymentMethod']);
 
             $transactionModel = new \common\models\Transaction;
-            $orderId = $transactionModel->createTransactionId('PU');
+            $orderId = $this->payuObj->createTransactionId(); //$transactionModel->createTransactionId('PU');
 
             $requestedParams = [
                 'key' => $this->payuObj->merchantKey,
