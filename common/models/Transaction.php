@@ -508,7 +508,11 @@ class Transaction extends BaseTransaction
 
         return TRUE;
     }
-
+    
+    /**
+     * Returns Not Processed transactions of an Student for a particular module. 
+     * @param type $params
+     */
     public static function getExistingTransaction($params = [])
     {
         if(empty($params)){
