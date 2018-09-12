@@ -67,7 +67,7 @@ class StudyCenterWorker
                     $stateCode = $scStateCode;
                     $countryCode = substr($stateCode, 0, 2);
                     
-                    $scDistrictCode = \common\models\location\District::getDistrictCodeByName($studyCenterData[48]);
+                    $scDistrictCode = \common\models\location\District::getDistrictCodeByName(trim($studyCenterData[48]));
                     if (empty($scDistrictCode)) {
                         $errors[] = "No district code found with district name: {$studyCenterData[48]} .";
                         $failedRecords++;
