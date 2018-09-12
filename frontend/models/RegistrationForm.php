@@ -1484,6 +1484,11 @@ class RegistrationForm extends \yii\base\Model {
                     $mainSubjectCount[] = $value;
                 }
             }
+            if (!empty($this->ss_pilot)) {
+                foreach ($this->ss_pilot as $key => $value) {
+                    $mainSubjectCount[] = $value;
+                }
+            }
         }
         if (!empty(array_intersect($mainSubjectCount, $tocCount))) {
             throw new \components\exceptions\AppException('TOC subjects and main subjects can\'t be the same. Please choose different subjects for TOC');
