@@ -543,7 +543,7 @@ class Transaction extends BaseTransaction
                 'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             ]);
             if(!empty($readyToProcessTransactions)){
-                throw new \components\exceptions\AppException('Your Previous transactions are under process.');
+                throw new \components\exceptions\AppException('Your Previous transactions are under process. if your payment does not get updated within 30 minutes, then reinitiate the payment process again');
             }
             return;
         }

@@ -79,8 +79,12 @@ class PaymentController extends HomeController
             }
             
             $this->_setPayuConfig($postParams['paymentMethod']);
-            $this->_checkExistingRegistrationPayment();
-            
+            $existingDataResponse = $this->_checkExistingRegistrationPayment();
+            if($existingDataResponse == true){
+                $this->setSuccessMessage('You have already initiated Payment and your payment is under process. '
+                    . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
+                return $this->redirect(['/home/dashboard']);
+            }
             if($this->_studentModel->stream_code < Stream::STREAM_3CODE){
                 \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId);
             }
@@ -176,8 +180,14 @@ class PaymentController extends HomeController
             }
 
             $this->_setPayuConfig($postParams['paymentMethod']);
-            $this->_checkExistingShortFeePayment();
+            $existingDataResponse = $this->_checkExistingShortFeePayment();
 
+            if($existingDataResponse == true){
+                $this->setSuccessMessage('You have already initiated Payment and your payment is under process. '
+                    . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
+                return $this->redirect(['/home/dashboard']);
+            }
+            
             $transactionModel = new Transaction;
             $orderId = $this->payuObj->createTransactionId(); //$transactionModel->createTransactionId('PU');
 
@@ -863,10 +873,9 @@ class PaymentController extends HomeController
                     'is_processed' => Transaction::IS_READY_TO_PROCESS,
                     'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $ids) . ')');
             }
+            return true;
         }
-
-        throw new AppException('You have already initiated Payment and your payment is under process. '
-        . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
+        return false;
     }
 
     private function _checkExistingShortFeePayment()
@@ -877,29 +886,28 @@ class PaymentController extends HomeController
         ]);
 
         if (empty($studentTransactions)) {
-            return;
+            return false;
         }
 
-//        $transactionIds = [];
-//        foreach ($studentTransactions as $studentTransaction) {
-//            $transactionIds[$studentTransaction['type']][] = $studentTransaction['id'];
-//        }
-//
-//        if (!empty($transactionIds)) {
-//            foreach ($transactionIds as $type => $ids) {
-//                $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob([
-//                            'transactionData' => $ids,
-//                            'paymentApi' => $type
-//                ]);
-//
-//                Transaction::updateAll([
-//                    'is_processed' => self::IS_READY_TO_PROCESS,
-//                    'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $ids) . ')');
-//            }
-//        }
+        $transactionIds = [];
+        foreach ($studentTransactions as $studentTransaction) {
+            $transactionIds[$studentTransaction['type']][] = $studentTransaction['id'];
+        }
 
-        throw new AppException('You have already initiated Payment and your payment is under process. '
-        . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
+        if (!empty($transactionIds)) {
+            foreach ($transactionIds as $type => $ids) {
+                $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob([
+                            'transactionData' => $ids,
+                            'paymentApi' => $type
+                ]);
+
+                Transaction::updateAll([
+                    'is_processed' => Transaction::IS_READY_TO_PROCESS,
+                    'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $ids) . ')');
+            }
+            return true;
+        }
+        return false;
     }
 
 }
