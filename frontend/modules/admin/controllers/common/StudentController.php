@@ -896,5 +896,28 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                     'comments' => $comments
         ]);
     }
+    
+    public function actionChangePassword($guid)
+    {
+        if (!Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasAdminRole()  && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        $model = new \frontend\modules\admin\models\ChangePasswordForm($guid);
+        if (Yii::$app->request->isPost) {
+            $model->load(Yii::$app->request->post());
+            if ($model->validate() && $model->resetPassword()) {
+                Yii::$app->session->setFlash('success', 'Student Password has been changed successfully.');
+                return $this->redirect(['view-details', 'guid' => $guid]);
+            }
+            else {
+                Yii::$app->session->setFlash('error', \yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+        }
+        return $this->render('change_password', [
+                    'model' => $model,
+                    'guid' => $guid
+        ]);
+    }
 
 }
