@@ -20,7 +20,10 @@ class PaymentController extends \api\controllers\cron\CronController
 
         //Update Transaction Gateway Id
         $transactionModel = Transaction::find()
-                ->where('status =:status', [':status' => Transaction::TYPE_STATUS_PAID])
+                ->where(['IN', 'status', [
+                    Transaction::TYPE_STATUS_PAID,
+                    Transaction::TYPE_STATUS_FAILED
+                ]])
                 ->andWhere(['IN', 'transaction.type', ['UBI', 'HDFC', 'IDBI']])
                 ->andWhere('gateway_id IS NULL')
                 ->limit(1000)
