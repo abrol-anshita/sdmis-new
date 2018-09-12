@@ -169,6 +169,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     <div class="sub-content--area" id ="sub14C">
                                         <div class="stream__data">
                                             <h4>Fee Structure for Online Admission of Stream-1</h4> 
+                                            <p>National Institute of Open Schooling (NIOS) is not responsible and will not entertain any online Chargeback. For any dispute or grievance please get in touch with NIOS Head Office at the below address:-NIOS, A-24-25,INSTUTIONAL AREA, NH24, SEC-62,NOIDA-201309.</p>
                                             <div class="data--table">
                                                 <table class="table table-bordered table-responsive"> 
                                                     <tbody>
@@ -437,7 +438,9 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     </div>
                                     <div class="sub-content--area" id ="sub24C">
                                         <div class="stream__data">
-                                            <h4>Fee Structure for Online Admission  (Streams-2, 3 and 4)</h4>                                              <div class="data--table">
+                                            <h4>Fee Structure for Online Admission  (Streams-2, 3 and 4)</h4> 
+                                            <p>National Institute of Open Schooling (NIOS) is not responsible and will not entertain any online Chargeback. For any dispute or grievance please get in touch with NIOS Head Office at the below address:-NIOS, A-24-25,INSTUTIONAL AREA, NH24, SEC-62,NOIDA-201309.</p>
+                                            <div class="data--table">
                                                 <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
@@ -905,6 +908,8 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                             <div class="otherlinks__wrapper">
                                                 <a href="/home/fees" target="_blank">Fees at a Glance</a> 
                                             </div>
+                                            <h4>Fee Disclaimer</h4>
+                                            <p>National Institute of Open Schooling (NIOS) is not responsible and will not entertain any online Chargeback. For any dispute or grievance please get in touch with NIOS Head Office at the below address:-NIOS, A-24-25,INSTUTIONAL AREA, NH24, SEC-62,NOIDA-201309.</p>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id="sub45C">
