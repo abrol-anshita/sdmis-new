@@ -26,7 +26,7 @@ class PaymentController extends \api\controllers\cron\CronController
                 ]])
                 ->andWhere(['IN', 'transaction.type', ['UBI', 'HDFC', 'IDBI']])
                 ->andWhere('gateway_id IS NULL')
-                ->limit(1000)
+                ->limit(200)
                 ->all();
 
         if (!empty($transactionModel)) {
