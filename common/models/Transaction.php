@@ -15,6 +15,7 @@ class Transaction extends BaseTransaction
 {
     const TYPE_PAYU = 'PAYU';
     const TYPE_ICICI = 'ICICI';
+    
     const TYPE_STATUS_PAID = 'PAID';
     const TYPE_STATUS_FAILED = 'FAILED';
     const TYPE_STATUS_PENDING = 'PENDING';
@@ -415,6 +416,7 @@ class Transaction extends BaseTransaction
 
                     try {
                         $updateAttr = [
+                            'gateway_id' => $response['mihpayid'],
                             'response_amount' => $response['amt'],
                             'status' => self::TYPE_STATUS_PAID,
                             'response' => \yii\helpers\Json::encode($response),

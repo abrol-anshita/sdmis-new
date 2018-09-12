@@ -62,7 +62,8 @@ $this->title = 'Transaction Details';
                             <thead>
                                 <tr>
                                     <th>#</th>
-                                    <th>Transaction ID</th>
+                                    <th>ID</th>
+                                    <th>Txn ID</th>
                                     <th>Module</th>
                                     <th>Bank</th>
                                     <th>Amount</th>
@@ -80,6 +81,7 @@ $this->title = 'Transaction Details';
                                         ?>
                                         <tr>
                                             <td><?= $i; ?></td>
+                                            <td><?= $transaction['gateway_id']; ?></td>
                                             <td><?= $transaction['transaction_id']; ?></td>
                                             <td><?= (!empty($transaction['module'])) ? ucwords(str_replace("_", " ", strtolower($transaction['module']))) : '' ?></td>
                                             <td><?= $transaction['type'] ?></td>

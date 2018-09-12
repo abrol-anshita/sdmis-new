@@ -364,6 +364,7 @@ class PaymentController extends HomeController
             
             if($params['status'] == self::PAYMENT_SUCCESS){
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_YES;
+                $transactionModel->gateway_id = $params['mihpayid'];
             }
             
             $transactionModel->response = \yii\helpers\Json::encode($params);
@@ -422,14 +423,15 @@ class PaymentController extends HomeController
                 'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
             ];
 
-            if ($params['status'] == self::PAYMENT_SUCCESS) {
-                $message = ['type' => 'success', 'message' => 'Payment has been recieved successfully.'];
-                $status = Transaction::TYPE_STATUS_PAID;
-            }
-
             $transactionModel = Transaction::findById($transactionId, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
+            
+            if ($params['status'] == self::PAYMENT_SUCCESS) {
+                $message = ['type' => 'success', 'message' => 'Payment has been recieved successfully.'];
+                $status = Transaction::TYPE_STATUS_PAID;
+                $transactionModel->gateway_id = $params['mihpayid'];
+            }
 
             $transactionModel->response_amount = $params['amount'];
             $transactionModel->status = $status;
@@ -484,15 +486,16 @@ class PaymentController extends HomeController
                 'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
             ];
 
+            $transactionModel = Transaction::findById($transactionId, [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
             $status = Transaction::TYPE_STATUS_FAILED;
             if ($params['status'] == self::PAYMENT_SUCCESS) {
                 $message = ['type' => 'success', 'message' => 'Payment has been recieved successfully.'];
                 $status = \common\models\Transaction::TYPE_STATUS_PAID;
+                $transactionModel->gateway_id = $params['mihpayid'];
             }
-
-            $transactionModel = Transaction::findById($transactionId, [
-                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-            ]);
 
             $transactionModel->response_amount = $params['amount'];
             $transactionModel->status = $status;
