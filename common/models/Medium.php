@@ -12,6 +12,8 @@ use common\models\base\Medium as BaseMedium;
  */
 class Medium extends BaseMedium
 {
+    const HINDI = 1;
+    const ENGLISH = 2;
 
     /**
      * @inheritdoc

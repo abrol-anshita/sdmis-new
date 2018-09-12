@@ -2,6 +2,8 @@
 namespace common\components\workers;
 
 use components\Helper;
+use common\models\Course;
+use common\models\Medium;
 /**
  * Description of StudyCenterWorker
  *
@@ -39,7 +41,7 @@ class StudyCenterWorker
                         continue;
                     }
                     
-                    print"<pre>";var_dump($studyCenterData);die;
+//                    print"<pre>";var_dump($studyCenterData);die;
                     
                     $ncCode = trim($studyCenterData[24]);
                     if(strlen($ncCode) == 5){
@@ -55,10 +57,23 @@ class StudyCenterWorker
                         $regionalCenterCode = "1".$regCode;
                     }
                     
-                    $stateCode = $studyCenterData[49];
+                    $scStateCode = \common\models\location\State::getStateCodeByName(trim($studyCenterData[49]));
+                    if (empty($scStateCode)) {
+                        $errors[] = "No state code found with state name: {$studyCenterData[49]} .";
+                        $failedRecords++;
+                        continue;
+                    }
                     
+                    $stateCode = $scStateCode;
                     $countryCode = substr($stateCode, 0, 2);
-                    $districtCode = $studyCenterData[48];
+                    
+                    $scDistrictCode = \common\models\location\District::getDistrictCodeByName($studyCenterData[48]);
+                    if (empty($scDistrictCode)) {
+                        $errors[] = "No district code found with district name: {$studyCenterData[48]} .";
+                        $failedRecords++;
+                        continue;
+                    }
+                    $districtCode = $scDistrictCode;
                     
                     $studyCenterName = $studyCenterData[44];
                     $isScience = strtolower(trim($studyCenterData[10])) == 'y' ? 'Y' : 'N';
@@ -92,15 +107,41 @@ class StudyCenterWorker
                     }
 
                     $townName = $studyCenterData[93];
-                    $isDisabled = strtolower($studyCenterData[20]) == 'y' ? 1 : 0;
-                    $isArmy = strtolower($studyCenterData[19]) == 'y' ? 1 : 0;
-                    $commandId = $studyCenterData[115];
+                    $isDisabled = strtolower(trim($studyCenterData[20])) == 'y' ? 1 : 0;
+                    $isArmy = strtolower(trim($studyCenterData[19])) == 'y' ? 1 : 0;
+                    $commandId = !empty($studyCenterData[115]) ? $studyCenterData[115] : 0;
                     
-                    $courseCode = $studyCenterData[62];
-                    $mediumCode = $studyCenterData[63];
+                    $scCourseCode = strtolower(trim($studyCenterData[62]));
+                    
+                    if($scCourseCode == 'both'){
+                        $courseCode = Course::SECONDARY.','.Course::SENIOR_SECONDARY;
+                    }else if($scCourseCode == 'secondary'){
+                        $courseCode = Course::SECONDARY;
+                    }elseif ($scCourseCode == 'sr.secondary') {
+                        $courseCode = Course::SENIOR_SECONDARY;
+                    }
+                    
+                    if (empty($courseCode)) {
+                        $errors[] = "No course code found with course name: {$scCourseCode} .";
+                        $failedRecords++;
+                        continue;
+                    }
+                    
+                    $scMediumCode = strtolower(trim($studyCenterData[63]));
+                    if($scMediumCode == 'both'){
+                        $mediumCode = Medium::HINDI.','.Medium::ENGLISH;
+                    }else {
+                        $mediumCode = Medium::getMediumCodeByName($scMediumCode);
+                    }
+                    
+                    if (empty($mediumCode)) {
+                        $errors[] = "No medium code found with medium name: {$scMediumCode} .";
+                        $failedRecords++;
+                        continue;
+                    }
                     
                     $seats = 0;
-                    $isActive = $studyCenterData[116];
+                    $isActive = strtolower(trim($studyCenterData[116])) == 'y' ? 1 : 0;
                     $isDeleted = 0;
 
                     if (empty($code) && empty($regionalCenterCode) && empty($districtCode) && empty($mediumCode) && 
@@ -202,17 +243,23 @@ class StudyCenterWorker
                     $studyCenterModel->is_deleted = $isDeleted;
                     $studyCenterModel->course_code = $courseCode;
                     $studyCenterModel->study_medium_code = $mediumCodes;
+//                    if($studyCenterModel->validate()){
+//                        print"<pre>";var_dump($studyCenterModel);die;
+//                    }else{
+//                        print"<pre>";var_dump($studyCenterModel->getErrors());die;
+//                    }
                     if ($studyCenterModel->validate() && $studyCenterModel->save()) {
                         if(!empty($seats)){
                             $studyCenterSeatModel = new \common\models\StudyCenterSeat;
                             $studyCenterSeatModel->saveStudyCenterSeat($studyCenterModel->id, $seats);
                         }
                     }else{
-                        $errors[] = Helper::convertModelErrorsToString($studyCenterModel->getErrors());
+                        $errors[] = 'NCCODE--'.$code.'--'.Helper::convertModelErrorsToString($studyCenterModel->getErrors());
+                        $failedRecords++;
                     }
-                    $transaction->commit();
                     $successRecords++;
                 }
+                $transaction->commit();
             }
         }
         catch (Exception $ex) {
