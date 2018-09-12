@@ -46,8 +46,7 @@ size:portrait;
     <tr>
       <td width="100%"  valign="top" align="left"><table style="width:100%;" cellspacing="0" cellpadding="0">
           <tr>
-            <td style="width:20%;" valign="middle" align="left"><img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/qr-code-big.png" style="margin-left:10mm;"
-              /></td>
+            <td style="width:20%;" valign="middle" align="left"></td>
             <td style="width:80%;" valign="middle" align="left"><img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/nios-logo-hall-ticket.png" style="margin-left:10mm;"
               /></td>
           </tr>
@@ -71,7 +70,7 @@ size:portrait;
     <tr>
       <td><table style="width:100%;" cellspacing="0" cellpadding="0">
           <tr>
-            <td style="width:81%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+            <td style="width:55%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left"><table width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Enrolment No</td>
                   <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
@@ -122,7 +121,10 @@ size:portrait;
                 </tr>-->
               </table>
             </td>
-            <td style="width:1%; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left"></td>
+            <td style="width:27%; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left">
+                <img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/qr-code-big.png" style="margin-left:10mm;"
+              />
+            </td>
             <td style="width:18%;  padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; color:#000;" align="center" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td align="center" style="text-align:center; border:1mm #e3e3e3 solid;" width="100%"><img src="<?= $photo?>" class="icone" ></td>
