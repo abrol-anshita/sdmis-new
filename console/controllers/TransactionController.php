@@ -4,6 +4,8 @@ namespace console\controllers;
 
 use Yii;
 use common\models\StudentFee;
+use common\models\Transaction;
+
 /**
  * Description of TransactionController
  *
@@ -11,16 +13,17 @@ use common\models\StudentFee;
  */
 class TransactionController extends \yii\console\Controller
 {
+
     public function actionProcessRefund()
     {
         ini_set("memory_limit", "-1");
         set_time_limit(0);
-        
+
         $studentFees = StudentFee::find()
-                ->select(['id', 'student_id'])
-                ->where(['status' => 1])
-                ->asArray()->all();
-        
+                        ->select(['id', 'student_id'])
+                        ->where(['status' => 1])
+                        ->asArray()->all();
+
         foreach ($studentFees as $key => $studentFee) {
             $transaction = \common\models\Transaction::find()
                     ->where([
@@ -30,7 +33,7 @@ class TransactionController extends \yii\console\Controller
                     ])
                     ->orderBy(['id' => SORT_ASC])
                     ->one();
-            if(empty($transaction) || empty($transaction->id)){
+            if (empty($transaction) || empty($transaction->id)) {
                 continue;
             }
             $transaction->is_refund = 1;
@@ -38,6 +41,36 @@ class TransactionController extends \yii\console\Controller
         }
     }
 
+    public function actionSetId()
+    {
+        //Update Transaction Gateway Id
+        $transactionModel = Transaction::find()
+                ->select(['id', 'response'])
+                ->where(['IN', 'status', [
+                        Transaction::TYPE_STATUS_PAID,
+                        Transaction::TYPE_STATUS_FAILED
+            ]])
+                ->andWhere(['IN', 'transaction.type', ['UBI', 'HDFC', 'IDBI']])
+                ->andWhere('gateway_id IS NULL')
+                ->limit(200)
+                ->asArray()
+                ->all();
+
+        if (!empty($transactionModel)) {
+            foreach ($transactionModel as $transaction) {
+
+                if (!empty($transaction['gateway_id'])) {
+                    continue;
+                }
+
+                if (\components\Helper::isJSON($transaction['response'])) {
+                    $decodedData = \yii\helpers\Json::decode($transaction['response'], TRUE);
+                    if (isset($decodedData['mihpayid'])) {
+                        Transaction::updateAll(['gateway_id' => $decodedData['mihpayid']], 'id=:id', [':id' => $decodedData['mihpayid']]);
+                    }
+                }
+            }
+        }
+    }
+
 }
-
-
