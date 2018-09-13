@@ -32,13 +32,14 @@ class EserviceController extends AppController {
         $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
         $courseGroups = \common\models\CourseGroup::getCourseGroupByCourse(Yii::$app->student->identity->course_code);
         $newSubjectCount = 0;
+        $tocSubjectsCount = count($previousSubjects);
+        $existingSubjectsCount = count($alreadyRegisteredSubjects);
         $temp = array();
         if (Yii::$app->request->isPost) {
             $postParms = Yii::$app->request->post();
             $subjects = $postParms['Subjects'];
             foreach ($subjects as $subject) {
                 if (isset($subject['subjects']) && is_array($subject['subjects']) && !empty($subject['subjects'])) {
-                    //\components\Helper::debug($subject); exit;
                     foreach ($subject['subjects'] as $val) {
                         if (isset($val) && !empty($val)) {
                             $temp[] = array(
@@ -57,16 +58,17 @@ class EserviceController extends AppController {
                         );
                     }
                 }
+               
             }
             $newSubjectCount = count($temp);
+            $mainSubjectsCount = $existingSubjectsCount + $newSubjectCount;
+            $courseMaximumSubjects = \common\models\Eservice::checkMaximumSubjectValidation($mainSubjectsCount, $tocSubjectsCount);
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        $tocSubjectsCount = count($previousSubjects);
-        $mainSubjectsCount = count($alreadyRegisteredSubjects);
-        echo $mainSubjectsCount;
-        exit;
-        //\components\Helper::debug($previous_subjects);exit;
+        
+        
         return $this->render('add-subject', [
-                    'subjects' => $subjects,
+                    'subjects' => $alreadyRegisteredSubjects,
                     'previousSubjects' => $previousSubjects,
                     'courseGroups' => $courseGroups
         ]);
