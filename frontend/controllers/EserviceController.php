@@ -28,20 +28,16 @@ class EserviceController extends AppController {
 
     public function actionAddSubject() {
         //echo Yii::$app->student->identity->course_code;exit;
-        $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
+        $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
         $courseGroups = \common\models\CourseGroup::getCourseGroupByCourse(Yii::$app->student->identity->course_code);
-
+        $newSubjectCount = 0;
+        $temp = array();
         if (Yii::$app->request->isPost) {
-           
             $postParms = Yii::$app->request->post();
-            //var_dump($postParms);exit;
             $subjects = $postParms['Subjects'];
             foreach ($subjects as $subject) {
-                var_dump($subject);
-               //var_dump($subject['subjects']);exit;
-                // \components\Helper::debug($subject);exit;
-               /* if (is_array($subject['subjects']) && !empty($subject['subjects'])) {
+                if (isset($subject['subjects']) && is_array($subject['subjects']) && !empty($subject['subjects'])) {
                     //\components\Helper::debug($subject); exit;
                     foreach ($subject['subjects'] as $val) {
                         if (isset($val) && !empty($val)) {
@@ -50,7 +46,6 @@ class EserviceController extends AppController {
                                 "subject_id" => $val,
                                 "course_group_id" => $subject['course_group_id']
                             );
-
                         }
                     }
                 } else {
@@ -61,11 +56,14 @@ class EserviceController extends AppController {
                             "course_group_id" => $subject['course_group_id']
                         );
                     }
-                }*/
+                }
             }
-           // \components\Helper::debug($temp);
-            exit;
+            $newSubjectCount = count($temp);
         }
+        $tocSubjectsCount = count($previousSubjects);
+        $mainSubjectsCount = count($alreadyRegisteredSubjects);
+        echo $mainSubjectsCount;
+        exit;
         //\components\Helper::debug($previous_subjects);exit;
         return $this->render('add-subject', [
                     'subjects' => $subjects,

@@ -89,7 +89,7 @@ class StudentPreviousSubject extends BaseStudentPreviousSubject
     
       public static function findStudentPreviousSubjects($studentId, $params = [])
     {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId],[
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId, 'is_transfer_of_credit' => 1],[
                     'resultCount' => 'all',
         ]));
     }
