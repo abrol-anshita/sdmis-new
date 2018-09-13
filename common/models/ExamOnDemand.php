@@ -243,6 +243,11 @@ class ExamOnDemand extends BaseExamOnDemand {
         return [];
     }
     
+    /**
+     * Calculates exam center calendar seats after payment.
+     * @param type $studentId
+     * @return boolean
+     */
     public static function calculateSeats($studentId)
     {
         $studentModel = self::findByStudentId($studentId, [
