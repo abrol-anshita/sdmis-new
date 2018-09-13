@@ -42,7 +42,7 @@ $this->title = 'Student Export';
                                             <div class="is__form__sub-head--optionSet">
                                                 <div class="checkbox pull-left field-RememberMe">
                                                     <label>
-                                                        <input id="<?php echo $key; ?>" name="<?php echo $key; ?>" value="<?php echo $val; ?>" type="checkbox" checked >
+                                                        <input id="<?php echo $key; ?>" name="<?php echo $key; ?>" value="<?php echo $val; ?>" type="checkbox"  >
                                                         <span for="<?php Echo $key ;?>"><?php echo $val; ?></span>
                                                     </label>
                                                 </div>

@@ -84,9 +84,12 @@ class StudentSearch extends \common\models\Student
     {
        
         $query = Student::find()
-                ->leftJoin('state', 'state.code = student.state_code')
                 ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
+        if($isArray) {
+           $query->select($params['selectCols']);
+        }
+        
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
@@ -265,7 +268,7 @@ class StudentSearch extends \common\models\Student
     
         //echo $query->createCommand()->rawSql; die;
         if(isset($isArray) && !empty($isArray)) {
-            return $query->all();
+            return $query->asArray()->all();
         }
 
         return $dataProvider;
