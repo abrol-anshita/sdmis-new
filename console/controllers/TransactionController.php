@@ -45,14 +45,15 @@ class TransactionController extends \yii\console\Controller
     {
         //Update Transaction Gateway Id
         $transactionModel = Transaction::find()
-                ->select(['id', 'response'])
+                ->select(['id', 'response', 'gateway_id'])
                 ->where(['IN', 'status', [
                         Transaction::TYPE_STATUS_PAID,
                         Transaction::TYPE_STATUS_FAILED
             ]])
                 ->andWhere(['IN', 'transaction.type', ['UBI', 'HDFC', 'IDBI']])
                 ->andWhere('gateway_id IS NULL')
-                ->limit(200)
+                ->orderBy(['id' => SORT_DESC])
+                ->limit(5000)
                 ->asArray()
                 ->all();
 
@@ -66,7 +67,13 @@ class TransactionController extends \yii\console\Controller
                 if (\components\Helper::isJSON($transaction['response'])) {
                     $decodedData = \yii\helpers\Json::decode($transaction['response'], TRUE);
                     if (isset($decodedData['mihpayid'])) {
-                        Transaction::updateAll(['gateway_id' => $decodedData['mihpayid']], 'id=:id', [':id' => $decodedData['mihpayid']]);
+                        Transaction::updateAll(['gateway_id' => $decodedData['mihpayid']], 'id=:id', [':id' => $transaction['id']]);
+                    }
+                }
+                else {
+                    $responseData = explode(',', $transaction['response']);
+                    if(isset($responseData[0])) {
+                        Transaction::updateAll(['gateway_id' => $responseData[0]], 'id=:id', [':id' => $transaction['id']]);
                     }
                 }
             }
