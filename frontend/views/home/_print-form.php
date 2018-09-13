@@ -50,6 +50,11 @@
                                                         <tr>
                                                             <td><strong>Reference No.</strong> <span>: <?= Yii::$app->student->identity->reference_no; ?> </span></td>
                                                         </tr>
+                                                        <?php if(!empty(Yii::$app->student->identity->enrollment_no)){ ?>
+                                                            <tr>
+                                                                <td><strong>Enrollment No.</strong> <span>: <?= Yii::$app->student->identity->enrollment_no; ?> </span></td>
+                                                            </tr>
+                                                        <?php } ?>
                                                         <tr>
                                                             <td><strong>Email</strong> <span>: <?= Yii::$app->student->identity->email; ?> </span></td>
                                                         </tr>
