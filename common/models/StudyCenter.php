@@ -378,18 +378,23 @@ class StudyCenter extends BaseStudyCenter {
             'selectCols' => [
                 'study_center.id', 'study_center.name'
             ],
-            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
-            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
-            'resultCount' => 'all',
+            'status' => caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
         ];
         $studyCenterModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = [];
         if ($studyCenterModel !== NULL) {
             foreach ($studyCenterModel as $studyCenter) {
-                $list[$studyCenter['id']] = $studyCenter['name'];
+                if (isset($params['groupByCode'])) {
+                    $list[$studyCenter['id']] = isset($studyCenter['code']) ? $studyCenter['code'] : '';
+                }
+                else {
+                    $list[$studyCenter['id']] = $studyCenter['name'];
+                }
             }
         }
-       
+
         return $list;
     }
 }
