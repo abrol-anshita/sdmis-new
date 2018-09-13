@@ -21,19 +21,26 @@ trait StudentExportTrait {
         if (Yii::$app->request->isPost) {
             $postParams = Yii::$app->request->post();
             $fields = $postParams;
+            
             unset($fields['_csrf']);
             unset($fields['button']);
+            $fields['id'] = 'Id';
+            
+            $student_fields = $fields;
+            if(isset($student_fields['subjects'])){
+                unset($student_fields['subjects']);
+            }
             $model = new \common\models\search\StudentSearch;
             $searchParams = \Yii::$app->request->queryParams;
-            $searchParams['selectCols'] = array_keys($fields);
+            $searchParams['selectCols'] = array_keys($student_fields);
             $students = $model->search($searchParams, TRUE);
-            $this->exportStudentData($fields, $students);
+            $this->exportStudentData($fields, $student_fields, $students);
         }
 
         return $this->render('export_student');
     }
 
-    private function exportStudentData($fields, $students) {
+    private function exportStudentData($fields, $student_fields, $students) {
         try {
             $states = \common\models\location\State::getStateDropdown();
             $districts = \common\models\location\District::getDistrictDropdown();
@@ -72,18 +79,35 @@ trait StudentExportTrait {
                 'economically_backward_class_id',
             ];
             $output = "";
-            $headerFields = array_values($fields);
+            unset($student_fields['id']);
+            $headerFields = array_values($student_fields);
+            if(isset($fields['subjects'])){
+                $headerFields = array_merge($headerFields, array('Subject 1', 'Subject 2', 'Subject 3', 'Subject 4', 'Subject 5', 'Additional Subject 1', 'Additional Subject 2'));
+            }
             $dataFields = array_keys($fields);
             $output .= 'Sr No.,';
+           
             for ($f = 0; $f < count($headerFields); $f++) {
                 $output .= '"' . $headerFields[$f] . '",';
             }
             $output .= "\r\n";
             $i = 1;
+            
+            if (in_array('subjects', $dataFields)) {
+                foreach ($students as $student) {
+                    $student_ids[] = $student['id'];
+                }
+                $studentSubjects = \common\models\StudentSubject::getAllStudentSubject($student['id']);
+            }
+                    
             foreach ($students as $student) {
                 $output .= '"' . $i . '",';
                 for ($f = 0; $f < count($dataFields); $f++) {
-                    $temp[$dataFields[$f]] = $student[$dataFields[$f]];
+                    
+                    if($dataFields[$f] != 'subjects' && $dataFields[$f] != 'id'){
+                        $temp[$dataFields[$f]] = $student[$dataFields[$f]];
+                    }
+                    
                     if ($dataFields[$f] == 'country_code') {
                        $temp[$dataFields[$f]] = !empty($student[$dataFields[$f]])? $countries[$student[$dataFields[$f]]]: '';
                     }
@@ -126,15 +150,24 @@ trait StudentExportTrait {
                     if ($dataFields[$f] == 'identity_type') {
                         $temp[$dataFields[$f]] = !empty($student[$dataFields[$f]])? $identity_types[$student[$dataFields[$f]]]: '';
                     }
-                     if ($dataFields[$f] == 'date_of_birth') {
+                    if ($dataFields[$f] == 'date_of_birth') {
                         $temp[$dataFields[$f]] = !empty($student[$dataFields[$f]])? date('d-m-Y', strtotime($student[$dataFields[$f]])): '';
                     }
-                    $output .= '"' . $temp[$dataFields[$f]] . '",';
+                    
+                    if($dataFields[$f] == 'subjects' && isset($studentSubjects[$student['id']])){
+                        foreach($studentSubjects[$student['id']] as $subject){
+                            $i++;
+                            $temp['subject'.$i] = $subject;
+                        }
+                    }
                 }
+                foreach($temp as $val){
+                    $output .= '"' . $val . '",';
+                }
+                
                 $output .= "\r\n";
                 $i++;
             }
-
             $filename = "students_" . time() . '.csv';
             header('Content0-type: text/csv');
             header('Content-Disposition: attachment; filename=' . $filename);
