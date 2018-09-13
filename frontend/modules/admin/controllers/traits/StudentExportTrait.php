@@ -95,13 +95,14 @@ trait StudentExportTrait {
             
             if (in_array('subjects', $dataFields)) {
                 foreach ($students as $student) {
-                    $student_ids[] = $student['id'];
+                    $studentIds[] = $student['id'];
                 }
-                $studentSubjects = \common\models\StudentSubject::getAllStudentSubject($student['id']);
+                $studentSubjects = \common\models\StudentSubject::getAllStudentSubject($studentIds);
             }
                     
             foreach ($students as $student) {
                 $output .= '"' . $i . '",';
+                $temp = array();
                 for ($f = 0; $f < count($dataFields); $f++) {
                     
                     if($dataFields[$f] != 'subjects' && $dataFields[$f] != 'id'){
