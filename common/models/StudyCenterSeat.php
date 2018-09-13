@@ -59,7 +59,7 @@ class StudyCenterSeat extends BaseStudyCenterSeat
     {
 
         try {
-            StudyCenterSeat::deleteAll('study_center_id =:studyCenterId', [':studyCenterId' => $studyCenterId]);
+//            StudyCenterSeat::deleteAll('study_center_id =:studyCenterId', [':studyCenterId' => $studyCenterId]);
             $seatArr = [ 
                 [
                     'streamCode' => 1,

@@ -3,6 +3,7 @@
 namespace console\controllers;
 
 use Yii;
+use common\models\StudyCenterSeat;
 /**
  * Description of StudyCenterController
  *
@@ -31,6 +32,73 @@ class StudyCenterController extends \yii\console\Controller
                 Yii::$app->db->createCommand()->batchInsert('student_study_center', ['id', 'guid', 'student_id', 'study_center_id', 'perference', 'modified_on', 'created_on'], $stdData)->execute();
             }
         }
+    }
+    
+    public function actionAddSeat()
+    {
+        $studyCenters = \common\models\StudyCenter::find()
+                ->select(['id', 'type'])
+                ->where(['is_active' => 1])
+                ->asArray()
+                ->all();
+//        var_dump(count($studyCenters));die;
+        $counter = 0;
+        foreach ($studyCenters as $studyCenter) {
+            $studyCenterseatExist = \common\models\StudyCenterSeat::findByStudyCenterId($studyCenter['id'], [
+                'academicYearCode' => '2018',
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+            ]);
+//            var_dump($studyCenter);die;
+//            var_dump($studyCenterseatExist);die;
+            if(empty($studyCenterseatExist)){
+                if($studyCenter['type'] == 1){
+                    $seats = 500;
+                }else if($studyCenter['type'] == 2){
+                    $seats = 300;
+                }else if($studyCenter['type'] == 3){
+                    $seats = 150;
+                }    
+                $seatArr = [ 
+                    [
+                        'streamCode' => 1,
+                        'blockCode' => 1,
+                        'seatsAvailable' => $seats,
+                        'seatsConsumed' => 0,
+                        'academicYearCode' => '2018'
+                    ],
+                    [
+                        'streamCode' => 1,
+                        'blockCode' => 2,
+                        'seatsAvailable' => $seats,
+                        'seatsConsumed' => 0,
+                        'academicYearCode' => '2018'
+                    ],
+                    [
+                        'streamCode' => 2,
+                        'blockCode' => 3,
+                        'seatsAvailable' => $seats,
+                        'seatsConsumed' => 0,
+                        'academicYearCode' => '2018'
+                    ],
+                ];
+//                var_dump($studyCenter['id'], $seatArr);die;
+                foreach($seatArr as $value){
+                    $model = new StudyCenterSeat;
+                    $model->isNewRecord = TRUE;
+                    $model->study_center_id = $studyCenter['id'];
+                    $model->stream_code = $value['streamCode'];
+                    $model->block_code = $value['blockCode'];
+                    $model->seats_available = $value['seatsAvailable'];
+                    $model->seats_consumed = $value['seatsConsumed'];
+                    $model->academic_year_code = $value['academicYearCode'];
+                    $model->save();
+                }
+                $counter++;
+            }
+             
+        }
+        echo "Import Successful of ". $counter;
+        exit;
     }
 
 }
