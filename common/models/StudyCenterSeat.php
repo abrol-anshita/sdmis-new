@@ -57,7 +57,7 @@ class StudyCenterSeat extends BaseStudyCenterSeat
     }
     
     /**
-     * Add Study Center Seats.
+     * Add Study Center Seats While importing Study Centers.
      * @param type $studyCenterId
      * @param type $seats
      * @return boolean
@@ -92,7 +92,7 @@ class StudyCenterSeat extends BaseStudyCenterSeat
                 $model->academic_year_code = $value['academicYearCode'];
                 $model->save();
             }
-            return TRUE;
+            return true;
         }
         catch (\Exception $ex) {
             throw $ex;

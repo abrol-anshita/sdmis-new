@@ -14,11 +14,13 @@ class StudyCenter extends BaseStudyCenter {
 
     public $course_code;
     public $study_medium_code;
+    public $seat;
 
     public function rules() {
         $baseRules = parent::rules();
         $myRules = [
             [['course_code','study_medium_code'], 'required'],
+            [['seat'], 'integer'],
         ];
 
         return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
@@ -313,6 +315,10 @@ class StudyCenter extends BaseStudyCenter {
                 $studyCenterMedium->study_medium_code = (int) $value;
                 $studyCenterMedium->save();
             }
+        }
+        if(!empty($this->seat)){
+            $studyCenterSeatModel = new \common\models\StudyCenterSeat;
+            $studyCenterSeatModel->saveStudyCenterSeat($this->id, $this->seat);
         }
         
         parent::afterSave($insert, $changedAttributes);

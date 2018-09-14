@@ -33,13 +33,22 @@ $form = ActiveForm::begin([
 ?>
 
 <div class="row">
-    <div class="col-md-12 col-sm-12 col-xs-12">
+    <div class="col-md-6 col-sm-12 col-xs-12">
         <?=
         $form->field($model, 'name')->textInput([
             'autofocus' => false,
             'class' => 'c9n-ippt',
             'placeholder' => 'Study Center Name'
         ])->label('Study Center Name');
+        ?>
+    </div>  
+    <div class="col-md-6 col-sm-12 col-xs-12">
+        <?=
+        $form->field($model, 'seat')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Enter Seats'
+        ])->label('Seats');
         ?>
     </div>   
 </div>
