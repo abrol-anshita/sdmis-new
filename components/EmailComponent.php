@@ -17,6 +17,105 @@ class EmailComponent extends \yii\base\Component
     private $fromEmail = 'admin@nios.ac.in';
     private $apiKey = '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';
     private $staticPath = 'http://sdmis.nios.ac.in/static';
+    
+    public function sendWelcomeStudentEmail($studentId, $password)
+    {
+        $studentModel = $this->findStudentModel($studentId);
+        if ($studentModel === FALSE) {
+            return FALSE;
+        }
+
+        $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
+                    'service' => MessageTemplate::SERVICE_LOGIN_DETAIL
+        ]);
+
+        if ($templateModel === NULL) {
+            return FALSE;
+        }
+
+        $templateParams = [
+            'name' => $studentModel->name,
+            'username' => $studentModel->email,
+            'password' => $password,
+            'staticPath' => $this->staticPath,
+            'siteUrl' => \yii\helpers\Url::base(TRUE),
+            'content' => $templateModel['template']
+        ];
+
+        $emailParams = [
+            'toName' => $studentModel->name,
+            'toEmail' => $studentModel->email,
+            'template' => $this->_buildTemplate($templateParams),
+            'subject' => 'Login Details'
+        ];
+
+        return $this->__sendEmail($emailParams);
+    }
+    
+    public function resetPasswordEmail($studentId)
+    {
+        $studentModel = $this->findStudentModel($studentId);
+        if ($studentModel === FALSE) {
+            return FALSE;
+        }
+
+        $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
+                    'service' => MessageTemplate::SERVICE_RESET_PASSWORD
+        ]);
+
+        if ($templateModel === NULL) {
+            return FALSE;
+        }
+
+        $resetPasswordLink = Yii::$app->urlManager->createAbsoluteUrl(['/auth/reset-password','token' => $studentModel->password_reset_token]);
+        $templateParams = [
+            'name' => $studentModel->name,
+            'staticPath' => $this->staticPath,
+            'content' => $templateModel['template'],
+            'resetLink' => $resetPasswordLink
+        ];
+        
+        $emailParams = [
+            'toName' => $studentModel->name,
+            'toEmail' => $studentModel->email,
+            'template' => $this->_buildTemplate($templateParams),
+            'subject' => 'Reset Password'
+        ];
+        
+        return $this->__sendEmail($emailParams);
+    }
+    
+    public function sendRegistrationOtpEmail($email, $studentName)
+    {
+        
+        $emailOtp = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::EMAIL_OTP);
+        
+        //send email
+        $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
+                    'service' => MessageTemplate::SERVICE_OTP
+        ]);
+        
+        if ($templateModel === NULL) {
+            return FALSE;
+        }
+        
+        $templateParams = [
+            'name' => $studentName,
+            'otp' => $emailOtp[1],
+            'staticPath' => Yii::$app->params['staticHttpPath'],
+            'siteUrl' => \yii\helpers\Url::base(TRUE),
+            'content' => $templateModel['template']
+        ];
+        
+        $emailParams = [
+            'toName' => $studentName,
+            'toEmail' => $email,
+            'template' => !empty($templateModel['template']) ? Yii::$app->template->GenerateTemplate($templateParams) : Yii::$app->template->OtpSmsMessage($emailOtp[1]),
+            'subject' => 'OTP for verification'
+        ];
+        
+        $this->__sendEmail($emailParams);
+    }
 
     public function sendRejectAdmissionEmail($studentId, $commentId)
     {
