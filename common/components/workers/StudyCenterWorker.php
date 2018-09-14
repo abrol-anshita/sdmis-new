@@ -140,7 +140,13 @@ class StudyCenterWorker
                         continue;
                     }
                     
-                    $seats = 0;
+                    $seats = $studyCenterData[25];
+                    if(!empty($seats) && !is_int($seats)){
+                        $errors[] = "No of seats should be integer: {$studyCenterData[25]} .";
+                        $failedRecords++;
+                        continue;
+                    }
+                    
                     $isActive = strtolower(trim($studyCenterData[116])) == 'y' ? 1 : 0;
                     $isDeleted = 0;
 
