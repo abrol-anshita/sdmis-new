@@ -2046,6 +2046,9 @@ class RegistrationForm extends \yii\base\Model {
                 $student->form_step = 5;
 //                $student->is_document_uploaded = 1;
             }
+            if($student->application_status == \common\models\Student::APPLICATION_STATUS_DOC_REQUIRED){
+                $student->application_status = \common\models\Student::APPLICATION_STATUS_PENDING;
+            }
             $student->save();
         }
     }
