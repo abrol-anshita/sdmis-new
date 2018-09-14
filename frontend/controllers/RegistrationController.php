@@ -648,26 +648,25 @@ class RegistrationController extends AppController {
             $studentExamDates = \common\models\ExamOnDemand::getStudentExamDates($postData['examCenterId']);
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             if (!empty($examCenterDates)) {
-//                foreach ($examCenterDates as $key => $value)
-//                    break;
+
                 $date = Date('Y-m-d');
                 $month = date("n", strtotime($date));
                 $year = date("Y", strtotime($date));
                 $prevMonth = $month - 1;
                 $nextMonth = $month + 1;
-                if (!empty($postData['nextMonth']) && is_int($postData['nextMonth'])) {
+                if (!empty($postData['nextMonth'])) {
                     $month = $postData['nextMonth'];
                     $prevMonth = $month - 1;
                     $nextMonth = $month + 1;
                 }
-                if (!empty($postData['prevMonth']) && is_int($postData['prevMonth'])) {
+                if (!empty($postData['prevMonth'])) {
                     $month = $postData['prevMonth'];
                     $prevMonth = $month - 1;
                     $nextMonth = $month + 1;
                 }
                 $seats = $examCenterDetail['seats_available'];
                 $calendar = $this->renderPartial('partials/_calendar', [
-                    'month' => $month,
+                    'month' => (int)$month,
                     'year' => $year,
                     'examCenterDates' => $examCenterDates,
                     'studentExamDates' => $studentExamDates,
