@@ -22,6 +22,9 @@ class Stream extends BaseStream
     const STREAM_2CODE = 2 ;
     const STREAM_3CODE = 3;
     const STREAM_4CODE = 4;
+    
+    const STREAM1_BLOCK1_ENDTIME = '2018-09-15 24:00:00';
+
     /**
      * @inheritdoc
      */

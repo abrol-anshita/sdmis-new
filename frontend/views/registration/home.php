@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use yii\helpers\Url;
+use common\models\Stream;
 $this->registerJs('RegistrationController.createUpdate();');
 $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
 ?>
@@ -27,10 +28,11 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                         <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-1.jpg" class="img-fluid">
                     </figure>
                 </div>
+                <?php $blockCode = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);?>
                 <div class="streams__wrapper-stream">
                     <ul class="nav nav-tabs main--tabs">
                         <li class="nav-item">
-                            <a class="nav-link active" data-toggle="tab" href="#tab1">Stream 1 (Block -1)</a>
+                            <a class="nav-link active" data-toggle="tab" href="#tab1">Stream 1 (Block -<?= $blockCode; ?>)</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" data-toggle="tab" href="#tab2">On Demand</a>
@@ -61,8 +63,9 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                 </ul>
                                 <div class="sub-content">
                                     <?php if (Yii::$app->student->isGuest): ?>
+                                    
                                         <div class="sub-content--area first" id ="sub11C">
-                                            <h4 class="text-center">You are registering for Stream 1 (Block-1)</h4>
+                                            <h4 class="text-center">You are registering for Stream 1 (Block-<?= $blockCode; ?>)</h4>
                                             <div class="stream__data">
                                                 <p>After reading the instructions click on the "Register" button in the Stream 1 block 1 section. This will display some other important instructions and a declaration. Read the instructions/declaration and then click on Proceed. The learner can click on Cancel button if he/she does not want to continue the process.</p>
                                                 <div class="is__button--left"> 
@@ -71,7 +74,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                             </div>
                                             <?php $form = ActiveForm::begin(['id' => 'SelectStreamForm']); ?>
                                             <input hidden="true" name="stream"  value="1" type="text" />
-                                            <input hidden="true" name="block" value="<?= \common\models\Block::getActiveBlock(1); ?>" type="text" />
+                                            <input hidden="true" name="block" value="<?= $blockCode; ?>" type="text" />
                                             <?= Yii::$app->student->isGuest ? Html::submitButton('Click here to Register', ['class' => 'button blue']) : '' ?>
                                             <?php ActiveForm::end(); ?>
                                         </div>
