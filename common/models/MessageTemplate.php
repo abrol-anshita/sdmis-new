@@ -11,6 +11,7 @@ class MessageTemplate extends BaseMessageTemplate
     const TEMPLATE_EMAIL = 'EMAIL';
     const TEMPLATE_SMS = 'SMS';
     const TEMPLATE_DOC_REASON = 'DOC';
+    
     const SERVICE_OTP = 'otp';
     const SERVICE_LOGIN_DETAIL = 'login_detail';
     const SERVICE_RESET_PASSWORD = 'reset_password';

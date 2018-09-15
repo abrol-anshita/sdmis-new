@@ -465,12 +465,29 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/list-type']),
                         'name' => 'List Type'
+                    ]
+                ]
+            ],
+            'template' => [
+                'icon' => 'fa fa-cogs',
+                'url' => 'javascript:void()',
+                'name' => 'Template',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/template/email']),
+                        'name' => 'Email'
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/admin/template']),
-                        'name' => 'Email/Doc Template'
+                        'url' => Url::toRoute(['/admin/template/sms']),
+                        'name' => 'Sms'
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/template/reason-message']),
+                        'name' => 'Document'
+                    ]
                 ]
             ]
         ];
