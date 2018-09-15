@@ -768,6 +768,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         $queryParams['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
         $queryParams['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $queryParams['enrollmentIsNotNull'] = TRUE;
+        $queryParams['orderBy'] = ['exam_on_demand.proposed_date' => SORT_ASC];
 
         $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($model->id, $queryParams);
 
