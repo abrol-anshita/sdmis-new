@@ -148,7 +148,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                             <td rowspan="4">October/November, 2019</td> 
                                                         </tr>
                                                         <tr> 
-                                                            <td>1st January to 15th February</td> 
+                                                            <td>1st February to 15th February</td> 
                                                             <td>with late fee of Rs. 200/-</td>  
                                                         </tr>
                                                         <tr> 
