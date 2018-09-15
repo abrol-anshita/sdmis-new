@@ -113,7 +113,7 @@ class DeletedPaidStudent extends BaseDeletedPaidStudent
             foreach ($deletedPaidStudentData['student_notification'] as $value) {
                 $studentNotification = new \common\models\Notification();
                 $studentNotification->setAttributes($value);
-                $studentNotification->id = $value['id'];;
+                $studentNotification->id = $value['id'];
                 if($studentNotification->validate()){
                     $studentNotification->save();
                 }else{
@@ -187,6 +187,7 @@ class DeletedPaidStudent extends BaseDeletedPaidStudent
             foreach ($deletedPaidStudentData['student_transactions'] as $value) {
                 $transaction = new \common\models\Transaction();
                 $transaction->setAttributes($value);
+                $transaction->beanstalk_job_id = NULL;
                 $transaction->id = $value['id'];
                 if($transaction->validate()){
                     $transaction->save();

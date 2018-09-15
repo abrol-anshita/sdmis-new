@@ -385,17 +385,18 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 $deletedPaidStudentData =  \common\models\DeletedPaidStudent::getDataForRestore($id);
 
                 $studentModel->setAttributes($deletedPaidStudentData['studentData'], false);
-                    if ($studentModel->validate() && $studentModel->save()) {
-                        $result = \common\models\DeletedPaidStudent::restoreRelatedData($deletedPaidStudentData);
-                        // After restore, the record should be removed from deleted_paid_student table
-                        if($result == true){
-                            \Yii::$app->db->createCommand()->delete('deleted_paid_student', ['id' => $id])->execute();
-                        }
-                        $transaction->commit();
-                        $this->setSuccessMessage('Student restored successfully.');
-                        return $this->redirect(\yii\helpers\Url::toRoute(['student/deleted-index']));
+                $studentModel->beanstalk_job_id = NULL;
+                if ($studentModel->validate() && $studentModel->save()) {
+                    $result = \common\models\DeletedPaidStudent::restoreRelatedData($deletedPaidStudentData);
+                    // After restore, the record should be removed from deleted_paid_student table
+                    if($result == true){
+                        \Yii::$app->db->createCommand()->delete('deleted_paid_student', ['id' => $id])->execute();
                     }
-                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($studentModel, ['header' => '']));
+                    $transaction->commit();
+                    $this->setSuccessMessage('Student restored successfully.');
+                    return $this->redirect(\yii\helpers\Url::toRoute(['student/deleted-index']));
+                }
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($studentModel, ['header' => '']));
             }
             catch (\Exception $ex) {
                 $transaction->rollBack();
