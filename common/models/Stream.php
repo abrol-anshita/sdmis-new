@@ -22,6 +22,10 @@ class Stream extends BaseStream
     const STREAM_2CODE = 2 ;
     const STREAM_3CODE = 3;
     const STREAM_4CODE = 4;
+    
+    const STREAM1_BLOCK1_ENDTIME = '2018-09-15 24:00:00';
+    const STREAM1_BLOCK1_CODE = 1;
+
     /**
      * @inheritdoc
      */
@@ -98,15 +102,18 @@ class Stream extends BaseStream
         return 'Invalid Value';
     }
     
-    public static function getStreamReference($streamCode)
+    public static function getStreamReference($studentModel)
     {
-        if($streamCode === 1){
+        $streamCode = $studentModel->stream_code;
+        if($streamCode === self::STREAM_1CODE && $studentModel->block_code == 1){
             return 'A';
-        }elseif ($streamCode === 2) {
+        }elseif ($streamCode === self::STREAM_1CODE && $studentModel->block_code == 2) {
+            return 'N';
+        }elseif ($streamCode === self::STREAM_2CODE) {
             return 'B';
-        }elseif ($streamCode === 3) {
+        }elseif ($streamCode === self::STREAM_3CODE) {
             return 'C';
-        }elseif ($streamCode === 4) {
+        }elseif ($streamCode === self::STREAM_4CODE) {
             return 'D';
         }
     }

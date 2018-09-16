@@ -22,6 +22,11 @@ use common\models\base\Block as BaseBlock;
  */
 class Block extends BaseBlock
 {
+    
+    const BLOCK_1CODE = 1;
+    const BLOCK_2CODE = 2;
+    const BLOCK_3CODE = 3;
+    
     /**
      * @inheritdoc
      */
@@ -117,17 +122,22 @@ class Block extends BaseBlock
             'selectCols' => ['block.*', 'block_date.*'],
             'joinBlockDate' => true,
             'streamCode' => $streamCode,
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ];
         $blockData = self::findByParams($params);
         if(empty($blockData)){
             return;
         }
-//        $currentDateTime = Date('Y-m-d H:i:s');
-//        $startDateTime =  Date('Y-m-d 00:00:00', strtotime($blockData['start_date']));
-//        $endDateTime = Date('Y-m-d 24:00:00', strtotime($blockData['end_date']));
-//        if($currentDateTime > $startDateTime && $currentDateTime < $endDateTime){
-            return $blockData['code'];
-//        }
-//        return;
+        $currentDateTime = date('Y-m-d H:i:s');
+        $blockCode = NULL;
+        foreach ($blockData as $key => $value) {
+            $startDateTime =  date('Y-m-d 00:00:00', strtotime($value['start_date']));
+            $endDateTime = date('Y-m-d 24:00:00', strtotime($value['extension_date']));
+            if($currentDateTime > $startDateTime && $currentDateTime < $endDateTime){
+                $blockCode =  $value['code'];
+                break;
+            }
+        }
+        return $blockCode;
     }
 }
