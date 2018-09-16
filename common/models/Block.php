@@ -22,6 +22,11 @@ use common\models\base\Block as BaseBlock;
  */
 class Block extends BaseBlock
 {
+    
+    const BLOCK_1CODE = 1;
+    const BLOCK_2CODE = 2;
+    const BLOCK_3CODE = 3;
+    
     /**
      * @inheritdoc
      */
