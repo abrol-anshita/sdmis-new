@@ -20,11 +20,13 @@ class SearchController extends AppController
                 $studentHallTicket = $model->search(); 
                 if (!empty($studentHallTicket)) {
                     if ($model->type == \frontend\models\HallTicketForm::TYPE_THEORY) {
+                        $this->layout = FALSE;
                         return $this->render('hall-ticket', [
                                     'student' => $studentHallTicket
                         ]);
                     }
                     else {
+                        $this->layout = FALSE;
                         return $this->render('practical-hall-ticket', [
                                     'student' => $studentHallTicket
                         ]);
