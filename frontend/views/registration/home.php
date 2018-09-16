@@ -6,7 +6,7 @@ use yii\helpers\Url;
 $this->registerJs('RegistrationController.createUpdate();');
 $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
 ?>
-<div class="onload__wrapper">
+<!--<div class="onload__wrapper">
     <div class="onload__wrapper--content text-center">
         <span class="fa fa-close close"></span>
         <figure> 
@@ -14,7 +14,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
         </figure>
         <button type="submit" class="button blue button--small continue2home button--radius">Continue to home</button>
     </div>
-</div>
+</div>-->
 <div class="streams__wrapper">
     <div class="container">
         <div class="row">
