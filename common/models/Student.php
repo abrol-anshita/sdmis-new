@@ -839,7 +839,7 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         $regionalCode = substr($studentModel->regional_code, -2);
-        $stream = Stream::getStreamReference($studentModel->stream_code);
+        $stream = Stream::getStreamReference($studentModel);
         if (empty($stream)) {
             throw new \components\exceptions\AppException('Sorry, You are unable to generate reference number due to invalid or missing stream.');
         }
