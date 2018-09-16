@@ -108,6 +108,15 @@ class AuthController extends AdminController
             }
             else {
                 $params['streamCode'] = $queryParams['stream'];
+                if ($params['streamCode'] == 11) {
+                    $params['streamCode'] = \common\models\Stream::STREAM_1CODE;
+                    $params['blockCode'] = \common\models\Block::BLOCK_1CODE;
+                }
+                // Stream 1 Block 2
+                if ($params['streamCode'] == 12) {
+                    $params['streamCode'] = \common\models\Stream::STREAM_1CODE;
+                    $params['blockCode'] = \common\models\Block::BLOCK_2CODE;
+                }
             }
         }
         
@@ -140,15 +149,6 @@ class AuthController extends AdminController
         
         if(isset($queryParams['stream']) && !empty($queryParams['stream'])) {
             $params['streamCode'] = $queryParams['stream'];  
-            if($params['streamCode'] == 11) {
-                $params['streamCode'] = \common\models\Stream::STREAM_1CODE;
-                $params['blockCode'] = \common\models\Block::BLOCK_1CODE;
-            }
-            // Stream 1 Block 2
-            if($params['streamCode'] == 12) { 
-                $params['streamCode'] = \common\models\Stream::STREAM_1CODE;
-                $params['blockCode'] = \common\models\Block::BLOCK_2CODE;
-            }
         }
         else {
             $params['inStreamCode'] = [
