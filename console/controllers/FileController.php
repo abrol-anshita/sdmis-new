@@ -17,9 +17,9 @@ class FileController extends \yii\console\Controller
     {
         // $this->__tenthTheory();
         // $this->__twelfthTheory();
-        $this->__centers();
-        $this->__tenthPractical();
-        $this->__twelfthPractical();
+       // $this->__centers();
+       // $this->__tenthPractical();
+     //  $this->__twelfthPractical();
 
         echo 'done';
         die;
@@ -46,16 +46,18 @@ class FileController extends \yii\console\Controller
             if ($type == HallTicketCenter::TYPE_THEORY) {
                 $model->TYPE = HallTicketCenter::TYPE_THEORY;
                 foreach ($columns as $column) {
-                    $model->{strtoupper($column)} = $record->{$column};
+                   $model->{strtoupper($column)} = (string) $record->{$column};
                 }
             }
             else {
                 $model->TYPE = HallTicketCenter::TYPE_PRACTICAL;
                 foreach ($columns as $column) {
-                    $model->{strtoupper($column)} = $record->{$column};
+                    $model->{strtoupper($column)} = (string)$record->{$column};
                 }
             }
-            $model->save();
+            if(!$model->save()) {
+                print_r($model->errors); die;
+            }
         }
         echo 'DONE';
         die;

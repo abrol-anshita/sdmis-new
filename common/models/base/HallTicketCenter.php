@@ -10,18 +10,18 @@ use Yii;
  * @property string $REGION
  * @property string $R_NAME
  * @property string $TYPE
- * @property int $CENT_NOX
- * @property int $CENT_NOXII
+ * @property string $CENT_NOX
+ * @property string $CENT_NOXII
  * @property string $AINO_P
  * @property string $CENT
- * @property int $NO_STD
+ * @property string $NO_STD
  * @property string $CENT_NAME
  * @property string $CENT_ADD1
  * @property string $CENT_ADD2
  * @property string $CENT_ADD3
  * @property string $CENT_ADD4
  * @property string $CENT_ADD5
- * @property int $CENT_PIN
+ * @property string $CENT_PIN
  */
 class HallTicketCenter extends \yii\db\ActiveRecord
 {
@@ -40,9 +40,8 @@ class HallTicketCenter extends \yii\db\ActiveRecord
     {
         return [
             [['TYPE'], 'string'],
-            [['CENT_NOX', 'CENT_NOXII', 'NO_STD', 'CENT_PIN'], 'integer'],
-            [['REGION'], 'string', 'max' => 20],
-            [['R_NAME'], 'string', 'max' => 100],
+            [['REGION', 'CENT_PIN'], 'string', 'max' => 20],
+            [['R_NAME', 'CENT_NOX', 'CENT_NOXII', 'NO_STD'], 'string', 'max' => 100],
             [['AINO_P', 'CENT', 'CENT_NAME', 'CENT_ADD1', 'CENT_ADD2', 'CENT_ADD3', 'CENT_ADD4', 'CENT_ADD5'], 'string', 'max' => 255],
         ];
     }
