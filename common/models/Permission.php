@@ -48,6 +48,9 @@ class Permission extends BasePermission
     
     const FEES = 'FEES';
     const FEE_DETAIL = 'FEE_DETAIL';
+    
+    const ESERVICE = 'ESERVICE';
+    const ESERVICE_DETAIL = 'ESERVICE_DETAIL';
 
    
    
@@ -125,7 +128,9 @@ class Permission extends BasePermission
             self::USER => 'User',
             self::PERMISSION => 'Permission',
             self::LISTTYPE => 'List Type',
-            self::EXISTING_STUDENT => 'Existing Student'
+            self::EXISTING_STUDENT => 'Existing Student',
+            self::ESERVICE => 'E-service',
+            self::ESERVICE_DETAIL => 'E-Service Detail'
         ];
     }
     
