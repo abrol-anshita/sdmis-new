@@ -77,6 +77,8 @@ ul li, ol li {
         @include padding(20 20 30);
         width: calc(#{$viewportSize} - 50px);
     }
+    
+    
 } 
 .tessst {
     overflow:hidden;
