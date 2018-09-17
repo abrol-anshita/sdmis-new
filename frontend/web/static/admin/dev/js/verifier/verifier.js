@@ -351,7 +351,68 @@ var VerifierController = (function ($) {
                     });
                 });
             });
-        }
+        },
+        cancelVerification: function () {
+            $('.cancelVerification').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var guid = elem.data('guid');
+                var term = elem.html();
+                var message;
+                if (typeof guid === 'undefined' || guid === '') {
+                    return;
+                }
+                var url = elem.closest('.action-btn').data('url');
+                if (typeof url === 'undefined' || url === '') {
+                    url = 'student';
+                }
+                message = "Do you really want to "+ term +" ?";
+                
+                message += '<div class="form-group has-margin-top-20">'+
+                                '<textarea class="form-conrol confirm-message" placeholder="Write a message..."></textarea>'+
+                            '</div>';
+                bootbox.confirm({
+                    title: "Confirm",
+                    message: message,
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            var message = $('.confirm-message').val();
+                            $.ajax({
+                                type: 'POST',
+                                url: baseHttpPath + '/'+url+'/cancel-verification',
+                                dataType: 'json',
+                                data: {studentGuid: guid, message: message,  _csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                      window.location = window.location;
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    $().showScreenLoader();
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    $().hideScreenLoader();
+                                }
+                            });
+                        }
+                    }
+                });
+            });
+        },
     };
 }(jQuery));
 
@@ -362,6 +423,7 @@ VerifierController.Summary = (function ($) {
         VerifierController.verifyAdmission();
         VerifierController.confirmAdmission();
         VerifierController.reApproveDocument();
+        VerifierController.cancelVerification();
     };
     return {
         init: function () {

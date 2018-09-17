@@ -38,7 +38,11 @@ $isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole()|| 
             <a href="javascript:void(0);" class="button red small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</a>
 
             <a href="javascript:void(0);" class="button grey small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</a>
-
+            
+            <?php if($model->application_status === Student::APPLICATION_STATUS_VERIFIED): ?>
+                <a href="javascript:void(0);" class="button red small pull-right cancelVerification has-margin-right-10" data-guid='<?= $model->guid ?>'>Cancel Verification</a>
+            <?php endif; ?>
+                
         <?php endif; ?>
     </div>
 <?php endif; ?>
@@ -55,6 +59,10 @@ $isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole()|| 
             <a href="javascript:void(0);" class="button red small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</a>
 
             <a href="javascript:void(0);" class="button grey small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</a>
+            
+            <?php if($model->application_status === Student::APPLICATION_STATUS_VERIFIED): ?>
+                <a href="javascript:void(0);" class="button red small pull-right cancelVerification has-margin-right-10" data-guid='<?= $model->guid ?>'>Cancel Verification</a>
+            <?php endif; ?>
 
        <?php endif; ?>
     </div>

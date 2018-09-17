@@ -921,5 +921,74 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                     'guid' => $guid
         ]);
     }
+    
+    public function actionCancelVerification()
+    {
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        
+        if (!Yii::$app->user->hasMakerRole() 
+                   && !Yii::$app->user->hasOnDemandMakerRole()
+                   && !Yii::$app->user->hasSubAdminRole()
+                   && !Yii::$app->user->hasAdminRole()) {
+           throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
+        }
+
+        $model = $this->findByModel($postParams['studentGuid']);
+        $this->__validateAccess($model);
+
+        $updateAttr = [];
+        
+        if (Yii::$app->user->hasMakerRole() 
+                || Yii::$app->user->hasOnDemandMakerRole()
+                || Yii::$app->user->hasSubAdminRole()
+                || Yii::$app->user->hasAdminRole()) {
+            
+            if ($model->application_status !== Student::APPLICATION_STATUS_VERIFIED) {
+                throw new \components\exceptions\AppException('Oops! Wrong Operation.');
+            }
+            
+            if ($model->application_status === Student::APPLICATION_STATUS_PENDING) {
+                throw new \components\exceptions\AppException('Oops! Student admission has been already pending.');
+            }
+            
+            $model->verified_by = NULL;
+            $model->verified_on = NULL;
+            $model->application_status = Student::APPLICATION_STATUS_PENDING;
+            $updateAttr = ['verified_by', 'verified_on', 'application_status'];
+        }
+
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+            if ($model->save(TRUE, $updateAttr)) {
+                //Generate Student Roll Number
+                if (Yii::$app->user->hasMakerRole() 
+                        || Yii::$app->user->hasOnDemandMakerRole()
+                        || Yii::$app->user->hasSubAdminRole()
+                        || Yii::$app->user->hasAdminRole()) {
+                    
+                        $message = 'Verification Cancelled';
+                        $type = \common\models\Notification::TYPE_VERIFICATION_CANCELLED;
+                        
+                        $data = [
+                            'student_id' => $model->id,
+                            'type' => $type,
+                            'message' => isset($postParams['message']) && !empty($postParams['message']) ? $postParams['message'] : $message,
+                            'user_created_by' => Yii::$app->user->id
+                        ];
+                        (new \common\models\Notification)->saveNotification($data);
+                }
+            }
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
 
 }

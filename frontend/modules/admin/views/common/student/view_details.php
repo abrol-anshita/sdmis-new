@@ -88,7 +88,7 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
             <?php endif; ?>
             
             <?php if($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED):?>
-                <?= $this->render('partials/_action-btn.php', ['model' => $model, 'studentDocuments' => $studentDocuments]) ?>
+                <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
             <?php endif;?>
             <div class="fullwidth">
                 <a class="button blue pull-left small" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank"> <i class="fa fa-list" aria-hidden="true"></i> Admin Comments </a>
