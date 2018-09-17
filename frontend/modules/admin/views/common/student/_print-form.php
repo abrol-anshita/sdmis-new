@@ -453,13 +453,28 @@
                                             </table>
                                             <table width="100%" cellpadding="0" cellspacing="0" class="detailTable twoColumn">
                                                 <?php if (!empty($studentExamCentes)) { ?>
+                                                    <thead>
+                                                        <tr>
+                                                            <td>
+                                                                <span>Name</span>    
+                                                            </td>
+                                                            <td>
+                                                                <span>Subject</span>    
+                                                            </td>
+                                                            <td>
+                                                                <span>Proposed Date</span>    
+                                                            </td>
+                                                            <td>
+                                                                <span>Confirm Date</span>    
+                                                            </td>
+                                                        </tr>
+                                                    </thead>
                                                     <?php foreach ($studentExamCentes as $examCenter): ?>
                                                         <tr>
-                                                            <td colspan="2"><strong style="width:15%">Name</strong> <span style="width:83%">: <?= $examCenter['name']; ?></span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>Subject</strong> <span>: <?= $examCenter['subject_code'] ?> - <?= $examCenter['subjectName'] ?></span></td>
-                                                            <td><strong>Proposed Date</strong> <span>: <?= date('d-m-Y', strtotime($examCenter['proposed_date'])) ?></span></td>
+                                                            <td><?= $examCenter['name']; ?></td>
+                                                            <td><?= $examCenter['subject_code'] ?> - <?= $examCenter['subjectName'] ?></td>
+                                                            <td><?= !empty($examCenter['proposed_date']) ? date('d-m-Y', strtotime($examCenter['proposed_date'])) : '' ?></td>
+                                                            <td><?= !empty($examCenter['confirm_date']) ? date('d-m-Y', strtotime($examCenter['confirm_date'])) : '' ?></td>
                                                         </tr>
                                                     <?php endforeach; ?>
                                                 <?php } ?>
