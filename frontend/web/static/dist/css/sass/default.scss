@@ -66,16 +66,56 @@ ul li, ol li {
     min-height: calc(100vh - 181px);
     @include margin(20 0); 
 }
-.check__element { 
-    background: $white none repeat scroll 0 0 !important;
-    border: 1px solid $border;
-    @include border-radius(2px);
-    margin: 0px auto; 
-    @include padding(30);
-    width: 620px !important;
-    @media #{$media-ipadSmall} {
-        @include padding(20 20 30);
-        width: calc(#{$viewportSize} - 50px);
+.check__element {
+    min-height: calc(100vh - 221px);
+    @include flexbox();
+    @include align-items(center);
+    @include justify-content(center);
+    @include flex-direction(column,vertical);
+    
+    &-content {
+        background: $white none repeat scroll 0 0 !important;
+        border: 1px solid $border;
+        @include border-radius(2px);
+        margin: 0px auto; 
+        @include padding(30);
+        max-width: 620px;
+        width: $viewportSize; 
+        text-align: center;
+        @media #{$media-ipadSmall} {
+            @include padding(20 20 30);
+            width: calc(#{$viewportSize} - 50px); 
+        }
+        
+        figure {
+            width: $viewportSize;
+            text-align: center;
+            @include margin-bottom(20);
+        }
+        .title {
+            text-transform: uppercase;
+            color: $darkBlue2;
+            @include margin-bottom(20);
+        }
+        .form-group {
+            text-align: left;
+        }
+        &-note {
+            @include margin(20 0);
+            p {
+                text-align: left;
+                letter-spacing: 0.3px;
+                color: $grey2;
+            }
+        }
+    }
+    .note--msg {
+        max-width: 1170px;
+        @include margin(50 0);
+        letter-spacing: 0.3px;
+        text-align: center;
+        @include font-size(14);
+        width: $viewportSize;
     }
 } 
 .tessst {
