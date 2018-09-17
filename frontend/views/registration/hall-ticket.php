@@ -55,15 +55,16 @@ size:portrait;
     <tr>
       <td width="100%"  valign="top" align="left" style="padding-top:15px; padding-bottom:22px;"><table style="width:100%;" cellspacing="0" cellpadding="0">
           <tr>
-            <td style="width:71%; padding:3mm; background:#bbbbbb;" valign="top" align="left"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+<!--            <td style="width:71%; padding:3mm; background:#bbbbbb;" valign="top" align="left"><table width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td valign="top" style="width:21%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:11pt; font-weight:bold;">Examination</td>
                   <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:11pt; font-weight:bold;"> <?= Yii::$app->student->identity->academic_year_code; ?></td>
                   <td valign="top"  style="width:75%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:11pt; line-height:140%;"></td>
                 </tr>
               </table></td>
-            <td style="width:1%; background:#fff;" valign="top" align="left"></td>
-            <td style="width:28%; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle">Hall Ticket (On Demand)</td>
+            <td style="width:1%; background:#fff;" valign="top" align="left"></td>-->
+            <td style="width:62%; text-align:right; color:#fff; font-size:11pt; padding: 10px 0px; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle">Hall Ticket (On Demand)</td>
+            <td style="width:38%; text-align:right; color:#fff; font-size:11pt; padding: 10px 15px; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><?= date('d-F-Y h:m:s') ?></td>
           </tr>
         </table></td>
     </tr>
@@ -121,9 +122,8 @@ size:portrait;
                 </tr>-->
               </table>
             </td>
-            <td style="width:27%; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left">
-                <img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/qr-code-big.png" style="margin-left:10mm;"
-              />
+            <td style="width:auto; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; position: absolute; top: 312px; left: 51%; margin-left: -50px;" valign="top" align="left">
+                <img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/qr-code-big.png" width="90" height="90"/>
             </td>
             <td style="width:18%;  padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; color:#000;" align="center" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
