@@ -48,8 +48,13 @@ if (!file_exists($studentPhoto)) {
             }
             img.icone {
                 width: 122px;
-                height: 157px;
+                height: 140px;
                 overflow:hidden;
+                -webkit-object-fit: cover;
+                -moz-object-fit: cover;
+                -o-object-fit: cover;
+                -ms-object-fit: cover;
+                object-fit: cover;              
             }
             img.sign {
                 width: 50px;
