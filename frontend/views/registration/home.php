@@ -81,37 +81,71 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     <?php endif; ?>
                                     <div class="sub-content--area <?= !Yii::$app->student->isGuest ? 'first' : '' ?>" id ="sub12C">
                                         <div class="stream__data"> 
-                                            <h4>Eligibility Criteria</h4> 
-                                            <div class="data--table">
-                                                <table class="table table-bordered table-responsive"> 
-                                                    <tbody>
-                                                        <tr>
-                                                            <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st July 2018 (born on or before 31.07.2004)</td> 
-                                                        </tr>
-                                                        <tr>
-                                                            <td>A learner who has passed class VIII and has valid proof of attaining 14 years of age can apply for registration to the Secondary Course.</td> 
-                                                        </tr>
-                                                        <tr>
-                                                            <td>A learner giving a self-certificate "I have studied enough to be able to pursue secondary course" is also eligible for admission to the Secondary Course.</td> 
-                                                        </tr>
-                                                        <tr>
-                                                            <td>A learner who had studied at the secondary level can also seek admission in NIOS either to complete his course or to improve his performance.</td> 
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                            <div class="data--table">
-                                                <table class="table table-bordered table-responsive"> 
-                                                    <tbody>
-                                                        <tr>
-                                                            <td><strong>Sr. Secondary</strong>: The minimum age to take admission in the Senior Secondary Course is 15 years. As on 31st July, 2018 (born on or before 31.07.2003)</td> 
-                                                        </tr>
-                                                        <tr>
-                                                            <td>In order to take admission in the Senior Secondary course, the learner must have passed the Secondary course from a recognised Board.</td> 
-                                                        </tr> 
-                                                    </tbody>
-                                                </table>
-                                            </div>   
+                                            <h4>Eligibility Criteria</h4>
+                                            <?php if($blockCode == 1): ?>
+                                                <div class="data--table">
+                                                    <table class="table table-bordered table-responsive"> 
+                                                        <tbody>
+                                                            <tr>
+                                                                <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st July 2018 (born on or before 31.07.2004)</td> 
+                                                            </tr>
+                                                            <tr>
+                                                                <td>A learner who has passed class VIII and has valid proof of attaining 14 years of age can apply for registration to the Secondary Course.</td> 
+                                                            </tr>
+                                                            <tr>
+                                                                <td>A learner giving a self-certificate "I have studied enough to be able to pursue secondary course" is also eligible for admission to the Secondary Course.</td> 
+                                                            </tr>
+                                                            <tr>
+                                                                <td>A learner who had studied at the secondary level can also seek admission in NIOS either to complete his course or to improve his performance.</td> 
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <div class="data--table">
+                                                    <table class="table table-bordered table-responsive"> 
+                                                        <tbody>
+                                                            <tr>
+                                                                <td><strong>Sr. Secondary</strong>: The minimum age to take admission in the Senior Secondary Course is 15 years. As on 31st July, 2018 (born on or before 31.07.2003)</td> 
+                                                            </tr>
+                                                            <tr>
+                                                                <td>In order to take admission in the Senior Secondary course, the learner must have passed the Secondary course from a recognised Board.</td> 
+                                                            </tr> 
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            <?php endif; ?>
+                                            <?php if($blockCode == 2): ?>
+                                                <div class="data--table">
+                                                    <table class="table table-bordered table-responsive"> 
+                                                        <tbody>
+                                                            <tr>
+                                                                <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st January 2019 (born on or before 31/01/2005)</td> 
+                                                            </tr>
+                                                            <tr>
+                                                                <td>A learner who has passed class VIII and has valid proof of attaining 14 years of age can apply for registration to the Secondary Course.</td> 
+                                                            </tr>
+                                                            <tr>
+                                                                <td>A learner giving a self-certificate "I have studied enough to be able to pursue secondary course" is also eligible for admission to the Secondary Course.</td> 
+                                                            </tr>
+                                                            <tr>
+                                                                <td>A learner who had studied at the secondary level can also seek admission in NIOS either to complete his course or to improve his performance.</td> 
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <div class="data--table">
+                                                    <table class="table table-bordered table-responsive"> 
+                                                        <tbody>
+                                                            <tr>
+                                                                <td><strong>Sr. Secondary</strong>: The minimum age to take admission in the Senior Secondary Course is 15 years as on 31st January 2019 (born on or before 31/01/2004)</td> 
+                                                            </tr>
+                                                            <tr>
+                                                                <td>In order to take admission in the Senior Secondary course, the learner must have passed the Secondary course from a recognised Board.</td> 
+                                                            </tr> 
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            <?php endif; ?>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id ="sub13C">
