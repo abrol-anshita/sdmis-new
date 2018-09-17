@@ -96,9 +96,14 @@ if (!file_exists($studentPhoto)) {
                 <tr>
                     <td width="100%"  valign="top" align="left" style="padding-top:15px; padding-bottom:22px;">
                         <table style="width:100%;" cellspacing="0" cellpadding="0">
-                            <tr> 
-                                <td style="width:28%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle">Examination Hall Ticket Practical <span style="float: right; "><?= ($student['COURSE_CODE'] == 2) ? 'Secondary' : 'Sr. Secondary' ?></span></td>
+                            <tr>
+                                <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--type">Practical</span></td>
+                                <td style="width:50%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--info">Sept - Oct 2018 Examination</span></td>
+                                <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--course"><?= ($student['COURSE_CODE'] == 2) ? 'Secondary' : 'Sr. Secondary' ?></span></td>
                             </tr>
+<!--                            <tr> 
+                                <td style="width:28%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle">Examination Hall Ticket Practical <span style="float: right; "><?= ($student['COURSE_CODE'] == 2) ? 'Secondary' : 'Sr. Secondary' ?></span></td>
+                            </tr>-->
                         </table>
                     </td>
                 </tr>
@@ -156,8 +161,8 @@ if (!file_exists($studentPhoto)) {
                     <td>
                         <table  cellspacing="0" style="width:100%; margin-top: 20px;  border: solid 0.264583333mm #000000;">
                             <tr>
-                                <td align="center"  style="width:20%; border-right: 1px solid #000000;  font-size:10pt; font-weight:bold; padding:2mm; text-align:center;">Center Number<br>Address</td>
-                                <td align="center"  style="width:80%; font-size:10pt;   padding:2mm; text-align:left;">
+                                <td align="center"  style="width:20%; border-right: 1px solid #000000;  font-size:9pt; font-weight:bold; padding:2mm; text-align:center;">Exam Center<br>Address</td>
+                                <td align="center"  style="width:80%; font-size:9pt; line-height:1.5;  padding:2mm; text-align:left;">
                                     <span class="center-number"><?= ($student['COURSE_CODE'] == 2) ? $student['CENT_NOX'] : $student['CENT_NOXII'] ?></span><br><span class="address"><?= $student['CENT_NAME'] ?> <?= $student['CENT_ADD1'] ?> <?= (!empty($student['CENT_ADD2'])) ? $student['CENT_ADD2'] : '' ?><?= (!empty($student['CENT_ADD3'])) ? $student['CENT_ADD3'] : '' ?><?= (!empty($student['CENT_ADD4'])) ? $student['CENT_ADD4'] : '' ?><?= (!empty($student['CENT_ADD5'])) ? $student['CENT_ADD5'] : '' ?><?= (!empty($student['CENT_PIN'])) ? '  ' . $student['CENT_PIN'] : '' ?></span>
                                 </td>
                             </tr> 
@@ -167,43 +172,43 @@ if (!file_exists($studentPhoto)) {
                 <tr>
                     <td style="padding-top:5mm; padding-bottom:4mm"><table  cellspacing="0" style="width:100%;  border: solid 0.264583333mm #000000;">
                             <tr>
-                                <td align="center"  style="width:14%; font-size:10pt; font-weight:bold; padding:2mm; text-align:center;">Subject Code</td>
-                                <td align="center" style="width:40%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:10pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Name</td>
-                                <td align="center" style="width:22%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:10pt;  font-weight:bold; padding:2mm; font-weight:bold;">Date for Practical Exam</td>
+                                <td align="center"  style="width:14%; font-size:9pt; font-weight:bold; padding:2mm; text-align:center;">Subject Code</td>
+                                <td align="center" style="width:40%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Name</td>
+                                <td align="center" style="width:22%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Date for Practical Exam</td>
                             </tr> 
                             <?php if (!empty($student['EX_SUB1'])): ?>
                                 <tr>
-                                    <td align="center" style="  font-size:10pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB1'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME1'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['DATEP1'] ?></td>
+                                    <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB1'] ?></td>
+                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME1'] ?></td>
+                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['DATEP1'] ?></td>
                                 </tr>
                             <?php endif; ?>
                             <?php if (!empty($student['EX_SUB2'])): ?>
                                 <tr>
-                                    <td align="center" style="  font-size:10pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB2'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME2'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['DATEP2'] ?></td>
+                                    <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB2'] ?></td>
+                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME2'] ?></td>
+                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['DATEP2'] ?></td>
                                 </tr>
                             <?php endif; ?>
                             <?php if (!empty($student['EX_SUB3'])): ?>
                                 <tr>
-                                    <td align="center" style="  font-size:10pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB3'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME3'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['DATEP3'] ?></td>
+                                    <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB3'] ?></td>
+                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME3'] ?></td>
+                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['DATEP3'] ?></td>
                                 </tr>
                             <?php endif; ?>
                             <?php if (!empty($student['EX_SUB4'])): ?>
                                 <tr>
-                                    <td align="center" style="  font-size:10pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB4'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME4'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['DATEP4'] ?></td>
+                                    <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB4'] ?></td>
+                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME4'] ?></td>
+                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['DATEP4'] ?></td>
                                 </tr>
                             <?php endif; ?>
                             <?php if (!empty($student['EX_SUB5'])): ?>
                                 <tr>
-                                    <td align="center" style="  font-size:10pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB5'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME5'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['DATEP5'] ?></td>
+                                    <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB5'] ?></td>
+                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME5'] ?></td>
+                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['DATEP5'] ?></td>
                                 </tr>
                             <?php endif; ?>
                             <?php if (!empty($student['EX_SUB6'])): ?>
@@ -215,51 +220,48 @@ if (!file_exists($studentPhoto)) {
                             <?php endif; ?>
                             <?php if (!empty($student['EX_SUB7'])): ?>
                                 <tr>
-                                    <td align="center" style="  font-size:10pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB7'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME7'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['DATEP7'] ?></td>
+                                    <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB7'] ?></td>
+                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME7'] ?></td>
+                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['DATEP7'] ?></td>
                                 </tr>
                             <?php endif; ?>
                         </table>
                     </td>
                 </tr>
                 <tr>
-                    <td align="center" style="padding-bottom:1mm; text-align:left; font-size:12pt; font-weight:bold; color:#000">Important Instructions</td>
+                    <td align="center" style="padding-bottom:1mm; text-align:left; font-size:11pt; font-weight:bold; color:#000">Important Instructions</td>
                 </tr>
                 <tr>
                     <td style="padding-bottom:4mm;">
                         <table  cellspacing="0" style="width:100%;">
                             <tr> 
-                                <td valign="top" align="left" style="width:100%; font-size:10pt; padding:1mm; line-height:150%;">The Practical Examination will be conducted at your Study Centre/Accreditation Institution (AI). In case of any clarification pl. contact your Regional Centre.
-                                </td>
+                                <td valign="top" align="left" style="width:100%; font-size:9pt; padding:1mm; line-height:150%;">Bring your valid photo identity proof like Aadhaar Card, passport, pan card etc.</td>
+                            </tr>
+                            <tr> 
+                                <td valign="top" align="left" style="width:100%; font-size:9pt; padding:1mm; line-height:150%;">Kindly brigh the Identity Card issued by NIOS along with Hall Ticket for entry in the examination center.</td>
+                            </tr>
+                            <tr> 
+                                <td valign="top" align="left" style="width:100%; font-size:9pt; padding:1mm; line-height:150%;">Carrying Mobile Phones, Cameras, bags, calculators and any other electronic gadgets etc. are not allowed in the NIOS Examination Center. </td>
+                            </tr>
+                            <tr> 
+                                <td valign="top" align="left" style="width:100%; font-size:9pt; padding:1mm; line-height:150%;">Examination shall commence at 2:30 PM to 5:30 PM. The candidates must report at 1:30 PM </td>
+                            </tr>
+                            <tr> 
+                                <td valign="top" align="left" style="width:100%; font-size:9pt; padding:1mm; line-height:150%;">Candidate will not be allowed to appear in the exam if he/she reports after 2:30 PM. </td>
                             </tr>
                             <tr>
                                 <td colspan="2" style=""></td>
                             </tr>
                         </table>
                     </td>
-                </tr>
+                </tr> 
                 <tr>
-                    <td align="center" style="padding-bottom:1mm; text-align:left; font-size:12pt; font-weight:bold; color:#000">Note</td>
-                </tr>
-                <tr>
-                    <td style="padding-bottom:4mm;"><table  cellspacing="0" style="width:100%;">
-                            <tr> 
-                                <td valign="top" align="left" style="width:100%; font-size:10pt; padding:1mm; line-height:150%;">The Intimation/Hall Ticket with Photo published on the NET is valid for Entry into Examination. The Intimation/Hall Ticket without Photo published on the NET is valid for Entry into Examination along with I card.</td>
-                            </tr>
-                            <tr>
-                                <td colspan="2" style=""></td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-                <tr>
-                    <td align="center" style="padding-bottom:1mm; text-align:left; font-size:12pt; font-weight:bold; color:#000">Disclaimer</td>
+                    <td align="center" style="padding-bottom:1mm; text-align:left; font-size:11pt; font-weight:bold; color:#000">Disclaimer</td>
                 </tr>
                 <tr>
                     <td style="padding-bottom:4mm;"><table  cellspacing="0" style="width:100%;">
                             <tr> 
-                                <td valign="top" align="left" style="width:100%; font-size:10pt; padding:1mm; line-height:150%;">National Institute of Open Schooling (NIOS) is not responsible for any inadvertent error that may have crept in the intimation card being published on NET.</td>
+                                <td valign="top" align="left" style="width:100%; font-size:9pt; padding:1mm; line-height:150%;">National Institute of Open Schooling (NIOS) is not responsible for any inadvertent error that may have crept in the Hall Ticket.</td>
                             </tr>
                             <tr>
                                 <td colspan="2" style=""></td>
