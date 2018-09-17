@@ -97,7 +97,7 @@ if (!file_exists($studentPhoto)) {
                     <td width="100%"  valign="top" align="left" style="padding-top:15px; padding-bottom:22px;">
                         <table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tr>
-                                <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--type">Practical</span></td>
+                                <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--type">Hall Ticket - Practical</span></td>
                                 <td style="width:50%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--info">Sept - Oct 2018 Examination</span></td>
                                 <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--course"><?= ($student['COURSE_CODE'] == 2) ? 'Secondary' : 'Sr. Secondary' ?></span></td>
                             </tr>
@@ -233,21 +233,22 @@ if (!file_exists($studentPhoto)) {
                 </tr>
                 <tr>
                     <td style="padding-bottom:4mm;">
-                        <table  cellspacing="0" style="width:100%;">
+                         <table  cellspacing="0" style="width:100%;">
                             <tr> 
-                                <td valign="top" align="left" style="width:100%; font-size:9pt; padding:1mm; line-height:150%;">Bring your valid photo identity proof like Aadhaar Card, passport, pan card etc.</td>
+                                <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">1.</td>
+                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">For getting entry into the examination hall, candidate must bring the original Identity Card issued by NIOS along with the examination hall ticket and a valid photo identity proof like Aadhaar Card, Passport or PAN card etc.</td>
+                            </tr> 
+                            <tr> 
+                                <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">2.</td>
+                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Carrying Mobile Phones, Cameras, bags, calculators and any other electronic gadgets etc. are not allowed in the NIOS Examination Center. </td>
                             </tr>
                             <tr> 
-                                <td valign="top" align="left" style="width:100%; font-size:9pt; padding:1mm; line-height:150%;">Kindly brigh the Identity Card issued by NIOS along with Hall Ticket for entry in the examination center.</td>
+                                <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">3.</td>
+                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Examination shall commence at 2:30 PM to 5:30 PM. The candidates must report at 1:30 PM </td>
                             </tr>
                             <tr> 
-                                <td valign="top" align="left" style="width:100%; font-size:9pt; padding:1mm; line-height:150%;">Carrying Mobile Phones, Cameras, bags, calculators and any other electronic gadgets etc. are not allowed in the NIOS Examination Center. </td>
-                            </tr>
-                            <tr> 
-                                <td valign="top" align="left" style="width:100%; font-size:9pt; padding:1mm; line-height:150%;">Examination shall commence at 2:30 PM to 5:30 PM. The candidates must report at 1:30 PM </td>
-                            </tr>
-                            <tr> 
-                                <td valign="top" align="left" style="width:100%; font-size:9pt; padding:1mm; line-height:150%;">Candidate will not be allowed to appear in the exam if he/she reports after 2:30 PM. </td>
+                                <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">4.</td>
+                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Candidate will not be allowed to appear in the exam if he/she reports after 2:30 PM. </td>
                             </tr>
                             <tr>
                                 <td colspan="2" style=""></td>
