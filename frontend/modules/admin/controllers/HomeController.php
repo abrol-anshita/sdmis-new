@@ -172,8 +172,9 @@ class HomeController extends AdminController
         unset($params['payStatus']);
         unset($params['applicationStatus']);
         
-        // For Stream 1 and Secondary
+        // For Stream 1 and block 1 and Secondary
         $params['streamCode'] = \common\models\Stream::STREAM_1CODE;
+        $params['blockCode'] = \common\models\Block::STREAM_1BLOCK_1_CODE;
 
         $params['courseCode'] = \common\models\Course::SECONDARY;
         $totalStreamOneSecStudents = \common\models\Student::getTotalStudents($params);
@@ -193,7 +194,7 @@ class HomeController extends AdminController
         unset($params['payStatus']);
         unset($params['applicationStatus']);
 
-        // For Stream 1 and Senior Secondary
+        // For Stream 1 and block 1 and Senior Secondary
         $params['courseCode'] = \common\models\Course::SENIOR_SECONDARY;
         $totalStreamOneSrStudents = \common\models\Student::getTotalStudents($params);
 
@@ -211,7 +212,48 @@ class HomeController extends AdminController
         
         unset($params['payStatus']);
         unset($params['applicationStatus']);
+        
+        // For Stream 1 and block 2 and Secondary
+        $params['streamCode'] = \common\models\Stream::STREAM_1CODE;
+        $params['blockCode'] = \common\models\Block::STREAM_1BLOCK_2_CODE;
 
+        $params['courseCode'] = \common\models\Course::SECONDARY;
+        $totalStreamOneBlockTwoSecStudents = \common\models\Student::getTotalStudents($params);
+
+        $params['payStatus'] = \common\models\Student::PAY_STATUS_UNPAID;
+        $totalStreamOneBlockTwoSecUnpaidStudents = \common\models\Student::getTotalStudents($params);
+        
+        $params['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
+        $totalStreamOneBlockTwoSecPaidStudents = \common\models\Student::getTotalStudents($params);
+                
+        $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
+        $totalStreamOneBlockTwoSecApprovedStudents = \common\models\Student::getTotalStudents($params);
+        
+        $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_VERIFIED;
+        $totalStreamOneBlockTwoSecVerifiedStudents = \common\models\Student::getTotalStudents($params);
+        
+        unset($params['payStatus']);
+        unset($params['applicationStatus']);
+
+        // For Stream 1 and block 2 and Senior Secondary
+        $params['courseCode'] = \common\models\Course::SENIOR_SECONDARY;
+        $totalStreamOneBlockTwoSrStudents = \common\models\Student::getTotalStudents($params);
+
+        $params['payStatus'] = \common\models\Student::PAY_STATUS_UNPAID;
+        $totalStreamOneBlockTwoSrUnpaidStudents = \common\models\Student::getTotalStudents($params);
+        
+        $params['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
+        $totalStreamOneBlockTwoSrPaidStudents = \common\models\Student::getTotalStudents($params);
+                
+        $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
+        $totalStreamOneBlockTwoSrApprovedStudents = \common\models\Student::getTotalStudents($params);
+        
+        $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_VERIFIED;
+        $totalStreamOneBlockTwoSrVerifiedStudents = \common\models\Student::getTotalStudents($params);
+        
+        unset($params['payStatus']);
+        unset($params['applicationStatus']);
+        unset($params['blockCode']);
 
         // For Stream 2 and Secondary
         $params['streamCode'] = \common\models\Stream::STREAM_2CODE;
@@ -296,7 +338,7 @@ class HomeController extends AdminController
         
         return $this->render('registration-dashboard.php', [
                     'counters' => [
-                        'stream-1' => [
+                        'stream-1-block-1' => [
                             'secondary' => [
                                 'total' => $totalStreamOneSecStudents['total'],
                                 'unpaid' => $totalStreamOneSecUnpaidStudents['total'],
@@ -317,6 +359,29 @@ class HomeController extends AdminController
                                 'paid' => (int)$totalStreamOneSecPaidStudents['total'] + (int)$totalStreamOneSrPaidStudents['total'],
                                 'approved' => (int)$totalStreamOneSecApprovedStudents['total'] + (int)$totalStreamOneSrApprovedStudents['total'],
                                 'verified' => (int)$totalStreamOneSecVerifiedStudents['total'] + (int)$totalStreamOneSrVerifiedStudents['total']
+                            ]
+                        ],
+                        'stream-1-block-2' => [
+                            'secondary' => [
+                                'total' => $totalStreamOneBlockTwoSecStudents['total'],
+                                'unpaid' => $totalStreamOneBlockTwoSecUnpaidStudents['total'],
+                                'paid' => $totalStreamOneBlockTwoSecPaidStudents['total'],
+                                'approved' => $totalStreamOneBlockTwoSecApprovedStudents['total'],
+                                'verified' => $totalStreamOneBlockTwoSecVerifiedStudents['total']
+                            ],
+                            'senior-secondary' => [
+                                'total' => $totalStreamOneBlockTwoSrStudents['total'],
+                                'unpaid' => $totalStreamOneBlockTwoSrUnpaidStudents['total'],
+                                'paid' => $totalStreamOneBlockTwoSrPaidStudents['total'],
+                                'approved' => $totalStreamOneBlockTwoSrApprovedStudents['total'],
+                                'verified' => $totalStreamOneBlockTwoSrVerifiedStudents['total']
+                            ],
+                            'total' => [
+                                'total' => (int)$totalStreamOneBlockTwoSecStudents['total'] + (int)$totalStreamOneBlockTwoSrStudents['total'],
+                                'unpaid' => (int)$totalStreamOneBlockTwoSecUnpaidStudents['total'] + (int)$totalStreamOneBlockTwoSrUnpaidStudents['total'],
+                                'paid' => (int)$totalStreamOneBlockTwoSecPaidStudents['total'] + (int)$totalStreamOneBlockTwoSrPaidStudents['total'],
+                                'approved' => (int)$totalStreamOneBlockTwoSecApprovedStudents['total'] + (int)$totalStreamOneBlockTwoSrApprovedStudents['total'],
+                                'verified' => (int)$totalStreamOneBlockTwoSecVerifiedStudents['total'] + (int)$totalStreamOneBlockTwoSrVerifiedStudents['total']
                             ]
                         ],
                         'stream-2' => [
