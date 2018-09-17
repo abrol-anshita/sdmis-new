@@ -50,6 +50,11 @@ if (!file_exists($studentPhoto)) {
                 width: 122px;
                 height: 130px;
                 overflow:hidden;
+                -webkit-object-fit: cover;
+                -moz-object-fit: cover;
+                -o-object-fit: cover;
+                -ms-object-fit: cover;
+                object-fit: cover;  
             }
             img.sign {
                 width: 50px;
