@@ -17,6 +17,7 @@ if($model->is_nepia != 1){
 $disableClassAddr = !empty($model->same_as_permanent_address) ? 'disabled' : '';
 $courseCode = Yii::$app->student->isGuest ? Yii::$app->session->get('course_code') : Yii::$app->student->identity->course_code;
 $streamCode = Yii::$app->student->isGuest ? Yii::$app->session->get('stream_code') : Yii::$app->student->identity->stream_code;
+$blockCode = Yii::$app->student->isGuest ? Yii::$app->session->get('block_code') : Yii::$app->student->identity->block_code;
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -87,7 +88,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'date_of_birth', [
                                                         'options' => ['class' => 'form-group ' . $disableClassEl],
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                                                    ->textInput(['maxlength' => true, 'class' => 'date_of_birth form-control is__form__field', 'placeholder' => 'dd-mm-yyyy', 'data-course' => $courseCode])
+                                                    ->textInput(['maxlength' => true, 'class' => 'date_of_birth form-control is__form__field', 'placeholder' => 'dd-mm-yyyy', 'data-course' => $courseCode, 'data-block' => $blockCode])
                                                     ->label('<span class="is__form__label--title">Date of Birth</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title="For Secondary Course, You should be minimim 14 years of age. For Senior Seconday, You should be minimun 15 years of age"><i class="fa fa-question-circle-o"></i></span>');
                                             ?>
