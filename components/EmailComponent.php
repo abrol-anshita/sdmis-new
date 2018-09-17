@@ -46,7 +46,7 @@ class EmailComponent extends \yii\base\Component
             'toName' => $studentModel->name,
             'toEmail' => $studentModel->email,
             'template' => $this->_buildTemplate($templateParams),
-            'subject' => 'Login Details'
+            'subject' => $templateModel['title'], //'Login Details'
         ];
 
         return $this->__sendEmail($emailParams);
@@ -79,7 +79,7 @@ class EmailComponent extends \yii\base\Component
             'toName' => $studentModel->name,
             'toEmail' => $studentModel->email,
             'template' => $this->_buildTemplate($templateParams),
-            'subject' => 'Reset Password'
+            'subject' => $templateModel['title'], //'Reset Password'
         ];
         
         return $this->__sendEmail($emailParams);
@@ -111,7 +111,7 @@ class EmailComponent extends \yii\base\Component
             'toName' => $studentName,
             'toEmail' => $email,
             'template' => !empty($templateModel['template']) ? Yii::$app->template->GenerateTemplate($templateParams) : Yii::$app->template->OtpSmsMessage($emailOtp[1]),
-            'subject' => 'OTP for verification'
+            'subject' => $templateModel['title'] //'OTP for verification'
         ];
         
         $this->__sendEmail($emailParams);
@@ -148,7 +148,7 @@ class EmailComponent extends \yii\base\Component
             'toName' => $studentModel->name,
             'toEmail' => $studentModel->email,
             'template' => Yii::$app->template->GenerateTemplate($templateParams),
-            'subject' => 'Your Registration has been rejected!!'
+            'subject' => $templateModel['title'] //'Your Registration has been rejected!!'
         ];
 
         return $this->__sendEmail($emailParams);
@@ -186,7 +186,7 @@ class EmailComponent extends \yii\base\Component
             'toName' => $studentModel->name,
             'toEmail' => $studentModel->email,
             'template' => Yii::$app->template->GenerateTemplate($templateParams),
-            'subject' => 'Your Registration has been rejected!'
+            'subject' => $templateModel['title'] //'Your Registration has been rejected!'
         ];
 
         return $this->__sendEmail($emailParams);
@@ -222,7 +222,7 @@ class EmailComponent extends \yii\base\Component
             'toName' => $studentModel->name,
             'toEmail' => $studentModel->email,
             'template' => Yii::$app->template->GenerateTemplate($templateParams),
-            'subject' => 'Application Provisionally Approved !!'
+            'subject' => $templateModel['title'] //'Application Provisionally Approved !!'
         ];
 
         return $this->__sendEmail($emailParams);
@@ -259,7 +259,7 @@ class EmailComponent extends \yii\base\Component
             'toName' => $studentModel->name,
             'toEmail' => $studentModel->email,
             'template' => Yii::$app->template->GenerateTemplate($templateParams),
-            'subject' => 'Application  Approved !!'
+            'subject' => $templateModel['title'] //'Application  Approved !!'
         ];
 
         return $this->__sendEmail($emailParams);
@@ -307,7 +307,7 @@ class EmailComponent extends \yii\base\Component
             'toName' => $studentModel->name,
             'toEmail' => $studentModel->email,
             'template' => $this->_buildTemplate($templateParams),
-            'subject' => 'Payment Details'
+            'subject' => $templateModel['title'] //'Payment Details'
         ];
 
         return $this->__sendEmail($emailParams);
@@ -334,6 +334,7 @@ class EmailComponent extends \yii\base\Component
         }
 
         $templateParams = [
+            'name' => $studentModel->name,
             'transactionId' => $model['transaction_id'],
             'amount' => $model['amount'],
             'date' => date('d-m-Y H:i:s', $model['created_on']),
@@ -345,7 +346,7 @@ class EmailComponent extends \yii\base\Component
             'toName' => $studentModel->name,
             'toEmail' => $studentModel->email,
             'template' => $this->_buildTemplate($templateParams),
-            'subject' => 'Payment Details'
+            'subject' => $templateModel['title'] //'Payment Details'
         ];
 
         return $this->__sendEmail($emailParams);

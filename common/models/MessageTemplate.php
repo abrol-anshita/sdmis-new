@@ -12,18 +12,18 @@ class MessageTemplate extends BaseMessageTemplate
     const TEMPLATE_SMS = 'SMS';
     const TEMPLATE_DOC_REASON = 'DOC';
     
-    const SERVICE_OTP = 'otp';
-    const SERVICE_LOGIN_DETAIL = 'login_detail';
-    const SERVICE_RESET_PASSWORD = 'reset_password';
-    const SERVICE_PAYMENT_SUCCESS = 'payment_success';
-    const SERVICE_ENROLLMENT_GENERATION = 'enrollment_generation';
-    const SERVICE_BOOK_SENT = 'book_sent';
-    const SERVICE_REGISTRATION_REJECT = 'registration_reject';
-    const SERVICE_DOCUMENT_REQUIRED = 'document_required';
-    const SERVICE_SHORT_FEE = 'short_fee';
-    const SERVICE_PROVISIONAL_APPROVE = 'provisional_approve';
-    const SERVICE_CONFIRM_ADMISSION = 'confirm_admission';
-    const SERVICE_TRANSACTION_SUCCESS = 'transaction_success';
+    const SERVICE_OTP = 'OTP';
+    const SERVICE_LOGIN_DETAIL = 'LOGIN';
+    const SERVICE_RESET_PASSWORD = 'RESET_PASSWORD';
+    const SERVICE_PAYMENT_SUCCESS = 'PAYMENT';
+    const SERVICE_ENROLLMENT_GENERATION = 'ENROLLMENT';
+    const SERVICE_BOOK_SENT = 'SENT_BOOK';
+    const SERVICE_REGISTRATION_REJECT = 'REJECTED';
+    const SERVICE_DOCUMENT_REQUIRED = 'DOC_REQUIRED';
+    const SERVICE_SHORT_FEE = 'SHORT_FEE';
+    const SERVICE_PROVISIONAL_APPROVE = 'PROVISIONAL_CONFIRMED';
+    const SERVICE_CONFIRM_ADMISSION = 'CONFIRMED';
+    const SERVICE_TRANSACTION_SUCCESS = 'TRANSACTION';
 
     /**
      * @inheritdoc
@@ -42,6 +42,26 @@ class MessageTemplate extends BaseMessageTemplate
         ];
     }
     
+    public static function getServiceName($key)
+    {
+        $services = [
+            self::SERVICE_OTP => 'Otp',
+            self::SERVICE_LOGIN_DETAIL => 'Login',
+            self::SERVICE_RESET_PASSWORD => 'Reset Password',
+            self::SERVICE_PAYMENT_SUCCESS => 'Payment',
+            self::SERVICE_ENROLLMENT_GENERATION => 'Enrollment',
+            self::SERVICE_BOOK_SENT => 'Sent Book',
+            self::SERVICE_REGISTRATION_REJECT => 'Rejected Admission',
+            self::SERVICE_DOCUMENT_REQUIRED => 'Required Document',
+            self::SERVICE_SHORT_FEE => 'Short Fee',
+            self::SERVICE_PROVISIONAL_APPROVE => 'Provisional Confirmed',
+            self::SERVICE_CONFIRM_ADMISSION => 'Confirmed Admission',
+            self::SERVICE_TRANSACTION_SUCCESS => 'Transaction'
+        ];
+
+        return $services[$key];
+    }
+
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();

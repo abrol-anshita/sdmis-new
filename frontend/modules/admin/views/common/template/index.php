@@ -65,6 +65,15 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                 },
                                             ],
                                             [
+                                                'attribute' => 'service',
+                                                'label' => 'Type',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                  //  return !empty($model->service)? \common\models\MessageTemplate::getServiceName($model->type) : '';
+                                                },
+                                            ],
+                                            [
                                                 'attribute' => 'status',
                                                 'label' => 'Status',
                                                 'format' => 'html',
@@ -89,7 +98,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                             [
                                                 'header' => 'Action',
                                                 'class' => 'yii\grid\ActionColumn',
-                                                'template' => '{update} {delete}',
+                                                'template' => '{update}',
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['update', 'guid' => $model->guid]), [
