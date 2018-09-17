@@ -15,10 +15,11 @@ class FileController extends \yii\console\Controller
 
     public function actionIndex()
     {
-       // $this->__tenthTheory();
-        $this->__twelfthTheory();
-//       $this->__tenthPractical();
-//        $this->__twelfthPractical();
+        // $this->__tenthTheory();
+        // $this->__twelfthTheory();
+        $this->__centers();
+        $this->__tenthPractical();
+        $this->__twelfthPractical();
 
         echo 'done';
         die;
@@ -26,7 +27,6 @@ class FileController extends \yii\console\Controller
 
     public function __centers()
     {
-//        $path = \Yii::getAlias('@console') . '/data/theory/CENTO18.DBF';
         $path = \Yii::getAlias('@console') . '/data/practical/CENTPALL.DBF';
         $table = new \common\components\xbase\Table($path);
 
