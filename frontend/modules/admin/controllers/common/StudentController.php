@@ -95,11 +95,11 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 $output .= '"' . $headerFields[$f] . '",';
             }
             $output .= "\r\n";
-
+            
             if (!empty($studentData)) {
                 foreach ($studentData as $student) {
                     for ($j = 0; $j < count($columns); $j++) {
-                        $output .= '"' . $student->{$columns[$j]} . '",';
+                        $output .= '"' . $student[$columns[$j]] . '",';
                     }
                     $output .= "\r\n";
                 }
