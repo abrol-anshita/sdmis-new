@@ -1484,6 +1484,11 @@ class RegistrationForm extends \yii\base\Model {
                     $mainSubjectCount[] = $value;
                 }
             }
+            if (!empty($this->ss_pilot)) {
+                foreach ($this->ss_pilot as $key => $value) {
+                    $mainSubjectCount[] = $value;
+                }
+            }
         }
         if (!empty(array_intersect($mainSubjectCount, $tocCount))) {
             throw new \components\exceptions\AppException('TOC subjects and main subjects can\'t be the same. Please choose different subjects for TOC');
@@ -2040,6 +2045,9 @@ class RegistrationForm extends \yii\base\Model {
             if (Yii::$app->student->identity->form_step < 5) {
                 $student->form_step = 5;
 //                $student->is_document_uploaded = 1;
+            }
+            if($student->application_status == \common\models\Student::APPLICATION_STATUS_DOC_REQUIRED){
+                $student->application_status = \common\models\Student::APPLICATION_STATUS_PENDING;
             }
             $student->save();
         }

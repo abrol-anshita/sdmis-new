@@ -243,6 +243,11 @@ class ExamOnDemand extends BaseExamOnDemand {
         return [];
     }
     
+    /**
+     * Calculates exam center calendar seats after payment.
+     * @param type $studentId
+     * @return boolean
+     */
     public static function calculateSeats($studentId)
     {
         $studentModel = self::findByStudentId($studentId, [
@@ -260,11 +265,13 @@ class ExamOnDemand extends BaseExamOnDemand {
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
             if (!empty($examCenterCalendarModel)) {
-                $examCenterCalendarModel->seats_consume += 1;
-                if ($examCenterCalendarModel->save(TRUE, ['seats_consume'])) {
-                    $student->confirm_date = $student->proposed_date;
-                    $student->save(TRUE, ['confirm_date']);
-                }
+                if($examCenterCalendarModel->seats_available > $examCenterCalendarModel->seats_consume){
+                    $examCenterCalendarModel->seats_consume += 1;
+                    if ($examCenterCalendarModel->save(TRUE, ['seats_consume'])) {
+                        $student->confirm_date = $student->proposed_date;
+                        $student->save(TRUE, ['confirm_date']);
+                    }
+                } 
             }
         }
 
@@ -340,6 +347,19 @@ class ExamOnDemand extends BaseExamOnDemand {
             if($examSubject['proposed_date'] < $currentDatePlusDays){
                 throw new \components\exceptions\AppException("Please change your exam dates. You can take dates after "
                         . "{$formattedCurrentDatePlusSixDays}");
+            }
+            
+            $examCenterCalendarModel = ExamCenterCalendar::findByExamCenterCode($examSubject['exam_center_code'], [
+                        'date' => $examSubject['proposed_date']
+            ]);
+            
+            if(empty($examCenterCalendarModel)){
+                throw new \components\exceptions\AppException('Exam center calender not found', 404);
+            }
+            
+            $formattedProposedDate = date('d-m-Y', strtotime($examSubject['proposed_date']));
+            if($examCenterCalendarModel['seats_available'] <= $examCenterCalendarModel['seats_consume']){
+                throw new \components\exceptions\AppException("Exam center seats has been filled on {$formattedProposedDate} Please change your exam dates", 404);
             }
         }
     }

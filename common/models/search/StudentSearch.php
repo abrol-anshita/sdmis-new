@@ -84,9 +84,12 @@ class StudentSearch extends \common\models\Student
     {
        
         $query = Student::find()
-                ->leftJoin('state', 'state.code = student.state_code')
                 ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
+        if(isset($params['selectCols'])) {
+           $query->select($params['selectCols']);
+        }
+        
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
@@ -152,7 +155,10 @@ class StudentSearch extends \common\models\Student
                 $query->innerJoin('transaction', 'transaction.student_id = student.id');
             }
             if (!empty($this->transaction_id)) {
-                $query->andFilterWhere(['like', 'transaction.transaction_id', $this->transaction_id]);
+                $query->andFilterWhere(['or',
+                    ['like', 'transaction.transaction_id', $this->transaction_id],
+                    ['like', 'transaction.gateway_id', $this->transaction_id],
+                ]);
             }
             if (!empty($this->transaction_date)) {
                 $query->andWhere(new \yii\db\Expression('FROM_UNIXTIME(transaction.created_on,"%Y-%m-%d")').'= :createdAt', [':createdAt' => date('Y-m-d', strtotime($this->transaction_date))]);
@@ -205,15 +211,15 @@ class StudentSearch extends \common\models\Student
             
             if (isset($this->exam_from_date) && !empty($this->exam_from_date)) {
                 $query->innerJoin('exam_on_demand', 'exam_on_demand.student_id = student.id');
-                $query->andWhere('exam_on_demand.confirm_date >= :fromConfirmDate', [':fromConfirmDate' => date('Y-m-d', strtotime($this->exam_from_date))]);
+                $query->andWhere('exam_on_demand.confirm_date >= :fromConfirmDate OR exam_on_demand.proposed_date >= :fromConfirmDate', [':fromConfirmDate' => date('Y-m-d', strtotime($this->exam_from_date))]);
             }
 
             if (!empty($this->exam_from_date) && !empty($this->exam_to_date)) {
-                $query->andWhere('exam_on_demand.confirm_date <= :toConfirmDate', [':toConfirmDate' => date('Y-m-d', strtotime($this->exam_from_date))]);
+                $query->andWhere('exam_on_demand.confirm_date <= :toConfirmDate OR exam_on_demand.proposed_date <= :toConfirmDate', [':toConfirmDate' => date('Y-m-d', strtotime($this->exam_from_date))]);
             }
             if (empty($this->exam_from_date) && !empty($this->exam_to_date)) {
                 $query->innerJoin('exam_on_demand', 'exam_on_demand.student_id = student.id');
-                $query->andWhere('exam_on_demand.confirm_date <= :toConfirmDate', [':toConfirmDate' => date('Y-m-d', strtotime($this->exam_from_date))]);
+                $query->andWhere('exam_on_demand.confirm_date <= :toConfirmDate OR exam_on_demand.proposed_date <= :toConfirmDate', [':toConfirmDate' => date('Y-m-d', strtotime($this->exam_from_date))]);
             }
         }
         
@@ -262,7 +268,7 @@ class StudentSearch extends \common\models\Student
     
         //echo $query->createCommand()->rawSql; die;
         if(isset($isArray) && !empty($isArray)) {
-            return $query->all();
+            return $query->asArray()->all();
         }
 
         return $dataProvider;

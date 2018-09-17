@@ -3,6 +3,9 @@
 namespace common\models\base;
 
 use Yii;
+use common\models\Stream;
+use common\models\Block;
+use common\models\AcademicYear;
 
 /**
  * This is the model class for table "study_center_seat".
@@ -37,8 +40,7 @@ class StudyCenterSeat extends \yii\db\ActiveRecord
     {
         return [
             [['study_center_id','stream_code', 'block_code'], 'integer'],
-            [['seats_available', 'seats_consumed', 'preference1', 'preference2', 'preference3'], 'number'],
-            [['academic_year_code'], 'string', 'max' => 4],
+            [['seats_available', 'seats_consumed', 'preference1', 'preference2', 'preference3', 'academic_year_code'], 'number'],
             [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
         ];
     }
@@ -64,5 +66,26 @@ class StudyCenterSeat extends \yii\db\ActiveRecord
     public function getStudyCenterCode()
     {
         return $this->hasOne(StudyCenter::className(), ['id' => 'study_center_id']);
+    }
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStream()
+    {
+        return $this->hasOne(Stream::className(), ['code' => 'stream_code']);
+    }
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getBlock()
+    {
+        return $this->hasOne(Block::className(), ['code' => 'block_code']);
+    }
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAcademicYear()
+    {
+        return $this->hasOne(AcademicYear::className(), ['code' => 'academic_year_code']);
     }
 }

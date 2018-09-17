@@ -157,7 +157,8 @@ $queryParam = Yii::$app->request->queryParams;
                                     <div class="form-group">
                                         <select name="stream" class="form-control">
                                             <option value="">All Stream</option>
-                                            <option value="<?= Stream::STREAM_1CODE ?>" <?= (isset($queryParam['stream']) && $queryParam['stream'] == Stream::STREAM_1CODE) ? 'selected' : '' ?>>Stream 1</option>
+                                            <option value="11" <?= (isset($queryParam['stream']) && $queryParam['stream'] == 11) ? 'selected' : '' ?>>Stream 1 - Block 1</option>
+                                            <option value="12" <?= (isset($queryParam['stream']) && $queryParam['stream'] == 12) ? 'selected' : '' ?>>Stream 1 - Block 2</option>
                                             <option value="<?= Stream::STREAM_2CODE ?>" <?= (isset($queryParam['stream']) && $queryParam['stream'] == Stream::STREAM_2CODE) ? 'selected' : '' ?>>Stream 2</option>
                                             <option value="<?= Stream::STREAM_3CODE ?>" <?= (isset($queryParam['stream']) && $queryParam['stream'] == Stream::STREAM_3CODE) ? 'selected' : '' ?>>On-Demand</option>
                                         </select>                

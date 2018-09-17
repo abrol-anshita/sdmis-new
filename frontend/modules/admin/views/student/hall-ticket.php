@@ -46,8 +46,7 @@ size:portrait;
     <tr>
       <td width="100%"  valign="top" align="left"><table style="width:100%;" cellspacing="0" cellpadding="0">
           <tr>
-            <td style="width:20%;" valign="middle" align="left"><img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/qr-code-big.png" style="margin-left:10mm;"
-              /></td>
+            <td style="width:20%;" valign="middle" align="left"></td>
             <td style="width:80%;" valign="middle" align="left"><img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/nios-logo-hall-ticket.png" style="margin-left:10mm;"
               /></td>
           </tr>
@@ -56,22 +55,23 @@ size:portrait;
     <tr>
       <td width="100%"  valign="top" align="left" style="padding-top:15px; padding-bottom:22px;"><table style="width:100%;" cellspacing="0" cellpadding="0">
           <tr>
-            <td style="width:71%; padding:3mm; background:#bbbbbb;" valign="top" align="left"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+<!--            <td style="width:71%; padding:3mm; background:#bbbbbb;" valign="top" align="left"><table width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td valign="top" style="width:21%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:11pt; font-weight:bold;">Examination</td>
-                  <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:11pt; font-weight:bold;"></td>
+                  <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:11pt; font-weight:bold;"> <?= $model->academic_year_code; ?></td>
                   <td valign="top"  style="width:75%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:11pt; line-height:140%;"></td>
                 </tr>
               </table></td>
-            <td style="width:1%; background:#fff;" valign="top" align="left"></td>
-            <td style="width:28%; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e;" valign="middle">Hall Ticket (On Demand)</td>
+            <td style="width:1%; background:#fff;" valign="top" align="left"></td>-->
+            <td style="width:62%; text-align:right; color:#fff; font-size:11pt; padding: 10px 0px; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle">Hall Ticket (On Demand)</td>
+            <td style="width:38%; text-align:right; color:#fff; font-size:11pt; padding: 10px 15px; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><?= date('d-F-Y h:m:s') ?></td>
           </tr>
         </table></td>
     </tr>
     <tr>
       <td><table style="width:100%;" cellspacing="0" cellpadding="0">
           <tr>
-            <td style="width:81%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+            <td style="width:55%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left"><table width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Enrolment No</td>
                   <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
@@ -122,7 +122,9 @@ size:portrait;
                 </tr>-->
               </table>
             </td>
-            <td style="width:1%; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left"></td>
+            <td style="width:auto; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; position: absolute; top: 312px; left: 51%; margin-left: -50px;" valign="top" align="left">
+                <img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/qr-code-big.png" width="90" height="90"/>
+            </td>
             <td style="width:18%;  padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; color:#000;" align="center" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td align="center" style="text-align:center; border:1mm #e3e3e3 solid;" width="100%"><img src="<?= $photo?>" class="icone" ></td>

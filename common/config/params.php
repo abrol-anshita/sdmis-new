@@ -20,7 +20,7 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '15321478064113',
+    'cacheBustingTimestamp' => '15321478064116',
     'master.password' => 'ispl@nios!20!*!',
     
     'paginationLimit' => 50,
@@ -183,7 +183,8 @@ return [
         'identity_type' => 'Identity Type',
         'identity_no' => 'Identity No',
         'is_nepia' => 'Is Nepia',
-        'is_army_ward' => 'Is Army Ward'
+        'is_army_ward' => 'Is Army Ward',
+        'subjects' => 'Subjects'
         
     ],
     'existing.learner.exam.date' => "+1 days",

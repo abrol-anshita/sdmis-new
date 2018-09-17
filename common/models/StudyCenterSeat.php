@@ -3,6 +3,7 @@
 namespace common\models;
 
 use Yii;
+use common\models\AcademicYear;
 use common\models\base\StudyCenterSeat as BaseStudyCenterSeat;
 
 /**
@@ -55,34 +56,31 @@ class StudyCenterSeat extends BaseStudyCenterSeat
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCenterId' => $studyCenterId], $params));
     }
     
+    /**
+     * Add Study Center Seats While importing Study Centers.
+     * @param type $studyCenterId
+     * @param type $seats
+     * @return boolean
+     * @throws \Exception
+     */
     public function saveStudyCenterSeat($studyCenterId, $seats)
     {
-
+        
         try {
-            StudyCenterSeat::deleteAll('study_center_id =:studyCenterId', [':studyCenterId' => $studyCenterId]);
-            $seatArr = [ 
-                [
-                    'streamCode' => 1,
-                    'blockCode' => 1,
-                    'seatsAvailable' => $seats,
-                    'seatsConsumed' => 0,
-                    'academicYearCode' => '2018'
-                ],
-                [
-                    'streamCode' => 1,
-                    'blockCode' => 2,
-                    'seatsAvailable' => $seats,
-                    'seatsConsumed' => 0,
-                    'academicYearCode' => '2018'
-                ],
-                [
-                    'streamCode' => 2,
-                    'blockCode' => 3,
-                    'seatsAvailable' => $seats,
-                    'seatsConsumed' => 0,
-                    'academicYearCode' => '2018'
-                ],
-            ];
+            $studyCenterseatExist = \common\models\StudyCenterSeat::findByStudyCenterId($studyCenterId, [
+                'academicYearCode' => AcademicYear::getActiveAcademicYearCode(),
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+            ]);
+            if(!empty($studyCenterseatExist)){
+                return false;
+            }
+            
+            $seatArr = self::getSeatsArray($seats);
+            
+            if(empty($seatArr)){
+                return false;
+            }
+            
             foreach($seatArr as $value){
                 $model = new StudyCenterSeat;
                 $model->isNewRecord = TRUE;
@@ -94,7 +92,7 @@ class StudyCenterSeat extends BaseStudyCenterSeat
                 $model->academic_year_code = $value['academicYearCode'];
                 $model->save();
             }
-            return TRUE;
+            return true;
         }
         catch (\Exception $ex) {
             throw $ex;
@@ -122,6 +120,34 @@ class StudyCenterSeat extends BaseStudyCenterSeat
             \Yii::error('Student Model calculateSeats-' . $ex->getMessage());
         }
         return TRUE;
+    }
+    
+    public static function getSeatsArray($seats)
+    {
+        return [
+            
+            [
+                'streamCode' => 1,
+                'blockCode' => 1,
+                'seatsAvailable' => $seats,
+                'seatsConsumed' => 0,
+                'academicYearCode' => AcademicYear::getActiveAcademicYearCode(),
+            ],
+            [
+                'streamCode' => 1,
+                'blockCode' => 2,
+                'seatsAvailable' => $seats,
+                'seatsConsumed' => 0,
+                'academicYearCode' => AcademicYear::getActiveAcademicYearCode(),
+            ],
+            [
+                'streamCode' => 2,
+                'blockCode' => 3,
+                'seatsAvailable' => $seats,
+                'seatsConsumed' => 0,
+                'academicYearCode' => AcademicYear::getActiveAcademicYearCode(),
+            ],
+        ];
     }
 
 }

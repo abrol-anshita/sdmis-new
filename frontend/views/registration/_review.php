@@ -32,6 +32,10 @@ $form = ActiveForm::begin([
                                 <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->name; ?></span>
                             </li>
                             <li>
+                                <span class="is__review-section__list--field">Reference No</span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->reference_no; ?></span>
+                            </li>
+                            <li>
                                 <span class="is__review-section__list--field">Stream</span>
                                 <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->stream_code; ?></span>
                             </li>

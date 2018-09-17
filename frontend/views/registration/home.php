@@ -3,10 +3,11 @@
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use yii\helpers\Url;
+use common\models\Stream;
 $this->registerJs('RegistrationController.createUpdate();');
 $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
 ?>
-<div class="onload__wrapper">
+<!--<div class="onload__wrapper">
     <div class="onload__wrapper--content text-center">
         <span class="fa fa-close close"></span>
         <figure> 
@@ -14,7 +15,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
         </figure>
         <button type="submit" class="button blue button--small continue2home button--radius">Continue to home</button>
     </div>
-</div>
+</div>-->
 <div class="streams__wrapper">
     <div class="container">
         <div class="row">
@@ -27,10 +28,11 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                         <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-1.jpg" class="img-fluid">
                     </figure>
                 </div>
+                <?php $blockCode = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);?>
                 <div class="streams__wrapper-stream">
                     <ul class="nav nav-tabs main--tabs">
                         <li class="nav-item">
-                            <a class="nav-link active" data-toggle="tab" href="#tab1">Stream 1 (Block -1)</a>
+                            <a class="nav-link active" data-toggle="tab" href="#tab1">Stream 1 (Block -<?= $blockCode; ?>)</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" data-toggle="tab" href="#tab2">On Demand</a>
@@ -61,8 +63,9 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                 </ul>
                                 <div class="sub-content">
                                     <?php if (Yii::$app->student->isGuest): ?>
+                                    
                                         <div class="sub-content--area first" id ="sub11C">
-                                            <h4 class="text-center">You are registering for Stream 1 (Block-1)</h4>
+                                            <h4 class="text-center">You are registering for Stream 1 (Block-<?= $blockCode; ?>)</h4>
                                             <div class="stream__data">
                                                 <p>After reading the instructions click on the "Register" button in the Stream 1 block 1 section. This will display some other important instructions and a declaration. Read the instructions/declaration and then click on Proceed. The learner can click on Cancel button if he/she does not want to continue the process.</p>
                                                 <div class="is__button--left"> 
@@ -71,44 +74,78 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                             </div>
                                             <?php $form = ActiveForm::begin(['id' => 'SelectStreamForm']); ?>
                                             <input hidden="true" name="stream"  value="1" type="text" />
-                                            <input hidden="true" name="block" value="<?= \common\models\Block::getActiveBlock(1); ?>" type="text" />
+                                            <input hidden="true" name="block" value="<?= $blockCode; ?>" type="text" />
                                             <?= Yii::$app->student->isGuest ? Html::submitButton('Click here to Register', ['class' => 'button blue']) : '' ?>
                                             <?php ActiveForm::end(); ?>
                                         </div>
                                     <?php endif; ?>
                                     <div class="sub-content--area <?= !Yii::$app->student->isGuest ? 'first' : '' ?>" id ="sub12C">
                                         <div class="stream__data"> 
-                                            <h4>Eligibility Criteria</h4> 
-                                            <div class="data--table">
-                                                <table class="table table-bordered table-responsive"> 
-                                                    <tbody>
-                                                        <tr>
-                                                            <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st July 2018 (born on or before 31.07.2004)</td> 
-                                                        </tr>
-                                                        <tr>
-                                                            <td>A learner who has passed class VIII and has valid proof of attaining 14 years of age can apply for registration to the Secondary Course.</td> 
-                                                        </tr>
-                                                        <tr>
-                                                            <td>A learner giving a self-certificate "I have studied enough to be able to pursue secondary course" is also eligible for admission to the Secondary Course.</td> 
-                                                        </tr>
-                                                        <tr>
-                                                            <td>A learner who had studied at the secondary level can also seek admission in NIOS either to complete his course or to improve his performance.</td> 
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                            <div class="data--table">
-                                                <table class="table table-bordered table-responsive"> 
-                                                    <tbody>
-                                                        <tr>
-                                                            <td><strong>Sr. Secondary</strong>: The minimum age to take admission in the Senior Secondary Course is 15 years. As on 31st July, 2018 (born on or before 31.07.2003)</td> 
-                                                        </tr>
-                                                        <tr>
-                                                            <td>In order to take admission in the Senior Secondary course, the learner must have passed the Secondary course from a recognised Board.</td> 
-                                                        </tr> 
-                                                    </tbody>
-                                                </table>
-                                            </div>   
+                                            <h4>Eligibility Criteria</h4>
+                                            <?php if($blockCode == 1): ?>
+                                                <div class="data--table">
+                                                    <table class="table table-bordered table-responsive"> 
+                                                        <tbody>
+                                                            <tr>
+                                                                <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st July 2018 (born on or before 31.07.2004)</td> 
+                                                            </tr>
+                                                            <tr>
+                                                                <td>A learner who has passed class VIII and has valid proof of attaining 14 years of age can apply for registration to the Secondary Course.</td> 
+                                                            </tr>
+                                                            <tr>
+                                                                <td>A learner giving a self-certificate "I have studied enough to be able to pursue secondary course" is also eligible for admission to the Secondary Course.</td> 
+                                                            </tr>
+                                                            <tr>
+                                                                <td>A learner who had studied at the secondary level can also seek admission in NIOS either to complete his course or to improve his performance.</td> 
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <div class="data--table">
+                                                    <table class="table table-bordered table-responsive"> 
+                                                        <tbody>
+                                                            <tr>
+                                                                <td><strong>Sr. Secondary</strong>: The minimum age to take admission in the Senior Secondary Course is 15 years. As on 31st July, 2018 (born on or before 31.07.2003)</td> 
+                                                            </tr>
+                                                            <tr>
+                                                                <td>In order to take admission in the Senior Secondary course, the learner must have passed the Secondary course from a recognised Board.</td> 
+                                                            </tr> 
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            <?php endif; ?>
+                                            <?php if($blockCode == 2): ?>
+                                                <div class="data--table">
+                                                    <table class="table table-bordered table-responsive"> 
+                                                        <tbody>
+                                                            <tr>
+                                                                <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st January 2019 (born on or before 31/01/2005)</td> 
+                                                            </tr>
+                                                            <tr>
+                                                                <td>A learner who has passed class VIII and has valid proof of attaining 14 years of age can apply for registration to the Secondary Course.</td> 
+                                                            </tr>
+                                                            <tr>
+                                                                <td>A learner giving a self-certificate "I have studied enough to be able to pursue secondary course" is also eligible for admission to the Secondary Course.</td> 
+                                                            </tr>
+                                                            <tr>
+                                                                <td>A learner who had studied at the secondary level can also seek admission in NIOS either to complete his course or to improve his performance.</td> 
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <div class="data--table">
+                                                    <table class="table table-bordered table-responsive"> 
+                                                        <tbody>
+                                                            <tr>
+                                                                <td><strong>Sr. Secondary</strong>: The minimum age to take admission in the Senior Secondary Course is 15 years as on 31st January 2019 (born on or before 31/01/2004)</td> 
+                                                            </tr>
+                                                            <tr>
+                                                                <td>In order to take admission in the Senior Secondary course, the learner must have passed the Secondary course from a recognised Board.</td> 
+                                                            </tr> 
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            <?php endif; ?>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id ="sub13C">
@@ -148,7 +185,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                             <td rowspan="4">October/November, 2019</td> 
                                                         </tr>
                                                         <tr> 
-                                                            <td>1st January to 15th February</td> 
+                                                            <td>1st February to 15th February</td> 
                                                             <td>with late fee of Rs. 200/-</td>  
                                                         </tr>
                                                         <tr> 
@@ -169,6 +206,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     <div class="sub-content--area" id ="sub14C">
                                         <div class="stream__data">
                                             <h4>Fee Structure for Online Admission of Stream-1</h4> 
+                                            <p>National Institute of Open Schooling (NIOS) will not entertain any online Chargeback.</p>
                                             <div class="data--table">
                                                 <table class="table table-bordered table-responsive"> 
                                                     <tbody>
@@ -437,7 +475,9 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     </div>
                                     <div class="sub-content--area" id ="sub24C">
                                         <div class="stream__data">
-                                            <h4>Fee Structure for Online Admission  (Streams-2, 3 and 4)</h4>                                              <div class="data--table">
+                                            <h4>Fee Structure for Online Admission  (Streams-2, 3 and 4)</h4> 
+                                            <p>National Institute of Open Schooling (NIOS) will not entertain any online Chargeback.</p>
+                                            <div class="data--table">
                                                 <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
@@ -905,6 +945,8 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                             <div class="otherlinks__wrapper">
                                                 <a href="/home/fees" target="_blank">Fees at a Glance</a> 
                                             </div>
+                                            <h4>Fee Disclaimer</h4>
+                                            <p>National Institute of Open Schooling (NIOS) will not entertain any online Chargeback.</p>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id="sub45C">

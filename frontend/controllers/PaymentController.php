@@ -79,8 +79,12 @@ class PaymentController extends HomeController
             }
             
             $this->_setPayuConfig($postParams['paymentMethod']);
-            $this->_checkExistingRegistrationPayment();
-            
+            $existingDataResponse = $this->_checkExistingRegistrationPayment();
+            if($existingDataResponse == true){
+                $this->setSuccessMessage('You have already initiated Payment and your payment is under process. '
+                    . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
+                return $this->redirect(['/home/dashboard']);
+            }
             if($this->_studentModel->stream_code < Stream::STREAM_3CODE){
                 \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId);
             }
@@ -100,6 +104,14 @@ class PaymentController extends HomeController
             if ($this->_studentModel->stream_code == Stream::STREAM_2CODE) {
                 throw new AppException('Sorry, Payment for stream 2 is now closed.');
             }
+            
+//            $currentDateTime = date('Y-m-d H:i:s');
+//            if ($this->_studentModel->stream_code == Stream::STREAM_1CODE 
+//                    && $this->_studentModel->block_code == Stream::STREAM1_BLOCK1_CODE
+//                    && $currentDateTime > Stream::STREAM1_BLOCK1_ENDTIME
+//                    ) {
+//                throw new AppException('Sorry, Payment for stream 1 Block 1 is now closed.');
+//            }
             
             $transactionModel = new Transaction;
             $orderId = $this->payuObj->createTransactionId(); //$transactionModel->createTransactionId('PU');
@@ -176,8 +188,14 @@ class PaymentController extends HomeController
             }
 
             $this->_setPayuConfig($postParams['paymentMethod']);
-            $this->_checkExistingShortFeePayment();
+            $existingDataResponse = $this->_checkExistingShortFeePayment();
 
+            if($existingDataResponse == true){
+                $this->setSuccessMessage('You have already initiated Payment and your payment is under process. '
+                    . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
+                return $this->redirect(['/home/dashboard']);
+            }
+            
             $transactionModel = new Transaction;
             $orderId = $this->payuObj->createTransactionId(); //$transactionModel->createTransactionId('PU');
 
@@ -354,6 +372,7 @@ class PaymentController extends HomeController
             
             if($params['status'] == self::PAYMENT_SUCCESS){
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_YES;
+                $transactionModel->gateway_id = $params['mihpayid'];
             }
             
             $transactionModel->response = \yii\helpers\Json::encode($params);
@@ -412,14 +431,15 @@ class PaymentController extends HomeController
                 'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
             ];
 
-            if ($params['status'] == self::PAYMENT_SUCCESS) {
-                $message = ['type' => 'success', 'message' => 'Payment has been recieved successfully.'];
-                $status = Transaction::TYPE_STATUS_PAID;
-            }
-
             $transactionModel = Transaction::findById($transactionId, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
+            
+            if ($params['status'] == self::PAYMENT_SUCCESS) {
+                $message = ['type' => 'success', 'message' => 'Payment has been recieved successfully.'];
+                $status = Transaction::TYPE_STATUS_PAID;
+                $transactionModel->gateway_id = $params['mihpayid'];
+            }
 
             $transactionModel->response_amount = $params['amount'];
             $transactionModel->status = $status;
@@ -474,15 +494,16 @@ class PaymentController extends HomeController
                 'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
             ];
 
+            $transactionModel = Transaction::findById($transactionId, [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
             $status = Transaction::TYPE_STATUS_FAILED;
             if ($params['status'] == self::PAYMENT_SUCCESS) {
                 $message = ['type' => 'success', 'message' => 'Payment has been recieved successfully.'];
                 $status = \common\models\Transaction::TYPE_STATUS_PAID;
+                $transactionModel->gateway_id = $params['mihpayid'];
             }
-
-            $transactionModel = Transaction::findById($transactionId, [
-                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-            ]);
 
             $transactionModel->response_amount = $params['amount'];
             $transactionModel->status = $status;
@@ -863,10 +884,9 @@ class PaymentController extends HomeController
                     'is_processed' => Transaction::IS_READY_TO_PROCESS,
                     'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $ids) . ')');
             }
+            return true;
         }
-
-        throw new AppException('You have already initiated Payment and your payment is under process. '
-        . 'if your payment does not get updated within 10 minutes. Then reinitiate the payment process again');
+        return false;
     }
 
     private function _checkExistingShortFeePayment()
@@ -877,29 +897,28 @@ class PaymentController extends HomeController
         ]);
 
         if (empty($studentTransactions)) {
-            return;
+            return false;
         }
 
-//        $transactionIds = [];
-//        foreach ($studentTransactions as $studentTransaction) {
-//            $transactionIds[$studentTransaction['type']][] = $studentTransaction['id'];
-//        }
-//
-//        if (!empty($transactionIds)) {
-//            foreach ($transactionIds as $type => $ids) {
-//                $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob([
-//                            'transactionData' => $ids,
-//                            'paymentApi' => $type
-//                ]);
-//
-//                Transaction::updateAll([
-//                    'is_processed' => self::IS_READY_TO_PROCESS,
-//                    'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $ids) . ')');
-//            }
-//        }
+        $transactionIds = [];
+        foreach ($studentTransactions as $studentTransaction) {
+            $transactionIds[$studentTransaction['type']][] = $studentTransaction['id'];
+        }
 
-        throw new AppException('You have already initiated Payment and your payment is under process. '
-        . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
+        if (!empty($transactionIds)) {
+            foreach ($transactionIds as $type => $ids) {
+                $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob([
+                            'transactionData' => $ids,
+                            'paymentApi' => $type
+                ]);
+
+                Transaction::updateAll([
+                    'is_processed' => Transaction::IS_READY_TO_PROCESS,
+                    'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $ids) . ')');
+            }
+            return true;
+        }
+        return false;
     }
 
 }

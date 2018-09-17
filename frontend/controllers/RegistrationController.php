@@ -648,26 +648,25 @@ class RegistrationController extends AppController {
             $studentExamDates = \common\models\ExamOnDemand::getStudentExamDates($postData['examCenterId']);
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             if (!empty($examCenterDates)) {
-//                foreach ($examCenterDates as $key => $value)
-//                    break;
+
                 $date = Date('Y-m-d');
                 $month = date("n", strtotime($date));
                 $year = date("Y", strtotime($date));
                 $prevMonth = $month - 1;
                 $nextMonth = $month + 1;
-                if (!empty($postData['nextMonth']) && is_int($postData['nextMonth'])) {
+                if (!empty($postData['nextMonth'])) {
                     $month = $postData['nextMonth'];
                     $prevMonth = $month - 1;
                     $nextMonth = $month + 1;
                 }
-                if (!empty($postData['prevMonth']) && is_int($postData['prevMonth'])) {
+                if (!empty($postData['prevMonth'])) {
                     $month = $postData['prevMonth'];
                     $prevMonth = $month - 1;
                     $nextMonth = $month + 1;
                 }
                 $seats = $examCenterDetail['seats_available'];
                 $calendar = $this->renderPartial('partials/_calendar', [
-                    'month' => $month,
+                    'month' => (int)$month,
                     'year' => $year,
                     'examCenterDates' => $examCenterDates,
                     'studentExamDates' => $studentExamDates,
@@ -993,6 +992,7 @@ class RegistrationController extends AppController {
         $queryParams['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
         $queryParams['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $queryParams['enrollmentIsNotNull'] = TRUE;
+        $queryParams['orderBy'] = ['exam_on_demand.proposed_date' => SORT_ASC];
 
         $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($this->studentId, $queryParams);
 
@@ -1285,7 +1285,11 @@ class RegistrationController extends AppController {
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
         $proposeDate = date('Y-m-d', strtotime($postData['date']));
         $currentDate = date('Y-m-d');
-        $currentDatePlusSixDays = date('Y-m-d', strtotime("+6 days"));
+        if($this->_studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES){
+            $currentDatePlusSixDays = date('Y-m-d', strtotime(Yii::$app->params['existing.learner.exam.date']));
+        }else{
+            $currentDatePlusSixDays = date('Y-m-d', strtotime(Yii::$app->params['nonexisting.learner.exam.date']));
+        }
         
         $examCenterCalendarData = \common\models\ExamCenterCalendar::findByExamCenterCode($postData['centerId'], [
                     'date' => $proposeDate

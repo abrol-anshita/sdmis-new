@@ -95,11 +95,11 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 $output .= '"' . $headerFields[$f] . '",';
             }
             $output .= "\r\n";
-
+            
             if (!empty($studentData)) {
                 foreach ($studentData as $student) {
                     for ($j = 0; $j < count($columns); $j++) {
-                        $output .= '"' . $student->{$columns[$j]} . '",';
+                        $output .= '"' . $student[$columns[$j]] . '",';
                     }
                     $output .= "\r\n";
                 }
@@ -385,17 +385,18 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 $deletedPaidStudentData =  \common\models\DeletedPaidStudent::getDataForRestore($id);
 
                 $studentModel->setAttributes($deletedPaidStudentData['studentData'], false);
-                    if ($studentModel->validate() && $studentModel->save()) {
-                        $result = \common\models\DeletedPaidStudent::restoreRelatedData($deletedPaidStudentData);
-                        // After restore, the record should be removed from deleted_paid_student table
-                        if($result == true){
-                            \Yii::$app->db->createCommand()->delete('deleted_paid_student', ['id' => $id])->execute();
-                        }
-                        $transaction->commit();
-                        $this->setSuccessMessage('Student restored successfully.');
-                        return $this->redirect(\yii\helpers\Url::toRoute(['student/deleted-index']));
+                $studentModel->beanstalk_job_id = NULL;
+                if ($studentModel->validate() && $studentModel->save()) {
+                    $result = \common\models\DeletedPaidStudent::restoreRelatedData($deletedPaidStudentData);
+                    // After restore, the record should be removed from deleted_paid_student table
+                    if($result == true){
+                        \Yii::$app->db->createCommand()->delete('deleted_paid_student', ['id' => $id])->execute();
                     }
-                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($studentModel, ['header' => '']));
+                    $transaction->commit();
+                    $this->setSuccessMessage('Student restored successfully.');
+                    return $this->redirect(\yii\helpers\Url::toRoute(['student/deleted-index']));
+                }
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($studentModel, ['header' => '']));
             }
             catch (\Exception $ex) {
                 $transaction->rollBack();
@@ -768,6 +769,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         $queryParams['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
         $queryParams['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $queryParams['enrollmentIsNotNull'] = TRUE;
+        $queryParams['orderBy'] = ['exam_on_demand.proposed_date' => SORT_ASC];
 
         $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($model->id, $queryParams);
 
@@ -895,6 +897,98 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         return $this->render('comment', [
                     'comments' => $comments
         ]);
+    }
+    
+    public function actionChangePassword($guid)
+    {
+        if (!Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasAdminRole()  && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        $model = new \frontend\modules\admin\models\ChangePasswordForm($guid);
+        if (Yii::$app->request->isPost) {
+            $model->load(Yii::$app->request->post());
+            if ($model->validate() && $model->resetPassword()) {
+                Yii::$app->session->setFlash('success', 'Student Password has been changed successfully.');
+                return $this->redirect(['view-details', 'guid' => $guid]);
+            }
+            else {
+                Yii::$app->session->setFlash('error', \yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+        }
+        return $this->render('change_password', [
+                    'model' => $model,
+                    'guid' => $guid
+        ]);
+    }
+    
+    public function actionCancelVerification()
+    {
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        
+        if (!Yii::$app->user->hasMakerRole() 
+                   && !Yii::$app->user->hasOnDemandMakerRole()
+                   && !Yii::$app->user->hasSubAdminRole()
+                   && !Yii::$app->user->hasAdminRole()) {
+           throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
+        }
+
+        $model = $this->findByModel($postParams['studentGuid']);
+        $this->__validateAccess($model);
+
+        $updateAttr = [];
+        
+        if (Yii::$app->user->hasMakerRole() 
+                || Yii::$app->user->hasOnDemandMakerRole()
+                || Yii::$app->user->hasSubAdminRole()
+                || Yii::$app->user->hasAdminRole()) {
+            
+            if ($model->application_status !== Student::APPLICATION_STATUS_VERIFIED) {
+                throw new \components\exceptions\AppException('Oops! Wrong Operation.');
+            }
+            
+            if ($model->application_status === Student::APPLICATION_STATUS_PENDING) {
+                throw new \components\exceptions\AppException('Oops! Student admission has been already pending.');
+            }
+            
+            $model->verified_by = NULL;
+            $model->verified_on = NULL;
+            $model->application_status = Student::APPLICATION_STATUS_PENDING;
+            $updateAttr = ['verified_by', 'verified_on', 'application_status'];
+        }
+
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+            if ($model->save(TRUE, $updateAttr)) {
+                //Generate Student Roll Number
+                if (Yii::$app->user->hasMakerRole() 
+                        || Yii::$app->user->hasOnDemandMakerRole()
+                        || Yii::$app->user->hasSubAdminRole()
+                        || Yii::$app->user->hasAdminRole()) {
+                    
+                        $message = 'Verification Cancelled';
+                        $type = \common\models\Notification::TYPE_VERIFICATION_CANCELLED;
+                        
+                        $data = [
+                            'student_id' => $model->id,
+                            'type' => $type,
+                            'message' => isset($postParams['message']) && !empty($postParams['message']) ? $postParams['message'] : $message,
+                            'user_created_by' => Yii::$app->user->id
+                        ];
+                        (new \common\models\Notification)->saveNotification($data);
+                }
+            }
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
     }
 
 }

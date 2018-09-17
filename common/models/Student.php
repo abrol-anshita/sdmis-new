@@ -225,6 +225,10 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
         }
         
+        if (isset($params['blockCode'])) {
+            $modelAQ->andWhere($tableName . '.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
+        }
+        
         if (isset($params['joinStudyCenter'])) {
             $modelAQ->{$params['joinStudyCenter']}('study_center', 'study_center.id = student.study_center_id');
         }
@@ -340,6 +344,10 @@ class Student extends BaseStudent implements IdentityInterface
     public static function findByUsername($username, $params = [])
     {
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['emailId' => $username], $params));
+    }
+    public static function findByEnrollment($enrollment, $params = [])
+    {
+        return Student::findByParams(\yii\helpers\ArrayHelper::merge(['enrollmentNumber' => $enrollment], $params));
     }
     
     public static function findByKeys($params = [])
@@ -835,7 +843,7 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         $regionalCode = substr($studentModel->regional_code, -2);
-        $stream = Stream::getStreamReference($studentModel->stream_code);
+        $stream = Stream::getStreamReference($studentModel);
         if (empty($stream)) {
             throw new \components\exceptions\AppException('Sorry, You are unable to generate reference number due to invalid or missing stream.');
         }

@@ -8,13 +8,15 @@ use Yii;
  * This is the model class for table "transaction".
  *
  * @property int $id
+ * @property string $gateway_id
  * @property string $transaction_id
  * @property int $student_id
- * @property int $stream_code
+ * @property int $student_fees_id
  * @property string $type
- * @property string $module
  * @property string $amount
+ * @property string $response_amount
  * @property string $status
+ * @property int $is_consumed
  * @property string $response
  * @property string $requested_data
  * @property int $is_processed
@@ -23,8 +25,10 @@ use Yii;
  * @property int $created_on
  * @property int $modified_on
  *
+ * @property BeanstalkJob $beanstalkJob
+ * @property StudentFee $studentFees
+ * @property Student $student
  * @property TransactionDetail[] $transactionDetails
- * @property TransactionLog[] $transactionLogs
  */
 class Transaction extends \yii\db\ActiveRecord
 {
@@ -42,11 +46,15 @@ class Transaction extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['student_id', 'is_processed', 'beanstalk_job_id', 'created_on', 'modified_on', 'student_fees_id', 'is_consumed'], 'integer'],
+            [['transaction_id', 'student_id', 'student_fees_id', 'type'], 'required'],
+            [['student_id', 'student_fees_id', 'is_consumed', 'is_processed', 'beanstalk_job_id', 'created_on', 'modified_on'], 'integer'],
             [['type', 'response', 'requested_data', 'failed_msg'], 'string'],
             [['amount', 'response_amount'], 'number'],
-            [['transaction_id'], 'string', 'max' => 100],
+            [['gateway_id', 'transaction_id'], 'string', 'max' => 100],
             [['status'], 'string', 'max' => 50],
+            [['beanstalk_job_id'], 'exist', 'skipOnError' => true, 'targetClass' => BeanstalkJob::className(), 'targetAttribute' => ['beanstalk_job_id' => 'id']],
+            [['student_fees_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudentFee::className(), 'targetAttribute' => ['student_fees_id' => 'id']],
+            [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
         ];
     }
 
@@ -57,12 +65,15 @@ class Transaction extends \yii\db\ActiveRecord
     {
         return [
             'id' => Yii::t('app', 'ID'),
+            'gateway_id' => Yii::t('app', 'Gateway ID'),
             'transaction_id' => Yii::t('app', 'Transaction ID'),
-            'student_id' => Yii::t('app', 'Registration ID'),
-            'stream_code' => Yii::t('app', 'Stream Code'),
+            'student_id' => Yii::t('app', 'Student ID'),
+            'student_fees_id' => Yii::t('app', 'Student Fees ID'),
             'type' => Yii::t('app', 'Type'),
             'amount' => Yii::t('app', 'Amount'),
+            'response_amount' => Yii::t('app', 'Response Amount'),
             'status' => Yii::t('app', 'Status'),
+            'is_consumed' => Yii::t('app', 'Is Consumed'),
             'response' => Yii::t('app', 'Response'),
             'requested_data' => Yii::t('app', 'Requested Data'),
             'is_processed' => Yii::t('app', 'Is Processed'),
@@ -76,24 +87,32 @@ class Transaction extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getTransactionDetails()
+    public function getBeanstalkJob()
     {
-        return $this->hasMany(TransactionDetail::className(), ['transaction_id' => 'id']);
+        return $this->hasOne(BeanstalkJob::className(), ['id' => 'beanstalk_job_id']);
     }
 
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getTransactionLogs()
+    public function getStudentFees()
     {
-        return $this->hasMany(TransactionLog::className(), ['transaction_id' => 'id']);
+        return $this->hasOne(StudentFee::className(), ['id' => 'student_fees_id']);
     }
-    
+
     /**
      * @return \yii\db\ActiveQuery
      */
     public function getStudent()
     {
         return $this->hasOne(Student::className(), ['id' => 'student_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTransactionDetails()
+    {
+        return $this->hasMany(TransactionDetail::className(), ['transaction_id' => 'id']);
     }
 }

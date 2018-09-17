@@ -34,14 +34,18 @@ RegistrationController.CreateUpdate = (function ($) {
             }
         });
         var courseCode = $(".date_of_birth").data('course');
+        var blockCode = $(".date_of_birth").data('block');
         var initialDate = '';
-        if (courseCode && courseCode == "2") {
+        if (blockCode == 1 && courseCode && courseCode == "2") {
             initialDate = '31-07-2004';
-        } else if (courseCode && courseCode == "3") {
+        }else if (blockCode == 1 && courseCode && courseCode == "3") {
             initialDate = '31-07-2003';
-        } else {
-            initialDate = '31-07-2003';
+        }else if (blockCode == 2 && courseCode && courseCode == "2") {
+            initialDate = '31-01-2005';
+        }else if (blockCode == 2 && courseCode && courseCode == "3") {
+            initialDate = '31-01-2004';
         }
+
         $(".date_of_birth").datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,

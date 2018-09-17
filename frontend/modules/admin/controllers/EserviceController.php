@@ -3,13 +3,14 @@
 namespace frontend\modules\admin\controllers;
 
 use Yii;
-use common\models\EService;
 use common\models\search\EserviceSearch;
 use common\models\caching\ModelCache;
 use common\models\Permission;
 
 /**
- * EServiceController implements the CRUD actions for EService model.
+ * Description of EserviceController
+ *
+ * @author Anshita Abrol
  */
 class EserviceController extends AdminController
 {
@@ -21,10 +22,6 @@ class EserviceController extends AdminController
         return parent::beforeAction($action);
     }
 
-    /**
-     * Lists all EService models.
-     * @return mixed
-     */
     public function actionIndex()
     {
         $searchModel = new EserviceSearch();
@@ -37,68 +34,47 @@ class EserviceController extends AdminController
     
     public function actionSave($guid = NULL)
     {
-        if($guid !== NULL) {
-            $model = Eservice::findByGuid($guid, [
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            
-            if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid Eservice!");
-            }
-            $model->modified_by = Yii::$app->user->id;
+        if (!empty($guid)) {
+            $model = $this->findByModel($guid);
         }
         else {
             $model = new Eservice;
             $model->created_by = Yii::$app->user->id;
-            $model->modified_by = Yii::$app->user->id;
-        }        
-        
+        }
+
         if (Yii::$app->request->isPost) {
-            $postParms = Yii::$app->request->post();
-            if ($model->load($postParms) && $model->validate() && $model->save()) {
+            $model->modified_by = Yii::$app->user->id;
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Eservice saved successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['eservice/index']));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        
         return $this->render('save', ['model' => $model]);
     }
 
     public function actionDelete($guid)
     {
-        $model = Eservice::findByGuid($guid, [
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-        ]);
-
-        if ($model === NULL) {
-            throw new \yii\web\HttpException("Invalid Fees!");
-        }
+       $model = $this->findByModel($guid);
             
         try {
+            
             $model->is_deleted = ModelCache::IS_DELETED_YES;
             $model->modified_by = Yii::$app->user->id;
             $model->save(TRUE, ['is_deleted', 'modified_by']);
-
-            $this->setSuccessMessage('Eservice deleted successfully.');
-            return $this->redirect(\yii\helpers\Url::toRoute(['eservice/index']));
+            $this->setSuccessMessage('Eservice has been deleted successfully.');
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException($ex->getMessage());
+            throw new \components\exceptions\AppException("Sorry, You trying to delete eservice raise error -" . $ex->getMessage());
         }
+        
+        return $this->redirect(\yii\helpers\Url::toRoute(['eservice/index']));
     }
 
     public function actionStatus($guid)
     {
+        $model = $this->findByModel($guid);
         try {
-            $model = Eservice::findByGuid($guid, [
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            
-            if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid E-service!");
-            }
-            
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $model->is_active = $status;
             $model->save(TRUE, ['is_active']);
@@ -106,7 +82,17 @@ class EserviceController extends AdminController
             return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException("Invalid request.");
+            throw new \components\exceptions\AppException("Sorry, You trying to update status raise error -" . $ex->getMessage());
         }
     }
+
+    protected function findByModel($guid)
+    {
+        $model = Eservice::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException("Sorry, You trying to access e-service doesn't exist or deleted.");
+        }
+        return $model;
+    }
+
 }

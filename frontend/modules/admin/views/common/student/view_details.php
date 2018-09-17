@@ -88,7 +88,7 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
             <?php endif; ?>
             
             <?php if($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED):?>
-                <?= $this->render('partials/_action-btn.php', ['model' => $model, 'studentDocuments' => $studentDocuments]) ?>
+                <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
             <?php endif;?>
             <div class="fullwidth">
                 <a class="button blue pull-left small" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank"> <i class="fa fa-list" aria-hidden="true"></i> Admin Comments </a>
@@ -101,6 +101,10 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
                             || \Yii::$app->user->hasOnDemandCheckerRole() || \Yii::$app->user->hasOnDemandMakerRole()): ?>
                         <a class="icon" href="<?= \yii\helpers\Url::toRoute(['update', 'guid' => $model->guid]) ?>"><span class="fa fa-pencil"></span></a>
                     <?php endif;?>
+                <?php endif;?>
+                <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() 
+                        || \Yii::$app->user->hasMakerRole() || \Yii::$app->user->hasOnDemandMakerRole()): ?>
+                <a class="icon has-margin-right-20" href="<?= \yii\helpers\Url::toRoute(['change-password', 'guid' => $model->guid]) ?>"><span class="fa fa-key"></span></a>
                 <?php endif;?>
             </div> 
             <ul class="is__review-section__list">

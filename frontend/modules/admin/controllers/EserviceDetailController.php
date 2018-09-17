@@ -62,76 +62,62 @@ class EserviceDetailController extends AdminController
         }
     }
     
-    public function actionUpdate($id = NULL)
+    public function actionUpdate($id)
     {
-        if($id == NULL) {
-            throw new \yii\web\HttpException("Invalid ID!");
-        }
-        
-        $model = EserviceDetail::findById($id, [
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-        ]);
-
-        if ($model === NULL) {
-            throw new \yii\web\HttpException("Invalid E-Service Detail!");
-        }
-        $model->modified_by = Yii::$app->user->id;
-        
+        $model = $this->findByModel($id);
         if (Yii::$app->request->isPost) {
-            $postParms = Yii::$app->request->post();
-            if ($model->load($postParms) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage('E-Service Detail saved successfully.');
+            $model->modified_by = Yii::$app->user->id;
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('E-Service Detail updated successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['eservice-detail/index', 'eserviceId' => $model->eservice_id]));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
-            return $this->render('save', ['model' => $model]);
         }
-        
+
         return $this->render('save', ['model' => $model]);
     }
 
     public function actionDelete($id)
     {
-        $model = EserviceDetail::findById($id, [
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-        ]);
+        $model = $this->findByModel($id);
 
-        if ($model === NULL) {
-            throw new \yii\web\HttpException("Invalid E-Service Detail!");
-        }
-            
         try {
+            
             $model->is_deleted = ModelCache::IS_DELETED_YES;
             $model->modified_by = Yii::$app->user->id;
             $model->save(TRUE, ['is_deleted', 'modified_by']);
-
             $this->setSuccessMessage('E- Service Detail deleted successfully.');
-            return $this->redirect(\yii\helpers\Url::toRoute(['eservice-detail/index', 'eserviceId' => $model->eservice_id]));
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException($ex->getMessage());
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
+        
+        return $this->redirect(\yii\helpers\Url::toRoute(['eservice-detail/index', 'eserviceId' => $model->eservice_id]));
     }
 
     public function actionStatus($id)
     {
+        $model = $this->findByModel($id);
         try {
-            $model = EserviceDetail::findById($id, [
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            
-            if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid E-Service Detail!");
-            }
-            
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $model->is_active = $status;
             $model->save(TRUE, ['is_active']);
-
-            return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException("Invalid request.");
+            throw new \components\exceptions\AppException("Sorry You are trying to update status raised error- " . $ex->getMessage());
         }
+
+        return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
     }
+
+    protected function findByModel($id)
+    {
+        $model = EserviceDetail::findById($id, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException("Sorry, You trying to access E-Service details doesn't exists or deleted.");
+        }
+        
+        return $model;
+    }
+
 }

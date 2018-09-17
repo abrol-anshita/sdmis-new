@@ -50,6 +50,11 @@
                                                         <tr>
                                                             <td><strong>Reference No.</strong> <span>: <?= Yii::$app->student->identity->reference_no; ?> </span></td>
                                                         </tr>
+                                                        <?php if(!empty(Yii::$app->student->identity->enrollment_no)){ ?>
+                                                            <tr>
+                                                                <td><strong>Enrollment No.</strong> <span>: <?= Yii::$app->student->identity->enrollment_no; ?> </span></td>
+                                                            </tr>
+                                                        <?php } ?>
                                                         <tr>
                                                             <td><strong>Email</strong> <span>: <?= Yii::$app->student->identity->email; ?> </span></td>
                                                         </tr>
@@ -238,39 +243,39 @@
                             <!--....................--> 
 
                             <!--....................-->
-
-                            <table cellpadding="0" cellspacing="0" width="100%">
-                                <tr>
-                                    <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
-                                            <tr>
-                                                <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Optional Details</td>
-                                            </tr>
-                                        </table>
-                                        <table width="100%" cellpadding="0" cellspacing="0" class="detailTable threeColumn">
-                                            <tr>
-                                                <td><strong>Disadvantaged Group</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->disadvantage_group_id); ?></span></td>
-                                                <td><strong>Mother Tongue</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->mother_tongue_id); ?></span></td>
-                                                <td><strong>Nationality</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->nationality_id); ?></span></td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Religion</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->religion_id); ?></span></td>
-                                                <td><strong>Father's Edu. Qualification</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->father_educational_qualification_id); ?></span></td>
-                                                <td><strong>Mother's Edu. Qualification</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->mother_educational_qualification_id); ?></span></td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Place of Residence</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->residence_place_id); ?></span></td>
-                                                <td><strong>Your Geographical Area</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->geographical_area_id); ?></span></td>
-                                                <td><strong>Employment</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->employment_id); ?></span></td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Extra Curricular</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->extra_curricular_id); ?></span></td>
-                                                <td><strong>Annual Family Income</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->annual_family_income_id); ?></span></td>
-                                                <td><strong>Economically Backward Class</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->economically_backward_class_id); ?></span></td>
-                                            </tr>
-                                        </table></td>
-                                </tr>
-                            </table>
-
+                            <?php if(Yii::$app->student->identity->stream_code < \common\models\Stream::STREAM_3CODE): ?>
+                                <table cellpadding="0" cellspacing="0" width="100%">
+                                    <tr>
+                                        <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
+                                                <tr>
+                                                    <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Optional Details</td>
+                                                </tr>
+                                            </table>
+                                            <table width="100%" cellpadding="0" cellspacing="0" class="detailTable threeColumn">
+                                                <tr>
+                                                    <td><strong>Disadvantaged Group</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->disadvantage_group_id); ?></span></td>
+                                                    <td><strong>Mother Tongue</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->mother_tongue_id); ?></span></td>
+                                                    <td><strong>Nationality</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->nationality_id); ?></span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Religion</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->religion_id); ?></span></td>
+                                                    <td><strong>Father's Edu. Qualification</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->father_educational_qualification_id); ?></span></td>
+                                                    <td><strong>Mother's Edu. Qualification</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->mother_educational_qualification_id); ?></span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Place of Residence</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->residence_place_id); ?></span></td>
+                                                    <td><strong>Your Geographical Area</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->geographical_area_id); ?></span></td>
+                                                    <td><strong>Employment</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->employment_id); ?></span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Extra Curricular</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->extra_curricular_id); ?></span></td>
+                                                    <td><strong>Annual Family Income</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->annual_family_income_id); ?></span></td>
+                                                    <td><strong>Economically Backward Class</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->economically_backward_class_id); ?></span></td>
+                                                </tr>
+                                            </table></td>
+                                    </tr>
+                                </table>
+                            <?php endif; ?>
                             <!--....................--> 
 
                             <!--....................-->
@@ -407,13 +412,28 @@
                                             </table>
                                             <table width="100%" cellpadding="0" cellspacing="0" class="detailTable twoColumn">
                                                 <?php if (!empty($studentExamCentes)) { ?>
+                                                <thead>
+                                                    <tr>
+                                                        <td>
+                                                            <span>Name</span>    
+                                                        </td>
+                                                        <td>
+                                                            <span>Subject</span>    
+                                                        </td>
+                                                        <td>
+                                                            <span>Proposed Date</span>    
+                                                        </td>
+                                                        <td>
+                                                            <span>Confirm Date</span>    
+                                                        </td>
+                                                    </tr>
+                                                </thead>
                                                     <?php foreach ($studentExamCentes as $examCenter): ?>
                                                         <tr>
-                                                            <td colspan="2"><strong style="width:15%">Name</strong> <span style="width:83%">: <?= $examCenter['name']; ?></span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>Subject</strong> <span>: <?= $examCenter['subject_code'] ?> - <?= $examCenter['subjectName'] ?></span></td>
-                                                            <td><strong>Proposed Date</strong> <span>: <?= date('d-m-Y', strtotime($examCenter['proposed_date'])) ?></span></td>
+                                                            <td><?= $examCenter['name']; ?></td>
+                                                            <td><?= $examCenter['subject_code'] ?> - <?= $examCenter['subjectName'] ?></td>
+                                                            <td><?= !empty($examCenter['proposed_date']) ? date('d-m-Y', strtotime($examCenter['proposed_date'])) : '' ?></td>
+                                                            <td><?= !empty($examCenter['confirm_date']) ? date('d-m-Y', strtotime($examCenter['confirm_date'])) : '' ?></td>
                                                         </tr>
                                                     <?php endforeach; ?>
                                                 <?php } ?>

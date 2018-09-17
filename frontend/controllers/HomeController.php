@@ -175,7 +175,14 @@ class HomeController extends AppController
     {
         return $this->render('eservices-new'); 
     }
-    
+    public function actionHallTicketV2()
+    {
+        return $this->renderPartial('hall-ticket-v2');  
+    }
+    public function actionSearchHallticket()
+    {
+        return $this->render('search-hallticket');  
+    }
     
 }
 

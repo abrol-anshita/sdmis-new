@@ -152,4 +152,21 @@ class StudentSubject extends BaseStudentSubject
         }
         return TRUE;
     }
+    
+    public static function getAllStudentSubject($studentIds)
+    {
+        $studentSubject =  self::find()
+                ->select('student_subject.*, subject.name, student_id')
+                ->leftJoin('subject', 'subject.code = student_subject.subject_code')
+                ->andWhere(['IN', 'student_id', $studentIds])
+                ->asArray()
+                ->all();
+        $list = [];
+        if ($studentSubject !== NULL) {
+            foreach ($studentSubject as $value) {
+                $list[$value['student_id']][] = $value['name'].'-'.$value['subject_code'];
+            }
+        }
+        return $list;
+    }
 }

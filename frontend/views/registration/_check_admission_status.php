@@ -25,6 +25,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                 ->textInput(['autofocus' => true, 'placeholder' => 'Email', 'class' => 'form-control is__form__field'])
                 ->label('<label class="is__form__label">Email</label>');
         ?>
+        <span class="text-center d-block">OR</span>
         <?=
                 $form->field($model, 'reference_no', [
                     'template' => "{label}\n <div class='input-icon'><i class='fa fa-file'></i>{input} </div> \n{hint}\n{error}",
@@ -32,6 +33,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                 ->textInput(['autofocus' => true, 'placeholder' => 'Reference No', 'class' => 'form-control is__form__field'])
                 ->label('<label class="is__form__label">Reference No</label>');
         ?>
+        <span class="text-center d-block">OR</span>
         <?=
                 $form->field($model, 'enrollment_no', [
                     'template' => "{label}\n <div class='input-icon'><i class='fa fa-file'></i>{input} </div> \n{hint}\n{error}",
