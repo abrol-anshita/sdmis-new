@@ -604,12 +604,19 @@
         @include margin-top(10);
         color: $white !important;
         width: calc(50% - 5px); 
+        @media #{$media-tablet} {
+            width: calc(100% - 0px);
+        }
     }
     &-action {
         width: calc(50% - 5px);
         text-align: center;
         background: #f58700 none repeat scroll 0 0;
         @include margin-top(10);
+        
+        @media #{$media-tablet} {
+            width: calc(100% - 0px);
+        }
         a {
             @include padding(15 0);
             background: #fb4d66 none repeat scroll 0 0;
@@ -626,11 +633,13 @@
                 position: absolute;
                 padding: 1px 9px;
                 border-radius: 6px;
-                right: 12px;
-                top: 15px;  
+                left: auto;
+                top: 4px;  
                 color: #000000;
                 @include font-size(12);
                 text-transform: none;
+                margin-left: 5px; 
+                
                 &.new--highlighter {
                     -webkit-animation-name: newHighlighter;  
                     -webkit-animation-duration: 2.5s;  
