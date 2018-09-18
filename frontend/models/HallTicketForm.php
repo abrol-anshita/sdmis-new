@@ -35,6 +35,14 @@ class HallTicketForm extends \yii\base\Model
             [['type'], 'string'],
         ];
     }
+    
+    public function attributeLabels()
+    {
+        return [
+            'roll_number' => 'Enrollment Number',
+            'type' => 'Hall Ticket Type'
+        ];
+    }
 
     public function beforeValidate()
     {

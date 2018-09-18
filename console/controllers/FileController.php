@@ -19,8 +19,8 @@ class FileController extends \yii\console\Controller
         // $this->__tenthTheory();
         // $this->__twelfthTheory();
        // $this->__centers();
-        $this->__tenthPractical();
-     //$this->__twelfthPractical();
+      // $this->__tenthPractical();
+     $this->__twelfthPractical();
 
         echo 'done';
         die;
@@ -28,7 +28,7 @@ class FileController extends \yii\console\Controller
 
     public function __centers()
     {
-        $path = \Yii::getAlias('@console') . '/data/practical/CENTPALL.DBF';
+        $path = \Yii::getAlias('@console') . '/data/practical/CENTPAL2.DBF';
         $table = new \common\components\xbase\Table($path);
 
         $tableColumns = $table->getColumns();
@@ -51,9 +51,12 @@ class FileController extends \yii\console\Controller
                 }
             }
             else {
+                $center = (string) $record->cent;
+                Yii::$app->db->createCommand("DELETE FROM hall_ticket_center WHERE CENT='$center'")->execute();
+
                 $model->TYPE = HallTicketCenter::TYPE_PRACTICAL;
                 foreach ($columns as $column) {
-                    $model->{strtoupper($column)} = (string)$record->{$column};
+                    $model->{strtoupper($column)} = (string) $record->{$column};
                 }
             }
             if(!$model->save()) {
@@ -85,7 +88,7 @@ class FileController extends \yii\console\Controller
 
     private function __tenthPractical()
     {
-        $path = \Yii::getAlias('@console') . '/data/practical/INPR10.DBF';
+        $path = \Yii::getAlias('@console') . '/data/practical/INPREX10.DBF';
         $table = new \common\components\xbase\Table($path);
 
         $i = 0;
@@ -93,6 +96,11 @@ class FileController extends \yii\console\Controller
         $tableColumns = $table->getColumns();
         $columns = array_keys($tableColumns);
         while ($record = $table->nextRecord()) {
+
+            // Delete Exist Record
+            $rollNumber = $record->rollno_n;
+            Yii::$app->db->createCommand("DELETE FROM practical_hall_ticket WHERE ROLLNO_N='$rollNumber'")->execute();
+
             $lists[$i]['COURSE_CODE'] = \common\models\Course::SECONDARY;
             foreach ($columns as $column) {
                 $lists[$i][strtoupper($column)] = (string) $record->{$column};
@@ -109,7 +117,7 @@ class FileController extends \yii\console\Controller
 
     private function __twelfthPractical()
     {
-        $path = \Yii::getAlias('@console') . '/data/practical/INPR12.DBF';
+        $path = \Yii::getAlias('@console') . '/data/practical/INPREX12.DBF';
         $table = new \common\components\xbase\Table($path);
 
         $i = 0;
@@ -117,6 +125,12 @@ class FileController extends \yii\console\Controller
         $tableColumns = $table->getColumns();
         $columns = array_keys($tableColumns);
         while ($record = $table->nextRecord()) {
+            
+            // Delete Exist Record
+            $rollNumber = $record->rollno_n;
+            Yii::$app->db->createCommand("DELETE FROM practical_hall_ticket WHERE ROLLNO_N='$rollNumber'")->execute();
+
+            
             $lists[$i]['COURSE_CODE'] = \common\models\Course::SENIOR_SECONDARY;
             foreach ($columns as $column) {
                 $lists[$i][strtoupper($column)] = (string) $record->{$column};
