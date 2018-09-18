@@ -109,10 +109,15 @@ class Eservice extends BaseEservice
     
     public static function checkMaximumSubjectValidation($mainSubjectsCount, $tocSubjectsCount){
         $courseCode =  Yii::$app->student->identity->course_code;
-        $courseMaxSubjects = Course::getCourseMaximumSubjects($courseCode);
-        if($mainSubjectsCount + $tocSubjectsCount > $courseMaxSubjects){
-            throw new \components\exceptions\AppException('You can\'t  apply more than 7 subjects including TOC subjects');
+        if(Yii::$app->student->identity->part_admission == ListType::PART_ADMISSION_NO){
+           $courseMaxSubjects = Course::getCourseMaximumSubjects($courseCode);
+        }else{
+           $courseMaxSubjects = Course::getCoursePartAdmissionMaxSubjects($courseCode); 
         }
-        //print_r($courseMaxSubjects);exit;
+        if($mainSubjectsCount + $tocSubjectsCount > $courseMaxSubjects){
+            return false;
+        }
+        return true;
     }
+    
 }

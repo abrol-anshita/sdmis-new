@@ -33,6 +33,9 @@ class ListType extends BaseListType
     
     const IS_DELETED_YES = 1;
     const IS_DELETED_NO = 0;
+    
+    const PART_ADMISSION_YES = 131;
+    const PART_ADMISSION_NO = 130;
 
     /**
      * @inheritdoc

@@ -4,6 +4,8 @@ namespace frontend\controllers;
 
 use Yii;
 use common\models\caching\ModelCache;
+use common\models\Eservice;
+use yii\helpers\ArrayHelper;
 
 /**
  * Description of EServiceControoler
@@ -15,6 +17,7 @@ class EserviceController extends AppController {
     private $studentId = 0;
 
     public function beforeAction($action) {
+        $model = new \common\models\Eservice;
         $parentAction = parent::beforeAction($action);
         if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 0 && !in_array($action->id, ['add-subject'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
@@ -27,6 +30,7 @@ class EserviceController extends AppController {
     }
 
     public function actionAddSubject() {
+        $model = new \common\models\Eservice;
         //echo Yii::$app->student->identity->course_code;exit;
         $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
@@ -36,8 +40,14 @@ class EserviceController extends AppController {
         $existingSubjectsCount = count($alreadyRegisteredSubjects);
         $temp = array();
         if (Yii::$app->request->isPost) {
-            $postParms = Yii::$app->request->post();
-            $subjects = $postParms['Subjects'];
+            $postParams = Yii::$app->request->post();
+            //print_r($postParams);exit;
+            $subjects = $postParams['Subjects'];
+            $eserviceId = $postParams['eserviceId'];
+            if (empty($postParams['paymentMethod'])) {
+                $this->setErrorMessage('Before payment please select a payment method.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
+            }
             foreach ($subjects as $subject) {
                 if (isset($subject['subjects']) && is_array($subject['subjects']) && !empty($subject['subjects'])) {
                     foreach ($subject['subjects'] as $val) {
@@ -58,15 +68,29 @@ class EserviceController extends AppController {
                         );
                     }
                 }
-               
             }
             $newSubjectCount = count($temp);
             $mainSubjectsCount = $existingSubjectsCount + $newSubjectCount;
-            $courseMaximumSubjects = \common\models\Eservice::checkMaximumSubjectValidation($mainSubjectsCount, $tocSubjectsCount);
-            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+
+            // Check Total Subjects Validation
+            if (!\common\models\Eservice::checkMaximumSubjectValidation($mainSubjectsCount, $tocSubjectsCount)) {
+                //$this->setErrorMessage('You can\'t  apply more than 7 subjects including TOC subjects');
+                //return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
+            }
+            $registeredSubjectCodes = array_keys($alreadyRegisteredSubjects);
+            $tocSubjectCodes = ArrayHelper::getColumn($previousSubjects, 'subject_code');
+            $newSubjectCodes = ArrayHelper::getColumn($temp, 'subject_id');
+            $commonSubjects = array_intersect($registeredSubjectCodes, $newSubjectCodes);
+            if ($commonSubjects > 0) {
+                //$this->setErrorMessage('You have aleady registered for these subjects');
+                // return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
+            }
+
+            $noOfUnits = count($newSubjectCodes);
+            $fees = \common\models\StudentEserviceFee::saveEserviceFee($eserviceId, $noOfUnits, $newSubjectCodes);
+            $this->redirect(['/payment/payu-eservice-payment','eserviceId' => $eserviceId, 'fees' => '600', 'paymentMethod' => $postParams['paymentMethod']]);
         }
-        
-        
+
         return $this->render('add-subject', [
                     'subjects' => $alreadyRegisteredSubjects,
                     'previousSubjects' => $previousSubjects,
