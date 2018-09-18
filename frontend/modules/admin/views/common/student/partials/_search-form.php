@@ -195,7 +195,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                            [1 => 'No', 2 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Toc']
+                            [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Toc']
                     )->label(FALSE);
             ?>
         </li>
