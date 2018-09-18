@@ -603,22 +603,57 @@
         @include padding(12 20);
         @include margin-top(10);
         color: $white !important;
-        width: calc(100% - 195px);   
+        width: calc(50% - 5px); 
     }
     &-action {
-        width: 185px;
+        width: calc(50% - 5px);
         text-align: center;
         background: #f58700 none repeat scroll 0 0;
         @include margin-top(10);
         a {
             @include padding(15 0);
-            background: #f58700 none repeat scroll 0 0;
+            background: #fb4d66 none repeat scroll 0 0;
             display: block;
             @include transition(all 0.3s ease-in-out);
-            
+            position: relative;
             &:hover, &:focus {
                 background: $blue none repeat scroll 1 0;
                 @include transition(all 0.3s ease-in-out);
+            }
+            
+            span { 
+                background: $white;
+                position: absolute;
+                padding: 1px 9px;
+                border-radius: 6px;
+                right: 12px;
+                top: 15px;  
+                color: #000000;
+                @include font-size(12);
+                text-transform: none;
+                &.new--highlighter {
+                    -webkit-animation-name: newHighlighter;  
+                    -webkit-animation-duration: 2.5s;  
+                    animation-name: newHighlighter;
+                    animation-duration: 2.5s;
+                    animation-iteration-count: infinite; 
+                    
+                    @-webkit-keyframes newHighlighter {
+                        0%   {background-color:red;}
+                        25%  {background-color:yellow;}
+                        50%  {background-color:orange; }
+                        75%  {background-color:pink;}
+                        100% {background-color:red;}
+                    }
+  
+                    @keyframes newHighlighter {
+                        0%   {background-color:red;}
+                        25%  {background-color:yellow;}
+                        50%  {background-color:orange;}
+                        75%  {background-color:pink;}
+                        100% {background-color:red;}
+                    }
+                }
             }
         }
     }

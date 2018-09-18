@@ -25,7 +25,8 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                         <marquee onMouseOver="this.stop()" onMouseOut="this.start()"><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/all-india-datesheet-october-2018.pdf" target="_blank">Date Sheet for Secondary (Class-X)/Sr. Secondary (Class-XII) Examinations, October-November - 2018</a></marquee>
                     </div> 
                     <div class="marquee__wrapper-action">
-                        <a href="/search">Search Hall Ticket</a>
+                        <a href="/search" target="_blank">Download Hall Ticket <span class="new--highlighter">New</span></a>
+                        
                     </div>
                 </div>
                 <div class="streams__wrapper-banner">
