@@ -901,7 +901,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
     
     public function actionChangePassword($guid)
     {
-        if (!Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasAdminRole()  && !Yii::$app->user->hasSubAdminRole()) {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
