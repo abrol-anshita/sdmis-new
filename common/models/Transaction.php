@@ -355,18 +355,7 @@ class Transaction extends BaseTransaction
             return FALSE;
         }
         
-        $response = FALSE;
-        if ($paymentApi == self::PAYMENT_TYPE_UBI) {
-            $response = $this->processPayuScheduler($transactionIds, $paymentApi);
-        }
-        elseif ($paymentApi == self::PAYMENT_TYPE_IDBI) {
-            $response = $this->processPayuScheduler($transactionIds, $paymentApi);
-        }
-        elseif ($paymentApi == self::PAYMENT_TYPE_HDFC) {
-            $response = $this->processPayuScheduler($transactionIds, $paymentApi);
-        }
-        
-        return $response;
+        return $this->processPayuScheduler($transactionIds, $paymentApi);
     }
 
     /**
@@ -415,6 +404,7 @@ class Transaction extends BaseTransaction
                 if ($response['status'] == self::PAYMENT_SUCCESS) {
 
                     try {
+                        
                         $updateAttr = [
                             'gateway_id' => $response['mihpayid'],
                             'response_amount' => $response['amt'],
