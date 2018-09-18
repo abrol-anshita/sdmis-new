@@ -262,7 +262,7 @@ if (!components\Helper::isUrlExist($studentPhoto)) {
                 <tr>
                     <td style="padding-bottom:4mm;"><table  cellspacing="0" style="width:100%;">
                             <tr> 
-                                <td valign="top" align="left" style="width:100%; font-size:8pt; padding:1mm; line-height:150%;">National Institute of Open Schooling (NIOS) is not responsible for any inadvertent error that may have crept in the Hall Ticket. visit at sdmis.nios.ac.in</td>
+                                <td valign="top" align="left" style="width:100%; font-size:8pt; padding:1mm; line-height:150%;">National Institute of Open Schooling (NIOS) is not responsible for any inadvertent error that may have crept in the Hall Ticket. visit sdmis.nios.ac.in</td>
                             </tr>
                             <tr>
                                 <td colspan="2" style=""></td>
