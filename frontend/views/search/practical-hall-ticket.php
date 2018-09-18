@@ -163,7 +163,7 @@ if (!components\Helper::isUrlExist($studentPhoto)) {
                             <tr>
                                 <td align="center"  style="width:130px; border-right: 1px solid #000000;  font-size:9pt; font-weight:bold; padding:1mm; text-align:center;">Exam Center<br>Address</td>
                                 <td align="center"  style="width:81.5%; font-size:9pt; line-height:1.5;  padding:1mm; text-align:left;">
-                                    <span class="center-number"><?= ($student['COURSE_CODE'] == 2) ? $student['CENT_NOX'] : $student['CENT_NOXII'] ?></span><br><span class="address" style="font-weight: bold;"><?= $student['CENT_NAME'] ?> <?= $student['CENT_ADD1'] ?> <?= (!empty($student['CENT_ADD2'])) ? $student['CENT_ADD2'] : '' ?><?= (!empty($student['CENT_ADD3'])) ? $student['CENT_ADD3'] : '' ?><?= (!empty($student['CENT_ADD4'])) ? $student['CENT_ADD4'] : '' ?><?= (!empty($student['CENT_ADD5'])) ? $student['CENT_ADD5'] : '' ?><?= (!empty($student['CENT_PIN'])) ? '  ' . $student['CENT_PIN'] : '' ?></span>
+                                    <span class="center-number"><?= $student['CENT'] ?></span><br><span class="address" style="font-weight: bold;"><?= $student['CENT_NAME'] ?> <?= $student['CENT_ADD1'] ?> <?= (!empty($student['CENT_ADD2'])) ? $student['CENT_ADD2'] : '' ?><?= (!empty($student['CENT_ADD3'])) ? $student['CENT_ADD3'] : '' ?><?= (!empty($student['CENT_ADD4'])) ? $student['CENT_ADD4'] : '' ?><?= (!empty($student['CENT_ADD5'])) ? $student['CENT_ADD5'] : '' ?><?= (!empty($student['CENT_PIN'])) ? '  ' . $student['CENT_PIN'] : '' ?></span>
                                 </td>
                             </tr> 
                         </table>
