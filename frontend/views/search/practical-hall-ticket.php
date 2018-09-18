@@ -229,26 +229,26 @@ if (!components\Helper::isUrlExist($studentPhoto)) {
                     </td>
                 </tr>
                 <tr>
-                    <td align="center" style="padding-bottom:1mm; text-align:left; font-size:11pt; font-weight:bold; color:#000">Important Instructions</td>
+                    <td align="center" style="padding-bottom:1mm; text-align:left; font-size:10pt; font-weight:bold; color:#000">Important Instructions</td>
                 </tr>
                 <tr>
                     <td style="padding-bottom:4mm;">
                          <table  cellspacing="0" style="width:100%;">
                             <tr> 
-                                <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">1.</td>
+                                <td valign="top" align="left" style="width:15px; font-size:8pt; padding:1mm; line-height:150%;">1.</td>
                                 <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">For getting entry into the examination hall, candidate must bring the original Identity Card issued by NIOS along with the examination hall ticket and a valid photo identity proof like Aadhaar Card, Passport or PAN card etc.</td>
                             </tr> 
                             <tr> 
-                                <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">2.</td>
+                                <td valign="top" align="left" style="width:15px; font-size:8pt; padding:1mm; line-height:150%;">2.</td>
                                 <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Carrying Mobile Phones, Cameras, bags, calculators and any other electronic gadgets etc. are not allowed in the NIOS Examination Center. </td>
                             </tr>
                             <tr> 
-                                <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">3.</td>
-                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Examination shall commence at 2:30 PM to 5:30 PM. The candidates must report at 1:30 PM </td>
+                                <td valign="top" align="left" style="width:15px; font-size:8pt; padding:1mm; line-height:150%;">3.</td>
+                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">All the Practical Examinations will be held at the respective AIs where candidates is enrolled during his/her admission unless otherwise (cancelled/non functional AIs) notified by the concerned Regional Center.</td>
                             </tr>
                             <tr> 
-                                <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">4.</td>
-                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Candidate will not be allowed to appear in the exam if he/she reports after 2:30 PM. </td>
+                                <td valign="top" align="left" style="width:15px; font-size:8pt; padding:1mm; line-height:150%;">4.</td>
+                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Candidates are advised to contact the Centre Superintendent/Coordinator of Als well in advance of the commencement of the practical examination to know the specified dates as well as batch allotted to them.</td>
                             </tr>
                             <tr>
                                 <td colspan="2" style=""></td>
@@ -257,12 +257,12 @@ if (!components\Helper::isUrlExist($studentPhoto)) {
                     </td>
                 </tr> 
                 <tr>
-                    <td align="center" style="padding-bottom:1mm; text-align:left; font-size:11pt; font-weight:bold; color:#000">Disclaimer</td>
+                    <td align="center" style="padding-bottom:1mm; text-align:left; font-size:10pt; font-weight:bold; color:#000">Disclaimer</td>
                 </tr>
                 <tr>
                     <td style="padding-bottom:4mm;"><table  cellspacing="0" style="width:100%;">
                             <tr> 
-                                <td valign="top" align="left" style="width:100%; font-size:9pt; padding:1mm; line-height:150%;">National Institute of Open Schooling (NIOS) is not responsible for any inadvertent error that may have crept in the Hall Ticket.</td>
+                                <td valign="top" align="left" style="width:100%; font-size:8pt; padding:1mm; line-height:150%;">National Institute of Open Schooling (NIOS) is not responsible for any inadvertent error that may have crept in the Hall Ticket. visit at:sdmis.nios.ac.in</td>
                             </tr>
                             <tr>
                                 <td colspan="2" style=""></td>
