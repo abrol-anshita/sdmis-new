@@ -595,6 +595,11 @@ class Transaction extends BaseTransaction
             $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-failed']);
         }
         
+        if($params['productinfo'] === StudentFee::MODULE_SHORT_FEE){
+            $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-short-fee-success']);
+            $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-short-fee-failed']);
+        }
+        
         // Create Order In Table while generate transaction
         $transactionData = [
             'transaction_id' => $orderId,
@@ -605,7 +610,7 @@ class Transaction extends BaseTransaction
             'amount' => $params['totalFees'],
             'requested_data' => \yii\helpers\Json::encode($requestedParams)
         ];
-
+        
         $transactionId = $transactionModel->createTransaction($transactionData);
         return [
             'orderId' => $orderId,
