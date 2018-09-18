@@ -22,10 +22,15 @@ use common\models\base\Block as BaseBlock;
  */
 class Block extends BaseBlock
 {
+
     
     const BLOCK_1CODE = 1;
     const BLOCK_2CODE = 2;
     const BLOCK_3CODE = 3;
+
+    const STREAM_1BLOCK_1_CODE = 1;
+    const STREAM_1BLOCK_2_CODE = 2;
+
     
     /**
      * @inheritdoc
