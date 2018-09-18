@@ -857,6 +857,10 @@ class Student extends BaseStudent implements IdentityInterface
         if (empty($courseCode)) {
             throw new \components\exceptions\AppException('Sorry, You are unable to generate reference number due to invalid or missing course.');
         }
+        $blockCode = $studentModel->block_code;
+        if (empty($blockCode)) {
+            throw new \components\exceptions\AppException('Sorry, You are unable to generate reference number due to invalid or missing block code.');
+        }
 
         $buildStr = $stream . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
 
@@ -886,7 +890,7 @@ class Student extends BaseStudent implements IdentityInterface
         $transaction = \Yii::$app->db->beginTransaction();
         try {
 
-            $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 5), 0)+1, 5, 0)) AS newReferenceNo FROM student WHERE course_code = '{$courseCode}' AND regional_code = '{$regional}' AND stream_code = '{$studentModel->stream_code}' AND existing_learner = 0) as mu
+            $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 5), 0)+1, 5, 0)) AS newReferenceNo FROM student WHERE course_code = '{$courseCode}' AND regional_code = '{$regional}' AND stream_code = '{$studentModel->stream_code}' AND block_code = '{$studentModel->block_code}' AND academic_year_code = '{$studentModel->academic_year_code}' AND existing_learner = 0) as mu
                   SET s.reference_no = mu.newReferenceNo WHERE s.id = $studentId";
             Yii::$app->db->createCommand($query)->execute();
             $transaction->commit();
