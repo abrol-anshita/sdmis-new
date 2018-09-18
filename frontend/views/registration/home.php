@@ -21,7 +21,12 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
         <div class="row">
             <div class="col-12">
                 <div class="marquee__wrapper">
-                    <marquee onMouseOver="this.stop()" onMouseOut="this.start()"><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/all-india-datesheet-october-2018.pdf" target="_blank">Date Sheet for Secondary (Class-X)/Sr. Secondary (Class-XII) Examinations, October-November - 2018</a></marquee>
+                    <div class="marquee__wrapper-content">
+                        <marquee onMouseOver="this.stop()" onMouseOut="this.start()"><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/all-india-datesheet-october-2018.pdf" target="_blank">Date Sheet for Secondary (Class-X)/Sr. Secondary (Class-XII) Examinations, October-November - 2018</a></marquee>
+                    </div> 
+                    <div class="marquee__wrapper-action">
+                        <a href="/search">Search Hall Ticket</a>
+                    </div>
                 </div>
                 <div class="streams__wrapper-banner">
                     <figure>

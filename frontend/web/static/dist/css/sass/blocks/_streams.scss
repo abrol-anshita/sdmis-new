@@ -595,11 +595,33 @@
 
 /* marquee wrapper */
 .marquee__wrapper {
-    background: #fb4d66 none repeat scroll 0 0;
-    @include padding(12 20);
-    @include margin-top(10);
-    color: $white !important;
+    @include flexbox();
+    @include justify-content(space-between);
     
+    &-content {
+        background: #fb4d66 none repeat scroll 0 0;
+        @include padding(12 20);
+        @include margin-top(10);
+        color: $white !important;
+        width: calc(100% - 195px);   
+    }
+    &-action {
+        width: 185px;
+        text-align: center;
+        background: #f58700 none repeat scroll 0 0;
+        @include margin-top(10);
+        a {
+            @include padding(15 0);
+            background: #f58700 none repeat scroll 0 0;
+            display: block;
+            @include transition(all 0.3s ease-in-out);
+            
+            &:hover, &:focus {
+                background: $blue none repeat scroll 1 0;
+                @include transition(all 0.3s ease-in-out);
+            }
+        }
+    }
     a {
         color: $white !important;
         text-transform: uppercase;
