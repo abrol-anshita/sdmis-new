@@ -5,6 +5,7 @@ namespace common\models;
 use Yii;
 use common\models\base\Transaction as BaseTransaction;
 use yii\helpers\ArrayHelper;
+use common\models\StudentFee;
 
 /**
  * Description of Transaction
@@ -554,6 +555,64 @@ class Transaction extends BaseTransaction
             return;
         }
         return $studentTransactions;
+    }
+    
+    /**
+     * Insert transaction data before redirecting to payment gateway.
+     * @param type $params
+     * @return array 
+     */
+    public static function InsertTransactionData($params)
+    {
+        if(empty($params)){
+            throw new \components\exceptions\AppException('params can not be blank');
+        }
+        
+        if(empty($params['payuObj']) || empty($params['studentModel']) || empty($params['paymentMethod']) 
+                || empty($params['totalFees']) || empty($params['studentFeesId']) || empty($params['productinfo'])){
+            throw new \components\exceptions\AppException('invalid.args');
+        }
+        
+        $transactionModel = new Transaction;
+        $orderId = $params['payuObj']->createTransactionId();
+        
+        $requestedParams = [
+            'key' => $params['payuObj']->merchantKey,
+            'txnid' => $orderId,
+            'amount' => $params['totalFees'],
+            'productinfo' => $params['productinfo'],
+            'firstname' => $params['studentModel']->name,
+            'udf1' => $params['studentModel']->stream_code,
+            'udf2' => $params['studentModel']->course_code,
+            'udf3' => $params['studentModel']->father_name
+        ];
+        
+        $hash = $params['payuObj']->hashSalt($requestedParams);
+        $requestedParams['hash'] = $hash;
+        
+        if($params['productinfo'] === StudentFee::MODULE_REGISTRATION){
+            $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-success']);
+            $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-failed']);
+        }
+        
+        // Create Order In Table while generate transaction
+        $transactionData = [
+            'transaction_id' => $orderId,
+            'type' => $params['paymentMethod'],
+            'student_fees_id' => $params['studentFeesId'],
+            'student_id' => $params['studentModel']->id,
+            'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
+            'amount' => $params['totalFees'],
+            'requested_data' => \yii\helpers\Json::encode($requestedParams)
+        ];
+
+        $transactionId = $transactionModel->createTransaction($transactionData);
+        return [
+            'orderId' => $orderId,
+            'transactionId' => $transactionId,
+            'requestedParams' => $requestedParams
+        ];
+        
     }
 
 }

@@ -112,9 +112,6 @@ class PaymentController extends HomeController
 //                    ) {
 //                throw new AppException('Sorry, Payment for stream 1 Block 1 is now closed.');
 //            }
-            
-            $transactionModel = new Transaction;
-            $orderId = $this->payuObj->createTransactionId(); //$transactionModel->createTransactionId('PU');
 
             $fees = $studentFees['totalFees'];
             $studentFeesId = $studentFees['id'];
@@ -122,45 +119,25 @@ class PaymentController extends HomeController
                 throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
             }
 
-            $requestedParams = [
-                'key' => $this->payuObj->merchantKey,
-                'txnid' => $orderId,
-                'amount' => $fees,
-                'productinfo' => \common\models\StudentFee::MODULE_REGISTRATION,
-                'firstname' => $this->_studentModel->name,
-                'udf1' => $this->_studentModel->stream_code,
-                'udf2' => $this->_studentModel->course_code,
-                'udf3' => $this->_studentModel->father_name
+            $params = [
+                'payuObj' => $this->payuObj,
+                'studentModel' => $this->_studentModel,
+                'paymentMethod' => $postParams['paymentMethod'],
+                'totalFees' => $fees,
+                'studentFeesId' => $studentFeesId,
+                'productinfo' => StudentFee::MODULE_REGISTRATION,
             ];
-
-            $hash = $this->payuObj->hashSalt($requestedParams);
-
-            $requestedParams['hash'] = $hash;
-            $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-success']);
-            $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-failed']);
-
-            // Create Order In Table while generate transaction
-            $transactionData = [
-                'transaction_id' => $orderId,
-                'type' => $postParams['paymentMethod'],
-                'student_fees_id' => $studentFeesId,
-                'student_id' => $this->_studentModel->id,
-                'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
-                'amount' => $fees,
-                'requested_data' => \yii\helpers\Json::encode($requestedParams)
-            ];
-
-            $transactionId = $transactionModel->createTransaction($transactionData);
-            if (!$transactionId) {
+            $transactionData = Transaction::InsertTransactionData($params);
+            if (empty($transactionData['transactionId']) || empty($transactionData['orderId']) || empty($transactionData['requestedParams'])) {
                 throw new \components\exceptions\AppException("Sorry, While processing payment has been raise error. Please try again.");
             }
             
-            Yii::$app->session->set($orderId, $transactionId);
+            Yii::$app->session->set($transactionData['orderId'], $transactionData['transactionId']);
         }
 
         return $this->renderPartial('payu-redirect', [
                     'action' => Yii::$app->params['payu']['url'] . '/_payment',
-                    'paramList' => $requestedParams
+                    'paramList' => $transactionData['requestedParams']
         ]);
     }
 
