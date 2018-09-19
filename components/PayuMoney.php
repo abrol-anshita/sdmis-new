@@ -32,18 +32,6 @@ class PayuMoney extends \yii\base\Component
         $this->paymentMethod = $config['paymentMethod'];
         $this->merchantKey = Yii::$app->params['payu'][$this->paymentMethod]['merchantKey'];
         $this->merchantSalt = Yii::$app->params['payu'][$this->paymentMethod]['merchantSalt'];
-
-//        $this->environment = \Yii::$app->params['payu.enabled.payment.gateway'];
-//        $this->merchantKey = $config[\Yii::$app->params['payu.enabled.payment.gateway']][\Yii::$app->session->get('paymentMethod')]['merchantKey'];
-//        $this->merchantSalt = $config[\Yii::$app->params['payu.enabled.payment.gateway']][\Yii::$app->session->get('paymentMethod')]['merchantSalt'];
-//        $this->api = $config[\Yii::$app->params['payu.enabled.payment.gateway']]['url'];
-//        $this->surl = $config[\Yii::$app->params['payu.enabled.payment.gateway']]['surl'];
-//        $this->furl = $config[\Yii::$app->params['payu.enabled.payment.gateway']]['furl'];
-//        $this->surlShortFee = $config[\Yii::$app->params['payu.enabled.payment.gateway']]['surlShortFee'];
-//        $this->furlShortFee = $config[\Yii::$app->params['payu.enabled.payment.gateway']]['furlShortFee'];
-//        $this->surlReAppearFee = $config[\Yii::$app->params['payu.enabled.payment.gateway']]['surlReAppearFee'];
-//        $this->furlReAppearFee = $config[\Yii::$app->params['payu.enabled.payment.gateway']]['furlReAppearFee'];
- 
     }
 
     public function hashSalt($params = [])
@@ -106,7 +94,7 @@ class PayuMoney extends \yii\base\Component
             curl_close($curl);
         }
         catch (\Exception $ex) {
-            Yii::error('Payu Verify Payment Error - ' . $ex->getMessage());
+            throw new exceptions\AppException('Payu Verify Payment Error - ' . $ex->getMessage());
         }
     }
 
