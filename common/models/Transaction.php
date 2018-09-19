@@ -386,8 +386,7 @@ class Transaction extends BaseTransaction
         ]);
 
         if ($transactionModel == NULL || empty($transactionModel)) {
-            $this->schedulerJobError = 'Sorry, Transaction Model cannot be null';
-            return FALSE;
+            throw new \components\exceptions\AppException('Sorry, Transaction Model cannot be null');
         }
 
         $payuObj = new \components\PayuMoney(['paymentMethod' => $paymentApi]);
@@ -397,15 +396,14 @@ class Transaction extends BaseTransaction
         // empty payu response
         if (empty($payuObj->response)) {
             Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
-            $this->schedulerJobError = 'No Response Captured from payu';
-            return FALSE;
+            throw new \components\exceptions\AppException('No Response Captured from payu');
         }
 
         foreach ($payuObj->response['transaction_details'] as $txnId => $response) {
 
             if (isset($response['status']) && $response['status'] == self::PAYMENT_SUCCESS) {
                 
-                $model = Transaction::findByParams(['transactionId' => $response['txnid']]);
+                $model = Transaction::findByParams(['transactionId' => $txnId]);
                 if ($model === NULL) {
                     continue;
                 }
@@ -434,9 +432,10 @@ class Transaction extends BaseTransaction
                 Transaction::updateAll([
                     'status' => self::TYPE_STATUS_FAILED,
                     'is_processed' => self::IS_PROCESSED
-                ], 'transaction_id =:transactionId', ['transactionId' => $txnId]);
+                ], 'transaction_id =:transactionId', [':transactionId' => $txnId]);
             }
         }
+        
         return TRUE;
     }
 
