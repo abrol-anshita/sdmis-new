@@ -101,4 +101,9 @@ class AcademicYear extends BaseAcademicYear
         }
         return date('Y');
     }
+    
+    public static function findByCode($code, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
+    }
 }
