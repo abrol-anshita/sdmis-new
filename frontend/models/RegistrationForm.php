@@ -3,6 +3,8 @@
 namespace frontend\models;
 
 use Yii;
+use common\models\location\State;
+use common\models\Stream;
 
 /**
  * Description of RegistrationForm
@@ -747,6 +749,14 @@ class RegistrationForm extends \yii\base\Model {
             }else{
                 $student->form_step = 1;
             }
+        }
+        
+        if(Yii::$app->student->isGuest 
+                && $student->state_code == State::KERALA_STATE 
+                && $student->cros_state_code == State::KERALA_STATE 
+                && $student->stream_code == Stream::STREAM_1CODE
+                && $student->block_code == 2){
+            $student->block_code = 1;
         }
 //        if($student->validate()){
 //            print"<pre>";var_dump($student);die;
