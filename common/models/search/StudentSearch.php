@@ -236,14 +236,8 @@ class StudentSearch extends \common\models\Student
             }
         }
         
-        if (isset($this->is_toc) && $this->is_toc == 1) {
-            $query->innerJoin('student_previous_subject', 'student_previous_subject.student_id = student.id');
-            $query->andWhere('student_previous_subject.is_transfer_of_credit = :isToc', [':isToc' => \common\models\StudentPreviousSubject::IS_TOC_YES]);
-        }
-
-        if (isset($this->is_toc) && $this->is_toc == 2) {
-            $query->innerJoin('student_previous_subject', 'student_previous_subject.student_id = student.id');
-            $query->andWhere('student_previous_subject.is_transfer_of_credit = :isToc', [':isToc' => \common\models\StudentPreviousSubject::IS_TOC_NO]);
+        if (isset($this->is_toc) && $this->is_toc != null) {
+            $query->andWhere('student.is_toc = :isToc', [':isToc' => $this->is_toc]);
         }
 
         if(isset($this->from_date) && !empty($this->from_date)) {
