@@ -51,6 +51,8 @@ class SearchController extends AppController
 
         return $qrcode
             ->setText($text)
+            ->setSize(135)
+            ->setMargin(5)
             ->writeString();
     }
 
