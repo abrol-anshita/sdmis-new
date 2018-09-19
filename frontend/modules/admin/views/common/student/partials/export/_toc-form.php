@@ -10,6 +10,37 @@ $form = \yii\bootstrap\ActiveForm::begin([
 
 <div class="row">
     <div class="col-md-6 col-sm-12 col-xs-12">
+        <div class="form-group cog-select">
+            <?=
+            yii\bootstrap\Html::dropDownList('academic_year_code', NULL, \common\models\AcademicYear::getAcademicYearDropdown(), [
+                'class' => 'chzn-select',
+                'prompt' => 'Select Academic Year',
+                'required' => TRUE
+            ]);
+            ?>
+        </div>
+    </div>
+    <div class="col-md-6 col-sm-12 col-xs-12">
+        <div class="form-group cog-select">
+            <?=
+            yii\bootstrap\Html::dropDownList('stream_code', NULL, \common\models\Stream::getStreamDropdown(), [
+                'class' => 'chzn-select toc-stream',
+            ]);
+            ?>
+        </div>
+    </div>
+    <div class="col-md-6 col-sm-12 col-xs-12">
+        <div class="form-group cog-select">
+            <?=
+            yii\bootstrap\Html::dropDownList('block_code', NULL, \common\models\Block::getBlockDropdown(), [
+                'class' => 'chzn-select',
+                'prompt' => 'Select Block',
+                'required' => TRUE
+            ]);
+            ?>
+        </div>
+    </div>
+    <div class="col-md-6 col-sm-12 col-xs-12">
         <div class="form-group">
             <?=
             yii\bootstrap\Html::textInput('from_date', '', [
@@ -21,6 +52,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             ?>
         </div>
     </div>
+     
     <div class="col-md-6 col-sm-12 col-xs-12">
         <div class="form-group">
             <?=
@@ -45,15 +77,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
         </div>
     </div>
      <?php endif; ?>
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <div class="form-group cog-select">
-            <?=
-            yii\bootstrap\Html::dropDownList('stream_code', NULL, \common\models\Stream::getStreamDropdown(), [
-                'class' => 'chzn-select',
-            ]);
-            ?>
-        </div>
-    </div>
+   
 </div>
 <div class="row">
     <div class="col-md-12 col-xs-12">

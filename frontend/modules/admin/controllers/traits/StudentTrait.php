@@ -77,6 +77,8 @@ trait StudentTrait
             $streamCode = $postParams['stream_code'];
             $fromDate = $postParams['from_date'];
             $toDate = $postParams['to_date'];
+            $blockCode = $postParams['block_code'];
+            $academicYearCode = $postParams['academic_year_code'];
             
             $regionalCode = NULL;
             if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
@@ -94,6 +96,19 @@ trait StudentTrait
                 $validate = FALSE;
                 $this->setErrorMessage("Oops! You are trying to export invalid stream data.");
             }
+            
+            $academicYearModel = \common\models\AcademicYear::findByCode($academicYearCode);
+            if ($academicYearModel == NULL) {
+                $validate = FALSE;
+                $this->setErrorMessage("Oops! You are trying to export invalid academic year data.");
+            }
+            
+            
+            $blockModel = \common\models\Block::findByCode($blockCode);
+            if ($blockModel == NULL) {
+                $validate = FALSE;
+                $this->setErrorMessage("Oops! You are trying to export invalid block data.");
+            }
 
             if ($validate) {
                 $networkFromDate = \components\Helper::convertNetworkTimeZone(strtotime($fromDate), 'Y-m-d', Yii::$app->timeZone, 'UTC');
@@ -101,7 +116,7 @@ trait StudentTrait
 
                 $allowExamDate = FALSE;
                 if (\yii\helpers\ArrayHelper::isIn($streamModel['code'], [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE])) {
-                    $exportData = $this->streamFirstOrSecondData($networkFromDate, $networkToDate, $streamModel['code'], $regionalCode);
+                    $exportData = $this->streamFirstOrSecondData($networkFromDate, $networkToDate, $academicYearCode, $blockCode, $streamModel['code'], $regionalCode);
                 }
                 else {
                     $allowExamDate = TRUE;
@@ -214,7 +229,7 @@ trait StudentTrait
         return $studentArr;
     }
 
-    private function streamFirstOrSecondData($fromDate, $toDate, $streamCode, $regionalCode = NULL)
+    private function streamFirstOrSecondData($fromDate, $toDate, $academicYearCode, $blockCode, $streamCode, $regionalCode = NULL)
     {
         $params = [
             'selectCols' => [
@@ -229,11 +244,14 @@ trait StudentTrait
             'isToc' => \common\models\StudentPreviousSubject::IS_TOC_YES,
             'joinPreviousBoard' => 'leftJoin',
             'streamCode' => $streamCode,
+            'blockCode' => $blockCode,
+            'academicYearCode' => $academicYearCode,
             'inApplicationStatus' => [
                 \common\models\Student::APPLICATION_STATUS_APPROVED,
                 \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
             ],
             'payStatus' => \common\models\Student::PAY_STATUS_PAID,
+            'isNepia' => \common\models\Student::IS_NEPIA_NO,
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
