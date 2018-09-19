@@ -41,5 +41,17 @@ class SearchController extends AppController
                     'model' => $model
         ]);
     }
+    
+    public function actionQrcode($rollNo, $course, $name, $fname, $examCenterCode)
+    {
+        $text = "enrollmentNo= {$rollNo} course={$course} Name={$name} fatherName={$fname} ExamCenterCode= {$examCenterCode}";
+        $qrcode = Yii::$app->get('qrcode');
+        Yii::$app->response->format = \yii\web\Response::FORMAT_RAW;
+        Yii::$app->response->headers->add('Content-Type', $qrcode->getContentType());
+
+        return $qrcode
+            ->setText($text)
+            ->writeString();
+    }
 
 }

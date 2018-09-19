@@ -105,5 +105,8 @@ return [
         'amazonSqs' => [
             'class' => 'components\amazon\AmazonSqs'
         ],
+        'qrcode' => [
+            'class' => '\Da\QrCode\Component\QrCodeComponent'
+        ]
     ]
 ];

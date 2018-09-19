@@ -1,4 +1,7 @@
 <?php
+use common\models\Course;
+
+
 $studentPhoto = frontend\models\HallTicketForm::findStudentPhoto($student['ROLLNO_N']);
 if(!$studentPhoto) {
     if($student['COURSE_CODE'] == common\models\Course::SECONDARY) {
@@ -144,7 +147,14 @@ if (!components\Helper::isUrlExist($studentPhoto)) {
                                     </table>
                                 </td>
                                 <td style="width: 18%; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left">
-                                    <img align="center" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/qr-code-big.png"/>
+                                    <img align="center" src="<?= yii\helpers\Url::toRoute(['/search/qrcode', 
+                                                            'rollNo' => $student['ROLLNO_N'], 
+                                                            'course' => Course::getNameByCode($student['COURSE_CODE']), 
+                                                            'name' => $student['NAME'], 
+                                                            'fname' => $student['FNAME'],
+                                                            'examCenterCode' => $student['CENT']
+                                                                ]);?>"
+                                    />
                                 </td>
                                 <td style="width:18%;  padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; color:#000;" align="center" valign="top">
                                     <table width="100%" border="0" cellspacing="0" cellpadding="0">
