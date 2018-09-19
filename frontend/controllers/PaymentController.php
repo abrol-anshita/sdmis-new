@@ -259,6 +259,7 @@ class PaymentController extends HomeController
 
             $postParams = Yii::$app->request->post();
             $feeParams['onDemand'] = \common\models\Subject::IS_ON_DEMAND_YES;
+            $feeParams['moduleType'] = $session->get(Yii::$app->student->identity->id . '-student-fee-module-type');
             $reAppearFee = StudentFee::calculateReAppearStudentFees($subjectCode, $feeParams);
 
             if (empty($reAppearFee) || empty($reAppearFee['total_fee'])) {

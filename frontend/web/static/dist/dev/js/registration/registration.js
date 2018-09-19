@@ -303,7 +303,7 @@ RegistrationController.CreateUpdate = (function ($) {
                                 nextMonth: nextMonth - 1
                             });
                             
-                            if (data.type == 're-appear') {
+                            if (data.type == 'RE_APPEAR') {
                                 $('#selectDatePaymentMethod').html(data.modal);
                                 $('#subjectModal').modal();
                             }
