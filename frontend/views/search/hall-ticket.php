@@ -147,11 +147,11 @@ if (!file_exists($studentPhoto)) {
                                 </td>
                                 <td style="width: 18%; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left">
                                     <img align="center" src="<?= yii\helpers\Url::toRoute(['/search/qrcode', 
-                                                            'rollNo' => $student['ROLLNO_N'], 
-                                                            'course' => Course::getNameByCode($student['COURSE_CODE']), 
-                                                            'name' => $student['NAME'], 
-                                                            'fname' => $student['FNAME'],
-                                                            'examCenterCode' => $student['CENT']
+                                                            'rollNo' => Yii::$app->security->hashData($student['ROLLNO_N'], Yii::$app->params['hashKey']), 
+                                                            'course' => Yii::$app->security->hashData(Course::getNameByCode($student['COURSE_CODE']), Yii::$app->params['hashKey']), 
+                                                            'name' => Yii::$app->security->hashData($student['NAME'], Yii::$app->params['hashKey']), 
+                                                            'fname' => Yii::$app->security->hashData($student['FNAME'], Yii::$app->params['hashKey']),
+                                                            'examCenterCode' => Yii::$app->security->hashData($student['CENT'], Yii::$app->params['hashKey'])
                                                                 ]);?>"/>
                                 </td>
                                 <td style="width:18%;  padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; color:#000;" align="center" valign="top">
