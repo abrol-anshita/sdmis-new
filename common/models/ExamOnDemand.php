@@ -15,7 +15,8 @@ class ExamOnDemand extends BaseExamOnDemand {
     public $totalStudent;
 
     const TYPE_CONFIRMED = 'confirmed';
-    const TYPE_RE_APPEAR = 're-appear';
+    const TYPE_RE_APPEAR = 'RE_APPEAR';
+    const TYPE_ONDEMAND_BOOK = 'ONDEMAND_BOOK';
 
     public static function primaryKey() {
         return ['exam_center_code', 'student_id', 'subject_code', 'confirm_date'];

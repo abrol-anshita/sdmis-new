@@ -13,6 +13,7 @@ class StudentFee extends BaseStudentFee
     const MODULE_SHORT_FEE = 'SHORT_FEE';
     const MODULE_E_SERVICES = 'E_SERVICES';
     const MODULE_RE_APPEAR = 'RE_APPEAR';
+    const MODULE_ONDEMAND_BOOK = 'ONDEMAND_BOOK';
     
     const STATUS_PAID = 1;
     const STATUS_UNPAID = 0;
@@ -535,6 +536,8 @@ class StudentFee extends BaseStudentFee
                     'streamCode' => Yii::$app->student->identity->stream_code,
                     'courseCode' => Yii::$app->student->identity->course_code
         ]);
+        
+        $moduleType = (isset($params['moduleType'])) ? $params['moduleType'] : '';
 
         if (empty($fees)) {
             throw new \components\exceptions\AppException('Fees data Not found !!');
@@ -593,7 +596,7 @@ class StudentFee extends BaseStudentFee
             $model = new StudentFee();
             $model->student_id = Yii::$app->student->identity->id;
             $model->stream_code = Yii::$app->student->identity->stream_code;
-            $model->module = self::MODULE_RE_APPEAR;
+            $model->module = (!empty($moduleType)) ? $moduleType : self::MODULE_RE_APPEAR;
             $model->total_fee = $list['totalFees'];
 
             if ($model->save()) {
