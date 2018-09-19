@@ -148,7 +148,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                common\models\Stream::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
+                common\models\Stream::getStreamDropdown(['showBlock' => TRUE]), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
                 )->label(FALSE);
             ?>
         </li>

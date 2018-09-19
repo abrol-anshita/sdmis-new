@@ -85,10 +85,16 @@ class Stream extends BaseStream
         ]);
         
         $stream = [];
-        foreach($streams as $list) {
-            $stream[$list['code']] = $list['name'];
+        foreach ($streams as $list) {
+            if (isset($params['showBlock']) && $params['showBlock'] && $list['code'] == self::STREAM_1CODE) {
+                $stream[$list['code'] . '' . Block::BLOCK_1CODE] = $list['name'] . '- Block 1';
+                $stream[$list['code'] . '' . Block::BLOCK_2CODE] = $list['name'] . '- Block 2';
+            }
+            else {
+                $stream[$list['code']] = $list['name'];
+            }
         }
-        
+
         return $stream;
     }
     

@@ -111,7 +111,6 @@ class StudentSearch extends \common\models\Student
         $query->andFilterWhere([
             'academic_year_code' => $this->academic_year_code,
             'course_code' => $this->course_code,
-            'stream_code' => $this->stream_code,
             'block_code' => $this->block_code,
             'state_code' => $this->state_code,
             'medium_code' => $this->medium_code,
@@ -123,6 +122,21 @@ class StudentSearch extends \common\models\Student
             'previous_board' => $this->previous_board
         ]);
         
+        if (!empty($this->stream_code)) {
+            if (strlen($this->stream_code) > 1) {
+                $arr = str_split($this->stream_code);
+                $streamCode = $arr[0];
+                $blockCode = $arr[1];
+                $query->andFilterWhere([
+                    'stream_code' => $streamCode,
+                    'block_code' => $blockCode
+                ]);
+            }
+            else {
+                $query->andFilterWhere(['stream_code' => $this->stream_code]);
+            }
+        }
+
         if (Yii::$app->user->hasMPDDRole()) {
             $query->innerJoin('student_study_center', 'student.id = student_study_center.student_id');
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
