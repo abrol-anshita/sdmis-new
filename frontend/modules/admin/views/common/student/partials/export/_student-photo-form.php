@@ -9,6 +9,26 @@ $form = \yii\bootstrap\ActiveForm::begin([
 ?>
 
 <div class="row">
+     <div class="col-md-6 col-sm-12 col-xs-12">
+        <div class="form-group cog-select">
+            <?=
+            yii\bootstrap\Html::dropDownList('academic_year_code', NULL, \common\models\AcademicYear::getAcademicYearDropdown(), [
+                'class' => 'chzn-select',
+                'prompt' => 'Select Academic Year',
+                'required' => TRUE
+            ]);
+            ?>
+        </div>
+    </div>
+    <div class="col-md-6 col-sm-12 col-xs-12">
+        <div class="form-group cog-select">
+            <?=
+            yii\bootstrap\Html::dropDownList('stream_code', NULL, \common\models\Stream::getStreamDropdown(), [
+                'class' => 'chzn-select',
+            ]);
+            ?>
+        </div>
+    </div>
     <div class="col-md-6 col-sm-12 col-xs-12">
         <div class="form-group">
             <?=
