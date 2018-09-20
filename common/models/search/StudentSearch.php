@@ -43,6 +43,7 @@ class StudentSearch extends \common\models\Student
     public $transaction_date;
     public $previous_board;
     public $short_fee;
+    public $part_admission;
     
     public $paid = FALSE;
     public $approved = FALSE;
@@ -60,7 +61,7 @@ class StudentSearch extends \common\models\Student
     {
         return [
             [['name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number', 'transaction_id', 'transaction_date'], 'string'],
-            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee'], 'integer']
+            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee','part_admission'], 'integer']
         ];
     }
 
@@ -119,7 +120,8 @@ class StudentSearch extends \common\models\Student
             'pay_status' => $this->pay_status,
             'application_status' => $this->application_status,
             'mobile_no' => $this->mobile_no,
-            'previous_board' => $this->previous_board
+            'previous_board' => $this->previous_board,
+            'part_admission' => $this->part_admission,
         ]);
         
         if (!empty($this->stream_code)) {
