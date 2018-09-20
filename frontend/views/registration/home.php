@@ -4,6 +4,8 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use yii\helpers\Url;
 use common\models\Stream;
+use common\models\Block;
+
 $this->registerJs('RegistrationController.createUpdate();');
 $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
 ?>
@@ -88,7 +90,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     <div class="sub-content--area <?= !Yii::$app->student->isGuest ? 'first' : '' ?>" id ="sub12C">
                                         <div class="stream__data"> 
                                             <h4>Eligibility Criteria</h4>
-                                            <?php if($blockCode == 1): ?>
+                                            <?php if($blockCode == Block::STREAM_1BLOCK_1_CODE): ?>
                                                 <div class="data--table">
                                                     <table class="table table-bordered table-responsive"> 
                                                         <tbody>
@@ -120,7 +122,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                     </table>
                                                 </div>
                                             <?php endif; ?>
-                                            <?php if($blockCode == 2): ?>
+                                            <?php if($blockCode == Block::STREAM_1BLOCK_2_CODE): ?>
                                                 <div class="data--table">
                                                     <table class="table table-bordered table-responsive"> 
                                                         <tbody>
