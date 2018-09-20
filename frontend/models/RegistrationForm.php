@@ -752,6 +752,7 @@ class RegistrationForm extends \yii\base\Model {
         }
         
         if(Yii::$app->student->isGuest 
+                && date('Y-m-d H:i:s') < Stream::STREAM1_BLOCK1_ENDTIME_KERALA
                 && $student->state_code == State::KERALA_STATE 
                 && $student->cros_state_code == State::KERALA_STATE 
                 && $student->stream_code == Stream::STREAM_1CODE
