@@ -21,8 +21,17 @@ $form = \yii\bootstrap\ActiveForm::begin([
     </div>
     <div class="col-md-6 col-sm-12 col-xs-12">
         <div class="form-group cog-select">
+          <?php   
+           $params = [];
+            if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+                $params['inStreamCode'] = [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE];
+            }
+        
+            if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
+                $params['inStreamCode'] = [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE];
+            } ?>
             <?=
-            yii\bootstrap\Html::dropDownList('block_code', NULL, common\models\Block::getBlockStreamDropdown(['showBlock' => TRUE]), [
+            yii\bootstrap\Html::dropDownList('block_code', NULL, common\models\Block::getBlockStreamDropdown($params), [
                 'class' => 'chzn-select',
                 'required' => TRUE
             ]);

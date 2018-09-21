@@ -125,9 +125,9 @@ class Block extends BaseBlock
         return $block;
     }
     
-    public static function getBlockStreamDropdown()
+    public static function getBlockStreamDropdown($args = [])
     {
-        $selectCols = array('Block.code', 'Block.name as block', 'Stream.name as stream', 'Stream.code as stream_code');
+        $selectCols = array('block.code', 'block.name as block', 'stream.name as stream', 'stream.code as stream_code');
         $params = [
                     'isDeleted' => caching\ModelCache::IS_DELETED_NO,
                     'status' => caching\ModelCache::IS_ACTIVE_YES,
@@ -136,15 +136,7 @@ class Block extends BaseBlock
                     'selectCols' => $selectCols
                 ];
         
-        
-        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
-            $params['inStreamCode'] = [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE];
-        }
-        
-        if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
-            $params['inStreamCode'] = [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE];
-        }
-        
+        $params = \yii\helpers\ArrayHelper::merge($params, $args);
         $blocks = self::findByParams($params);
         $block = [];
         foreach ($blocks as $list) {
