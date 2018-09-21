@@ -227,6 +227,18 @@ trait StudentTrait
        
         $query = "call sp_toc_export({$fromDate}, {$toDate}, '{$blockCode}', '{$academicYearCode}', $regionalCode)";
         $studentModel = YII::$app->db->createCommand($query)->queryAll();
+        
+//        $query = "call sp_toc_export(:fromDate, :toDate, ':blockCode', ':academicYearCode', :regionalCode)";
+//        
+//        $studentModel = \Yii::$app->db->createCommand($query) 
+//                      ->bindValue(':fromDate', $fromDate )
+//                      ->bindValue(':toDate', $toDate)
+//                      ->bindValue(':blockCode' , $blockCode )
+//                      ->bindValue(':academicYearCode', $academicYearCode)
+//                      ->bindValue(':regionalCode', $regionalCode)
+//                      ->queryAll();
+        
+        
         if ($studentModel == NULL || empty($studentModel)) {
             $this->setErrorMessage("Sorry, No Student toc records found.");
             return FALSE;

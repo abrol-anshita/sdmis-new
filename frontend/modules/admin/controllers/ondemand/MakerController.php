@@ -26,8 +26,4 @@ class MakerController extends StudentController
         return parent::actionIndex();
     }
     
-    public function actionTOC()
-    {
-        return parent::actionTOC();
-    }
 }
