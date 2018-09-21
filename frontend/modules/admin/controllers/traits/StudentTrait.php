@@ -67,17 +67,16 @@ trait StudentTrait
     public function actionToc()
     {
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() 
-                && !Yii::$app->user->hasVerifierRole() && !Yii:: $app->user->hasMakerRole()) {
+                && !Yii::$app->user->hasOnDemandMakerRole() && !Yii:: $app->user->hasMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
         $validate = TRUE;
         if (Yii::$app->request->isPost) {
             $postParams = Yii::$app->request->post();
-            $streamCode = $postParams['stream_code'];
+            $blockCode = $postParams['block_code'];
             $fromDate = $postParams['from_date'];
             $toDate = $postParams['to_date'];
-            $blockCode = $postParams['block_code'];
             $academicYearCode = $postParams['academic_year_code'];
             
             $regionalCode = NULL;
@@ -85,24 +84,18 @@ trait StudentTrait
                 $regionalCode = isset($postParams['regional_code']) ? $postParams['regional_code'] : NULL ;
             }
             
-            
-            if (empty($fromDate) || empty($toDate)) {
-                $validate = FALSE;
-                $this->setErrorMessage("Oops! From date or To date can not be blank.");
+            if (Yii::$app->user->hasMakerRole()) {
+                $regionalCode = (int) $this->regionalCode;
             }
             
-            $streamModel = \common\models\Stream::findByCode($streamCode);
-            if ($streamModel == NULL) {
-                $validate = FALSE;
-                $this->setErrorMessage("Oops! You are trying to export invalid stream data.");
-            }
+            $fromDate = !empty($postParams['from_date'])? "'".\components\Helper::convertNetworkTimeZone(strtotime($postParams['from_date'])) ."'": 'NULL';
+            $toDate = !empty($postParams['to_date'])? "'". \components\Helper::convertNetworkTimeZone(strtotime($postParams['to_date']))."'": 'NULL';
             
             $academicYearModel = \common\models\AcademicYear::findByCode($academicYearCode);
             if ($academicYearModel == NULL) {
                 $validate = FALSE;
                 $this->setErrorMessage("Oops! You are trying to export invalid academic year data.");
             }
-            
             
             $blockModel = \common\models\Block::findByCode($blockCode);
             if ($blockModel == NULL) {
@@ -111,17 +104,14 @@ trait StudentTrait
             }
 
             if ($validate) {
-                $networkFromDate = \components\Helper::convertNetworkTimeZone(strtotime($fromDate), 'Y-m-d', Yii::$app->timeZone, 'UTC');
-                $networkToDate = \components\Helper::convertNetworkTimeZone(strtotime($toDate), 'Y-m-d', Yii::$app->timeZone, 'UTC');
-
-                $allowExamDate = FALSE;
-                if (\yii\helpers\ArrayHelper::isIn($streamModel['code'], [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE])) {
-                    $exportData = $this->streamFirstOrSecondData($networkFromDate, $networkToDate, $academicYearCode, $blockCode, $streamModel['code'], $regionalCode);
+                if (\yii\helpers\ArrayHelper::isIn($blockCode, [\common\models\BLOCK::STREAM_1BLOCK_1_CODE, \common\models\Block::STREAM_1BLOCK_2_CODE, \common\models\Block::STREAM_2_BLOCK])) {
+                    $allowExamDate = FALSE;
                 }
                 else {
                     $allowExamDate = TRUE;
-                    $exportData = $this->streamThreeOrFourData($networkFromDate, $networkToDate, $streamModel['code']); 
                 }
+                $exportData = $this->getTOCData($fromDate, $toDate, $academicYearCode, $blockCode, $regionalCode, $allowExamDate);
+                
                 if(!empty($exportData)) {
                    $this->exportTocData($exportData, $allowExamDate); 
                 }
@@ -229,53 +219,24 @@ trait StudentTrait
         return $studentArr;
     }
 
-    private function streamFirstOrSecondData($fromDate, $toDate, $academicYearCode, $blockCode, $streamCode, $regionalCode = NULL)
+    private function getTOCData($fromDate, $toDate, $academicYearCode, $blockCode, $regionalCode, $allowExamDate)
     {
-        $params = [
-            'selectCols' => [
-                'student.name', 'student.enrollment_no', 'student.reference_no', 'previous_board', 'student.previous_roll_number', 'previous_year_of_passing',
-                'board.name AS boardName', 'board.code AS boardCode',
-                'regional.name AS regionalName', 'regional.code AS regionalCode',
-                'student_previous_subject.subject_code', 'student_previous_subject.subject_name',
-                'student_previous_subject.transfer_of_credit_thory_mark', 'student_previous_subject.transfer_of_credit_practical_mark'
-            ],
-            'joinRegional' => 'innerJoin',
-            'joinStudentPreviousSubject' => TRUE,
-            'isToc' => \common\models\StudentPreviousSubject::IS_TOC_YES,
-            'joinPreviousBoard' => 'leftJoin',
-            'streamCode' => $streamCode,
-            'blockCode' => $blockCode,
-            'academicYearCode' => $academicYearCode,
-            'inApplicationStatus' => [
-                \common\models\Student::APPLICATION_STATUS_APPROVED,
-                \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
-            ],
-            'payStatus' => \common\models\Student::PAY_STATUS_PAID,
-            'isNepia' => \common\models\Student::IS_NEPIA_NO,
-            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
-            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
-            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
-        ];
-        
-        //Validation against regional verifier and maker
-        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || !empty($regionalCode)) {
-            $params['regionalCode'] = (int) $this->regionalCode;
-            $params['isNotNullRegional'] = TRUE;
+        if(empty($regionalCode)){
+            $regionalCode = 'NULL';
         }
-
-        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
-            $params['inStreamCode'] = [
-                \common\models\Stream::STREAM_1CODE,
-                \common\models\Stream::STREAM_2CODE
-            ];
-        }
-
-        $studentModel = \common\models\Student::findByFromDateAndToDate($fromDate, $toDate, $params);
+       
+        $query = "call sp_toc_export({$fromDate}, {$toDate}, '{$blockCode}', '{$academicYearCode}', $regionalCode)";
+        $studentModel = YII::$app->db->createCommand($query)->queryAll();
         if ($studentModel == NULL || empty($studentModel)) {
             $this->setErrorMessage("Sorry, No Student toc records found.");
             return FALSE;
         }
 
+        $studentArr = $this->setTOCRecords($studentModel, $allowExamDate);
+        return $studentArr;
+    }
+    
+    private function setTOCRecords($studentModel, $allowExamDate = false){
         $studentArr = [];
         foreach ($studentModel as $student) {
             if (!\yii\helpers\ArrayHelper::keyExists($student['enrollment_no'], $studentArr)) {
@@ -292,6 +253,10 @@ trait StudentTrait
                     'previous_year_of_passing' => $student['previous_year_of_passing'],
                 ];
             }
+            if($allowExamDate){
+                $studentArr[$student['enrollment_no']]['confirm_date'] = $student['confirm_date'];
+            }
+            
 
             $studentArr[$student['enrollment_no']]['toc'][$student['subject_code']] = [
                 'subject_code' => $student['subject_code'],
@@ -304,72 +269,6 @@ trait StudentTrait
         return $studentArr;
     }
     
-    private function streamThreeOrFourData($fromDate, $toDate, $streamCode)
-    {
-        $params = [
-            'selectCols' => [
-                'exam_on_demand.confirm_date',
-                'student.name', 'student.enrollment_no', 'student.reference_no', 'previous_board', 'student.previous_roll_number', 'previous_year_of_passing',
-                'board.name AS boardName', 'board.code AS boardCode',
-                'regional.name AS regionalName', 'regional.code AS regionalCode',
-                'student_previous_subject.subject_code', 'student_previous_subject.subject_name',
-                'student_previous_subject.transfer_of_credit_thory_mark', 'student_previous_subject.transfer_of_credit_practical_mark'
-            ],
-            'joinStudent' => TRUE,
-            'joinRegionalCenter' => 'innerJoin',
-            'joinStudentPreviousSubject' => TRUE,
-            'isToc' => \common\models\StudentPreviousSubject::IS_TOC_YES,
-            'joinPreviousBoard' => 'leftJoin',
-            'studentStreamCode' => $streamCode,
-            'isStudentFirstExamBelongTheseDates' => $fromDate,
-            'inApplicationStatus' => [
-                \common\models\Student::APPLICATION_STATUS_APPROVED,
-                \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
-            ],
-            'payStatus' => \common\models\Student::PAY_STATUS_PAID,
-            'studentStatus' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
-            'studentIsDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
-            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
-            'orderBy' => [
-                'exam_on_demand.confirm_date' => SORT_ASC
-            ]
-        ];
-
-        $studentModel = \common\models\ExamOnDemand::findByFromDateAndToDate($fromDate, $toDate, $params);
-        if ($studentModel == NULL || empty($studentModel)) {
-            $this->setErrorMessage("Sorry, No Student toc records found.");
-            return FALSE;
-        }
-
-        $studentArr = [];
-        foreach ($studentModel as $student) {
-            if (!\yii\helpers\ArrayHelper::keyExists($student['enrollment_no'], $studentArr)) {
-                $studentArr[$student['enrollment_no']] = [
-                    'name' => $student['name'],
-                    'enrollment_no' => $student['enrollment_no'],
-                    'reference_no' => $student['reference_no'],
-                    'regionalCode' => $student['regionalCode'],
-                    'regionalName' => $student['regionalName'],
-                    'boardName' => $student['boardName'],
-                    'boardCode' => $student['boardCode'],
-                    'previous_board' => $student['previous_board'],
-                    'previous_roll_number' => $student['previous_roll_number'],
-                    'previous_year_of_passing' => $student['previous_year_of_passing'],
-                    'confirm_date' => $student['confirm_date'],
-                ];
-            }
-
-            $studentArr[$student['enrollment_no']]['toc'][$student['subject_code']] = [
-                'subject_code' => $student['subject_code'],
-                'subject_name' => $student['subject_name'],
-                'transfer_of_credit_thory_mark' => $student['transfer_of_credit_thory_mark'],
-                'transfer_of_credit_practical_mark' => $student['transfer_of_credit_practical_mark'],
-                'total' => number_format(($student['transfer_of_credit_thory_mark'] + $student['transfer_of_credit_practical_mark']), 2)
-            ];
-        }
-        return $studentArr;
-    }
-
     private function exportSecrecyData($students)
     {
         try {

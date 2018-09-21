@@ -49,7 +49,7 @@ $this->registerJs('ExamCenterController.calendar();');
                                 <?= $this->render('partials/export/_admission-form.php') ?>
                             </div>
                         <?php endif; ?>
-                        <?php if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()): ?> 
+                        <?php if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?> 
                             <?php if (isset($tab) && $tab == 'tocTab'): ?>
                                 <div id="tocExport" class="tab-pane fade active in">
                                     <?= $this->render('partials/export/_toc-form.php') ?>

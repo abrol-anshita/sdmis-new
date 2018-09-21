@@ -30,6 +30,7 @@ class Block extends BaseBlock
 
     const STREAM_1BLOCK_1_CODE = 1;
     const STREAM_1BLOCK_2_CODE = 2;
+    const STREAM_2_BLOCK = 3;
 
     
     /**
@@ -80,6 +81,14 @@ class Block extends BaseBlock
         if (isset($params['joinBlockDate'])) {
             $modelAQ->innerJoin('block_date', 'block_date.block_code = block.code');
         }
+        
+        if (isset($params['joinStream'])) {
+            $modelAQ->innerJoin('stream', 'stream.code = block.stream_code');
+        }
+        
+        if (isset($params['inStreamCode'])) {
+                $modelAQ->andWhere(['IN', 'stream_code', $params['inStreamCode']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
 
@@ -111,6 +120,40 @@ class Block extends BaseBlock
         $block = [];
         foreach($blocks as $list) {
             $block[$list['code']] = $list['name'];
+        }
+        
+        return $block;
+    }
+    
+    public static function getBlockStreamDropdown()
+    {
+        $selectCols = array('Block.code', 'Block.name as block', 'Stream.name as stream', 'Stream.code as stream_code');
+        $params = [
+                    'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+                    'status' => caching\ModelCache::IS_ACTIVE_YES,
+                    'resultCount' => caching\ModelCache::RETURN_ALL,
+                    'joinStream' => TRUE,
+                    'selectCols' => $selectCols
+                ];
+        
+        
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            $params['inStreamCode'] = [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE];
+        }
+        
+        if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
+            $params['inStreamCode'] = [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE];
+        }
+        
+        $blocks = self::findByParams($params);
+        $block = [];
+        foreach ($blocks as $list) {
+            if ($list['stream_code'] == \common\models\Stream::STREAM_1CODE) {
+                $block[$list['code']] = $list['stream'] ." - ". $list['block'];
+            }
+            else {
+                $block[$list['code']] = $list['stream'];
+            }
         }
         
         return $block;
