@@ -20,11 +20,12 @@ $form = \yii\bootstrap\ActiveForm::begin([
             ?>
         </div>
     </div>
-    <div class="col-md-6 col-sm-12 col-xs-12">
+     <div class="col-md-6 col-sm-12 col-xs-12">
         <div class="form-group cog-select">
             <?=
-            yii\bootstrap\Html::dropDownList('stream_code', NULL, \common\models\Stream::getStreamDropdown(), [
+            yii\bootstrap\Html::dropDownList('block_code', NULL, common\models\Block::getBlockStreamDropdown(['showBlock' => TRUE]), [
                 'class' => 'chzn-select',
+                'required' => TRUE
             ]);
             ?>
         </div>

@@ -23,16 +23,16 @@ trait StudentPhotoTrait
             $postParams = Yii::$app->request->post();
             $fromDate = $postParams['from_date'];
             $toDate = $postParams['to_date'];
-            $streamCode = $postParams['stream_code'];
+            $blockCode = $postParams['block_code'];
             $academicYearCode = $postParams['academic_year_code'];
             if (empty($fromDate) || empty($toDate)) {
                 $validate = FALSE;
                 $this->setErrorMessage("Oops! From date or To date cannot be blank.");
             }
 
-            if (empty($streamCode)) {
+            if (empty($blockCode)) {
                 $validate = FALSE;
-                $this->setErrorMessage("Oops! Stream Code cannot be blank.");
+                $this->setErrorMessage("Oops! Block Code cannot be blank.");
             }
             
             if (empty($academicYearCode)) {
@@ -41,7 +41,7 @@ trait StudentPhotoTrait
             }
             
             if ($validate) {
-                $results = $this->getExamOnDemandData($fromDate, $toDate, $streamCode, $academicYearCode);
+                $results = $this->getExamOnDemandData($fromDate, $toDate, $blockCode, $academicYearCode);
                 if ($results == NULL || empty($results)) {
                     $this->setErrorMessage("Sorry, No Data found.");
                 }
@@ -60,11 +60,11 @@ trait StudentPhotoTrait
      * @param type $toDate
      * @return type
      */
-    private function getExamOnDemandData($fromDate, $toDate, $streamCode, $academicYearCode)
+    private function getExamOnDemandData($fromDate, $toDate, $blockCode, $academicYearCode)
     {
         $networkFromDate = \components\Helper::convertNetworkTimeZone(strtotime($fromDate), 'Y-m-d', Yii::$app->timeZone, 'UTC');
         $networkToDate = \components\Helper::convertNetworkTimeZone(strtotime($toDate), 'Y-m-d', Yii::$app->timeZone, 'UTC');
-        $query = "call sp_student_photo('{$networkFromDate}', '{$networkToDate}', '{$streamCode}', '{$academicYearCode}')";
+        $query = "call sp_student_photo('{$networkFromDate}', '{$networkToDate}', '{$blockCode}', '{$academicYearCode}')";
         $results = Yii::$app->db->createCommand($query)->queryAll();
         return $results;
     }
