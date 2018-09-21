@@ -205,7 +205,12 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/ondemand/maker/approved']),
                         'name' => 'Approved',
-                    ]
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/ondemand/maker/toc']),
+                        'name' => 'Export',
+                    ],
                 ]
             ],
         ];
@@ -548,7 +553,7 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/modules/maker/admission-export']),
                         'name' => 'Export',
-                    ]
+                    ],
                    
                 ]
             ],
@@ -578,11 +583,7 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/admin/modules/verifier/approved']),
                         'name' => 'Approved',
                     ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/admin/modules/verifier/admission-export']),
-                        'name' => 'Export',
-                    ],
+                   
                 ]
             ],
         ];
