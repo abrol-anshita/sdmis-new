@@ -26,6 +26,8 @@ class Role extends BaseRole
     const ROLE_STUDYCENTER = 12;
     const ROLE_ONDEMAND_MAKER = 13;
     const ROLE_ONDEMAND_CHECKER = 14;
+    const ROLE_NEPIA_MAKER = 15;
+    const ROLE_NEPIA_CHECKER = 16;
     
     const RESERVED_ROLE = [
         'SuperAdmin', 'Admin', 'RegionalCenter', 'OnDemand', 'ExamCenter', 'Examiner', 'Accountant', 'MPDD'
@@ -138,6 +140,8 @@ class Role extends BaseRole
             self::ROLE_ONDEMAND_CHECKER => 'On Demand Checker',
             self::ROLE_CSCWALLETMIS => 'CSC WALLET MIS',
             self::ROLE_STUDYCENTER => 'Study Center',
+            self::ROLE_NEPIA_MAKER => 'Nepia Maker',
+            self::ROLE_NEPIA_CHECKER => 'Nepia Checker',
         ];
     }
     

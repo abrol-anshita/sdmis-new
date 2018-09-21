@@ -830,6 +830,12 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         }
+        
+        if (Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()) {
+            if (!\yii\helpers\ArrayHelper::isIn($model->stream_code, [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_1CODE,]) || $model->pay_status !== \common\models\Student::PAY_STATUS_PAID || $model->is_nepia !== \common\models\Student::IS_NEPIA_YES) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+        }
     }
     
     public function actionPrintForm($guid)

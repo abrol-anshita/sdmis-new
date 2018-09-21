@@ -106,4 +106,14 @@ class User extends \yii\web\User
     {
         return ($this->getIdentity()->role_id == Role::ROLE_CSCWALLETMIS) ? TRUE : FALSE;
     }
+    
+    public function hasNepiaCheckerRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_NEPIA_CHECKER) ? TRUE : FALSE;
+    }
+    
+    public function hasNepiaMakerRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_NEPIA_MAKER) ? TRUE : FALSE;
+    }
 }
