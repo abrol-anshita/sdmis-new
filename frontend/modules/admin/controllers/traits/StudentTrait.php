@@ -75,8 +75,6 @@ trait StudentTrait
         if (Yii::$app->request->isPost) {
             $postParams = Yii::$app->request->post();
             $blockCode = $postParams['block_code'];
-            $fromDate = $postParams['from_date'];
-            $toDate = $postParams['to_date'];
             $academicYearCode = $postParams['academic_year_code'];
             
             $regionalCode = NULL;
@@ -88,8 +86,8 @@ trait StudentTrait
                 $regionalCode = (int) $this->regionalCode;
             }
             
-            $fromDate = !empty($postParams['from_date'])? "'".\components\Helper::convertNetworkTimeZone(strtotime($postParams['from_date'])) ."'": 'NULL';
-            $toDate = !empty($postParams['to_date'])? "'". \components\Helper::convertNetworkTimeZone(strtotime($postParams['to_date']))."'": 'NULL';
+            $fromDate = !empty($postParams['from_date'])? "'".\components\Helper::convertNetworkTimeZone(strtotime($postParams['from_date'])) ."'" : "NULL";
+            $toDate = !empty($postParams['to_date'])? "'". \components\Helper::convertNetworkTimeZone(strtotime($postParams['to_date']))."'" : "NULL";
             
             $academicYearModel = \common\models\AcademicYear::findByCode($academicYearCode);
             if ($academicYearModel == NULL) {
@@ -110,7 +108,7 @@ trait StudentTrait
                 else {
                     $allowExamDate = TRUE;
                 }
-                $exportData = $this->getTOCData($fromDate, $toDate, $academicYearCode, $blockCode, $regionalCode, $allowExamDate);
+                $exportData = $this->getTOCData($academicYearCode, $blockCode, $fromDate, $toDate, $regionalCode, $allowExamDate);
                 
                 if(!empty($exportData)) {
                    $this->exportTocData($exportData, $allowExamDate); 
@@ -219,7 +217,7 @@ trait StudentTrait
         return $studentArr;
     }
 
-    private function getTOCData($fromDate, $toDate, $academicYearCode, $blockCode, $regionalCode, $allowExamDate)
+    private function getTOCData($academicYearCode, $blockCode, $fromDate, $toDate, $regionalCode, $allowExamDate = FALSE)
     {
         if(empty($regionalCode)){
             $regionalCode = 'NULL';
@@ -228,16 +226,16 @@ trait StudentTrait
         $query = "call sp_toc_export({$fromDate}, {$toDate}, '{$blockCode}', '{$academicYearCode}', $regionalCode)";
         $studentModel = YII::$app->db->createCommand($query)->queryAll();
         
-//        $query = "call sp_toc_export(:fromDate, :toDate, ':blockCode', ':academicYearCode', :regionalCode)";
+//        $query = "call sp_toc_export(:fromDate, :toDate, :blockCode, :academicYearCode, :regionalCode)";
 //        
 //        $studentModel = \Yii::$app->db->createCommand($query) 
-//                      ->bindValue(':fromDate', $fromDate )
-//                      ->bindValue(':toDate', $toDate)
-//                      ->bindValue(':blockCode' , $blockCode )
-//                      ->bindValue(':academicYearCode', $academicYearCode)
-//                      ->bindValue(':regionalCode', $regionalCode)
+//                      ->bindValue(':fromDate', $fromDate, \PDO::PARAM_STR )
+//                      ->bindValue(':toDate', $toDate, \PDO::PARAM_STR)
+//                      ->bindValue(':blockCode' , $blockCode , \PDO::PARAM_STR)
+//                      ->bindValue(':academicYearCode', $academicYearCode, \PDO::PARAM_STR)
+//                      ->bindValue(':regionalCode', $regionalCode, \PDO::PARAM_STR)
 //                      ->queryAll();
-        
+//        
         
         if ($studentModel == NULL || empty($studentModel)) {
             $this->setErrorMessage("Sorry, No Student toc records found.");
