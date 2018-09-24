@@ -21,6 +21,7 @@ class EserviceDetail extends BaseEserviceDetail
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
+             \components\behaviors\GuidBehavior::className()
         ];
     }
     
@@ -39,6 +40,9 @@ class EserviceDetail extends BaseEserviceDetail
          if (isset($params['id'])) {
             $modelAQ->andWhere($tableName.'.id =:id', [':id' => $params['id']]);
         }
+        if (isset($params['guid'])) {
+            $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
+        }
         
         if (isset($params['eserviceId'])) {
             $modelAQ->andWhere($tableName.'.eservice_id =:eserviceId', [':eserviceId' => $params['eserviceId']]);
@@ -55,6 +59,11 @@ class EserviceDetail extends BaseEserviceDetail
      public static function findById($id, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+    
+    public static function findByGuid($guid, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
     
     public static function findByEserviceId($eserviceId, $params = [])
