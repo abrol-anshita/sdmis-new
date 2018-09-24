@@ -36,7 +36,7 @@ $this->title = 'Hall Ticket';
                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                     ->dropDownList([
-//                        frontend\models\HallTicketForm::TYPE_THEORY => 'Hall Ticket for Theory Examination',
+                        frontend\models\HallTicketForm::TYPE_THEORY => 'Hall Ticket for Theory Examination',
                         frontend\models\HallTicketForm::TYPE_PRACTICAL => 'Hall Ticket for Practical Examination',
                             ], ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select']
                     )->label('<span class="is__form__label--title">Hall Ticket Type</span>');
