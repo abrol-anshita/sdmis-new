@@ -23,7 +23,7 @@ class HallTicketForm extends \yii\base\Model
     const TYPE_PRACTICAL = 'practical';
 
     public $enablePracticalHallTicket = TRUE;
-    public $enableTheroyHallTicket = FALSE;
+    public $enableTheroyHallTicket = TRUE;
 
     /**
      * {@inheritdoc}
