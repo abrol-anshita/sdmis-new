@@ -17,6 +17,7 @@ use Yii;
  * @property int $created_by
  * @property int $modified_on
  * @property int $modified_by
+ * @property string $guid
  *
  * @property User $createdBy
  * @property User $modifiedBy
@@ -37,10 +38,11 @@ class EserviceDetail extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['eservice_id', 'with_effect_date', 'fee', 'created_by', 'modified_by'], 'required'],
+            [['eservice_id', 'with_effect_date', 'fee', 'created_by', 'modified_by', 'guid'], 'required'],
             [['eservice_id', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['with_effect_date'], 'safe'],
             [['fee'], 'number'],
+            [['guid'], 'string', 'max' => 40],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
         ];
@@ -62,6 +64,7 @@ class EserviceDetail extends \yii\db\ActiveRecord
             'created_by' => 'Created By',
             'modified_on' => 'Modified On',
             'modified_by' => 'Modified By',
+            'guid' => 'Guid',
         ];
     }
 
