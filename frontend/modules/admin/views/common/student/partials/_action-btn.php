@@ -1,7 +1,13 @@
 <?php
 use common\models\Student;
+use common\models\Stream;
+
 $isVerifier = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole();
 $isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole()|| Yii::$app->user->hasOnDemandMakerRole();
+$streamCodes = [
+    Stream::STREAM_1CODE,
+    Stream::STREAM_2CODE
+]
 ?>
 <?php if (Yii::$app->user->hasVerifierRole()): ?>
     <div class="action-btn" data-url="modules/verifier">
@@ -31,7 +37,7 @@ $isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole()|| 
         <?php elseif ($model->application_status == Student::APPLICATION_STATUS_REJECTED): ?>
             <a href="javascript:void(0);" class="button red small pull-right has-margin-right-10">Admission Rejected</a>
         <?php else: ?>
-            <?php if($model->stream_code == \common\models\Stream::STREAM_2CODE):?>
+            <?php if(in_array($model->stream_code, $streamCodes)):?>
                 <a href="javascript:void(0);" class="button black small pull-right provisionalConfirmAdmission" data-status='<?= Student::APPLICATION_STATUS_PROVISIONAL_APPROVED ?>' data-guid='<?= $model->guid ?>'> Provisional Confirm Admission</a>
             <?php endif; ?>
             <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission has-margin-right-10" data-status='<?= Student::APPLICATION_STATUS_APPROVED ?>' data-guid='<?= $model->guid ?>'> Confirm Admission</a>
@@ -136,7 +142,7 @@ $isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole()|| 
             <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission" data-guid='<?= $model->guid ?>'>Re Confirm Admission</a>
             <a href="javascript:void(0);" class="button red small pull-right has-margin-right-10">Admission Rejected</a>
         <?php else: ?>
-            <?php if($model->stream_code == \common\models\Stream::STREAM_2CODE):?>
+            <?php if(in_array($model->stream_code, $streamCodes)):?>
                 <a href="javascript:void(0);" class="button black small pull-right provisionalConfirmAdmission" data-status='<?= Student::APPLICATION_STATUS_PROVISIONAL_APPROVED ?>' data-guid='<?= $model->guid ?>'> Provisional Confirm Admission</a>
             <?php endif;?>
             <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission has-margin-right-10" data-status='<?= Student::APPLICATION_STATUS_APPROVED ?>' data-guid='<?= $model->guid ?>'> Confirm Admission</a>
