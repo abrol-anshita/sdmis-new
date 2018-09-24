@@ -223,7 +223,9 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 && !Yii::$app->user->hasSubAdminRole() 
                 && !Yii::$app->user->hasAdminRole() 
                 && !Yii::$app->user->hasVerifierRole() 
-                && !Yii::$app->user->hasOnDemandCheckerRole()) {
+                && !Yii::$app->user->hasOnDemandCheckerRole()
+                && !Yii::$app->user->hasNepiaMakerRole()
+                && !Yii::$app->user->hasNepiaCheckerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
@@ -284,7 +286,14 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
     public function actionUpdate($guid)
     {
 
-        if (!\Yii::$app->user->hasAdminRole() && !\Yii::$app->user->hasSubAdminRole() && !\Yii::$app->user->hasVerifierRole() && !\Yii::$app->user->hasMakerRole() && !\Yii::$app->user->hasOnDemandCheckerRole() && !\Yii::$app->user->hasOnDemandMakerRole()) {
+        if (!\Yii::$app->user->hasAdminRole() 
+                && !\Yii::$app->user->hasSubAdminRole() 
+                && !\Yii::$app->user->hasVerifierRole() 
+                && !\Yii::$app->user->hasMakerRole() 
+                && !\Yii::$app->user->hasOnDemandCheckerRole() 
+                && !\Yii::$app->user->hasOnDemandMakerRole()
+                && !\Yii::$app->user->hasNepiaCheckerRole() 
+                && !\Yii::$app->user->hasNepiaMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
@@ -421,7 +430,9 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                    && !Yii::$app->user->hasSubAdminRole()
                    && !Yii::$app->user->hasAdminRole()
                    && !Yii::$app->user->hasVerifierRole()
-                   && !Yii::$app->user->hasOnDemandCheckerRole()) {
+                   && !Yii::$app->user->hasOnDemandCheckerRole()
+                   && !Yii::$app->user->hasNepiaCheckerRole()
+                   && !Yii::$app->user->hasNepiaMakerRole()) {
            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
         }
 
@@ -448,7 +459,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         
         // On Demand maker or RC checker can not approve rejected document.
         if ($documentModel->is_approved == \common\models\StudentDocument::IS_REJECTED_YES) {
-            if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
+            if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasNepiaCheckerRole()) {
                 throw new \components\exceptions\AppException("Oops! You are trying to access document already rejected.");
             }
         }
@@ -489,7 +500,9 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                    && !Yii::$app->user->hasSubAdminRole()
                    && !Yii::$app->user->hasAdminRole()
                    && !Yii::$app->user->hasVerifierRole()
-                   && !Yii::$app->user->hasOnDemandCheckerRole()) {
+                   && !Yii::$app->user->hasOnDemandCheckerRole()
+                   && !Yii::$app->user->hasNepiaMakerRole()
+                   && !Yii::$app->user->hasNepiaCheckerRole()) {
            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
         }
         
@@ -537,7 +550,9 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                    && !Yii::$app->user->hasSubAdminRole()
                    && !Yii::$app->user->hasAdminRole()
                    && !Yii::$app->user->hasVerifierRole()
-                   && !Yii::$app->user->hasOnDemandCheckerRole()) {
+                   && !Yii::$app->user->hasOnDemandCheckerRole()
+                   && !Yii::$app->user->hasNepiaMakerRole()
+                   && !Yii::$app->user->hasNepiaCheckerRole()) {
            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
         }
 
@@ -550,7 +565,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         }
 
         $updateAttr = [];
-        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole()) { 
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole()|| Yii::$app->user->hasNepiaCheckerRole()) { 
             if ($model->application_status == \common\models\Student::APPLICATION_STATUS_VERIFIED) {
                 throw new \components\exceptions\AppException('Oops! Student admission has been already verified.');
             }
@@ -563,7 +578,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         if (Yii::$app->user->hasMakerRole() 
                 || Yii::$app->user->hasOnDemandMakerRole()
                 || Yii::$app->user->hasSubAdminRole()
-                || Yii::$app->user->hasAdminRole()) {
+                || Yii::$app->user->hasAdminRole()
+                || Yii::$app->user->hasNepiaMakerRole()) {
             
             if($model->stream_code == Stream::STREAM_2CODE){
                 $checkConfirmDate = \common\models\BlockDate::checkConfirmDate([
@@ -600,7 +616,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 if (Yii::$app->user->hasMakerRole() 
                         || Yii::$app->user->hasOnDemandMakerRole()
                         || Yii::$app->user->hasSubAdminRole()
-                        || Yii::$app->user->hasAdminRole()) {
+                        || Yii::$app->user->hasAdminRole()
+                        || Yii::$app->user->hasNepiaMakerRole()) {
                     
                     if (empty($model->enrollment_no) && ($model->application_status == Student::APPLICATION_STATUS_APPROVED || $model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED)) {
 
@@ -638,7 +655,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                     }
                 }
                 
-                if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
+                if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasNepiaCheckerRole()) {
                     $message = 'Admission Verified';
                     $type = \common\models\Notification::TYPE_VERIFIED_ADMISSION;
 
@@ -672,7 +689,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         if (!Yii::$app->user->hasMakerRole() 
                    && !Yii::$app->user->hasOnDemandMakerRole()
                    && !Yii::$app->user->hasSubAdminRole()
-                   && !Yii::$app->user->hasAdminRole()) {
+                   && !Yii::$app->user->hasAdminRole()
+                   && !Yii::$app->user->hasNepiaMakerRole()) {
            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
         }
 
@@ -830,6 +848,12 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         }
+        
+        if (Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()) {
+            if (!\yii\helpers\ArrayHelper::isIn($model->stream_code, [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_1CODE,]) || $model->pay_status !== \common\models\Student::PAY_STATUS_PAID || $model->is_nepia !== \common\models\Student::IS_NEPIA_YES) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+        }
     }
     
     public function actionPrintForm($guid)
@@ -932,7 +956,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         if (!Yii::$app->user->hasMakerRole() 
                    && !Yii::$app->user->hasOnDemandMakerRole()
                    && !Yii::$app->user->hasSubAdminRole()
-                   && !Yii::$app->user->hasAdminRole()) {
+                   && !Yii::$app->user->hasAdminRole()
+                   && !Yii::$app->user->hasNepiaMakerRole()) {
            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
         }
 
@@ -944,7 +969,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         if (Yii::$app->user->hasMakerRole() 
                 || Yii::$app->user->hasOnDemandMakerRole()
                 || Yii::$app->user->hasSubAdminRole()
-                || Yii::$app->user->hasAdminRole()) {
+                || Yii::$app->user->hasAdminRole()
+                || Yii::$app->user->hasNepiaMakerRole()) {
             
             if ($model->application_status !== Student::APPLICATION_STATUS_VERIFIED) {
                 throw new \components\exceptions\AppException('Oops! Wrong Operation.');
@@ -967,7 +993,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 if (Yii::$app->user->hasMakerRole() 
                         || Yii::$app->user->hasOnDemandMakerRole()
                         || Yii::$app->user->hasSubAdminRole()
-                        || Yii::$app->user->hasAdminRole()) {
+                        || Yii::$app->user->hasAdminRole()
+                        || Yii::$app->user->hasNepiaMakerRole()) {
                     
                         $message = 'Verification Cancelled';
                         $type = \common\models\Notification::TYPE_VERIFICATION_CANCELLED;

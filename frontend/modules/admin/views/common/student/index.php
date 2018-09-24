@@ -247,7 +247,7 @@ $this->registerJs('CommonStudentController.export();');
                                         'hall-ticket' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                         'id-card' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole(),
                                         'print' => Yii::$app->user->hasSuperAdminRole() || Yii::$app->user->hasAdminRole() ||
-                                                    Yii::$app->user->hasOnDemandMakerRole(),
+                                                    Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole(),
                                         'transaction' => Yii::$app->user->hasAccountantRole()
                                     ],
                                     'template' => '{view}{bookStatus}{delete}{hall-ticket}{id-card}{transaction}{print}',

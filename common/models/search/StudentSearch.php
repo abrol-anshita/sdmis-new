@@ -219,6 +219,19 @@ class StudentSearch extends \common\models\Student
                 $query->andWhere(['NOT IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
             }  
         }
+        
+        if (Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()) {
+            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
+            $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
+            $query->andFilterWhere(['student.is_nepia' => Student::IS_NEPIA_YES]);
+            
+            if ($this->approved) {
+                $query->andWhere(['IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
+            }
+            else {
+                $query->andWhere(['NOT IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
+            }  
+        }
     
         if (Yii::$app->user->hasOnDemandMakerRole() 
                 || Yii::$app->user->hasOnDemandCheckerRole() 
