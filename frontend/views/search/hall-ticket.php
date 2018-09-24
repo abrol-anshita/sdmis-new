@@ -10,7 +10,7 @@ if(!$studentPhoto) {
        $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/'.$student['ROLLNO_N'].'.jpg'; 
     }
 }
-if (!file_exists($studentPhoto)) {
+if (!components\Helper::isUrlExist($studentPhoto)) {
     $studentPhoto = Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png';
 }
 ?>
