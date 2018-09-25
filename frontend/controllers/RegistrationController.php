@@ -7,6 +7,7 @@ use frontend\models\RegistrationForm;
 use common\models\caching\ModelCache;
 use yii\web\UploadedFile;
 use common\models\Student;
+use common\models\Stream;
 
 /**
  * Description of RegistrationController
@@ -106,7 +107,7 @@ class RegistrationController extends AppController {
             $model->load(Yii::$app->request->post());
             if ($model->validate()) {
 
-                if (Yii::$app->session->get('stream_code') < 3) {
+                if (Yii::$app->session->get('stream_code') < Stream::STREAM_3CODE) {
                     $model->existing_learner = 0;
                     $model->enrolment_no = NULL;
                 }
@@ -114,13 +115,13 @@ class RegistrationController extends AppController {
                     $model->command_id = NULL;
                 }
 
-                if (Yii::$app->session->get('stream_code') == 3 && $model->course_code == \common\models\Course::SENIOR_SECONDARY) {
-                    Yii::$app->session->set('stream_code', 4);
-                } else if (Yii::$app->session->get('stream_code') == 4 && $model->course_code == \common\models\Course::SECONDARY) {
-                    Yii::$app->session->set('stream_code', 3);
+                if (Yii::$app->session->get('stream_code') == Stream::STREAM_3CODE && $model->course_code == \common\models\Course::SENIOR_SECONDARY) {
+                    Yii::$app->session->set('stream_code', Stream::STREAM_4CODE);
+                } else if (Yii::$app->session->get('stream_code') == Stream::STREAM_4CODE && $model->course_code == \common\models\Course::SECONDARY) {
+                    Yii::$app->session->set('stream_code', Stream::STREAM_3CODE);
                 }
                 
-                if(Yii::$app->session->get('stream_code') >= 3){
+                if(Yii::$app->session->get('stream_code') >= Stream::STREAM_3CODE){
                     
                     $blockCode = \common\models\Block::getActiveBlock(Yii::$app->session->get('stream_code'));
                     if(empty($blockCode)){
@@ -1436,5 +1437,38 @@ class RegistrationController extends AppController {
         $params['courseCode'] = $this->_studentModel->course_code;
         $params['enrollmentNo'] = $this->_studentModel->enrollment_no;
         return \common\models\Subject::getExistingLearnerSubject($params);
+    }
+    
+    
+    public function actionAddStudent()
+    {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            if (empty($postData)) {
+                throw new \components\exceptions\AppException('Invalid Args !!');
+            }
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $result = Student::registerStudent($postData);
+            if($result == 0){
+                return [
+                    'status' => $result,
+                    'message' => 'Something Went wrong while saving the data'
+                ];
+            }
+            if($result == 1){
+                return [
+                    'status' => $result,
+                    'message' => 'This email is already registered. Please register by using a different email address'
+                ];
+            }
+            if($result == 2){
+                return [
+                    'status' => $result,
+                    'message' => ''
+                ];
+            }
+            
+            
+        }
     }
 }

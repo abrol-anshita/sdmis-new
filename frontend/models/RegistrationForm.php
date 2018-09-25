@@ -603,11 +603,6 @@ class RegistrationForm extends \yii\base\Model {
     }
 
     public function validateBasicDetail() {
-        $student = \common\models\Student::findByUsername($this->email);
-        if (Yii::$app->student->isGuest && !empty($student)) {
-            throw new \components\exceptions\AppException('This email is alteady registered !!', 501);
-        }
-
         $studentCount = \common\models\Student::findByMobileNo($this->mobile_no, [
                     'countOnly' => 1,
                     'resultCount' => 'all'
@@ -741,47 +736,18 @@ class RegistrationForm extends \yii\base\Model {
             }
         }
         
-        if(Yii::$app->student->isGuest 
-                && date('Y-m-d H:i:s') < Stream::STREAM1_BLOCK1_ENDTIME_KERALA
+        if(date('Y-m-d H:i:s') < Stream::STREAM1_BLOCK1_ENDTIME_KERALA
                 && $student->state_code == State::KERALA_STATE 
                 && $student->cros_state_code == State::KERALA_STATE 
                 && $student->stream_code == Stream::STREAM_1CODE
                 && $student->block_code == 2){
             $student->block_code = 1;
         }
-//        if($student->validate()){
-//            print"<pre>";var_dump($student);die;
-//        }else{
-//            print"<pre>";var_dump($student->getErrors());die;
-//        }
+        
         $result = $student->save();
-        if ($result) {
-//            $this->UploadFiles($student->id);
-        }
+        
         if ($result && Yii::$app->student->isGuest) {
-            $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
-                        'service' => \common\models\MessageTemplate::SERVICE_LOGIN_DETAIL
-            ]);
-            if(!empty($templateModel)){
-                $templateParams = [
-                    'name' => $student->name,
-                    'username' => $student->email,
-                    'password' => $password,
-                    'staticPath' => Yii::$app->params['staticHttpPath'],
-                    'siteUrl' => \yii\helpers\Url::base(TRUE),
-                    'content' => $templateModel['template']
-                ];
-                $emailParams = [
-                    'fromName' => 'NIOS TEAM',
-                    'fromEmail' => 'admin@nios.ac.in',
-                    'toName' => $student->name,
-                    'toEmail' => $student->email,
-                    'template' => !empty($templateModel['template']) ? Yii::$app->template->GenerateTemplate($templateParams) : Yii::$app->template->LoginDetailsMail($student->name, $student->email, $password),
-                    'subject' => 'Login Details'
-                ];
-                $result = Yii::$app->sendgrid->sendEmail($emailParams);
-            }
-            
+            Yii::$app->email->sendRegistrationSuccessEmail($student->id, $password);
             return Yii::$app->student->login($student, 3600 * 60 * 60);
         }
         return true;

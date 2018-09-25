@@ -21,6 +21,7 @@ RegistrationController.CreateUpdate = (function ($) {
         chooseExamDate();
         checkAdmissionStatus();
         locateStudyCenter();
+        var studentData;
         $('#state-reset').on('click', function(){
            location.reload(); 
         });
@@ -664,9 +665,37 @@ RegistrationController.CreateUpdate = (function ($) {
             });
         }
     }
+    
+    function addStudent(studentData){
+        console.log(studentData);
+        if(jQuery.isEmptyObject(studentData)){
+            return;
+        }
+        $.ajax({
+            url: 'add-student',
+            method: 'post',
+            data: studentData,
+            success: function (data) {
+                if (data.status == 2) {
+                    window.location = window.location;
+                }
+                if (data.status == 1) {
+                    alert(data.message);
+                }
+                if (data.status == 0) {
+                    alert(data.message);
+                }
+            }
+        });
+    }
+    
     function getSendOtp() {
         $('#GenerateOTP').on('click', function () {
             var name = $('#registrationform-name').val();
+            var fname = $('#registrationform-father_name').val();
+            var mname = $('#registrationform-mother_name').val();
+            var dob = $('#registrationform-date_of_birth').val();
+            var gender = $('#registrationform-gender').val();
             var email = $('#registrationform-email').val();
             var mobile = $('#registrationform-mobile_no').val();
             var existStudentEmail;
@@ -674,6 +703,22 @@ RegistrationController.CreateUpdate = (function ($) {
             
             if (!name.trim() || $('#registrationform-name').closest('div.form-group').hasClass('has-error')) {
                 alert('Enter a valid Name');
+                return false;
+            }
+            if (!fname.trim() || $('#registrationform-father_name').closest('div.form-group').hasClass('has-error')) {
+                alert('Enter a valid Father\'s Name');
+                return false;
+            }
+            if (!mname.trim() || $('#registrationform-mother_name').closest('div.form-group').hasClass('has-error')) {
+                alert('Enter a valid Mother\'s Name');
+                return false;
+            }
+            if (!dob.trim() || $('#registrationform-date_of_birth').closest('div.form-group').hasClass('has-error')) {
+                alert('Enter date of birth');
+                return false;
+            }
+            if (!gender.trim() || $('#registrationform-gender').closest('div.form-group').hasClass('has-error')) {
+                alert('Select Gender');
                 return false;
             }
 
@@ -686,6 +731,25 @@ RegistrationController.CreateUpdate = (function ($) {
                 alert('Enter a valid Email');
                 return false;
             }
+            studentData = {
+                streamCode: $('#registrationform-stream_code').val(),
+                blockCode: $('#registrationform-block_code').val(),
+                courseCode: $('#registrationform-course_code').val(),
+                existingLearner: $('#registrationform-existing_learner').val(),
+                enrollmentNo: $('#registrationform-enrolment_no').val(),
+                identityType: $('#registrationform-identity_type').val(),
+                identityNo: $('#registrationform-identity_no').val(),
+                isNepia: $('#registrationform-is_nepia').val(),
+                commandId: $('#registrationform-command_id').val(),
+                stateCode: $('#registrationform-permanent_state').val(),
+                name: name,
+                fname: fname,
+                mname: mname,
+                dob: dob,
+                gender: gender,
+                mobile: mobile,
+                email: email,
+            };
             $.ajax({
                 url: 'check-student-data',
                 method: 'post',
@@ -784,6 +848,9 @@ RegistrationController.CreateUpdate = (function ($) {
                     if ($('#emailOtp').closest('div.form-group').hasClass('disabled') && $('#mobileOtp').closest('div.form-group').hasClass('disabled')) {
                         $("#otpModal").modal('hide');
                         $("#GenerateOTP").closest('div.row').addClass('hide');
+                        studentData.emailVerified = $('#registrationform-email_verified').val();
+                        studentData.mobileVerified = $('#registrationform-mobile_verified').val();
+                        addStudent(studentData);
                     }
                     $('.form-group.disabled').children('input').attr('readonly', 'true');
                 }

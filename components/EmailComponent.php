@@ -335,5 +335,41 @@ class EmailComponent extends \yii\base\Component
 
         return FALSE;
     }
+    
+    
+    public function sendRegistrationSuccessEmail($studentId, $password)
+    {
+        $studentModel = $this->findStudentModel($studentId);
+        if ($studentModel === FALSE) {
+            return FALSE;
+        }
+        
+        $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
+                    'service' => \common\models\MessageTemplate::SERVICE_LOGIN_DETAIL
+        ]);
+        
+        if ($templateModel === FALSE) {
+            return FALSE;
+        }
+        
+        $templateParams = [
+            'name' => $studentModel->name,
+            'username' => $studentModel->email,
+            'password' => $password,
+            'staticPath' => Yii::$app->params['staticHttpPath'],
+            'siteUrl' => \yii\helpers\Url::base(TRUE),
+            'content' => $templateModel['template']
+        ];
+        $emailParams = [
+            'fromName' => 'NIOS TEAM',
+            'fromEmail' => 'admin@nios.ac.in',
+            'toName' => $studentModel['name'],
+            'toEmail' => $studentModel['email'],
+            'template' => !empty($templateModel['template']) ? Yii::$app->template->GenerateTemplate($templateParams) : Yii::$app->template->LoginDetailsMail($studentModel->name, $studentModel->email, $password),
+            'subject' => 'Login Details'
+        ];
+        
+        return $this->__sendEmail($emailParams);
+    }
 
 }

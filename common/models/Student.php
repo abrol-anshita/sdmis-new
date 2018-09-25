@@ -1385,5 +1385,65 @@ class Student extends BaseStudent implements IdentityInterface
             throw new \components\exceptions\AppException("Invalid Date of birth. {$seniorSecondaryMessage}", 501);
         }
     }
+    
+    /**
+     * Register student with specified Data and send Email.
+     * @param type $studentData
+     * @return int
+     */
+    public static function registerStudent($studentData)
+    {
+        if(empty($studentData) || empty($studentData['streamCode']) 
+                || empty($studentData['blockCode'])
+                || empty($studentData['courseCode'])
+                || empty($studentData['email'])
+                || empty($studentData['mobile'])){
+            return 0;
+        }
+        $studentModel = self::findByUsername($studentData['email']);
+        if(!empty($studentModel)){
+            return 1;
+        }
+        
+        $studentModel = new Student();
+        $studentModel->stream_code = $studentData['streamCode'];
+        $studentModel->block_code = $studentData['blockCode'];
+        $studentModel->course_code = $studentData['courseCode'];
+        $studentModel->existing_learner = $studentData['existingLearner'];
+        $studentModel->enrollment_no = !empty($studentData['enrollmentNo']) ? $studentData['enrollmentNo'] : NULL ;
+        $studentModel->identity_type = $studentData['identityType'];
+        $studentModel->identity_no = $studentData['identityNo'];
+        $studentModel->is_nepia = !empty($studentData['isNepia']) ? $studentData['isNepia'] : 0;
+        $studentModel->command_id = !empty($studentData['commandId']) ? $studentData['commandId'] : 0;
+        $studentModel->state_code = !empty($studentData['stateCode']) ? $studentData['stateCode'] : NULL;
+        $studentModel->name = $studentData['name'];
+        $studentModel->father_name = $studentData['fname'];
+        $studentModel->mother_name = $studentData['mname'];
+        $studentModel->date_of_birth = date('Y-m-d', strtotime($studentData['dob']));
+        $studentModel->gender = $studentData['gender'];
+        $studentModel->email = $studentData['email'];
+        $studentModel->mobile_no = $studentData['mobile'];
+        $studentModel->same_as_permanent_address = !empty($studentData['sameAsPermanentAddress']) ? $studentData['sameAsPermanentAddress'] : 0;
+        $studentModel->persuing_pilot_licence = !empty($studentData['persuingPilotLicence']) ? $studentData['persuingPilotLicence'] : 0;
+        $studentModel->is_toc = !empty($studentData['isToc']) ? $studentData['isToc'] : 0;
+        $studentModel->is_books_sent = !empty($studentData['isBooksSent']) ? $studentData['isBooksSent'] : 0;
+        $studentModel->is_army_ward = !empty($studentData['isArmyWard']) ? $studentData['isArmyWard'] : 0;
+        $studentModel->is_email_verified = !empty($studentData['emailVerified']) ? $studentData['emailVerified'] : 0;
+        $studentModel->is_mobile_verified = !empty($studentData['mobileVerified']) ? $studentData['mobileVerified'] : 0;
+        $studentModel->is_active = 1;
+        $studentModel->is_deleted = 0;
+        $studentModel->is_ftl = 1;
+        $studentModel->form_step = 0;
+        $password = Yii::$app->security->generateRandomString(8);
+        $studentModel->setPassword($password);
+        $studentModel->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode();
+        
+        if($studentModel->save()){
+            Yii::$app->email->sendRegistrationSuccessEmail($studentModel->id, $password);
+            Yii::$app->student->login($studentModel, 3600 * 60 * 60);
+        }
+        
+        return 2;
+    }
 
 }

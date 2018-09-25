@@ -142,7 +142,16 @@ $form = ActiveForm::begin([
                                         <?php } ?>
                                         <?= $form->field($model, 'email_verified')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'mobile_verified')->hiddenInput()->label(false); ?>
-
+                                        <?= $form->field($model, 'stream_code')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'block_code')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'course_code')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'existing_learner')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'enrolment_no')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'identity_type')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'identity_no')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'is_nepia')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'command_id')->hiddenInput()->label(false); ?>
+                                        
                                     </div>
 
                                 </div>
