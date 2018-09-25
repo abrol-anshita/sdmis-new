@@ -91,4 +91,13 @@ class FeeDetail extends BaseFeeDetail
             'practical_fee_per_subject' => 'Practical fees '
         ];
     }
+    
+    public static function getEServiceFeeType()
+    {
+        return [ 
+            'add_subject' => 'Add Subject', 
+            'change_subject' => 'Change Subject', 
+            'exempted_category_fee' => 'Registration Fee', 
+        ];
+    }
 }

@@ -926,11 +926,19 @@ class PaymentController extends HomeController
      * @return type
      * @throws \components\exceptions\AppException
      */
-    public function actionPayuEservicePayment($eserviceId, $fees, $paymentMethod) {
+    public function actionPayuEservicePayment() {
+        if (isset(Yii::$app->session['params'])) {
+            $params = Yii::$app->session['params'];
+        } else {
+            $params = null;
+        }
+        $fees = $params['fees'] ;
         if (empty($fees) || empty($fees)) {
             throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
         }
 
+        
+        $paymentMethod = $params['payment_method'];
         if (empty($paymentMethod)) {
             throw new AppException('Before payment please select a payment method.');
         }
@@ -941,11 +949,11 @@ class PaymentController extends HomeController
         $transactionModel = new Transaction;
         $orderId = $this->payuObj->createTransactionId(); //$transactionModel->createTransactionId('PU');
 
-        $studentFeesId = $eserviceId;
+        $studentFeesId = $params['student_fee_id'];
         
-        if (empty($fees)) {
-            throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
-        }
+//        if (empty($fees)) {
+//            throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
+//        }
 
         $requestedParams = [
             'key' => $this->payuObj->merchantKey,

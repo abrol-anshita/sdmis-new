@@ -87,8 +87,33 @@ class EserviceController extends AppController {
             }
 
             $noOfUnits = count($newSubjectCodes);
-            $fees = \common\models\StudentEserviceFee::saveEserviceFee($eserviceId, $noOfUnits, $newSubjectCodes);
-            $this->redirect(['/payment/payu-eservice-payment','eserviceId' => $eserviceId, 'fees' => '600', 'paymentMethod' => $postParams['paymentMethod']]);
+            
+            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+           
+            // Save Student Fee & Student Fee Detail
+            $feesData = array();
+            $feesData['totalFees'] = $eserviceFees['totalFee'];
+            $feesData['add_subject'] = $eserviceFees;
+            // Saving in EserviceDetails
+            foreach($newSubjectCodes as $key => $val){
+                $temp = array();
+                $temp['eservice_id'] = $eserviceId;
+                $temp['student_id'] = Yii::$app->student->identity->id;
+                $temp['updated_details'] = $val;
+                $studentEservices[] = $temp;
+            }
+            $feesData['otherDetails'] = json_encode($studentEservices);
+            $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+            $params['student_fee_id'] = $studentFeeId;
+            $params['no_of_units'] = $noOfUnits;
+            $params['payment_method'] = $postParams['paymentMethod'];
+            $params['fees'] = $eserviceFees['totalFee'];
+            if (!Yii::$app->session->getIsActive()) {
+                Yii::$app->session->open();
+            }
+            Yii::$app->session['params'] = $params;
+            Yii::$app->session->close();
+            $this->redirect('/payment/payu-eservice-payment');
         }
 
         return $this->render('add-subject', [

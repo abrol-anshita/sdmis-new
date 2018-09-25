@@ -5,32 +5,38 @@ namespace common\models\base;
 use Yii;
 
 /**
- * This is the model class for table "student_eservice_fee".
+ * This is the model class for table "student_eservice".
  *
  * @property int $id
  * @property int $eservice_id
  * @property int $student_id
- * @property double $total_fee
- * @property int $payment_status
- * @property int $approved_status
+ * @property int $student_fees_id
+ * @property string $document
+ * @property string $previous_details
+ * @property string $updated_details
+ * @property string $comments
+ * @property int $status
+ * @property int $status_on
+ * @property int $status_by
  * @property int $created_by
  * @property int $modified_by
  * @property int $created_on
  * @property int $modified_on
  *
+ * @property StudentFee $studentFees
  * @property Student $createdBy
  * @property Eservice $eservice
  * @property Student $modifiedBy
  * @property Student $student
  */
-class StudentEserviceFee extends \yii\db\ActiveRecord
+class StudentEservice extends \yii\db\ActiveRecord
 {
     /**
      * {@inheritdoc}
      */
     public static function tableName()
     {
-        return 'student_eservice_fee';
+        return 'student_eservice';
     }
 
     /**
@@ -39,10 +45,10 @@ class StudentEserviceFee extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['id', 'approved_status'], 'required'],
-            [['id', 'eservice_id', 'student_id', 'payment_status', 'approved_status', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
-            [['total_fee'], 'number'],
-            [['id'], 'unique'],
+            [['eservice_id', 'student_id', 'status_on'], 'required'],
+            [['eservice_id', 'student_id', 'student_fees_id', 'status', 'status_on', 'status_by', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
+            [['document', 'previous_details', 'updated_details', 'comments'], 'string', 'max' => 255],
+            [['student_fees_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudentFee::className(), 'targetAttribute' => ['student_fees_id' => 'id']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['eservice_id'], 'exist', 'skipOnError' => true, 'targetClass' => Eservice::className(), 'targetAttribute' => ['eservice_id' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['modified_by' => 'id']],
@@ -59,14 +65,27 @@ class StudentEserviceFee extends \yii\db\ActiveRecord
             'id' => 'ID',
             'eservice_id' => 'Eservice ID',
             'student_id' => 'Student ID',
-            'total_fee' => 'Total Fee',
-            'payment_status' => 'Payment Status',
-            'approved_status' => 'Approved Status',
+            'student_fees_id' => 'Student Fees ID',
+            'document' => 'Document',
+            'previous_details' => 'Previous Details',
+            'updated_details' => 'Updated Details',
+            'comments' => 'Comments',
+            'status' => 'Status',
+            'status_on' => 'Status On',
+            'status_by' => 'Status By',
             'created_by' => 'Created By',
             'modified_by' => 'Modified By',
             'created_on' => 'Created On',
             'modified_on' => 'Modified On',
         ];
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentFees()
+    {
+        return $this->hasOne(StudentFee::className(), ['id' => 'student_fees_id']);
     }
 
     /**

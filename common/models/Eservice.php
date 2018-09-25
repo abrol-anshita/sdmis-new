@@ -120,4 +120,13 @@ class Eservice extends BaseEservice
         return true;
     }
     
+     public static function calculateEserviceFees($eserviceId, $noOfUnits){
+        $feeDetails = EserviceDetail::findByEserviceId($eserviceId);
+        $totalFees = $noOfUnits * $feeDetails['fee'];
+        $eserviceFeeDetails['totalFee'] = $totalFees;
+        $eserviceFeeDetails['unitRate'] = $feeDetails['fee'];
+        $eserviceFeeDetails['noOfUnits'] = $noOfUnits;
+        return $eserviceFeeDetails;
+    }
+    
 }
