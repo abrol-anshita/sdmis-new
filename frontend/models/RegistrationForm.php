@@ -6,6 +6,7 @@ use Yii;
 use common\models\location\State;
 use common\models\Stream;
 use common\models\Block;
+use common\models\Student;
 
 /**
  * Description of RegistrationForm
@@ -603,20 +604,20 @@ class RegistrationForm extends \yii\base\Model {
     }
 
     public function validateBasicDetail() {
-        $studentCount = \common\models\Student::findByMobileNo($this->mobile_no, [
+        $studentCount = Student::findByMobileNo($this->mobile_no, [
                     'countOnly' => 1,
                     'resultCount' => 'all'
         ]);
         if(Yii::$app->student->isGuest && $studentCount >= 3){
             throw new \components\exceptions\AppException('You can register only 3 time with a single mobile No.!!', 501);
         }
-        \common\models\Student::ValidateDateOfBirth([
+        Student::ValidateDateOfBirth([
             'dob' => $this->date_of_birth,
             'streamCode' => $this->stream_code,
             'blockCode' => $this->block_code,
             'courseCode' => $this->course_code
         ]);
-
+        
         return true;
     }
 

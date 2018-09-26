@@ -1445,5 +1445,33 @@ class Student extends BaseStudent implements IdentityInterface
         
         return 2;
     }
+    
+    /**
+     * Check Unique student by Name, Father's Name, Mother's Name, Gender, and Date of birth. 
+     * @param type $params
+     * @return boolean
+     * @throws \components\exceptions\AppException
+     */
+    public static function checkUniqueStudent($params)
+    {
+        if(empty($params)){
+            return false;
+        }
+        
+        $newStudentDataString = \components\Helper::convertParamsToString($params);
+        foreach (self::find()->each(1000) as $student) {
+            $studentData = [
+                'name' => strtolower($student->name),
+                'fatherName' => strtolower($student->father_name),
+                'motherName' => strtolower($student->mother_name),
+                'gender' => strtolower($student->gender),
+                'dob' => $student->date_of_birth,
+            ];
+            $studentDataString = \components\Helper::convertParamsToString($studentData);
+            if($newStudentDataString === $studentDataString){
+                throw new \components\exceptions\AppException("Student already exist with Name={$student->name} Father's Name = {$student->father_name} Mother's Name= {$student->mother_name} Gender= {$student->gender} and Date of Birth= {$student->date_of_birth}");
+            }
+        }
+    }
 
 }
