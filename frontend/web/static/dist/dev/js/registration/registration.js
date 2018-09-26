@@ -667,7 +667,6 @@ RegistrationController.CreateUpdate = (function ($) {
     }
     
     function addStudent(studentData){
-        console.log(studentData);
         if(jQuery.isEmptyObject(studentData)){
             return;
         }
