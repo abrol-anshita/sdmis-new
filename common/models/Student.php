@@ -1405,6 +1405,18 @@ class Student extends BaseStudent implements IdentityInterface
             return 1;
         }
         
+//        $result = self::checkUniqueStudent([
+//            'name' => strtolower($studentData['name']),
+//            'fatherName' => strtolower($studentData['fname']),
+//            'motherName' => strtolower($studentData['mname']),
+//            'gender' => strtolower($studentData['gender']),
+//            'dob' => date('Y-m-d', strtotime($studentData['dob'])),
+//        ]);
+//        
+//        if($result === true){
+//            return 3;
+//        }
+        
         $studentModel = new Student();
         $studentModel->stream_code = $studentData['streamCode'];
         $studentModel->block_code = $studentData['blockCode'];
@@ -1459,7 +1471,9 @@ class Student extends BaseStudent implements IdentityInterface
         }
         
         $newStudentDataString = \components\Helper::convertParamsToString($params);
-        foreach (self::find()->each(1000) as $student) {
+        $columns = ['name', 'father_name', 'mother_name', 'gender', 'date_of_birth'];
+        
+        foreach (self::find()->select($columns)->each(1000) as $student) {
             $studentData = [
                 'name' => strtolower($student->name),
                 'fatherName' => strtolower($student->father_name),
@@ -1469,9 +1483,10 @@ class Student extends BaseStudent implements IdentityInterface
             ];
             $studentDataString = \components\Helper::convertParamsToString($studentData);
             if($newStudentDataString === $studentDataString){
-                throw new \components\exceptions\AppException("Student already exist with Name={$student->name} Father's Name = {$student->father_name} Mother's Name= {$student->mother_name} Gender= {$student->gender} and Date of Birth= {$student->date_of_birth}");
+                return true;
             }
         }
+        return false;
     }
 
 }

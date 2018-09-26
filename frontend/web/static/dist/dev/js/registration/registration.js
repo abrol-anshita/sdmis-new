@@ -679,10 +679,13 @@ RegistrationController.CreateUpdate = (function ($) {
                     window.location = window.location;
                 }
                 if (data.status == 1) {
-                    alert(data.message);
+                    bootbox.alert(data.message);
                 }
                 if (data.status == 0) {
-                    alert(data.message);
+                    bootbox.alert(data.message);
+                }
+                if (data.status == 3) {
+                    bootbox.alert(data.message);
                 }
             }
         });

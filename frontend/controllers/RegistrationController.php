@@ -1468,7 +1468,12 @@ class RegistrationController extends AppController {
                 ];
             }
             
-            
+            if($result == 3){
+                return [
+                    'status' => $result,
+                    'message' => 'Student Unique check failed'
+                ];
+            }
         }
     }
 }
