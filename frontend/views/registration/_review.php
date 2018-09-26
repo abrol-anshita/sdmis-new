@@ -3,6 +3,7 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+use common\models\Student;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
@@ -155,7 +156,7 @@ $form = ActiveForm::begin([
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Ex-serviceman</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->is_exserviceman); ?></span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->is_exserviceman == Student::IS_EX_SERVICEMAN_YES ? 'Yes' : 'No'; ?></span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Orphan</span>
@@ -175,7 +176,7 @@ $form = ActiveForm::begin([
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Are You Applying Under Part Admission or Dual Enrollment</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->part_admission); ?></span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->part_admission == Student::IS_PART_ADMISSION_YES ? 'Yes' : 'No'; ?></span>
                             </li>
                             <?php if (Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
                                 <li class="third">

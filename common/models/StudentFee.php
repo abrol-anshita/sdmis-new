@@ -4,6 +4,8 @@ namespace common\models;
 
 use Yii;
 use common\models\base\StudentFee as BaseStudentFee;
+use common\models\Student;
+use common\models\Stream;
 
 class StudentFee extends BaseStudentFee
 {
@@ -169,11 +171,11 @@ class StudentFee extends BaseStudentFee
         $list = [];
         $totalFees = 0;
         $lateFees = 0;
-        if(Yii::$app->student->identity->stream_code >= 3 && Yii::$app->student->identity->existing_learner == 1){
+        if(Yii::$app->student->identity->stream_code >= Stream::STREAM_3CODE && Yii::$app->student->identity->existing_learner == Student::IS_EXISTING_LEARNER_YES){
             $changeSubjectCount = 0;
         }
-        if (Yii::$app->student->identity->stream_code == 1) {
-            if (Yii::$app->student->identity->part_admission == 131 || $mainSubjectsCount < 5) {
+        if (Yii::$app->student->identity->stream_code == Stream::STREAM_1CODE) {
+            if (Yii::$app->student->identity->part_admission == Student::IS_PART_ADMISSION_YES || $mainSubjectsCount < 5) {
                 foreach ($feeDetail as $value) {
                     if ($value['fee_type_id'] == 'part_admission_registration_fee_per_subject') {
                         $list[$value['fee_type_id']][] = $amount = ($value['amount'] * $mainSubjectsCount);
@@ -217,7 +219,7 @@ class StudentFee extends BaseStudentFee
 //                print"<pre>";print_r($list);die;
                 return self::addFees($list);
             } else {
-                if(Yii::$app->student->identity->is_nepia == 1 && Yii::$app->student->identity->is_army_ward == 0){
+                if(Yii::$app->student->identity->is_nepia == Student::IS_NEPIA_YES && Yii::$app->student->identity->is_army_ward == 0){
                     foreach ($feeDetail as $value) {
                         if ($value['fee_type_id'] == 'exempted_category_fee') {
                             $list[$value['fee_type_id']][] = $amount = ($value['amount']);
@@ -259,7 +261,7 @@ class StudentFee extends BaseStudentFee
                     }
                 }else{
                     foreach ($feeDetail as $value) {
-                        if(Yii::$app->student->identity->disability_id != 33 || Yii::$app->student->identity->is_exserviceman != 128){
+                        if(Yii::$app->student->identity->disability_id != 33 || Yii::$app->student->identity->is_exserviceman != Student::IS_EX_SERVICEMAN_NO){
                             if ($value['fee_type_id'] == 'exempted_category_fee') {
                                 $list[$value['fee_type_id']][] = $amount = ($value['amount']);
                                 $list[$value['fee_type_id']][] = $value['amount'];
@@ -372,7 +374,9 @@ class StudentFee extends BaseStudentFee
 //                print"<pre>";var_dump($additionalSubjectCount, $list);die;
                 return self::addFees($list);
             }
-        } elseif (Yii::$app->student->identity->stream_code == 2 || Yii::$app->student->identity->stream_code == 3 || Yii::$app->student->identity->stream_code == 4) {
+        } elseif (Yii::$app->student->identity->stream_code == Stream::STREAM_2CODE 
+                || Yii::$app->student->identity->stream_code == Stream::STREAM_3CODE 
+                || Yii::$app->student->identity->stream_code == Stream::STREAM_4CODE) {
             foreach ($feeDetail as $value) {
                 if ($value['fee_type_id'] == 'registration_fee_per_subject' && Yii::$app->student->identity->existing_learner != 1) {
                     $list[$value['fee_type_id']][] = $amount = ($value['amount'] * $mainSubjectsCount);

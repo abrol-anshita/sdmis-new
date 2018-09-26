@@ -35,6 +35,12 @@ class Student extends BaseStudent implements IdentityInterface
     const IS_READY_TO_PROCESS = 2;
     const IS_PROCESSED_FAILED = -1;
     
+    const IS_PART_ADMISSION_YES = 1;
+    const IS_PART_ADMISSION_NO = 0;
+    
+    const IS_EX_SERVICEMAN_YES = 1;
+    const IS_EX_SERVICEMAN_NO = 0;
+    
     public $jobError;
 
     /**

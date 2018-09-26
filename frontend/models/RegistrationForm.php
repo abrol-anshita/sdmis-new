@@ -1489,7 +1489,7 @@ class RegistrationForm extends \yii\base\Model {
             }
         }
         
-        if(Yii::$app->student->identity->part_admission == 131 && count($mainSubjectCount) > 4){
+        if(Yii::$app->student->identity->part_admission == Student::IS_PART_ADMISSION_YES && count($mainSubjectCount) > 4){
             throw new \components\exceptions\AppException('You can apply in maximum of 4 subjects in Part Admission');
         }
         
@@ -1907,10 +1907,10 @@ class RegistrationForm extends \yii\base\Model {
             $this->isDisabilityUpload = 1;
         }
         
-        if( Yii::$app->student->identity->is_exserviceman == 129 && 
+        if( Yii::$app->student->identity->is_exserviceman == Student::IS_EX_SERVICEMAN_YES && 
                 in_array(\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE, $docs)){
             $this->isExServicemanUpload = 1;
-        }else if(Yii::$app->student->identity->is_exserviceman == 129){
+        }else if(Yii::$app->student->identity->is_exserviceman == Student::IS_EX_SERVICEMAN_YES){
             $this->isExServicemanUpload = 0;
         }else{
             $this->isExServicemanUpload = 1;

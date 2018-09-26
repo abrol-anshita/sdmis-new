@@ -3,6 +3,7 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+use common\models\Student;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
@@ -420,7 +421,7 @@ $form = ActiveForm::begin([
                                             </div>
                                         </div>
                                     </div>
-                                    <div id="part-admission" data-partadmission="<?= Yii::$app->student->identity->part_admission == 131 ? 1 : 0 ?>"> 
+                                    <div id="part-admission" data-partadmission="<?= Yii::$app->student->identity->part_admission == Student::IS_PART_ADMISSION_YES ? 1 : 0 ?>"> 
                                     </div>
                                     <?php if (Yii::$app->student->identity->stream_code < 3) { ?>
                                         <?php if (Yii::$app->student->identity->course_code == \common\models\Course::SECONDARY) { ?>

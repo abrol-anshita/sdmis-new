@@ -1,3 +1,7 @@
+<?php 
+use common\models\Student;
+
+?>
 <!doctype html>
 
 <head>
@@ -190,7 +194,7 @@
                                             <tr>
                                                 <td><strong>Social Category / Caste</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->social_class_id); ?></span></td>
                                                 <td><strong>Disability</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->disability_id); ?></span></td>
-                                                <td><strong>Ex-serviceman</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->is_exserviceman); ?></span></td>
+                                                <td><strong>Ex-serviceman</strong> <span>: <?= Yii::$app->student->identity->is_exserviceman == Student::IS_EX_SERVICEMAN_YES ? 'Yes' : 'No';; ?></span></td>
                                             </tr>
                                             <tr>
                                                 <td><strong>Orphan</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->orphan_id); ?></span></td>
@@ -206,7 +210,7 @@
                                             <?php } ?>
                                             <tr>
                                                 <td><strong>Your Previous Qualification</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->previous_qualification_id); ?></span></td>
-                                                <td><strong>Are You Applying Under Part Admission or Dual Enrollment</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->part_admission); ?></span></td>
+                                                <td><strong>Are You Applying Under Part Admission or Dual Enrollment</strong> <span>: <?= Yii::$app->student->identity->part_admission == Student::IS_PART_ADMISSION_YES ? 'Yes' : 'No'; ?></span></td>
                                                 <td><strong></strong> <span></span></td>
                                             </tr>
 

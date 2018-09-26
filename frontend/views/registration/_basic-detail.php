@@ -3,6 +3,7 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+use frontend\models\RegistrationForm;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
@@ -423,7 +424,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'ex_serviceman', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::EX_SERVICEMAN), ['class' => 'chzn-search chznSearchSingle'])
+                                                    ->dropDownList(RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle'])
                                                     ->label('<span class="is__form__label--title">Ex-Serviceman</span>');
                                             ?>
                                         </div>
@@ -469,7 +470,7 @@ $form = ActiveForm::begin([
                                                         $form->field($model, 'pursuing_pilot_licence', [
                                                             'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label']])
-                                                        ->dropDownList(\frontend\models\RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle'])
+                                                        ->dropDownList(RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle'])
                                                         ->label('<span class="is__form__label--title">Pursuing Pilot Licence</span>');
                                                 ?>
                                             </div>
@@ -479,7 +480,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'part_admission', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::PART_ADMISSION), ['class' => 'chzn-search chznSearchSingle'])
+                                                    ->dropDownList(RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle'])
                                                     ->label('<span class="is__form__label--title">Part Admission or Dual Enrollment</span>');
                                             ?>
                                         </div>
@@ -489,7 +490,7 @@ $form = ActiveForm::begin([
                                                         $form->field($model, 'is_army_ward', [
                                                             'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList(\frontend\models\RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle'])
+                                                        ->dropDownList(RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle'])
                                                         ->label('<span class="is__form__label--title">Is Army Ward</span>');
                                                 ?>
                                             </div>
@@ -518,7 +519,7 @@ $form = ActiveForm::begin([
                                                         $form->field($model, 'x_passing_year', [
                                                             'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList(\frontend\models\RegistrationForm::getYear(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Year'])
+                                                        ->dropDownList(RegistrationForm::getYear(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Year'])
                                                         ->label('<span class="is__form__label--title">Year of Passing</span>');
                                                 ?>
                                             </div>
