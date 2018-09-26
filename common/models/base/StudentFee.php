@@ -20,8 +20,8 @@ use Yii;
  * @property int $modified_by
  *
  * @property StudentEservice[] $studentEservices
- * @property Student $createdBy
- * @property Student $modifiedBy
+ * @property User $createdBy
+ * @property User $modifiedBy
  * @property Stream $streamCode
  * @property Student $student
  * @property StudentFeeDetail[] $studentFeeDetails
@@ -47,8 +47,8 @@ class StudentFee extends \yii\db\ActiveRecord
             [['module'], 'string'],
             [['total_fee'], 'number'],
             [['other_details'], 'string', 'max' => 2000],
-            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['created_by' => 'id']],
-            [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['modified_by' => 'id']],
+            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
+            [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
             [['stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Stream::className(), 'targetAttribute' => ['stream_code' => 'code']],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
         ];
@@ -87,7 +87,7 @@ class StudentFee extends \yii\db\ActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(Student::className(), ['id' => 'created_by']);
+        return $this->hasOne(User::className(), ['id' => 'created_by']);
     }
 
     /**
@@ -95,7 +95,7 @@ class StudentFee extends \yii\db\ActiveRecord
      */
     public function getModifiedBy()
     {
-        return $this->hasOne(Student::className(), ['id' => 'modified_by']);
+        return $this->hasOne(User::className(), ['id' => 'modified_by']);
     }
 
     /**

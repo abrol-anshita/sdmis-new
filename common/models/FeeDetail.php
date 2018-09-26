@@ -97,7 +97,7 @@ class FeeDetail extends BaseFeeDetail
         return [ 
             'add_subject' => 'Add Subject', 
             'change_subject' => 'Change Subject', 
-            'exempted_category_fee' => 'Registration Fee', 
+            'add_toc' => 'Add TOC', 
         ];
     }
 }

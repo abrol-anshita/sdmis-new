@@ -15,6 +15,7 @@ class Eservice extends BaseEservice
 {
     const ADMISSION = 1;
     const EXAMINATION = 2;
+    const ADD_SUBJECT = 1;
     
     /**
      * @inheritdoc

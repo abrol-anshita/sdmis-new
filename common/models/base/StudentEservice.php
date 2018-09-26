@@ -45,7 +45,7 @@ class StudentEservice extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['eservice_id', 'student_id', 'status_on'], 'required'],
+            [['eservice_id', 'student_id'], 'required'],
             [['eservice_id', 'student_id', 'student_fees_id', 'status', 'status_on', 'status_by', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['document', 'previous_details', 'updated_details', 'comments'], 'string', 'max' => 255],
             [['student_fees_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudentFee::className(), 'targetAttribute' => ['student_fees_id' => 'id']],

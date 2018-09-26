@@ -30,8 +30,11 @@ class EserviceController extends AppController {
     }
 
     public function actionAddSubject() {
+        $streamCode = Yii::$app->student->identity->stream_code;
+        if ($streamCode == \common\models\Stream::STREAM_2CODE) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
         $model = new \common\models\Eservice;
-        //echo Yii::$app->student->identity->course_code;exit;
         $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
         $courseGroups = \common\models\CourseGroup::getCourseGroupByCourse(Yii::$app->student->identity->course_code);
@@ -41,61 +44,55 @@ class EserviceController extends AppController {
         $temp = array();
         if (Yii::$app->request->isPost) {
             $postParams = Yii::$app->request->post();
-            //print_r($postParams);exit;
             $subjects = $postParams['Subjects'];
             $eserviceId = $postParams['eserviceId'];
             if (empty($postParams['paymentMethod'])) {
                 $this->setErrorMessage('Before payment please select a payment method.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
             }
-            foreach ($subjects as $subject) {
-                if (isset($subject['subjects']) && is_array($subject['subjects']) && !empty($subject['subjects'])) {
-                    foreach ($subject['subjects'] as $val) {
-                        if (isset($val) && !empty($val)) {
-                            $temp[] = array(
-                                "student_id" => Yii::$app->student->identity->id,
-                                "subject_id" => $val,
-                                "course_group_id" => $subject['course_group_id']
-                            );
-                        }
-                    }
-                } else {
-                    if (isset($subject['subjects']) && !empty($subject['subjects'])) {
-                        $temp[] = array(
-                            "student_id" => Yii::$app->student->identity->id,
-                            "subject_id" => $subject['subjects'],
-                            "course_group_id" => $subject['course_group_id']
-                        );
-                    }
-                }
-            }
-            $newSubjectCount = count($temp);
-            $mainSubjectsCount = $existingSubjectsCount + $newSubjectCount;
+            
+            $temp = $this->_getNewSubjects($subjects);
+            $newSubjectsCount = count($temp);
+
+            $mainSubjectsCount = $existingSubjectsCount + $newSubjectsCount;
 
             // Check Total Subjects Validation
             if (!\common\models\Eservice::checkMaximumSubjectValidation($mainSubjectsCount, $tocSubjectsCount)) {
-                //$this->setErrorMessage('You can\'t  apply more than 7 subjects including TOC subjects');
-                //return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
+                $this->setErrorMessage('You can\'t  apply more than 7 subjects including TOC subjects');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
             }
             $registeredSubjectCodes = array_keys($alreadyRegisteredSubjects);
             $tocSubjectCodes = ArrayHelper::getColumn($previousSubjects, 'subject_code');
             $newSubjectCodes = ArrayHelper::getColumn($temp, 'subject_id');
             $commonSubjects = array_intersect($registeredSubjectCodes, $newSubjectCodes);
-            if ($commonSubjects > 0) {
-                //$this->setErrorMessage('You have aleady registered for these subjects');
-                // return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
+            if (count($commonSubjects) > 0) {
+                $this->setErrorMessage('You have aleady registered for these subjects');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
             }
 
+            $commonTocSubjects = array_intersect($tocSubjectCodes, $newSubjectCodes);
+            if (count($commonTocSubjects) > 0) {
+                $this->setErrorMessage('You have aleady taken TOC of these subjects');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
+            }
+
+            if ($newSubjectsCount == 0) {
+                $this->setErrorMessage('Choose at least one subject to add');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
+            }
+
+
             $noOfUnits = count($newSubjectCodes);
-            
+
             $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
-           
+
             // Save Student Fee & Student Fee Detail
             $feesData = array();
             $feesData['totalFees'] = $eserviceFees['totalFee'];
             $feesData['add_subject'] = $eserviceFees;
-            // Saving in EserviceDetails
-            foreach($newSubjectCodes as $key => $val){
+
+            // Saving in EserviceDetails in Session
+            foreach ($newSubjectCodes as $key => $val) {
                 $temp = array();
                 $temp['eservice_id'] = $eserviceId;
                 $temp['student_id'] = Yii::$app->student->identity->id;
@@ -111,7 +108,7 @@ class EserviceController extends AppController {
             if (!Yii::$app->session->getIsActive()) {
                 Yii::$app->session->open();
             }
-            Yii::$app->session['params'] = $params;
+            Yii::$app->session['eserviceParams'] = $params;
             Yii::$app->session->close();
             $this->redirect('/payment/payu-eservice-payment');
         }
@@ -121,6 +118,32 @@ class EserviceController extends AppController {
                     'previousSubjects' => $previousSubjects,
                     'courseGroups' => $courseGroups
         ]);
+    }
+
+    private function _getNewSubjects($subjects) {
+        $temp = array();
+        foreach ($subjects as $subject) {
+            if (isset($subject['subjects']) && is_array($subject['subjects']) && !empty($subject['subjects'])) {
+                foreach ($subject['subjects'] as $val) {
+                    if (isset($val) && !empty($val)) {
+                        $temp[] = array(
+                            "student_id" => Yii::$app->student->identity->id,
+                            "subject_id" => $val,
+                            "course_group_id" => $subject['course_group_id']
+                        );
+                    }
+                }
+            } else {
+                if (isset($subject['subjects']) && !empty($subject['subjects'])) {
+                    $temp[] = array(
+                        "student_id" => Yii::$app->student->identity->id,
+                        "subject_id" => $subject['subjects'],
+                        "course_group_id" => $subject['course_group_id']
+                    );
+                }
+            }
+        }
+        return $temp;
     }
 
 }

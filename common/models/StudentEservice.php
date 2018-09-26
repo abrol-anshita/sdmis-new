@@ -60,4 +60,50 @@ class StudentEservice extends BaseStudentEservice
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
     
+    public static function processAfterEServicePayment($params)
+    {
+       $studentFeeId = $params['studentFeeId'];
+       $studentId = $params['studentId'];
+       $status = 0;
+       $result = StudentFee::processAfterPayment($studentFeeId);
+       if($result){
+           $studentFeeModel = StudentFee::findById($studentFeeId);
+           $otherDetails = $studentFeeModel['other_details'];
+           $otherDetails = json_decode($otherDetails);
+           foreach($otherDetails as $key => $val){
+               try{
+                    $eserviceId = $val->eservice_id;
+                    if($eserviceId == Eservice::ADD_SUBJECT){
+                        $subjectCodes[] =  $val->updated_details;
+                         $status = 1;
+                    }
+                    $model = new StudentEservice();
+                    $model->eservice_id = $val->eservice_id;
+                    $model->student_id = $val->student_id;
+                    $model->updated_details = $val->updated_details;
+                    $model->student_fees_id = $studentFeeId;
+                    $model->created_by = $studentId;
+                    $model->modified_by = $studentId;
+                    $model->status = $status;
+                    $model->save(); 
+               } catch (Exception $ex) {
+                   return false;
+               }
+               
+           }
+            if($eserviceId == Eservice::ADD_SUBJECT){
+                StudentEservice::addSubjects($subjectCodes, $studentId);
+            }
+       }
+    }
+    
+    public static function addSubjects($subjectCodes, $studentId){
+        foreach($subjectCodes as $subjectCode){
+            $data = array();
+            $data['studentId'] = $studentId;
+            $data['subjectCode'] = $subjectCode;
+            StudentSubject::saveRecord($data);
+        }
+    }
+    
 }

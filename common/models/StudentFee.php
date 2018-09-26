@@ -4,6 +4,7 @@ namespace common\models;
 
 use Yii;
 use common\models\base\StudentFee as BaseStudentFee;
+use common\models\caching\ModelCache;
 
 class StudentFee extends BaseStudentFee
 {
@@ -665,6 +666,21 @@ class StudentFee extends BaseStudentFee
             }
             return $model->id;
         }
+    }
+    
+    
+     public static function processAfterPayment($studentFeeId)
+    {
+        $studentFeesModel = StudentFee::findById($studentFeeId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if (!empty($studentFeesModel)) {
+            $studentFeesModel->status = StudentFee::STATUS_PAID;
+            $studentFeesModel->save(TRUE, ['status']);
+        }
+        
+        return TRUE;
     }
 
 }
