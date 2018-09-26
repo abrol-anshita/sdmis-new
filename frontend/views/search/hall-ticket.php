@@ -4,10 +4,10 @@ use common\models\Course;
 $studentPhoto = frontend\models\HallTicketForm::findStudentPhoto($student['ROLLNO_N']);
 if(!$studentPhoto) {
     if($student['COURSE_CODE'] == common\models\Course::SECONDARY) {
-       $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sec_photo'].'/'.$student['ROLLNO_N'].'.jpg'; 
+       $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sec_photo'].'/'.strtolower($student['ROLLNO_N']).'.jpg'; 
     }
     else {
-       $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/'.$student['ROLLNO_N'].'.jpg'; 
+       $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/'.strtolower($student['ROLLNO_N']).'.jpg'; 
     }
 }
 if (!components\Helper::isUrlExist($studentPhoto)) {
