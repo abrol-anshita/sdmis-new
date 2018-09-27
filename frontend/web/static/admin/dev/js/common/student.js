@@ -1,5 +1,8 @@
 var CommonStudentController = (function ($) {
     return {
+        listing: function() {
+            CommonStudentController.Listing.init();
+        },
         createUpdate: function () {
             CommonStudentController.CreateUpdate.init();
         },
@@ -160,10 +163,92 @@ var CommonStudentController = (function ($) {
                         }
                     });
                 });
-
-
             });
-        },
+        }
+    };
+}(jQuery));
+
+
+CommonStudentController.Listing = (function ($) {
+    var attachEvents = function () {
+        
+        $('.confirmAdmission').on('click', function () {
+            bootbox.confirm({
+                title: "Confirm",
+                message: 'Do you really want to confirm selected students admission?',
+                className: "modal__wrapper",
+                buttons: {
+                    confirm: {
+                        label: 'Yes',
+                        className: 'button blue small'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button grey small'
+                    }
+                },
+                callback: function (result) {
+                    if (result == true) {
+                        var students = [];
+                        $('.checkboxMessages:checked').each(function () {
+                            students.push(this.value);
+                        });
+
+                        if (students.length <= 0) {
+                            $().General_ShowErrorMessage({message: "Oops! no students selected for confirm admission."});
+                            return;
+                        }
+                        
+                        $.ajax({
+                            type: 'POST',
+                            url: baseHttpPath + '/student/bulk-confirm-admission',
+                            dataType: 'json',
+                            data: {students: students, _csrf: yii.getCsrfToken()},
+                            success: function (data, textStatus, jqXHR) {
+                                if (data.success == "1") {
+                                    if (data.failedMessages.length <= 0) {
+                                        $.fn.General_ShowErrorMessage({
+                                            title: 'Message',
+                                            message: 'Student(s) admission confirmed successfully.',
+                                            eventCallback: function () {
+                                                window.location = window.location;
+                                            }
+                                        });
+                                    } else {
+                                        var messages = '';
+                                        for (var i in data.failedMessages) {
+                                            messages += data.failedMessages[i] + '</br>';
+                                        }
+                                        $.fn.General_ShowErrorMessage({
+                                            title: 'Alert',
+                                            message: messages,
+                                            eventCallback: function () {
+                                                window.location = window.location;
+                                            }
+                                        });
+                                    }
+                                }
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                $().General_ShowErrorMessage({message: jqXHR.responseText});
+                            },
+                            beforeSend: function (jqXHR, settings) {
+                                $().showScreenLoader();
+                            },
+                            complete: function (jqXHR, textStatus) {
+                                $().hideScreenLoader();
+                            }
+                        });
+                    }
+                }
+            });
+        });
+
+    };
+    return {
+        init: function () {
+            attachEvents();
+        }
     };
 }(jQuery));
 
