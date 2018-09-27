@@ -573,11 +573,15 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 $studentModel->application_status = Student::APPLICATION_STATUS_APPROVED;
                 $updateAttr = ['approved_by', 'approved_on', 'application_status'];
                 if ($studentModel->save(TRUE, $updateAttr)) {
-                    if ($studentModel->stream_code === Stream::STREAM_1CODE && !(new Student)->assignFirstStreamEnrollment($studentModel->id)) {
-                        throw $ex;
+                    if ($studentModel->stream_code === Stream::STREAM_1CODE) {
+                        if (!(new Student)->assignFirstStreamEnrollment($studentModel->id)) {
+                            throw $ex;
+                        }
                     }
-                    elseif ($studentModel->stream_code === Stream::STREAM_2CODE && !(new Student)->assignSecondStreamEnrollment($studentModel->id)) {
-                        throw $ex;
+                    elseif ($studentModel->stream_code === Stream::STREAM_2CODE) {
+                        if (!(new Student)->assignSecondStreamEnrollment($studentModel->id)) {
+                            throw $ex;
+                        }
                     }
                     elseif (!(new Student)->generateOtherStreamEnrollment($studentModel->id)) {
                         throw $ex;

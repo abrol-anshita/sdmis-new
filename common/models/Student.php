@@ -433,7 +433,8 @@ class Student extends BaseStudent implements IdentityInterface
         $courseCode = $studentModel->course_code;
         $streamCode = $studentModel->stream_code;
         $blockCode = $studentModel->block_code;
-
+        
+        
         if (empty($studentCenterCode) ) {
             throw new \components\exceptions\AppException("Oops! Student study center details can not be blank. While generating enrollment number.");
         }
@@ -446,17 +447,17 @@ class Student extends BaseStudent implements IdentityInterface
         }
         
         if (empty($streamCode)) {
-            throw new \components\exceptions\AppException("Oops! Student stream details can not be blank. While generating enrollment number.");
+            throw new \components\exceptions\AppException("Oops!Student stream details can not be blank. While generating enrollment number.");
         }
         
         if (empty($blockCode)) {
             throw new \components\exceptions\AppException("Oops! Student block details can not be blank. While generating enrollment number.");
         }
 
+
         $transaction = \Yii::$app->db->beginTransaction();
         try {
            
-            $block2 = Block::BLOCK_2CODE;
             $buildStr = $studentCenterCode . '' . $academicYearCode . '' . $courseCode;
             
             if ($preview) {

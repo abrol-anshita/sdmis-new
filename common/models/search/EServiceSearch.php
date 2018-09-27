@@ -40,7 +40,7 @@ class EserviceSearch extends Eservice
      */
     public function search($params)
     {
-        $query = EService::find()
+        $query = Eservice::find()
                 ->where('eservice.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
         // add conditions that should always apply here
