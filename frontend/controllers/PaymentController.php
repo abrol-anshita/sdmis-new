@@ -79,7 +79,7 @@ class PaymentController extends HomeController
             }
             
             $this->_setPayuConfig($postParams['paymentMethod']);
-            $existingDataResponse = $this->_checkExistingRegistrationPayment();
+            $existingDataResponse = $this->_checkExistingPayment(StudentFee::MODULE_REGISTRATION);
             if($existingDataResponse == true){
                 $this->setSuccessMessage('You have already initiated Payment and your payment is under process. '
                     . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
@@ -165,7 +165,7 @@ class PaymentController extends HomeController
             }
 
             $this->_setPayuConfig($postParams['paymentMethod']);
-            $existingDataResponse = $this->_checkExistingShortFeePayment();
+            $existingDataResponse = $this->_checkExistingPayment(StudentFee::MODULE_SHORT_FEE);
 
             if($existingDataResponse == true){
                 $this->setSuccessMessage('You have already initiated Payment and your payment is under process. '
@@ -813,11 +813,11 @@ class PaymentController extends HomeController
         $this->iciciObj = new \components\Icici($iciciParams);
     }
     
-    private function _checkExistingRegistrationPayment()
+    private function _checkExistingPayment($module)
     {
         $studentTransactions = Transaction::getExistingTransaction([
                     'studentId' => $this->studentId,
-                    'module' => StudentFee::MODULE_REGISTRATION
+                    'module' => $module
         ]);
 
         if (empty($studentTransactions)) {
@@ -829,38 +829,6 @@ class PaymentController extends HomeController
             $transactionIds[$studentTransaction['type']][] = $studentTransaction['id'];
         }
         
-        if (!empty($transactionIds)) {
-            foreach ($transactionIds as $type => $ids) {
-                $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob([
-                            'transactionData' => $ids,
-                            'paymentApi' => $type
-                ]);
-
-                Transaction::updateAll([
-                    'is_processed' => Transaction::IS_READY_TO_PROCESS,
-                    'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $ids) . ')');
-            }
-            return true;
-        }
-        return false;
-    }
-
-    private function _checkExistingShortFeePayment()
-    {
-        $studentTransactions = Transaction::getExistingTransaction([
-                    'studentId' => $this->studentId,
-                    'module' => StudentFee::MODULE_SHORT_FEE,
-        ]);
-
-        if (empty($studentTransactions)) {
-            return false;
-        }
-
-        $transactionIds = [];
-        foreach ($studentTransactions as $studentTransaction) {
-            $transactionIds[$studentTransaction['type']][] = $studentTransaction['id'];
-        }
-
         if (!empty($transactionIds)) {
             foreach ($transactionIds as $type => $ids) {
                 $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob([
