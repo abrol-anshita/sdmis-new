@@ -164,15 +164,8 @@ var CommonStudentController = (function ($) {
                     });
                 });
             });
-        }
-    };
-}(jQuery));
-
-
-CommonStudentController.Listing = (function ($) {
-    var attachEvents = function () {
-        
-        $('.confirmAdmission').on('click', function () {
+        },
+        bulkConfirmAdmission: function (students) {
             bootbox.confirm({
                 title: "Confirm",
                 message: 'Do you really want to confirm selected students admission?',
@@ -189,16 +182,6 @@ CommonStudentController.Listing = (function ($) {
                 },
                 callback: function (result) {
                     if (result == true) {
-                        var students = [];
-                        $('.checkboxMessages:checked').each(function () {
-                            students.push(this.value);
-                        });
-
-                        if (students.length <= 0) {
-                            $().General_ShowErrorMessage({message: "Oops! no students selected for confirm admission."});
-                            return;
-                        }
-                        
                         $.ajax({
                             type: 'POST',
                             url: baseHttpPath + '/student/bulk-confirm-admission',
@@ -215,7 +198,7 @@ CommonStudentController.Listing = (function ($) {
                                             }
                                         });
                                     } else {
-                                        var messages = '';
+                                        var messages = 'Some Student(s) admission confirmed successfully.</br> Admission confirmation raise error below. </br>';
                                         for (var i in data.failedMessages) {
                                             messages += data.failedMessages[i] + '</br>';
                                         }
@@ -242,8 +225,32 @@ CommonStudentController.Listing = (function ($) {
                     }
                 }
             });
-        });
+        }
+    };
+}(jQuery));
 
+
+CommonStudentController.Listing = (function ($) {
+    var attachEvents = function () {
+        
+        $('.triggerAction').on('click', function (e) {
+            e.preventDefault();
+            var elem = $(this);
+            var students = [];
+            $('.checkboxMessages:checked').each(function () {
+                students.push(this.value);
+            });
+
+            if (students.length <= 0) {
+                $().General_ShowErrorMessage({message: "Oops! no students selected for perform this action."});
+                return;
+            }
+
+            if ($('.selectAction :selected').val() === 'confirm') {
+                CommonStudentController.bulkConfirmAdmission(students);
+            }
+
+        });
     };
     return {
         init: function () {
