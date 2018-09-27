@@ -407,10 +407,6 @@ RegistrationController.CreateUpdate = (function ($) {
                     data: {subjectCode: subject, centerId: centerId, date: date},
                     success: function (data) {
                         if (data.status == 1) {
-                            var nextMonth = $('.next__month').data('id');
-                            getCalendar({
-                                nextMonth: nextMonth - 1
-                            });
                             
                             if (data.type == 'RE_APPEAR') {
                                 $('#selectDatePaymentMethod').html(data.modal);

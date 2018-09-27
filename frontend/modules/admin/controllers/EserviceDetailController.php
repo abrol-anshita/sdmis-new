@@ -62,9 +62,9 @@ class EserviceDetailController extends AdminController
         }
     }
     
-    public function actionUpdate($id)
+    public function actionUpdate($guid)
     {
-        $model = $this->findByModel($id);
+        $model = $this->findByModel($guid);
         if (Yii::$app->request->isPost) {
             $model->modified_by = Yii::$app->user->id;
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
@@ -77,9 +77,9 @@ class EserviceDetailController extends AdminController
         return $this->render('save', ['model' => $model]);
     }
 
-    public function actionDelete($id)
+    public function actionDelete($guid)
     {
-        $model = $this->findByModel($id);
+        $model = $this->findByModel($guid);
 
         try {
             
@@ -95,9 +95,9 @@ class EserviceDetailController extends AdminController
         return $this->redirect(\yii\helpers\Url::toRoute(['eservice-detail/index', 'eserviceId' => $model->eservice_id]));
     }
 
-    public function actionStatus($id)
+    public function actionStatus($guid)
     {
-        $model = $this->findByModel($id);
+        $model = $this->findByModel($guid);
         try {
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $model->is_active = $status;
@@ -110,9 +110,9 @@ class EserviceDetailController extends AdminController
         return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
     }
 
-    protected function findByModel($id)
+    protected function findByModel($guid)
     {
-        $model = EserviceDetail::findById($id, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        $model = EserviceDetail::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
         if ($model === NULL) {
             throw new \components\exceptions\AppException("Sorry, You trying to access E-Service details doesn't exists or deleted.");
         }

@@ -581,7 +581,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 || Yii::$app->user->hasAdminRole()
                 || Yii::$app->user->hasNepiaMakerRole()) {
             
-            if($model->stream_code == Stream::STREAM_2CODE){
+            if(!Yii::$app->user->hasAdminRole() && $model->stream_code == Stream::STREAM_2CODE){
                 $checkConfirmDate = \common\models\BlockDate::checkConfirmDate([
                     'streamCode' => $model->stream_code,
                     'blockCode' => $model->block_code
@@ -592,7 +592,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             }
             
             if(!Yii::$app->user->hasOnDemandMakerRole() 
-                    && $model->stream_code == Stream::STREAM_2CODE && $postParams['status'] == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
+                    && in_array($model->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE]) && $postParams['status'] == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
                 $applicationStatus = \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED;
             }
             else {
@@ -796,7 +796,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
 
         $this->layout = false;
         return $this->render('hall-ticket', [
-                    'model' => $model,
+                    'studentModel' => $model,
                     'examOnDemandModel' => $examOnDemandModel,
                     'photo' => $photo
         ]);

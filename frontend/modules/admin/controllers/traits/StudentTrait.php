@@ -86,9 +86,8 @@ trait StudentTrait
                 $regionalCode = (int) $this->regionalCode;
             }
             
-            $fromDate = !empty($postParams['from_date'])? "'".\components\Helper::convertNetworkTimeZone(strtotime($postParams['from_date'])) ."'" : "NULL";
-            $toDate = !empty($postParams['to_date'])? "'". \components\Helper::convertNetworkTimeZone(strtotime($postParams['to_date']))."'" : "NULL";
-            
+            $fromDate = !empty($postParams['from_date'])? "'".\components\Helper::convertNetworkTimeZone(strtotime($postParams['from_date']), 'Y-m-d', Yii::$app->timeZone, 'UTC') ."'" : "NULL";
+            $toDate = !empty($postParams['to_date'])? "'". \components\Helper::convertNetworkTimeZone(strtotime($postParams['to_date']), 'Y-m-d', Yii::$app->timeZone, 'UTC')."'" : "NULL";
             $academicYearModel = \common\models\AcademicYear::findByCode($academicYearCode);
             if ($academicYearModel == NULL) {
                 $validate = FALSE;
@@ -225,7 +224,6 @@ trait StudentTrait
        
         $query = "call sp_toc_export({$fromDate}, {$toDate}, '{$blockCode}', '{$academicYearCode}', $regionalCode)";
         $studentModel = YII::$app->db->createCommand($query)->queryAll();
-        
 //        $query = "call sp_toc_export(:fromDate, :toDate, :blockCode, :academicYearCode, :regionalCode)";
 //        
 //        $studentModel = \Yii::$app->db->createCommand($query) 

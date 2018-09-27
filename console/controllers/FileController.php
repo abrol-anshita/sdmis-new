@@ -16,19 +16,19 @@ class FileController extends \yii\console\Controller
     public function actionIndex()
     {
         ini_set('memory_limit', '-1');
-        // $this->__tenthTheory();
+        // $this->__tenthTheory('XYZ.DBF');
         // $this->__twelfthTheory();
-       // $this->__centers();
-      // $this->__tenthPractical();
-     $this->__twelfthPractical();
+        // $this->__centers();
+        // $this->__tenthPractical();
+        //$this->__twelfthPractical();
 
         echo 'done';
         die;
     }
 
-    public function __centers()
+    public function __centers($file)
     {
-        $path = \Yii::getAlias('@console') . '/data/practical/CENTPAL2.DBF';
+        $path = \Yii::getAlias('@console') . '/data/practical/' . $file;
         $table = new \common\components\xbase\Table($path);
 
         $tableColumns = $table->getColumns();
@@ -47,7 +47,7 @@ class FileController extends \yii\console\Controller
             if ($type == HallTicketCenter::TYPE_THEORY) {
                 $model->TYPE = HallTicketCenter::TYPE_THEORY;
                 foreach ($columns as $column) {
-                   $model->{strtoupper($column)} = (string) $record->{$column};
+                    $model->{strtoupper($column)} = (string) $record->{$column};
                 }
             }
             else {
@@ -59,36 +59,42 @@ class FileController extends \yii\console\Controller
                     $model->{strtoupper($column)} = (string) $record->{$column};
                 }
             }
-            if(!$model->save()) {
-                print_r($model->errors); die;
-            }
         }
-        echo 'DONE';
-        die;
     }
 
-    private function __tenthTheory()
+    private function __tenthTheory($file)
     {
-        $path = \Yii::getAlias('@console') . '/data/theory/INTH10.DBF';
+        $path = \Yii::getAlias('@console') . '/data/theory/' . $file;
         $table = new \common\components\xbase\Table($path);
 
+        $i = 0;
+        $lists = [];
         $tableColumns = $table->getColumns();
         $columns = array_keys($tableColumns);
         while ($record = $table->nextRecord()) {
 
-            $model = new \common\models\TheoryHallTicket;
-            $model->isNewRecord = TRUE;
-            $model->COURSE_CODE = \common\models\Course::SECONDARY;
+            // Delete Exist Record
+            $rollNumber = $record->rollno_n;
+            Yii::$app->db->createCommand("DELETE FROM theory_hall_ticket WHERE ROLLNO_N='$rollNumber'")->execute();
+
+            $lists[$i]['COURSE_CODE'] = \common\models\Course::SECONDARY;
             foreach ($columns as $column) {
-                $model->{strtoupper($column)} = (string) $record->{$column};
+                $lists[$i][strtoupper($column)] = (string) $record->{$column};
             }
-            $model->save();
+            $i++;
+        }
+
+        $processList = array_chunk($lists, 100);
+        if (count($processList) > 0) {
+            foreach ($processList as $list) {
+                \Yii::$app->db->createCommand()->batchInsert('theory_hall_ticket', array_merge(['COURSE_CODE'], $columns), $list)->execute();
+            }
         }
     }
 
-    private function __tenthPractical()
+    private function __tenthPractical($file)
     {
-        $path = \Yii::getAlias('@console') . '/data/practical/INPREX10.DBF';
+        $path = \Yii::getAlias('@console') . '/data/practical/' . $file;
         $table = new \common\components\xbase\Table($path);
 
         $i = 0;
@@ -115,9 +121,9 @@ class FileController extends \yii\console\Controller
         }
     }
 
-    private function __twelfthPractical()
+    private function __twelfthPractical($file)
     {
-        $path = \Yii::getAlias('@console') . '/data/practical/INPREX12.DBF';
+        $path = \Yii::getAlias('@console') . '/data/practical/' . $file;
         $table = new \common\components\xbase\Table($path);
 
         $i = 0;
@@ -125,12 +131,12 @@ class FileController extends \yii\console\Controller
         $tableColumns = $table->getColumns();
         $columns = array_keys($tableColumns);
         while ($record = $table->nextRecord()) {
-            
+
             // Delete Exist Record
             $rollNumber = $record->rollno_n;
             Yii::$app->db->createCommand("DELETE FROM practical_hall_ticket WHERE ROLLNO_N='$rollNumber'")->execute();
 
-            
+
             $lists[$i]['COURSE_CODE'] = \common\models\Course::SENIOR_SECONDARY;
             foreach ($columns as $column) {
                 $lists[$i][strtoupper($column)] = (string) $record->{$column};
@@ -144,25 +150,35 @@ class FileController extends \yii\console\Controller
                 \Yii::$app->db->createCommand()->batchInsert('practical_hall_ticket', array_merge(['COURSE_CODE'], $columns), $list)->execute();
             }
         }
-        echo 'DONE';
     }
 
-    private function __twelfthTheory()
+    private function __twelfthTheory($file)
     {
-        $path = \Yii::getAlias('@console') . '/data/theory/INTH12.DBF';
+        $path = \Yii::getAlias('@console') . '/data/theory/' . $file;
         $table = new \common\components\xbase\Table($path);
 
+        $i = 0;
+        $lists = [];
         $tableColumns = $table->getColumns();
         $columns = array_keys($tableColumns);
         while ($record = $table->nextRecord()) {
-            $model = new \common\models\TheoryHallTicket;
-            $model->isNewRecord = TRUE;
-            $model->COURSE_CODE = \common\models\Course::SENIOR_SECONDARY;
+
+            // Delete Exist Record
+            $rollNumber = $record->rollno_n;
+            Yii::$app->db->createCommand("DELETE FROM theory_hall_ticket WHERE ROLLNO_N='$rollNumber'")->execute();
+
+            $lists[$i]['COURSE_CODE'] = \common\models\Course::SENIOR_SECONDARY;
             foreach ($columns as $column) {
-                $model->{strtoupper($column)} = (string) $record->{$column};
+                $lists[$i][strtoupper($column)] = (string) $record->{$column};
             }
-            if(!$model->save()) {
-                print_r($model->getErrors()); die;
+
+            $i++;
+        }
+
+        $processList = array_chunk($lists, 100);
+        if (count($processList) > 0) {
+            foreach ($processList as $list) {
+                \Yii::$app->db->createCommand()->batchInsert('theory_hall_ticket', array_merge(['COURSE_CODE'], $columns), $list)->execute();
             }
         }
     }

@@ -283,9 +283,36 @@ class ExamOnDemand extends BaseExamOnDemand {
 
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-
-            $query = " UPDATE exam_center_calendar ecc, exam_on_demand od set ecc.seats_consume = (ecc.seats_consume + 1), od.proposed_date = '" . $params['proposeDate'] . "', od.confirm_date = '" . $params['proposeDate'] . "', od.exam_center_code = '" . $params['examCenterCode'] . "' WHERE ecc.exam_center_code = od.exam_center_code and ecc.date = '" . $params['proposeDate'] . "' and od.subject_code = '" . $params['subjectCode'] . "' and ecc.seats_available > ecc.seats_consume and od.student_id = " . $params['studentId'] . " and od.confirm_date IS NULL;";
-            Yii::$app->db->createCommand($query)->execute();
+            
+            $studentModel = self::findByStudentId($params['studentId'], [
+                    'resultCount' => caching\ModelCache::RETURN_ONE,
+                    'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
+                    'confirmIsNull' => true,
+                    'subjectCode' => $params['subjectCode']
+            ]);
+            
+            if (empty($studentModel)) {
+                return ['status' => 0,'message' => 'Invalid Student!!'];
+            }
+            
+            $examCenterCalendarModel = ExamCenterCalendar::findByExamCenterCode($params['examCenterCode'], [
+                        'date' => $params['proposeDate'],
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if (!empty($examCenterCalendarModel)) {
+                if($examCenterCalendarModel->seats_available > $examCenterCalendarModel->seats_consume){
+                    $examCenterCalendarModel->seats_consume += 1;
+                    if ($examCenterCalendarModel->save(TRUE, ['seats_consume'])) {
+                        $studentModel->confirm_date = $studentModel->proposed_date = $params['proposeDate'];
+                        $studentModel->exam_center_code = $params['examCenterCode'];
+                        $studentModel->save(TRUE);
+                    }
+                }
+                else {
+                    return ['status' => 0,'message' => 'Seats not available!!'];
+                }
+            }
 
             $transaction->commit();
 
