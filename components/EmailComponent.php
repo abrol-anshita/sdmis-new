@@ -17,6 +17,7 @@ class EmailComponent extends \yii\base\Component
     private $fromEmail = 'admin@nios.ac.in';
     private $apiKey = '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';
     private $staticPath = 'http://sdmis.nios.ac.in/static';
+    private $bccEmail = 'sap.nios@gmail.com';
 
     public function sendRejectAdmissionEmail($studentId, $commentId)
     {
@@ -49,7 +50,8 @@ class EmailComponent extends \yii\base\Component
             'toName' => $studentModel->name,
             'toEmail' => $studentModel->email,
             'template' => Yii::$app->template->GenerateTemplate($templateParams),
-            'subject' => 'Your Registration has been rejected!!'
+            'subject' => 'Your Registration has been rejected!!',
+            'bccEmail' => $this->bccEmail
         ];
 
         return $this->__sendEmail($emailParams);
@@ -123,7 +125,8 @@ class EmailComponent extends \yii\base\Component
             'toName' => $studentModel->name,
             'toEmail' => $studentModel->email,
             'template' => Yii::$app->template->GenerateTemplate($templateParams),
-            'subject' => 'Application Provisionally Approved !!'
+            'subject' => 'Application Provisionally Approved !!',
+            'bccEmail' => $this->bccEmail
         ];
 
         return $this->__sendEmail($emailParams);
@@ -160,7 +163,8 @@ class EmailComponent extends \yii\base\Component
             'toName' => $studentModel->name,
             'toEmail' => $studentModel->email,
             'template' => Yii::$app->template->GenerateTemplate($templateParams),
-            'subject' => 'Application  Approved !!'
+            'subject' => 'Application  Approved !!',
+            'bccEmail' => $this->bccEmail
         ];
 
         return $this->__sendEmail($emailParams);
@@ -316,6 +320,9 @@ class EmailComponent extends \yii\base\Component
             $email = new \SendGrid\Mail\Mail();
             $email->setFrom($params['fromEmail'], $params['fromName']);
             $email->setSubject($params['subject']);
+            if (isset($params['bccEmail']) && !empty($params['bccEmail'])) {
+                $email->setBccSettings(TRUE, $params['bccEmail']);
+            }
             if (is_array($params['toEmail']) && count($params['toEmail']) > 0) {
                 $email->addTos($params['toEmail']);
                 $email->addContent("text/html", $params['template']);
