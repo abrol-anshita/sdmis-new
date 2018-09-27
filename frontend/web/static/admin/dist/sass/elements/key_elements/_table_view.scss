@@ -796,9 +796,17 @@
             @include flex-direction(column,vertical);
             @include justify-content(flex-start);
         }
-        .chosen-container-single {
-            max-width: 300px;
+        .select-section {
+            @include flexbox();
+            @include align-items(center);
             margin-top: 10px;
+        }
+        .chosen-container-single {
+            max-width: 150px;
+            min-width: 150px;
+        }
+        .button {
+            margin-left: 10px;
         }
     }
 }
