@@ -796,7 +796,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
 
         $this->layout = false;
         return $this->render('hall-ticket', [
-                    'model' => $model,
+                    'studentModel' => $model,
                     'examOnDemandModel' => $examOnDemandModel,
                     'photo' => $photo
         ]);

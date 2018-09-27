@@ -999,7 +999,11 @@ class RegistrationController extends AppController {
         $option['type'] = \common\models\StudentDocument::PHOTO;
         $photo = \common\models\StudentDocument::getStudentPhotoForAttendance($this->studentId, $option);
 
-        return $this->render('hall-ticket', ['examOnDemandModel' => $examOnDemandModel, 'photo' => $photo]);
+        return $this->render('hall-ticket', [
+                'examOnDemandModel' => $examOnDemandModel,
+                'photo' => $photo,
+                'studentModel' => $this->_studentModel
+            ]);
     }
 
     public function actionIdCard() {
