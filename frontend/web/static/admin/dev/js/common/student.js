@@ -1,5 +1,8 @@
 var CommonStudentController = (function ($) {
     return {
+        listing: function() {
+            CommonStudentController.Listing.init();
+        },
         createUpdate: function () {
             CommonStudentController.CreateUpdate.init();
         },
@@ -160,10 +163,99 @@ var CommonStudentController = (function ($) {
                         }
                     });
                 });
-
-
             });
         },
+        bulkConfirmAdmission: function (students) {
+            bootbox.confirm({
+                title: "Confirm",
+                message: 'Do you really want to confirm selected students admission?',
+                className: "modal__wrapper",
+                buttons: {
+                    confirm: {
+                        label: 'Yes',
+                        className: 'button blue small'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button grey small'
+                    }
+                },
+                callback: function (result) {
+                    if (result == true) {
+                        $.ajax({
+                            type: 'POST',
+                            url: baseHttpPath + '/student/bulk-confirm-admission',
+                            dataType: 'json',
+                            data: {students: students, _csrf: yii.getCsrfToken()},
+                            success: function (data, textStatus, jqXHR) {
+                                if (data.success == "1") {
+                                    if (data.failedMessages.length <= 0) {
+                                        $.fn.General_ShowErrorMessage({
+                                            title: 'Message',
+                                            message: 'Student(s) admission confirmed successfully.',
+                                            eventCallback: function () {
+                                                window.location = window.location;
+                                            }
+                                        });
+                                    } else {
+                                        var messages = 'Some Student(s) admission confirmed successfully.</br> Admission confirmation raise error below. </br>';
+                                        for (var i in data.failedMessages) {
+                                            messages += data.failedMessages[i] + '</br>';
+                                        }
+                                        $.fn.General_ShowErrorMessage({
+                                            title: 'Alert',
+                                            message: messages,
+                                            eventCallback: function () {
+                                                window.location = window.location;
+                                            }
+                                        });
+                                    }
+                                }
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                $().General_ShowErrorMessage({message: jqXHR.responseText});
+                            },
+                            beforeSend: function (jqXHR, settings) {
+                                $().showScreenLoader();
+                            },
+                            complete: function (jqXHR, textStatus) {
+                                $().hideScreenLoader();
+                            }
+                        });
+                    }
+                }
+            });
+        }
+    };
+}(jQuery));
+
+
+CommonStudentController.Listing = (function ($) {
+    var attachEvents = function () {
+        
+        $('.triggerAction').on('click', function (e) {
+            e.preventDefault();
+            var elem = $(this);
+            var students = [];
+            $('.checkboxMessages:checked').each(function () {
+                students.push(this.value);
+            });
+
+            if (students.length <= 0) {
+                $().General_ShowErrorMessage({message: "Oops! no students selected for perform this action."});
+                return;
+            }
+
+            if ($('.selectAction :selected').val() === 'confirm') {
+                CommonStudentController.bulkConfirmAdmission(students);
+            }
+
+        });
+    };
+    return {
+        init: function () {
+            attachEvents();
+        }
     };
 }(jQuery));
 

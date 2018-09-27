@@ -13,7 +13,20 @@ if(!empty(\Yii::$app->request->queryParams)) {
     $queryString = '?'.http_build_query(\Yii::$app->request->queryParams);
 }
 
+$actionDropdown = '';
+if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()) {
+    
+    $actionDropdown = "<div class='cog-select'>"
+            . "<select class='chzn-select selectAction'>"
+            . "<option value=''>Select Action</option>"
+            . "<option value='confirm'>Confirm Admission</option>"
+            . "</select>"
+            . "</div>"
+            . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+}
+
 $this->registerJs('CommonStudentController.export();');
+$this->registerJs('CommonStudentController.listing();');
 ?>
 <div class="row">
     <div class="col-md-12 col-sm-12 col-xs-12">
@@ -45,7 +58,7 @@ $this->registerJs('CommonStudentController.export();');
                             ],
                             'dataProvider' => $dataProvider,
                             'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                            'layout' => "<div class='has-margin-top-10 clearfix'><span class='bg__green badge_color__element'>Verified</span><span class='bg__red badge_color__element'>Rejected</span><span class='bg__yellow badge_color__element'>Doc Required</span><span class='bg__orange badge_color__element'>Doc Reuploaded</span></div><div class='table__bottom-section table__bottom-section--border-bottom'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>\n<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                            'layout' => "<div class='table--additionalOptions'><div class='select-section'>$actionDropdown</div><div class='badges'><span class='bg__green badge_color__element'>Verified</span><span class='bg__red badge_color__element'>Rejected</span><span class='bg__yellow badge_color__element'>Doc Required</span><span class='bg__orange badge_color__element'>Doc Reuploaded</span></div></div><div class='table__bottom-section table__bottom-section--border-bottom'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>\n<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                             'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                             'emptyTextOptions' => ['class' => 'empty text-center'],
                             'pager' => [
@@ -85,7 +98,17 @@ $this->registerJs('CommonStudentController.export();');
                                             'class' => $model->course_code == common\models\Course::SECONDARY ? 'course-secondary' : 'course-senior-secondary',
                                         ];
                                      }
-            
+                                ],
+                                [
+                                    'class' => 'yii\grid\CheckboxColumn',
+                                    'name' => 'id',
+                                    'checkboxOptions' => ['class' => 'checkboxMessages', 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']],
+                                    'visible' => (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()),
+                                    'header' => Html::checkBox('id_all', false, [
+                                        'class' => 'select-on-check-all',
+                                        'label' => '<span></span>',
+                                        'labelOptions' => ['class' => 'custom-checkbox']
+                                    ]),
                                 ],
                                 [
                                     'attribute' => 'application_status',

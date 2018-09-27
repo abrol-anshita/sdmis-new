@@ -538,6 +538,63 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
     
+    public function actionBulkConfirmAdmission()
+    {
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['students']) || empty($postParams['students'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        $messages = [];
+        foreach ($postParams['students'] as $studentId) {
+            $studentModel = Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+            if ($studentModel == NULL) {
+                $messages[] = "Student ID -$studentId doesn't exist.";
+                continue;
+            }
+
+            if (\common\models\StudentDocument::isRejectedDocument($studentModel->id)) {
+                $messages[] = "Student :- $studentModel->name cannot assign enrollment due to rejected documents.";
+                continue;
+            }
+
+            if (\yii\helpers\ArrayHelper::isIn($studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+                $messages[] = "Student :- $studentModel->name admission has been already approved.";
+                continue;
+            }
+            $transaction = \Yii::$app->db->beginTransaction();
+            try {
+                $studentModel->approved_by = Yii::$app->user->id;
+                $studentModel->approved_on = time();
+                $studentModel->application_status = Student::APPLICATION_STATUS_APPROVED;
+                $updateAttr = ['approved_by', 'approved_on', 'application_status'];
+                if ($studentModel->save(TRUE, $updateAttr)) {
+                    if ($studentModel->stream_code === Stream::STREAM_1CODE && !(new Student)->assignFirstStreamEnrollment($studentModel->id)) {
+                        throw $ex;
+                    }
+                    elseif ($studentModel->stream_code === Stream::STREAM_2CODE && !(new Student)->assignSecondStreamEnrollment($studentModel->id)) {
+                        throw $ex;
+                    }
+                    elseif (!(new Student)->generateOtherStreamEnrollment($studentModel->id)) {
+                        throw $ex;
+                    }
+                }
+                $transaction->commit();
+            }
+            catch (\Exception $ex) {
+                $transaction->rollBack();
+                $messages[] = "Student :- $studentModel->name raised error:-" . $ex->getMessage();
+                continue;
+            }
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
+    }
+
     public function actionVerifyAdmission()
     {
         $postParams = Yii::$app->request->post();
