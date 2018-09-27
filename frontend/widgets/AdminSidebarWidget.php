@@ -459,11 +459,11 @@ class AdminSidebarWidget extends Widget
                     ],
                 ]
             ],
-//            'eservice' => [
-//                'icon' => 'fa fa-universal-access',
-//                'url' => Url::toRoute(['/admin/eservice/index']),
-//                'name' => 'E-Service'
-//            ],
+            'eservice' => [
+                'icon' => 'fa fa-universal-access',
+                'url' => Url::toRoute(['/admin/eservice/index']),
+                'name' => 'E-Service'
+            ],
             'master' => [
                 'icon' => 'fa fa-server',
                 'url' => 'javascript:void()',

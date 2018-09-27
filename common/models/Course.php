@@ -104,4 +104,24 @@ class Course extends BaseCourse
         }
         return '';
     }
+    
+    public static function getCourseMaximumSubjects($courseCode)
+    {
+        $data = self::find()->where('code LIKE :query')
+                ->addParams([':query'=> '%'.$courseCode.'%'])->one();
+        if(!empty($data)){
+            return $data['maximum_subjects'];
+        }
+        return '';
+    }
+    
+    public static function getCoursePartAdmissionMaxSubjects($courseCode)
+    {
+        $data = self::find()->where('code LIKE :query')
+                ->addParams([':query'=> '%'.$courseCode.'%'])->one();
+        if(!empty($data)){
+            return $data['part_admission_maximum_subjects'];
+        }
+        return '';
+    }
 }

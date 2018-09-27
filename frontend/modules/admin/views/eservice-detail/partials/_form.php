@@ -6,7 +6,7 @@ use yii\bootstrap\ActiveForm;
 
 ?>
 <?php
-$url = !empty($eserviceId) ? \yii\helpers\Url::toRoute(['eservice-detail/save', 'eserviceId' => $eserviceId]): \yii\helpers\Url::toRoute(['eservice-detail/update', 'id' => $model->id]);
+$url = !empty($eserviceId) ? \yii\helpers\Url::toRoute(['eservice-detail/save', 'eserviceId' => $eserviceId]): \yii\helpers\Url::toRoute(['eservice-detail/update', 'guid' => $model->guid]);
 $form = ActiveForm::begin([
             'id' => 'EserviceDetailForm',
             'action' => $url,
