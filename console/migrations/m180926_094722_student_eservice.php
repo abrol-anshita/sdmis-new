@@ -12,7 +12,7 @@ class m180926_094722_student_eservice extends Migration {
      */
     public function safeUp() {
         $this->db->createCommand("ALTER TABLE `student_fee` 
-        ADD COLUMN `other_details` VARCHAR(2000) NULL AFTER `total_fee`")->execute;
+        ADD COLUMN `other_details` VARCHAR(2000) NULL AFTER `total_fee`")->execute();
 
         $this->db->createCommand(" CREATE TABLE `student_eservice` (
                                     `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -41,11 +41,11 @@ class m180926_094722_student_eservice extends Migration {
                                     CONSTRAINT `student_eservice_eservice_id` FOREIGN KEY (`eservice_id`) REFERENCES `eservice` (`id`) ON UPDATE NO ACTION,
                                     CONSTRAINT `student_eservice_modified_by` FOREIGN KEY (`modified_by`) REFERENCES `student` (`id`) ON UPDATE NO ACTION,
                                     CONSTRAINT `student_eservice_student_id` FOREIGN KEY (`student_id`) REFERENCES `student` (`id`) ON UPDATE NO ACTION
-                                  )")->execute;
+                                  )")->execute();
         
-        $this->db->createCommand("DROP TABLE `eservice`")->execute;
+        $this->db->createCommand("DROP TABLE `eservice`")->execute();
         
-        $this->db->createCommand("DROP TABLE `eservice_detail`")->execute;
+        $this->db->createCommand("DROP TABLE `eservice_detail`")->execute();
         
         $this->db->createCommand("CREATE TABLE `eservice` (
                                 `id` int(2) NOT NULL AUTO_INCREMENT,
@@ -64,7 +64,7 @@ class m180926_094722_student_eservice extends Migration {
                                 KEY `eservice_modified_by_idx` (`modified_by`),
                                 CONSTRAINT `eservice_created_by` FOREIGN KEY (`created_by`) REFERENCES `user` (`id`) ON UPDATE NO ACTION,
                                 CONSTRAINT `eservice_modified_by` FOREIGN KEY (`modified_by`) REFERENCES `user` (`id`) ON UPDATE NO ACTION
-                              ) ")->execute;
+                              ) ")->execute();
         
         $this->db->createCommand(" CREATE TABLE `eservice_detail` (
                                     `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -85,7 +85,7 @@ class m180926_094722_student_eservice extends Migration {
                                     CONSTRAINT `eservice_detail_created_by` FOREIGN KEY (`created_by`) REFERENCES `user` (`id`) ON UPDATE NO ACTION,
                                     CONSTRAINT `eservice_detail_eservice_id` FOREIGN KEY (`eservice_id`) REFERENCES `eservice` (`id`) ON UPDATE NO ACTION,
                                     CONSTRAINT `eservice_detail_modified_by` FOREIGN KEY (`modified_by`) REFERENCES `user` (`id`) ON UPDATE NO ACTION
-                                  )")->execute;
+                                  )")->execute();
     }
     
     
