@@ -464,7 +464,7 @@ class Student extends BaseStudent implements IdentityInterface
                     $queryData = "SELECT CONCAT('$buildStr', RPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 4)+1, 3, 0)) AS newEnrollment FROM student WHERE course_code = {$courseCode} AND study_center_id = {$studyCenterModel['study_center_id']} AND stream_code = '{$streamCode}' AND block_code='{$blockCode}'";
                 }
                 else {
-                    $queryData = "SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0)+1, 3, 0)) AS newEnrollment FROM student WHERE course_code = {$courseCode} AND study_center_id = {$studyCenterModel['study_center_id']} AND stream_code = '{$streamCode}' AND block_code !='{$block2}'";
+                    $queryData = "SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0)+1, 3, 0)) AS newEnrollment FROM student WHERE course_code = {$courseCode} AND study_center_id = {$studyCenterModel['study_center_id']} AND stream_code = '{$streamCode}' AND block_code ='{$blockCode}'";
                 }
                 $student = Yii::$app->db->createCommand($queryData)->queryOne();
                 return [
@@ -480,7 +480,7 @@ class Student extends BaseStudent implements IdentityInterface
             }
             else {
                 //Block 1,3,4 Enrollment Series Start with 001
-                $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0)+1, 3, 0)) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' AND study_center_id = '{$studyCenterModel['study_center_id']}' AND stream_code = '{$streamCode}' AND block_code !='{$block2}') as mu
+                $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0)+1, 3, 0)) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' AND study_center_id = '{$studyCenterModel['study_center_id']}' AND stream_code = '{$streamCode}' AND block_code !='{$blockCode}') as mu
                   SET s.enrollment_no = mu.newEnrollment, s.study_center_id = {$studyCenterModel['study_center_id']} WHERE s.id = $studentModel->id";
             }
 
@@ -722,7 +722,7 @@ class Student extends BaseStudent implements IdentityInterface
             }
             else {
                 //Block 1,3,4 Enrollment Series Start with 0001
-                $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0))+1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' AND {$condition} AND stream_code = '{$streamCode}' AND block_code != '{$block2}' AND  existing_learner = 0) AS mu
+                $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0))+1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' AND {$condition} AND stream_code = '{$streamCode}' AND block_code = '{$blockCode}' AND  existing_learner = 0) AS mu
                     SET s.enrollment_no = mu.newEnrollment WHERE s.id = $studentModel->id";
             }
 
