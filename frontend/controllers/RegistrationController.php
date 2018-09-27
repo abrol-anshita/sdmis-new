@@ -999,7 +999,11 @@ class RegistrationController extends AppController {
         $option['type'] = \common\models\StudentDocument::PHOTO;
         $photo = \common\models\StudentDocument::getStudentPhotoForAttendance($this->studentId, $option);
 
-        return $this->render('hall-ticket', ['examOnDemandModel' => $examOnDemandModel, 'photo' => $photo]);
+        return $this->render('hall-ticket', [
+                'examOnDemandModel' => $examOnDemandModel,
+                'photo' => $photo,
+                'studentModel' => $this->_studentModel
+            ]);
     }
 
     public function actionIdCard() {
@@ -1007,7 +1011,7 @@ class RegistrationController extends AppController {
             return $this->redirect(['/auth/login']);
         }
         if($this->_studentModel->pay_status !== \common\models\Student::PAY_STATUS_PAID ||
-                $this->_studentModel->application_status !== \common\models\Student::APPLICATION_STATUS_APPROVED || 
+                !in_array($this->_studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])  || 
                 !empty($this->_studentModel->existing_learner)){
             throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
         }
@@ -1243,17 +1247,36 @@ class RegistrationController extends AppController {
         
         $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
         $existingSubject = $this->_getExistingSubject();
+        $studentSubject = \common\models\StudentSubject::getStudentSubject($this->studentId);
         
+        // update existingSubject
         foreach ($existingSubject as $code => $text) {
+            
             foreach ($studentExamCentes as $record) {
-                if($record['subject_code'] == $code) 
+                if($record['subject_code'] == $code) {
+                    unset($existingSubject[$code]);
+                    continue;
+                }
+            }
+            
+            foreach ($studentSubject as $subjectCode => $subjectName) {
+                if($subjectCode == $code)
                     unset($existingSubject[$code]);
             }
         }
         
+        // update studentSubject
+        foreach ($studentSubject as $code => $text) {
+            foreach ($studentExamCentes as $record) {
+                if($record['subject_code'] == $code)
+                    unset($studentSubject[$code]);
+            }
+        }
+
         return $this->render('exam-dates', [
-            'studentExamCentes' => $studentExamCentes,
-            'existingSubject' => $existingSubject
+            'existingSubject' => $existingSubject,
+            'studentSubject' => $studentSubject,
+            'studentExamCentes' => $studentExamCentes
         ]);
     }
     
@@ -1315,34 +1338,44 @@ class RegistrationController extends AppController {
             ]);
             
             $existingSubject = $this->_getExistingSubject();
-            if(empty($examOnDemandData) && !array_key_exists($postData['subjectCode'], $existingSubject)){
+            $studentSubject = \common\models\StudentSubject::getStudentSubject($this->studentId);
+            if(empty($examOnDemandData) 
+                    && !array_key_exists($postData['subjectCode'], $existingSubject)
+                    && !array_key_exists($postData['subjectCode'], $studentSubject)
+                    ){
                 return [
                     'status' => 0,
                     'message' => 'Invalid Subject'
                 ];
             }
             
-            $recordDate = strtotime($examOnDemandData['proposed_date']);
-            $firstDate = strtotime(date('Y-m-01')); // hard-coded '01' for first day
-            $lastDate  = strtotime(date('Y-m-t'));
-            $midDate  = strtotime(date('Y-m-15'));
-            
-            $blockFlag = true;
-            if($recordDate >= $firstDate && $recordDate <= $midDate && strtotime($proposeDate) >= $firstDate && strtotime($proposeDate) <= $midDate) {
-                $blockFlag = FALSE;
+            if(!empty($examOnDemandData)) {
+                $recordDate = strtotime($examOnDemandData['proposed_date']);
+                $firstDate = strtotime(date('Y-m-01')); // hard-coded '01' for first day
+                $lastDate  = strtotime(date('Y-m-t'));
+                $midDate  = strtotime(date('Y-m-15'));
+
+                $blockFlag = true;
+                if($recordDate >= $firstDate && $recordDate <= $midDate && strtotime($proposeDate) >= $firstDate && strtotime($proposeDate) <= $midDate) {
+                    $blockFlag = FALSE;
+                }
+                if($recordDate >= $midDate && $recordDate <= $lastDate && strtotime($proposeDate) >= $midDate && strtotime($proposeDate) <= $lastDate) {
+                    $blockFlag = FALSE;
+                }
+
+                if(!$blockFlag) {
+                    return [
+                        'status' => 0,
+                        'message' => "You can't select same block date!"
+                    ];
+                }
+                
+                $type = \common\models\ExamOnDemand::TYPE_RE_APPEAR;
             }
-            if($recordDate >= $midDate && $recordDate <= $lastDate && strtotime($proposeDate) >= $midDate && strtotime($proposeDate) <= $lastDate) {
-                $blockFlag = FALSE;
+            else {
+                $type = \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK;
             }
             
-            if(!$blockFlag) {
-                return [
-                    'status' => 0,
-                    'message' => "You can't select same block date!"
-                ];
-            }
-            
-            $type = \common\models\ExamOnDemand::TYPE_RE_APPEAR;
         }
         else {
             $type = \common\models\ExamOnDemand::TYPE_CONFIRMED;
@@ -1376,8 +1409,9 @@ class RegistrationController extends AppController {
             'currentDatePlusSixDays' => $currentDatePlusSixDays
         ];
         
-        if($type == \common\models\ExamOnDemand::TYPE_RE_APPEAR) {            
+        if(\yii\helpers\ArrayHelper::isIn($type, [\common\models\ExamOnDemand::TYPE_RE_APPEAR, \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK])) {
             Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_RE_APPEAR . '-data', $params);
+            Yii::$app->session->set($this->studentId . '-student-fee-module-type', $type);
             
             return [
                 'status' => 1,

@@ -22,7 +22,8 @@ class HallTicketForm extends \yii\base\Model
     const TYPE_THEORY = 'theory';
     const TYPE_PRACTICAL = 'practical';
 
-    public $enablePracticalHallTicket = FALSE;
+    public $enablePracticalHallTicket = TRUE;
+    public $enableTheroyHallTicket = TRUE;
 
     /**
      * {@inheritdoc}
@@ -34,10 +35,21 @@ class HallTicketForm extends \yii\base\Model
             [['type'], 'string'],
         ];
     }
+    
+    public function attributeLabels()
+    {
+        return [
+            'roll_number' => 'Enrollment Number',
+            'type' => 'Hall Ticket Type'
+        ];
+    }
 
     public function beforeValidate()
     {
         if ($this->type == self::TYPE_THEORY) {
+            if (!$this->enableTheroyHallTicket) {
+                $this->addError('type', 'Sorry, Theory hall ticket not uploaded yet.');
+            }
             if (!$this->__findTheoryModel()) {
                 $this->addError('roll_number', 'Invalid Roll Number.');
             }

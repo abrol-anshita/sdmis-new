@@ -1,4 +1,5 @@
 <?php
+use common\models\ListType;
 
 $this->registerJs('CommonStudentController.createUpdate();');
 $searchParams = Yii::$app->request->queryParams;
@@ -52,6 +53,15 @@ $form = yii\bootstrap\ActiveForm::begin([
                     'placeholder' => 'Exam To Date',
                     'autocomplete' => 'off'
                 ])->label(FALSE);
+                ?>
+            </li>    
+            <li>
+                <?=
+                        $form->field($model, 'part_admission', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(ListType::getListTypeDropdown(ListType::PART_ADMISSION), ['class' => 'chzn-select', 'prompt' => 'Select Part Admission']
+                        )->label(FALSE);
                 ?>
             </li>    
         <?php endif; ?>
@@ -148,7 +158,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                common\models\Stream::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
+                common\models\Stream::getStreamDropdown(['showBlock' => TRUE]), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
                 )->label(FALSE);
             ?>
         </li>
@@ -195,7 +205,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                            [1 => 'No', 2 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Toc']
+                            [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Toc']
                     )->label(FALSE);
             ?>
         </li>

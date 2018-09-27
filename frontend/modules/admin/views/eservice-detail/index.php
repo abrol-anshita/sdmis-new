@@ -63,13 +63,13 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'template' => '{update} {delete}',
                                         'buttons' => [
                                             'update' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['eservice-detail/update', 'id' => $model->id]), [
+                                                return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['eservice-detail/update', 'guid' => $model->guid]), [
                                                     'title' => Yii::t('yii', 'Update'),
                                                     'class' => 'update'
                                                 ]);
                                             },
                                             'delete' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['eservice-detail/delete', 'id' => $model->id]), [
+                                                return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['eservice-detail/delete', 'guid' => $model->guid]), [
                                                     'title' => Yii::t('yii', 'Delete'),
                                                     'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
                                                     'data-method' => 'post',

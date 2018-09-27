@@ -104,5 +104,34 @@ class CourseGroup extends BaseCourseGroup {
 
         return $courseGroup;
     }
+    
+    public static function getCourseGroupByCourse($courseCode = null)
+    {
+        $courseGroupModel =  self::find()
+                ->select('course_group.id, course_group.name as course_group, course_group.max_limit, course_group.parent_id')
+                ->innerJoin('course_group_subject', 'course_group.id = course_group_subject.course_group_id')
+                ->innerJoin('subject', 'subject.code = course_group_subject.subject_code')
+                ->where('course_group.course_code =:courseCode', [':courseCode' => $courseCode])
+                ->andWhere(['course_group.is_deleted' => caching\ModelCache::IS_DELETED_NO, 'course_group.is_active' => caching\ModelCache::IS_ACTIVE_YES])
+                ->groupBy('course_group.id')
+                ->orderBy(['course_group.name' => SORT_ASC])
+                ->asArray()
+                ->all();
+        //\components\Helper::debug($courseGroupModel);exit;
+//        $list = [];
+//        if ($courseGroupSubjectModel !== NULL) {
+//            foreach ($courseGroupSubjectModel as $value) {
+//                $list[$value['subject_code']] = $value['name']. '-'. $value['subject_code'];
+//            }
+//        }
+//        if(Yii::$app->student->identity->persuing_pilot_licence == 1 && $courseGroup == \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_B){
+//            unset($list[311]);
+//        }
+//        if(Yii::$app->student->identity->persuing_pilot_licence == 1 && $courseGroup == \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_C){
+//            unset($list[312]);
+//        }
+        return $courseGroupModel;
+       
+    }
 
 }

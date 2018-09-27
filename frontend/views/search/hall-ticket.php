@@ -1,14 +1,16 @@
 <?php
+use common\models\Course;
+
 $studentPhoto = frontend\models\HallTicketForm::findStudentPhoto($student['ROLLNO_N']);
 if(!$studentPhoto) {
     if($student['COURSE_CODE'] == common\models\Course::SECONDARY) {
-       $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sec_photo'].'/'.$student['ROLLNO_N'].'.jpg'; 
+       $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sec_photo'].'/'.strtolower($student['ROLLNO_N']).'.jpg'; 
     }
     else {
-       $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/'.$student['ROLLNO_N'].'.jpg'; 
+       $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/'.strtolower($student['ROLLNO_N']).'.jpg'; 
     }
 }
-if (!file_exists($studentPhoto)) {
+if (!components\Helper::isUrlExist($studentPhoto)) {
     $studentPhoto = Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png';
 }
 ?>
@@ -97,9 +99,9 @@ if (!file_exists($studentPhoto)) {
                     <td width="100%"  valign="top" align="left" style="padding-top:15px; padding-bottom:22px;">
                         <table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tr>
-                                <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--type">Hall Ticket - Theory</span></td>
-                                <td style="width:50%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--info">Sept - Oct 2018 Examination</span></td>
-                                <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--course"><?= ($student['COURSE_CODE'] == 2) ? 'Secondary' : 'Sr. Secondary' ?></span></td>
+                                <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--type">Hall Ticket - Theory</span></td>
+                                <td style="width:50%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--info">Sept - Oct 2018 Examination</span></td>
+                                <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; border-right: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--course"><?= ($student['COURSE_CODE'] == 2) ? 'Secondary' : 'Sr. Secondary' ?></span></td>
                             </tr>
 <!--                            <tr> 
                                 <td style="width:28%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle">Examination Hall Ticket Theory <span style="float: right; "><?= ($student['COURSE_CODE'] == 2) ? 'Secondary' : 'Sr. Secondary' ?></span></td>
@@ -144,7 +146,13 @@ if (!file_exists($studentPhoto)) {
                                     </table>
                                 </td>
                                 <td style="width: 18%; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left">
-                                    <img align="center" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/qr-code-big.png"/>
+                                    <img align="center" src="<?= yii\helpers\Url::toRoute(['/search/qrcode', 
+                                                            'rollNo' => Yii::$app->security->hashData($student['ROLLNO_N'], Yii::$app->params['hashKey']), 
+                                                            'course' => Yii::$app->security->hashData(Course::getNameByCode($student['COURSE_CODE']), Yii::$app->params['hashKey']), 
+                                                            'name' => Yii::$app->security->hashData($student['NAME'], Yii::$app->params['hashKey']), 
+                                                            'fname' => Yii::$app->security->hashData($student['FNAME'], Yii::$app->params['hashKey']),
+                                                            'examCenterCode' => Yii::$app->security->hashData($student['CENT'], Yii::$app->params['hashKey'])
+                                                                ]);?>"/>
                                 </td>
                                 <td style="width:18%;  padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; color:#000;" align="center" valign="top">
                                     <table width="100%" border="0" cellspacing="0" cellpadding="0">
@@ -161,9 +169,9 @@ if (!file_exists($studentPhoto)) {
                     <td>
                         <table  cellspacing="0" style="width:100%; margin-top: 20px;  border: solid 0.264583333mm #000000;">
                             <tr>
-                                <td align="center"  style="width:20%; border-right: 1px solid #000000;  font-size:9pt; font-weight:bold; padding:2mm; text-align:center;">Exam Center<br>Address</td>
-                                <td align="center"  style="width:80%; font-size:9pt; line-height:1.5;  padding:2mm; text-align:left;">
-                                    <span class="center-number"><strong><?= ($student['COURSE_CODE'] == 2) ? $student['CENT_NOX'] : $student['CENT_NOXII'] ?></strong></span><br><span class="address"><?= $student['CENT_NAME'] ?> <?= $student['CENT_ADD1'] ?> <?= (!empty($student['CENT_ADD2'])) ? $student['CENT_ADD2'] : '' ?><?= (!empty($student['CENT_ADD3'])) ? $student['CENT_ADD3'] : '' ?><?= (!empty($student['CENT_ADD4'])) ? $student['CENT_ADD4'] : '' ?><?= (!empty($student['CENT_ADD5'])) ? $student['CENT_ADD5'] : '' ?><?= (!empty($student['CENT_PIN'])) ? '  ' . $student['CENT_PIN'] : '' ?></span>
+                                <td align="center"  style="width:130px; border-right: 1px solid #000000;  font-size:9pt; font-weight:bold; padding:1mm; text-align:center;">Exam Center<br>Address</td>
+                                <td align="center"  style="width:81.5%; font-size:9pt; line-height:1.5;  padding:1mm; text-align:left;">
+                                    <span class="center-number"><strong><?=  ($student['COURSE_CODE'] == Course::SECONDARY) ? $student['CENT_NOX'] : $student['CENT_NOXII'] ?></strong></span><br><span class="address" style="font-weight: bold;"><?= $student['CENT_NAME'] ?> <?= $student['CENT_ADD1'] ?> <?= (!empty($student['CENT_ADD2'])) ? $student['CENT_ADD2'] : '' ?><?= (!empty($student['CENT_ADD3'])) ? $student['CENT_ADD3'] : '' ?><?= (!empty($student['CENT_ADD4'])) ? $student['CENT_ADD4'] : '' ?><?= (!empty($student['CENT_ADD5'])) ? $student['CENT_ADD5'] : '' ?><?= (!empty($student['CENT_PIN'])) ? '  ' . $student['CENT_PIN'] : '' ?></span>
                                 </td>
                             </tr> 
                         </table>
@@ -274,7 +282,7 @@ if (!file_exists($studentPhoto)) {
         </div>
         <div class="buttonSection" style="width:100%; text-align:center;">
             <a href="javascript:;" class="print">Print</a>
-            <a href="<?= yii\helpers\Url::toRoute(['search/index']) ?>" class="">Reset</a>
+            <a href="<?= yii\helpers\Url::toRoute(['search/index']) ?>" style="background: #db524b none repeat scroll 0 0;">Back</a>
         </div>
 
         <?= $this->render('../layouts/partials/_javascript.php') ?>

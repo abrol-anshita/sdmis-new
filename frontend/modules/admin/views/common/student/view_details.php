@@ -6,8 +6,8 @@ $docParams = [
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
 ];
 $studentDocuments = \common\models\StudentDocument::findByStudentId($model->id, $docParams);
-$isVerifier = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole();
-$isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole()|| Yii::$app->user->hasOnDemandMakerRole();
+$isVerifier = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole()|| Yii::$app->user->hasNepiaCheckerRole();
+$isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole()|| Yii::$app->user->hasOnDemandMakerRole()|| Yii::$app->user->hasNepiaMakerRole();
 
 $url = '';
 if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
@@ -24,6 +24,12 @@ elseif (Yii::$app->user->hasOnDemandMakerRole()) {
 }
 elseif (Yii::$app->user->hasOnDemandCheckerRole()) {
     $url = 'ondemand/checker';
+}
+elseif(Yii::$app->user->hasNepiaMakerRole()){
+    $url = 'nepia/maker';
+}
+elseif(Yii::$app->user->hasNepiaCheckerRole()){
+    $url = 'nepia/checker';
 }
 
 $allowApproveDocument = TRUE;
@@ -69,7 +75,8 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
                                                 <?php if (Yii::$app->user->hasAdminRole() 
                                                         || Yii::$app->user->hasSubAdminRole()
                                                         || Yii::$app->user->hasMakerRole()
-                                                        || Yii::$app->user->hasOnDemandMakerRole()) :?>
+                                                        || Yii::$app->user->hasOnDemandMakerRole()
+                                                        || Yii::$app->user->hasNepiaMakerRole()) :?>
                                                     <a class="approve reApproveDoc" href="javascript:;"><i class="fa fa-check"></i>Re Approve</a>
                                                 <?php endif;?>
                                                 <a class="reject" href="javascript:;"><i class="fa fa-close"></i>Rejected</a>
@@ -98,13 +105,13 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
                 <?php if ($model->pay_status == \common\models\Student::PAY_STATUS_PAID && $model->existing_learner !== 1):?>
                     <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() 
                     || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole() 
-                            || \Yii::$app->user->hasOnDemandCheckerRole() || \Yii::$app->user->hasOnDemandMakerRole()): ?>
+                            || \Yii::$app->user->hasOnDemandCheckerRole() || \Yii::$app->user->hasOnDemandMakerRole()
+                            || \Yii::$app->user->hasNepiaCheckerRole() || \Yii::$app->user->hasNepiaMakerRole()): ?>
                         <a class="icon" href="<?= \yii\helpers\Url::toRoute(['update', 'guid' => $model->guid]) ?>"><span class="fa fa-pencil"></span></a>
                     <?php endif;?>
                 <?php endif;?>
-                <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() 
-                        || \Yii::$app->user->hasMakerRole() || \Yii::$app->user->hasOnDemandMakerRole()): ?>
-                <a class="icon has-margin-right-20" href="<?= \yii\helpers\Url::toRoute(['change-password', 'guid' => $model->guid]) ?>"><span class="fa fa-key"></span></a>
+                <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+                    <a class="icon has-margin-right-20" href="<?= \yii\helpers\Url::toRoute(['change-password', 'guid' => $model->guid]) ?>"><span class="fa fa-key"></span></a>
                 <?php endif;?>
             </div> 
             <ul class="is__review-section__list">
@@ -227,7 +234,7 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
             
             <?= $this->render('partials/_transaction-details', ['model' => $model]) ?>
            
-            <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasVerifierRole()):?>
+            <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()):?>
                 <a href="<?= yii\helpers\Url::toRoute(['add-short-fee', 'guid' => $model->guid])?>" class="button blue pull-right has-margin-top-20">Add Short Fee</a>
             <?php endif;?>
         </div>

@@ -3,6 +3,7 @@
 namespace frontend\modules\admin\controllers;
 
 use Yii;
+use common\models\Eservice;
 use common\models\search\EserviceSearch;
 use common\models\caching\ModelCache;
 use common\models\Permission;

@@ -221,12 +221,12 @@ class Student extends BaseStudent implements IdentityInterface
                 $modelAQ->andWhere(['IN', 'student.application_status', $params['inApplicationStatus']]);
         }
         
-        if (isset($params['courseCode'])) {
-            $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
-        }
-        
         if (isset($params['blockCode'])) {
             $modelAQ->andWhere($tableName . '.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
+        }
+        
+        if (isset($params['courseCode'])) {
+            $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
         }
         
         if (isset($params['joinStudyCenter'])) {
@@ -325,6 +325,10 @@ class Student extends BaseStudent implements IdentityInterface
         
         if (isset($params['isProcessed'])) {
             $modelAQ->andWhere($tableName.'.is_processed = :isProcessed', [':isProcessed' => $params['isProcessed']]);
+        }
+        
+        if (isset($params['academicYearCode'])) {
+            $modelAQ->andWhere($tableName . '.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
         }
                
         //echo $modelAQ->createCommand()->rawSql; die;
@@ -857,6 +861,10 @@ class Student extends BaseStudent implements IdentityInterface
         if (empty($courseCode)) {
             throw new \components\exceptions\AppException('Sorry, You are unable to generate reference number due to invalid or missing course.');
         }
+        $blockCode = $studentModel->block_code;
+        if (empty($blockCode)) {
+            throw new \components\exceptions\AppException('Sorry, You are unable to generate reference number due to invalid or missing block code.');
+        }
 
         $buildStr = $stream . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
 
@@ -886,7 +894,7 @@ class Student extends BaseStudent implements IdentityInterface
         $transaction = \Yii::$app->db->beginTransaction();
         try {
 
-            $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 5), 0)+1, 5, 0)) AS newReferenceNo FROM student WHERE course_code = '{$courseCode}' AND regional_code = '{$regional}' AND stream_code = '{$studentModel->stream_code}' AND existing_learner = 0) as mu
+            $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 5), 0)+1, 5, 0)) AS newReferenceNo FROM student WHERE course_code = '{$courseCode}' AND regional_code = '{$regional}' AND stream_code = '{$studentModel->stream_code}' AND block_code = '{$studentModel->block_code}' AND academic_year_code = '{$studentModel->academic_year_code}' AND existing_learner = 0) as mu
                   SET s.reference_no = mu.newReferenceNo WHERE s.id = $studentId";
             Yii::$app->db->createCommand($query)->execute();
             $transaction->commit();
@@ -1342,6 +1350,40 @@ class Student extends BaseStudent implements IdentityInterface
         // Send Confirmation Payment Email
         Yii::$app->email->sendPaymentSuccessEmail($studentModel->id);
         return true;
+    }
+    
+    /**
+     * Validate date of birth of student with the specified parameters.
+     * @param type $params
+     * @throws \components\exceptions\AppException
+     */
+    public static function ValidateDateOfBirth($params)
+    {
+        if(empty($params) || empty($params['dob']) || empty($params['streamCode']) 
+                || empty($params['blockCode']) 
+                || empty($params['courseCode'])){
+            
+            throw new \components\exceptions\AppException('Invalid.args');
+        }
+        $dob = date('Y-m-d', strtotime($params['dob']));
+        
+        $maxDateSecondary = date('Y-m-d', strtotime('31-07-2004'));
+        $maxDateSrSecondary = date('Y-m-d', strtotime('31-07-2003'));
+        $secondaryMessage = 'The minimum age to take admission in the Secondary Course is 14 years as on 31st July 2018 (born on or before 31.07.2004)';
+        $seniorSecondaryMessage = 'The minimum age to take admission in the Senior Secondary Course is 15 years. As on 31st July, 2018 (born on or before 31.07.2003)';
+        
+        if($params['streamCode'] == Stream::STREAM_1CODE && $params['blockCode'] == Block::STREAM_1BLOCK_2_CODE){
+            $maxDateSecondary = date('Y-m-d', strtotime('31-01-2005'));
+            $maxDateSrSecondary = date('Y-m-d', strtotime('31-01-2004'));
+            $secondaryMessage = 'The minimum age to take admission in the Secondary Course is 14 years as on 31st January 2019 (born on or before 31/01/2005';
+            $seniorSecondaryMessage = 'The minimum age to take admission in the Senior Secondary Course is 15 years as on 31st January 2019 (born on or before 31/01/2004)';
+        }
+        if($params['courseCode'] == \common\models\Course::SECONDARY && $dob > $maxDateSecondary){
+            throw new \components\exceptions\AppException("Invalid Date of birth. {$secondaryMessage}", 501);
+        }
+        if($params['courseCode'] == \common\models\Course::SENIOR_SECONDARY && $dob > $maxDateSrSecondary){
+            throw new \components\exceptions\AppException("Invalid Date of birth. {$seniorSecondaryMessage}", 501);
+        }
     }
 
 }

@@ -58,7 +58,7 @@ size:portrait;
 <!--            <td style="width:71%; padding:3mm; background:#bbbbbb;" valign="top" align="left"><table width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td valign="top" style="width:21%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:11pt; font-weight:bold;">Examination</td>
-                  <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:11pt; font-weight:bold;"> <?= $model->academic_year_code; ?></td>
+                  <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:11pt; font-weight:bold;"> <?= $studentModel->academic_year_code; ?></td>
                   <td valign="top"  style="width:75%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:11pt; line-height:140%;"></td>
                 </tr>
               </table></td>
@@ -75,7 +75,7 @@ size:portrait;
                 <tr>
                   <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Enrolment No</td>
                   <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
-                  <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; font-weight:bold;"><?= $model->enrollment_no; ?></td>
+                  <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; font-weight:bold;"><?= $studentModel->enrollment_no; ?></td>
                 </tr>
                 <tr>
                   <td valign="top" colspan="3"><div style="height:3mm"></div></td>
@@ -83,7 +83,7 @@ size:portrait;
                 <tr>
                   <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Candidate’s Name</td>
                   <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
-                  <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $model->name; ?></td>
+                  <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $studentModel->name; ?></td>
                 </tr>
                 <tr>
                   <td valign="top" colspan="3"><div style="height:3mm"></div></td>
@@ -91,7 +91,7 @@ size:portrait;
                 <tr>
                   <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Father's Name</td>
                   <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
-                  <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $model->father_name; ?></td>
+                  <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $studentModel->father_name; ?></td>
                 </tr>
                 <tr>
                   <td valign="top" colspan="3"><div style="height:3mm"></div></td>
@@ -99,7 +99,7 @@ size:portrait;
                 <tr>
                   <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Mother’s Name</td>
                   <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
-                  <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $model->mother_name; ?></td>
+                  <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $studentModel->mother_name; ?></td>
                 </tr>
                 <tr>
                   <td valign="top" colspan="3"><div style="height:3mm"></div></td>
@@ -107,7 +107,7 @@ size:portrait;
                 <tr>
                   <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Guardian’s Name</td>
                   <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
-                  <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $model->guardian_name ? $model->guardian_name : 'N/A'; ?></td>
+                  <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $studentModel->guardian_name ? $studentModel->guardian_name : 'N/A'; ?></td>
                 </tr>
                 <tr>
                   <td valign="top" colspan="3"><div style="height:3mm"></div></td>
@@ -115,21 +115,27 @@ size:portrait;
                 <tr>
                   <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Course</td>
                   <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
-                  <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $model->courseCode->name; ?></td>
+                  <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $studentModel->courseCode->name; ?></td>
                 </tr>
                 <!--<tr>
                   <td valign="top" colspan="3"  align="left"><div style="text-align:center; padding-top:4mm;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/qr-code-big.png" /></div></td>
                 </tr>-->
               </table>
             </td>
-            <td style="width:auto; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; position: absolute; top: 312px; left: 51%; margin-left: -50px;" valign="top" align="left">
-                <img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/qr-code-big.png" width="90" height="90"/>
+            <td style="width: 18%; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left">
+                <img align="center" src="<?= yii\helpers\Url::toRoute(['/search/qrcode', 
+                                    'rollNo' => Yii::$app->security->hashData($studentModel->reference_no, Yii::$app->params['hashKey']), 
+                                    'course' => Yii::$app->security->hashData(\common\models\Course::getNameByCode($studentModel->course_code), Yii::$app->params['hashKey']), 
+                                    'name' => Yii::$app->security->hashData($studentModel->name, Yii::$app->params['hashKey']), 
+                                    'fname' => Yii::$app->security->hashData($studentModel->father_name, Yii::$app->params['hashKey']),
+                                    'examCenterCode' => Yii::$app->security->hashData($studentModel->exam_center, Yii::$app->params['hashKey'])
+                                        ]);?>"/>
             </td>
             <td style="width:18%;  padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; color:#000;" align="center" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td align="center" style="text-align:center; border:1mm #e3e3e3 solid;" width="100%"><img src="<?= $photo?>" class="icone" ></td>
                 </tr>
-                <?php if(empty($model->existing_learner)): ?>
+                <?php if(empty($studentModel->existing_learner)): ?>
                 <tr>
                   <td align="center" style="text-align:center; border-left:1mm #e3e3e3 solid; padding-top:1mm; padding-bottom:1mm; border-right:1mm #e3e3e3 solid; border-bottom:1mm #e3e3e3 solid" width="100%"><img src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/signature-blank.jpg"></td>
                 </tr>
@@ -150,24 +156,24 @@ size:portrait;
           </tr>
           <?php 
             $rebook = [];
-            foreach ($examOnDemandModel as $key => $model):
+            foreach ($examOnDemandModel as $key => $studentModel):
 
-              $date = (!empty($model->confirm_date)) ? date('d-F-Y', strtotime($model->confirm_date)) : 'Not-Confirmed';
+              $date = (!empty($studentModel->confirm_date)) ? date('d-F-Y', strtotime($studentModel->confirm_date)) : 'Not-Confirmed';
 
-            $rebookText = (in_array($model->subject_code, $rebook)) ? ' (Re-appear)' : '';
+            $rebookText = (in_array($studentModel->subject_code, $rebook)) ? ' (Re-appear)' : '';
 
-            if((!empty($model->confirm_date))) {
-              $rebook[$model->subject_code] = $model->subject_code;
-              $date = date('d-F-Y', strtotime($model->confirm_date));
+            if((!empty($studentModel->confirm_date))) {
+              $rebook[$studentModel->subject_code] = $studentModel->subject_code;
+              $date = date('d-F-Y', strtotime($studentModel->confirm_date));
             }
             else {
               $date =  'Not-Confirmed';
             }
           ?>
           <tr>
-            <td align="center" style="  font-size:11pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $model->examCenterCode->name; ?></td>
-            <td align="left" style="border-top: solid 0.264583333mm #000000; font-size:11pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $model->subject_code; ?></td>
-            <td align="left" style="border-top: solid 0.264583333mm #000000; font-size:11pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $model->subjectCode->name; ?></td>
+            <td align="center" style="  font-size:11pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $studentModel->examCenterCode->name; ?></td>
+            <td align="left" style="border-top: solid 0.264583333mm #000000; font-size:11pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $studentModel->subject_code; ?></td>
+            <td align="left" style="border-top: solid 0.264583333mm #000000; font-size:11pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $studentModel->subjectCode->name; ?></td>
             <td align="center" style="border-top: solid 0.264583333mm #000000; font-size:11pt;  text-align:center; padding:2mm; border-left: solid 0.264583333mm #000000; "><?= $date.$rebookText; ?></td>
           </tr>
           <?php endforeach; ?>

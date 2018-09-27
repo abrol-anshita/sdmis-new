@@ -4,24 +4,32 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use yii\helpers\Url;
 use common\models\Stream;
+use common\models\Block;
+
 $this->registerJs('RegistrationController.createUpdate();');
 $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
 ?>
-<!--<div class="onload__wrapper">
+<div class="onload__wrapper">
     <div class="onload__wrapper--content text-center">
         <span class="fa fa-close close"></span>
         <figure> 
-            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/PopUpLateFee700_updated.jpg" class="img-fluid"> 
+            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/PopUpLateFee700_updatedV2.jpg" class="img-fluid"> 
         </figure>
         <button type="submit" class="button blue button--small continue2home button--radius">Continue to home</button>
     </div>
-</div>-->
+</div>
 <div class="streams__wrapper">
     <div class="container">
         <div class="row">
             <div class="col-12">
                 <div class="marquee__wrapper">
-                    <marquee onMouseOver="this.stop()" onMouseOut="this.start()"><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/all-india-datesheet-october-2018.pdf" target="_blank">Date Sheet for Secondary (Class-X)/Sr. Secondary (Class-XII) Examinations, October-November - 2018</a></marquee>
+                    <div class="marquee__wrapper-content">
+                        <marquee onMouseOver="this.stop()" onMouseOut="this.start()"><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/all-india-datesheet-october-2018.pdf" target="_blank">Date Sheet for Secondary (Class-X)/Sr. Secondary (Class-XII) Examinations, October-November - 2018</a></marquee>
+                    </div> 
+                    <div class="marquee__wrapper-action">
+                        <a href="/search" target="_blank">Download Hall Ticket <span class="new--highlighter">New</span></a>
+                        
+                    </div>
                 </div>
                 <div class="streams__wrapper-banner">
                     <figure>
@@ -32,7 +40,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                 <div class="streams__wrapper-stream">
                     <ul class="nav nav-tabs main--tabs">
                         <li class="nav-item">
-                            <a class="nav-link active" data-toggle="tab" href="#tab1">Stream 1 (Block -<?= $blockCode; ?>)</a>
+                            <a class="nav-link active" data-toggle="tab" href="#tab1">Stream 1 </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" data-toggle="tab" href="#tab2">On Demand</a>
@@ -65,7 +73,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     <?php if (Yii::$app->student->isGuest): ?>
                                     
                                         <div class="sub-content--area first" id ="sub11C">
-                                            <h4 class="text-center">You are registering for Stream 1 (Block-<?= $blockCode; ?>)</h4>
+                                            <h4 class="text-center">You are registering for Stream 1 </h4>
                                             <div class="stream__data">
                                                 <p>After reading the instructions click on the "Register" button in the Stream 1 block 1 section. This will display some other important instructions and a declaration. Read the instructions/declaration and then click on Proceed. The learner can click on Cancel button if he/she does not want to continue the process.</p>
                                                 <div class="is__button--left"> 
@@ -82,7 +90,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     <div class="sub-content--area <?= !Yii::$app->student->isGuest ? 'first' : '' ?>" id ="sub12C">
                                         <div class="stream__data"> 
                                             <h4>Eligibility Criteria</h4>
-                                            <?php if($blockCode == 1): ?>
+                                            <?php if($blockCode == Block::STREAM_1BLOCK_1_CODE): ?>
                                                 <div class="data--table">
                                                     <table class="table table-bordered table-responsive"> 
                                                         <tbody>
@@ -114,7 +122,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                     </table>
                                                 </div>
                                             <?php endif; ?>
-                                            <?php if($blockCode == 2): ?>
+                                            <?php if($blockCode == Block::STREAM_1BLOCK_2_CODE): ?>
                                                 <div class="data--table">
                                                     <table class="table table-bordered table-responsive"> 
                                                         <tbody>
@@ -693,7 +701,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                             <?php $form = ActiveForm::begin([ 'id' => 'nepia' ]); ?>
                                             <input hidden="true" name="stream"  value="1" type="text" />
                                             <input hidden="true" name="is_nepia"  value="1" type="text" />
-                                            <input hidden="true" name="block" value="<?= \common\models\Block::getActiveBlock(1); ?>" type="text" />
+                                            <input hidden="true" name="block" value="<?= \common\models\Block::getActiveBlock(Stream::STREAM_1CODE); ?>" type="text" />
                                             <?= Yii::$app->student->isGuest ? Html::submitButton('Click here to Register', ['class' => 'button blue']) : '' ?>
                                         <?php ActiveForm::end(); ?>
                                     </div>

@@ -3,6 +3,9 @@
 namespace frontend\models;
 
 use Yii;
+use common\models\location\State;
+use common\models\Stream;
+use common\models\Block;
 
 /**
  * Description of RegistrationForm
@@ -612,23 +615,12 @@ class RegistrationForm extends \yii\base\Model {
         if(Yii::$app->student->isGuest && $studentCount >= 3){
             throw new \components\exceptions\AppException('You can register only 3 time with a single mobile No.!!', 501);
         }
-        $dob = date('Y-m-d', strtotime($this->date_of_birth));
-        $maxDateSecondary = date('Y-m-d', strtotime('31-07-2004'));
-        $maxDateSrSecondary = date('Y-m-d', strtotime('31-07-2003'));
-        
-        if(Yii::$app->student->isGuest && $this->course_code == \common\models\Course::SECONDARY && $dob > $maxDateSecondary){
-            throw new \components\exceptions\AppException('Invalid Date of birth. '
-                    . 'The minimum age to take admission in the Secondary Course is 14 years as on 31st July 2018 (born on or before 31.07.2004)', 501);
-        }
-        
-        if(Yii::$app->student->isGuest && $this->course_code == \common\models\Course::SENIOR_SECONDARY && $dob > $maxDateSrSecondary){
-            throw new \components\exceptions\AppException('Invalid Date of birth. '
-                    . 'The minimum age to take admission in the Senior Secondary Course is 15 years. As on 31st July, 2018 (born on or before 31.07.2003)', 501);
-        }
-        
-        if(Yii::$app->student->isGuest && $studentCount >= 3){
-            throw new \components\exceptions\AppException('You can register only 3 time with a single mobile No.!!', 501);
-        }
+        \common\models\Student::ValidateDateOfBirth([
+            'dob' => $this->date_of_birth,
+            'streamCode' => $this->stream_code,
+            'blockCode' => $this->block_code,
+            'courseCode' => $this->course_code
+        ]);
 
         return true;
     }
@@ -747,6 +739,15 @@ class RegistrationForm extends \yii\base\Model {
             }else{
                 $student->form_step = 1;
             }
+        }
+        
+        if(Yii::$app->student->isGuest 
+                && date('Y-m-d H:i:s') < Stream::STREAM1_BLOCK1_ENDTIME_KERALA
+                && $student->state_code == State::KERALA_STATE 
+                && $student->cros_state_code == State::KERALA_STATE 
+                && $student->stream_code == Stream::STREAM_1CODE
+                && $student->block_code == 2){
+            $student->block_code = 1;
         }
 //        if($student->validate()){
 //            print"<pre>";var_dump($student);die;

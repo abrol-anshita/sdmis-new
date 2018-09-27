@@ -4,6 +4,7 @@ namespace common\models;
 
 use Yii;
 use common\models\base\StudentFee as BaseStudentFee;
+use common\models\caching\ModelCache;
 
 class StudentFee extends BaseStudentFee
 {
@@ -13,6 +14,7 @@ class StudentFee extends BaseStudentFee
     const MODULE_SHORT_FEE = 'SHORT_FEE';
     const MODULE_E_SERVICES = 'E_SERVICES';
     const MODULE_RE_APPEAR = 'RE_APPEAR';
+    const MODULE_ONDEMAND_BOOK = 'ONDEMAND_BOOK';
     
     const STATUS_PAID = 1;
     const STATUS_UNPAID = 0;
@@ -535,6 +537,8 @@ class StudentFee extends BaseStudentFee
                     'streamCode' => Yii::$app->student->identity->stream_code,
                     'courseCode' => Yii::$app->student->identity->course_code
         ]);
+        
+        $moduleType = (isset($params['moduleType'])) ? $params['moduleType'] : '';
 
         if (empty($fees)) {
             throw new \components\exceptions\AppException('Fees data Not found !!');
@@ -593,7 +597,7 @@ class StudentFee extends BaseStudentFee
             $model = new StudentFee();
             $model->student_id = Yii::$app->student->identity->id;
             $model->stream_code = Yii::$app->student->identity->stream_code;
-            $model->module = self::MODULE_RE_APPEAR;
+            $model->module = (!empty($moduleType)) ? $moduleType : self::MODULE_RE_APPEAR;
             $model->total_fee = $list['totalFees'];
 
             if ($model->save()) {
@@ -630,6 +634,56 @@ class StudentFee extends BaseStudentFee
             self::MODULE_RE_APPEAR => 'Re Appear'
         ];
         return (isset($modulesList[$module])) ? $modulesList[$module] : '';
+    }
+    
+    public static function addEserviceFees($feesData = []) {
+        if (empty($feesData)) {
+            throw new \components\exceptions\AppException('No fee data found !!');
+        }
+        $model = new StudentFee();
+        $model->student_id = Yii::$app->student->identity->id;
+        $model->stream_code = Yii::$app->student->identity->stream_code;
+        $model->module = self::MODULE_E_SERVICES;
+        $model->total_fee = $feesData['totalFees'];
+        $model->other_details = $feesData['otherDetails'];
+        if ($model->save()) {
+            $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                        'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            ]);
+            if (!empty($feeDetails)) {
+                foreach ($feeDetails as $key => $value) {
+                    $value->delete();
+                }
+            }
+            foreach ($feesData as $key => $value) {
+                if (array_key_exists($key, \common\models\FeeDetail::getEServiceFeeType())) {
+                    $feeDetailsModel = new StudentFeeDetail();
+                    $feeDetailsModel->student_fees_id = $model->id;
+                    $feeDetailsModel->component_type = $key;
+                    $feeDetailsModel->component_amount = $value['totalFee'];
+                    $feeDetailsModel->unit_rate = $value['unitRate'];
+                    $feeDetailsModel->no_of_unit = $value['noOfUnits'];
+                    $feeDetailsModel->save();
+                }
+            }
+            return $model->id;
+        }
+    }
+    
+    
+     public static function processAfterPayment($studentFeeId)
+    {
+        $studentFeesModel = StudentFee::findById($studentFeeId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if (!empty($studentFeesModel)) {
+            $studentFeesModel->status = StudentFee::STATUS_PAID;
+            $studentFeesModel->save(TRUE, ['status']);
+        }
+        
+        return TRUE;
     }
 
 }

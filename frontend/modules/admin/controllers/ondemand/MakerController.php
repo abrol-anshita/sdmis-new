@@ -25,4 +25,5 @@ class MakerController extends StudentController
         $this->approved = TRUE;
         return parent::actionIndex();
     }
+    
 }

@@ -595,11 +595,77 @@
 
 /* marquee wrapper */
 .marquee__wrapper {
-    background: #fb4d66 none repeat scroll 0 0;
-    @include padding(12 20);
-    @include margin-top(10);
-    color: $white !important;
+    @include flexbox();
+    @include justify-content(space-between);
     
+    &-content {
+        background: #fb4d66 none repeat scroll 0 0;
+        @include padding(12 20);
+        @include margin-top(10);
+        color: $white !important;
+        width: calc(50% - 5px); 
+        @media #{$media-tablet} {
+            width: calc(100% - 0px);
+        }
+    }
+    &-action {
+        width: calc(50% - 5px);
+        text-align: center;
+        background: #f58700 none repeat scroll 0 0;
+        @include margin-top(10);
+        
+        @media #{$media-tablet} {
+            width: calc(100% - 0px);
+        }
+        a {
+            @include padding(15 0);
+            background: #fb4d66 none repeat scroll 0 0;
+            display: block;
+            @include transition(all 0.3s ease-in-out);
+            position: relative;
+            &:hover, &:focus {
+                background: $blue none repeat scroll 1 0;
+                @include transition(all 0.3s ease-in-out);
+            }
+            
+            span { 
+                background: $white;
+                position: absolute;
+                padding: 1px 9px;
+                border-radius: 6px;
+                left: auto;
+                top: 4px;  
+                color: #000000;
+                @include font-size(12);
+                text-transform: none;
+                margin-left: 5px; 
+                
+                &.new--highlighter {
+                    -webkit-animation-name: newHighlighter;  
+                    -webkit-animation-duration: 2.5s;  
+                    animation-name: newHighlighter;
+                    animation-duration: 2.5s;
+                    animation-iteration-count: infinite; 
+                    
+                    @-webkit-keyframes newHighlighter {
+                        0%   {background-color:red;}
+                        25%  {background-color:yellow;}
+                        50%  {background-color:orange; }
+                        75%  {background-color:pink;}
+                        100% {background-color:red;}
+                    }
+  
+                    @keyframes newHighlighter {
+                        0%   {background-color:red;}
+                        25%  {background-color:yellow;}
+                        50%  {background-color:orange;}
+                        75%  {background-color:pink;}
+                        100% {background-color:red;}
+                    }
+                }
+            }
+        }
+    }
     a {
         color: $white !important;
         text-transform: uppercase;

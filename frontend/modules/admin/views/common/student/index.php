@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
+use common\models\Student;
 
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
@@ -247,7 +248,7 @@ $this->registerJs('CommonStudentController.export();');
                                         'hall-ticket' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                         'id-card' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole(),
                                         'print' => Yii::$app->user->hasSuperAdminRole() || Yii::$app->user->hasAdminRole() ||
-                                                    Yii::$app->user->hasOnDemandMakerRole(),
+                                                    Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole(),
                                         'transaction' => Yii::$app->user->hasAccountantRole()
                                     ],
                                     'template' => '{view}{bookStatus}{delete}{hall-ticket}{id-card}{transaction}{print}',
@@ -274,7 +275,7 @@ $this->registerJs('CommonStudentController.export();');
                                             ]) : '';
                                         },
                                         'id-card' => function ($url, $model, $key) {
-                                            return ($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED && empty($model->existing_learner)) ? Html::a('<i class="fa fa-print"></i>', yii\helpers\Url::toRoute(['student/id-card', 'guid' => $model->guid]), [
+                                            return (in_array($model->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) && empty($model->existing_learner)) ? Html::a('<i class="fa fa-print"></i>', yii\helpers\Url::toRoute(['student/id-card', 'guid' => $model->guid]), [
                                                         'target' => '_blank',
                                                         'title' => Yii::t('yii', 'I Card'),
                                                         'class' => 'icons__download',

@@ -59,6 +59,10 @@ class AdminSidebarWidget extends Widget
         }
         else if (Yii::$app->user->hasStudyCenterRole()) {
             $this->studyCenterMenu();
+        }elseif (Yii::$app->user->hasNepiaMakerRole()) {
+            $this->nepiaMakerMenu();
+        }elseif (Yii::$app->user->hasNepiaCheckerRole()) {
+            $this->nepiaCheckerMenu();
         }
     }
     public function subAdminMenu()
@@ -183,6 +187,34 @@ class AdminSidebarWidget extends Widget
         ];
     }
     
+    public function nepiaCheckerMenu()
+    {
+        $this->menu = [
+            'dashboard' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/admin/home/index']),
+                'name' => 'Dashboard'
+            ],
+            'student' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Student Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/nepia/checker']),
+                        'name' => 'Paid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/nepia/checker/approved']),
+                        'name' => 'Approved',
+                    ],
+                ]
+            ],
+        ];
+    }
+    
     public function onDemandMenu()
     {
         $this->menu = [
@@ -204,6 +236,39 @@ class AdminSidebarWidget extends Widget
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/ondemand/maker/approved']),
+                        'name' => 'Approved',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/ondemand/maker/toc']),
+                        'name' => 'Export',
+                    ],
+                ]
+            ],
+        ];
+    }
+    
+    public function nepiaMakerMenu()
+    {
+        $this->menu = [
+            'dashboard' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/admin/home/index']),
+                'name' => 'Dashboard'
+            ],
+            'student' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Student Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/nepia/maker']),
+                        'name' => 'Paid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/nepia/maker/approved']),
                         'name' => 'Approved',
                     ]
                 ]
@@ -394,11 +459,11 @@ class AdminSidebarWidget extends Widget
                     ],
                 ]
             ],
-//            'eservice' => [
-//                'icon' => 'fa fa-universal-access',
-//                'url' => Url::toRoute(['/admin/eservice/index']),
-//                'name' => 'E-Service'
-//            ],
+            'eservice' => [
+                'icon' => 'fa fa-universal-access',
+                'url' => Url::toRoute(['/admin/eservice/index']),
+                'name' => 'E-Service'
+            ],
             'master' => [
                 'icon' => 'fa fa-server',
                 'url' => 'javascript:void()',
@@ -548,7 +613,7 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/modules/maker/admission-export']),
                         'name' => 'Export',
-                    ]
+                    ],
                    
                 ]
             ],
@@ -578,11 +643,7 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/admin/modules/verifier/approved']),
                         'name' => 'Approved',
                     ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/admin/modules/verifier/admission-export']),
-                        'name' => 'Export',
-                    ],
+                   
                 ]
             ],
         ];

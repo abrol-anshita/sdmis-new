@@ -20,7 +20,7 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '15321478064116',
+    'cacheBustingTimestamp' => '15321478064122',
     'master.password' => 'ispl@nios!20!*!',
     
     'paginationLimit' => 50,
@@ -189,4 +189,5 @@ return [
     ],
     'existing.learner.exam.date' => "+1 days",
     'nonexisting.learner.exam.date' => "+6 days",
+    'hashKey' => "eqwewq4234sdvsdffdsfdsfdsf",
 ];

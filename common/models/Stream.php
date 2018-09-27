@@ -25,6 +25,7 @@ class Stream extends BaseStream
     
     const STREAM1_BLOCK1_ENDTIME = '2018-09-15 24:00:00';
     const STREAM1_BLOCK1_CODE = 1;
+    const STREAM1_BLOCK1_ENDTIME_KERALA = '2018-10-15 24:00:00';
 
     /**
      * @inheritdoc
@@ -85,10 +86,16 @@ class Stream extends BaseStream
         ]);
         
         $stream = [];
-        foreach($streams as $list) {
-            $stream[$list['code']] = $list['name'];
+        foreach ($streams as $list) {
+            if (isset($params['showBlock']) && $params['showBlock'] && $list['code'] == self::STREAM_1CODE) {
+                $stream[$list['code'] . '' . Block::BLOCK_1CODE] = $list['name'] . '- Block 1';
+                $stream[$list['code'] . '' . Block::BLOCK_2CODE] = $list['name'] . '- Block 2';
+            }
+            else {
+                $stream[$list['code']] = $list['name'];
+            }
         }
-        
+
         return $stream;
     }
     

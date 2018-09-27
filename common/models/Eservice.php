@@ -15,6 +15,7 @@ class Eservice extends BaseEservice
 {
     const ADMISSION = 1;
     const EXAMINATION = 2;
+    const ADD_SUBJECT = 1;
     
     /**
      * @inheritdoc
@@ -60,6 +61,11 @@ class Eservice extends BaseEservice
             $modelAQ->andWhere($tableName.'.title =:title', [':title' => $params['title']]);
         }
         
+        if (isset($params['joinEServiceDetail'])) {
+            $modelAQ->innerJoin('eservice_detail', 'eservice_detail.eservice_id = eservice.id');
+            $modelAQ->andWhere('eservice_detail.with_effect_date >=:withEffectDate', [':withEffectDate' => date('Y-m-d')]);
+        }
+        
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -86,4 +92,42 @@ class Eservice extends BaseEservice
             self::EXAMINATION => 'Examination',
         ];
     }
+    
+    public static function getAllEservices($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'title', 'eservice.id', 'eservice_detail.fee'
+            ],
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => 'all',
+            'joinEServiceDetail' => TRUE
+        ];
+        $eservices = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        return $eservices;
+    }
+    
+    public static function checkMaximumSubjectValidation($mainSubjectsCount, $tocSubjectsCount){
+        $courseCode =  Yii::$app->student->identity->course_code;
+        if(Yii::$app->student->identity->part_admission == ListType::PART_ADMISSION_NO){
+           $courseMaxSubjects = Course::getCourseMaximumSubjects($courseCode);
+        }else{
+           $courseMaxSubjects = Course::getCoursePartAdmissionMaxSubjects($courseCode); 
+        }
+        if($mainSubjectsCount + $tocSubjectsCount > $courseMaxSubjects){
+            return false;
+        }
+        return true;
+    }
+    
+     public static function calculateEserviceFees($eserviceId, $noOfUnits){
+        $feeDetails = EserviceDetail::findByEserviceId($eserviceId);
+        $totalFees = $noOfUnits * $feeDetails['fee'];
+        $eserviceFeeDetails['totalFee'] = $totalFees;
+        $eserviceFeeDetails['unitRate'] = $feeDetails['fee'];
+        $eserviceFeeDetails['noOfUnits'] = $noOfUnits;
+        return $eserviceFeeDetails;
+    }
+    
 }
