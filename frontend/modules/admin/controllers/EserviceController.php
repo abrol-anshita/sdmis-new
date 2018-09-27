@@ -4,7 +4,6 @@ namespace frontend\modules\admin\controllers;
 
 use Yii;
 use common\models\Eservice;
-use common\models\search\EserviceSearch;
 use common\models\caching\ModelCache;
 use common\models\Permission;
 
@@ -25,7 +24,7 @@ class EserviceController extends AdminController
 
     public function actionIndex()
     {
-        $searchModel = new EserviceSearch();
+        $searchModel = new \common\models\search\EserviceSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         return $this->render('index', [
             'searchModel' => $searchModel,
