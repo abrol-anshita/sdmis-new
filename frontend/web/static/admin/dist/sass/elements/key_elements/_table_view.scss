@@ -787,4 +787,18 @@
         }
         /* End table secondary markup */
     }
+    &--additionalOptions {
+        @include flexbox();
+        @include justify-content(space-between);
+        @include align-items(center);
+        @include padding(10px);
+        @media #{$media-ipadSmall} {
+            @include flex-direction(column,vertical);
+            @include justify-content(flex-start);
+        }
+        .chosen-container-single {
+            max-width: 300px;
+            margin-top: 10px;
+        }
+    }
 }

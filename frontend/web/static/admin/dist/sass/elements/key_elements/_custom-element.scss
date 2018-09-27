@@ -1,7 +1,7 @@
 .badge_color__element {
+    @include border-radius(10px);
+    margin: 10px 10px 0;
     position: relative;
-    margin-left: 10px;
-    margin-right: 10px;
-    border-radius: 10px;
     padding: 3px 10px;
+    float: left;
 }
