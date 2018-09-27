@@ -663,7 +663,6 @@ class Student extends BaseStudent implements IdentityInterface
             throw new \components\exceptions\AppException("Oops! Student block details can not be blank. While generating enrollment number.");
         }
         
-        $block2 = Block::BLOCK_2CODE;
         $buildStr = $studentModel->streamCode->enrolment_code . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
         
         // Regional Code : 100 Then search enrollment  108 for enrollment.
