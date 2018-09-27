@@ -291,14 +291,14 @@ $this->registerJs('CommonStudentController.listing();');
                                             ]) : '';
                                         },
                                         'hall-ticket' => function ($url, $model, $key) {
-                                            return ($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED) ? Html::a('<i class="fa fa-ticket"></i>', yii\helpers\Url::toRoute(['student/hall-ticket', 'guid' => $model->guid]), [
+                                            return ($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED) ? Html::a('<i class="fa fa-ticket"></i>', yii\helpers\Url::toRoute([$url.'/hall-ticket', 'guid' => $model->guid]), [
                                                         'target' => '_blank',
                                                         'title' => Yii::t('yii', 'Hall Ticket'),
                                                         'class' => 'icons__mark',
                                             ]) : '';
                                         },
                                         'id-card' => function ($url, $model, $key) {
-                                            return (in_array($model->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) && empty($model->existing_learner)) ? Html::a('<i class="fa fa-print"></i>', yii\helpers\Url::toRoute(['student/id-card', 'guid' => $model->guid]), [
+                                            return (in_array($model->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) && empty($model->existing_learner)) ? Html::a('<i class="fa fa-print"></i>', yii\helpers\Url::toRoute([$url.'/id-card', 'guid' => $model->guid]), [
                                                         'target' => '_blank',
                                                         'title' => Yii::t('yii', 'I Card'),
                                                         'class' => 'icons__download',

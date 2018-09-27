@@ -321,7 +321,7 @@ class EmailComponent extends \yii\base\Component
             $email->setFrom($params['fromEmail'], $params['fromName']);
             $email->setSubject($params['subject']);
             if (isset($params['bccEmail']) && !empty($params['bccEmail'])) {
-                $email->setBccSettings(TRUE, $params['bccEmail']);
+                $email->addBcc($params['bccEmail']);
             }
             if (is_array($params['toEmail']) && count($params['toEmail']) > 0) {
                 $email->addTos($params['toEmail']);

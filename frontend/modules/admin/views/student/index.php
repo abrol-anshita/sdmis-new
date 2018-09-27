@@ -11,6 +11,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider,
                 'title' => $this->title,
+                'url' => 'student',
                 'actionUrl' => 'student/view-details'
             ]);
             ?>
