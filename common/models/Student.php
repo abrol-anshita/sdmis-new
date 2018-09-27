@@ -673,7 +673,7 @@ class Student extends BaseStudent implements IdentityInterface
         
         if ($preview) {
             if ($studentModel->block_code == Block::BLOCK_2CODE) {
-                $queryData = "SELECT CONCAT('$buildStr', RPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),6))+1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = {$courseCode} AND {$condition} AND stream_code = {$streamCode} AND block_code = {$blockCode} AND existing_learner = 0";
+                $queryData = "SELECT CONCAT('$buildStr', RPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),4))+1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = {$courseCode} AND {$condition} AND stream_code = {$streamCode} AND block_code = {$blockCode} AND existing_learner = 0";
             }
             else {
                 $queryData = "SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0))+1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = {$courseCode} AND {$condition} AND stream_code = {$streamCode} AND block_code ={$blockCode} AND existing_learner = 0";
