@@ -101,7 +101,7 @@ class ActionLog extends BaseActionLog
     }
     
     /**
-     * Get the device type viw mobileDetect component.
+     * Get the device type via mobileDetect component.
      * @return type
      */
     public static function getDeviceType()
