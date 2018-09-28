@@ -236,30 +236,13 @@ $this->registerJs('CommonStudentController.listing();');
                                     },
                                 ],
                                 [
-                                    'attribute' => 'verified_by',
+                                    'attribute' => 'admin_action',
                                     'filter' => false,
+                                    'format' => 'raw',
                                     'visible' => (Yii::$app->user->hasAdminRole()),
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        return isset($model->verifiedBy->username) ? $model->verifiedBy->username: '';
-                                    }
-                                ],
-                                [
-                                    'attribute' => 'approved_by',
-                                    'filter' => false,
-                                    'visible' => (Yii::$app->user->hasAdminRole()),
-                                    'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return isset($model->approvedBy->username) ? $model->approvedBy->username: '';
-                                    }
-                                ],
-                                [
-                                    'attribute' => 'rejected_by',
-                                    'filter' => false,
-                                    'visible' => (Yii::$app->user->hasAdminRole()),
-                                    'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return isset($model->rejectedBy->username) ? $model->rejectedBy->username: '';
+                                        return Html::a("<span class='badge badge-info'><span class='title'>View Detail</span></span>", [yii\helpers\Url::toRoute(['action-log/index', 'guid' => $model->guid])], ['class' => 'FeeDetail', 'title' => 'View Detail', 'target' => '_blank']);
                                     }
                                 ],
                                 [

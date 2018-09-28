@@ -107,6 +107,9 @@ return [
         ],
         'qrcode' => [
             'class' => '\Da\QrCode\Component\QrCodeComponent'
+        ],
+        'mobileDetect' => [
+            'class' => '\ezze\yii2\mobiledetect\MobileDetect'
         ]
     ]
 ];
