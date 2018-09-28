@@ -14,6 +14,37 @@ if(!$studentPhoto) {
 if (!components\Helper::isUrlExist($studentPhoto)) {
     $studentPhoto = Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png';
 }
+
+$params = [
+    'enrollmentNo' => Yii::$app->security->hashData($student['ROLLNO_N'], Yii::$app->params['hashKey']), 
+    'Course' => Yii::$app->security->hashData(Course::getNameByCode($student['COURSE_CODE']), Yii::$app->params['hashKey']), 
+    'Name' => Yii::$app->security->hashData($student['NAME'], Yii::$app->params['hashKey']), 
+    'FatherName' => Yii::$app->security->hashData($student['FNAME'], Yii::$app->params['hashKey']),
+    'ExamCenterCode' => Yii::$app->security->hashData($student['CENT'], Yii::$app->params['hashKey']),
+    'Photo' => Yii::$app->security->hashData($studentPhoto, Yii::$app->params['hashKey']),  
+];
+if(!empty($student['EX_SUB1'])){
+    $params['subject1'] = Yii::$app->security->hashData($student['EX_SUB1'].'-'.$student['SUBNAME1'], Yii::$app->params['hashKey']);
+}
+if(!empty($student['EX_SUB2'])){
+    $params['subject2'] = Yii::$app->security->hashData($student['EX_SUB2'].'-'.$student['SUBNAME2'], Yii::$app->params['hashKey']);
+}
+if(!empty($student['EX_SUB3'])){
+    $params['subject3'] = Yii::$app->security->hashData($student['EX_SUB3'].'-'.$student['SUBNAME3'], Yii::$app->params['hashKey']);
+}
+if(!empty($student['EX_SUB4'])){
+    $params['subject4'] = Yii::$app->security->hashData($student['EX_SUB4'].'-'.$student['SUBNAME4'], Yii::$app->params['hashKey']);
+}
+if(!empty($student['EX_SUB5'])){
+    $params['subject5'] = Yii::$app->security->hashData($student['EX_SUB5'].'-'.$student['SUBNAME5'], Yii::$app->params['hashKey']);
+}
+if(!empty($student['EX_SUB6'])){
+    $params['subject6'] = Yii::$app->security->hashData($student['EX_SUB6'].'-'.$student['SUBNAME6'], Yii::$app->params['hashKey']);
+}
+if(!empty($student['EX_SUB7'])){
+    $params['subject7'] = Yii::$app->security->hashData($student['EX_SUB7'].'-'.$student['SUBNAME7'], Yii::$app->params['hashKey']);
+}
+$params = serialize($params); 
 ?>
 
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
@@ -147,13 +178,7 @@ if (!components\Helper::isUrlExist($studentPhoto)) {
                                     </table>
                                 </td>
                                 <td style="width: 18%; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left">
-                                    <img align="center" src="<?= yii\helpers\Url::toRoute(['/search/qrcode', 
-                                                            'rollNo' => Yii::$app->security->hashData($student['ROLLNO_N'], Yii::$app->params['hashKey']), 
-                                                            'course' => Yii::$app->security->hashData(Course::getNameByCode($student['COURSE_CODE']), Yii::$app->params['hashKey']), 
-                                                            'name' => Yii::$app->security->hashData($student['NAME'], Yii::$app->params['hashKey']), 
-                                                            'fname' => Yii::$app->security->hashData($student['FNAME'], Yii::$app->params['hashKey']),
-                                                            'examCenterCode' => Yii::$app->security->hashData($student['CENT'], Yii::$app->params['hashKey'])
-                                                                ]);?>"
+                                    <img align="center" src="<?= yii\helpers\Url::toRoute(['/search/qrcode', 'params' => $params]);?>"
                                     />
                                 </td>
                                 <td style="width:18%;  padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; color:#000;" align="center" valign="top">

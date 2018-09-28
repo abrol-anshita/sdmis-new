@@ -935,8 +935,8 @@ class PaymentController extends HomeController
             $params = null;
         }
         
-        //$fees = $params['fees'] ;
-        $fees = 1;
+        $fees = $params['fees'] ;
+        //$fees = 1;
         if (empty($fees) || empty($fees)) {
             throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
         }

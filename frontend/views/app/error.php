@@ -19,6 +19,6 @@ $this->title = $name;
         
     </div>
     <div class="error__theme__action">
-        <a href="<?= \Yii::$app->homeUrl ?>"><i class="fa fa-home"></i> Home</a>
+        <a href="<?= \Yii::$app->request->referrer ?>"><i class="fa fa-home"></i> Home</a>
     </div>
 </div>

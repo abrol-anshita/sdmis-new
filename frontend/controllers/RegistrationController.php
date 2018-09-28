@@ -800,22 +800,14 @@ class RegistrationController extends AppController {
         ];
     }
 
-    public function actionCheckExamCenterStatus() {
+    public function actionCheckExamCenterStatus() 
+    {
         if (Yii::$app->request->isAjax) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            $subjects = \common\models\StudentSubject::findByStudentId($this->studentId, [
-                        'resultCount' => 'all'
-            ]);
-            $subjects = \yii\helpers\ArrayHelper::getColumn($subjects, 'subject_code');
-
             $examSubjects = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
                         'resultCount' => 'all'
             ]);
-            $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
-
-            $result = array_diff($subjects, $examSubjects);
-
-            if (empty($result)) {
+            if (!empty($examSubjects)) {
                 return [
                     'status' => 1
                 ];
@@ -826,7 +818,8 @@ class RegistrationController extends AppController {
         }
     }
 
-    public function actionGetStudyCenter() {
+    public function actionGetStudyCenter() 
+    {
         if (Yii::$app->request->isAjax) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             $postData = Yii::$app->request->post();

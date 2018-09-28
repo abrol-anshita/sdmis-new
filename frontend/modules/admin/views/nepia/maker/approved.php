@@ -10,6 +10,7 @@ $this->title = 'Approved Student Manager';
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider,
                 'title' => $this->title,
+                'url' => 'nepia/maker',
                 'actionUrl' => 'nepia/maker/view-details',
                 'searchUrl' => 'nepia/maker/approved',
                 'exportUrl' => 'nepia/maker/download',

@@ -61,12 +61,14 @@ class Eservice extends BaseEservice
             $modelAQ->andWhere($tableName.'.title =:title', [':title' => $params['title']]);
         }
         
-        if (isset($params['joinEServiceDetail'])) {
+        if (isset($params['joinEserviceDetail'])) {
             $modelAQ->innerJoin('eservice_detail', 'eservice_detail.eservice_id = eservice.id');
-            $modelAQ->andWhere('eservice_detail.with_effect_date >=:withEffectDate', [':withEffectDate' => date('Y-m-d')]);
+            $modelAQ->andWhere('eservice_detail.with_effect_date <=:withEffectDate', [':withEffectDate' => date('Y-m-d')]);
+            $modelAQ->andWhere('eservice_detail.is_active =:isActive', [':isActive' => caching\ModelCache::IS_ACTIVE_YES]);
+            $modelAQ->andWhere('eservice_detail.is_deleted =:isDeleted', [':isDeleted' => caching\ModelCache::IS_DELETED_NO]);
         }
         
-
+        //echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
@@ -102,7 +104,8 @@ class Eservice extends BaseEservice
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultCount' => 'all',
-            'joinEServiceDetail' => TRUE
+            'joinEserviceDetail' => TRUE,
+            'orderBy' => ['eservice_detail.id' => SORT_DESC]
         ];
         $eservices = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         return $eservices;

@@ -571,6 +571,11 @@ class AdminSidebarWidget extends Widget
                     ],
                 ]
             ],
+            'transaction' => [
+                'icon' => 'fa fa-money',
+                'url' => Url::toRoute(['/admin/transaction/index']),
+                'name' => 'Transaction Status'
+            ],
             
         ];
     }
