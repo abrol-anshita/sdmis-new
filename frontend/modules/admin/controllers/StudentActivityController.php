@@ -3,18 +3,18 @@
 namespace frontend\modules\admin\controllers;
 
 use Yii;
-use common\models\ActionLog;
 use common\models\Student;
-use common\models\search\ActionLogSearch;
+use common\models\search\StudentActivitySearch;
 use common\models\caching\ModelCache;
 
 /**
- * Description of ActionLogController
+ * Description of StudentActivityController
  *
  * @author Nitish Mallick
  */
-class ActionLogController extends AdminController
+class StudentActivityController extends AdminController
 {
+
     public function beforeAction($action)
     {
         if (!Yii::$app->user->hasAdminRole()) {
@@ -26,23 +26,24 @@ class ActionLogController extends AdminController
     public function actionIndex($guid)
     {
         $model = $this->findByModel($guid);
-        $searchModel = new ActionLogSearch;
+        
+        $searchModel = new StudentActivitySearch;
         $searchModel->student_id = $model->id;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('index', [
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider
         ]);
     }
-    
+
     public function findByModel($guid)
     {
-        $stdParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
-        $model = Student::findByGuid($guid, $stdParams);
+        $model = Student::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
         if ($model === NULL) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            throw new \components\exceptions\AppException("Oops! You are trying to access student doesn't exist or deleted.");
         }
         return $model;
     }
+
 }

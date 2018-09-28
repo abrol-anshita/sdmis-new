@@ -8,7 +8,7 @@ use yii\helpers\Json;
 use common\models\Student;
 use common\models\Stream;
 use common\models\Permission;
-use common\models\ActionLog;
+use common\models\StudentActivity;
 /**
  * Description of StudentController
  *
@@ -246,11 +246,11 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
 
                 (new \common\models\Notification)->saveNotification($data);
                 
-                $actionLogData = [
+                (new StudentActivity)->saveLog([
                     'student_id' => $model->id,
                     'application_status' => $model->application_status,
-                ];
-                (new \common\models\ActionLog())->saveActionLog($actionLogData);
+                    'user_by' => Yii::$app->user->id
+                ]);
             }
         }
         catch (\Exception $ex) {
@@ -535,11 +535,11 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 ];
                 (new \common\models\Notification)->saveNotification($data);
                 
-                $actionLogData = [
+                (new StudentActivity)->saveLog([
                     'student_id' => $model->id,
                     'application_status' => $model->application_status,
-                ];
-                (new \common\models\ActionLog())->saveActionLog($actionLogData);
+                    'user_by' => Yii::$app->user->id
+                ]);
             }
         }
         catch (\Exception $ex) {
@@ -592,11 +592,11 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                         (new Student)->generateOtherStreamEnrollment($studentModel->id);
                     }
                     
-                    $actionLogData = [
+                    (new StudentActivity)->saveLog([
                         'student_id' => $studentModel->id,
                         'application_status' => $studentModel->application_status,
-                    ];
-                    (new \common\models\ActionLog())->saveActionLog($actionLogData);
+                        'user_by' => Yii::$app->user->id
+                    ]);
                 }
                 $transaction->commit();
             }
@@ -736,11 +736,11 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                     (new \common\models\Notification)->saveNotification($data);
                 }
                 
-                $actionLogData = [
+                (new StudentActivity)->saveLog([
                     'student_id' => $model->id,
                     'application_status' => $model->application_status,
-                ];
-                (new \common\models\ActionLog())->saveActionLog($actionLogData);
+                    'user_by' => Yii::$app->user->id
+                ]);
             }
             $transaction->commit();
         }
@@ -1079,11 +1079,11 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                         ];
                         (new \common\models\Notification)->saveNotification($data);
                         
-                        $actionLogData = [
+                        (new StudentActivity)->saveLog([
                             'student_id' => $model->id,
                             'application_status' => $model->application_status,
-                        ];
-                        (new \common\models\ActionLog())->saveActionLog($actionLogData);
+                            'user_by' => Yii::$app->user->id
+                        ]);
                 }
             }
             $transaction->commit();

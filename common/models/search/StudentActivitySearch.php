@@ -4,13 +4,13 @@ namespace common\models\search;
 use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use common\models\ActionLog;
+
 /**
- * Description of ActionLogSearch
+ * Description of StudentActivitySearch
  *
  * @author Nitish Mallick
  */
-class ActionLogSearch extends ActionLog
+class StudentActivitySearch extends \common\models\StudentActivity
 {
     /**
      * @inheritdoc
@@ -18,7 +18,7 @@ class ActionLogSearch extends ActionLog
     public function rules()
     {
         return [
-            [['device_type', 'ip_address', 'browser_name', 'created_on'], 'string'],
+            [['device_type', 'ip_address', 'useragent', 'created_on'], 'string'],
             [['student_id', 'application_status', 'user_by'], 'integer'],
         ];
     }    
@@ -40,7 +40,7 @@ class ActionLogSearch extends ActionLog
      */
     public function search($params)
     {
-        $query = ActionLog::find();
+        $query = StudentActivity::find();
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -56,10 +56,10 @@ class ActionLogSearch extends ActionLog
             'application_status' => $this->application_status,
             'user_by' => $this->user_by,
             'device_type' => $this->device_type,
-            'browser_name' => $this->browser_name
+            'useragent' => $this->useragent
         ]);
-        $query->andFilterWhere(['like', 'action_log.ip_address', $this->ip_address]);
-        $query->andFilterWhere(['like', 'action_log.created_on', $this->created_on]);
+        $query->andFilterWhere(['like', 'ip_address', $this->ip_address]);
+        $query->andFilterWhere(['like', 'created_on', $this->created_on]);
 
         return $dataProvider;
     }

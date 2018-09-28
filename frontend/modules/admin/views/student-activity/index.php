@@ -1,9 +1,8 @@
 <?php
 
-use yii\helpers\Html;
 use yii\grid\GridView;
 
-$this->title = 'Admin Action Logs';
+$this->title = 'Student Activity';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
@@ -91,11 +90,6 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                     ],
                                     [
                                         'attribute' => 'ip_address',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                    ],
-                                    [
-                                        'attribute' => 'browser_name',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
