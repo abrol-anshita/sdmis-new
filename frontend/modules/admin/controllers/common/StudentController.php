@@ -525,8 +525,6 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         }
 
         try {
-            $model->rejected_by = Yii::$app->user->id;
-            $model->rejected_on = time();
             $model->application_status = Student::APPLICATION_STATUS_REJECTED;
             if($model->save(TRUE, ['application_status'])) {
                 $data = [
@@ -581,8 +579,6 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             }
             $transaction = \Yii::$app->db->beginTransaction();
             try {
-                $studentModel->approved_by = Yii::$app->user->id;
-                $studentModel->approved_on = time();
                 $studentModel->application_status = Student::APPLICATION_STATUS_APPROVED;
                 $updateAttr = ['application_status'];
                 if ($studentModel->save(TRUE, $updateAttr)) {
@@ -645,8 +641,6 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             if ($model->application_status == \common\models\Student::APPLICATION_STATUS_VERIFIED) {
                 throw new \components\exceptions\AppException('Oops! Student admission has been already verified.');
             }
-            $model->verified_by = Yii::$app->user->id;
-            $model->verified_on = time();
             $model->application_status = \common\models\Student::APPLICATION_STATUS_VERIFIED;
             $updateAttr = ['application_status'];
         }
@@ -679,8 +673,6 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 throw new \components\exceptions\AppException('Oops! Student admission has been already approved.');
             }
             
-            $model->approved_by = Yii::$app->user->id;
-            $model->approved_on = time();
             $model->application_status = $applicationStatus;
             $updateAttr = ['application_status'];
         }
@@ -1062,8 +1054,6 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 throw new \components\exceptions\AppException('Oops! Student admission has been already pending.');
             }
             
-            $model->verified_by = NULL;
-            $model->verified_on = NULL;
             $model->application_status = Student::APPLICATION_STATUS_PENDING;
             $updateAttr = ['application_status'];
         }
