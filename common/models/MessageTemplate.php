@@ -12,22 +12,24 @@ class MessageTemplate extends BaseMessageTemplate
     const TEMPLATE_SMS = 'SMS';
     const TEMPLATE_DOC_REASON = 'DOC';
     
+   
+    
+    const SERVICE_ENROLLMENT_GENERATION = 'ENROLLMENT';
+    const SERVICE_BOOK_SENT = 'SENT_BOOK';
+    
+
+    
+    ////////////////////////////////////////////////////////
     const SERVICE_OTP = 'OTP';
     const SERVICE_LOGIN_DETAIL = 'LOGIN';
     const SERVICE_RESET_PASSWORD = 'RESET_PASSWORD';
-    const SERVICE_PAYMENT_SUCCESS = 'PAYMENT';
-    const SERVICE_ENROLLMENT_GENERATION = 'ENROLLMENT';
-    const SERVICE_BOOK_SENT = 'SENT_BOOK';
     const SERVICE_REGISTRATION_REJECT = 'REJECTED';
     const SERVICE_DOCUMENT_REQUIRED = 'DOC_REQUIRED';
-    const SERVICE_SHORT_FEE = 'SHORT_FEE';
     const SERVICE_PROVISIONAL_APPROVE = 'PROVISIONAL_CONFIRMED';
     const SERVICE_CONFIRM_ADMISSION = 'CONFIRMED';
-    const SERVICE_TRANSACTION_SUCCESS = 'TRANSACTION';
-    
-    ////////////////////////////////////////////////////////
-    const SHORT_FEE_TRANSACTION = 'SHORT_FEE_TXN';
-    const RE_APPEAR_TRANSACTION = 'RE_APPEAR_TXN';
+    const SERVICE_SHORT_FEE_TRANSACTION = 'SHORT_FEE_TXN';
+    const SERVICE_RE_APPEAR_TRANSACTION = 'RE_APPEAR_TXN';
+    const SERVICE_PAYMENT_SUCCESS = 'PAYMENT';
 
     /**
      * @inheritdoc
@@ -60,7 +62,9 @@ class MessageTemplate extends BaseMessageTemplate
             self::SERVICE_SHORT_FEE => 'Short Fee',
             self::SERVICE_PROVISIONAL_APPROVE => 'Provisional Confirmed',
             self::SERVICE_CONFIRM_ADMISSION => 'Confirmed Admission',
-            self::SERVICE_TRANSACTION_SUCCESS => 'Transaction'
+            self::SERVICE_TRANSACTION_SUCCESS => 'Transaction',
+            self::SERVICE_RE_APPEAR_TRANSACTION => 'Re appear',
+            self::SERVICE_SHORT_FEE_TRANSACTION => 'Short Fees'
         ];
 
         return $services[$key];

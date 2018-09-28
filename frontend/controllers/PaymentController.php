@@ -18,7 +18,6 @@ class PaymentController extends HomeController
 {
 
     private $payuObj;
-    private $iciciObj;
     private $studentId = 0;
     private $_studentModel = NULL;
     const PAYMENT_SUCCESS = 'success';
@@ -447,6 +446,7 @@ class PaymentController extends HomeController
             $transactionModel->response = \yii\helpers\Json::encode($params);
             if ($transactionModel->save() && $params['status'] == self::PAYMENT_SUCCESS) {
                 Student::processAfterShortFeePayment($transactionModel->student_fees_id);
+                Yii::$app->email->sendTransactionSuccessEmail($transactionModel->id);
             }
 
             $transaction->commit();
@@ -522,6 +522,8 @@ class PaymentController extends HomeController
 
                 // add record in examOnDemand
                 \common\models\ExamOnDemand::addReappearRecord($transactionModel->requested_data);
+                
+                \Yii::$app->email->sendTransactionSuccessEmail($transactionModel->id);
             }
 
 

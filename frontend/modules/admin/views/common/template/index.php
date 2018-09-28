@@ -71,7 +71,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                 'visible' => (isset($source) && $source == 'email') ? TRUE : FALSE,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                   //return !empty($model->service)? \common\models\MessageTemplate::getServiceName($model->service) : '';
+                                                   return !empty($model->service)? \common\models\MessageTemplate::getServiceName($model->service) : '';
                                                 },
                                             ],
                                             [
