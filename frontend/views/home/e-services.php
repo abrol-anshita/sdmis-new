@@ -29,7 +29,7 @@
                                                             <td><?= $eservice['fee']; ?></td>
                                                             <td>
                                                                 <div class="is__button__container--right">
-                                                                    <a href="javascript:;" class="button button--right-res-full button--small blue">Edit</a>
+                                                                    <a href="/eservice/add-subject" class="button  button--small blue">Edit</a>
                                                                 </div>
                                                             </td> 
                                                         </tr>
