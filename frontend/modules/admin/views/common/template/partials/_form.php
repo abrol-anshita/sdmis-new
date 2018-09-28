@@ -20,8 +20,8 @@ $form = ActiveForm::begin([
         $form->field($model, 'title')->textInput([
             'autofocus' => true,
             'class' => 'c9n-ippt',
-            'placeholder' => 'Title'
-        ])->label('Title')
+            'placeholder' => ($source == 'email' ? 'Subject' : 'Title')
+        ])->label(($source == 'email' ? 'Subject' : 'Title'))
         ?>
     </div>
     <div class="col-md-6 col-xs-12">
@@ -35,13 +35,26 @@ $form = ActiveForm::begin([
         ?>
     </div>
 </div>
+<?php if($source == 'email'):?>
+<div class="row">
+    <div class="col-md-12 col-xs-12">
+        <?=
+        $form->field($model, 'bcc_email')->textInput([
+            'autofocus' => true,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Bcc Email'
+        ])->label('Bcc Email')
+        ?>
+    </div>
+</div>
+<?php endif;?>
 <div class="row hide">
     <div class="col-md-12 col-sm-12 col-xs-12">
         <span>Tags : <?= implode(' || ',array_values(\Yii::$app->params['template']['keywords'])); ?></span>   
     </div>
 </div>
 
-<div class="row">
+<div class="row has-margin-top-20">
     <div class="col-md-12 col-sm-12 col-xs-12">
 
         <?=

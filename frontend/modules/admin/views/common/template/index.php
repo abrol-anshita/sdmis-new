@@ -57,7 +57,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                             ['class' => 'yii\grid\SerialColumn'],
                                             [
                                                 'attribute' => 'title',
-                                                'label' => 'Subject',
+                                                'label' => (isset($source) && $source == 'email') ? 'Subject' : 'Message',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
@@ -66,11 +66,12 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                             ],
                                             [
                                                 'attribute' => 'service',
-                                                'label' => 'Type',
+                                                'label' => 'Service',
                                                 'filter' => false,
+                                                'visible' => (isset($source) && $source == 'email') ? TRUE : FALSE,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                  //  return !empty($model->service)? \common\models\MessageTemplate::getServiceName($model->type) : '';
+                                                   //return !empty($model->service)? \common\models\MessageTemplate::getServiceName($model->service) : '';
                                                 },
                                             ],
                                             [

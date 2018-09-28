@@ -475,17 +475,17 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/admin/template/email']),
+                        'url' => Url::toRoute(['/admin/template/email/index']),
                         'name' => 'Email'
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/admin/template/sms']),
+                        'url' => Url::toRoute(['/admin/template/sms/index']),
                         'name' => 'Sms'
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/admin/template/reason-message']),
+                        'url' => Url::toRoute(['/admin/template/reason-message/index']),
                         'name' => 'Document'
                     ]
                 ]

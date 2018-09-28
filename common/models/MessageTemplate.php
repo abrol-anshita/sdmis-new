@@ -24,6 +24,10 @@ class MessageTemplate extends BaseMessageTemplate
     const SERVICE_PROVISIONAL_APPROVE = 'PROVISIONAL_CONFIRMED';
     const SERVICE_CONFIRM_ADMISSION = 'CONFIRMED';
     const SERVICE_TRANSACTION_SUCCESS = 'TRANSACTION';
+    
+    ////////////////////////////////////////////////////////
+    const SHORT_FEE_TRANSACTION = 'SHORT_FEE_TXN';
+    const RE_APPEAR_TRANSACTION = 'RE_APPEAR_TXN';
 
     /**
      * @inheritdoc

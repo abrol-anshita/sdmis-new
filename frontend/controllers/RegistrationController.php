@@ -7,6 +7,8 @@ use frontend\models\RegistrationForm;
 use common\models\caching\ModelCache;
 use yii\web\UploadedFile;
 use common\models\Student;
+use common\models\OtpLogs;
+use yii\helpers\ArrayHelper;
 
 /**
  * Description of RegistrationController
@@ -418,69 +420,52 @@ class RegistrationController extends AppController {
         return $str;
     }
 
-    public function actionSendOtp() {
-        if (Yii::$app->request->isAjax) {
-            $postData = Yii::$app->request->post();
-            if (empty($postData['name']) || empty($postData['mobile']) || empty($postData['email'])) {
-                throw new \components\exceptions\AppException('Invalid Args supplied !!');
-            }
+    public function actionSendOtp()
+    {
+        $postData = Yii::$app->request->post();
+        if (empty($postData['name'])) {
+            throw new \components\exceptions\AppException('Oops! Name can not be empty.');
+        }
 
-            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        if (empty($postData['mobile'])) {
+            throw new \components\exceptions\AppException('Oops! Mobile number can not be empty.');
+        }
+
+        if (empty($postData['email'])) {
+            throw new \components\exceptions\AppException('Oops! Email can not be empty.');
+        }
+
+        try {
             $sendOtp = $this->generateAndSendOtp($postData);
-            if ($sendOtp['status'] == 1) {
-                return [
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException("While sending email or otp raise error.");
+        }
+
+        return \components\Helper::outputJsonResponse([
                     'status' => 1,
                     'modal' => $this->renderAjax('partials/_otp_modal'),
                     'emailOtpId' => $sendOtp['emailOtpId'],
                     'mobileOtpId' => $sendOtp['mobileOtpId'],
                     'message' => 'Otp Send successfully to Email: ' . $postData['email'] . ' and Mobile: ' . $postData['mobile']
-                ];
-            }
-
-            return [
-                'status' => 0,
-                'message' => 'Oops!! can\'t sent OTP right now. Please try after sometimes'
-            ];
-        }
+        ]);
     }
 
-    private function generateAndSendOtp($params = []) {
-        if (array_key_exists('email', $params) && !empty($params['email'])) {
-            $emailOtp = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::EMAIL_OTP);
-            //send email
-            $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
-                        'service' => \common\models\MessageTemplate::SERVICE_OTP
-            ]);
-            $templateParams = [
-                'name' => $params['name'],
-                'otp' => $emailOtp[1],
-                'staticPath' => Yii::$app->params['staticHttpPath'],
-                'siteUrl' => \yii\helpers\Url::base(TRUE),
-                'content' => $templateModel['template']
-            ];
-            $emailParams = [
-                'fromName' => 'NIOS TEAM',
-                'fromEmail' => 'admin@nios.ac.in',
-                'toName' => $params['name'],
-                'toEmail' => $params['email'],
-                'template' => !empty($templateModel['template']) ? Yii::$app->template->GenerateTemplate($templateParams) : Yii::$app->template->OtpSmsMessage($emailOtp[1]),
-                'subject' => 'OTP for verification'
-            ];
-            Yii::$app->sendgrid->sendEmail($emailParams);
-        }
-        if (array_key_exists('mobile', $params) && !empty($params['mobile'])) {
-            $mobileOtp = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP);
-            //send sms
-            $message = Yii::$app->template->OtpSmsMessage($mobileOtp[1]);
-            $smsModel = new \components\Sms();
-            $smsModel->type = \components\Sms::API_SMSBUSINESS;
-            $smsModel->send($params['mobile'], $message);
-        }
+    private function generateAndSendOtp($params = [])
+    {
+        //Send OTP in email
+        $otpLogModel = OtpLogs::generateOtp(OtpLogs::EMAIL_OTP);
+        Yii::$app->email->sendRegistrationOtpEmail($params['email'], $params['name'], $otpLogModel->otp);
+
+        // Send OTP in mobile
+        $mobileOtpModel = OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP);
+        $smsModel = new \components\Sms();
+        $smsModel->type = \components\Sms::API_SMSBUSINESS;
+        $smsModel->send($params['mobile'], $smsModel->__otpTemplate($mobileOtpModel->otp));
 
         return [
-            'status' => 1,
-            'emailOtpId' => !empty($emailOtp[0]) ? $emailOtp[0] : 0,
-            'mobileOtpId' => !empty($mobileOtp[0]) ? $mobileOtp[0] : 0
+            'emailOtpId' => !empty($otpLogModel->id) ? $otpLogModel->id : 0,
+            'mobileOtpId' => !empty($mobileOtpModel->id) ? $mobileOtpModel->id : 0
         ];
     }
 

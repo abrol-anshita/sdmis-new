@@ -1,1 +1,4 @@
- <?= $this->render('/common/template/create.php',['model' => $model]) ?>
+ <?= $this->render('/common/template/create.php',[
+     'model' => $model, 
+     'source' => 'Email'
+]) ?>
