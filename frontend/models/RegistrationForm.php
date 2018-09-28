@@ -3,6 +3,9 @@
 namespace frontend\models;
 
 use Yii;
+use common\models\location\State;
+use common\models\Stream;
+use common\models\Block;
 
 use common\models\Student;
 use common\models\caching\ModelCache;
@@ -615,23 +618,12 @@ class RegistrationForm extends \yii\base\Model {
         if(Yii::$app->student->isGuest && $studentCount >= 3){
             throw new \components\exceptions\AppException('You can register only 3 time with a single mobile No.!!', 501);
         }
-        $dob = date('Y-m-d', strtotime($this->date_of_birth));
-        $maxDateSecondary = date('Y-m-d', strtotime('31-07-2004'));
-        $maxDateSrSecondary = date('Y-m-d', strtotime('31-07-2003'));
-        
-        if(Yii::$app->student->isGuest && $this->course_code == \common\models\Course::SECONDARY && $dob > $maxDateSecondary){
-            throw new \components\exceptions\AppException('Invalid Date of birth. '
-                    . 'The minimum age to take admission in the Secondary Course is 14 years as on 31st July 2018 (born on or before 31.07.2004)', 501);
-        }
-        
-        if(Yii::$app->student->isGuest && $this->course_code == \common\models\Course::SENIOR_SECONDARY && $dob > $maxDateSrSecondary){
-            throw new \components\exceptions\AppException('Invalid Date of birth. '
-                    . 'The minimum age to take admission in the Senior Secondary Course is 15 years. As on 31st July, 2018 (born on or before 31.07.2003)', 501);
-        }
-        
-        if(Yii::$app->student->isGuest && $studentCount >= 3){
-            throw new \components\exceptions\AppException('You can register only 3 time with a single mobile No.!!', 501);
-        }
+        \common\models\Student::ValidateDateOfBirth([
+            'dob' => $this->date_of_birth,
+            'streamCode' => $this->stream_code,
+            'blockCode' => $this->block_code,
+            'courseCode' => $this->course_code
+        ]);
 
         return true;
     }
@@ -751,9 +743,48 @@ class RegistrationForm extends \yii\base\Model {
                 $student->form_step = 1;
             }
         }
-
-        if ($student->save() && Yii::$app->student->isGuest) {
-            Yii::$app->email->sendWelcomeStudentEmail($student->id, $password);
+        
+        if(Yii::$app->student->isGuest 
+                && date('Y-m-d H:i:s') < Stream::STREAM1_BLOCK1_ENDTIME_KERALA
+                && $student->state_code == State::KERALA_STATE 
+                && $student->cros_state_code == State::KERALA_STATE 
+                && $student->stream_code == Stream::STREAM_1CODE
+                && $student->block_code == 2){
+            $student->block_code = 1;
+        }
+//        if($student->validate()){
+//            print"<pre>";var_dump($student);die;
+//        }else{
+//            print"<pre>";var_dump($student->getErrors());die;
+//        }
+        $result = $student->save();
+        if ($result) {
+//            $this->UploadFiles($student->id);
+        }
+        if ($result && Yii::$app->student->isGuest) {// Yii::$app->email->sendWelcomeStudentEmail($student->id, $password);
+            $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
+                        'service' => \common\models\MessageTemplate::SERVICE_LOGIN_DETAIL
+            ]);
+            if(!empty($templateModel)){
+                $templateParams = [
+                    'name' => $student->name,
+                    'username' => $student->email,
+                    'password' => $password,
+                    'staticPath' => Yii::$app->params['staticHttpPath'],
+                    'siteUrl' => \yii\helpers\Url::base(TRUE),
+                    'content' => $templateModel['template']
+                ];
+                $emailParams = [
+                    'fromName' => 'NIOS TEAM',
+                    'fromEmail' => 'admin@nios.ac.in',
+                    'toName' => $student->name,
+                    'toEmail' => $student->email,
+                    'template' => !empty($templateModel['template']) ? Yii::$app->template->GenerateTemplate($templateParams) : Yii::$app->template->LoginDetailsMail($student->name, $student->email, $password),
+                    'subject' => 'Login Details'
+                ];
+                $result = Yii::$app->sendgrid->sendEmail($emailParams);
+            }
+            
             return Yii::$app->student->login($student, 3600 * 60 * 60);
         }
         return true;
@@ -2018,6 +2049,9 @@ class RegistrationForm extends \yii\base\Model {
             if (Yii::$app->student->identity->form_step < 5) {
                 $student->form_step = 5;
 //                $student->is_document_uploaded = 1;
+            }
+            if($student->application_status == \common\models\Student::APPLICATION_STATUS_DOC_REQUIRED){
+                $student->application_status = \common\models\Student::APPLICATION_STATUS_PENDING;
             }
             $student->save();
         }

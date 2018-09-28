@@ -128,7 +128,10 @@ class HomeController extends AppController
     }
     public function actionEServices()
     {
-        return $this->render('e-services');
+       $eservices = \common\models\Eservice::getAllEservices();
+       return $this->render('e-services',[
+            'eservices' => $eservices
+        ]);
     }
    
     public function actionNotificationDetail()
@@ -175,7 +178,14 @@ class HomeController extends AppController
     {
         return $this->render('eservices-new'); 
     }
-    
+    public function actionHallTicketV2()
+    {
+        return $this->renderPartial('hall-ticket-v2');  
+    }
+    public function actionSearchHallticket()
+    {
+        return $this->render('search-hallticket');  
+    }
     
 }
 

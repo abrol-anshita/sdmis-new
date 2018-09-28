@@ -10,6 +10,7 @@ $this->title = 'Unpaid Student Manager';
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider,
                 'title' => $this->title,
+                'url' => 'student',
                 'actionUrl' => 'student/view-details',
                 'searchUrl' => 'student/index'
             ]);

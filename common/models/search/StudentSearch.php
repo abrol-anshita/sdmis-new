@@ -43,6 +43,8 @@ class StudentSearch extends \common\models\Student
     public $transaction_date;
     public $previous_board;
     public $short_fee;
+    public $part_admission;
+    public $admin_action;
     
     public $paid = FALSE;
     public $approved = FALSE;
@@ -60,7 +62,7 @@ class StudentSearch extends \common\models\Student
     {
         return [
             [['name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number', 'transaction_id', 'transaction_date'], 'string'],
-            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee'], 'integer']
+            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee','part_admission'], 'integer']
         ];
     }
 
@@ -84,8 +86,8 @@ class StudentSearch extends \common\models\Student
     {
        
         $query = Student::find()
-                ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
-
+                ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO])
+                ->limit(10);
         if(isset($params['selectCols'])) {
            $query->select($params['selectCols']);
         }
@@ -111,7 +113,6 @@ class StudentSearch extends \common\models\Student
         $query->andFilterWhere([
             'academic_year_code' => $this->academic_year_code,
             'course_code' => $this->course_code,
-            'stream_code' => $this->stream_code,
             'block_code' => $this->block_code,
             'state_code' => $this->state_code,
             'medium_code' => $this->medium_code,
@@ -120,9 +121,25 @@ class StudentSearch extends \common\models\Student
             'pay_status' => $this->pay_status,
             'application_status' => $this->application_status,
             'mobile_no' => $this->mobile_no,
-            'previous_board' => $this->previous_board
+            'previous_board' => $this->previous_board,
+            'part_admission' => $this->part_admission,
         ]);
         
+        if (!empty($this->stream_code)) {
+            if (strlen($this->stream_code) > 1) {
+                $arr = str_split($this->stream_code);
+                $streamCode = $arr[0];
+                $blockCode = $arr[1];
+                $query->andFilterWhere([
+                    'stream_code' => $streamCode,
+                    'block_code' => $blockCode
+                ]);
+            }
+            else {
+                $query->andFilterWhere(['stream_code' => $this->stream_code]);
+            }
+        }
+
         if (Yii::$app->user->hasMPDDRole()) {
             $query->innerJoin('student_study_center', 'student.id = student_study_center.student_id');
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
@@ -203,6 +220,19 @@ class StudentSearch extends \common\models\Student
                 $query->andWhere(['NOT IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
             }  
         }
+        
+        if (Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()) {
+            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
+            $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
+            $query->andFilterWhere(['student.is_nepia' => Student::IS_NEPIA_YES]);
+            
+            if ($this->approved) {
+                $query->andWhere(['IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
+            }
+            else {
+                $query->andWhere(['NOT IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
+            }  
+        }
     
         if (Yii::$app->user->hasOnDemandMakerRole() 
                 || Yii::$app->user->hasOnDemandCheckerRole() 
@@ -236,14 +266,8 @@ class StudentSearch extends \common\models\Student
             }
         }
         
-        if (isset($this->is_toc) && $this->is_toc == 1) {
-            $query->innerJoin('student_previous_subject', 'student_previous_subject.student_id = student.id');
-            $query->andWhere('student_previous_subject.is_transfer_of_credit = :isToc', [':isToc' => \common\models\StudentPreviousSubject::IS_TOC_YES]);
-        }
-
-        if (isset($this->is_toc) && $this->is_toc == 2) {
-            $query->innerJoin('student_previous_subject', 'student_previous_subject.student_id = student.id');
-            $query->andWhere('student_previous_subject.is_transfer_of_credit = :isToc', [':isToc' => \common\models\StudentPreviousSubject::IS_TOC_NO]);
+        if (isset($this->is_toc) && $this->is_toc != null) {
+            $query->andWhere('student.is_toc = :isToc', [':isToc' => $this->is_toc]);
         }
 
         if(isset($this->from_date) && !empty($this->from_date)) {

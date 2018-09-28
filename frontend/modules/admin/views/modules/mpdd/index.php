@@ -11,6 +11,7 @@ $this->registerJs('MpddController.summary();');
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider,
                 'title' => $this->title,
+                'url' => 'modules/mpdd',
                 'actionUrl' => 'modules/mpdd/view-details',
                 'searchUrl' => 'modules/mpdd/index'
             ]);

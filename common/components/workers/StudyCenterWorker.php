@@ -140,7 +140,8 @@ class StudyCenterWorker
                         continue;
                     }
                     
-                    $seats = 0;
+                    $seats = $studyCenterData[25];
+                    
                     $isActive = strtolower(trim($studyCenterData[116])) == 'y' ? 1 : 0;
                     $isDeleted = 0;
 

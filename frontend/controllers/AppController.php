@@ -36,5 +36,4 @@ class AppController extends \yii\web\Controller
     {
         Yii::$app->session->setFlash('error', $message);
     }
-
 }

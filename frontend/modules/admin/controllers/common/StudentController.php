@@ -8,6 +8,7 @@ use yii\helpers\Json;
 use common\models\Student;
 use common\models\Stream;
 use common\models\Permission;
+use common\models\StudentActivity;
 /**
  * Description of StudentController
  *
@@ -95,11 +96,11 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 $output .= '"' . $headerFields[$f] . '",';
             }
             $output .= "\r\n";
-
+            
             if (!empty($studentData)) {
                 foreach ($studentData as $student) {
                     for ($j = 0; $j < count($columns); $j++) {
-                        $output .= '"' . $student->{$columns[$j]} . '",';
+                        $output .= '"' . $student[$columns[$j]] . '",';
                     }
                     $output .= "\r\n";
                 }
@@ -223,7 +224,9 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 && !Yii::$app->user->hasSubAdminRole() 
                 && !Yii::$app->user->hasAdminRole() 
                 && !Yii::$app->user->hasVerifierRole() 
-                && !Yii::$app->user->hasOnDemandCheckerRole()) {
+                && !Yii::$app->user->hasOnDemandCheckerRole()
+                && !Yii::$app->user->hasNepiaMakerRole()
+                && !Yii::$app->user->hasNepiaCheckerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
@@ -242,6 +245,12 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 ];
 
                 (new \common\models\Notification)->saveNotification($data);
+                
+                (new StudentActivity)->saveLog([
+                    'student_id' => $model->id,
+                    'application_status' => $model->application_status,
+                    'user_by' => Yii::$app->user->id
+                ]);
             }
         }
         catch (\Exception $ex) {
@@ -284,7 +293,14 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
     public function actionUpdate($guid)
     {
 
-        if (!\Yii::$app->user->hasAdminRole() && !\Yii::$app->user->hasSubAdminRole() && !\Yii::$app->user->hasVerifierRole() && !\Yii::$app->user->hasMakerRole() && !\Yii::$app->user->hasOnDemandCheckerRole() && !\Yii::$app->user->hasOnDemandMakerRole()) {
+        if (!\Yii::$app->user->hasAdminRole() 
+                && !\Yii::$app->user->hasSubAdminRole() 
+                && !\Yii::$app->user->hasVerifierRole() 
+                && !\Yii::$app->user->hasMakerRole() 
+                && !\Yii::$app->user->hasOnDemandCheckerRole() 
+                && !\Yii::$app->user->hasOnDemandMakerRole()
+                && !\Yii::$app->user->hasNepiaCheckerRole() 
+                && !\Yii::$app->user->hasNepiaMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
@@ -385,17 +401,18 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 $deletedPaidStudentData =  \common\models\DeletedPaidStudent::getDataForRestore($id);
 
                 $studentModel->setAttributes($deletedPaidStudentData['studentData'], false);
-                    if ($studentModel->validate() && $studentModel->save()) {
-                        $result = \common\models\DeletedPaidStudent::restoreRelatedData($deletedPaidStudentData);
-                        // After restore, the record should be removed from deleted_paid_student table
-                        if($result == true){
-                            \Yii::$app->db->createCommand()->delete('deleted_paid_student', ['id' => $id])->execute();
-                        }
-                        $transaction->commit();
-                        $this->setSuccessMessage('Student restored successfully.');
-                        return $this->redirect(\yii\helpers\Url::toRoute(['student/deleted-index']));
+                $studentModel->beanstalk_job_id = NULL;
+                if ($studentModel->validate() && $studentModel->save()) {
+                    $result = \common\models\DeletedPaidStudent::restoreRelatedData($deletedPaidStudentData);
+                    // After restore, the record should be removed from deleted_paid_student table
+                    if($result == true){
+                        \Yii::$app->db->createCommand()->delete('deleted_paid_student', ['id' => $id])->execute();
                     }
-                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($studentModel, ['header' => '']));
+                    $transaction->commit();
+                    $this->setSuccessMessage('Student restored successfully.');
+                    return $this->redirect(\yii\helpers\Url::toRoute(['student/deleted-index']));
+                }
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($studentModel, ['header' => '']));
             }
             catch (\Exception $ex) {
                 $transaction->rollBack();
@@ -420,7 +437,9 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                    && !Yii::$app->user->hasSubAdminRole()
                    && !Yii::$app->user->hasAdminRole()
                    && !Yii::$app->user->hasVerifierRole()
-                   && !Yii::$app->user->hasOnDemandCheckerRole()) {
+                   && !Yii::$app->user->hasOnDemandCheckerRole()
+                   && !Yii::$app->user->hasNepiaCheckerRole()
+                   && !Yii::$app->user->hasNepiaMakerRole()) {
            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
         }
 
@@ -447,7 +466,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         
         // On Demand maker or RC checker can not approve rejected document.
         if ($documentModel->is_approved == \common\models\StudentDocument::IS_REJECTED_YES) {
-            if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
+            if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasNepiaCheckerRole()) {
                 throw new \components\exceptions\AppException("Oops! You are trying to access document already rejected.");
             }
         }
@@ -488,7 +507,9 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                    && !Yii::$app->user->hasSubAdminRole()
                    && !Yii::$app->user->hasAdminRole()
                    && !Yii::$app->user->hasVerifierRole()
-                   && !Yii::$app->user->hasOnDemandCheckerRole()) {
+                   && !Yii::$app->user->hasOnDemandCheckerRole()
+                   && !Yii::$app->user->hasNepiaMakerRole()
+                   && !Yii::$app->user->hasNepiaCheckerRole()) {
            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
         }
         
@@ -504,10 +525,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         }
 
         try {
-            $model->rejected_by = Yii::$app->user->id;
-            $model->rejected_on = time();
             $model->application_status = Student::APPLICATION_STATUS_REJECTED;
-            if($model->save(TRUE, ['rejected_by', 'rejected_on', 'application_status'])) {
+            if($model->save(TRUE, ['application_status'])) {
                 $data = [
                     'student_id' => $model->id,
                     'type' => \common\models\Notification::TYPE_REJECT_ADMISSION,
@@ -515,6 +534,12 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                     'user_created_by' => Yii::$app->user->id
                 ];
                 (new \common\models\Notification)->saveNotification($data);
+                
+                (new StudentActivity)->saveLog([
+                    'student_id' => $model->id,
+                    'application_status' => $model->application_status,
+                    'user_by' => Yii::$app->user->id
+                ]);
             }
         }
         catch (\Exception $ex) {
@@ -524,6 +549,67 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
     
+    public function actionBulkConfirmAdmission()
+    {
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['students']) || empty($postParams['students'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        $messages = [];
+        foreach ($postParams['students'] as $studentId) {
+            $studentModel = Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+            if ($studentModel == NULL) {
+                $messages[] = "Student ID -$studentId doesn't exist.";
+                continue;
+            }
+
+            if (\common\models\StudentDocument::isRejectedDocument($studentModel->id)) {
+                $messages[] = "Student :- $studentModel->name cannot assign enrollment due to rejected documents.";
+                continue;
+            }
+
+            if (\yii\helpers\ArrayHelper::isIn($studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+                $messages[] = "Student :- $studentModel->name admission has been already approved.";
+                continue;
+            }
+            $transaction = \Yii::$app->db->beginTransaction();
+            try {
+                $studentModel->application_status = Student::APPLICATION_STATUS_APPROVED;
+                $updateAttr = ['application_status'];
+                if ($studentModel->save(TRUE, $updateAttr)) {
+                    if ($studentModel->stream_code === Stream::STREAM_1CODE) {
+                        (new Student)->assignFirstStreamEnrollment($studentModel->id);
+                    }
+                    elseif ($studentModel->stream_code === Stream::STREAM_2CODE) {
+                        (new Student)->assignSecondStreamEnrollment($studentModel->id);
+                    }
+                    else {
+                        (new Student)->generateOtherStreamEnrollment($studentModel->id);
+                    }
+                    
+                    (new StudentActivity)->saveLog([
+                        'student_id' => $studentModel->id,
+                        'application_status' => $studentModel->application_status,
+                        'user_by' => Yii::$app->user->id
+                    ]);
+                }
+                $transaction->commit();
+            }
+            catch (\Exception $ex) {
+                $transaction->rollBack();
+                $messages[] = "Student :- $studentModel->name raised error:-" . $ex->getMessage();
+                continue;
+            }
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
+    }
+
     public function actionVerifyAdmission()
     {
         $postParams = Yii::$app->request->post();
@@ -536,7 +622,9 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                    && !Yii::$app->user->hasSubAdminRole()
                    && !Yii::$app->user->hasAdminRole()
                    && !Yii::$app->user->hasVerifierRole()
-                   && !Yii::$app->user->hasOnDemandCheckerRole()) {
+                   && !Yii::$app->user->hasOnDemandCheckerRole()
+                   && !Yii::$app->user->hasNepiaMakerRole()
+                   && !Yii::$app->user->hasNepiaCheckerRole()) {
            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
         }
 
@@ -549,22 +637,21 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         }
 
         $updateAttr = [];
-        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole()) { 
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole()|| Yii::$app->user->hasNepiaCheckerRole()) { 
             if ($model->application_status == \common\models\Student::APPLICATION_STATUS_VERIFIED) {
                 throw new \components\exceptions\AppException('Oops! Student admission has been already verified.');
             }
-            $model->verified_by = Yii::$app->user->id;
-            $model->verified_on = time();
             $model->application_status = \common\models\Student::APPLICATION_STATUS_VERIFIED;
-            $updateAttr = ['verified_by', 'verified_on', 'application_status'];
+            $updateAttr = ['application_status'];
         }
         
         if (Yii::$app->user->hasMakerRole() 
                 || Yii::$app->user->hasOnDemandMakerRole()
                 || Yii::$app->user->hasSubAdminRole()
-                || Yii::$app->user->hasAdminRole()) {
+                || Yii::$app->user->hasAdminRole()
+                || Yii::$app->user->hasNepiaMakerRole()) {
             
-            if($model->stream_code == Stream::STREAM_2CODE){
+            if(!Yii::$app->user->hasAdminRole() && $model->stream_code == Stream::STREAM_2CODE){
                 $checkConfirmDate = \common\models\BlockDate::checkConfirmDate([
                     'streamCode' => $model->stream_code,
                     'blockCode' => $model->block_code
@@ -575,7 +662,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             }
             
             if(!Yii::$app->user->hasOnDemandMakerRole() 
-                    && $model->stream_code == Stream::STREAM_2CODE && $postParams['status'] == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
+                    && in_array($model->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE]) && $postParams['status'] == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
                 $applicationStatus = \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED;
             }
             else {
@@ -586,10 +673,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 throw new \components\exceptions\AppException('Oops! Student admission has been already approved.');
             }
             
-            $model->approved_by = Yii::$app->user->id;
-            $model->approved_on = time();
             $model->application_status = $applicationStatus;
-            $updateAttr = ['approved_by', 'approved_on', 'application_status'];
+            $updateAttr = ['application_status'];
         }
 
         $transaction = \Yii::$app->db->beginTransaction();
@@ -599,7 +684,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 if (Yii::$app->user->hasMakerRole() 
                         || Yii::$app->user->hasOnDemandMakerRole()
                         || Yii::$app->user->hasSubAdminRole()
-                        || Yii::$app->user->hasAdminRole()) {
+                        || Yii::$app->user->hasAdminRole()
+                        || Yii::$app->user->hasNepiaMakerRole()) {
                     
                     if (empty($model->enrollment_no) && ($model->application_status == Student::APPLICATION_STATUS_APPROVED || $model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED)) {
 
@@ -637,7 +723,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                     }
                 }
                 
-                if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
+                if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasNepiaCheckerRole()) {
                     $message = 'Admission Verified';
                     $type = \common\models\Notification::TYPE_VERIFIED_ADMISSION;
 
@@ -649,6 +735,12 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                     ];
                     (new \common\models\Notification)->saveNotification($data);
                 }
+                
+                (new StudentActivity)->saveLog([
+                    'student_id' => $model->id,
+                    'application_status' => $model->application_status,
+                    'user_by' => Yii::$app->user->id
+                ]);
             }
             $transaction->commit();
         }
@@ -671,7 +763,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         if (!Yii::$app->user->hasMakerRole() 
                    && !Yii::$app->user->hasOnDemandMakerRole()
                    && !Yii::$app->user->hasSubAdminRole()
-                   && !Yii::$app->user->hasAdminRole()) {
+                   && !Yii::$app->user->hasAdminRole()
+                   && !Yii::$app->user->hasNepiaMakerRole()) {
            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
         }
 
@@ -767,6 +860,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         $queryParams['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
         $queryParams['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $queryParams['enrollmentIsNotNull'] = TRUE;
+        $queryParams['orderBy'] = ['exam_on_demand.proposed_date' => SORT_ASC];
 
         $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($model->id, $queryParams);
 
@@ -775,7 +869,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
 
         $this->layout = false;
         return $this->render('hall-ticket', [
-                    'model' => $model,
+                    'studentModel' => $model,
                     'examOnDemandModel' => $examOnDemandModel,
                     'photo' => $photo
         ]);
@@ -824,6 +918,12 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
 
         if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
             if (!\yii\helpers\ArrayHelper::isIn($model->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE,]) || $model->pay_status !== \common\models\Student::PAY_STATUS_PAID) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+        }
+        
+        if (Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()) {
+            if (!\yii\helpers\ArrayHelper::isIn($model->stream_code, [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_1CODE,]) || $model->pay_status !== \common\models\Student::PAY_STATUS_PAID || $model->is_nepia !== \common\models\Student::IS_NEPIA_YES) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         }
@@ -898,7 +998,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
     
     public function actionChangePassword($guid)
     {
-        if (!Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasAdminRole()  && !Yii::$app->user->hasSubAdminRole()) {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -917,6 +1017,82 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                     'model' => $model,
                     'guid' => $guid
         ]);
+    }
+    
+    public function actionCancelVerification()
+    {
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        
+        if (!Yii::$app->user->hasMakerRole() 
+                   && !Yii::$app->user->hasOnDemandMakerRole()
+                   && !Yii::$app->user->hasSubAdminRole()
+                   && !Yii::$app->user->hasAdminRole()
+                   && !Yii::$app->user->hasNepiaMakerRole()) {
+           throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
+        }
+
+        $model = $this->findByModel($postParams['studentGuid']);
+        $this->__validateAccess($model);
+
+        $updateAttr = [];
+        
+        if (Yii::$app->user->hasMakerRole() 
+                || Yii::$app->user->hasOnDemandMakerRole()
+                || Yii::$app->user->hasSubAdminRole()
+                || Yii::$app->user->hasAdminRole()
+                || Yii::$app->user->hasNepiaMakerRole()) {
+            
+            if ($model->application_status !== Student::APPLICATION_STATUS_VERIFIED) {
+                throw new \components\exceptions\AppException('Oops! Wrong Operation.');
+            }
+            
+            if ($model->application_status === Student::APPLICATION_STATUS_PENDING) {
+                throw new \components\exceptions\AppException('Oops! Student admission has been already pending.');
+            }
+            
+            $model->application_status = Student::APPLICATION_STATUS_PENDING;
+            $updateAttr = ['application_status'];
+        }
+
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+            if ($model->save(TRUE, $updateAttr)) {
+                //Generate Student Roll Number
+                if (Yii::$app->user->hasMakerRole() 
+                        || Yii::$app->user->hasOnDemandMakerRole()
+                        || Yii::$app->user->hasSubAdminRole()
+                        || Yii::$app->user->hasAdminRole()
+                        || Yii::$app->user->hasNepiaMakerRole()) {
+                    
+                        $message = 'Verification Cancelled';
+                        $type = \common\models\Notification::TYPE_VERIFICATION_CANCELLED;
+                        
+                        $data = [
+                            'student_id' => $model->id,
+                            'type' => $type,
+                            'message' => isset($postParams['message']) && !empty($postParams['message']) ? $postParams['message'] : $message,
+                            'user_created_by' => Yii::$app->user->id
+                        ];
+                        (new \common\models\Notification)->saveNotification($data);
+                        
+                        (new StudentActivity)->saveLog([
+                            'student_id' => $model->id,
+                            'application_status' => $model->application_status,
+                            'user_by' => Yii::$app->user->id
+                        ]);
+                }
+            }
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
     }
 
 }

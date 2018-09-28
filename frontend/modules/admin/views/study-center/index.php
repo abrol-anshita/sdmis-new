@@ -66,6 +66,17 @@ $this->registerJs('ExamCenterController.getDistrict();');
                                                 'class' => 'yii\grid\SerialColumn'
                                             ],
                                             [
+                                                'attribute' => 'seat',
+                                                'header' => 'Seat Details',
+                                                'format' => 'raw',
+                                                'filter' => false,
+                                                'value' => function ($model) {
+                                                    if ($model->id) {
+                                                        return Html::a("<span class='badge badge-info'><span class='title'>Seat Detail</span></span>", [yii\helpers\Url::toRoute(['study-center-seat/index', 'studyCenterId' => $model->id])], ['class' => 'FeeDetail', 'title' => 'Seat Detail', 'target' => '_blank']);
+                                                    }
+                                                },
+                                            ],
+                                            [
                                                 'attribute' => 'code',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],

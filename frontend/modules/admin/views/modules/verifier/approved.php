@@ -10,6 +10,7 @@ $this->title = 'Approved Student Manager';
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider,
                 'title' => $this->title,
+                'url' => 'modules/verifier',
                 'actionUrl' => 'modules/verifier/view-details',
                 'searchUrl' => 'modules/verifier/approved',
                 'exportUrl' => 'modules/verifier/download',

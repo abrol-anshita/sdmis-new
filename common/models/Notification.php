@@ -19,6 +19,7 @@ class Notification extends BaseNotification
     const TYPE_DOC_REQUIRED = 'DOC_REQUIRED';
     const TYPE_DOC_REJECTED = 'DOC_REJECTED';
     const TYPE_PROVISIONAL_CONFIRM_ADMISSION = 'PROVISIONAL_CONFIRM';
+    const TYPE_VERIFICATION_CANCELLED = 'VERIFICATION_CANCELLED';
     
     
       /**

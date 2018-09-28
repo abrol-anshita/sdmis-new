@@ -23,18 +23,30 @@ trait StudentPhotoTrait
             $postParams = Yii::$app->request->post();
             $fromDate = $postParams['from_date'];
             $toDate = $postParams['to_date'];
+            $blockCode = $postParams['block_code'];
+            $academicYearCode = $postParams['academic_year_code'];
             if (empty($fromDate) || empty($toDate)) {
                 $validate = FALSE;
                 $this->setErrorMessage("Oops! From date or To date cannot be blank.");
             }
 
+            if (empty($blockCode)) {
+                $validate = FALSE;
+                $this->setErrorMessage("Oops! Block Code cannot be blank.");
+            }
+            
+            if (empty($academicYearCode)) {
+                $validate = FALSE;
+                $this->setErrorMessage("Oops! Academic Year Code cannot be blank.");
+            }
+            
             if ($validate) {
-                $examOnDemandModel = $this->getExamOnDemandData($fromDate, $toDate);
-                if ($examOnDemandModel == NULL || empty($examOnDemandModel)) {
+                $results = $this->getExamOnDemandData($fromDate, $toDate, $blockCode, $academicYearCode);
+                if ($results == NULL || empty($results)) {
                     $this->setErrorMessage("Sorry, No Data found.");
                 }
                 else {
-                    $this->createStudentPhotosZip($examOnDemandModel);
+                    $this->createStudentPhotosZip($results);
                 }
             }
         }
@@ -48,33 +60,13 @@ trait StudentPhotoTrait
      * @param type $toDate
      * @return type
      */
-    private function getExamOnDemandData($fromDate, $toDate)
+    private function getExamOnDemandData($fromDate, $toDate, $blockCode, $academicYearCode)
     {
         $networkFromDate = \components\Helper::convertNetworkTimeZone(strtotime($fromDate), 'Y-m-d', Yii::$app->timeZone, 'UTC');
         $networkToDate = \components\Helper::convertNetworkTimeZone(strtotime($toDate), 'Y-m-d', Yii::$app->timeZone, 'UTC');
-        $params = [
-            'selectCols' => [
-                'exam_on_demand.confirm_date',
-                'student.id',
-                'student.enrollment_no',
-            ],
-            'joinStudent' => TRUE,
-            'inApplicationStatus' => [
-                \common\models\Student::APPLICATION_STATUS_APPROVED,
-                \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
-            ],
-            'payStatus' => \common\models\Student::PAY_STATUS_PAID,
-            'existingLearner' => \common\models\Student::IS_EXISTING_LEARNER_NO,
-            'studentStatus' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
-            'studentIsDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
-            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
-            'orderBy' => [
-                'exam_on_demand.confirm_date' => SORT_ASC
-            ]
-        ];
-
-        $examOnDemandModel = \common\models\ExamOnDemand::findByFromDateAndToDate($networkFromDate, $networkToDate, $params);
-        return $examOnDemandModel;
+        $query = "call sp_student_photo('{$networkFromDate}', '{$networkToDate}', '{$blockCode}', '{$academicYearCode}')";
+        $results = Yii::$app->db->createCommand($query)->queryAll();
+        return $results;
     }
 
     /**
@@ -82,25 +74,15 @@ trait StudentPhotoTrait
      * on Exam Data and download it
      * @param type $examOnDemandModel
      */
-    private function createStudentPhotosZip($examOnDemandModel)
+    private function createStudentPhotosZip($results)
     {
-        $studentParams = [
-            'selectCols' => [
-                'media.cdn_path',
-                'student_document.id',
-            ],
-            'joinMedia' => TRUE,
-            'type' => \common\models\StudentDocument::PHOTO
-        ];
-
         $zip = new \ZipArchive();
         $tempFile = tempnam('.', '');
         $zip->open($tempFile, \ZipArchive::CREATE);
-        foreach ($examOnDemandModel as $examOnDemand) {
-            $studentDocumentModel = \common\models\StudentDocument::findByStudentId($examOnDemand['id'], $studentParams);
-            if (!empty($studentDocumentModel['cdn_path'])) {
-                $name = $examOnDemand['enrollment_no'] . ".png";
-                $file = file_get_contents($studentDocumentModel['cdn_path']);
+        foreach ($results as $result) {
+            if (!empty($result['cdn_path'])) {
+                $name = $result['enrollment_no'] . ".png";
+                $file = file_get_contents($result['cdn_path']);
                 $zip->addFromString($name, $file);
             }
         }

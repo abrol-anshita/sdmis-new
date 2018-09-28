@@ -34,14 +34,18 @@ RegistrationController.CreateUpdate = (function ($) {
             }
         });
         var courseCode = $(".date_of_birth").data('course');
+        var blockCode = $(".date_of_birth").data('block');
         var initialDate = '';
-        if (courseCode && courseCode == "2") {
+        if (blockCode == 1 && courseCode && courseCode == "2") {
             initialDate = '31-07-2004';
-        } else if (courseCode && courseCode == "3") {
+        }else if (blockCode == 1 && courseCode && courseCode == "3") {
             initialDate = '31-07-2003';
-        } else {
-            initialDate = '31-07-2003';
+        }else if (blockCode == 2 && courseCode && courseCode == "2") {
+            initialDate = '31-01-2005';
+        }else if (blockCode == 2 && courseCode && courseCode == "3") {
+            initialDate = '31-01-2004';
         }
+
         $(".date_of_birth").datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,
@@ -294,12 +298,8 @@ RegistrationController.CreateUpdate = (function ($) {
                     data: {subjectCode: subject, centerId: centerId, date: date},
                     success: function (data) {
                         if (data.status == 1) {
-                            var nextMonth = $('.next__month').data('id');
-                            getCalendar({
-                                nextMonth: nextMonth - 1
-                            });
                             
-                            if (data.type == 're-appear') {
+                            if (data.type == 'RE_APPEAR') {
                                 $('#selectDatePaymentMethod').html(data.modal);
                                 $('#subjectModal').modal();
                             }
@@ -1472,7 +1472,7 @@ RegistrationController.CreateUpdate = (function ($) {
                         error = true;
                         $('#ExamCenterForm').submit();
                     } else {
-                        alert('Please select exam centers for all your main subjects');
+                        alert('Please select exam centers for atleast one subjects');
                     }
                 }
             });

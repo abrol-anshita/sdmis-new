@@ -32,6 +32,10 @@ $form = ActiveForm::begin([
                                 <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->name; ?></span>
                             </li>
                             <li>
+                                <span class="is__review-section__list--field">Reference No</span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->reference_no; ?></span>
+                            </li>
+                            <li>
                                 <span class="is__review-section__list--field">Stream</span>
                                 <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->stream_code; ?></span>
                             </li>
@@ -376,7 +380,7 @@ $form = ActiveForm::begin([
                                         </li>
                                         <li>
                                             <span class="is__review-section__list--field">Proposed Date</span>
-                                            <span class="is__review-section__list--detail"><?= date('d-M-Y', strtotime($examCenter['proposed_date'])) ?></span>
+                                            <span class="is__review-section__list--detail"><?= !empty($examCenter['proposed_date']) ? date('d-M-Y', strtotime($examCenter['proposed_date'])) : '' ?></span>
                                         </li>
                                     </ul>
                                 <?php endforeach; ?>

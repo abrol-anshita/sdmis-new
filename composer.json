@@ -22,7 +22,8 @@
         "sendgrid/sendgrid": "*",
         "aws/aws-sdk-php": "*",
         "spipu/html2pdf": "*",
-        "phpexcel/phpexcel": "dev-master"
+        "2amigos/qrcode-library": "~1.1",
+        "ezze/yii2-mobile-detect": "^0.1.0"
     },
     "require-dev": {
          "yiisoft/yii2-codeception": "*",
