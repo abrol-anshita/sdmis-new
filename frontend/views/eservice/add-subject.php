@@ -52,7 +52,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                             </div>
                         </div>
 
-
+                        <?php if(isset($previousSubjects) && !empty($previous_subjects)): ?>
                         <div class="card-header is__accordion__header" id="headingTwo">
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseOne">
@@ -90,7 +90,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                 </div>
                             </div>
                         </div>
-
+                        <?php endif; ?>
                         <div class="card-header is__accordion__header" id="headingThree">
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree">
