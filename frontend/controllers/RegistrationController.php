@@ -447,7 +447,7 @@ class RegistrationController extends AppController {
 
     private function generateAndSendOtp($params = []) {
         if (array_key_exists('email', $params) && !empty($params['email'])) {
-            $emailOtp = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::EMAIL_OTP);
+            $emailOtp = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::EMAIL_OTP, $params['email']);
             //send email
             $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
                         'service' => \common\models\MessageTemplate::SERVICE_OTP
@@ -470,7 +470,7 @@ class RegistrationController extends AppController {
             Yii::$app->sendgrid->sendEmail($emailParams);
         }
         if (array_key_exists('mobile', $params) && !empty($params['mobile'])) {
-            $mobileOtp = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP);
+            $mobileOtp = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, $params['mobile']);
             //send sms
             $message = Yii::$app->template->OtpSmsMessage($mobileOtp[1]);
             $smsModel = new \components\Sms();
