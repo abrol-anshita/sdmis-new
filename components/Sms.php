@@ -87,5 +87,9 @@ class Sms extends \yii\base\Component
             $this->response['message'] = 'FAILED';
         }
     }
-
+    
+    public function __otpTemplate($otp)
+    {
+        return 'Dear User, Your generated PIN(OTP) is ' . $otp . ' Please validate through this OTP code. From NIOS HQ';
+    }
 }

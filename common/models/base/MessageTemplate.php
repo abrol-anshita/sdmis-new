@@ -11,7 +11,9 @@ use Yii;
  * @property string $guid
  * @property string $title
  * @property string $type
+ * @property string $service
  * @property string $template
+ * @property string $bcc_email
  * @property int $is_active
  * @property int $is_deleted
  * @property int $created_by
@@ -19,7 +21,6 @@ use Yii;
  * @property int $created_on
  * @property int $modified_on
  *
- * @property User $createdBy
  * @property User $modifiedBy
  */
 class MessageTemplate extends \yii\db\ActiveRecord
@@ -38,14 +39,14 @@ class MessageTemplate extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['title'], 'required'],
-            [['type', 'template', 'service'], 'string'],
+            [['guid', 'title', 'created_by'], 'required'],
+            [['type', 'template'], 'string'],
             [['is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['guid'], 'string', 'max' => 36],
-            [['title'], 'string', 'max' => 100],
+            [['title', 'service'], 'string', 'max' => 100],
+            [['bcc_email'], 'string', 'max' => 50],
             [['title'], 'unique'],
             [['guid'], 'unique'],
-            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
         ];
     }
@@ -60,7 +61,9 @@ class MessageTemplate extends \yii\db\ActiveRecord
             'guid' => Yii::t('app', 'Guid'),
             'title' => Yii::t('app', 'Title'),
             'type' => Yii::t('app', 'Type'),
+            'service' => Yii::t('app', 'Service'),
             'template' => Yii::t('app', 'Template'),
+            'bcc_email' => Yii::t('app', 'Bcc Email'),
             'is_active' => Yii::t('app', 'Is Active'),
             'is_deleted' => Yii::t('app', 'Is Deleted'),
             'created_by' => Yii::t('app', 'Created By'),
@@ -68,14 +71,6 @@ class MessageTemplate extends \yii\db\ActiveRecord
             'created_on' => Yii::t('app', 'Created On'),
             'modified_on' => Yii::t('app', 'Modified On'),
         ];
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getCreatedBy()
-    {
-        return $this->hasOne(User::className(), ['id' => 'created_by']);
     }
 
     /**

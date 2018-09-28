@@ -38,6 +38,7 @@ use yii\helpers\Html;
             <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/toaster/toastr.css" />
             <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/multiselect-bootstrap/dist/css/bootstrap-select.min.css" />
             <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/fancybox/dist/jquery.fancybox.min.css" />
+            <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/admin/dist/vendors/codemirror/codemirror.css" />
     
     <?php endif; ?>
 

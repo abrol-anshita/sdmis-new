@@ -812,7 +812,6 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             }
         }
         catch (\Exception $ex) {
-            print_r($ex->getMessage());die;
             throw new \components\exceptions\AppException($ex->getMessage());
         }
 

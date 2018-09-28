@@ -7,6 +7,9 @@ use common\models\location\State;
 use common\models\Stream;
 use common\models\Block;
 
+use common\models\Student;
+use common\models\caching\ModelCache;
+
 /**
  * Description of RegistrationForm
  *
@@ -758,7 +761,7 @@ class RegistrationForm extends \yii\base\Model {
         if ($result) {
 //            $this->UploadFiles($student->id);
         }
-        if ($result && Yii::$app->student->isGuest) {
+        if ($result && Yii::$app->student->isGuest) {// Yii::$app->email->sendWelcomeStudentEmail($student->id, $password);
             $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
                         'service' => \common\models\MessageTemplate::SERVICE_LOGIN_DETAIL
             ]);
@@ -1007,8 +1010,8 @@ class RegistrationForm extends \yii\base\Model {
         }
         if ($student->save()) {
             $params = [
-                    'resultCount' => 'all',
-                    'resultFormat' => 'object'
+                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ];
             $previousSubject = \common\models\StudentPreviousSubject::findByStudentId($student->id, $params);
             foreach ($previousSubject as  $value) {
@@ -1093,8 +1096,8 @@ class RegistrationForm extends \yii\base\Model {
 
             //On demand
             $params = [
-                'resultCount' => 'all',
-                'resultFormat' => 'object',
+                'resultCount' => ModelCache::RETURN_ALL,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                 'courseGroupId' => 0,
             ];
             $studentSubject = \common\models\StudentSubject::findByStudentId($student->id, $params);
@@ -1115,8 +1118,8 @@ class RegistrationForm extends \yii\base\Model {
             
             //Secondary Main Subjects
             $params = [
-                'resultCount' => 'all',
-                'resultFormat' => 'object',
+                'resultCount' => ModelCache::RETURN_ALL,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                 'courseGroupId' => \common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_AA,
             ];
             $studentSubject = \common\models\StudentSubject::findByStudentId($student->id, $params);
@@ -1136,8 +1139,8 @@ class RegistrationForm extends \yii\base\Model {
             }
 
             $params = [
-                'resultCount' => 'all',
-                'resultFormat' => 'object',
+                'resultCount' => ModelCache::RETURN_ALL,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                 'courseGroupId' => \common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_AB,
             ];
             $studentSubject = \common\models\StudentSubject::findByStudentId($student->id, $params);
@@ -1156,8 +1159,8 @@ class RegistrationForm extends \yii\base\Model {
                 $studentSubject2->save();
             }
             $params = [
-                'resultCount' => 'all',
-                'resultFormat' => 'object',
+                'resultCount' => ModelCache::RETURN_ALL,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                 'courseGroupId' => \common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_B,
             ];
             $studentSubject = \common\models\StudentSubject::findByStudentId($student->id, $params);
@@ -1179,8 +1182,8 @@ class RegistrationForm extends \yii\base\Model {
             //Senior Secondary Main Subjects
 
             $params = [
-                'resultCount' => 'all',
-                'resultFormat' => 'object',
+                'resultCount' => ModelCache::RETURN_ALL,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                 'courseGroupId' => \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_AA,
             ];
             $studentSubject = \common\models\StudentSubject::findByStudentId($student->id, $params);
@@ -1200,8 +1203,8 @@ class RegistrationForm extends \yii\base\Model {
             }
 
             $params = [
-                'resultCount' => 'all',
-                'resultFormat' => 'object',
+                'resultCount' => ModelCache::RETURN_ALL,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                 'courseGroupId' => \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_AB,
             ];
             $studentSubject = \common\models\StudentSubject::findByStudentId($student->id, $params);
@@ -1285,8 +1288,8 @@ class RegistrationForm extends \yii\base\Model {
             }
 
             $params = [
-                'resultCount' => 'all',
-                'resultFormat' => 'object',
+                'resultCount' => ModelCache::RETURN_ALL,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                 'courseGroupId' => \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_E,
             ];
             $studentSubject = \common\models\StudentSubject::findByStudentId($student->id, $params);
@@ -1306,8 +1309,8 @@ class RegistrationForm extends \yii\base\Model {
             }
 
             $params = [
-                'resultCount' => 'all',
-                'resultFormat' => 'object',
+                'resultCount' => ModelCache::RETURN_ALL,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                 'courseGroupId' => \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_F,
             ];
             $studentSubject = \common\models\StudentSubject::findByStudentId($student->id, $params);
@@ -1329,7 +1332,7 @@ class RegistrationForm extends \yii\base\Model {
 
             if (!empty($this->ss_pilot)) {
                 $params = [
-                    'resultFormat' => 'object',
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'courseGroupId' => \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_B,
                     'subjectCode' => 311,
                 ];
@@ -1339,7 +1342,7 @@ class RegistrationForm extends \yii\base\Model {
                 }
 
                 $params = [
-                    'resultFormat' => 'object',
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'courseGroupId' => \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_C,
                     'subjectCode' => 312,
                 ];

@@ -53,7 +53,7 @@ class Notification extends BaseNotification
             }
             
             if ($this->type === self::TYPE_CONFIRM_ADMISSION) {
-                //\Yii::$app->email->sendConfirmAdmissionEmail($this->student_id, $this->id);
+                \Yii::$app->email->sendConfirmAdmissionEmail($this->student_id, $this->id);
             }
         }
 
