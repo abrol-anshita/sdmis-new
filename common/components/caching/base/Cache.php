@@ -99,5 +99,4 @@ class Cache extends \yii\base\Component
         }
         return TRUE;
     }
-
 }

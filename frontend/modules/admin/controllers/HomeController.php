@@ -13,7 +13,9 @@ class HomeController extends AdminController
 
     public function actionIndex()
     {
-        $params = [];
+        $params = [
+            'forceCache' => TRUE
+        ];
         if (Yii::$app->user->hasRegionalCenterRole() ||
                 Yii::$app->user->hasMakerRole() ||
                 Yii::$app->user->hasVerifierRole()) {
