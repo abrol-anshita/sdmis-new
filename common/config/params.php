@@ -188,6 +188,6 @@ return [
         
     ],
     'existing.learner.exam.date' => "+1 days",
-    'nonexisting.learner.exam.date' => "+6 days",
+    'nonexisting.learner.exam.date' => "+2 days",
     'hashKey' => "eqwewq4234sdvsdffdsfdsfdsf",
 ];

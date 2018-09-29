@@ -15,8 +15,8 @@ use Yii;
  * @property string $useragent
  * @property int $created_on
  *
- * @property User $userBy
  * @property Student $student
+ * @property User $userBy
  */
 class StudentActivity extends \yii\db\ActiveRecord
 {
@@ -34,13 +34,13 @@ class StudentActivity extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['student_id', 'application_status', 'user_by', 'device_type', 'ip_address', 'useragent', 'created_on'], 'required'],
+            [['student_id', 'application_status'], 'required'],
             [['student_id', 'application_status', 'user_by', 'created_on'], 'integer'],
             [['device_type'], 'string', 'max' => 20],
             [['ip_address'], 'string', 'max' => 15],
             [['useragent'], 'string', 'max' => 30],
-            [['user_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['user_by' => 'id']],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
+            [['user_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['user_by' => 'id']],
         ];
     }
 
@@ -63,16 +63,16 @@ class StudentActivity extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getUserBy()
+    public function getStudent()
     {
-        return $this->hasOne(User::className(), ['id' => 'user_by']);
+        return $this->hasOne(Student::className(), ['id' => 'student_id']);
     }
 
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getStudent()
+    public function getUserBy()
     {
-        return $this->hasOne(Student::className(), ['id' => 'student_id']);
+        return $this->hasOne(User::className(), ['id' => 'user_by']);
     }
 }
