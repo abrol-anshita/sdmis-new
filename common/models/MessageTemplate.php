@@ -59,12 +59,11 @@ class MessageTemplate extends BaseMessageTemplate
             self::SERVICE_BOOK_SENT => 'Sent Book',
             self::SERVICE_REGISTRATION_REJECT => 'Rejected Admission',
             self::SERVICE_DOCUMENT_REQUIRED => 'Required Document',
-            self::SERVICE_SHORT_FEE => 'Short Fee',
             self::SERVICE_PROVISIONAL_APPROVE => 'Provisional Confirmed',
             self::SERVICE_CONFIRM_ADMISSION => 'Confirmed Admission',
             self::SERVICE_TRANSACTION_SUCCESS => 'Transaction',
-            self::SERVICE_RE_APPEAR_TRANSACTION => 'Re appear',
-            self::SERVICE_SHORT_FEE_TRANSACTION => 'Short Fees'
+            self::SERVICE_RE_APPEAR_TRANSACTION => 'Re appear Transaction',
+            self::SERVICE_SHORT_FEE_TRANSACTION => 'Short Fee Transaction'
         ];
 
         return $services[$key];
