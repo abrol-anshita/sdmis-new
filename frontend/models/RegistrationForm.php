@@ -604,7 +604,13 @@ class RegistrationForm extends \yii\base\Model {
         $this->regional_code = '1'.substr($studentData['REGION'], -2);
     }
 
-    public function validateBasicDetail() {
+    public function validateBasicDetail() 
+    {
+        $student = \common\models\Student::findByUsername($this->email);
+        if (Yii::$app->student->isGuest && !empty($student)) {
+            throw new \components\exceptions\AppException('This email is alteady registered. Please register from a different email', 501);
+        }
+        
         $studentCount = Student::findByMobileNo($this->mobile_no, [
                     'countOnly' => 1,
                     'resultCount' => 'all'
