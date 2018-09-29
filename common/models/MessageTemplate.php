@@ -11,15 +11,7 @@ class MessageTemplate extends BaseMessageTemplate
     const TEMPLATE_EMAIL = 'EMAIL';
     const TEMPLATE_SMS = 'SMS';
     const TEMPLATE_DOC_REASON = 'DOC';
-    
-   
-    
-    const SERVICE_ENROLLMENT_GENERATION = 'ENROLLMENT';
-    const SERVICE_BOOK_SENT = 'SENT_BOOK';
-    
 
-    
-    ////////////////////////////////////////////////////////
     const SERVICE_OTP = 'OTP';
     const SERVICE_LOGIN_DETAIL = 'LOGIN';
     const SERVICE_RESET_PASSWORD = 'RESET_PASSWORD';
@@ -30,6 +22,9 @@ class MessageTemplate extends BaseMessageTemplate
     const SERVICE_SHORT_FEE_TRANSACTION = 'SHORT_FEE_TXN';
     const SERVICE_RE_APPEAR_TRANSACTION = 'RE_APPEAR_TXN';
     const SERVICE_PAYMENT_SUCCESS = 'PAYMENT';
+    const SERVICE_ENROLLMENT_GENERATION = 'ENROLLMENT';
+    const SERVICE_BOOK_SENT = 'SENT_BOOK';
+    
 
     /**
      * @inheritdoc
@@ -61,7 +56,6 @@ class MessageTemplate extends BaseMessageTemplate
             self::SERVICE_DOCUMENT_REQUIRED => 'Required Document',
             self::SERVICE_PROVISIONAL_APPROVE => 'Provisional Confirmed',
             self::SERVICE_CONFIRM_ADMISSION => 'Confirmed Admission',
-            self::SERVICE_TRANSACTION_SUCCESS => 'Transaction',
             self::SERVICE_RE_APPEAR_TRANSACTION => 'Re appear Transaction',
             self::SERVICE_SHORT_FEE_TRANSACTION => 'Short Fee Transaction'
         ];
