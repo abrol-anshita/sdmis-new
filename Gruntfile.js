@@ -68,6 +68,7 @@ module.exports = function (grunt) {
                         "frontend/web/static/admin/dev/js/common/flash-message.js", 
                         "frontend/web/static/admin/dev/js/common/uploadfile.js", 
                         "frontend/web/static/admin/dev/js/common/student.js", 
+                        "frontend/web/static/admin/dev/js/common/template.js", 
                         "frontend/web/static/admin/dev/js/location/location.js", 
                         "frontend/web/static/admin/dev/js/academic-year/academic-year.js", 
                         "frontend/web/static/admin/dev/js/block-date/block-date.js", 
