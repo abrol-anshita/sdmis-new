@@ -13,6 +13,16 @@ class HomeController extends AdminController
 
     public function actionIndex()
     {
+        $cacheParams = [
+            'forceCache' => TRUE,
+            'cacheTime' => 15*60 // 15 min
+        ];
+
+        $dashboardCacheObj = new \frontend\components\caching\DashboardCache(Yii::$app->user->id, $cacheParams);
+        if (($data = $dashboardCacheObj->get())) {
+            return $this->render('index.php', $data);
+        }
+
         $params = [];
         if (Yii::$app->user->hasRegionalCenterRole() ||
                 Yii::$app->user->hasMakerRole() ||
@@ -25,7 +35,7 @@ class HomeController extends AdminController
             $params['regionalCode'] = $userConnectionModel['regional_code'];
             $params['isNotNullRegional'] = TRUE;
         }
-        
+
         if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
             $params['inStreamCode'] = [
                 \common\models\Stream::STREAM_3CODE,
@@ -53,55 +63,58 @@ class HomeController extends AdminController
 
         $params['payStatus'] = \common\models\Student::PAY_STATUS_UNPAID;
         $totalUnpaidStudents = \common\models\Student::getTotalStudents($params);
-        
+
         unset($params['payStatus']);
-        
+
         // For Secondary 
         $params['courseCode'] = \common\models\Course::SECONDARY;
         $totalSecStudents = \common\models\Student::getTotalStudents($params);
-        
+
         $params['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
         $totalSecPaidStudents = \common\models\Student::getTotalStudents($params);
 
         $params['payStatus'] = \common\models\Student::PAY_STATUS_UNPAID;
         $totalSecUnpaidStudents = \common\models\Student::getTotalStudents($params);
-        
-        
+
+
         unset($params['payStatus']);
         // For Senior Secondary
         $params['courseCode'] = \common\models\Course::SENIOR_SECONDARY;
         $totalSrStudents = \common\models\Student::getTotalStudents($params);
-        
+
         $params['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
         $totalSrPaidStudents = \common\models\Student::getTotalStudents($params);
 
         $params['payStatus'] = \common\models\Student::PAY_STATUS_UNPAID;
         $totalSrUnpaidStudents = \common\models\Student::getTotalStudents($params);
-        
-        
-        return $this->render('index.php', [
-                    'totalStudents' => $totalStudents['total'],
-                    'totalPaidStudents' => $totalPaidStudents['total'],
-                    'totalUnpaidStudents' => $totalUnpaidStudents['total'],
-                    'secondary' => [
-                        'total' => $totalSecStudents,
-                        'paid' => $totalSecPaidStudents,
-                        'unpaid' => $totalSecUnpaidStudents,
-                        'graph' => [
-                            'xLabels' => \yii\helpers\Json::encode($srSecondaryGraph['xLabels']),
-                            'graphData' => \yii\helpers\Json::encode($srSecondaryGraph['graphData']),
-                        ]
-                    ],
-                    'srSecondary' => [
-                        'total' => $totalSrStudents,
-                        'paid' => $totalSrPaidStudents,
-                        'unpaid' => $totalSrUnpaidStudents,
-                        'graph' => [
-                            'xLabels' => \yii\helpers\Json::encode($secondaryGraph['xLabels']),
-                            'graphData' => \yii\helpers\Json::encode($secondaryGraph['graphData']),
-                        ]
-                    ]
-        ]);
+
+        $dashboardArr = [
+            'totalStudents' => $totalStudents['total'],
+            'totalPaidStudents' => $totalPaidStudents['total'],
+            'totalUnpaidStudents' => $totalUnpaidStudents['total'],
+            'secondary' => [
+                'total' => $totalSecStudents,
+                'paid' => $totalSecPaidStudents,
+                'unpaid' => $totalSecUnpaidStudents,
+                'graph' => [
+                    'xLabels' => \yii\helpers\Json::encode($srSecondaryGraph['xLabels']),
+                    'graphData' => \yii\helpers\Json::encode($srSecondaryGraph['graphData']),
+                ]
+            ],
+            'srSecondary' => [
+                'total' => $totalSrStudents,
+                'paid' => $totalSrPaidStudents,
+                'unpaid' => $totalSrUnpaidStudents,
+                'graph' => [
+                    'xLabels' => \yii\helpers\Json::encode($secondaryGraph['xLabels']),
+                    'graphData' => \yii\helpers\Json::encode($secondaryGraph['graphData']),
+                ]
+            ]
+        ];
+
+        //home controller data caching in redis server
+        $dashboardCacheObj->set($dashboardArr);
+        return $this->render('index.php', $dashboardArr);
     }
 
     private function getLastTenDaysRegistration($courseCode, $params = [])

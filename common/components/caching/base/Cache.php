@@ -19,7 +19,8 @@ class Cache extends \yii\base\Component
 
     public $key;
     private $cache;
-    protected $cachePeriod = self::CACHE_300_SECS; // 5 min    
+    protected $cachePeriod = self::CACHE_300_SECS; // 5 min 
+    
     protected $enableCaching = false;
     
     public function init()
@@ -99,5 +100,4 @@ class Cache extends \yii\base\Component
         }
         return TRUE;
     }
-
 }
