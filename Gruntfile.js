@@ -55,6 +55,7 @@ module.exports = function (grunt) {
                         "frontend/web/static/dist/plugins/jquery.redirect/jquery.redirect.js", 
                         "frontend/web/static/admin/dist/vendors/fancybox/dist/jquery.fancybox.min.js", 
                         "frontend/web/static/admin/dist/vendors/highcharts/highcharts.js", 
+                        "frontend/web/static/admin/dist/vendors/codemirror/codemirror.js", 
                         "frontend/web/static/admin/dist/js/app.js", 
                         "frontend/web/static/admin/dev/js/common/home.js", 
                         "frontend/web/static/admin/dev/js/common/status.js", 
@@ -67,6 +68,7 @@ module.exports = function (grunt) {
                         "frontend/web/static/admin/dev/js/common/flash-message.js", 
                         "frontend/web/static/admin/dev/js/common/uploadfile.js", 
                         "frontend/web/static/admin/dev/js/common/student.js", 
+                        "frontend/web/static/admin/dev/js/common/template.js", 
                         "frontend/web/static/admin/dev/js/location/location.js", 
                         "frontend/web/static/admin/dev/js/academic-year/academic-year.js", 
                         "frontend/web/static/admin/dev/js/block-date/block-date.js", 
@@ -118,7 +120,8 @@ module.exports = function (grunt) {
                         "frontend/web/static/admin/dist/vendors/dropzone/css/dropzone.css",
                         "frontend/web/static/admin/dist/vendors/toaster/toastr.css",
                         "frontend/web/static/admin/dist/vendors/multiselect-bootstrap/dist/css/bootstrap-select.min.css",
-                        "frontend/web/static/admin/dist/vendors/fancybox/dist/jquery.fancybox.min.css"
+                        "frontend/web/static/admin/dist/vendors/fancybox/dist/jquery.fancybox.min.css",
+                        "frontend/web/static/admin/dist/vendors/codemirror/codemirror.css"
                     ],
                     'frontend/web/static/dist/deploy/app.min.css': [
                         "frontend/web/static/dist/css/vendors.css",

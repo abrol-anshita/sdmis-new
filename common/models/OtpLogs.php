@@ -67,11 +67,14 @@ class OtpLogs extends BaseOtpLogs {
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
-    public static function findByOtpIdAndOtp($params = []) {
+    public static function findByOtpIdAndOtp($params = [])
+    {
         return self::findByParams($params);
     }
 
-    public static function generateOtp($type = NULL, $sentTo) {
+
+    public static function generateOtp($type = NULL, $sentTo)
+    {
         if (empty($type)) {
             throw new \components\exceptions\AppException('Type can\'t be empty or Invalid Type');
         }
@@ -81,7 +84,7 @@ class OtpLogs extends BaseOtpLogs {
         $model->sent_to = $sentTo;
         $model->otp = (string) mt_rand(100000, 1000000);
         if ($model->save()) {
-            return [$model->id, $model->otp];
+            return $model;
         }
     }
 

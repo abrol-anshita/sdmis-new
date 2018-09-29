@@ -48,12 +48,12 @@ class Notification extends BaseNotification
                 Yii::$app->email->sendProvisonalApprovedEmail($this->student_id, $this->id);
             }
 
+            if ($this->type === self::TYPE_CONFIRM_ADMISSION) {
+                \Yii::$app->email->sendConfirmAdmissionEmail($this->student_id);
+            }
+
             if ($this->type === self::TYPE_REJECT_ADMISSION) {
                 \Yii::$app->email->sendRejectAdmissionEmail($this->student_id, $this->id);
-            }
-            
-            if ($this->type === self::TYPE_CONFIRM_ADMISSION) {
-                //\Yii::$app->email->sendConfirmAdmissionEmail($this->student_id, $this->id);
             }
         }
 

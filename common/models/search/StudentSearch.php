@@ -44,6 +44,7 @@ class StudentSearch extends \common\models\Student
     public $previous_board;
     public $short_fee;
     public $part_admission;
+    public $admin_action;
     
     public $paid = FALSE;
     public $approved = FALSE;
