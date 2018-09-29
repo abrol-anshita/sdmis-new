@@ -50,7 +50,7 @@ class ModelCache extends BaseCache
         }
 
         if (isset($params['isDeleted'])) {
-            $modelAQ->andWhere($tableName . '.is_deleted = :isDeleted OR is_deleted IS NULL', [':isDeleted' => $params['isDeleted']]);
+            $modelAQ->andWhere($tableName . '.is_deleted = :isDeleted OR '.$tableName.'.is_deleted IS NULL', [':isDeleted' => $params['isDeleted']]);
         }
 
         if (isset($params['offset']) && $params['offset'] >= 0) {
