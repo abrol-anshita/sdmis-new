@@ -110,6 +110,9 @@ return [
         ],
         'mobileDetect' => [
             'class' => '\ezze\yii2\mobiledetect\MobileDetect'
-        ]
+        ],
+        'securityComponent' => [
+            'class' => 'components\Security'
+        ],
     ]
 ];

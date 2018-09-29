@@ -15,9 +15,10 @@ class BaseApiController extends \yii\rest\Controller
     protected $encryption = false;
     protected $statusCode = 200;
     protected $authentication = false;   // disable authentication for particular action
-    protected $basicAuthorization = true;
+    protected $basicAuthorization = false;
     protected $success = 1;
     protected $failed = 0;
+    protected $hashKey;
 
     public function behaviors()
     {
@@ -33,13 +34,19 @@ class BaseApiController extends \yii\rest\Controller
 
         return $behaviors;
     }
+    
+    public function beforeAction($action)
+    {
+        $this->hashKey = Yii::$app->params['hashKey'];
+        return parent::beforeAction($action);
+    }
 
     protected function outputResponse($status, $errors = [], $data = [])
     {
         return [
             'status' => $status,
             'errors' => $errors,
-            'data' => $this->encryption($data)
+            'data' => Yii::$app->securityComponent->encrypt(serialize($data), $this->hashKey)
         ];
     }
 

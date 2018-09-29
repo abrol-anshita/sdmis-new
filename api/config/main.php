@@ -29,6 +29,14 @@ return [
                 'application/json' => 'yii\web\JsonParser',
             ]
         ],
+        'urlManager' => [
+            'enablePrettyUrl' => true,
+            'enableStrictParsing' => false,
+            'showScriptName' => false,
+        ],
+        'securityComponent' => [
+            'class' => 'components\Security'
+        ],
     ],
     'params' => $params,
 ];
