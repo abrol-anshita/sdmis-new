@@ -332,7 +332,7 @@ class EmailComponent extends \yii\base\Component
 
         $service = '';
         if ($studentFeeModel['module'] == \common\models\StudentFee::MODULE_SHORT_FEE) {
-            $service = MessageTemplate::SHORT_FEE_TRANSACTION;
+            $service = MessageTemplate::SERVICE_SHORT_FEE_TRANSACTION;
         }
 
         if ($studentFeeModel['module'] == \common\models\StudentFee::MODULE_RE_APPEAR) {
