@@ -46,7 +46,7 @@ class BaseApiController extends \yii\rest\Controller
         return [
             'status' => $status,
             'errors' => $errors,
-            'data' => Yii::$app->securityComponent->encrypt(serialize($data), $this->hashKey)
+            'data' => $data
         ];
     }
 

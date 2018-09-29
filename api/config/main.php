@@ -34,9 +34,6 @@ return [
             'enableStrictParsing' => false,
             'showScriptName' => false,
         ],
-        'securityComponent' => [
-            'class' => 'components\Security'
-        ],
     ],
     'params' => $params,
 ];
