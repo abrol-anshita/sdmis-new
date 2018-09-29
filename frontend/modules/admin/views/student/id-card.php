@@ -283,7 +283,13 @@ use yii\helpers\ArrayHelper;
                         </td>
                         <td style="width: 32%; padding-right:2mm; font-size:10pt;  color:#000" valign="top" align="left">
                         <div style="width:120px; padding-top:8mm; text-align:center;">
-                          <img src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/qr-code-big.png" width="100" height="100" class="code"> </div>
+                          <img src="<?= yii\helpers\Url::toRoute(['/search/qrcode', 
+                                    'rollNo' => Yii::$app->security->hashData($model->reference_no, Yii::$app->params['hashKey']), 
+                                    'course' => Yii::$app->security->hashData(\common\models\Course::getNameByCode($model->course_code), Yii::$app->params['hashKey']), 
+                                    'name' => Yii::$app->security->hashData($model->name, Yii::$app->params['hashKey']), 
+                                    'fname' => Yii::$app->security->hashData($model->father_name, Yii::$app->params['hashKey']),
+                                    'examCenterCode' => Yii::$app->security->hashData($model->exam_center, Yii::$app->params['hashKey'])
+                                        ]);?>" width="100" height="100" class="code"> </div>
                         </td>
                         
                       </tr>
