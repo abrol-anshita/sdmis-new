@@ -26,6 +26,12 @@ var UserController = (function ($) {
                     $('.regional').addClass('hide');                    
                     $(".studyCenter").val('').trigger("chosen:updated");
                 }
+                else if (roleId == '17') {
+                    $('.regional').addClass('hide');
+                    $('.studyCenter').addClass('hide');
+                    $('.publicExamCenter').removeClass('hide');
+                    $(".regional, .studyCenter, .examCenter").val('').trigger("chosen:updated");
+                }
             });
         }
     };
