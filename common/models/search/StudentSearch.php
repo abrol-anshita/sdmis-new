@@ -86,8 +86,8 @@ class StudentSearch extends \common\models\Student
     {
        
         $query = Student::find()
-                ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO])
-                ->limit(10);
+                ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
+        
         if(isset($params['selectCols'])) {
            $query->select($params['selectCols']);
         }
