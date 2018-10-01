@@ -26,6 +26,7 @@ class UserForm extends \yii\base\Model
     public $role_id;
     
     public $exam_center_code;
+    public $public_exam_center_code;
     public $regional_code;
     public $study_center_id;
     
@@ -39,7 +40,7 @@ class UserForm extends \yii\base\Model
         return [
             [['firstname', 'lastname', 'username', 'email', 'status'], 'required'],
             [['password', 'verifypassword','role_id' ], 'required', 'except' => self::SCENARIO_USER_UPDATE],
-            [['id', 'exam_center_code','regional_code', 'role_id', 'study_center_id'], 'integer'],
+            [['id', 'exam_center_code','regional_code', 'role_id', 'study_center_id', 'public_exam_center_code'], 'integer'],
             ['regional_code', 'required', 'when' => function ($model) {
                     return ($model->role_id == '4' 
                             || $model->role_id == '9' 
@@ -57,6 +58,13 @@ class UserForm extends \yii\base\Model
             }, 
             'whenClient' => "function (attribute, value) {
                 return ($('#userform-role_id').val() == '3');
+            }",'except' => self::SCENARIO_USER_UPDATE],
+                    
+            ['public_exam_center_code', 'required', 'when' => function ($model) {
+                return ($model->role_id == '17') ? TRUE : FALSE;
+            }, 
+            'whenClient' => "function (attribute, value) {
+                return ($('#userform-role_id').val() == '17');
             }",'except' => self::SCENARIO_USER_UPDATE],
                     
             ['study_center_id', 'required', 'when' => function ($model) {
@@ -126,6 +134,12 @@ class UserForm extends \yii\base\Model
                 //Delete Attach Role Before adding new Role
                 \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
                 (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'exam_center_code' => $this->exam_center_code]);
+            }
+            
+            if ($this->role_id == \common\models\Role::ROLE_PUBLIC_EXAM_CENTER && !empty($this->public_exam_center_code)) {
+                //Delete Attach Role Before adding new Role
+                \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
+                (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'exam_center_code' => $this->public_exam_center_code]);
             }
 
             if (($this->role_id == \common\models\Role::ROLE_VERIFIER || $this->role_id == \common\models\Role::ROLE_MAKER) && !empty($this->regional_code)) {

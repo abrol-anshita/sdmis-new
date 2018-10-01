@@ -61,5 +61,9 @@ $list = yii\helpers\ArrayHelper::map($listTypeModel, 'id', 'name');
         <span class="is__review-section__list--field">Economically Backward Class</span>
         <span class="is__review-section__list--detail"><?= isset($list[$model->economically_backward_class_id]) ? $list[$model->economically_backward_class_id] : $model->economically_backward_class_id ?></span>
     </li>
+     <li>
+        <span class="is__review-section__list--field">Previous Qualification</span>
+        <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($model->previous_qualification_id) ?></span>
+    </li>
 
 </ul>

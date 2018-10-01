@@ -116,4 +116,9 @@ class User extends \yii\web\User
     {
         return ($this->getIdentity()->role_id == Role::ROLE_NEPIA_MAKER) ? TRUE : FALSE;
     }
+    
+    public function hasPublicExamCenterRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_PUBLIC_EXAM_CENTER) ? TRUE : FALSE;
+    }
 }

@@ -46,48 +46,24 @@ return [
     'existing_learner.s3.sr_sec_photo' => 'nios-12ph',
      
     'payu' => [
-//        'dev' => [
-//            'url' => 'https://test.payu.in/_payment',
-//            'surl' => 'http://'.$domain.'/payment/payu-success',
-//            'furl' => 'http://'.$domain.'/payment/payu-failed',
-//            'surlShortFee' => 'http://'.$domain.'/payment/payu-short-fee-success',
-//            'furlShortFee' => 'http://'.$domain.'/payment/payu-short-fee-failed',
-//            'surlReAppearFee' => 'http://'.$domain.'/payment/payu-reappear-fee-success',
-//            'furlReAppearFee' => 'http://'.$domain.'/payment/payu-reappear-fee-failed',
-//            'merchantID' => 4991634,
-//            'UBI' => [
-//                'merchantKey' => 'gtKFFx',
-//                'merchantSalt' => 'eCwWELxi'
-//            ],
-//            'IDBI' => [
-//                'merchantKey' => 'gtKFFx',
-//                'merchantSalt' => 'eCwWELxi'
-//            ],
-//            'HDFC' => [
-//                'merchantKey' => 'IewMtu',
-//                'merchantSalt' => 'yJ8OC2bS'
-//            ]           
-//        ],
-//        'prod' => [
-            'url' => 'https://secure.payu.in/_payment',
-            'surlShortFee' => 'http://'.$domain.'/payment/payu-short-fee-success',
-            'furlShortFee' => 'http://'.$domain.'/payment/payu-short-fee-failed',
-            'surlReAppearFee' => 'http://'.$domain.'/payment/payu-reappear-fee-success',
-            'furlReAppearFee' => 'http://'.$domain.'/payment/payu-reappear-fee-failed',
-            'merchantID' => 4991634,
-            'UBI' => [
-                'merchantKey' => 'J8nizU',
-                'merchantSalt' => 'jZx9FYGq'
-            ],
-            'IDBI' => [
-                'merchantKey' => 'JZ7wme',
-                'merchantSalt' => 'tbjgYrVZ'
-            ],
-            'HDFC' => [
-                'merchantKey' => 'IewMtu',
-                'merchantSalt' => 'yJ8OC2bS'
-            ]
-//        ]
+        'url' => 'https://secure.payu.in/_payment',
+        'surlShortFee' => 'http://' . $domain . '/payment/payu-short-fee-success',
+        'furlShortFee' => 'http://' . $domain . '/payment/payu-short-fee-failed',
+        'surlReAppearFee' => 'http://' . $domain . '/payment/payu-reappear-fee-success',
+        'furlReAppearFee' => 'http://' . $domain . '/payment/payu-reappear-fee-failed',
+        'merchantID' => 4991634,
+        'UBI' => [
+            'merchantKey' => 'J8nizU',
+            'merchantSalt' => 'jZx9FYGq'
+        ],
+        'IDBI' => [
+            'merchantKey' => 'JZ7wme',
+            'merchantSalt' => 'tbjgYrVZ'
+        ],
+        'HDFC' => [
+            'merchantKey' => 'IewMtu',
+            'merchantSalt' => 'yJ8OC2bS'
+        ]
     ],
     'icici' => [
         'url' => 'https://eazypay.icicibank.com/EazyPG',
@@ -190,4 +166,5 @@ return [
     'existing.learner.exam.date' => "+1 days",
     'nonexisting.learner.exam.date' => "+2 days",
     'hashKey' => "27kozQaXwGuNJ35t",
+    'forceCaching' => TRUE,
 ];

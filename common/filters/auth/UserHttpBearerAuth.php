@@ -30,9 +30,10 @@ class UserHttpBearerAuth extends HttpBearerAuth
             if ($userModel === null) {
                 $this->handleFailure($response);
             }
-            
+
             $this->model['userModel'] = $userModel;
         }
+        
         return $this->model;
     }
 

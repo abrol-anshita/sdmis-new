@@ -14,6 +14,9 @@ class ExamCenter extends BaseExamCenter
 {
     const ATTENDANCE_DOWNLOAD_TIME = '10:00';
     const ATTENDANCE_RECORD_LIMIT = 100;
+    
+    const IS_PUBLIC_EXAM_CENTER_YES = 1;
+    const IS_PUBLIC_EXAM_CENTER_NO = 0;
 
     /**
      * @inheritdoc
@@ -70,6 +73,10 @@ class ExamCenter extends BaseExamCenter
         
         if (isset($params['districtCode'])) {
             $modelAQ->andWhere($tableName . '.district_code =:districtCode', [':districtCode' => $params['districtCode']]);
+        }
+        
+        if (isset($params['isPublicExamCenter'])) {
+            $modelAQ->andWhere($tableName . '.is_public_exam_center =:isPublicExamCenter', [':isPublicExamCenter' => $params['isPublicExamCenter']]);
         }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
