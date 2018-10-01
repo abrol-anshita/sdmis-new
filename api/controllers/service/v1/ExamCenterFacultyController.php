@@ -49,4 +49,29 @@ class ExamCenterFacultyController extends \api\controllers\service\base\BaseApiC
             }
         }
     }
+    
+    /**
+     * 
+     * @return type
+     */
+    public function actionValidateToken()
+    {
+        if(Yii::$app->request->isPost){
+            $postData = Yii::$app->request->post();
+            if(empty($postData)){
+                return $this->outputResponse($this->badRequest, [
+                    'Please submit valid exam center faculty details'
+                ]);
+            }
+            $model = ExamCenterFaculty::findByAuthToken($postData['auth_token']);
+            if(empty($model)){
+                return $this->outputResponse($this->badRequest, [
+                    'is_valid' => false
+                ]);
+            }
+            return $this->outputResponse($this->statusCode, [], [
+                'is_valid' => ExamCenterFaculty::isTokenValid($model['auth_token'])
+            ]);
+        }
+    }
 }

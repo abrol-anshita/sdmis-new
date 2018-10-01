@@ -167,5 +167,7 @@ return [
     'nonexisting.learner.exam.date' => "+2 days",
     'hashKey' => "27kozQaXwGuNJ35t",
     'forceCaching' => TRUE,
-    'exam.center.login.time' => '+8'
+    
+    //8 Hours in seconds
+    'exam.center.login.time' => 28800
 ];

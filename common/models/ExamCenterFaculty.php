@@ -65,6 +65,10 @@ class ExamCenterFaculty extends BaseExamCenterFaculty
         if (isset($params['mobileNo'])) {
             $modelAQ->andWhere($tableName.'.mobile_no =:mobileNo', [':mobileNo' => $params['mobileNo']]);
         }
+        
+        if (isset($params['authToken'])) {
+            $modelAQ->andWhere($tableName.'.auth_token =:authToken', [':authToken' => $params['authToken']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -83,10 +87,15 @@ class ExamCenterFaculty extends BaseExamCenterFaculty
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['mobileNo' => $mobileNo], $params));
     }
     
+    public static function findByAuthToken($authToken, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['authToken' => $authToken], $params));
+    }
+    
     public function saveData()
     {
         $time = time();
-        $this->auth_token_expiry_at = strtotime(date('Y-m-d H:i:s'). Yii::$app->params['exam.center.login.time']);
+        $this->auth_token_expiry_at = time() + Yii::$app->params['exam.center.login.time'];
         $this->auth_token = Yii::$app->security->generateRandomString() . '_' . $this->auth_token_expiry_at;
         $this->login_time = $time;
         if($this->save()){
