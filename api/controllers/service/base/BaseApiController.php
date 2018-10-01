@@ -14,6 +14,7 @@ class BaseApiController extends \yii\rest\Controller
 
     protected $encryption = false;
     protected $statusCode = 200;
+    protected $badRequest = 400;
     protected $authentication = false;   // disable authentication for particular action
     protected $basicAuthorization = false;
     protected $success = 1;
