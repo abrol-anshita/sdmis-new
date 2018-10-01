@@ -413,8 +413,7 @@ class ExamOnDemand extends BaseExamOnDemand {
             return FALSE;
         }
 
-        $transactionData = \yii\helpers\Json::decode($requestData, TRUE);
-        $onDemand = $transactionData['onDemandData'];
+        $onDemand = \yii\helpers\Json::decode($requestData, TRUE);
 
         try {
             $studentSubjects = StudentSubject::getStudentSubject($onDemand['studentId']);

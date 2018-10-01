@@ -215,6 +215,7 @@ class PaymentController extends HomeController
             $postParams = Yii::$app->request->post();
             $feeParams['onDemand'] = \common\models\Subject::IS_ON_DEMAND_YES;
             $feeParams['moduleType'] = $session->get(Yii::$app->student->identity->id . '-student-fee-module-type');
+            $feeParams['otherDetail'] = $session->get(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_RE_APPEAR . '-data');
             $reAppearFee = StudentFee::calculateReAppearStudentFees($subjectCode, $feeParams);
 
             if (empty($reAppearFee) || empty($reAppearFee['total_fee'])) {
@@ -224,59 +225,42 @@ class PaymentController extends HomeController
             if (empty($postParams['paymentMethod'])) {
                 throw new AppException('Please select a payment method.');
             }
+            
+            $this->_setPayuConfig($postParams['paymentMethod']);
+            $existingDataResponse = $this->_checkExistingPayment($feeParams['moduleType']);
+
+            if($existingDataResponse == true){
+                $this->setSuccessMessage('You have already initiated Payment and your payment is under process. '
+                    . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
+                return $this->redirect(['/home/dashboard']);
+            }
 
             $fees = $reAppearFee['total_fee'];
             $studentFeesId = $reAppearFee['id'];
             if (empty($fees)) {
                 throw new AppException("Sorry, No student re-appear fees details found.");
             }
-
-            $this->_setPayuConfig($postParams['paymentMethod']);
-
-            $transactionModel = new \common\models\Transaction;
-            $orderId = $this->payuObj->createTransactionId(); //$transactionModel->createTransactionId('PU');
-
-            $requestedParams = [
-                'key' => $this->payuObj->merchantKey,
-                'txnid' => $orderId,
-                'amount' => $fees,
-                'productinfo' => StudentFee::MODULE_RE_APPEAR,
-                'firstname' => Yii::$app->student->identity->name,
-                'udf1' => $this->_studentModel->stream_code,
-                'udf2' => $this->_studentModel->course_code,
-                'udf3' => $this->_studentModel->father_name
+            
+            $params = [
+                'payuObj' => $this->payuObj,
+                'studentModel' => $this->_studentModel,
+                'paymentMethod' => $postParams['paymentMethod'],
+                'totalFees' => $fees,
+                'studentFeesId' => $studentFeesId,
+                'productinfo' => $feeParams['moduleType'],
             ];
-
-            $hash = $this->payuObj->hashSalt($requestedParams);
-
-            $requestedParams['hash'] = $hash;
-            $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-success']);
-            $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-failed']);
-            $requestedParams['onDemandData'] = $session->get(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_RE_APPEAR . '-data');
-
-            //Create Order In Table while generate transaction
-            $transactionData = [
-                'transaction_id' => $orderId,
-                'type' => $postParams['paymentMethod'],
-                'student_fees_id' => $studentFeesId,
-                'student_id' => Yii::$app->student->identity->id,
-                'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
-                'amount' => $fees,
-                'requested_data' => \yii\helpers\Json::encode($requestedParams)
-            ];
-
-            $transactionId = $transactionModel->createTransaction($transactionData);
-            if (!$transactionId) {
+            
+            $transactionData = Transaction::InsertTransactionData($params);
+            if (empty($transactionData['transactionId']) || empty($transactionData['orderId']) || empty($transactionData['requestedParams'])) {
                 throw new \components\exceptions\AppException("Sorry, While processing payment has been raise error. Please try again.");
             }
 
-            Yii::$app->session->set($orderId, $transactionId);
+            Yii::$app->session->set($transactionData['orderId'], $transactionData['transactionId']);
         }
 
-        unset($requestedParams['onDemandData']);
         return $this->renderPartial('payu-redirect', [
-                    'action' => Yii::$app->params['payu']['url'] . '/_payment',
-                    'paramList' => $requestedParams
+            'action' => Yii::$app->params['payu']['url'] . '/_payment',
+            'paramList' => $transactionData['requestedParams']
         ]);
     }
 
@@ -476,7 +460,7 @@ class PaymentController extends HomeController
                 }
 
                 // add record in examOnDemand
-                \common\models\ExamOnDemand::addReappearRecord($transactionModel->requested_data);
+                \common\models\ExamOnDemand::addReappearRecord($studentFeesModel->other_details);
             }
 
 

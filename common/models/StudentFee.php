@@ -599,6 +599,9 @@ class StudentFee extends BaseStudentFee
             $model->stream_code = Yii::$app->student->identity->stream_code;
             $model->module = (!empty($moduleType)) ? $moduleType : self::MODULE_RE_APPEAR;
             $model->total_fee = $list['totalFees'];
+            if(isset($params['otherDetail'])) {
+                $model->other_details = \yii\helpers\Json::encode($params['otherDetail']);
+            }
 
             if ($model->save()) {
                 $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [

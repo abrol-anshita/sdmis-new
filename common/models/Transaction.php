@@ -594,6 +594,11 @@ class Transaction extends BaseTransaction
             $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-short-fee-failed']);
         }
         
+        if(ArrayHelper::isIn($params['productinfo'], [StudentFee::MODULE_RE_APPEAR, StudentFee::MODULE_ONDEMAND_BOOK])){
+            $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-success']);
+            $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-failed']);
+        }
+        
         // Create Order In Table while generate transaction
         $transactionData = [
             'transaction_id' => $orderId,
