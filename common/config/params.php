@@ -23,7 +23,7 @@ return [
     'cacheBustingTimestamp' => '15321478064128',
     'master.password' => 'ispl@nios!20!*!',
     
-    'paginationLimit' => 50,
+    'paginationLimit' => 100,
     
     'amazons3.key' => 'AKIAIXM4YCPKQI23TCWA',//'AKIAJZL7HJBJ7AD24HYDDQ',
     'amazons3.secret' => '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',//'qG8MUZt9g3qbjNM0w0DDF5Jbc1gTQXeuryCHIqD5a2',
