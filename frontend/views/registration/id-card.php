@@ -61,10 +61,10 @@ use yii\helpers\ArrayHelper;
                       <tr>
                         <td style="width: 15%;" valign="middle" height="53" align="center"><img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/nios-logo.png" /></td>
                         <td style="width: 70%;" valign="middle" height="53" align="left"><div style="color:#32327f; font-size:10pt; text-align:center; font-weight:bold;">National Institute of Open Schooling</div>
-                            <div style="color:#d92600; font-size:8.5pt; text-align:center; font-weight:bold;">Academic Year 2018-19 (<?= "stream " ?> <?= (ArrayHelper::isIn(Yii::$app->student->identity->stream_code, [Stream::STREAM_3CODE,Stream::STREAM_4CODE])) ? 'On-Demand' : Yii::$app->student->identity->stream_code; ?>)</div>
+                            <div style="color:#d92600; font-size:8.5pt; text-align:center; font-weight:bold;">Academic Year 2018-19 (<?= "stream " ?> <?= (ArrayHelper::isIn($model->stream_code, [Stream::STREAM_3CODE,Stream::STREAM_4CODE])) ? 'On-Demand' : $model->stream_code; ?>)</div>
                           <div style="color:#000000; font-size:8.5pt; text-align:center; font-weight:bold; padding-top:0.5pt; text-transform:uppercase">Student Identity Card</div></td>
                         <td style="width: 15%; font-size:22pt; background:#e7e5e5; font-weight:bold; font-family:Arial, Helvetica, sans-serif; color:#000;" valign="middle" height="53" align="center">
-                          <?= (Yii::$app->student->identity->disability_id == 33) ? 'G' : 'D' ?>
+                          <?= ($model->disability_id == 33) ? 'G' : 'D' ?>
                         </td>
                       </tr>
                     </table></td>
@@ -84,7 +84,7 @@ use yii\helpers\ArrayHelper;
                                 <tr>
                                 <td valign="top" align="left"><div style="width:49px;  font-size: 8.5pt; color:#000000;">Enrol No</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" colspan="4" align="left"><div style="width:231px; font-size: 8.5pt; color:#000000; text-decoration:none;"><strong style="font-size: 8.5pt; color:#000000; text-decoration:none;"><?= Yii::$app->student->identity->enrollment_no ?></strong></div></td>
+                                <td valign="top" colspan="4" align="left"><div style="width:231px; font-size: 8.5pt; color:#000000; text-decoration:none;"><strong style="font-size: 8.5pt; color:#000000; text-decoration:none;"><?= $model->enrollment_no ?></strong></div></td>
                               </tr>
                               
                               <tr>
@@ -93,7 +93,7 @@ use yii\helpers\ArrayHelper;
                               <tr>
                                 <td valign="top" align="left"><div style="width:49px; font-size: 8.5pt; color:#000000;">Name</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" colspan="4" align="left"><div style="width:231px; font-size: 8.5pt; color:#000000; text-decoration:none;"><strong style="font-size: 8.5pt; color:#000000; text-decoration:none;"><?= Yii::$app->student->identity->name ?></strong></div></td>
+                                <td valign="top" colspan="4" align="left"><div style="width:231px; font-size: 8.5pt; color:#000000; text-decoration:none;"><strong style="font-size: 8.5pt; color:#000000; text-decoration:none;"><?= $model->name ?></strong></div></td>
                               </tr>
                               <tr>
                                 <td valign="top" colspan="6"><div style="height:1mm"></div></td>
@@ -101,7 +101,7 @@ use yii\helpers\ArrayHelper;
                               <tr>
                                 <td valign="top" align="left"><div style="width:49px; font-size: 8.5pt; color:#000000;">F/Name</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" colspan="4" align="left"><div style="width:231px; font-size: 8.5pt; color:#000000; text-decoration:none;"><strong style="font-size: 8.5pt; color:#000000; text-decoration:none;"><?= Yii::$app->student->identity->father_name ?></strong></div></td>
+                                <td valign="top" colspan="4" align="left"><div style="width:231px; font-size: 8.5pt; color:#000000; text-decoration:none;"><strong style="font-size: 8.5pt; color:#000000; text-decoration:none;"><?= $model->father_name ?></strong></div></td>
                               </tr>
                               <tr>
                                 <td valign="top" colspan="6"><div style="height:1mm"></div></td>
@@ -109,7 +109,7 @@ use yii\helpers\ArrayHelper;
                               <tr>
                                 <td valign="top" align="left"><div style="width:49px; font-size: 8.5pt; color:#000000;">M/Name</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" colspan="4" align="left"><div style="width:231px; font-size: 8.5pt; color:#000000; text-decoration:none;"><strong style="font-size: 8.5pt; color:#000000; text-decoration:none;"><?= Yii::$app->student->identity->mother_name ?></strong></div></td>
+                                <td valign="top" colspan="4" align="left"><div style="width:231px; font-size: 8.5pt; color:#000000; text-decoration:none;"><strong style="font-size: 8.5pt; color:#000000; text-decoration:none;"><?= $model->mother_name ?></strong></div></td>
                               </tr>
                               <tr>
                                 <td valign="top" colspan="6"><div style="height:1mm"></div></td>
@@ -117,10 +117,10 @@ use yii\helpers\ArrayHelper;
                               <tr>
                                 <td valign="top" align="left"><div style="width:49px; font-size: 8.5pt; color:#000000;">DOB</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" align="left"><div style="width:100px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= date('d-m-Y', strtotime(Yii::$app->student->identity->date_of_birth)) ?></strong></div></td>
+                                <td valign="top" align="left"><div style="width:100px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= date('d-m-Y', strtotime($model->date_of_birth)) ?></strong></div></td>
                                 <td valign="top" align="left"><div style="width:41px; font-size: 8.5pt; color:#000000;">Medium</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" align="left"><div style="width:80px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= (isset(Yii::$app->student->identity->mediumCode->name))? Yii::$app->student->identity->mediumCode->name : '' ?></strong></div></td>
+                                <td valign="top" align="left"><div style="width:80px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= (isset($model->mediumCode->name))? $model->mediumCode->name : '' ?></strong></div></td>
                               </tr>
                               <tr>
                                 <td valign="top" colspan="6"><div style="height:1mm"></div></td>
@@ -128,10 +128,10 @@ use yii\helpers\ArrayHelper;
                               <tr>
                                 <td valign="top" align="left"><div style="width:49px; font-size: 8.5pt; color:#000000;">Course</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" align="left"><div style="width:100px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= Yii::$app->student->identity->courseCode->name ?></strong></div></td>
+                                <td valign="top" align="left"><div style="width:100px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= $model->courseCode->name ?></strong></div></td>
                                 <td valign="top" align="left"><div style="width:41px; font-size: 8.5pt; color:#000000;">Region</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" align="left"><div style="width:80px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= Yii::$app->student->identity->regionalCode->code;  ?></strong></div></td>
+                                <td valign="top" align="left"><div style="width:80px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= $model->regionalCode->code;  ?></strong></div></td>
                               </tr>
                               <tr>
                                 <td valign="top" colspan="6"><div style="height:1mm"></div></td>
@@ -156,7 +156,7 @@ use yii\helpers\ArrayHelper;
                               <tr>
                                 <td valign="top" align="left"><div style="width:49px; font-size: 8.5pt;  color:#000000;">Address</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" colspan="4" align="left"><div style="width:200px; height:46px; overflow: font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= 'H.No.-' . Yii::$app->student->identity->house_number . ' St.No. ' . Yii::$app->student->identity->street. ', ' . Yii::$app->student->identity->village; ?></strong></div></td>
+                                <td valign="top" colspan="4" align="left"><div style="width:200px; height:46px; overflow: font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= 'H.No.-' . $model->house_number . ' St.No. ' . $model->street. ', ' . $model->village; ?></strong></div></td>
                               </tr>
                             </table>
                           </div></td>
@@ -194,12 +194,12 @@ use yii\helpers\ArrayHelper;
               <table width="100%" cellspacing="0" cellpadding="0">
                 <tr>
                   <td align="center" valign="middle" class="blueColor" style="width:100%; height:30px;  font-size:8pt; color:#fff;">
-                  <?php if(!empty(Yii::$app->student->identity->study_center_id)): ?>
+                  <?php if(!empty($model->study_center_id)): ?>
                   Study Center : 
-                    <?= Yii::$app->student->identity->studyCenter->name. ', '. 
-                        Yii::$app->student->identity->studyCenter->address1. ' '.
-                        Yii::$app->student->identity->studyCenter->address2. ' '.
-                        Yii::$app->student->identity->studyCenter->pincode; 
+                    <?= $model->studyCenter->name. ', '. 
+                        $model->studyCenter->address1. ' '.
+                        $model->studyCenter->address2. ' '.
+                        $model->studyCenter->pincode; 
                     ?>
                   <?php endif; ?>
                   </td>
@@ -228,7 +228,7 @@ use yii\helpers\ArrayHelper;
                     <tr><td valign="top"><img  src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/logo-text.jpg" width="282" height="40"></td></tr>
                    <tr>  
                    <td valign="top" style="width:100%; font-size:8.5pt; color:#202070; line-height:120%; text-align:center;">
-                   <?= Yii::$app->student->identity->regionalCode->address;  ?>
+                   <?= $model->regionalCode->address;  ?>
                    </td>
                    </tr>
                     </table>
@@ -281,7 +281,13 @@ use yii\helpers\ArrayHelper;
                         </td>
                         <td style="width: 32%; padding-right:2mm; font-size:10pt;  color:#000" valign="top" align="left">
                         <div style="width:120px; padding-top:8mm; text-align:center;">
-                          <img src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/qr-code-big.png" width="100" height="100" class="code"> </div>
+                          <img src="<?= yii\helpers\Url::toRoute(['/search/qrcode', 
+                                    'rollNo' => Yii::$app->security->hashData($model->reference_no, Yii::$app->params['hashKey']), 
+                                    'course' => Yii::$app->security->hashData(\common\models\Course::getNameByCode($model->course_code), Yii::$app->params['hashKey']), 
+                                    'name' => Yii::$app->security->hashData($model->name, Yii::$app->params['hashKey']), 
+                                    'fname' => Yii::$app->security->hashData($model->father_name, Yii::$app->params['hashKey']),
+                                    'examCenterCode' => Yii::$app->security->hashData($model->exam_center, Yii::$app->params['hashKey'])
+                                        ]);?>" width="100" height="100" class="code"> </div>
                         </td>
                         
                       </tr>
