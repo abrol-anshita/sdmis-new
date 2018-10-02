@@ -3,6 +3,7 @@
 namespace frontend\controllers;
 
 use Yii;
+use components\Security;
 
 /**
  * Description of SearchController
@@ -48,11 +49,15 @@ class SearchController extends AppController
             return;
         }
         $text = "";
+        $decrypt = Security::decrypt(Yii::$app->params['hashKey'], $params);
+        $params = $decrypt->getData();
         $getParams = unserialize($params);
+        
         foreach ($getParams as $key => $value) {
-            $value = Yii::$app->security->validateData($value, Yii::$app->params['hashKey']);
-            $text .= "{$key} = {$value} ";
+            $text .= "{$key}={$value}|";
         }
+        $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $text);
+        $text = $encrypt->getData();
         $qrcode = Yii::$app->get('qrcode');
         Yii::$app->response->format = \yii\web\Response::FORMAT_RAW;
         Yii::$app->response->headers->add('Content-Type', $qrcode->getContentType());
