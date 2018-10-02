@@ -31,7 +31,8 @@ class District extends BaseDistrict
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
-            \components\behaviors\GuidBehavior::className()
+            \components\behaviors\GuidBehavior::className(),
+            \components\behaviors\ModelCacheBehavior::className()
         ];
     }
     
@@ -46,12 +47,6 @@ class District extends BaseDistrict
         ];
         return \yii\helpers\ArrayHelper::merge($baseAttr, $myArrs);
     }
-    
-//    public function afterSave($insert, $changedAttributes)
-//    {
-//        Yii::$app->cache->removeModelCache(self::className());
-//        return parent::afterSave($insert, $changedAttributes);
-//    }
     
     public function beforeSave($insert)
     {

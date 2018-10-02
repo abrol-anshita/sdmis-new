@@ -266,7 +266,9 @@ $form = yii\bootstrap\ActiveForm::begin([
                         $form->field($model, 'regional_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
+                        ->dropDownList(common\models\Regional::getRegionalCenterDropdown([
+                            'forceCache' => TRUE,
+                            'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY]), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
                         )->label(FALSE);
                     ?>
                 </div>
