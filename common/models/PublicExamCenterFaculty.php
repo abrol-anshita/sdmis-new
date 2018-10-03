@@ -3,9 +3,9 @@
 namespace common\models;
 
 use Yii;
-use common\models\base\ExamCenterFaculty as BaseExamCenterFaculty;
+use common\models\base\PublicExamCenterFaculty as BasePublicExamCenterFaculty;
 
-class ExamCenterFaculty extends BaseExamCenterFaculty
+class PublicExamCenterFaculty extends BasePublicExamCenterFaculty
 {
     /**
      * @inheritdoc
@@ -72,6 +72,7 @@ class ExamCenterFaculty extends BaseExamCenterFaculty
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
+    
     public static function findById($id, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
