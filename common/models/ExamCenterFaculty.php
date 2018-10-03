@@ -28,7 +28,7 @@ class ExamCenterFaculty extends BaseExamCenterFaculty
     public function rules()
     {
         $RequiredRules = [
-            [['exam_center_code', 'mobile_no', 'firstname', 'lastname'], 'required']
+            [['exam_center_code', 'mobile_no', 'firstname'], 'required']
         ];
         return \yii\helpers\ArrayHelper::merge(parent::rules(), $RequiredRules);
     }
