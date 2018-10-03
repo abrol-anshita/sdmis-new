@@ -1,3 +1,28 @@
+<?php
+use common\models\Stream;
+use yii\helpers\ArrayHelper;
+use common\models\Course;
+use components\Security;
+
+if(!empty($model->reference_no)){
+    $params ['RollNo'] = $model->reference_no;
+}
+if(!empty($model->course_code)){
+    $params ['Course'] = Course::getNameByCode($model->course_code);
+}
+if(!empty($model->name)){
+    $params ['Name'] = $model->name;
+}
+if(!empty($model->father_name)){
+    $params ['FatherName'] = $model->father_name;
+}
+if(!empty($model->exam_center)){
+    $params ['ExamCenterCode'] = $model->exam_center;
+}
+$params = serialize($params);
+$encrypt = Security::encrypt(Yii::$app->params['hashKey'], $params);
+$params = $encrypt->getData();
+?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
 <head>
@@ -45,10 +70,6 @@ size:portrait;
 </style>
 </head>
 <body>
-<?php
-use common\models\Stream;
-use yii\helpers\ArrayHelper;
-?>
 <div style="width:211mm; margin:auto; padding-top:10mm; ">
 <table width="100%"  cellspacing="0" cellpadding="0" style="width:211mm;">
 <tr>
@@ -281,13 +302,8 @@ use yii\helpers\ArrayHelper;
                         </td>
                         <td style="width: 32%; padding-right:2mm; font-size:10pt;  color:#000" valign="top" align="left">
                         <div style="width:120px; padding-top:8mm; text-align:center;">
-                          <img src="<?= yii\helpers\Url::toRoute(['/search/qrcode', 
-                                    'rollNo' => Yii::$app->security->hashData($model->reference_no, Yii::$app->params['hashKey']), 
-                                    'course' => Yii::$app->security->hashData(\common\models\Course::getNameByCode($model->course_code), Yii::$app->params['hashKey']), 
-                                    'name' => Yii::$app->security->hashData($model->name, Yii::$app->params['hashKey']), 
-                                    'fname' => Yii::$app->security->hashData($model->father_name, Yii::$app->params['hashKey']),
-                                    'examCenterCode' => Yii::$app->security->hashData($model->exam_center, Yii::$app->params['hashKey'])
-                                        ]);?>" width="100" height="100" class="code"> </div>
+                            <img align="center" src="<?= yii\helpers\Url::toRoute(['/search/qrcode', 'params' => $params]);?>"  width="100" height="100" class="code"/>
+                        </div>
                         </td>
                         
                       </tr>
