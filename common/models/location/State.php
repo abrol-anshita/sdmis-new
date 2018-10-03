@@ -123,7 +123,6 @@ class State extends BaseState
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultCount' => 'all',
             'orderBy' => ['state.name' => SORT_ASC],
-            'forceCache' => TRUE,
         ];
         $stateModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = \yii\helpers\ArrayHelper::map($stateModel, 'code', 'name');

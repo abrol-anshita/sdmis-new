@@ -127,7 +127,10 @@ $form = yii\bootstrap\ActiveForm::begin([
                         $form->field($model, 'academic_year_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                        ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown([
+                            'forceCache' => TRUE,
+                            'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                        ]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
                         )->label(FALSE);
                 ?>               
             </li>
@@ -137,7 +140,10 @@ $form = yii\bootstrap\ActiveForm::begin([
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
                         ->dropDownList(
-                                common\models\location\State::getStateDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select State']
+                                common\models\location\State::getStateDropdown([
+                                    'forceCache' => TRUE,
+                                    'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                                ]), ['class' => 'chzn-select', 'prompt' => 'Select State']
                         )->label(FALSE);
                 ?>
             </li>
@@ -148,7 +154,10 @@ $form = yii\bootstrap\ActiveForm::begin([
                 $form->field($model, 'previous_board', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList(common\models\Board::getBoardDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Board']
+                ->dropDownList(common\models\Board::getBoardDropdown([
+                    'forceCache' => TRUE,
+                    'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                ]), ['class' => 'chzn-select', 'prompt' => 'Select Board']
                 )->label(FALSE);
             ?>
         </li>
@@ -158,7 +167,11 @@ $form = yii\bootstrap\ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                common\models\Stream::getStreamDropdown(['showBlock' => TRUE]), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
+                common\models\Stream::getStreamDropdown([
+                    'showBlock' => TRUE,
+                    'forceCache' => TRUE,
+                    'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                ]), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
                 )->label(FALSE);
             ?>
         </li>
@@ -178,7 +191,10 @@ $form = yii\bootstrap\ActiveForm::begin([
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                    common\models\Medium::getStudyMediumDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Medium']
+                    common\models\Medium::getStudyMediumDropdown(NULL, [
+                       'forceCache' => TRUE,
+                        'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY 
+                    ]), ['class' => 'chzn-select', 'prompt' => 'Select Medium']
                     )->label(FALSE);
             ?>
         </li>
