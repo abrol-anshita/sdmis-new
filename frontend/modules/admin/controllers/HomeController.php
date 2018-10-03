@@ -453,4 +453,52 @@ class HomeController extends AdminController
                     ]
                 ]);
     }
+    public function actionDemo()
+    {
+        return $this->render('demo');
+    }
+    
+    public function actionDl()
+    {
+        $dd = "YTozOntzOjU6InRva2VuIjtzOjE0NDoiXEm/+KOdolZuocuN5QGyN2Y1Njk1MjdhNTE1ZTQ1OWJlZTMwZDczYmU2YzVkNjQyZWVhY2M1YjRiMzE5NzBmNzE0MmNiM2FmMzIxYWQ1YzcE+iNygWeiKrL8PU+AWAB2iZ9wc2fM69L06RmEx9PWUS0oti4CCrnyfhvnXEFi48DaYh0HpP8n1hHTwKvSFUD2IjtzOjQ6InRpbWUiO2k6MTUzODU5MzEzMDtzOjM6InV0bSI7czozNjoiZWRiMmJkM2UtOTljNy00MDgyLWEwMTMtOWRmY2YzM2JjMzAxIjt9";
+    
+        $arr = unserialize(base64_decode($dd));
+        
+        print "<pre>";
+        print_r($arr);die;
+        
+    }
+    
+    public function actionQrCode()
+    {
+        
+        $secretKey = Yii::$app->user->identity->auth_key;
+        $accessToken = Yii::$app->user->identity->access_token;
+        if (empty($accessToken)) {
+            $accessToken = Yii::$app->getSecurity()->generateRandomString();
+            $userModel = \common\models\User::findById(Yii::$app->user->id, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+            if ($userModel == NULL) {
+                throw new \components\exceptions\AppException("Forbidden access.");
+            }
+            $userModel->access_token = $accessToken;
+            $userModel->save(TRUE, ['access_token']);
+        }
+
+        $encryptToken = Yii::$app->getSecurity()->encryptByKey($accessToken, $secretKey);
+        $encryptedData = base64_encode(serialize([
+            'token' => $encryptToken,
+            'time' => time(),
+            'guid' => Yii::$app->user->identity->guid
+        ]));
+
+        $qrcode = Yii::$app->get('qrcode');
+        Yii::$app->response->format = \yii\web\Response::FORMAT_RAW;
+        Yii::$app->response->headers->add('Content-Type', $qrcode->getContentType());
+
+        return $qrcode->setText($encryptedData)
+                        ->setSize(500)
+                        ->setMargin(5)
+                        ->writeString();
+    }
+
 }

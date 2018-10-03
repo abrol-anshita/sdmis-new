@@ -99,11 +99,13 @@ class UserForm extends \yii\base\Model
             'regional_code' => 'Regional Center',
             'exam_center_code' => 'Exam Center',
             'study_center_id' => 'Study Center',
+            'public_exam_center_code' => 'Public Exam Center' 
         ];
     }
 
     public function save()
     {
+
         $userId = (int) $this->id;
         $userGuid = $this->guid;
         $transaction = \Yii::$app->db->beginTransaction();
@@ -139,7 +141,7 @@ class UserForm extends \yii\base\Model
             if ($this->role_id == \common\models\Role::ROLE_PUBLIC_EXAM_CENTER && !empty($this->public_exam_center_code)) {
                 //Delete Attach Role Before adding new Role
                 \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
-                (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'exam_center_code' => $this->public_exam_center_code]);
+                (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'public_exam_center_code' => $this->public_exam_center_code]);
             }
 
             if (($this->role_id == \common\models\Role::ROLE_VERIFIER || $this->role_id == \common\models\Role::ROLE_MAKER) && !empty($this->regional_code)) {

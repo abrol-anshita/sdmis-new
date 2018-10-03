@@ -114,7 +114,7 @@ $form = ActiveForm::begin([
                     $form->field($model, 'exam_center_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\ExamCenter::getExamCenterDropdown(['isPublicExamCenter' => \common\models\ExamCenter::IS_PUBLIC_EXAM_CENTER_NO]), ['class' => 'chzn-select', 'prompt' => 'Select Exam Center']
+                    ->dropDownList(common\models\ExamCenter::getExamCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Exam Center']
                     )->label('Exam Center');
                 ?>
             </div>
@@ -125,7 +125,7 @@ $form = ActiveForm::begin([
                     $form->field($model, 'public_exam_center_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\ExamCenter::getExamCenterDropdown(['isPublicExamCenter' => \common\models\ExamCenter::IS_PUBLIC_EXAM_CENTER_YES]), ['class' => 'chzn-select', 'prompt' => 'Select Public Exam Center']
+                    ->dropDownList(common\models\PublicExamCenter::getExamCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Public Exam Center']
                     )->label('Public Exam Center');
                 ?>
             </div>

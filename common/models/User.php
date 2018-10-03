@@ -151,7 +151,7 @@ class User extends BaseUser implements IdentityInterface
         return parent::afterValidate();
     }
     
-        public static function cleanUsername($username)
+    public static function cleanUsername($username)
     {
         return preg_replace("/[". self::USERNAME_REGEX ."]/", '', strtolower($username));
     }
@@ -169,7 +169,7 @@ class User extends BaseUser implements IdentityInterface
      */
     public static function findIdentityByAccessToken($token, $type = null)
     {
-        throw new NotSupportedException('"findIdentityByAccessToken" is not implemented.');
+        return static::findOne(['access_token' => $token]);
     }
 
     /**
@@ -287,6 +287,17 @@ class User extends BaseUser implements IdentityInterface
         $this->password_reset_token = null;
     }
     
+    public function beforeSave($insert)
+    {
+        if ($insert) {
+            if (empty($this->access_token)) {
+                $this->access_token = Yii::$app->getSecurity()->generateRandomString();
+            }
+        }
+        
+        return parent::beforeSave($insert);
+    }
+
     public static function getUserByEmailOrUsername($usernameOrEmail, $field = self::SEARCH_BY_USERNAME)
     {
         $params['resultFormat'] = caching\ModelCache::RETURN_TYPE_OBJECT;

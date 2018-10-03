@@ -75,10 +75,6 @@ class ExamCenter extends BaseExamCenter
             $modelAQ->andWhere($tableName . '.district_code =:districtCode', [':districtCode' => $params['districtCode']]);
         }
         
-        if (isset($params['isPublicExamCenter'])) {
-            $modelAQ->andWhere($tableName . '.is_public_exam_center =:isPublicExamCenter', [':isPublicExamCenter' => $params['isPublicExamCenter']]);
-        }
-
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -102,7 +98,7 @@ class ExamCenter extends BaseExamCenter
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['userId' => $userId, 'joinUserConnection' => TRUE], $params));
     }
     
-     public static function getExamCenterDropdown($params = [])
+    public static function getExamCenterDropdown($params = [])
     {
         $queryParams = [
             'selectCols' => [
