@@ -112,14 +112,12 @@ class PublicExamCenterFaculty extends BasePublicExamCenterFaculty
      * @param string $token login token
      * @return bool
      */
-    public static function isTokenValid($token)
+    public static function isTokenValid($tokenTimestamp)
     {
-        if (empty($token)) {
+        if (empty($tokenTimestamp)) {
             return false;
         }
-
-        $timestamp = (int) substr($token, strrpos($token, '_') + 1);
-        return $timestamp >= time();
+        return $tokenTimestamp >= time();
     }
     
     
