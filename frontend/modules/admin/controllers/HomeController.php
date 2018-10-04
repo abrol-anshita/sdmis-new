@@ -13,7 +13,7 @@ class HomeController extends AdminController
 
     public function actionIndex()
     {
-        if (Yii::$app->user->hasOnPublicExamCenterRole()) {
+        if (Yii::$app->user->hasPublicExamCenterRole()) {
             return $this->redirect(\yii\helpers\Url::toRoute(['home/exam-center-code']));
         }
         
