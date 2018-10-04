@@ -1,3 +1,27 @@
+<?php
+
+use common\models\Course;
+use components\Security;
+
+if(!empty($studentModel->reference_no)){
+    $params ['RollNo'] = $studentModel->reference_no;
+}
+if(!empty($studentModel->course_code)){
+    $params ['Course'] = Course::getNameByCode($studentModel->course_code);
+}
+if(!empty($studentModel->name)){
+    $params ['Name'] = $studentModel->name;
+}
+if(!empty($studentModel->father_name)){
+    $params ['FatherName'] = $studentModel->father_name;
+}
+if(!empty($studentModel->exam_center)){
+    $params ['ExamCenterCode'] = $studentModel->exam_center;
+}
+$params = serialize($params);
+$encrypt = Security::encrypt(Yii::$app->params['hashKey'], $params);
+$params = $encrypt->getData();
+?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
 <head>
@@ -81,7 +105,7 @@ size:portrait;
                   <td valign="top" colspan="3"><div style="height:3mm"></div></td>
                 </tr>
                 <tr>
-                  <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Candidate’s Name</td>
+                  <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Candidateâ€™s Name</td>
                   <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
                   <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $studentModel->name; ?></td>
                 </tr>
@@ -97,7 +121,7 @@ size:portrait;
                   <td valign="top" colspan="3"><div style="height:3mm"></div></td>
                 </tr>
                 <tr>
-                  <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Mother’s Name</td>
+                  <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Motherâ€™s Name</td>
                   <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
                   <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $studentModel->mother_name; ?></td>
                 </tr>
@@ -105,7 +129,7 @@ size:portrait;
                   <td valign="top" colspan="3"><div style="height:3mm"></div></td>
                 </tr>
                 <tr>
-                  <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Guardian’s Name</td>
+                  <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Guardianâ€™s Name</td>
                   <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
                   <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $studentModel->guardian_name ? $studentModel->guardian_name : 'N/A'; ?></td>
                 </tr>
@@ -123,13 +147,7 @@ size:portrait;
               </table>
             </td>
             <td style="width: 18%; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left">
-                <img align="center" src="<?= yii\helpers\Url::toRoute(['/search/qrcode', 
-                                    'rollNo' => Yii::$app->security->hashData($studentModel->reference_no, Yii::$app->params['hashKey']), 
-                                    'course' => Yii::$app->security->hashData(\common\models\Course::getNameByCode($studentModel->course_code), Yii::$app->params['hashKey']), 
-                                    'name' => Yii::$app->security->hashData($studentModel->name, Yii::$app->params['hashKey']), 
-                                    'fname' => Yii::$app->security->hashData($studentModel->father_name, Yii::$app->params['hashKey']),
-                                    'examCenterCode' => Yii::$app->security->hashData($studentModel->exam_center, Yii::$app->params['hashKey'])
-                                        ]);?>"/>
+                <img align="center" src="<?= yii\helpers\Url::toRoute(['/search/qrcode', 'params' => $params]);?>" />
             </td>
             <td style="width:18%;  padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; color:#000;" align="center" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
