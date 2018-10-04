@@ -93,15 +93,18 @@ class PublicExamCenterFaculty extends BasePublicExamCenterFaculty
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['authToken' => $authToken], $params));
     }
     
-    public function saveData()
+    public function saveData($data)
     {
         try {
-
-            $this->auth_token_expiry_at = time() + Yii::$app->params['exam.center.login.time'];
-            $this->auth_token = Yii::$app->security->generateRandomString() . '_' . $this->auth_token_expiry_at;
-            $this->login_time = time();
-            if ($this->save()) {
-                return $this;
+            
+            $model = new PublicExamCenterFaculty;
+            $model->isNewRecord = TRUE;
+            $model->setAttributes($data);
+            $model->auth_token_expiry_at = time() + Yii::$app->params['exam.center.login.time'];
+            $model->auth_token = Yii::$app->security->generateRandomString() . '_' . $model->auth_token_expiry_at;
+            $model->login_time = time();
+            if ($model->save()) {
+                return $model;
             }
         }
         catch (\Exception $ex) {

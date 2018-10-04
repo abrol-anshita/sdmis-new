@@ -56,8 +56,14 @@ class AuthController extends \api\controllers\service\base\BaseApiController
                         'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
 
-            if ($model !== NULL) {
-                
+            if ($model == NULL) {
+                $dataParams = [
+                    'public_exam_center_code' => $postParams['examCenterCode']
+                ];
+                $model = (new \common\models\PublicExamCenterFaculty)->saveData($dataParams);
+                return $this->outputResponse($this->statusCode, [], [
+                            'authToken' => $model->auth_token
+                ]);
             }
             else {
                 
@@ -66,8 +72,6 @@ class AuthController extends \api\controllers\service\base\BaseApiController
         catch (\Exception $ex) {
             return $this->outputResponse(['status' => $this->badRequest, 'errors' => ['token' => 'Internal Server Error.']]);
         }
-
-        return $this->outputResponse($this->statusCode, [], $result);
     }
 
 }
