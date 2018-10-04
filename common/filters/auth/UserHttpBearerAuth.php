@@ -17,23 +17,28 @@ class UserHttpBearerAuth extends HttpBearerAuth
      * @inheritdoc
      */
     public $model = [];
-    public $authenticate = [];
+    public $publicExamAuthorization = FALSE;
 
     public function authenticate($user, $request, $response)
     {
         $authHeader = $request->getHeaders()->get('Authorization');
-        if (isset($this->authenticate['basicAuthorization']) && $this->authenticate['basicAuthorization']) {
+        if ($this->publicExamAuthorization) {
             if (!preg_match('/^Bearer\s+(.*?)$/', $authHeader, $matches) || $authHeader === null) {
                 $this->handleFailure($response);
             }
-            $userModel = $user->loginByAccessToken($matches[1], get_class($this));
-            if ($userModel === null) {
+
+            $publicExamCenterFacultyModel = \common\models\PublicExamCenterFaculty::findByAuthToken($matches[1]);
+            if ($publicExamCenterFacultyModel === NULL) {
                 $this->handleFailure($response);
             }
 
-            $this->model['userModel'] = $userModel;
+            if (!\common\models\PublicExamCenterFaculty::isTokenValid($publicExamCenterFacultyModel['auth_token'])) {
+                $this->handleFailure($response);
+            }
+
+            $this->model['PublicExamCenterFacultyModel'] = $publicExamCenterFacultyModel;
         }
-        
+
         return $this->model;
     }
 

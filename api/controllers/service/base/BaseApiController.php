@@ -15,8 +15,7 @@ class BaseApiController extends \yii\rest\Controller
     protected $encryption = false;
     protected $statusCode = 200;
     protected $badRequest = 400;
-    protected $authentication = false;   // disable authentication for particular action
-    protected $basicAuthorization = false;
+    protected $authentication = TRUE;   // disable authentication for particular action
     protected $success = 1;
     protected $failed = 0;
     protected $hashKey;
@@ -27,9 +26,7 @@ class BaseApiController extends \yii\rest\Controller
         if ($this->authentication) {
             $behaviors['authenticator'] = [
                 'class' => \common\filters\auth\UserHttpBearerAuth::className(),
-                'authenticate' => [
-                    'basicAuthorization' => $this->basicAuthorization,
-                ]
+                'publicExamAuthorization' => TRUE,
             ];
         }
 

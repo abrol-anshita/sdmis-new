@@ -2,6 +2,8 @@
 
 namespace api\controllers\service\v1;
 
+use Yii;
+use common\models\caching\ModelCache;
 /**
  * Description of AuthController
  *
@@ -9,12 +11,13 @@ namespace api\controllers\service\v1;
  */
 class AuthController extends \api\controllers\service\base\BaseApiController
 {
+    protected $authentication = FALSE;
 
     public function actionIndex()
     {
         $postParams = Yii::$app->request->post();
         if (empty($postParams['token'])) {
-            return $this->outputResponse(['status' => $this->badRequest, 'errors' => ['token' => 'Invalid Token.']]);
+            return $this->outputResponse(['status' => $this->badRequest, 'errors' => ['token' => 'Invalid Qr code token.']]);
         }
 
         if (empty($postParams['mobile'])) {
@@ -22,41 +25,55 @@ class AuthController extends \api\controllers\service\base\BaseApiController
         }
 
         if (empty($postParams['examCenterCode'])) {
-            return $this->outputResponse(['status' => $this->badRequest, 'errors' => ['mobile' => 'Invalid Exam Center Code.']]);
+            return $this->outputResponse(['status' => $this->badRequest, 'errors' => ['examCenterCode' => 'Invalid Exam Center Code.']]);
         }
 
         if (empty($postParams['firstname'])) {
-            return $this->outputResponse(['status' => $this->badRequest, 'errors' => ['mobile' => 'Firstname can not be empty.']]);
+            return $this->outputResponse(['status' => $this->badRequest, 'errors' => ['firstname' => 'Firstname can not be empty.']]);
         }
 
         try {
 
-            $userPostArr = unserialize(base64_decode($postParams['token']));
-            if (empty($userPostArr['guid']) || empty($userPostArr['token'])) {
-                return $this->outputResponse(['status' => $this->badRequest, 'errors' => ['token' => 'Invalid Token.']]);
-            }
-
-            $userModel = \common\models\User::findIdentityByAccessToken($userPostArr['token']);
+            $userModel = \common\models\User::findIdentityByAccessToken($postParams['token']);
             if (empty($userModel)) {
-                return $this->outputResponse(['status' => $this->badRequest, 'errors' => ['token' => 'Invalid Token.']]);
+                return $this->outputResponse(['status' => $this->badRequest, 'errors' => ['token' => 'Sorry, You have provided invalid token.']]);
             }
 
             $userConnectionModel = \common\models\UserConnection::findByUserId($userModel['id']);
             if (empty($userConnectionModel) || empty($userConnectionModel['public_exam_center_code'])) {
-                return $this->outputResponse(['status' => $this->badRequest, 'errors' => ['token' => 'Invalid Exam center.']]);
+                return $this->outputResponse(['status' => $this->badRequest, 'errors' => ['token' => 'Sorry, You are provided invalid exam center.']]);
             }
 
-            // Check Exam Center Code Belog to sub exam center
-            $publicSubExamCenterModel = \common\models\PublicSubExamCenter::findByCode($postParams['examCenterCode']);
-            if (empty($publicSubExamCenterModel)) {
-                return $this->outputResponse(['status' => $this->badRequest, 'errors' => ['examCenterCode' => 'Invalid Exam center Details.']]);
+            if ($userConnectionModel['public_exam_center_code'] !== $postParams['examCenterCode']) {
+                // Check Exam Center Code Belong to sub exam center
+                $publicSubExamCenterModel = \common\models\PublicSubExamCenter::findByCode($postParams['examCenterCode']);
+                if (empty($publicSubExamCenterModel)) {
+                    return $this->outputResponse(['status' => $this->badRequest, 'errors' => ['examCenterCode' => 'Invalid Exam center Details.']]);
+                }
             }
-
+            
             // Add User Information To Public exam center faculty table
-//            $model = \common\models\PublicExamCenterF::findByExamCenterCode($postParams['examCenterCode'], ['mobile' =>  $postParams['mobile']]);
-//            if($model !== NULL) {
-//                //Update Information
-//            }
+            $model = \common\models\PublicExamCenterFaculty::findByExamCenterCode($postParams['examCenterCode'], [
+                        'mobileNo' => $postParams['mobile'],
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            $dataParams = [
+                'public_exam_center_code' => $postParams['examCenterCode'],
+                'mobile_no' => $postParams['mobile'],
+                'firstname' => $postParams['firstname']
+            ];
+            if(!empty($postParams['lastname'])){
+                $dataParams['lastname'] = $postParams['lastname'];
+            }
+            if ($model == NULL) {
+                $model = new \common\models\PublicExamCenterFaculty;
+                $model->isNewRecord = TRUE;
+            }
+            $PublicExamCenterFacultyModel = $model->saveData($dataParams);
+            return $this->outputResponse($this->statusCode, [], [
+                        'authToken' => $PublicExamCenterFacultyModel->auth_token
+            ]);
             
         }
         catch (\Exception $ex) {

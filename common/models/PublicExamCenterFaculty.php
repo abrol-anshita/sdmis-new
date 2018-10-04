@@ -3,9 +3,9 @@
 namespace common\models;
 
 use Yii;
-use common\models\base\ExamCenterFaculty as BaseExamCenterFaculty;
+use common\models\base\PublicExamCenterFaculty as BasePublicExamCenterFaculty;
 
-class ExamCenterFaculty extends BaseExamCenterFaculty
+class PublicExamCenterFaculty extends BasePublicExamCenterFaculty
 {
     /**
      * @inheritdoc
@@ -28,7 +28,7 @@ class ExamCenterFaculty extends BaseExamCenterFaculty
     public function rules()
     {
         $RequiredRules = [
-            [['exam_center_code', 'mobile_no', 'firstname', 'lastname'], 'required']
+            [['public_exam_center_code', 'mobile_no', 'firstname'], 'required']
         ];
         return \yii\helpers\ArrayHelper::merge(parent::rules(), $RequiredRules);
     }
@@ -53,13 +53,9 @@ class ExamCenterFaculty extends BaseExamCenterFaculty
         if (isset($params['id'])) {
             $modelAQ->andWhere($tableName.'.id =:id', [':id' => $params['id']]);
         }
-
-        if (isset($params['examCenterCode'])) {
-            $modelAQ->andWhere($tableName.'.exam_center_code =:examCenterCode', [':examCenterCode' => $params['examCenterCode']]);
-        }
         
         if (isset($params['examCenterCode'])) {
-            $modelAQ->andWhere($tableName.'.exam_center_code =:examCenterCode', [':examCenterCode' => $params['examCenterCode']]);
+            $modelAQ->andWhere($tableName.'.public_exam_center_code =:examCenterCode', [':examCenterCode' => $params['examCenterCode']]);
         }
         
         if (isset($params['mobileNo'])) {
@@ -72,6 +68,7 @@ class ExamCenterFaculty extends BaseExamCenterFaculty
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
+    
     public static function findById($id, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
@@ -92,22 +89,23 @@ class ExamCenterFaculty extends BaseExamCenterFaculty
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['authToken' => $authToken], $params));
     }
     
-    public function saveData()
+    public function saveData($data)
     {
-        $time = time();
-        $this->auth_token_expiry_at = time() + Yii::$app->params['exam.center.login.time'];
-        $this->auth_token = Yii::$app->security->generateRandomString() . '_' . $this->auth_token_expiry_at;
-        $this->login_time = $time;
-        if($this->save()){
-            return [
-                'id' => $this->id,
-                'auth_token' => $this->auth_token,
-                'auth_token_expiry_at' => $this->auth_token_expiry_at,
-                'current_time' => $time
-            ];
+        try {
+            $this->setAttributes($data);
+            $this->auth_token_expiry_at = time() + Yii::$app->params['exam.center.login.time'];
+            $this->auth_token = Yii::$app->security->generateRandomString() . '_' . $this->auth_token_expiry_at;
+            $this->login_time = time();
+            if ($this->save()) {
+                return $this;
+            }
         }
+        catch (\Exception $ex) {
+            throw $ex;
+        }
+        return FALSE;
     }
-    
+
     /**
      * Finds out if token is valid
      *
