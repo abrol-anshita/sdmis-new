@@ -34,6 +34,10 @@ class StudentExamAttendance extends BaseStudentExamAttendance
         if (isset($params['enrollmentNo'])) {
             $modelAQ->andWhere($tableName.'.enrollment_no =:enrollmentNo', [':enrollmentNo' => $params['enrollmentNo']]);
         }
+        
+        if (isset($params['examDate'])) {
+            $modelAQ->andWhere($tableName.'.exam_date =:examDate', [':examDate' => $params['examDate']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

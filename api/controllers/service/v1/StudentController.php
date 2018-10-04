@@ -16,7 +16,7 @@ class StudentController extends \api\controllers\service\base\BaseApiController
     
     public function actionSyncAttendance()
     {
-        $postParams = Yii::$app->request->post();
+        $postParams = Yii::$app->request->post('Student');
         if (empty($postParams)) {
             return $this->outputResponse($this->badRequest, ['message' => 'Please post student data']);
         }

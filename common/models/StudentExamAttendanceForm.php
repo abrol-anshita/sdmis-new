@@ -44,21 +44,25 @@ class StudentExamAttendanceForm extends Model
         try {
             
             $models = [];
-            for ($i = 1; $i < count($data); $i++) {
-                $models[] = $this;
+            for ($i = 1; $i <= count($data); $i++) {
+                $models[] = new StudentExamAttendanceForm();
             }
-
+            
             if (Model::loadMultiple($models, $data) && Model::validateMultiple($models)) {
                 foreach ($models as $model) {
                     
                     $attendanceModel = StudentExamAttendance::findByEnrollmentNo($model['enrollmentNo'], [
-                                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                                'examDate' => date('Y-m-d')
                     ]);
                     
                     if (empty($attendanceModel)) {
                         continue;
                     }
-
+                    
+                    if($attendanceModel->attendance !== NULL){
+                        continue;
+                    }
                     $attendanceModel->attendance = $model['attendance'];
                     $attendanceModel->qr_attendance = StudentExamAttendance::IS_QR_ATTENDANCE_NO;
                     if ($isApiRequest) {
