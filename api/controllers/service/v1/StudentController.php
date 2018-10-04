@@ -16,7 +16,7 @@ class StudentController extends \api\controllers\service\base\BaseApiController
     {
         $postParams = Yii::$app->request->post();
         if (empty($postParams)) {
-            return $this->outputResponse(['status' => $this->badRequest, 'errors' => ['error' => 'Please post student data']]);
+            return $this->outputResponse($this->badRequest, ['message' => 'Please post student data']);
         }
         print_r($this->model['PublicExamCenterFacultyModel']);die;
         return $this->outputResponse($this->statusCode, [], ['name' => 'XXX']);
