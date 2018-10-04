@@ -21,11 +21,8 @@ class StudentController extends \api\controllers\service\base\BaseApiController
             return $this->outputResponse($this->badRequest, ['message' => 'Please post student data']);
         }
         
-//        $syncResponse = StudentExamAttendance::UpdateAttendanceData($postParams);
-        
-        $syncResponse = StudentExamAttendanceForm::UpdateAttendanceData($postParams, true);
-        
-        if($syncResponse){
+        $model = new StudentExamAttendanceForm;
+        if($model->save($postParams, true)){
             return $this->outputResponse($this->statusCode, [], [
                 'message' => 'Data sync successful'
             ]);
