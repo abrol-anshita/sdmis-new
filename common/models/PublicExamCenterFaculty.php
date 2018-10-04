@@ -28,7 +28,7 @@ class PublicExamCenterFaculty extends BasePublicExamCenterFaculty
     public function rules()
     {
         $RequiredRules = [
-            [['exam_center_code', 'mobile_no', 'firstname'], 'required']
+            [['public_exam_center_code', 'mobile_no', 'firstname'], 'required']
         ];
         return \yii\helpers\ArrayHelper::merge(parent::rules(), $RequiredRules);
     }
@@ -53,13 +53,9 @@ class PublicExamCenterFaculty extends BasePublicExamCenterFaculty
         if (isset($params['id'])) {
             $modelAQ->andWhere($tableName.'.id =:id', [':id' => $params['id']]);
         }
-
-        if (isset($params['examCenterCode'])) {
-            $modelAQ->andWhere($tableName.'.exam_center_code =:examCenterCode', [':examCenterCode' => $params['examCenterCode']]);
-        }
         
         if (isset($params['examCenterCode'])) {
-            $modelAQ->andWhere($tableName.'.exam_center_code =:examCenterCode', [':examCenterCode' => $params['examCenterCode']]);
+            $modelAQ->andWhere($tableName.'.public_exam_center_code =:examCenterCode', [':examCenterCode' => $params['examCenterCode']]);
         }
         
         if (isset($params['mobileNo'])) {
@@ -96,15 +92,12 @@ class PublicExamCenterFaculty extends BasePublicExamCenterFaculty
     public function saveData($data)
     {
         try {
-            
-            $model = new PublicExamCenterFaculty;
-            $model->isNewRecord = TRUE;
-            $model->setAttributes($data);
-            $model->auth_token_expiry_at = time() + Yii::$app->params['exam.center.login.time'];
-            $model->auth_token = Yii::$app->security->generateRandomString() . '_' . $model->auth_token_expiry_at;
-            $model->login_time = time();
-            if ($model->save()) {
-                return $model;
+            $this->setAttributes($data);
+            $this->auth_token_expiry_at = time() + Yii::$app->params['exam.center.login.time'];
+            $this->auth_token = Yii::$app->security->generateRandomString() . '_' . $this->auth_token_expiry_at;
+            $this->login_time = time();
+            if ($this->save()) {
+                return $this;
             }
         }
         catch (\Exception $ex) {

@@ -2,6 +2,8 @@
 
 namespace api\controllers\service\v1;
 
+use Yii;
+use common\models\caching\ModelCache;
 /**
  * Description of AuthController
  *
@@ -34,7 +36,7 @@ class AuthController extends \api\controllers\service\base\BaseApiController
 
             $userModel = \common\models\User::findIdentityByAccessToken($postParams['token']);
             if (empty($userModel)) {
-                return $this->outputResponse(['status' => $this->badRequest, 'errors' => ['token' => 'Sorry, You are provided invalid token.']]);
+                return $this->outputResponse(['status' => $this->badRequest, 'errors' => ['token' => 'Sorry, You have provided invalid token.']]);
             }
 
             $userConnectionModel = \common\models\UserConnection::findByUserId($userModel['id']);
@@ -43,31 +45,36 @@ class AuthController extends \api\controllers\service\base\BaseApiController
             }
 
             if ($userConnectionModel['public_exam_center_code'] !== $postParams['examCenterCode']) {
-                // Check Exam Center Code Belog to sub exam center
+                // Check Exam Center Code Belong to sub exam center
                 $publicSubExamCenterModel = \common\models\PublicSubExamCenter::findByCode($postParams['examCenterCode']);
                 if (empty($publicSubExamCenterModel)) {
                     return $this->outputResponse(['status' => $this->badRequest, 'errors' => ['examCenterCode' => 'Invalid Exam center Details.']]);
                 }
             }
-
+            
             // Add User Information To Public exam center faculty table
             $model = \common\models\PublicExamCenterFaculty::findByExamCenterCode($postParams['examCenterCode'], [
                         'mobileNo' => $postParams['mobile'],
                         'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
-
+            
+            $dataParams = [
+                'public_exam_center_code' => $postParams['examCenterCode'],
+                'mobile_no' => $postParams['mobile'],
+                'firstname' => $postParams['firstname']
+            ];
+            if(!empty($postParams['lastname'])){
+                $dataParams['lastname'] = $postParams['lastname'];
+            }
             if ($model == NULL) {
-                $dataParams = [
-                    'public_exam_center_code' => $postParams['examCenterCode']
-                ];
-                $model = (new \common\models\PublicExamCenterFaculty)->saveData($dataParams);
-                return $this->outputResponse($this->statusCode, [], [
-                            'authToken' => $model->auth_token
-                ]);
+                $model = new \common\models\PublicExamCenterFaculty;
+                $model->isNewRecord = TRUE;
             }
-            else {
-                
-            }
+            $PublicExamCenterFacultyModel = $model->saveData($dataParams);
+            return $this->outputResponse($this->statusCode, [], [
+                        'authToken' => $PublicExamCenterFacultyModel->auth_token
+            ]);
+            
         }
         catch (\Exception $ex) {
             return $this->outputResponse(['status' => $this->badRequest, 'errors' => ['token' => 'Internal Server Error.']]);

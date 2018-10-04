@@ -26,9 +26,7 @@ class BaseApiController extends \yii\rest\Controller
         if ($this->authentication) {
             $behaviors['authenticator'] = [
                 'class' => \common\filters\auth\UserHttpBearerAuth::className(),
-                'authenticate' => [
-                    'publicExamAuthorization' => TRUE,
-                ]
+                'publicExamAuthorization' => TRUE,
             ];
         }
 
