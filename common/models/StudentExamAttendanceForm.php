@@ -15,6 +15,7 @@ class StudentExamAttendanceForm extends Model
 
     public $enrollmentNo;
     public $attendance;
+    public $errors = [];
 
     /**
      * {@inheritdoc}
@@ -40,45 +41,44 @@ class StudentExamAttendanceForm extends Model
      */
     public function save($data = [], $isApiRequest = false)
     {
-        $transaction = Yii::$app->db->beginTransaction();
-        try {
-            
-            $models = [];
-            for ($i = 1; $i <= count($data); $i++) {
-                $models[] = new StudentExamAttendanceForm();
-            }
-            
-            if (Model::loadMultiple($models, $data) && Model::validateMultiple($models)) {
+        $models = [];
+        for ($i = 1; $i <= count($data); $i++) {
+            $models[] = $this;
+        }
+
+        if (Model::loadMultiple($models, ['StudentExamAttendanceForm' => $data]) && Model::validateMultiple($models)) {
+
+            $transaction = Yii::$app->db->beginTransaction();
+            try {
                 foreach ($models as $model) {
-                    
+
                     $attendanceModel = StudentExamAttendance::findByEnrollmentNo($model['enrollmentNo'], [
                                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                                 'examDate' => date('Y-m-d')
                     ]);
-                    
-                    if (empty($attendanceModel)) {
+
+                    if (empty($attendanceModel) || !empty($attendanceModel->attendance)) {
                         continue;
                     }
-                    
-                    if($attendanceModel->attendance !== NULL){
-                        continue;
-                    }
-                    $attendanceModel->attendance = $model['attendance'];
+
+                    $attendanceModel->attendance = ucfirst(trim($model['attendance']));
                     $attendanceModel->qr_attendance = StudentExamAttendance::IS_QR_ATTENDANCE_NO;
                     if ($isApiRequest) {
                         $attendanceModel->qr_attendance = StudentExamAttendance::IS_QR_ATTENDANCE_YES;
                     }
-
-                    $attendanceModel->save(TRUE, ['attendance', 'qr_attendance']);
+                    if (!$attendanceModel->save(TRUE, ['attendance', 'qr_attendance'])) {
+                        $this->errors[] = "Enrollment -" . $model['enrollmentNo'] . 'not synced.';
+                    }
                 }
                 $transaction->commit();
-                return true;
             }
+            catch (\Exception $ex) {
+                $transaction->rollBack();
+                return FALSE;
+            }
+            return TRUE;
         }
-        catch (Exception $ex) {
-            $transaction->rollBack();
-            return false;
-        }
+        return FALSE;
     }
 
 }

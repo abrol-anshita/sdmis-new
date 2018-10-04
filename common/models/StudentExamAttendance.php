@@ -11,6 +11,10 @@ class StudentExamAttendance extends BaseStudentExamAttendance
     const IS_QR_ATTENDANCE_YES = 1;
     const IS_QR_ATTENDANCE_NO = 0;
     
+    const ATTENDNACE_TYPE_PRESENT = 'Present';
+    const ATTENDNACE_TYPE_ABSENT = 'Absent';
+    const ATTENDNACE_TYPE_UNFAIR = 'Unfair';
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
