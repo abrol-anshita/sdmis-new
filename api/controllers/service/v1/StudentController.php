@@ -4,6 +4,7 @@ namespace api\controllers\service\v1;
 
 use Yii;
 use common\models\StudentExamAttendance;
+use common\models\StudentExamAttendanceForm;
 
 /**
  * Description of StudentController
@@ -21,6 +22,8 @@ class StudentController extends \api\controllers\service\base\BaseApiController
         }
         
         $syncResponse = StudentExamAttendance::UpdateAttendanceData($postParams);
+        
+//        $syncResponse = StudentExamAttendanceForm::UpdateAttendanceData($postParams, true);
         
         if($syncResponse){
             return $this->outputResponse($this->statusCode, [], [

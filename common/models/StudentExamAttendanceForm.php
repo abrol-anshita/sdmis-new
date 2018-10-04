@@ -4,6 +4,7 @@ namespace common\models;
 use Yii;
 use yii\base\Model;
 use common\models\Student;
+use common\models\StudentExamAttendance;
 
 /**
  * Password reset request form
@@ -29,5 +30,49 @@ class StudentExamAttendanceForm extends Model
                 'message' => 'There is no student with this Enrollment No.'
             ],
         ];
+    }
+    
+    /**
+     * Update Student Data
+     * @param type $data
+     * @return boolean
+     */
+    
+    public static function UpdateAttendanceData($data = [], $isApiRequest = false)
+    {
+        $transaction = Yii::$app->db->beginTransaction();
+        try {
+            $models = [];
+            $count = count($data);
+            $settings = [new StudentExamAttendanceForm()];
+            for($i = 1; $i < $count; $i++) {
+                $models[] = new StudentExamAttendanceForm();
+            }
+            
+            if (Model::loadMultiple($models, $data) && Model::validateMultiple($models)) {
+                foreach ($models as $model) {
+                    $attendanceModel = StudentExamAttendance::findByEnrollmentNo($model['enrollmentNo'], [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                    ]);
+                    if($attendanceModel == NULL || empty($attendanceModel)){
+                        continue;
+                    }
+
+                    $attendanceModel->attendance = $model['attendance'];
+                    $attendanceModel->qr_attendance = StudentExamAttendance::IS_QR_ATTENDANCE_NO;
+                    
+                    if($isApiRequest){
+                        $attendanceModel->qr_attendance = StudentExamAttendance::IS_QR_ATTENDANCE_YES;
+                    }
+                    
+                    $attendanceModel->save(true, ['attendance', 'qr_attendance']);
+                }
+                $transaction->commit();
+                return true;
+            }
+        } catch (Exception $ex) {
+            $transaction->rollBack();
+            return false;
+        } 
     }
 }
