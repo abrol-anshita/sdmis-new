@@ -80,7 +80,12 @@ class AdminSidebarWidget extends Widget
             'attendance' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => '',
-                'name' => 'Attendance Sheet'
+                'name' => 'Mark Attendance'
+            ],
+            'download-attendance' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => '',
+                'name' => 'Download Sheet'
             ],
         ];
     }
