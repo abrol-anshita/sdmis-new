@@ -52,6 +52,7 @@ class UserHttpBearerAuth extends HttpBearerAuth
             parent::handleFailure($response);
         }
         catch (\Exception $ex) {
+            print_r($ex->getMessage());die;
             print_r(json_encode([
                 'status' => 0,
                 'errors' => ['message' => 'Please provide valid auth key.'],
