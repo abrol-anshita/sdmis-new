@@ -54,7 +54,7 @@ class StudentExamAttendance extends BaseStudentExamAttendance
     }
     
     /**
-     * 
+     * Update Student Data
      * @param type $data
      * @return boolean
      */
