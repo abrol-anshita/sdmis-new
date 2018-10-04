@@ -64,14 +64,14 @@ class StudentExamAttendance extends BaseStudentExamAttendance
         $transaction = Yii::$app->db->beginTransaction();
         try {
             foreach($data as $key => $value){
-                $model = self::findByEnrollmentNo($key, [
+                $model = self::findByEnrollmentNo($value['enrollmentNo'], [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
                 ]);
                 if($model == NULL || empty($model)){
                     continue;
                 }
 
-                $model->attendance = $value;
+                $model->attendance = $value['attendance'];
                 $model->qr_attendance = self::IS_QR_ATTENDANCE_YES;
                 $model->save(true, ['attendance', 'qr_attendance']);
             }

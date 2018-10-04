@@ -12,7 +12,7 @@ use common\models\StudentExamAttendance;
  */
 class StudentController extends \api\controllers\service\base\BaseApiController
 {
-    //put your code here
+    
     public function actionSyncAttendance()
     {
         $postParams = Yii::$app->request->post();
