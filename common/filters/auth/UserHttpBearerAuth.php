@@ -26,8 +26,9 @@ class UserHttpBearerAuth extends HttpBearerAuth
             if (!preg_match('/^Bearer\s+(.*?)$/', $authHeader, $matches) || $authHeader === null) {
                $this->handleFailure($response);
             }
+            
             $publicExamCenterFacultyModel = \common\models\PublicExamCenterFaculty::findByAuthToken($matches[1]);
-            if ($publicExamCenterFacultyModel == NULL) {
+            if (empty($publicExamCenterFacultyModel)) {
                 $this->handleFailure($response);
             }
 
