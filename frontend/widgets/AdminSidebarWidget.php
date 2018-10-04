@@ -79,7 +79,7 @@ class AdminSidebarWidget extends Widget
             ],
             'attendance' => [
                 'icon' => 'fa fa-graduation-cap',
-                'url' => '',
+                'url' => Url::toRoute(['/admin/exam/attendance']),
                 'name' => 'Mark Attendance'
             ],
             'download-attendance' => [
