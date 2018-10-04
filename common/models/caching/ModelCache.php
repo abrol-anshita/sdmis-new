@@ -23,20 +23,24 @@ class ModelCache extends BaseCache
 
     public $enableCaching = FALSE;
 
-    public function __construct($className, $params)
+    public function __construct($className, $params =[])
     {
         //generating a new key for the cache
-        $name = (new \ReflectionClass($className))->getShortName();
-        $this->key = $name . '__' . md5(base64_encode(serialize($params)));
+        $this->class = (new \ReflectionClass($className))->getShortName();
+        $this->key = $this->class . '__' . md5(base64_encode(serialize($params)));
 
         if (isset($params['forceCache']) && $params['forceCache']) {
             $this->enableCaching = true;
+        }
+        
+        if (Yii::$app->params['enableGlobalCaching'] === FALSE) {
+            $this->enableCaching = false;
         }
 
         if ($this->enableCaching && !empty($params['cacheTime']) && $params['cacheTime'] > 0) {
             $this->cachePeriod = (int) $params['cacheTime'];
         }
-
+        
         parent::__construct();
     }
 
@@ -98,14 +102,6 @@ class ModelCache extends BaseCache
 
         if (isset($params['countOnly']) && $params['countOnly']) {
             $returnAllOrOne = 'count';
-        }
-
-        if (isset($params['forceCache']) && $params['forceCache'] === FALSE) {
-            $this->enableCaching = false;
-        }
-
-        if (Yii::$app->params['forceCaching'] === FALSE) {
-            $this->enableCaching = false;
         }
 
         return $this->getOrSet($modelAQ, $returnAllOrOne);

@@ -39,10 +39,17 @@ class UserConnection extends BaseUserConnection
             $modelAQ->andWhere($tableName . '.exam_center_code =:examCenterCode', [':examCenterCode' => $params['examCenterCode']]);
         }
         
+        if (isset($params['publicExamCenterCode'])) {
+            $modelAQ->andWhere($tableName . '.public_exam_center_code =:publicExamCenterCode', [':publicExamCenterCode' => $params['publicExamCenterCode']]);
+        }
+        
         if (isset($params['notNullExamCenterCode'])) {
             $modelAQ->andWhere($tableName . '.exam_center_code IS NOT NULL');
         }
-
+        
+        if (isset($params['nullExamCenterCode'])) {
+            $modelAQ->andWhere($tableName . '.exam_center_code IS NULL');
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

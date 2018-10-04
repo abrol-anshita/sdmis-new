@@ -1007,7 +1007,8 @@ class RegistrationController extends AppController {
         $this->layout = false;
         return $this->render('id-card', [
                     'document' => $document,
-                    'subjects' => $subjects
+                    'subjects' => $subjects,
+                    'model' => $this->_studentModel
         ]);
     }
 

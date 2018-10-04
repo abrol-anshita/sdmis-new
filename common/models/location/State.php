@@ -34,7 +34,8 @@ class State extends BaseState
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
-            \components\behaviors\GuidBehavior::className()
+            \components\behaviors\GuidBehavior::className(),
+            \components\behaviors\ModelCacheBehavior::className()
         ];
     }
       
@@ -59,12 +60,6 @@ class State extends BaseState
         return parent::beforeSave($insert);
     }
     
-//    public function afterSave($insert, $changedAttributes)
-//    {
-//        Yii::$app->cache->removeModelCache(self::className());
-//        return parent::afterSave($insert, $changedAttributes);
-//    }
-
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -128,7 +123,6 @@ class State extends BaseState
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultCount' => 'all',
             'orderBy' => ['state.name' => SORT_ASC],
-            'forceCache' => TRUE,
         ];
         $stateModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = \yii\helpers\ArrayHelper::map($stateModel, 'code', 'name');

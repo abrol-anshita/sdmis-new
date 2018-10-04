@@ -9,20 +9,20 @@ var UserController = (function ($) {
                 e.stopPropagation();
                 var elem = $(this);
                 var roleId = elem.val();
-                $('.examCenter,.regional,.studyCenter').addClass('hide');
+                $('.examCenter,.regional,.studyCenter, .publicExamCenter').addClass('hide');
                 if (roleId == '3') {
-                    $('.regional').addClass('hide');
+                    $('.regional, .publicExamCenter').addClass('hide');
                     $('.studyCenter').addClass('hide');
                     $('.examCenter').removeClass('hide');
                     $(".regional").val('').trigger("chosen:updated");
                 } else if (roleId == '4' || roleId == '9' || roleId == '10' ) {
-                    $('.examCenter').addClass('hide');
+                    $('.examCenter, .publicExamCenter').addClass('hide');
                     $('.regional').removeClass('hide');
                     $('.studyCenter').addClass('hide');
                     $(".examCenter").val('').trigger("chosen:updated");
                 } else if (roleId == '12' ) {
                     $('.studyCenter').removeClass('hide');
-                    $('.examCenter').addClass('hide');
+                    $('.examCenter, .publicExamCenter').addClass('hide');
                     $('.regional').addClass('hide');                    
                     $(".studyCenter").val('').trigger("chosen:updated");
                 }
