@@ -24,6 +24,7 @@ class StudentExamAttendanceForm extends Model
             [['enrollmentNo'], 'integer'],
             ['enrollmentNo', 'exist',
                 'targetClass' => '\common\models\Student',
+                'targetAttribute' => ['enrollmentNo' => 'enrollment_no'],
                 'filter' => ['is_active' => \common\models\caching\ModelCache::IS_ACTIVE_YES],
                 'message' => 'There is no student with this Enrollment No.'
             ],
