@@ -471,7 +471,6 @@ class HomeController extends AdminController
     
     public function actionQrCode()
     {
-        
         $secretKey = Yii::$app->user->identity->auth_key;
         $accessToken = Yii::$app->user->identity->access_token;
         if (empty($accessToken)) {
@@ -484,18 +483,11 @@ class HomeController extends AdminController
             $userModel->save(TRUE, ['access_token']);
         }
 
-        $encryptToken = Yii::$app->getSecurity()->encryptByKey($accessToken, $secretKey);
-        $encryptedData = base64_encode(serialize([
-            'token' => $encryptToken,
-            'time' => time(),
-            'guid' => Yii::$app->user->identity->guid
-        ]));
-
         $qrcode = Yii::$app->get('qrcode');
         Yii::$app->response->format = \yii\web\Response::FORMAT_RAW;
         Yii::$app->response->headers->add('Content-Type', $qrcode->getContentType());
 
-        return $qrcode->setText($encryptedData)
+        return $qrcode->setText($accessToken)
                         ->setSize(500)
                         ->setMargin(5)
                         ->writeString();

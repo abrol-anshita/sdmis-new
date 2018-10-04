@@ -36,13 +36,8 @@ class AuthController extends \api\controllers\service\base\BaseApiController
                 return $this->outputResponse(['status' => $this->badRequest, 'errors' => ['token' => 'Invalid Token.']]);
             }
 
-            $userModel = \common\models\User::findByGuid($userPostArr['guid']);
+            $userModel = \common\models\User::findIdentityByAccessToken($userPostArr['token']);
             if (empty($userModel)) {
-                return $this->outputResponse(['status' => $this->badRequest, 'errors' => ['token' => 'Invalid Token.']]);
-            }
-
-            $accessToken = Yii::$app->getSecurity()->encryptByKey($userPostArr['token'], $userModel['auth_key']);
-            if ($userModel['access_token'] !== $accessToken) {
                 return $this->outputResponse(['status' => $this->badRequest, 'errors' => ['token' => 'Invalid Token.']]);
             }
 
