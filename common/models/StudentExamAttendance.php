@@ -4,9 +4,13 @@ namespace common\models;
 
 use Yii;
 use common\models\base\StudentExamAttendance as BaseStudentExamAttendance;
+use common\models\caching\ModelCache;
 
 class StudentExamAttendance extends BaseStudentExamAttendance
 {
+    const IS_QR_ATTENDANCE_YES = 1;
+    const IS_QR_ATTENDANCE_NO = 0;
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -47,6 +51,36 @@ class StudentExamAttendance extends BaseStudentExamAttendance
     public static function findByEnrollmentNo($enrollmentNo, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['enrollmentNo' => $enrollmentNo], $params));
+    }
+    
+    /**
+     * 
+     * @param type $data
+     * @return boolean
+     */
+    
+    public static function UpdateAttendanceData($data = [])
+    {
+        $transaction = Yii::$app->db->beginTransaction();
+        try {
+            foreach($data as $key => $value){
+                $model = self::findByEnrollmentNo($key, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                if($model == NULL || empty($model)){
+                    continue;
+                }
+
+                $model->attendance = $value;
+                $model->qr_attendance = self::IS_QR_ATTENDANCE_YES;
+                $model->save(true, ['attendance', 'qr_attendance']);
+            }
+            $transaction->commit();
+            return true;
+        } catch (Exception $ex) {
+            $transaction->rollBack();
+            return false;
+        } 
     }
     
 }
