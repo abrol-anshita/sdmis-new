@@ -11,6 +11,10 @@ class StudentExamAttendance extends BaseStudentExamAttendance
     const IS_QR_ATTENDANCE_YES = 1;
     const IS_QR_ATTENDANCE_NO = 0;
     
+    const ATTENDNACE_TYPE_PRESENT = 'Present';
+    const ATTENDNACE_TYPE_ABSENT = 'Absent';
+    const ATTENDNACE_TYPE_UNFAIR = 'Unfair';
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -33,6 +37,10 @@ class StudentExamAttendance extends BaseStudentExamAttendance
         
         if (isset($params['enrollmentNo'])) {
             $modelAQ->andWhere($tableName.'.enrollment_no =:enrollmentNo', [':enrollmentNo' => $params['enrollmentNo']]);
+        }
+        
+        if (isset($params['examDate'])) {
+            $modelAQ->andWhere($tableName.'.exam_date =:examDate', [':examDate' => $params['examDate']]);
         }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
@@ -64,14 +72,14 @@ class StudentExamAttendance extends BaseStudentExamAttendance
         $transaction = Yii::$app->db->beginTransaction();
         try {
             foreach($data as $key => $value){
-                $model = self::findByEnrollmentNo($key, [
+                $model = self::findByEnrollmentNo($value['enrollmentNo'], [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
                 ]);
                 if($model == NULL || empty($model)){
                     continue;
                 }
 
-                $model->attendance = $value;
+                $model->attendance = $value['attendance'];
                 $model->qr_attendance = self::IS_QR_ATTENDANCE_YES;
                 $model->save(true, ['attendance', 'qr_attendance']);
             }
