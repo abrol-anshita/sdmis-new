@@ -39,55 +39,46 @@ class StudentExamAttendanceForm extends Model
      * @param type $data
      * @return boolean
      */
-    public function save($data = [], $isApiRequest = FALSE)
+    public function save($students = [], $isApiRequest = FALSE)
     {
-        $models = [];
-        for ($i = 1; $i <= count($data); $i++) {
-            $models[] = $this;
-        }
+        $transaction = Yii::$app->db->beginTransaction();
+        try {
 
-        if (Model::loadMultiple($models, ['StudentExamAttendanceForm' => $data]) && Model::validateMultiple($models)) {
+            foreach ($students as $student) {
+                $attendanceModel = StudentExamAttendance::findByEnrollmentNo($student['enrollmentNo'], [
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                             'examDate' => date('Y-m-d')
+                ]);
 
-            $transaction = Yii::$app->db->beginTransaction();
-            try {
-                foreach ($models as $model) {
-
-                    $attendanceModel = StudentExamAttendance::findByEnrollmentNo($model['enrollmentNo'], [
-                                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-                                'examDate' => date('Y-m-d')
-                    ]);
-
-                    if (empty($attendanceModel) || !empty($attendanceModel->attendance)) {
-                        continue;
-                    }
-                    
-                    if (!\yii\helpers\ArrayHelper::isIn(ucfirst(strtolower($model['attendance'])), [
-                                StudentExamAttendance::ATTENDNACE_TYPE_PRESENT,
-                                StudentExamAttendance::ATTENDNACE_TYPE_ABSENT,
-                                StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR,
-                            ])) {
-
-                        continue;
-                    }
-
-                    $attendanceModel->attendance = ucfirst(strtolower($model['attendance']));
-                    $attendanceModel->qr_attendance = StudentExamAttendance::IS_QR_ATTENDANCE_NO;
-                    if ($isApiRequest) {
-                        $attendanceModel->qr_attendance = StudentExamAttendance::IS_QR_ATTENDANCE_YES;
-                    }
-                    if (!$attendanceModel->save(TRUE, ['attendance', 'qr_attendance'])) {
-                        $this->errors[] = "Enrollment -" . $model['enrollmentNo'] . 'not synced.';
-                    }
+                if (empty($attendanceModel) || !empty($attendanceModel->attendance)) {
+                    continue;
                 }
-                $transaction->commit();
+
+                if (!\yii\helpers\ArrayHelper::isIn(ucfirst(strtolower($student['attendance'])), [
+                            StudentExamAttendance::ATTENDNACE_TYPE_PRESENT,
+                            StudentExamAttendance::ATTENDNACE_TYPE_ABSENT,
+                            StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR,
+                        ])) {
+
+                    continue;
+                }
+
+                $attendanceModel->attendance = ucfirst(strtolower($student['attendance']));
+                $attendanceModel->qr_attendance = StudentExamAttendance::IS_QR_ATTENDANCE_NO;
+                if ($isApiRequest) {
+                    $attendanceModel->qr_attendance = StudentExamAttendance::IS_QR_ATTENDANCE_YES;
+                }
+                if (!$attendanceModel->save(TRUE, ['attendance', 'qr_attendance'])) {
+                    $this->errors[] = "Enrollment -" . $student['enrollmentNo'] . 'not synced.';
+                }
             }
-            catch (\Exception $ex) {
-                $transaction->rollBack();
-                return FALSE;
-            }
-            return TRUE;
+            $transaction->commit();
         }
-        return FALSE;
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            return FALSE;
+        }  
+        return TRUE;
     }
 
 }
