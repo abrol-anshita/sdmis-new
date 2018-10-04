@@ -21,9 +21,9 @@ class StudentController extends \api\controllers\service\base\BaseApiController
             return $this->outputResponse($this->badRequest, ['message' => 'Please post student data']);
         }
         
-        $syncResponse = StudentExamAttendance::UpdateAttendanceData($postParams);
+//        $syncResponse = StudentExamAttendance::UpdateAttendanceData($postParams);
         
-//        $syncResponse = StudentExamAttendanceForm::UpdateAttendanceData($postParams, true);
+        $syncResponse = StudentExamAttendanceForm::UpdateAttendanceData($postParams, true);
         
         if($syncResponse){
             return $this->outputResponse($this->statusCode, [], [
