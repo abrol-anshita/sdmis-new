@@ -28,7 +28,7 @@ class PublicExamCenterFaculty extends BasePublicExamCenterFaculty
     public function rules()
     {
         $RequiredRules = [
-            [['public_exam_center_code', 'mobile_no', 'firstname'], 'required']
+            [['public_exam_center_code', 'imei', 'firstname'], 'required']
         ];
         return \yii\helpers\ArrayHelper::merge(parent::rules(), $RequiredRules);
     }
@@ -58,8 +58,8 @@ class PublicExamCenterFaculty extends BasePublicExamCenterFaculty
             $modelAQ->andWhere($tableName.'.public_exam_center_code =:examCenterCode', [':examCenterCode' => $params['examCenterCode']]);
         }
         
-        if (isset($params['mobileNo'])) {
-            $modelAQ->andWhere($tableName.'.mobile_no =:mobileNo', [':mobileNo' => $params['mobileNo']]);
+        if (isset($params['imeiNo'])) {
+            $modelAQ->andWhere($tableName.'.imei =:imeiNo', [':imeiNo' => $params['imeiNo']]);
         }
         
         if (isset($params['authToken'])) {
@@ -79,9 +79,9 @@ class PublicExamCenterFaculty extends BasePublicExamCenterFaculty
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['examCenterCode' => $examCenterCode], $params));
     }
     
-    public static function findByMobileNo($mobileNo, $params = [])
+    public static function findByImeiNo($imeiNo, $params = [])
     {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['mobileNo' => $mobileNo], $params));
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['imeiNo' => $imeiNo], $params));
     }
     
     public static function findByAuthToken($authToken, $params = [])
