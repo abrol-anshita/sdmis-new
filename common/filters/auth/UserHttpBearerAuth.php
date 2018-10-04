@@ -21,8 +21,11 @@ class UserHttpBearerAuth extends HttpBearerAuth
 
     public function authenticate($user, $request, $response)
     {
+        print "<pre>";
+        print_r($request->getHeaders()); die;
         $authHeader = $request->getHeaders()->get('Authorization');
         if ($this->publicExamAuthorization) {
+            echo $authHeader;
             if (!preg_match($this->pattern, $authHeader, $matches) || $authHeader === null) {
                 echo 'pawan'; die;
                $this->handleFailure($response);
