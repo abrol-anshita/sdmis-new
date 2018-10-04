@@ -458,20 +458,9 @@ class HomeController extends AdminController
         return $this->render('demo');
     }
     
-    public function actionDl()
-    {
-        $dd = "YTozOntzOjU6InRva2VuIjtzOjE0NDoiXEm/+KOdolZuocuN5QGyN2Y1Njk1MjdhNTE1ZTQ1OWJlZTMwZDczYmU2YzVkNjQyZWVhY2M1YjRiMzE5NzBmNzE0MmNiM2FmMzIxYWQ1YzcE+iNygWeiKrL8PU+AWAB2iZ9wc2fM69L06RmEx9PWUS0oti4CCrnyfhvnXEFi48DaYh0HpP8n1hHTwKvSFUD2IjtzOjQ6InRpbWUiO2k6MTUzODU5MzEzMDtzOjM6InV0bSI7czozNjoiZWRiMmJkM2UtOTljNy00MDgyLWEwMTMtOWRmY2YzM2JjMzAxIjt9";
-    
-        $arr = unserialize(base64_decode($dd));
-        
-        print "<pre>";
-        print_r($arr);die;
-        
-    }
-    
+   
     public function actionQrCode()
     {
-        $secretKey = Yii::$app->user->identity->auth_key;
         $accessToken = Yii::$app->user->identity->access_token;
         if (empty($accessToken)) {
             $accessToken = Yii::$app->getSecurity()->generateRandomString();

@@ -95,20 +95,21 @@ class PublicExamCenterFaculty extends BasePublicExamCenterFaculty
     
     public function saveData()
     {
-        $time = time();
-        $this->auth_token_expiry_at = time() + Yii::$app->params['exam.center.login.time'];
-        $this->auth_token = Yii::$app->security->generateRandomString() . '_' . $this->auth_token_expiry_at;
-        $this->login_time = $time;
-        if($this->save()){
-            return [
-                'id' => $this->id,
-                'auth_token' => $this->auth_token,
-                'auth_token_expiry_at' => $this->auth_token_expiry_at,
-                'current_time' => $time
-            ];
+        try {
+
+            $this->auth_token_expiry_at = time() + Yii::$app->params['exam.center.login.time'];
+            $this->auth_token = Yii::$app->security->generateRandomString() . '_' . $this->auth_token_expiry_at;
+            $this->login_time = time();
+            if ($this->save()) {
+                return $this;
+            }
         }
+        catch (\Exception $ex) {
+            throw $ex;
+        }
+        return FALSE;
     }
-    
+
     /**
      * Finds out if token is valid
      *

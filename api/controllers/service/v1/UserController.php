@@ -16,10 +16,5 @@ class UserController extends \api\controllers\service\base\BaseApiController
     {
         return $this->outputResponse($this->statusCode, [], ['name' => 'XXX']);
     }
-    
-    public function actionLogin()
-    {
-        $postData = Yii::$app->request->post();
-        print"<pre>";var_dump($postData);
-    }
+   
 }
