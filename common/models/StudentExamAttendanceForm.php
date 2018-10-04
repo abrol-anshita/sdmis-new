@@ -39,7 +39,7 @@ class StudentExamAttendanceForm extends Model
      * @param type $data
      * @return boolean
      */
-    public function save($data = [], $isApiRequest = false)
+    public function save($data = [], $isApiRequest = FALSE)
     {
         $models = [];
         for ($i = 1; $i <= count($data); $i++) {
@@ -60,8 +60,17 @@ class StudentExamAttendanceForm extends Model
                     if (empty($attendanceModel) || !empty($attendanceModel->attendance)) {
                         continue;
                     }
+                    
+                    if (!\yii\helpers\ArrayHelper::isIn(ucfirst(strtolower($model['attendance'])), [
+                                StudentExamAttendance::ATTENDNACE_TYPE_PRESENT,
+                                StudentExamAttendance::ATTENDNACE_TYPE_ABSENT,
+                                StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR,
+                            ])) {
 
-                    $attendanceModel->attendance = ucfirst(trim($model['attendance']));
+                        continue;
+                    }
+
+                    $attendanceModel->attendance = ucfirst(strtolower($model['attendance']));
                     $attendanceModel->qr_attendance = StudentExamAttendance::IS_QR_ATTENDANCE_NO;
                     if ($isApiRequest) {
                         $attendanceModel->qr_attendance = StudentExamAttendance::IS_QR_ATTENDANCE_YES;

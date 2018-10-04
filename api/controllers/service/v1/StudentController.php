@@ -3,7 +3,6 @@
 namespace api\controllers\service\v1;
 
 use Yii;
-use common\models\StudentExamAttendance;
 use common\models\StudentExamAttendanceForm;
 
 /**
@@ -18,13 +17,13 @@ class StudentController extends \api\controllers\service\base\BaseApiController
     {
         $postParams = Yii::$app->request->post('Student');
         if (empty($postParams)) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Please post student data']);
+            return $this->outputResponse($this->badRequest, ['message' => 'Invalid student attendance data.']);
         }
 
         $model = new StudentExamAttendanceForm;
         if ($model->save($postParams, true)) {
             return $this->outputResponse($this->statusCode, $model->errors, [
-                        'message' => 'Data sync successfuly.'
+                        'message' => 'Student attendance synced successfully.'
             ]);
         }
 
