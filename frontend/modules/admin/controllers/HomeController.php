@@ -13,6 +13,10 @@ class HomeController extends AdminController
 
     public function actionIndex()
     {
+        if (Yii::$app->user->hasOnPublicExamCenterRole()) {
+            return $this->redirect(\yii\helpers\Url::toRoute(['home/exam-center-code']));
+        }
+        
         $cacheParams = [
             'forceCache' => TRUE,
             'cacheTime' => 15*60 // 15 min
@@ -453,9 +457,9 @@ class HomeController extends AdminController
                     ]
                 ]);
     }
-    public function actionDemo()
+    public function actionExamCenterCode()
     {
-        return $this->render('demo');
+        return $this->render('qr-code');
     }
     
    
@@ -475,7 +479,6 @@ class HomeController extends AdminController
         $qrcode = Yii::$app->get('qrcode');
         Yii::$app->response->format = \yii\web\Response::FORMAT_RAW;
         Yii::$app->response->headers->add('Content-Type', $qrcode->getContentType());
-
         return $qrcode->setText($accessToken)
                         ->setSize(500)
                         ->setMargin(5)

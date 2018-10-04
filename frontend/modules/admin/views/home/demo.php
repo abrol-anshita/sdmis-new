@@ -1,1 +1,0 @@
-<img align="center" src="<?= yii\helpers\Url::toRoute(['/home/qr-code']);?>"/>
