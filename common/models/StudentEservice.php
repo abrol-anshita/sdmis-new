@@ -48,6 +48,10 @@ class StudentEservice extends BaseStudentEservice
             $modelAQ->andWhere($tableName . '.eservice_id =:eserviceId', [':eserviceId' => $params['eserviceId']]);
         }
 
+        if (isset($params['studentFeeId'])) {
+            $modelAQ->andWhere($tableName . '.student_fees_id =:studentFeeId', [':studentFeeId' => $params['studentFeeId']]);
+        }
+        
         if (isset($params['status'])) {
             $modelAQ->andWhere($tableName . '.status =:status', [':status' => $params['status']]);
         }
@@ -60,10 +64,16 @@ class StudentEservice extends BaseStudentEservice
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
     
+    public static function findByStudentFeeId($studentFeeId, $params = []) {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentFeeId' => $studentFeeId], $params));
+    }
+    
     public static function processAfterEServicePayment($params)
     {
        $studentFeeId = $params['studentFeeId'];
        $studentId = $params['studentId'];
+       //$studentFeeId = 266741;
+       //$studentId = 387565;
        $status = 0;
        $result = StudentFee::processAfterPayment($studentFeeId);
        if($result){
@@ -80,12 +90,16 @@ class StudentEservice extends BaseStudentEservice
                     $model = new StudentEservice();
                     $model->eservice_id = $val->eservice_id;
                     $model->student_id = $val->student_id;
-                    $model->updated_details = $val->updated_details;
+                    $model->updated_details = isset($val->updated_details) ? $val->updated_details : '' ;
+                    $model->previous_details = isset($val->previous_details) ? $val->previous_details : '' ;
+                    $model->delivery_mode = isset($val->delivery_mode)? $val->delivery_mode: '';
                     $model->student_fees_id = $studentFeeId;
+                    $model->document = isset($val->document) ? $val->document :'';
                     $model->created_by = $studentId;
                     $model->modified_by = $studentId;
                     $model->status = $status;
                     $model->save(); 
+                    $studentEserviceId = $model->id;
                } catch (Exception $ex) {
                    return false;
                }
@@ -94,6 +108,11 @@ class StudentEservice extends BaseStudentEservice
             if($eserviceId == Eservice::ADD_SUBJECT){
                 StudentEservice::addSubjects($subjectCodes, $studentId);
             }
+            
+            if(in_array($eserviceId, array(Eservice::PASS_CERTIFICATE, Eservice::PROVISIONAL_CERTIFICATE, Eservice::MARK_SHEET, Eservice::MIGRATION_CERTIFICATE, Eservice::IDENTITY_CARD))){
+                StudentEservice::sendReceiptEmail($studentEserviceId);
+            }
+            
        }
     }
     
@@ -104,6 +123,10 @@ class StudentEservice extends BaseStudentEservice
             $data['subjectCode'] = $subjectCode;
             StudentSubject::saveRecord($data);
         }
+    }
+    
+    public static function sendReceiptEmail($studentEserviceId){
+        Yii::$app->email->sendDuplicateDocumentSuccessEmail($studentEserviceId);
     }
     
 }

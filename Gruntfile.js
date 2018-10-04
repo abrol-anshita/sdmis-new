@@ -96,6 +96,7 @@ module.exports = function (grunt) {
                         "frontend/web/static/dist/js/app.js",
                         "frontend/web/static/dist/dev/js/common/uploadfile.js",
                         "frontend/web/static/dist/dev/js/registration/registration.js",
+                        "frontend/web/static/dist/dev/js/eservice/eservice.js",
                         "frontend/web/static/dist/dev/js/common/yii.js", 
                         "frontend/web/static/dist/dev/js/common/yii.gridView.js", 
                         "frontend/web/static/dist/dev/js/common/jquery.pjax.js", 
