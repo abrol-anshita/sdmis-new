@@ -10,7 +10,6 @@ use Yii;
  * @property int $id
  * @property string $guid
  * @property int $academic_year_code
- * @property int $student_id
  * @property string $enrollment_no
  * @property int $exam_type
  * @property int $exam_center_code
@@ -34,7 +33,6 @@ use Yii;
  * @property PublicExamDatesheet $examDate
  * @property User $modifiedBy
  * @property Stream $streamCode
- * @property Student $student
  * @property Subject $subjectCode
  */
 class StudentExamAttendance extends \yii\db\ActiveRecord
@@ -53,11 +51,12 @@ class StudentExamAttendance extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['academic_year_code', 'student_id', 'exam_type', 'exam_center_code', 'course_code', 'stream_code', 'subject_code', 'qr_attendance', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
-            [['student_id', 'enrollment_no', 'exam_center_code', 'course_code', 'stream_code', 'subject_code', 'exam_date'], 'required'],
+            [['academic_year_code', 'exam_type', 'exam_center_code', 'course_code', 'stream_code', 'subject_code', 'qr_attendance', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
+            [['enrollment_no', 'exam_center_code', 'course_code', 'stream_code', 'subject_code', 'exam_date'], 'required'],
             [['exam_date'], 'safe'],
             [['attendance'], 'string'],
             [['guid', 'enrollment_no', 'time_slot'], 'string', 'max' => 50],
+            [['enrollment_no'], 'unique'],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['course_code'], 'exist', 'skipOnError' => true, 'targetClass' => Course::className(), 'targetAttribute' => ['course_code' => 'code']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
@@ -66,7 +65,6 @@ class StudentExamAttendance extends \yii\db\ActiveRecord
             [['exam_date'], 'exist', 'skipOnError' => true, 'targetClass' => PublicExamDatesheet::className(), 'targetAttribute' => ['exam_date' => 'date1']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
             [['stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Stream::className(), 'targetAttribute' => ['stream_code' => 'code']],
-            [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
             [['subject_code'], 'exist', 'skipOnError' => true, 'targetClass' => Subject::className(), 'targetAttribute' => ['subject_code' => 'code']],
         ];
     }
@@ -80,7 +78,6 @@ class StudentExamAttendance extends \yii\db\ActiveRecord
             'id' => 'ID',
             'guid' => 'Guid',
             'academic_year_code' => 'Academic Year Code',
-            'student_id' => 'Student ID',
             'enrollment_no' => 'Enrollment No',
             'exam_type' => 'Exam Type',
             'exam_center_code' => 'Exam Center Code',
@@ -160,14 +157,6 @@ class StudentExamAttendance extends \yii\db\ActiveRecord
     public function getStreamCode()
     {
         return $this->hasOne(Stream::className(), ['code' => 'stream_code']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getStudent()
-    {
-        return $this->hasOne(Student::className(), ['id' => 'student_id']);
     }
 
     /**
