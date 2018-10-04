@@ -1,0 +1,86 @@
+<?php
+
+namespace common\models;
+
+use Yii;
+use common\models\base\StudentExamAttendance as BaseStudentExamAttendance;
+use common\models\caching\ModelCache;
+
+class StudentExamAttendance extends BaseStudentExamAttendance
+{
+    const IS_QR_ATTENDANCE_YES = 1;
+    const IS_QR_ATTENDANCE_NO = 0;
+    
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName.'.*');
+        }
+
+        if (isset($params['id'])) {
+            $modelAQ->andWhere($tableName.'.id =:id', [':id' => $params['id']]);
+        }
+
+        if (isset($params['guid'])) {
+            $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
+        }
+        
+        if (isset($params['enrollmentNo'])) {
+            $modelAQ->andWhere($tableName.'.enrollment_no =:enrollmentNo', [':enrollmentNo' => $params['enrollmentNo']]);
+        }
+
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+    
+    public static function findById($id, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+    
+    public static function findByGuid($guid, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
+    }
+    
+    public static function findByEnrollmentNo($enrollmentNo, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['enrollmentNo' => $enrollmentNo], $params));
+    }
+    
+    /**
+     * Update Student Data
+     * @param type $data
+     * @return boolean
+     */
+    
+    public static function UpdateAttendanceData($data = [])
+    {
+        $transaction = Yii::$app->db->beginTransaction();
+        try {
+            foreach($data as $key => $value){
+                $model = self::findByEnrollmentNo($key, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                if($model == NULL || empty($model)){
+                    continue;
+                }
+
+                $model->attendance = $value;
+                $model->qr_attendance = self::IS_QR_ATTENDANCE_YES;
+                $model->save(true, ['attendance', 'qr_attendance']);
+            }
+            $transaction->commit();
+            return true;
+        } catch (Exception $ex) {
+            $transaction->rollBack();
+            return false;
+        } 
+    }
+    
+}
