@@ -21,14 +21,13 @@ class UserHttpBearerAuth extends HttpBearerAuth
 
     public function authenticate($user, $request, $response)
     {
-        $authHeader = $request->getHeaders()->get('authToken');
+        $authToken = $request->getHeaders()->get('authToken');
         if ($this->publicExamAuthorization) {
-            echo $authHeader; die;
-            if (!preg_match($this->pattern, $authHeader, $matches) || $authHeader === null) {
+            if ($authToken === null) {
                $this->handleFailure($response);
             }
             
-            $publicExamCenterFacultyModel = \common\models\PublicExamCenterFaculty::findByAuthToken($matches[1]);
+            $publicExamCenterFacultyModel = \common\models\PublicExamCenterFaculty::findByAuthToken($authToken);
             if (empty($publicExamCenterFacultyModel)) {
                 $this->handleFailure($response);
             }
