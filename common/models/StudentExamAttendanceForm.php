@@ -5,6 +5,7 @@ use Yii;
 use yii\base\Model;
 use common\models\Student;
 use common\models\StudentExamAttendance;
+use common\models\caching\ModelCache;
 
 /**
  * Password reset request form
@@ -26,7 +27,7 @@ class StudentExamAttendanceForm extends Model
             ['enrollmentNo', 'exist',
                 'targetClass' => '\common\models\Student',
                 'targetAttribute' => ['enrollmentNo' => 'enrollment_no'],
-                'filter' => ['is_active' => \common\models\caching\ModelCache::IS_ACTIVE_YES],
+                'filter' => ['is_active' => ModelCache::IS_ACTIVE_YES],
                 'message' => 'There is no student with this Enrollment No.'
             ],
         ];
