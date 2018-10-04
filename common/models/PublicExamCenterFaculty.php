@@ -117,7 +117,8 @@ class PublicExamCenterFaculty extends BasePublicExamCenterFaculty
         if (empty($tokenTimestamp)) {
             return false;
         }
-        return ($tokenTimestamp >= time()) ? TRUE : FALSE;
+        
+        return ((int)$tokenTimestamp >= time()) ? TRUE : FALSE;
     }
     
     

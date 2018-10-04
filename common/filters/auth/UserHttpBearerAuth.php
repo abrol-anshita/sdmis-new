@@ -31,9 +31,9 @@ class UserHttpBearerAuth extends HttpBearerAuth
                 $this->handleFailure($response);
             }
 
-            if (!\common\models\PublicExamCenterFaculty::isTokenValid($publicExamCenterFacultyModel['auth_token_expiry_at'])) {
-                $this->handleFailure($response);
-            }
+//            if (!\common\models\PublicExamCenterFaculty::isTokenValid($publicExamCenterFacultyModel['auth_token_expiry_at'])) {
+//                $this->handleFailure($response);
+//            }
 
             $this->model['PublicExamCenterFacultyModel'] = $publicExamCenterFacultyModel;
         }
