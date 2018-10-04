@@ -59,10 +59,11 @@ class StudentExamAttendanceForm extends Model
                     }
 
                     $attendanceModel->attendance = $model['attendance'];
-                    $attendanceModel->qr_attendance = StudentExamAttendance::IS_QR_ATTENDANCE_NO;
                     
                     if($isApiRequest){
                         $attendanceModel->qr_attendance = StudentExamAttendance::IS_QR_ATTENDANCE_YES;
+                    }else{
+                        $attendanceModel->qr_attendance = StudentExamAttendance::IS_QR_ATTENDANCE_NO;
                     }
                     
                     $attendanceModel->save(true, ['attendance', 'qr_attendance']);
