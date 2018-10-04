@@ -457,4 +457,58 @@ class EmailComponent extends \yii\base\Component
 
         return FALSE;
     }
+    
+     public function sendDuplicateDocumentSuccessEmail($studentEserviceId)
+    {
+        $eserviceDetail = \common\models\StudentEservice::findById($studentEserviceId);
+        $studentModel = $this->findStudentModel($eserviceDetail['student_id']);
+        if ($studentModel === FALSE) {
+            return FALSE;
+        }
+
+        $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
+                    'service' => MessageTemplate::SERVICE_DUPLICATE_DOCUMENT
+        ]);
+
+        if (empty($templateModel)) {
+            return FALSE;
+        }
+
+        $transParams = [
+            'joinStudentFee' => 'innerJoin',
+            'module' => \common\models\StudentFee::MODULE_E_SERVICES,
+            'orderBy' => [
+                'transaction.is_consumed' => SORT_DESC
+            ],
+            'limit' => 1
+        ];
+        $transactionModel = \common\models\Transaction::findByStudentFeeId($eserviceDetail['student_fees_id'], $transParams);
+        if (empty($transactionModel)) {
+            return FALSE;
+        }
+
+        $documentTypes = \common\models\Eservice::getDuplicateDocuments();
+        $deliveryTypes = \common\models\Eservice::getDeliveryType();
+        $templateParams = [
+            'name' => $studentModel->name,
+            'referenceNo' => $studentModel->reference_no,
+            'stream' => \common\models\Stream::getStreamName($studentModel->stream_code),
+            'transactionId' => $transactionModel['transaction_id'],
+            'amount' => $transactionModel['amount'],
+            'date' => date('d-m-Y H:i:s', $transactionModel['created_on']),
+            'delivery_type' => $deliveryTypes[$eserviceDetail['delivery_mode']],
+            'document_type' => $documentTypes[$eserviceDetail['document']],
+            'staticPath' => $this->staticPath,
+            'content' => $templateModel['template']
+        ];
+
+        $emailParams = [
+            'toName' => $studentModel->name,
+            'toEmail' => $studentModel->email,
+            'template' => $this->_buildTemplate($templateParams),
+            'subject' => $templateModel['title'],
+            'bccEmail' => $templateModel['bcc_email']
+        ];
+        return $this->__sendEmail($emailParams);
+    }
 }

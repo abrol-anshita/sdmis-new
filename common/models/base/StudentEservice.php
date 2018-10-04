@@ -14,6 +14,7 @@ use Yii;
  * @property string $document
  * @property string $previous_details
  * @property string $updated_details
+ * @property int $delivery_mode
  * @property string $comments
  * @property int $status
  * @property int $status_on
@@ -46,7 +47,7 @@ class StudentEservice extends \yii\db\ActiveRecord
     {
         return [
             [['eservice_id', 'student_id'], 'required'],
-            [['eservice_id', 'student_id', 'student_fees_id', 'status', 'status_on', 'status_by', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
+            [['eservice_id', 'student_id', 'student_fees_id', 'delivery_mode', 'status', 'status_on', 'status_by', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['document', 'previous_details', 'updated_details', 'comments'], 'string', 'max' => 255],
             [['student_fees_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudentFee::className(), 'targetAttribute' => ['student_fees_id' => 'id']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['created_by' => 'id']],
@@ -69,6 +70,7 @@ class StudentEservice extends \yii\db\ActiveRecord
             'document' => 'Document',
             'previous_details' => 'Previous Details',
             'updated_details' => 'Updated Details',
+            'delivery_mode' => 'Delivery Mode',
             'comments' => 'Comments',
             'status' => 'Status',
             'status_on' => 'Status On',

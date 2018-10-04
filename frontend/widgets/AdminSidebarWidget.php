@@ -64,7 +64,32 @@ class AdminSidebarWidget extends Widget
         }elseif (Yii::$app->user->hasNepiaCheckerRole()) {
             $this->nepiaCheckerMenu();
         }
+        elseif (Yii::$app->user->hasPublicExamCenterRole()) {
+            $this->publicExamCenterMenu();
+        }
     }
+    
+    public function publicExamCenterMenu()
+    {
+        $this->menu = [
+            'home' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/admin/home/exam-center-code']),
+                'name' => 'App Qr Code'
+            ],
+            'attendance' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => '',
+                'name' => 'Mark Attendance'
+            ],
+            'download-attendance' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => '',
+                'name' => 'Download Sheet'
+            ],
+        ];
+    }
+
     public function subAdminMenu()
     {
         $this->menu = [
