@@ -23,8 +23,9 @@ class UserHttpBearerAuth extends HttpBearerAuth
     {
         $authHeader = $request->getHeaders()->get('Authorization');
         if ($this->publicExamAuthorization) {
+            echo 'pawan';
             if (!preg_match('/^Bearer\s+(.*?)$/', $authHeader, $matches) || $authHeader === null) {
-                $this->handleFailure($response);
+               // $this->handleFailure($response);
             }
             
             print_r($matches[1]);
@@ -32,7 +33,7 @@ class UserHttpBearerAuth extends HttpBearerAuth
             $publicExamCenterFacultyModel = \common\models\PublicExamCenterFaculty::findByAuthToken($matches[1]);
             print_r($publicExamCenterFacultyModel);
             if ($publicExamCenterFacultyModel === NULL) {
-                $this->handleFailure($response);
+                //$this->handleFailure($response);
             }
 
             var_dump(\common\models\PublicExamCenterFaculty::isTokenValid($publicExamCenterFacultyModel['auth_token'])); die;
@@ -52,7 +53,6 @@ class UserHttpBearerAuth extends HttpBearerAuth
             parent::handleFailure($response);
         }
         catch (\Exception $ex) {
-            print_r($ex->getMessage());die;
             print_r(json_encode([
                 'status' => 0,
                 'errors' => ['message' => 'Please provide valid auth key.'],
