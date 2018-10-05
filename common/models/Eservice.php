@@ -99,7 +99,7 @@ class Eservice extends BaseEservice {
     public static function getAllEservices($params = []) {
         $queryParams = [
             'selectCols' => [
-                'title', 'eservice.id', 'eservice_detail.fee'
+                'title', 'eservice.id', 'eservice_detail.fee', 'eservice.guid'
             ],
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
@@ -159,6 +159,19 @@ class Eservice extends BaseEservice {
         ];
     }
 
+    public static function getDocumentList($guid){
+         $result = Eservice::find()
+                ->select(array('eservice.title', 'eservice.id'))
+                ->andWhere('eservice.guid = :guid', [':guid' => $guid])
+                ->AsArray()->all();
+        $lists = [];
+        foreach($result as $list) {
+            $lists[$list['id']] = $list['title'];
+        }
+        
+        return $lists;
+    }
+    
     public static function getDeliveryType() {
         return [
             self::DELIVERY_BY_HAND => 'By Hand',
