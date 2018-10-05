@@ -5,16 +5,17 @@ $this->title = 'Dashboard';
     <div class="container">
         <div class="row">
             <div class="col-md-12 col-xs-12">
-                <div class="qr_wrapper">
+                <div class="qr_wrapper" style="padding-bottom: 0px;">
                     <div class="qr_wrapper-centerdetail">
                         <h3><?= $publicExamCenterModel['name'] ?></h3>
                         <p><?= $publicExamCenterModel['address1'] . '' . (!empty($publicExamCenterModel['address2']) ? ',' . $publicExamCenterModel['address2'] : '') . '' . (!empty($publicExamCenterModel['address3']) ? ',' . $publicExamCenterModel['address3'] : '') . '' . (!empty($publicExamCenterModel['address4']) ? ',' . $publicExamCenterModel['address4'] : '') ?></p>
-                        <?php if (!empty($publicExamCenterModel['mobile'])): ?>
-                            <p>+91 <?= $publicExamCenterModel['mobile'] ?></p>
-                        <?php endif; ?>
-                        <?php if (!empty($publicExamCenterModel['phone_office'])): ?>
-                            <p><?= $publicExamCenterModel['std_code'] . '- ' . $publicExamCenterModel['phone_office'] ?></p>
-                        <?php endif; ?>
+                        <p><?php if (!empty($publicExamCenterModel['mobile'])): ?>
+                                +91 <?= $publicExamCenterModel['mobile'] ?>
+                            <?php endif; ?>
+                            <?php if (!empty($publicExamCenterModel['phone_office'])): ?>
+                                <?= ', ' .$publicExamCenterModel['std_code'] . '- ' . $publicExamCenterModel['phone_office'] ?>
+                            <?php endif; ?></p>
+
                         <?php if (!empty($publicExamCenterModel['email'])): ?>
                             <p><a href="javascript:;"><?= $publicExamCenterModel['email'] ?></a></p>
                         <?php endif; ?>
@@ -74,12 +75,13 @@ $this->title = 'Dashboard';
                                             'header' => 'ADDRESS',
                                             'sortLinkOptions' => ['class' => 'sort'],
                                             'value' => function($model) {
-                                                return $model->publicExamCenterCode->address1.''.(!empty($model->publicExamCenterCode->address2)? ', '.$model->publicExamCenterCode->address2 : '');
+                                                return $model->publicExamCenterCode->address1 . '' . (!empty($model->publicExamCenterCode->address2) ? ', ' . $model->publicExamCenterCode->address2 : '');
                                             }
                                         ]
                                     ],
                         ]);
-                        $gridView->end(); ?>
+                        $gridView->end();
+                        ?>
                     </div>
                 </section>
             </div> 

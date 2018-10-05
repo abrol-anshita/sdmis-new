@@ -86,12 +86,7 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-download',
                 'url' => Url::toRoute(['/admin/exam/attendance/download']),
                 'name' => 'Download Sheet'
-            ],
-            'sub-center' => [
-                'icon' => 'fa fa-university',
-                'url' => '/admin/exam/public-exam-center/sub-center',
-                'name' => 'Sub Center'
-            ],
+            ]
         ];
     }
 
