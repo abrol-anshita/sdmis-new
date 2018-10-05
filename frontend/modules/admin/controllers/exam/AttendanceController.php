@@ -121,7 +121,7 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
             $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
             $queryParams['offset'] = $offset;
             $queryParams['limit'] = StudentExamAttendance::ATTENDANCE_RECORD_LIMIT;
-            $queryParams['examDate'] = '2018-10-11';
+            $queryParams['examDate'] = date('Y-m-d');
             $queryParams['examCenterCode'] = $subExamCenter;
             $queryParams['orderBy'] = ['st_exam_attendance.course_code' => SORT_ASC];
             
