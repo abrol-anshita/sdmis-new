@@ -53,6 +53,10 @@ class PublicSubExamCenter extends BasePublicSubExamCenter
         if (isset($params['publicExamCenterCode'])) {
             $modelAQ->andWhere($tableName . '.public_exam_center_code =:publicExamCenterCode', [':publicExamCenterCode' => $params['publicExamCenterCode']]);
         }
+        
+        if (isset($params['joinPublicExamCenter'])) {
+            $modelAQ->{$params['joinPublicExamCenter']}('public_exam_center', 'public_exam_center.code = public_sub_exam_center.public_exam_center_code');
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -70,6 +74,26 @@ class PublicSubExamCenter extends BasePublicSubExamCenter
     public static function findByPublicExamCenterCode($publicExamCenterCode, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['publicExamCenterCode' => $publicExamCenterCode], $params));
+    }
+    
+    public static function getSubExamCenterDropdown($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'public_sub_exam_center.code', 'public_exam_center.name'
+            ],
+            'joinPublicExamCenter' => 'innerJoin',
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+        ];
+        $examCenterModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if ($examCenterModel !== NULL) {
+            foreach ($examCenterModel as $examCenter) {
+                $list[$examCenter['code']] = $examCenter['name'] . ' - ' . $examCenter['code'];
+            }
+        }
+
+        return $list;
     }
 
 }

@@ -36,7 +36,8 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [
                     'searchModel' => $searchModel,
-                    'dataProvider' => $dataProvider
+                    'dataProvider' => $dataProvider,
+                    'publicExamCenterCode' => $this->publicExamCenterCode
         ]);
     }
     

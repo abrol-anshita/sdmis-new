@@ -1,13 +1,23 @@
+<?php
+$this->title = 'Dashboard';
+?>
 <div class="page-main-content">
     <div class="container">
         <div class="row">
             <div class="col-md-12 col-xs-12">
                 <div class="qr_wrapper">
                     <div class="qr_wrapper-centerdetail">
-                        <h3>Exam Center Name will Goes here</h3>
-                        <p>WZ 123, Auranga baad Industrial Area, Maharashtra, Maharashtra  1155236 </p>
-                        <p>+91 9856235658</p>
-                        <p><a href="javascript:;">manager@nios.in</a></p>
+                        <h3><?= $publicExamCenterModel['name'] ?></h3>
+                        <p><?= $publicExamCenterModel['address1'] . '' . (!empty($publicExamCenterModel['address2']) ? ',' . $publicExamCenterModel['address2'] : '') . '' . (!empty($publicExamCenterModel['address3']) ? ',' . $publicExamCenterModel['address3'] : '') . '' . (!empty($publicExamCenterModel['address4']) ? ',' . $publicExamCenterModel['address4'] : '') ?></p>
+                        <?php if (!empty($publicExamCenterModel['mobile'])): ?>
+                            <p>+91 <?= $publicExamCenterModel['mobile'] ?></p>
+                        <?php endif; ?>
+                        <?php if (!empty($publicExamCenterModel['phone_office'])): ?>
+                            <p><?= $publicExamCenterModel['std_code'] . '- ' . $publicExamCenterModel['phone_office'] ?></p>
+                        <?php endif; ?>
+                        <?php if (!empty($publicExamCenterModel['email'])): ?>
+                            <p><a href="javascript:;"><?= $publicExamCenterModel['email'] ?></a></p>
+                        <?php endif; ?>
                     </div>
                     <div class="qr_wrapper-scanqr"> 
                         <div class="qr--content">
@@ -26,8 +36,6 @@
                         <div class="clearfix"></div>
                     </div>
                 </div>
-
-
             </div>
         </div>
     </div>

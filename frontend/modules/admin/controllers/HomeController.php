@@ -457,12 +457,19 @@ class HomeController extends AdminController
                     ]
                 ]);
     }
-    public function actionExamCenterCode()
+    public function actionExamCenter()
     {
-        return $this->render('qr-code');
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+        if ($userConnectionModel == NULL || empty($userConnectionModel['public_exam_center_code'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $publicExamCenterModel = \common\models\PublicExamCenter::findByCode($userConnectionModel['public_exam_center_code']);
+        return $this->render('public-exam-center', [
+                    'publicExamCenterModel' => $publicExamCenterModel
+        ]);
     }
-    
-   
+
     public function actionQrCode()
     {
         $accessToken = Yii::$app->user->identity->access_token;

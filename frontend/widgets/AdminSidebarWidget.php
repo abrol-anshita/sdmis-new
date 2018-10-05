@@ -74,8 +74,8 @@ class AdminSidebarWidget extends Widget
         $this->menu = [
             'home' => [
                 'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['/admin/home/exam-center-code']),
-                'name' => 'App Qr Code'
+                'url' => Url::toRoute(['/admin/home/exam-center']),
+                'name' => 'Center QR Code'
             ],
             'attendance' => [
                 'icon' => 'fa fa-graduation-cap',
