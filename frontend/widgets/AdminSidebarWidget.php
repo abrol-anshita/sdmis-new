@@ -84,7 +84,7 @@ class AdminSidebarWidget extends Widget
             ],
             'download-attendance' => [
                 'icon' => 'fa fa-graduation-cap',
-                'url' => '',
+                'url' => Url::toRoute(['/admin/exam/attendance/download']),
                 'name' => 'Download Sheet'
             ],
         ];
