@@ -50,10 +50,10 @@ class StudentExamAttendanceForm extends Model
                              'examDate' => date('Y-m-d')
                 ]);
 
-                if (empty($attendanceModel) || !empty($attendanceModel->attendance)) {
+                if (empty($attendanceModel) || (!empty($attendanceModel->attendance) && $isApiRequest == TRUE)) {
                     continue;
                 }
-
+                
                 if (!\yii\helpers\ArrayHelper::isIn(ucfirst(strtolower($student['attendance'])), [
                             StudentExamAttendance::ATTENDNACE_TYPE_PRESENT,
                             StudentExamAttendance::ATTENDNACE_TYPE_ABSENT,
