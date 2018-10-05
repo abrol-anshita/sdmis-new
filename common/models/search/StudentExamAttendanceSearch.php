@@ -56,7 +56,7 @@ class StudentExamAttendanceSearch extends \common\models\StudentExamAttendance
 
         $query->andFilterWhere([
             'exam_center_code' => $this->exam_center_code,
-           // 'exam_date' => date('Y-m-d'),
+            'exam_date' => date('Y-m-d'),
         ]);
 
         return $dataProvider;
