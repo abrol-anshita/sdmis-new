@@ -12,8 +12,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\PublicSubExamCenter::getSubExamCenterDropdown([
-                        //'publicExamCenterCode' => $publicExamCenterCode
+                    ->dropDownList(common\models\PublicSubExamCenter::getExamCenterCodeDropdown([
+                        'publicExamCenterCode' => $publicExamCenterCode
                     ]), ['class' => 'chzn-select']
                     )->label(FALSE);
             ?>

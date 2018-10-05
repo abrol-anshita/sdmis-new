@@ -76,7 +76,12 @@ class PublicSubExamCenter extends BasePublicSubExamCenter
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['publicExamCenterCode' => $publicExamCenterCode], $params));
     }
     
-    public static function getSubExamCenterDropdown($params = [])
+    /**
+     * get sub exam-center drop-down
+     * @param type $params
+     * @return type
+     */
+    public static function getExamCenterCodeDropdown($params = [])
     {
         $queryParams = [
             'selectCols' => [
@@ -85,6 +90,7 @@ class PublicSubExamCenter extends BasePublicSubExamCenter
             'joinPublicExamCenter' => 'innerJoin',
             'resultCount' => caching\ModelCache::RETURN_ALL,
         ];
+
         $examCenterModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = [];
         if ($examCenterModel !== NULL) {
@@ -92,7 +98,7 @@ class PublicSubExamCenter extends BasePublicSubExamCenter
                 $list[$examCenter['code']] = $examCenter['name'] . ' - ' . $examCenter['code'];
             }
         }
-
+        
         return $list;
     }
 

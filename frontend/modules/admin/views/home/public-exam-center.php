@@ -21,7 +21,7 @@ $this->title = 'Dashboard';
                     </div>
                     <div class="qr_wrapper-scanqr"> 
                         <div class="qr--content">
-                            <h4>To login Flying Squad App on your mobile:</h4>
+                            <h4>To login faculty or flying squad App on your mobile:</h4>
                             <ul>
                                 <li>Open flying squad app on you mobile</li>
                                 <li>Click Scan Now button on application login screen</li>
@@ -37,6 +37,52 @@ $this->title = 'Dashboard';
                     </div>
                 </div>
             </div>
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <?= $this->render('/layouts/partials/flash-message.php') ?>
+                <section class="widget__wrapper">
+                    <div class="table__structure table__structure-scrollable">
+                        <?php
+                        $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
+                        $gridView = \yii\grid\GridView::begin([
+                                    'tableOptions' => [
+                                        'class' => 'table'
+                                    ],
+                                    'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
+                                    'layout' => "<div class='table-responsive scrolling noFix $noDataClass'>{items}</div>\n<div class='table__bottom-section'>{summary}\n<div class='table__bottom-section--pagination'>{pager}  </div></div>",
+                                    'dataProvider' => $dataProvider,
+                                    'emptyTextOptions' => ['class' => 'empty text-center'],
+                                    'pager' => [
+                                        'prevPageLabel' => 'Previous',
+                                        'nextPageLabel' => 'Next',
+                                    ],
+                                    'columns' => [
+                                        [
+                                            'attribute' => 'code',
+                                            'header' => 'EXAM CENTER CODE',
+                                            'sortLinkOptions' => ['class' => 'sort'],
+                                        ],
+                                        [
+                                            'attribute' => 'name',
+                                            'header' => 'NAME',
+                                            'sortLinkOptions' => ['class' => 'sort'],
+                                            'value' => function($model) {
+                                                return $model->publicExamCenterCode->name;
+                                            }
+                                        ],
+                                        [
+                                            'attribute' => 'address',
+                                            'header' => 'ADDRESS',
+                                            'sortLinkOptions' => ['class' => 'sort'],
+                                            'value' => function($model) {
+                                                return $model->publicExamCenterCode->address1.''.(!empty($model->publicExamCenterCode->address2)? ', '.$model->publicExamCenterCode->address2 : '');
+                                            }
+                                        ]
+                                    ],
+                        ]);
+                        $gridView->end(); ?>
+                    </div>
+                </section>
+            </div> 
         </div>
     </div>
 </div>

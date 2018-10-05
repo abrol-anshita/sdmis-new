@@ -75,7 +75,7 @@ class AdminSidebarWidget extends Widget
             'home' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/admin/home/exam-center']),
-                'name' => 'Center QR Code'
+                'name' => 'Dashboard'
             ],
             'attendance' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -83,8 +83,8 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Mark Attendance'
             ],
             'download-attendance' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => '',
+                'icon' => 'fa fa-download',
+                'url' => Url::toRoute(['/admin/exam/attendance/download']),
                 'name' => 'Download Sheet'
             ],
             'sub-center' => [
