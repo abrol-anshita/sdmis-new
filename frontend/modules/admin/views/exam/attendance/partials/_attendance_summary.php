@@ -5,7 +5,7 @@
                 <table width="100%" cellspacing="0" cellpadding="0" style="width:100%">
                     <tr>
                         <td valign="top" style="width: 31%;" class="user--photo">
-                            <span>01</span>
+                            <span><?= ( ++$offset) ?></span>
                             <img src="<?= \common\models\StudentDocument::getStudentPhotoForPublicExamAttendance(['enrollmentNo' => $record->enrollment_no, 'courseCode' => $record->course_code]) ?>" class="photograph">  
                         </td>
                         <td valign="top" style="width: 69%;" class="user--data">
@@ -46,7 +46,7 @@
                 <table width="100%" cellspacing="0" cellpadding="0" style="width:100%">
                     <tr>
                         <td valign="top" style="width: 31%;" class="user--photo">
-                            <span>02</span>
+                            <span><?= ( ++$offset) ?></span>
                             <img src="<?= \common\models\StudentDocument::getStudentPhotoForPublicExamAttendance(['enrollmentNo' => $record->enrollment_no, 'courseCode' => $record->course_code]) ?>" class="photograph">  
                         </td>
                         <td valign="top" style="width: 69%;" class="user--data">

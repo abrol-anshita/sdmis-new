@@ -104,7 +104,7 @@
                                     </table></td>
                                 <td style="width:1%; background:#fff;" valign="top" align="left"></td>
                                 <td style="width:28%; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e;" valign="middle">
-                                    Secoundry
+                                    
                                     </span></td>
                             </tr>
                         </table>
