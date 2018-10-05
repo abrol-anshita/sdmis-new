@@ -16,6 +16,8 @@ class StudentExamAttendanceForm extends Model
     public $enrollmentNo;
     public $attendance;
     public $errors = [];
+    public $successRecords = 0;
+    public $failedRecords = 0;
 
     /**
      * {@inheritdoc}
@@ -49,8 +51,16 @@ class StudentExamAttendanceForm extends Model
                             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                              'examDate' => date('Y-m-d')
                 ]);
-
-                if (empty($attendanceModel) || (!empty($attendanceModel->attendance) && $isApiRequest == TRUE)) {
+                $date = date('d-m-Y');
+                if (empty($attendanceModel)) {
+                    $this->errors['message'][] = "No student found with enrollment no: {$student['enrollmentNo']} on exam date : {$date} .";
+                    $this->failedRecords++;
+                    continue;
+                }
+                
+                if((!empty($attendanceModel->attendance) && $isApiRequest == TRUE)){
+                    $this->errors['message'][] = "Attendance already marked for enrollment no: {$student['enrollmentNo']} on exam date : {$date} .";
+                    $this->failedRecords++;
                     continue;
                 }
                 
@@ -71,10 +81,15 @@ class StudentExamAttendanceForm extends Model
                 if ($isApiRequest) {
                     $attendanceModel->qr_attendance = StudentExamAttendance::IS_QR_ATTENDANCE_YES;
                 }
-                if (!$attendanceModel->save(TRUE, ['attendance', 'qr_attendance'])) {
-                    $this->errors[] = "Enrollment -" . $student['enrollmentNo'] . 'not synced.';
+                if ($attendanceModel->save(TRUE, ['attendance', 'qr_attendance'])) {
+                    $this->successRecords++;
+                }else{
+                    $this->errors['message'][] = "Enrollment -" . $student['enrollmentNo'] . 'not synced.';
+                    $this->failedRecords++;
                 }
             }
+            $this->errors['successCount'] = $this->successRecords;
+            $this->errors['failedCount'] = $this->failedRecords;
             $transaction->commit();
         }
         catch (\Exception $ex) {
