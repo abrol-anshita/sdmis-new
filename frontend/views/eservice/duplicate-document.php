@@ -1,5 +1,4 @@
 <?php
-
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
@@ -18,7 +17,7 @@ $form = ActiveForm::begin([
 <div class="container">
     <div class="row">
         <div class="col-12">
-            <div class="is__section-head">Duplicate Document Issue Screen <?= Yii::$app->student->identity->stream_code ?> | 
+            <div class="is__section-head">Duplicate Document Issue Screen for Stream <?= Yii::$app->student->identity->stream_code ?> | 
                 <?= \common\models\Course::getNameByCode(Yii::$app->student->identity->course_code) ?></div>
             <div class="is__accordion">
                 <div id="accordion">
@@ -41,7 +40,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'document_type', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\Eservice::getDuplicateDocuments(), ['class' => 'chzn-search chznSearchSingle'])
+                                                    ->dropDownList(\common\models\Eservice::getDocumentList($guid), ['class' => 'chzn-search chznSearchSingle'])
                                                     ->label('<span class="is__form__label--title">Document Type</span>');
                                             ?>
                                         </div> 
@@ -50,7 +49,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'delivery_type', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\Eservice::getDeliveryType(), ['class' => 'chzn-search chznSearchSingle'])
+                                                    ->dropDownList(\common\models\Eservice::getDeliveryType(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Delivery Type'])
                                                     ->label('<span class="is__form__label--title">Delivery Type</span>');
                                             ?>
                                         </div>

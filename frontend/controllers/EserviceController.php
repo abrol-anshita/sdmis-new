@@ -147,7 +147,11 @@ class EserviceController extends AppController {
         return $temp;
     }
 
-    public function actionDuplicateDocument() {
+    public function actionDuplicateDocument($guid) {
+        $payStatus = Yii::$app->student->identity->pay_status;
+        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
         $model = new \frontend\models\DuplicateDocumentForm;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
@@ -197,7 +201,8 @@ class EserviceController extends AppController {
 
         }
         return $this->render('duplicate-document', [
-                    'model' => $model
+                    'model' => $model,
+                    'guid' => $guid
         ]);
     }
 

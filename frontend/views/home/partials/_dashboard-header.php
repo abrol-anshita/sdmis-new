@@ -1,7 +1,6 @@
 <?php
 
 use yii\helpers\Html;
-
 ?>
 
 <div class="student-dashboard__content__header">
@@ -13,7 +12,12 @@ use yii\helpers\Html;
             <a href="#"><span class="fa fa-bullhorn"></span> Exam &amp; Results</a>
         </li>
         <li>
-            <a href="#"><span class="fa fa-tasks"></span> E-Services</a>
+            <?php if (Yii::$app->student->identity->existing_learner == 0) { ?>
+                <a href="<?= \yii\helpers\Url::toRoute(['/home/e-services'])?>"><span class="fa fa-tasks"></span> E-Services</a>
+            <?php } else{ ?>
+                        <a href="#"><span class="fa fa-tasks"></span> E-Services</a> 
+            <?php } ?>
+            
         </li>
         <li class="menu-icon">
             <a href="javascript:;"><span class="fa fa-bars"></span> Menu</a>
