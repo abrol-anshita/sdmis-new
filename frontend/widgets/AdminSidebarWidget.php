@@ -87,6 +87,11 @@ class AdminSidebarWidget extends Widget
                 'url' => '',
                 'name' => 'Download Sheet'
             ],
+            'sub-center' => [
+                'icon' => 'fa fa-university',
+                'url' => '/admin/exam/public-exam-center/sub-center',
+                'name' => 'Sub Center'
+            ],
         ];
     }
 
