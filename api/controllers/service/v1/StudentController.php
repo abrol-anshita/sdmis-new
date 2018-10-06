@@ -17,7 +17,7 @@ class StudentController extends \api\controllers\service\base\BaseApiController
     {
         $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
         if($networkCurrentTime < '14:30' ||  $networkCurrentTime > '19:00') {
-            return $this->outputResponse($this->badRequest, ['message' => 'Sorry, Currently we are not allow to sync student(s) attendance. Panel allow to sync attendace after 2:30 PM - 7:00 PM ']);
+            return $this->outputResponse($this->badRequest, ['message' => 'Sorry, Currently we are not allow to sync student(s) attendance. Panel allow to sync attendance after 2:30 PM - 7:00 PM ']);
         }
         
         $postParams = Yii::$app->request->post('Student');

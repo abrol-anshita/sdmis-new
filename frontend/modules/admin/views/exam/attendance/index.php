@@ -19,11 +19,12 @@ HTML;
             <div class="row">
                 <div class="col-md-12 col-sm-12 col-xs-12">
                     <?= $this->render('/layouts/partials/flash-message.php') ?>
+                    
                     <section class="widget__wrapper">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                                 <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title?></div>
+                                    <div class="section-head--title"><?= $this->title?> <span style="color:red;margin-left: 100px; font-size: 14px;">System will allow to you mark student attendance after 2:30 PM - 7:30 PM</span></div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter" style="flex: none; display: block">Filter <i class="icon fa fa-angle-down"></i></div>
                                     </div>
