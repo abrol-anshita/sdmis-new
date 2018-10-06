@@ -1,0 +1,97 @@
+var ExamCenterController = (function ($) {
+    return {
+        summary: function () {
+            ExamCenterController.Summary.init();
+        },
+        markAttendance: function () {
+            $('#attendanceForm').on('submit', function (e) {
+                var attendanceForm = this;
+                var presentCount = 0;
+                var absentCount = 0;
+                var unfairCount = 0;
+                var totalCount = 0;
+                $('.present').each(function () {
+                    totalCount++;
+                    if ($(this).prop("checked")) {
+                        presentCount++;
+                    }
+                });
+
+                $('.absent').each(function () {
+                    if ($(this).prop("checked")) {
+                        absentCount++;
+                    }
+                });
+                $('.unfair').each(function () {
+                    if ($(this).prop("checked")) {
+                        unfairCount++;
+                    }
+                });
+                if (presentCount === 0 && absentCount === 0 && unfairCount === 0) {
+                    bootbox.alert({
+                        title: "Alert",
+                        className: "modal__wrapper",
+                        message: "You have not marked attendance of any student."
+                    });
+                    e.preventDefault();
+                    return;
+                }
+                
+                if ((presentCount + absentCount + unfairCount) !==  totalCount) {
+                    bootbox.alert({
+                        title: "Alert",
+                        className: "modal__wrapper",
+                        message: "You have not marked attendance of all student in this page."
+                    });
+                    e.preventDefault();
+                    return;
+                }
+                
+                message = "Do you really want to continue ?";
+
+                message += '<div class="form-group has-margin-top-20">' +
+                        '<p class="form-conrol confirm-message">Total Students: ' + totalCount + '</p>' +
+                        '<p class="form-conrol confirm-message">Present Students: ' + presentCount + '</p>' +
+                        '<p class="form-conrol confirm-message">Absent Students: ' + absentCount + '</p>' +
+                        '<p class="form-conrol confirm-message">Unfair Students: ' + unfairCount + '</p>' +
+                        '</div>';
+
+                bootbox.confirm({
+                    title: "Confirm",
+                    message: message,
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result) {
+                            attendanceForm.submit();
+                        }
+                        e.preventDefault();
+                    }
+                });
+                return false;
+            });
+        },
+    };
+}(jQuery));
+
+ExamCenterController.Summary = (function ($) {
+    var attachEvents = function () {
+        ExamCenterController.markAttendance();
+    };
+    return {
+        init: function () {
+            attachEvents();
+        }
+    };
+}(jQuery));
+
+

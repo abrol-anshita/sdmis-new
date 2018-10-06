@@ -9,8 +9,9 @@ $this->title = 'Student Attendance';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 
 $messageSentBtn = <<<HTML
-<button class="button blue small right has-margin-top-20 has-margin-left-30">Submit</button>
+<button class="button blue small right has-margin-top-20 has-margin-left-30 submitAttendance">Submit</button>
 HTML;
+$this->registerJs('ExamCenterController.summary()');
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -23,7 +24,7 @@ HTML;
                         <div class="table__structure table__structure-scrollable">
 
                             <?php
-                            print Html::beginForm([yii\helpers\Url::toRoute(['exam/attendance/marked'])], 'POST');
+                            print Html::beginForm([yii\helpers\Url::toRoute(['exam/attendance/marked'])], 'POST', ['id' => 'attendanceForm']);
                             Pjax::begin(['id' => 'examAttendanceList']);
                             $gridView = GridView::begin([
                                         'tableOptions' => [
@@ -44,11 +45,9 @@ HTML;
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                             ],
                                             [
+                                                'attribute' => 'student_name',
                                                 'header' => 'Student Name',
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return (isset($model->enrollmentNo->name) ) ? $model->enrollmentNo->name : '';
-                                                }
+                                                'sortLinkOptions' => ['class' => 'sort']
                                             ],
                                             [
                                                 'header' => 'Present',
@@ -57,7 +56,7 @@ HTML;
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return ' <label class="custom-radio pull-left">
-                                                        <input id="attendancePresent" name="attendance[' . $model->enrollment_no . ']" value="'.\common\models\StudentExamAttendance::ATTENDNACE_TYPE_PRESENT.'" type="radio" ' . (( $model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_PRESENT) ? 'checked ="checked"' : '') . '>
+                                                        <input class="present" id="attendancePresent" name="attendance[' . $model->enrollment_no . ']" value="'.\common\models\StudentExamAttendance::ATTENDNACE_TYPE_PRESENT.'" type="radio" ' . (( $model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_PRESENT) ? 'checked ="checked"' : '') . '>
                                                         <span for="attendancePresent"></span>
                                                     </label>';
                                                 }
@@ -69,7 +68,7 @@ HTML;
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return ' <label class="custom-radio pull-left absent">
-                                                        <input id="attendanceAbsent" name="attendance[' . $model->enrollment_no . ']" value="'.\common\models\StudentExamAttendance::ATTENDNACE_TYPE_ABSENT.'" type="radio" ' . (($model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_ABSENT) ? 'checked ="checked"' : '') . '>
+                                                        <input class="absent" id="attendanceAbsent" name="attendance[' . $model->enrollment_no . ']" value="'.\common\models\StudentExamAttendance::ATTENDNACE_TYPE_ABSENT.'" type="radio" ' . (($model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_ABSENT) ? 'checked ="checked"' : '') . '>
                                                         <span for="attendanceAbsent"></span>
                                                     </label>';
                                                 }
@@ -81,7 +80,7 @@ HTML;
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return ' <label class="custom-radio pull-left leave">
-                                                        <input id="attendanceUnfair" name="attendance[' . $model->enrollment_no . ']" value="'.StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR.'" type="radio" ' . (($model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR) ? 'checked ="checked"' : '') . '>
+                                                        <input class="unfair" id="attendanceUnfair" name="attendance[' . $model->enrollment_no . ']" value="'.StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR.'" type="radio" ' . (($model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR) ? 'checked ="checked"' : '') . '>
                                                         <span for="attendanceUnfair"></span>
                                                     </label>';
                                                 }
