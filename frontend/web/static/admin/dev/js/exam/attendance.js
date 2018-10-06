@@ -12,7 +12,7 @@ var AttendanceController = (function ($) {
                 }
 
                 $.ajax({type: 'post',
-                    url: baseHttpPath + '/admin/exam/attendance/get-sub-exam-center',
+                    url: baseHttpPath + '/exam/attendance/get-sub-exam-center',
                     dataType: 'json',
                     data: {regionalCode: regionalCode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
