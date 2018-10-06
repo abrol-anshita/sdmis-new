@@ -57,11 +57,12 @@ class StudentExamAttendanceSearch extends \common\models\StudentExamAttendance
         $this->load($params);
 
         $query->andFilterWhere([
-            'exam_center_code' => $this->exam_center_code,
-            'parent_exam_center' => $this->code,
+            'parent_exam_center' => $this->exam_center_code,
+            'exam_center_code' => $this->code,
             'exam_date' => date('Y-m-d'),
         ]);
         
+       // echo $query->createCommand()->rawSql; die;
         return $dataProvider;
     }
 
