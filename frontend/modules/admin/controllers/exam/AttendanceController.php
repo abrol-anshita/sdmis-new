@@ -142,13 +142,14 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
     {
         $model = new \common\models\search\StudentExamAttendanceSearch;
         $searchParams = \Yii::$app->request->queryParams;
+        $code = $searchParams['StudentExamAttendanceSearch']['code'];
         $model->exam_center_code = $this->publicExamCenterCode;
         $studentsData = $model->search($searchParams);
         $students = $studentsData->getModels();
         
         return $this->renderPartial('attendance-export', [
             'students' => $students,
-            'code' => $searchParams['StudentExamAttendanceSearch']['code']
+            'code' => !empty($code) ? $code : $this->publicExamCenterCode
         ]);  
     }
 
