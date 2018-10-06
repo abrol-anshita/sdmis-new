@@ -32,6 +32,10 @@ img.signature {
     text-align: center;
     padding: 30px;
     background: #ffffff none repeat scroll 0 0;
+    -webkit-box-shadow: 5px -10px 38px -1px rgba(0,0,0,0.05);
+    -moz-box-shadow: 5px -10px 38px -1px rgba(0,0,0,0.05);
+    box-shadow: 5px -10px 38px -1px rgba(0,0,0,0.05);
+    border-top: 1px solid #efefef;
 }
 .buttonSection a {
     display: inline-block;
@@ -39,6 +43,7 @@ img.signature {
     color: #fff;
     background: #666;
     text-decoration: none;
+    
 }
 .buttonSection a.print {
     background: #19abbe;
