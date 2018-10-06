@@ -309,37 +309,36 @@ class StudentDocument extends BaseStudentDocument
            return \Yii::$app->params['student.default.photo'];
         }
         
-        $firstFourDigit = substr($enrollmentNo, 0, 4);
+        $studentPhoto = '';
+        $studentModel = \common\models\Student::findByEnrollment($enrollmentNo);
         
-        if($firstFourDigit == '9218') {
-            $params['resultCount'] = \common\models\caching\ModelCache::RETURN_ONE;
-            $params['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
-            $studentModel = Student::findByEnrollment($enrollmentNo, $params);
-            
-            if(empty($studentModel)) {
-                return \Yii::$app->params['student.default.photo'];
-            }
-            $options['resultCount'] = \common\models\caching\ModelCache::RETURN_ONE;
-            $options['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
-            $studentDocumentModel = self::findByStudentId($studentModel->id, $options);
-
-            if(!empty($studentDocumentModel)){
-                return $studentDocumentModel->media->cdn_path;
+        if ($studentModel !== NULL) {
+            $params = [
+                'selectCols' => ['media.cdn_path'],
+                'type' => \common\models\StudentDocument::PHOTO,
+                'joinMedia' => 'innerJoin',
+            ];
+            $documentModel = \common\models\StudentDocument::findByStudentId($studentModel['id'], $params);
+            if($documentModel !== NULL) {
+                $studentPhoto =  $documentModel['cdn_path'];
             }
         }
-        else {
-            $dir = ($options['courseCode'] == Course::SECONDARY) ? \Yii::$app->params['existing_learner.s3.sec_photo'].'/' : \Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/';
-            $photoUrl =  \Yii::$app->params['existing_learner.s3.uri'] . $dir.trim(strtolower($enrollmentNo)).'.jpg';
-
-            $header_response = get_headers($photoUrl, 1); 
-
-            if ( strpos( $header_response[0], "200" ) != true ){
-                return \Yii::$app->params['student.default.photo'];
+        
+        if(!$studentPhoto) {
+            if($options['courseCode'] == Course::SECONDARY) {
+               $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sec_photo'].'/'.strtolower($enrollmentNo).'.jpg'; 
             }
-
-            return $photoUrl;
+            else {
+               $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/'.strtolower($enrollmentNo).'.jpg'; 
+            }
         }
         
-        return \Yii::$app->params['student.default.photo'];
+        $header_response = get_headers($studentPhoto, 1); 
+
+        if ( strpos( $header_response[0], "200" ) != true ){
+            $studentPhoto = Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png';
+        }
+       
+        return $studentPhoto;
     }
 }
