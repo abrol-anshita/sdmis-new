@@ -97,7 +97,7 @@ var ExamCenterController = (function ($) {
                 });
                 return false;
             });
-        },
+        }
     };
 }(jQuery));
 

@@ -76,6 +76,11 @@ class StudentExamAttendance extends BaseStudentExamAttendance
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['parentExamCenter' => $parentExamCenter], $params));
     }
     
+    public static function findByExamCenterCode($examCenterCode, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['examCenterCode' => $examCenterCode], $params));
+    }
+    
     /**
      * Update Student Data
      * @param type $data

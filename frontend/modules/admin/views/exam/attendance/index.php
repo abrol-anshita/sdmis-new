@@ -10,6 +10,16 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $messageSentBtn = <<<HTML
 <button class="button blue small right has-margin-top-20 has-margin-left-30 submitAttendance">Save & Continue</button>
 HTML;
+
+$networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
+$message = "Window Running. System will allow to you mark student(s) attendance between 4:00 PM - 6:00 PM";
+if ($networkCurrentTime < '16:00') {
+    $message = "Window opened. System will allow to you mark student(s) attendance between 4:00 PM - 6:00 PM";
+}
+if ($networkCurrentTime > '18:00') {
+    $message = "Window closed. System will allow to you mark student(s) attendance between 4:00 PM - 6:00 PM";
+}
+
 $this->registerJs('ExamCenterController.summary()');
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
@@ -24,7 +34,7 @@ $this->registerJs('ExamCenterController.summary()');
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                                 <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title?> <span style="color:red;margin-left: 100px; font-size: 14px;">System will allow to you mark student(s) attendance between 4:00 PM - 6:00 PM</span></div>
+                                    <div class="section-head--title"><?= $this->title?> <span style="color:red;margin-left: 100px; font-size: 14px;"><?= $message ?></span></div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter" style="flex: none; display: block">Filter <i class="icon fa fa-angle-down"></i></div>
                                     </div>
