@@ -34,7 +34,7 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
     public function actionIndex()
     {
         $searchModel = new \common\models\search\StudentExamAttendanceSearch;
-        $searchModel->parent_exam_center = $this->publicExamCenterCode;
+        $searchModel->exam_center_code = $this->publicExamCenterCode;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [
                     'searchModel' => $searchModel,

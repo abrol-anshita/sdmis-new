@@ -61,7 +61,7 @@ class StudentExamAttendanceSearch extends \common\models\StudentExamAttendance
             'parent_exam_center' => $this->code,
             'exam_date' => date('Y-m-d'),
         ]);
-
+        
         return $dataProvider;
     }
 

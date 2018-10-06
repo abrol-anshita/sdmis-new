@@ -2,14 +2,13 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
-use yii\widgets\Pjax;
 use common\models\StudentExamAttendance;
 
 $this->title = 'Student Attendance';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 
 $messageSentBtn = <<<HTML
-<button class="button blue small right has-margin-top-20 has-margin-left-30 submitAttendance">Submit</button>
+<button class="button blue small right has-margin-top-20 has-margin-left-30 submitAttendance">Save & Continue</button>
 HTML;
 $this->registerJs('ExamCenterController.summary()');
 ?>
@@ -25,7 +24,7 @@ $this->registerJs('ExamCenterController.summary()');
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                                 <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title?> <span style="color:red;margin-left: 100px; font-size: 14px;">System will allow to you mark student(s) attendance after 2:30 PM - 7:30 PM</span></div>
+                                    <div class="section-head--title"><?= $this->title?> <span style="color:red;margin-left: 100px; font-size: 14px;">System will allow to you mark student(s) attendance between 3:00 PM - 7:00 PM</span></div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter" style="flex: none; display: block">Filter <i class="icon fa fa-angle-down"></i></div>
                                     </div>
@@ -35,7 +34,6 @@ $this->registerJs('ExamCenterController.summary()');
                              </div>
                             <?php
                             print Html::beginForm([yii\helpers\Url::toRoute(['exam/attendance/marked'])], 'POST', ['id' => 'attendanceForm']);
-                            Pjax::begin(['id' => 'examAttendanceList']);
                             $gridView = GridView::begin([
                                         'tableOptions' => [
                                             'class' => 'table'
@@ -63,6 +61,10 @@ $this->registerJs('ExamCenterController.summary()');
                                             }
                                         },
                                         'columns' => [
+                                            [
+                                                'class' => 'yii\grid\SerialColumn',
+                                   
+                                            ],
                                             [
                                                 'attribute' => 'enrollment_no',
                                                 'header' => 'Enrollment',
@@ -115,7 +117,6 @@ $this->registerJs('ExamCenterController.summary()');
                             $gridView->end();
                             ?>
                             <?php
-                            Pjax::end();
                             echo Html::endForm();
                             ?>
 
