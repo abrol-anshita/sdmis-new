@@ -138,5 +138,9 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
             return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);        
         }
     }
+    public function actionAttendancemark()
+    {
+        return $this->renderPartial('attendancemark');  
+    }
 
 }
