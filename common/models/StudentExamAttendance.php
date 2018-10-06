@@ -15,6 +15,8 @@ class StudentExamAttendance extends BaseStudentExamAttendance
     const ATTENDNACE_TYPE_ABSENT = 'Absent';
     const ATTENDNACE_TYPE_UNFAIR = 'Unfair';
     
+    const ATTENDANCE_RECORD_LIMIT = 100;
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -42,6 +44,14 @@ class StudentExamAttendance extends BaseStudentExamAttendance
         if (isset($params['examDate'])) {
             $modelAQ->andWhere($tableName.'.exam_date =:examDate', [':examDate' => $params['examDate']]);
         }
+        
+        if (isset($params['parentExamCenter'])) {
+            $modelAQ->andWhere($tableName.'.parent_exam_center =:parentExamCenter', [':parentExamCenter' => $params['parentExamCenter']]);
+        }
+        
+        if (isset($params['examCenterCode'])) {
+            $modelAQ->andWhere($tableName.'.exam_center_code =:examCenterCode', [':examCenterCode' => $params['examCenterCode']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -59,6 +69,11 @@ class StudentExamAttendance extends BaseStudentExamAttendance
     public static function findByEnrollmentNo($enrollmentNo, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['enrollmentNo' => $enrollmentNo], $params));
+    }
+    
+    public static function findByParentExamCenterCode($parentExamCenter, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['parentExamCenter' => $parentExamCenter], $params));
     }
     
     /**

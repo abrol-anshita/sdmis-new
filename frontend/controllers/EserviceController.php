@@ -19,7 +19,7 @@ class EserviceController extends AppController {
     public function beforeAction($action) {
         $model = new \common\models\Eservice;
         $parentAction = parent::beforeAction($action);
-        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 0 && !in_array($action->id, ['add-subject', 'duplicate-document', 'get-address'])) {
+        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 0 && !in_array($action->id, ['add-subject', 'duplicate-document', 'get-address', 'duplicate-document-receipt'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         if (!Yii::$app->student->isGuest) {
@@ -147,12 +147,12 @@ class EserviceController extends AppController {
         return $temp;
     }
 
-    public function actionDuplicateDocument() {
-        $params = array();
-       //\common\models\StudentEservice::processAfterEServicePayment($params);exit;
-        //\common\models\StudentEservice::sendReceiptEmail(1);exit;
+    public function actionDuplicateDocument($guid) {
+        $payStatus = Yii::$app->student->identity->pay_status;
+        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
         $model = new \frontend\models\DuplicateDocumentForm;
-       
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
             $paymentType = $postParams['paymentMethod'];
@@ -201,7 +201,8 @@ class EserviceController extends AppController {
 
         }
         return $this->render('duplicate-document', [
-                    'model' => $model
+                    'model' => $model,
+                    'guid' => $guid
         ]);
     }
 
@@ -240,6 +241,11 @@ class EserviceController extends AppController {
                 'existEnrollment' => 0,
             ];
         }
+    }
+    
+    public function actionDuplicateDocumentReceipt($receipt){
+       $paymentDetails = \common\models\StudentEservice::getTransactionDetails($receipt);
+       return $this->renderPartial('duplicate-document-receipt', ['paymentDetails' => $paymentDetails]);
     }
 
 }

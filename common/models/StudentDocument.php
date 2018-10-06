@@ -295,4 +295,51 @@ class StudentDocument extends BaseStudentDocument
         return $list;
         
     }
+    
+    /**
+     * 
+     * @param type $studentId
+     * @param type $options
+     * @return string
+     */
+    public static function getStudentPhotoForPublicExamAttendance($options = [])
+    {
+        $enrollmentNo = (isset($options['enrollmentNo'])) ? $options['enrollmentNo'] : '';
+        if(empty($enrollmentNo)){
+           return \Yii::$app->params['student.default.photo'];
+        }
+        
+        $firstFourDigit = substr($enrollmentNo, 0, 4);
+        
+        if($firstFourDigit == '9218') {
+            $params['resultCount'] = \common\models\caching\ModelCache::RETURN_ONE;
+            $params['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
+            $studentModel = Student::findByEnrollment($enrollmentNo, $params);
+            
+            if(empty($studentModel)) {
+                return \Yii::$app->params['student.default.photo'];
+            }
+            $options['resultCount'] = \common\models\caching\ModelCache::RETURN_ONE;
+            $options['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
+            $studentDocumentModel = self::findByStudentId($studentModel->id, $options);
+
+            if(!empty($studentDocumentModel)){
+                return $studentDocumentModel->media->cdn_path;
+            }
+        }
+        else {
+            $dir = ($options['courseCode'] == Course::SECONDARY) ? \Yii::$app->params['existing_learner.s3.sec_photo'].'/' : \Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/';
+            $photoUrl =  \Yii::$app->params['existing_learner.s3.uri'] . $dir.trim(strtolower($enrollmentNo)).'.jpg';
+
+            $header_response = get_headers($photoUrl, 1); 
+
+            if ( strpos( $header_response[0], "200" ) != true ){
+                return \Yii::$app->params['student.default.photo'];
+            }
+
+            return $photoUrl;
+        }
+        
+        return \Yii::$app->params['student.default.photo'];
+    }
 }

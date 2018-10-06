@@ -7,10 +7,11 @@ use common\models\base\StudentEservice as BaseStudentEservice;
 
 class StudentEservice extends BaseStudentEservice
 {
+    
+    const IS_NOT_PROCESS = 0;
     /**
      * @inheritdoc
      */
-    
     
     public function behaviors()
     {
@@ -22,6 +23,7 @@ class StudentEservice extends BaseStudentEservice
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
+            \components\behaviors\GuidBehavior::className()
         ];
     }
     
@@ -72,8 +74,6 @@ class StudentEservice extends BaseStudentEservice
     {
        $studentFeeId = $params['studentFeeId'];
        $studentId = $params['studentId'];
-       //$studentFeeId = 266741;
-       //$studentId = 387565;
        $status = 0;
        $result = StudentFee::processAfterPayment($studentFeeId);
        if($result){
@@ -127,6 +127,38 @@ class StudentEservice extends BaseStudentEservice
     
     public static function sendReceiptEmail($studentEserviceId){
         Yii::$app->email->sendDuplicateDocumentSuccessEmail($studentEserviceId);
+    }
+    
+    public static function getDuplicateDocumentReceipt($studentId){
+        $results = StudentEservice::find()
+                ->select(array('student_eservice.document', 'student_eservice.guid', 'student_eservice.delivery_mode'))
+                ->innerJoin('student_fee', 'student_fee.id = student_eservice.student_fees_id')
+                ->innerJoin('transaction', 'transaction.student_fees_id = student_fee.id')
+                ->andWhere('student_eservice.student_id = :studentId', [':studentId' => $studentId])
+                ->andWhere('student_eservice.status = :status', [':status' => StudentEservice::IS_NOT_PROCESS])
+                ->andWhere('module = :module', [':module' => StudentFee::MODULE_E_SERVICES])
+                ->andWhere('transaction.status = :status', [':status' => Transaction::TYPE_STATUS_PAID])
+                ->andWhere('document is not null')
+                ->AsArray()->all();
+       
+        return $results;
+        
+    }
+    
+    public static function  getTransactionDetails($guid){
+         $result = \common\models\StudentEservice::find()
+                ->select(array('student_eservice.document', 'student_eservice.id', 'student_eservice.delivery_mode', 'transaction.amount', 'transaction.created_on'
+                    , 'transaction.transaction_id'))
+                ->innerJoin('student_fee', 'student_fee.id = student_eservice.student_fees_id')
+                ->innerJoin('transaction', 'transaction.student_fees_id = student_fee.id')
+                ->andWhere('student_eservice.guid = :guid', [':guid' => $guid])
+                ->andWhere('student_eservice.status = :status', [':status' => \common\models\StudentEservice::IS_NOT_PROCESS])
+                ->andWhere('module = :module', [':module' => \common\models\StudentFee::MODULE_E_SERVICES])
+                ->andWhere('transaction.status = :status', [':status' => \common\models\Transaction::TYPE_STATUS_PAID])
+                ->andWhere('document is not null')
+                ->AsArray()->one();
+         
+         return $result;
     }
     
 }

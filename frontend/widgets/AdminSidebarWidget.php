@@ -74,24 +74,31 @@ class AdminSidebarWidget extends Widget
         $this->menu = [
             'home' => [
                 'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['/admin/home/exam-center-code']),
-                'name' => 'App Qr Code'
+                'url' => Url::toRoute(['/admin/home/exam-center']),
+                'name' => 'Dashboard'
             ],
             'attendance' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => Url::toRoute(['/admin/exam/attendance']),
                 'name' => 'Mark Attendance'
             ],
-            'download-attendance' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => '',
-                'name' => 'Download Sheet'
-            ],
-            'sub-center' => [
-                'icon' => 'fa fa-university',
-                'url' => '/admin/exam/public-exam-center/sub-center',
-                'name' => 'Sub Center'
-            ],
+            'attendance' => [
+                'icon' => 'fa fa-window-restore"',
+                'url' => 'javascript:void()',
+                'name' => 'Attendance Sheet',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/exam/attendance/download']),
+                        'name' => 'Download Sheet',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/exam/attendance']),
+                        'name' => 'Mark Attendance',
+                    ]
+                ]
+            ]
         ];
     }
 

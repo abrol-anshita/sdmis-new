@@ -186,6 +186,10 @@ class HomeController extends AppController
     {
         return $this->render('search-hallticket');  
     }
+    public function actionAttendance()
+    {
+        return $this->renderPartial('attendance');  
+    }
     
 }
 

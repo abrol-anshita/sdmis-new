@@ -72,7 +72,7 @@ class PublicExamCenter extends BasePublicExamCenter
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['regionalCode' => $regionalCode], $params));
     }
     
-     public static function getExamCenterDropdown($params = [])
+    public static function getExamCenterDropdown($params = [])
     {
         $queryParams = [
             'selectCols' => [

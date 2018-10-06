@@ -15,6 +15,7 @@ class StudentExamAttendanceSearch extends \common\models\StudentExamAttendance
 
     public $exam_center_code;
     public $parent_exam_center;
+    public $code;
 
     /**
      * @inheritdoc
@@ -23,6 +24,8 @@ class StudentExamAttendanceSearch extends \common\models\StudentExamAttendance
     {
         return [
             [['exam_center_code', 'parent_exam_center'], 'integer'],
+
+            [['exam_center_code','code'], 'integer'],
         ];
     }
 
@@ -58,6 +61,7 @@ class StudentExamAttendanceSearch extends \common\models\StudentExamAttendance
         $query->andFilterWhere([
             'exam_center_code' => $this->exam_center_code,
             'parent_exam_center' => $this->parent_exam_center,
+            //'code' => $this->code,
             'exam_date' => date('Y-m-d'),
         ]);
 

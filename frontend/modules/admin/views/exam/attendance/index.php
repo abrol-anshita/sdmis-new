@@ -22,7 +22,16 @@ $this->registerJs('ExamCenterController.summary()');
                     <?= $this->render('/layouts/partials/flash-message.php') ?>
                     <section class="widget__wrapper">
                         <div class="table__structure table__structure-scrollable">
-
+                            <div class="table__structure__head">
+                                <div class="section-head">
+                                    <div class="section-head--title"><?= $this->title?></div>
+                                    <div class="section-head__optionSets">
+                                        <div class="section-head__optionSets--filter" style="flex: none; display: block">Filter <i class="icon fa fa-angle-down"></i></div>
+                                    </div>
+                                </div>
+                                    <?= $this->render('_search-form.php', ['model' => $searchModel, 'publicExamCenterCode' => $publicExamCenterCode]) ?>
+                           
+                             </div>
                             <?php
                             print Html::beginForm([yii\helpers\Url::toRoute(['exam/attendance/marked'])], 'POST', ['id' => 'attendanceForm']);
                             Pjax::begin(['id' => 'examAttendanceList']);

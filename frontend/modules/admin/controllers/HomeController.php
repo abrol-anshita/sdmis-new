@@ -14,7 +14,7 @@ class HomeController extends AdminController
     public function actionIndex()
     {
         if (Yii::$app->user->hasPublicExamCenterRole()) {
-            return $this->redirect(\yii\helpers\Url::toRoute(['home/exam-center-code']));
+            return $this->redirect(\yii\helpers\Url::toRoute(['home/exam-center']));
         }
         
         $cacheParams = [
@@ -457,12 +457,25 @@ class HomeController extends AdminController
                     ]
                 ]);
     }
-    public function actionExamCenterCode()
+    public function actionExamCenter()
     {
-        return $this->render('qr-code');
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+        if ($userConnectionModel == NULL || empty($userConnectionModel['public_exam_center_code'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $publicExamCenterModel = \common\models\PublicExamCenter::findByCode($userConnectionModel['public_exam_center_code']);
+        $searchModel = new \common\models\search\PublicSubExamCenterSearch;
+        $searchModel->public_exam_center_code = $userConnectionModel['public_exam_center_code'];
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        
+        return $this->render('public-exam-center', [
+                    'publicExamCenterModel' => $publicExamCenterModel,
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider
+        ]);
     }
-    
-   
+
     public function actionQrCode()
     {
         $accessToken = Yii::$app->user->identity->access_token;

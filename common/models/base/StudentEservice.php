@@ -23,6 +23,7 @@ use Yii;
  * @property int $modified_by
  * @property int $created_on
  * @property int $modified_on
+ * @property string $guid
  *
  * @property StudentFee $studentFees
  * @property Student $createdBy
@@ -49,6 +50,7 @@ class StudentEservice extends \yii\db\ActiveRecord
             [['eservice_id', 'student_id'], 'required'],
             [['eservice_id', 'student_id', 'student_fees_id', 'delivery_mode', 'status', 'status_on', 'status_by', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['document', 'previous_details', 'updated_details', 'comments'], 'string', 'max' => 255],
+            [['guid'], 'string', 'max' => 45],
             [['student_fees_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudentFee::className(), 'targetAttribute' => ['student_fees_id' => 'id']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['eservice_id'], 'exist', 'skipOnError' => true, 'targetClass' => Eservice::className(), 'targetAttribute' => ['eservice_id' => 'id']],
@@ -79,6 +81,7 @@ class StudentEservice extends \yii\db\ActiveRecord
             'modified_by' => 'Modified By',
             'created_on' => 'Created On',
             'modified_on' => 'Modified On',
+            'guid' => 'Guid',
         ];
     }
 

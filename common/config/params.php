@@ -1,6 +1,12 @@
 <?php
-
 $domain = (isset($_SERVER) && isset($_SERVER['HTTP_HOST'])) ? $_SERVER['HTTP_HOST'] : '';
+$isHttps = (isset($_SERVER) && ((isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') || (isset($_SERVER['HTTPS']) && !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on'))) ? TRUE : FALSE;
+if (!$isHttps && isset($_SERVER) && isset($_SERVER['HTTP_CF_VISITOR']) && strpos($_SERVER['HTTP_CF_VISITOR'], 'https') !== false ) { 
+    $isHttps = TRUE;
+} 
+
+$httpProtocol = ($isHttps) ? 'https' : 'http';
+
 return [
     'adminEmail' => ' cm@nios.ac.in',
     'supportEmail' => 'support@example.com',
@@ -10,17 +16,18 @@ return [
     'upload.dir' => dirname(__FILE__) . '/../../frontend/web/uploads',
     'upload.dir.tempFolderName' => 'temp',
     'upload.dir.paperFolderName' => 'paper',
-    'upload.baseHttpPath' => 'http://' . $domain . '/uploads',
+    'upload.baseHttpPath' => $httpProtocol.'://' . $domain . '/uploads',
     'upload.baseHttpPath.relative' => '/uploads',
     'upload.deletelocalfile.afterUploadToS3' => true,
     'upload.uploadToS3' => FALSE,
+    'staticHttpPath' => $httpProtocol.'://'.$domain.'/static',
     
     // Sending email from name and support email
     'email.fromName' => 'NIOS TEAM',
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '15321478064129',
+    'cacheBustingTimestamp' => '15321478064130',
     'master.password' => 'ispl@nios!20!*!',
     
     'paginationLimit' => 100,
@@ -38,8 +45,8 @@ return [
     'paper.downloading.time' => '10:00',
     'ondemand.confirm.date.allow' => '10:00',
 
-    'student.default.photo' => 'http://'.$domain.'/static/dist/pdf/images/student-img-blank.jpg',
-    'student.default.signature' => 'http://'.$domain.'/static/dist/pdf/images/signature-blank.jpg',
+    'student.default.photo' => $httpProtocol.'://'.$domain.'/static/dist/pdf/images/student-img-blank.jpg',
+    'student.default.signature' => $httpProtocol.'://'.$domain.'/static/dist/pdf/images/signature-blank.jpg',
     
     'existing_learner.s3.uri' => 'https://s3.ap-south-1.amazonaws.com/nios-existing-students/',
     'existing_learner.s3.sec_photo' => 'nios-10ph',
@@ -47,10 +54,10 @@ return [
      
     'payu' => [
         'url' => 'https://secure.payu.in/_payment',
-        'surlShortFee' => 'http://' . $domain . '/payment/payu-short-fee-success',
-        'furlShortFee' => 'http://' . $domain . '/payment/payu-short-fee-failed',
-        'surlReAppearFee' => 'http://' . $domain . '/payment/payu-reappear-fee-success',
-        'furlReAppearFee' => 'http://' . $domain . '/payment/payu-reappear-fee-failed',
+        'surlShortFee' => $httpProtocol.'://' . $domain . '/payment/payu-short-fee-success',
+        'furlShortFee' => $httpProtocol.'://' . $domain . '/payment/payu-short-fee-failed',
+        'surlReAppearFee' => $httpProtocol.'://' . $domain . '/payment/payu-reappear-fee-success',
+        'furlReAppearFee' => $httpProtocol.'://' . $domain . '/payment/payu-reappear-fee-failed',
         'merchantID' => 4991634,
         'UBI' => [
             'merchantKey' => 'J8nizU',

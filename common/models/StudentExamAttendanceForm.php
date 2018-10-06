@@ -51,6 +51,7 @@ class StudentExamAttendanceForm extends Model
                             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                              'examDate' => date('Y-m-d')
                 ]);
+                
                 $date = date('d-m-Y');
                 if (empty($attendanceModel)) {
                     $this->errors['message'][] = "No student found with enrollment no: {$student['enrollmentNo']} on exam date : {$date} .";
@@ -58,11 +59,11 @@ class StudentExamAttendanceForm extends Model
                     continue;
                 }
                 
-                if((!empty($attendanceModel->attendance) && $isApiRequest == TRUE)){
-                    $this->errors['message'][] = "Attendance already marked for enrollment no: {$student['enrollmentNo']} on exam date : {$date} .";
-                    $this->failedRecords++;
-                    continue;
-                }
+//                if((!empty($attendanceModel->attendance) && $isApiRequest == TRUE)){
+//                    $this->errors['message'][] = "Attendance already marked for enrollment no: {$student['enrollmentNo']} on exam date : {$date} .";
+//                    $this->failedRecords++;
+//                    continue;
+//                }
                 
                 if (!\yii\helpers\ArrayHelper::isIn(ucfirst(strtolower($student['attendance'])), [
                             StudentExamAttendance::ATTENDNACE_TYPE_PRESENT,
@@ -70,6 +71,8 @@ class StudentExamAttendanceForm extends Model
                             StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR,
                         ])) {
 
+                    $this->errors['message'][] = "Oops! No attendance flag found with enrollment no: {$student['enrollmentNo']} on exam date : {$date} .";
+                    $this->failedRecords++;
                     continue;
                 }
 

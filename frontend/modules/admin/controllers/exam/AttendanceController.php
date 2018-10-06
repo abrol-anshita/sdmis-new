@@ -3,6 +3,8 @@
 namespace frontend\modules\admin\controllers\exam;
 
 use Yii;
+use common\models\StudentExamAttendance;
+use common\models\caching\ModelCache;
 
 /**
  * Description of AttendanceController
@@ -36,7 +38,8 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [
                     'searchModel' => $searchModel,
-                    'dataProvider' => $dataProvider
+                    'dataProvider' => $dataProvider,
+                    'publicExamCenterCode' => $this->publicExamCenterCode
         ]);
     }
     
@@ -69,6 +72,65 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
         }
 
         return $this->redirect(\yii\helpers\Url::toRoute(['exam/attendance']));
+    }
+    
+    /**
+     * download attendance sheet
+     * @param type $subExamCenterCode
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionDownload()
+    {   
+        if (Yii::$app->request->isPost) {
+            $this->layout = false;
+            $postParams = Yii::$app->request->post();
+            if (empty($postParams['examCenterCode'])) {
+                return $this->render('download', [
+                    'subExamCenterCode' => $postParams['subExamCenterCode']
+                ]);
+            }
+        }
+        
+        $params = [];
+        $params['publicExamCenterCode'] = $this->publicExamCenterCode;
+        $subExamCenterList = \common\models\PublicSubExamCenter::getExamCenterCodeDropdown($params);
+        
+        return $this->render('download-filter', [
+            'subExamCenterList' => $subExamCenterList
+        ]);
+    }
+    
+    /**
+     * ajax action get attendance data
+     * @param type $page
+     * @param type $subExamCenter
+     * @return type
+     */
+    public function actionAttendanceGetData($page = NULL, $subExamCenter)
+    {
+        if (Yii::$app->request->isAjax) {
+            $offset =  ($page == 0) ? $page : ($page * StudentExamAttendance::ATTENDANCE_RECORD_LIMIT);
+
+            $queryParams = [];
+            $queryParams['resultCount'] = ModelCache::RETURN_ALL;
+            $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+            $queryParams['offset'] = $offset;
+            $queryParams['limit'] = StudentExamAttendance::ATTENDANCE_RECORD_LIMIT;
+            $queryParams['examDate'] = date('Y-m-d');
+            $queryParams['examCenterCode'] = $subExamCenter;
+            $queryParams['orderBy'] = ['st_exam_attendance.course_code' => SORT_ASC];
+            
+            $attendanceData = \common\models\StudentExamAttendance::findByParentExamCenterCode($this->publicExamCenterCode, $queryParams);
+
+            if(empty($attendanceData) || $attendanceData === NULL) {
+                return \components\Helper::outputJsonResponse(['success' => 0]);
+            }
+
+            $success = 1;
+            $htmlTemplate = $this->renderAjax('partials/_attendance_summary.php', [ 'attendanceData' => $attendanceData, 'offset' => $offset]);
+            return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);        
+        }
     }
 
 }
