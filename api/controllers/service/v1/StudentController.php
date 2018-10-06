@@ -15,6 +15,11 @@ class StudentController extends \api\controllers\service\base\BaseApiController
     
     public function actionSyncAttendance()
     {
+        $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
+        if($networkCurrentTime < '13:00' && $networkCurrentTime > '19:30') {
+            return $this->outputResponse($this->badRequest, ['message' => 'Sorry, Currently we are not allow to sync students. ']);
+        }
+        
         $postParams = Yii::$app->request->post('Student');
         if (empty($postParams)) {
             return $this->outputResponse($this->badRequest, ['message' => 'Invalid student attendance data.']);

@@ -59,12 +59,14 @@ class StudentExamAttendanceForm extends Model
                     continue;
                 }
                 
-//                if((!empty($attendanceModel->attendance) && $isApiRequest == TRUE)){
-//                    $this->errors['message'][] = "Attendance already marked for enrollment no: {$student['enrollmentNo']} on exam date : {$date} .";
-//                    $this->failedRecords++;
-//                    continue;
-//                }
-                
+                if ((!empty($attendanceModel->attendance) && $attendanceModel->attendance == StudentExamAttendance::ATTENDNACE_TYPE_PRESENT && $isApiRequest == TRUE)) {
+                    if (ucfirst(strtolower($student['attendance'])) == StudentExamAttendance::ATTENDNACE_TYPE_ABSENT) {
+                        $this->errors['message'][] = "Attendance already marked as preset for enrollment no: {$student['enrollmentNo']} on exam date : {$date} .";
+                        $this->failedRecords++;
+                        continue;
+                    }
+                }
+
                 if (!\yii\helpers\ArrayHelper::isIn(ucfirst(strtolower($student['attendance'])), [
                             StudentExamAttendance::ATTENDNACE_TYPE_PRESENT,
                             StudentExamAttendance::ATTENDNACE_TYPE_ABSENT,
