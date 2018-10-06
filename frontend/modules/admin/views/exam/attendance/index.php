@@ -9,8 +9,9 @@ $this->title = 'Student Attendance';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 
 $messageSentBtn = <<<HTML
-<button class="button blue small right has-margin-top-20 has-margin-left-30">Submit</button>
+<button class="button blue small right has-margin-top-20 has-margin-left-30 submitAttendance">Submit</button>
 HTML;
+$this->registerJs('ExamCenterController.summary()');
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -33,20 +34,34 @@ HTML;
                            
                              </div>
                             <?php
-                            print Html::beginForm([yii\helpers\Url::toRoute(['exam/attendance/marked'])], 'POST');
+                            print Html::beginForm([yii\helpers\Url::toRoute(['exam/attendance/marked'])], 'POST', ['id' => 'attendanceForm']);
                             Pjax::begin(['id' => 'examAttendanceList']);
                             $gridView = GridView::begin([
                                         'tableOptions' => [
                                             'class' => 'table'
                                         ],
                                         'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                        'layout' => "<div class='table-responsive scrolling noFix $noDataClass'>{items}</div>\n<div class='table__bottom-section'>{summary}\n<div class='table__bottom-section--pagination'>{pager}$messageSentBtn  </div></div>",
+                                        'layout' => "<div class='badges pull-right'><span class='bg__green badge_color__element'>Present</span><span class='bg__red badge_color__element'>Absent</span><span class='bg__orange badge_color__element'>Unfair</span></div><div class='table-responsive scrolling noFix $noDataClass'>{items}</div>\n<div class='table__bottom-section'>{summary}\n<div class='table__bottom-section--pagination'>{pager}$messageSentBtn  </div></div>",
                                         'dataProvider' => $dataProvider,
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [
                                             'prevPageLabel' => 'Previous',
                                             'nextPageLabel' => 'Next',
                                         ],
+                                        'rowOptions' => function ($model) {
+                                            if (empty($model->attendance)) {
+                                                return ['class' => ''];
+                                            }
+                                            elseif ($model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_PRESENT) {
+                                                return ['class' => 'bg__green'];
+                                            }
+                                            elseif ($model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_ABSENT) {
+                                                return ['class' => 'bg__red'];
+                                            }
+                                            elseif ($model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR) {
+                                                return ['class' => 'bg__orange'];
+                                            }
+                                        },
                                         'columns' => [
                                             [
                                                 'attribute' => 'enrollment_no',
@@ -54,11 +69,9 @@ HTML;
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                             ],
                                             [
+                                                'attribute' => 'student_name',
                                                 'header' => 'Student Name',
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return $model->student_name; //(isset($model->enrollmentNo->name) ) ? $model->enrollmentNo->name : '';
-                                                }
+                                                'sortLinkOptions' => ['class' => 'sort']
                                             ],
                                             [
                                                 'header' => 'Present',
@@ -67,7 +80,7 @@ HTML;
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return ' <label class="custom-radio pull-left">
-                                                        <input id="attendancePresent" name="attendance[' . $model->enrollment_no . ']" value="'.\common\models\StudentExamAttendance::ATTENDNACE_TYPE_PRESENT.'" type="radio" ' . (( $model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_PRESENT) ? 'checked ="checked"' : '') . '>
+                                                        <input class="present" id="attendancePresent" name="attendance[' . $model->enrollment_no . ']" value="'.\common\models\StudentExamAttendance::ATTENDNACE_TYPE_PRESENT.'" type="radio" ' . (( $model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_PRESENT || empty($model->attendance)) ? 'checked ="checked"' : '') . '>
                                                         <span for="attendancePresent"></span>
                                                     </label>';
                                                 }
@@ -79,7 +92,7 @@ HTML;
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return ' <label class="custom-radio pull-left absent">
-                                                        <input id="attendanceAbsent" name="attendance[' . $model->enrollment_no . ']" value="'.\common\models\StudentExamAttendance::ATTENDNACE_TYPE_ABSENT.'" type="radio" ' . (($model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_ABSENT) ? 'checked ="checked"' : '') . '>
+                                                        <input class="absent" id="attendanceAbsent" name="attendance[' . $model->enrollment_no . ']" value="'.\common\models\StudentExamAttendance::ATTENDNACE_TYPE_ABSENT.'" type="radio" ' . (($model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_ABSENT) ? 'checked ="checked"' : '') . '>
                                                         <span for="attendanceAbsent"></span>
                                                     </label>';
                                                 }
@@ -91,7 +104,7 @@ HTML;
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return ' <label class="custom-radio pull-left leave">
-                                                        <input id="attendanceUnfair" name="attendance[' . $model->enrollment_no . ']" value="'.StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR.'" type="radio" ' . (($model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR) ? 'checked ="checked"' : '') . '>
+                                                        <input class="unfair" id="attendanceUnfair" name="attendance[' . $model->enrollment_no . ']" value="'.StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR.'" type="radio" ' . (($model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR) ? 'checked ="checked"' : '') . '>
                                                         <span for="attendanceUnfair"></span>
                                                     </label>';
                                                 }

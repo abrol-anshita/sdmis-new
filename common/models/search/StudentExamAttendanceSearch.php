@@ -50,19 +50,18 @@ class StudentExamAttendanceSearch extends \common\models\StudentExamAttendance
             'query' => $query,
             'pagination' => [
                 'pageSize' => Yii::$app->params['paginationLimit']
-            ]
+            ],
+            'sort'=> ['defaultOrder' => ['enrollment_no'=>SORT_ASC]]
         ]);
 
         $this->load($params);
 
         $query->andFilterWhere([
-            'parent_exam_center' => $this->exam_center_code,
-            'exam_center_code' => $this->code,
+            'exam_center_code' => $this->exam_center_code,
+            'parent_exam_center' => $this->code,
             'exam_date' => date('Y-m-d'),
         ]);
 
-        
-        //echo $query->createCommand()->rawSql; die;
         return $dataProvider;
     }
 

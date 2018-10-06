@@ -390,6 +390,57 @@
        }
    }
 }
+.attendance__wrap {
+    background: $white none repeat scroll 0 0;
+    margin: 20px 0px;
+    padding: 20px; 
+    
+    ul {
+        @include flexbox();
+        @include justify-content(space-around); 
+        
+        li {
+            text-align: center;
+            
+            i {
+                display: block;
+                font-size: 25px;
+                margin: 15px 0px;
+            }
+            span {
+                backgroud: $white none repeat scroll 0 0;
+                border-radius: 100% !important;
+                width: 70px;
+                height: 70px;
+                display: block;
+                line-height: 5;
+                @include box-shadow(2px 2px 60px rgba($black, 0.2));
+                border: 2px solid #efefef;
+                margin: 0 auto;
+            }
+            &.total--student {
+                i {
+                    color: #65c9dc;
+                }
+            }
+            &.present--student {
+                i {
+                    color: #b0f0b2;
+                }
+            }
+            &.absent--student {
+                i {
+                    color: #ff9e97;
+                }
+            }
+            &.unfair--student {
+                i {
+                    color: #ffd494;
+                }
+            }
+        }
+    }
+}
 
 /* Global background color Classes */
 //https://mdbootstrap.com/css/colors/
