@@ -48,10 +48,16 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
         if (!Yii::$app->request->isPost) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        
+        $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
+        if ($networkCurrentTime < '14:30' || $networkCurrentTime > '19:30') {
+            $this->setErrorMessage("Sorry, Currently we are not allow to mark student(s) attendance. System allow to mark student(s) attendace after 2:30 PM - 7:30 PM");
+            return $this->redirect(\yii\helpers\Url::toRoute(['exam/attendance']));
+        }
 
         $postParams = Yii::$app->request->post();
         if (empty($postParams['attendance'])) {
-            $this->setErrorMessage("Student attendance data cannot be empty.");
+            $this->setErrorMessage("Student attendance data cannot be blank.");
             return $this->redirect(\yii\helpers\Url::toRoute(['exam/attendance']));
         }
 

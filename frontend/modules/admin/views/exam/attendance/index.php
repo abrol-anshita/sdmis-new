@@ -56,7 +56,7 @@ HTML;
                                                 'header' => 'Student Name',
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return (isset($model->enrollmentNo->name) ) ? $model->enrollmentNo->name : '';
+                                                    return ''; //(isset($model->enrollmentNo->name) ) ? $model->enrollmentNo->name : '';
                                                 }
                                             ],
                                             [
