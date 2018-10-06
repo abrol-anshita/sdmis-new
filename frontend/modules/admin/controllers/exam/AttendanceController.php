@@ -51,7 +51,7 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
         
         $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
         if ($networkCurrentTime < '16:00' || $networkCurrentTime > '18:00') {
-            $this->setErrorMessage("Sorry, Currently we are not allow to mark student(s) attendance. System allow to mark student(s) attendance betweem 3:00 PM - 6:00 PM");
+            $this->setErrorMessage("Sorry, Currently we are not allow to mark student(s) attendance. System allow to mark student(s) attendance betweem 4:00 PM - 6:00 PM");
             return $this->redirect(\yii\helpers\Url::toRoute(['exam/attendance']));
         }
 
