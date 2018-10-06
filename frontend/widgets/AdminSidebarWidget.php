@@ -82,10 +82,22 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/admin/exam/attendance']),
                 'name' => 'Mark Attendance'
             ],
-            'download-attendance' => [
-                'icon' => 'fa fa-download',
-                'url' => Url::toRoute(['/admin/exam/attendance/download']),
-                'name' => 'Download Sheet'
+            'attendance' => [
+                'icon' => 'fa fa-window-restore"',
+                'url' => 'javascript:void()',
+                'name' => 'Attendance Sheet',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/exam/attendance/download']),
+                        'name' => 'Download Sheet',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/exam/attendance']),
+                        'name' => 'Mark Attendance',
+                    ]
+                ]
             ]
         ];
     }

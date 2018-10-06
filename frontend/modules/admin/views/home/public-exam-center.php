@@ -24,7 +24,8 @@ $this->title = 'Dashboard';
                         <div class="qr--content">
                             <h4>To login faculty or flying squad App on your mobile:</h4>
                             <ul>
-                                <li>Open flying squad app on you mobile</li>
+                                <li>Download mobile application please <a href="https://nios-asg-static.s3.ap-south-1.amazonaws.com/static/mobile/nios.apk" class="link-blue"><i class="fa fa-download"></i> click here</a></li>
+                                <li>Open flying squad application on you mobile</li>
                                 <li>Click Scan Now button on application login screen</li>
                                 <li>Point your phone to this screen to capture the code</li>
                             </ul>
