@@ -23,12 +23,38 @@ img.signature {
 .orangeColor {
   background: #dd2a02;
 }
-
+.buttonSection {
+    margin-top: 20px;
+    position: fixed;
+    bottom: 0;
+    left: auto;
+    width: 100%;
+    text-align: center;
+    padding: 30px;
+    background: #ffffff none repeat scroll 0 0;
+}
+.buttonSection a {
+    display: inline-block;
+    padding: 8px 30px;
+    color: #fff;
+    background: #666;
+    text-decoration: none;
+}
+.buttonSection a.print {
+    background: #19abbe;
+    color: #ffffff;
+}
+.buttonSection a + a {
+    margin-left: 15px;
+}
 @media print {
 @page {
 margin:2mm 0 0 0;
 }
 .pagefooter { display:none;}
+.buttonSection {
+    display: none;
+}
 }
 </style>
 <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/deploy/app.min.js?rel=<?= Yii::$app->params['cacheBustingTimestamp']?>"></script>
@@ -91,9 +117,9 @@ margin:2mm 0 0 0;
         </tbody>
     </table>
     </div>
-    <div class="buttonSection" style="width:100%; text-align:center;">
-        <a href="javascript:;" class="print">Print</a>
-        <a href="<?= \Yii::$app->request->referrer; ?>" class="Back">Back</a>
+    <div class="buttonSection">
+        <a href="javascript:;" class="print button blue small">Print</a>
+        <a href="<?= \Yii::$app->request->referrer; ?>" class="Back button grey small">Back</a>
     </div>
 </page>
 <script type="text/javascript">
