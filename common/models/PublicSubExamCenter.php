@@ -56,6 +56,10 @@ class PublicSubExamCenter extends BasePublicSubExamCenter
         
         if (isset($params['joinPublicExamCenter'])) {
             $modelAQ->{$params['joinPublicExamCenter']}('public_exam_center', 'public_exam_center.code = public_sub_exam_center.public_exam_center_code');
+            
+            if (isset($params['publicExamCenterCode'])) {
+                $modelAQ->andWhere($tableName . '.public_exam_center_code =:publicExamCenterCode', [':publicExamCenterCode' => $params['publicExamCenterCode']]);
+            }
         }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);

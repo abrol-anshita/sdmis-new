@@ -18,21 +18,27 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasPublicExamCenterRole()) {
+        if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        
+        if(Yii::$app->user->hasPublicExamCenterRole()) {
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnectionModel == NULL || empty($userConnectionModel['public_exam_center_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
 
-        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-        if ($userConnectionModel == NULL || empty($userConnectionModel['public_exam_center_code'])) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            $this->publicExamCenterCode = $userConnectionModel['public_exam_center_code'];
         }
-
-        $this->publicExamCenterCode = $userConnectionModel['public_exam_center_code'];
         return parent::beforeAction($action);
     }
     
     public function actionIndex()
     {
+        if (!Yii::$app->user->hasPublicExamCenterRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $searchModel = new \common\models\search\StudentExamAttendanceSearch;
         $searchModel->exam_center_code = $this->publicExamCenterCode;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
@@ -45,6 +51,10 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
     
     public function actionMarked()
     {
+        if (!Yii::$app->user->hasPublicExamCenterRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         if (!Yii::$app->request->isPost) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -102,6 +112,27 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
     }
     
     /**
+     * download attendance sheet
+     * @param type $subExamCenterCode
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionDownloadAttendance()
+    {   
+        if (Yii::$app->request->isPost) {
+            $this->layout = false;
+            $postParams = Yii::$app->request->post();
+            if (empty($postParams['examCenterCode'])) {
+                return $this->render('download', [
+                    'subExamCenterCode' => $postParams['subExamCenterCode']
+                ]);
+            }
+        }
+        
+        return $this->render('download-filter');
+    }
+    
+    /**
      * ajax action get attendance data
      * @param type $page
      * @param type $subExamCenter
@@ -130,6 +161,37 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
             $success = 1;
             $htmlTemplate = $this->renderAjax('partials/_attendance_summary.php', [ 'attendanceData' => $attendanceData, 'offset' => $offset]);
             return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);        
+        }
+    }
+    
+    /**
+     * 
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionGetSubExamCenter()
+    {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            if (empty($postData['regionalCode'])) {
+                throw new \components\exceptions\AppException('Invalid Args supplied !!');
+            }
+            $params = [
+                'regionalCode' => $postData['regionalCode']
+            ];
+            
+            $states = \common\models\PublicSubExamCenter::getExamCenterCodeDropdown($params);
+            $str = '';
+            if (!empty($states)) {
+                $str .= "<option value=''>Select State/UT</option>";
+                foreach ($states as $key => $state) {
+                    $str .= "<option value='" . $key . "'>" . $state . "</option>";
+                }
+            } else {
+                $str .= "<option value=''>Select State/UT</option>";
+            }
+
+            return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $str]);
         }
     }
 

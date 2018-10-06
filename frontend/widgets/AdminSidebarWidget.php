@@ -489,6 +489,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/admin/eservice/index']),
                 'name' => 'E-Service'
             ],
+            'download-attendance' => [
+                'icon' => 'fa fa-download',
+                'url' => Url::toRoute(['/admin/exam/attendance/download-attendance']),
+                'name' => 'Download Sheet'
+            ],
             'master' => [
                 'icon' => 'fa fa-server',
                 'url' => 'javascript:void()',
