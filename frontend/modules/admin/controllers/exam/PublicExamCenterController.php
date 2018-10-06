@@ -39,4 +39,24 @@ class PublicExamCenterController extends \frontend\modules\admin\controllers\Adm
                     'dataProvider' => $dataProvider
         ]);
     }
+    
+    public function actionCalendar()
+    {
+        $postData = Yii::$app->request->post();
+        $params = [
+            'parentCenterNo' => $this->publicExamCenterCode
+        ];
+        if(!empty($postData) && empty($postData['subCenterCode'])){
+            $params['subCenterNo'] = $postData['subCenterCode'];
+        }
+        
+        $dateSheetData = \common\models\Datesheet::getExamCenterDatesheet($params);
+//        print"<pre>";var_dump($dateSheetData);die;
+        return $this->render('_calendar', [
+            'month' => 10,
+            'year' => 2018,
+            'dateSheetData' => $dateSheetData
+            
+        ]);
+    }
 }
