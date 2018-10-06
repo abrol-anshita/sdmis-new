@@ -59,9 +59,10 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
+        $publicExamFormat = Yii::$app->params['public.exam'];
         $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
-        if ($networkCurrentTime < '16:00' || $networkCurrentTime > '18:00') {
-            $this->setErrorMessage("Sorry, Currently we are not allow to mark student(s) attendance. System allow to mark student(s) attendance betweem 4:00 PM - 6:00 PM");
+        if ($networkCurrentTime < $publicExamFormat['startTime']['24Format'] || $networkCurrentTime > $publicExamFormat['endTime']['24Format']) {
+            $this->setErrorMessage("Sorry, Currently we are not allow to mark student(s) attendance. System allow to mark student(s) attendance betweem ".$publicExamFormat['startTime']['12Format']." - ".$publicExamFormat['endTime']['12Format']);
             return $this->redirect(\yii\helpers\Url::toRoute(['exam/attendance']));
         }
 

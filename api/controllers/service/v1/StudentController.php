@@ -15,11 +15,12 @@ class StudentController extends \api\controllers\service\base\BaseApiController
     
     public function actionSyncAttendance()
     {
+        $publicExamFormat = Yii::$app->params['public.exam'];
         $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
-        if($networkCurrentTime < '15:00' ||  $networkCurrentTime > '18:00') {
-            return $this->outputResponse($this->badRequest, ['message' => 'Sorry, Currently we are not allow to sync student(s) attendance. Panel allow to sync attendance after 2:30 PM - 7:00 PM ']);
+        if ($networkCurrentTime < $publicExamFormat['startTime']['24Format'] || $publicExamFormat['endTime']['24Format']) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Sorry, Currently we are not allow to sync student(s) attendance. Panel allow to sync attendance between ' . $publicExamFormat['startTime']['12Format'] . " - " . $publicExamFormat['endTime']['12Format']]);
         }
-        
+
         $postParams = Yii::$app->request->post('Student');
         if (empty($postParams)) {
             return $this->outputResponse($this->badRequest, ['message' => 'Invalid student attendance data.']);

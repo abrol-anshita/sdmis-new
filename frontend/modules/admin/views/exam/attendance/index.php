@@ -11,13 +11,14 @@ $messageSentBtn = <<<HTML
 <button class="button blue small right has-margin-top-20 has-margin-left-30 submitAttendance">Save & Continue</button>
 HTML;
 
+$publicExamFormat = Yii::$app->params['public.exam'];
 $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
-$message = "Window Running. System will allow to you mark student(s) attendance between 4:00 PM - 6:00 PM";
-if ($networkCurrentTime < '16:00') {
-    $message = "Window opened. System will allow to you mark student(s) attendance between 4:00 PM - 6:00 PM";
+$message = "Window Running. System will allow to you mark student(s) attendance between ".$publicExamFormat['startTime']['12Format']." - ".$publicExamFormat['endTime']['12Format'];
+if ($networkCurrentTime < $publicExamFormat['startTime']['24Format']) {
+    $message = "Window opened. System will allow to you mark student(s) attendance between ".$publicExamFormat['startTime']['12Format']." - ".$publicExamFormat['endTime']['12Format'];
 }
-if ($networkCurrentTime > '18:00') {
-    $message = "Window closed. System will allow to you mark student(s) attendance between 4:00 PM - 6:00 PM";
+if ($networkCurrentTime > $publicExamFormat['endTime']['24Format']) {
+    $message = "Window closed. System will allow to you mark student(s) attendance between ".$publicExamFormat['startTime']['12Format']." - ".$publicExamFormat['endTime']['12Format'];
 }
 
 $this->registerJs('ExamCenterController.summary()');
