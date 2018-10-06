@@ -48,13 +48,31 @@ var ExamCenterController = (function ($) {
                 }
                 
                 message = "Do you really want to continue ?";
-
-                message += '<div class="form-group has-margin-top-20">' +
-                        '<p class="form-conrol confirm-message">Total Students: ' + totalCount + '</p>' +
-                        '<p class="form-conrol confirm-message">Present Students: ' + presentCount + '</p>' +
-                        '<p class="form-conrol confirm-message">Absent Students: ' + absentCount + '</p>' +
-                        '<p class="form-conrol confirm-message">Unfair Students: ' + unfairCount + '</p>' +
-                        '</div>';
+                
+                message += '<div class="attendance__wrap">'+
+                            '<ul>'+
+                             '<li class="total--student">'+
+                              'Total Student'+
+                              '<i class="icon fa fa-user-circle"></i>'+
+                              '<span>'+ totalCount +'</span>'+
+                             '</li>'+
+                             '<li class="present--student">'+
+                              'Present Students'+
+                              '<i class="icon fa fa-check-circle"></i>'+
+                              '<span>' + presentCount + '</span>'+
+                             '</li>'+
+                             '<li class="absent--student">'+
+                              'Absent Students'+
+                              '<i class="icon fa fa-window-close"></i>'+
+                              '<span>' + absentCount + '</span>'+ 
+                             '</li>'+
+                             '<li class="unfair--student">'+
+                              'Unfair Students'+
+                              '<i class="icon fa fa-question-circle"></i>'+
+                              '<span>' + unfairCount + '</span>'+ 
+                             '</li>'+ 
+                            '</ul>'+
+                           '</div>';
 
                 bootbox.confirm({
                     title: "Confirm",
