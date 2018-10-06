@@ -21,6 +21,9 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Submit', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
+        <li class="action-button">
+            <input type="submit" class="button blue small exportAttendance" value="Export" formaction="/admin/exam/attendance/export">
+        </li>
     </ul>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>

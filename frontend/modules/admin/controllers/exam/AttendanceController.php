@@ -138,9 +138,18 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
             return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);        
         }
     }
-    public function actionAttendancemark()
+    public function actionExport()
     {
-        return $this->renderPartial('attendancemark');  
+        $model = new \common\models\search\StudentExamAttendanceSearch;
+        $searchParams = \Yii::$app->request->queryParams;
+        $model->exam_center_code = $this->publicExamCenterCode;
+        $studentsData = $model->search($searchParams);
+        $students = $studentsData->getModels();
+        
+        return $this->renderPartial('attendance-export', [
+            'students' => $students,
+            'code' => $searchParams['StudentExamAttendanceSearch']['code']
+        ]);  
     }
 
 }
