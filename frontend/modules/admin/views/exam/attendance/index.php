@@ -40,13 +40,27 @@ $this->registerJs('ExamCenterController.summary()');
                                             'class' => 'table'
                                         ],
                                         'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                        'layout' => "<div class='table-responsive scrolling noFix $noDataClass'>{items}</div>\n<div class='table__bottom-section'>{summary}\n<div class='table__bottom-section--pagination'>{pager}$messageSentBtn  </div></div>",
+                                        'layout' => "<div class='badges pull-right'><span class='bg__green badge_color__element'>Present</span><span class='bg__red badge_color__element'>Absent</span><span class='bg__orange badge_color__element'>Unfair</span></div><div class='table-responsive scrolling noFix $noDataClass'>{items}</div>\n<div class='table__bottom-section'>{summary}\n<div class='table__bottom-section--pagination'>{pager}$messageSentBtn  </div></div>",
                                         'dataProvider' => $dataProvider,
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [
                                             'prevPageLabel' => 'Previous',
                                             'nextPageLabel' => 'Next',
                                         ],
+                                        'rowOptions' => function ($model) {
+                                            if (empty($model->attendance)) {
+                                                return ['class' => ''];
+                                            }
+                                            elseif ($model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_PRESENT) {
+                                                return ['class' => 'bg__green'];
+                                            }
+                                            elseif ($model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_ABSENT) {
+                                                return ['class' => 'bg__red'];
+                                            }
+                                            elseif ($model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR) {
+                                                return ['class' => 'bg__orange'];
+                                            }
+                                        },
                                         'columns' => [
                                             [
                                                 'attribute' => 'enrollment_no',
@@ -65,7 +79,7 @@ $this->registerJs('ExamCenterController.summary()');
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return ' <label class="custom-radio pull-left">
-                                                        <input class="present" id="attendancePresent" name="attendance[' . $model->enrollment_no . ']" value="'.\common\models\StudentExamAttendance::ATTENDNACE_TYPE_PRESENT.'" type="radio" ' . (( $model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_PRESENT) ? 'checked ="checked"' : '') . '>
+                                                        <input class="present" id="attendancePresent" name="attendance[' . $model->enrollment_no . ']" value="'.\common\models\StudentExamAttendance::ATTENDNACE_TYPE_PRESENT.'" type="radio" ' . (( $model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_PRESENT || empty($model->attendance)) ? 'checked ="checked"' : '') . '>
                                                         <span for="attendancePresent"></span>
                                                     </label>';
                                                 }

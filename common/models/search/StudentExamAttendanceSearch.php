@@ -24,7 +24,6 @@ class StudentExamAttendanceSearch extends \common\models\StudentExamAttendance
     {
         return [
             [['exam_center_code', 'parent_exam_center'], 'integer'],
-
             [['exam_center_code','code'], 'integer'],
         ];
     }
@@ -53,7 +52,8 @@ class StudentExamAttendanceSearch extends \common\models\StudentExamAttendance
             'query' => $query,
             'pagination' => [
                 'pageSize' => Yii::$app->params['paginationLimit']
-            ]
+            ],
+            'sort'=> ['defaultOrder' => ['enrollment_no'=>SORT_ASC]]
         ]);
 
         $this->load($params);
