@@ -47,27 +47,27 @@ var ExamCenterController = (function ($) {
                     return;
                 }
                 
-                message = "Do you really want to continue ?";
+                message = "Do you really want save student(s) attendance & continue ?";
                 
                 message += '<div class="attendance__wrap">'+
                             '<ul>'+
                              '<li class="total--student">'+
-                              'Total Student'+
+                              'Total'+
                               '<i class="icon fa fa-user-circle"></i>'+
                               '<span>'+ totalCount +'</span>'+
                              '</li>'+
                              '<li class="present--student">'+
-                              'Present Students'+
+                              'Present'+
                               '<i class="icon fa fa-check-circle"></i>'+
                               '<span>' + presentCount + '</span>'+
                              '</li>'+
                              '<li class="absent--student">'+
-                              'Absent Students'+
+                              'Absent'+
                               '<i class="icon fa fa-window-close"></i>'+
                               '<span>' + absentCount + '</span>'+ 
                              '</li>'+
                              '<li class="unfair--student">'+
-                              'Unfair Students'+
+                              'Unfair'+
                               '<i class="icon fa fa-question-circle"></i>'+
                               '<span>' + unfairCount + '</span>'+ 
                              '</li>'+ 
