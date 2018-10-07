@@ -40,7 +40,7 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
         }
 
         $searchModel = new \common\models\search\StudentExamAttendanceSearch;
-        $searchModel->exam_center_code = $this->publicExamCenterCode;
+        $searchModel->public_exam_center_code = $this->publicExamCenterCode;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [
                     'searchModel' => $searchModel,
@@ -214,7 +214,7 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
         $model = new \common\models\search\StudentExamAttendanceSearch;
         $searchParams = \Yii::$app->request->queryParams;
         $code = $searchParams['StudentExamAttendanceSearch']['code'];
-        $model->exam_center_code = $this->publicExamCenterCode;
+        $model->public_exam_center_code = $this->publicExamCenterCode;
         $studentsData = $model->search($searchParams);
         $students = $studentsData->getModels();
 

@@ -13,7 +13,7 @@ use yii\data\ActiveDataProvider;
 class StudentExamAttendanceSearch extends \common\models\StudentExamAttendance
 {
 
-    public $exam_center_code;
+    public $public_exam_center_code;
     public $code;
 
     /**
@@ -22,7 +22,7 @@ class StudentExamAttendanceSearch extends \common\models\StudentExamAttendance
     public function rules()
     {
         return [
-            [['exam_center_code','code'], 'integer'],
+            [['public_exam_center_code','code'], 'integer'],
         ];
     }
 
@@ -57,8 +57,8 @@ class StudentExamAttendanceSearch extends \common\models\StudentExamAttendance
         $this->load($params);
 
         $query->andFilterWhere([
-            'parent_exam_center' => $this->exam_center_code,
-            'exam_center_code' => $this->code,
+            'public_exam_center_code' => $this->public_exam_center_code,
+            'public_sub_exam_center_code' => $this->code,
             'exam_date' => date('Y-m-d'),
         ]);
         
