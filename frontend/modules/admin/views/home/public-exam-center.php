@@ -31,11 +31,23 @@ $this->title = 'Dashboard';
                                 <li>Point your phone to this screen to capture the code</li>
                             </ul>
                         </div>
-                        <div class="qr--code" style="height: auto;">
-                            <figure>
-                                <img style="-webkit-user-select: none;cursor: zoom-in; text-align: center" src="<?= yii\helpers\Url::toRoute(['home/qr-code']) ?>">
-                            </figure>
-                        </div>  
+                        <?php
+                        $publicExamFormat = Yii::$app->params['public.exam'];
+                        $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
+                        if (common\models\PublicExamDatesheetDetail::checkTodayExam($publicExamCenterModel['code'], ['existOnly' => TRUE]) && $networkCurrentTime >= $publicExamFormat['qrCode']['startTime'] && $networkCurrentTime >= $publicExamFormat['qrCode']['endTime']):
+                            ?>
+                            <div class="qr--code" style="height: auto;">
+                                <figure>
+                                    <img style="-webkit-user-select: none;cursor: zoom-in; text-align: center" src="<?= yii\helpers\Url::toRoute(['home/qr-code']) ?>">
+                                </figure>
+                            </div>
+                        <?php else: ?>
+                            <div class="qr--code" style="height: auto;">
+                                <figure>
+                                    <img style="-webkit-user-select: none;cursor: zoom-in; text-align: center" src="<?= Yii::$app->params['staticHttpPath'] . '/admin/dist/images/qr-login.png' ?>">
+                                </figure>
+                            </div>
+                        <?php endif; ?>
                         <div class="clearfix"></div>
                     </div>
                 </div>

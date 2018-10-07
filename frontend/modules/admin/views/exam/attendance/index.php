@@ -7,19 +7,26 @@ use common\models\StudentExamAttendance;
 $this->title = 'Student Attendance';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 
-$messageSentBtn = <<<HTML
+$hasExam = common\models\PublicExamDatesheetDetail::checkTodayExam($publicExamCenterCode, ['existOnly' => TRUE]);
+
+$messageSentBtn = '';
+$message = 'Window closed. No exam scheduled on today.';
+if ($hasExam) {
+    $messageSentBtn = <<<HTML
 <button class="button blue small right has-margin-top-20 has-margin-left-30 submitAttendance">Save & Continue</button>
 HTML;
 
-$publicExamFormat = Yii::$app->params['public.exam'];
-$networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
-$message = "Window Running. System will allow to you mark student(s) attendance between ".$publicExamFormat['startTime']['12Format']." - ".$publicExamFormat['endTime']['12Format'];
-if ($networkCurrentTime < $publicExamFormat['startTime']['24Format']) {
-    $message = "Window opened. System will allow to you mark student(s) attendance between ".$publicExamFormat['startTime']['12Format']." - ".$publicExamFormat['endTime']['12Format'];
+    $publicExamFormat = Yii::$app->params['public.exam'];
+    $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
+    $message = "Window Running. System will allow to you mark student(s) attendance between " . $publicExamFormat['startTime']['12Format'] . " - " . $publicExamFormat['endTime']['12Format'];
+    if ($networkCurrentTime < $publicExamFormat['startTime']['24Format']) {
+        $message = "Window will opening soon. System will allow to you mark student(s) attendance between " . $publicExamFormat['startTime']['12Format'] . " - " . $publicExamFormat['endTime']['12Format'];
+    }
+    if ($networkCurrentTime > $publicExamFormat['endTime']['24Format']) {
+        $message = "Window closed. System will allow to you mark student(s) attendance between " . $publicExamFormat['startTime']['12Format'] . " - " . $publicExamFormat['endTime']['12Format'];
+    }
 }
-if ($networkCurrentTime > $publicExamFormat['endTime']['24Format']) {
-    $message = "Window closed. System will allow to you mark student(s) attendance between ".$publicExamFormat['startTime']['12Format']." - ".$publicExamFormat['endTime']['12Format'];
-}
+
 
 $this->registerJs('ExamCenterController.summary()');
 ?>
@@ -30,7 +37,6 @@ $this->registerJs('ExamCenterController.summary()');
             <div class="row">
                 <div class="col-md-12 col-sm-12 col-xs-12">
                     <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    
                     <section class="widget__wrapper">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">

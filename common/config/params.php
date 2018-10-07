@@ -178,6 +178,10 @@ return [
     //8 Hours in seconds
     'exam.center.login.time' => 28800,
     'public.exam' => [
+        'qrCode' => [
+            'startTime' => '13:00',
+            'endTime' => '19:00'
+        ],
         'startTime' => [
             '12Format' => '3:00 PM',
             '24Format' => '15:00'
