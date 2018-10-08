@@ -34,7 +34,7 @@ $this->title = 'Dashboard';
                         <?php
                         $publicExamFormat = Yii::$app->params['public.exam'];
                         $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
-                        if (common\models\PublicExamDatesheetDetail::checkTodayExam($publicExamCenterModel['code'], ['existOnly' => TRUE]) && $networkCurrentTime >= $publicExamFormat['qrCode']['startTime'] && $networkCurrentTime >= $publicExamFormat['qrCode']['endTime']):
+                        if (common\models\PublicExamDatesheetDetail::checkTodayExam($publicExamCenterModel['code'], ['existOnly' => TRUE]) && $networkCurrentTime >= $publicExamFormat['qrCode']['startTime'] && $networkCurrentTime <= $publicExamFormat['qrCode']['endTime']):
                             ?>
                             <div class="qr--code" style="height: auto;">
                                 <figure>
