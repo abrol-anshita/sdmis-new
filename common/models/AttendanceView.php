@@ -12,6 +12,7 @@ use common\models\base\AttendanceView as BaseAttendanceView;
  */
 class AttendanceView extends BaseAttendanceView
 {
+    const STATUS_ATTENDANCE_FREEZED = 1;
     public $regional_code;
 
 

@@ -65,7 +65,8 @@ class AttendanceViewSearch extends AttendanceView
             'total_students' => $this->total_students,
             'total_present' => $this->total_present,
             'total_absent' => $this->total_absent,
-            'total_unfair' => $this->total_unfair
+            'total_unfair' => $this->total_unfair,
+            'attendance_flag' => AttendanceView::STATUS_ATTENDANCE_FREEZED
         ]);
 
         if(isset($this->regional_code) && !empty($this->regional_code)) {
