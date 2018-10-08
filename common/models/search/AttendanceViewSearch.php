@@ -72,7 +72,14 @@ class AttendanceViewSearch extends AttendanceView
             $query->innerJoin('public_exam_center', 'public_exam_center.code = public_exam_datesheet_detail.public_exam_center_code');
             $query->andWhere('public_exam_center.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
         }
-
+        
+        $query->innerJoin('public_exam_datesheet', 'public_exam_datesheet.id = public_exam_datesheet_detail.public_exam_datesheet_id');
+        $query->orderBy([
+            'public_exam_datesheet_detail.public_exam_center_code'=>SORT_ASC, 
+            'public_exam_datesheet_detail.public_sub_exam_center_code' => SORT_ASC, 
+            'public_exam_datesheet.date1' => SORT_DESC
+        ]);
+        
         return $dataProvider;
     }
 }

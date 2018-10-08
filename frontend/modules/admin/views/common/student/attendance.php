@@ -68,6 +68,22 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                         'sortLinkOptions' => ['class' => 'sort']
                                 ],
                                 [
+                                        'attribute' => 'public_exam_datesheet_id',
+                                        'header' => 'Exam Date',
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function($model){
+                                            return $model->publicExamDatesheet->date1;
+                                        }
+                                ],
+                                [
+                                        'attribute' => 'public_exam_datesheet_id',
+                                        'header' => 'Subject',
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function($model){
+                                            return $model->publicExamDatesheet->subjectCode->name;
+                                        }
+                                ],
+                                [
                                         'attribute' => 'total_students',
                                         'header' => 'Total Students',
                                         'sortLinkOptions' => ['class' => 'sort']
