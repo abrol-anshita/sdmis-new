@@ -26,6 +26,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
     use \frontend\modules\admin\controllers\traits\StudentTrait;
     use \frontend\modules\admin\controllers\traits\StudentPhotoTrait;
     use \frontend\modules\admin\controllers\traits\StudentExportTrait;
+    use \frontend\modules\admin\controllers\traits\StudentAttendanceTrait;
     
     public function beforeAction($action)
     {

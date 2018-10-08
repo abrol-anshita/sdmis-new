@@ -13,6 +13,7 @@ class PublicExamCenterController extends \frontend\modules\admin\controllers\Adm
 {
 
     private $publicExamCenterCode;
+    use \frontend\modules\admin\controllers\traits\StudentAttendanceTrait;
 
     public function beforeAction($action)
     {
@@ -27,17 +28,6 @@ class PublicExamCenterController extends \frontend\modules\admin\controllers\Adm
 
         $this->publicExamCenterCode = $userConnectionModel['public_exam_center_code'];
         return parent::beforeAction($action);
-    }
-    
-    public function actionSubCenter()
-    {
-        $searchModel = new \common\models\search\PublicSubExamCenterSearch;
-        $searchModel->public_exam_center_code = $this->publicExamCenterCode;
-        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-        return $this->render('index', [
-                    'searchModel' => $searchModel,
-                    'dataProvider' => $dataProvider
-        ]);
     }
     
     public function actionCalendar()

@@ -96,6 +96,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/exam/attendance']),
                         'name' => 'Mark Attendance',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/exam/public-exam-center/attendance']),
+                        'name' => 'View Attendance',
                     ]
                 ]
             ]
@@ -142,6 +147,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/student/secrecy']),
                         'name' => 'Export',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/student/attendance']),
+                        'name' => 'Attendance',
                     ]
                 ]
             ];
@@ -429,6 +439,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/student/secrecy']),
                         'name' => 'Export',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/student/attendance']),
+                        'name' => 'Attendance',
                     ]
                 ]
             ],
