@@ -99,7 +99,7 @@ $duplicateDocumentsList = \common\models\Eservice::getDuplicateDocuments();
                                                 <?php endif;  ?>
                                                 <?php if(isset($duplicateDocumentRequests) && !empty($duplicateDocumentRequests)){
                                                     foreach($duplicateDocumentRequests as $key => $val): ?>
-                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/eservice/duplicate-document-receipt',  'receipt' => $val['guid']])?>" target="_blank"><?php echo $duplicateDocumentsList[$val['document']] . " Receipt"?></a></li>
+                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/eservice/duplicate-document-receipt',  'receipt' => $val['guid']])?>" target="_blank"><?php echo $duplicateDocumentsList[$val['updated_details']] . " Receipt"?></a></li>
                                                <?php endforeach; } ?>
                                             </ul>
 <!--                                            <a class="counters__wrapper__main--tile__action--item" href="javascript:;"><span class="fa fa-eye"></span>View All</a>-->

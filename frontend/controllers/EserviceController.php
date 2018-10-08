@@ -183,7 +183,7 @@ class EserviceController extends AppController {
             $temp['eservice_id'] = $eserviceId;
             $temp['student_id'] = Yii::$app->student->identity->id;
             $temp['delivery_mode'] = $model->delivery_type;
-            $temp['document'] = $model->document_type;
+            $temp['updated_details'] = $model->document_type;
             $studentEservices[] = $temp;
             
             $feesData['otherDetails'] = json_encode($studentEservices);
