@@ -7,18 +7,26 @@ use common\models\StudentExamAttendance;
 $this->title = 'Student Attendance';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 
-$messageSentBtn = <<<HTML
-<button class="button blue small right has-margin-top-20 has-margin-left-30 submitAttendance">Save & Continue</button>
+$hasExam = common\models\PublicExamDatesheetDetail::checkTodayExam($publicExamCenterCode, ['existOnly' => TRUE]);
+
+$messageSentBtn = '';
+$message = 'Window closed. No exam scheduled on today.';
+if ($hasExam) {
+    $messageSentBtn = <<<HTML
+<button class="button blue small right  submitAttendance">Save & Continue</button>
 HTML;
 
-$networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
-$message = "Window Running. System will allow to you mark student(s) attendance between 4:00 PM - 6:00 PM";
-if ($networkCurrentTime < '16:00') {
-    $message = "Window opened. System will allow to you mark student(s) attendance between 4:00 PM - 6:00 PM";
+    $publicExamFormat = Yii::$app->params['public.exam'];
+    $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
+    $message = "Window Running. System will allow to you mark student(s) attendance between " . $publicExamFormat['startTime']['12Format'] . " - " . $publicExamFormat['endTime']['12Format'];
+    if ($networkCurrentTime < $publicExamFormat['startTime']['24Format']) {
+        $message = "Window will opening soon. System will allow to you mark student(s) attendance between " . $publicExamFormat['startTime']['12Format'] . " - " . $publicExamFormat['endTime']['12Format'];
+    }
+    if ($networkCurrentTime > $publicExamFormat['endTime']['24Format']) {
+        $message = "Window closed. System will allow to you mark student(s) attendance between " . $publicExamFormat['startTime']['12Format'] . " - " . $publicExamFormat['endTime']['12Format'];
+    }
 }
-if ($networkCurrentTime > '18:00') {
-    $message = "Window closed. System will allow to you mark student(s) attendance between 4:00 PM - 6:00 PM";
-}
+
 
 $this->registerJs('ExamCenterController.summary()');
 ?>
@@ -29,7 +37,6 @@ $this->registerJs('ExamCenterController.summary()');
             <div class="row">
                 <div class="col-md-12 col-sm-12 col-xs-12">
                     <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    
                     <section class="widget__wrapper">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
@@ -49,7 +56,7 @@ $this->registerJs('ExamCenterController.summary()');
                                             'class' => 'table'
                                         ],
                                         'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                        'layout' => "<div class='badges pull-right'><span class='bg__green badge_color__element'>Present</span><span class='bg__red badge_color__element'>Absent</span><span class='bg__orange badge_color__element'>Unfair</span></div><div class='table-responsive scrolling noFix $noDataClass'>{items}</div>\n<div class='table__bottom-section'>{summary}\n<div class='table__bottom-section--pagination'>{pager}$messageSentBtn  </div></div>",
+                                        'layout' => "<div class='badges pull-right'><span class='bg__green badge_color__element'>Present</span><span class='bg__red badge_color__element'>Absent</span><span class='bg__orange badge_color__element'>Unfair</span></div><div class='table-responsive scrolling noFix $noDataClass'>{items}</div>\n<div class='table__bottom-section'>{summary}\n<div class='table__bottom-section--pagination'>{pager}\n</div></div><div class='clearfix'></div><div class='pull-right has-margin-right-20'>$messageSentBtn</div>",
                                         'dataProvider' => $dataProvider,
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [
@@ -92,8 +99,8 @@ $this->registerJs('ExamCenterController.summary()');
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return ' <label class="custom-radio pull-left">
-                                                        <input class="present" id="attendancePresent" name="attendance[' . $model->enrollment_no . ']" value="'.\common\models\StudentExamAttendance::ATTENDNACE_TYPE_PRESENT.'" type="radio" ' . (( $model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_PRESENT || empty($model->attendance)) ? 'checked ="checked"' : '') . '>
-                                                        <span for="attendancePresent"></span>
+                                                        <input class="present" id="attendancePresent'.$model->id.'" name="attendance[' . $model->enrollment_no . ']" value="'.\common\models\StudentExamAttendance::ATTENDNACE_TYPE_PRESENT.'" type="radio" ' . (( $model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_PRESENT || empty($model->attendance)) ? 'checked ="checked"' : '') . '>
+                                                        <span for="attendancePresent'.$model->id.'"></span>
                                                     </label>';
                                                 }
                                             ],
@@ -104,8 +111,8 @@ $this->registerJs('ExamCenterController.summary()');
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return ' <label class="custom-radio pull-left absent">
-                                                        <input class="absent" id="attendanceAbsent" name="attendance[' . $model->enrollment_no . ']" value="'.\common\models\StudentExamAttendance::ATTENDNACE_TYPE_ABSENT.'" type="radio" ' . (($model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_ABSENT) ? 'checked ="checked"' : '') . '>
-                                                        <span for="attendanceAbsent"></span>
+                                                        <input class="absent" id="attendanceAbsent'.$model->id.'" name="attendance[' . $model->enrollment_no . ']" value="'.\common\models\StudentExamAttendance::ATTENDNACE_TYPE_ABSENT.'" type="radio" ' . (($model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_ABSENT) ? 'checked ="checked"' : '') . '>
+                                                        <span for="attendanceAbsent'.$model->id.'"></span>
                                                     </label>';
                                                 }
                                             ],
@@ -116,8 +123,8 @@ $this->registerJs('ExamCenterController.summary()');
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return ' <label class="custom-radio pull-left leave">
-                                                        <input class="unfair" id="attendanceUnfair" name="attendance[' . $model->enrollment_no . ']" value="'.StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR.'" type="radio" ' . (($model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR) ? 'checked ="checked"' : '') . '>
-                                                        <span for="attendanceUnfair"></span>
+                                                        <input class="unfair" id="attendanceUnfair'.$model->id.'" name="attendance[' . $model->enrollment_no . ']" value="'.StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR.'" type="radio" ' . (($model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR) ? 'checked ="checked"' : '') . '>
+                                                        <span for="attendanceUnfair'.$model->id.'"></span>
                                                     </label>';
                                                 }
                                             ],

@@ -146,7 +146,7 @@
                                 </td>
                                 <td style="text-align: left; width: 2%; height: 50px;"></td>
                                 <td style="text-align: left; font-size: 8pt; width: 49%; height: 50px; border: 1px solid #bbbbbb; padding: 15px;  text-align: left;">
-                                    1Sign &amp; Seal of Center Supdt
+                                    Sign &amp; Seal of Center Supdt
                                 </td>
                             </tr>
                         </table>

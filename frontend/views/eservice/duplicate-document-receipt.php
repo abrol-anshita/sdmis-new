@@ -57,7 +57,7 @@ img.sign {
             <td width="100%" style="height:7mm;"></td>
           </tr>
           <tr>
-            <td style="width:100%; text-align:center; font-size:11pt; color:#333; line-height:140%; ">Thank You Please Quote this transaction reference number for any queries in future related to this transaction<br/>
+            <td style="width:100%; text-align:center; font-size:11pt; color:#333; line-height:140%; ">Thank You Please quote this transaction reference number for any queries in future related to this transaction<br/>
               <strong>Transaction Details</strong></td>
           </tr>
           <tr>
@@ -76,14 +76,6 @@ img.sign {
                           <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= Yii::$app->student->identity->enrollment_no ?></td>
                         </tr>
                       
-                        <tr>
-                          <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Mobile Number</td>
-                          <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= Yii::$app->student->identity->mobile_no ?></td>
-                        </tr>
-                        <tr>
-                          <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Email ID</td>
-                          <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= Yii::$app->student->identity->email ?></td>
-                        </tr>
                         <tr>
                           <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Transaction Reference Number</td>
                           <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $paymentDetails['transaction_id']; ?></td>
@@ -139,7 +131,7 @@ img.sign {
           
           
           <tr>
-          <td align="left" style="width:100%; font-size:11pt; color:#333; line-height:140%; ">For futher assistance. call 1800-180-9393 for general queries (agent assistance is chargeable at 50p/3min)
+          <td align="left" style="width:100%; font-size:11pt; color:#333; line-height:140%; ">For further assistance. call 1800-180-9393 for general queries.
 </td>
           </tr>
           
