@@ -100,6 +100,7 @@ class StudentEservice extends BaseStudentEservice
                     $model->status = $status;
                     $model->save(); 
                     $studentEserviceId = $model->id;
+                    $this->generateRequestId($val->eservice_id, $studentEserviceId);
                } catch (Exception $ex) {
                    return false;
                }
@@ -131,7 +132,7 @@ class StudentEservice extends BaseStudentEservice
     
     public static function getDuplicateDocumentReceipt($studentId){
         $results = StudentEservice::find()
-                ->select(array('student_eservice.document', 'student_eservice.guid', 'student_eservice.delivery_mode'))
+                ->select(array('student_eservice.updated_details', 'student_eservice.guid', 'student_eservice.delivery_mode'))
                 ->innerJoin('student_fee', 'student_fee.id = student_eservice.student_fees_id')
                 ->innerJoin('transaction', 'transaction.student_fees_id = student_fee.id')
                 ->andWhere('student_eservice.student_id = :studentId', [':studentId' => $studentId])
@@ -147,7 +148,7 @@ class StudentEservice extends BaseStudentEservice
     
     public static function  getTransactionDetails($guid){
          $result = \common\models\StudentEservice::find()
-                ->select(array('student_eservice.document', 'student_eservice.id', 'student_eservice.delivery_mode', 'transaction.amount', 'transaction.created_on'
+                ->select(array('student_eservice.updated_details', 'student_eservice.id', 'student_eservice.request_id', 'student_eservice.delivery_mode', 'transaction.amount', 'transaction.created_on'
                     , 'transaction.transaction_id'))
                 ->innerJoin('student_fee', 'student_fee.id = student_eservice.student_fees_id')
                 ->innerJoin('transaction', 'transaction.student_fees_id = student_fee.id')
@@ -159,6 +160,28 @@ class StudentEservice extends BaseStudentEservice
                 ->AsArray()->one();
          
          return $result;
+    }
+    
+    public static function generateRequestId($eserviceId, $id){
+        $transaction = \Yii::$app->db->beginTransaction();
+        $year = date("y");
+        $month = date("m");
+        $day = date("d");
+        $eserviceId = str_pad($eserviceId, 2, '0', STR_PAD_LEFT); 
+        $buildStr = $year . $month . $day . $eserviceId;
+        try {
+
+            $query = "UPDATE student_eservice AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(request_id), 9 , 4), 0)+1, 4, 0)) AS newRequestId FROM student_eservice WHERE LEFT(request_id, 8) = '{$buildStr}') as mu
+                  SET s.request_id = mu.newRequestId WHERE s.id = $id";
+            Yii::$app->db->createCommand($query)->execute();
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw $ex;
+        }
+
+        return TRUE;
     }
     
 }
