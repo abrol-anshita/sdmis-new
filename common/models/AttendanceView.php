@@ -3,7 +3,7 @@
 namespace common\models;
 
 use Yii;
-use common\models\base\AttendanceView as BaseAttendanceView;
+use common\models\base\PublicExamDatesheetDetail as BaseAttendanceView;
 
 /**
  * This is the description of AttendanceView
@@ -57,22 +57,4 @@ class AttendanceView extends BaseAttendanceView
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['publicSubExamCenter' => $publicSubExamCenter], $params));
     }
-    
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-//    public function getRegionalCenterCode()
-//    {
-//        return $this->hasOne(Regional::className(), ['code' => 'regional_code']);
-//    }
-    
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-//    public function getPublicExamCenter()
-//    {
-//        return $this->hasOne(PublicExamCenter::className(), ['code' => 'parent_examcenter_code']);
-//    }
-    
-    
 }

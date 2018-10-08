@@ -3,6 +3,12 @@ var ExamCenterController = (function ($) {
         summary: function () {
             ExamCenterController.Summary.init();
         },
+        getExamCalendar: function(){
+            var publicExamCenterCode = $('#getExamCenterCalendar').data('examcentercode');
+            if(!publicExamCenterCode){
+                return;
+            }
+        },
         markAttendance: function () {
             $('#attendanceForm').on('submit', function (e) {
                 var attendanceForm = this;
@@ -104,6 +110,7 @@ var ExamCenterController = (function ($) {
 ExamCenterController.Summary = (function ($) {
     var attachEvents = function () {
         ExamCenterController.markAttendance();
+        ExamCenterController.getExamCalendar();
     };
     return {
         init: function () {

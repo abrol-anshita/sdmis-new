@@ -17,6 +17,7 @@ use Yii;
  * @property int $total_present
  * @property int $total_absent
  * @property int $total_unfair
+ * @property int $total_qr_attendance
  * @property int $modified_by
  * @property int $created_by
  * @property int $modified_on
@@ -26,7 +27,6 @@ use Yii;
  * @property User $createdBy
  * @property User $modifiedBy
  * @property PublicExamCenter $publicExamCenterCode
- * @property PublicSubExamCenter $publicSubExamCenterCode
  */
 class PublicExamDatesheetDetail extends \yii\db\ActiveRecord
 {
@@ -45,14 +45,13 @@ class PublicExamDatesheetDetail extends \yii\db\ActiveRecord
     {
         return [
             [['guid', 'public_exam_center_code', 'created_by'], 'required'],
-            [['public_exam_center_code', 'public_exam_datesheet_id', 'public_sub_exam_center_code', 'attendance_flag', 'total_students', 'total_present', 'total_absent', 'total_unfair', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
+            [['public_exam_center_code', 'public_exam_datesheet_id', 'public_sub_exam_center_code', 'attendance_flag', 'total_students', 'total_present', 'total_absent', 'total_unfair', 'total_qr_attendance', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
             [['guid'], 'string', 'max' => 40],
             [['guid'], 'unique'],
             [['public_exam_datesheet_id'], 'exist', 'skipOnError' => true, 'targetClass' => PublicExamDatesheet::className(), 'targetAttribute' => ['public_exam_datesheet_id' => 'id']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
             [['public_exam_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => PublicExamCenter::className(), 'targetAttribute' => ['public_exam_center_code' => 'code']],
-            [['public_sub_exam_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => PublicSubExamCenter::className(), 'targetAttribute' => ['public_sub_exam_center_code' => 'code']],
         ];
     }
 
@@ -72,6 +71,7 @@ class PublicExamDatesheetDetail extends \yii\db\ActiveRecord
             'total_present' => Yii::t('app', 'Total Present'),
             'total_absent' => Yii::t('app', 'Total Absent'),
             'total_unfair' => Yii::t('app', 'Total Unfair'),
+            'total_qr_attendance' => Yii::t('app', 'Total Qr Attendance'),
             'modified_by' => Yii::t('app', 'Modified By'),
             'created_by' => Yii::t('app', 'Created By'),
             'modified_on' => Yii::t('app', 'Modified On'),
@@ -109,13 +109,5 @@ class PublicExamDatesheetDetail extends \yii\db\ActiveRecord
     public function getPublicExamCenterCode()
     {
         return $this->hasOne(PublicExamCenter::className(), ['code' => 'public_exam_center_code']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getPublicSubExamCenterCode()
-    {
-        return $this->hasOne(PublicSubExamCenter::className(), ['code' => 'public_sub_exam_center_code']);
     }
 }
