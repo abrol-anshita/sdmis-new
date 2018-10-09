@@ -4,10 +4,43 @@ var ExamCenterController = (function ($) {
             ExamCenterController.Summary.init();
         },
         getExamCalendar: function(){
-            var publicExamCenterCode = $('#getExamCenterCalendar').data('examcentercode');
-            if(!publicExamCenterCode){
-                return;
+            function getExamCenterCalendar(options){
+                console.log(options);
+                $.ajax({
+                   url: 'get-calendar-details',
+                   method: 'post',
+                   data: options,
+                   success: function(result){
+                       if(result.status === 1){
+                           $('#getExamCenterCalendar').html(result.calendar);
+                       }
+                   }
+                });
             }
+            
+            var publicExamCenterCode = $('#getExamCenterCalendar').data('examcentercode');
+            var options;
+            if(publicExamCenterCode){
+                options = {
+                    'publicExamCenterCode' : publicExamCenterCode
+                };
+                getExamCenterCalendar(options);
+            }
+            $('#subExamCenterCode').on('change', function(){
+                options.subExamCenterCode = $(this).val();
+                getExamCenterCalendar(options);
+            });
+            
+            $('#getExamCenterCalendar').on('click', '.next__month', function(){
+                options.month = $(this).data('id') ? $(this).data('id') : '';
+                options.subExamCenterCode = $('#subExamCenterCode').val();
+                getExamCenterCalendar(options);
+            });
+            $('#getExamCenterCalendar').on('click','.prev__month', function(){
+                options.month = $(this).data('id') ? $(this).data('id') : '';
+                options.subExamCenterCode = $('#subExamCenterCode').val();
+                getExamCenterCalendar(options);
+            });
         },
         markAttendance: function () {
             $('#attendanceForm').on('submit', function (e) {

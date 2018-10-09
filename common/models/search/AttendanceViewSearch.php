@@ -19,6 +19,7 @@ class AttendanceViewSearch extends AttendanceView
     public $total_present;
     public $total_absent;
     public $total_unfair;
+    public $is_freezed;
     
     /**
      * @inheritdoc
@@ -27,7 +28,7 @@ class AttendanceViewSearch extends AttendanceView
     {
         return [
             [['regional_code', 'public_exam_center', 'public_sub_exam_center', 'total_students', 'total_present', 
-                'total_absent', 'total_unfair'], 'integer']
+                'total_absent', 'total_unfair', 'is_freezed'], 'integer']
         ];
     }    
     /**
@@ -66,7 +67,7 @@ class AttendanceViewSearch extends AttendanceView
             'total_present' => $this->total_present,
             'total_absent' => $this->total_absent,
             'total_unfair' => $this->total_unfair,
-            'attendance_flag' => AttendanceView::STATUS_ATTENDANCE_FREEZED
+            'attendance_flag' => $this->is_freezed
         ]);
 
         if(isset($this->regional_code) && !empty($this->regional_code)) {
