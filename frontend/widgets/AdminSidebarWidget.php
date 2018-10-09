@@ -101,6 +101,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/exam/public-exam-center/attendance']),
                         'name' => 'View Attendance',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/exam/public-exam-center/calendar']),
+                        'name' => 'View Calendar',
                     ]
                 ]
             ]
