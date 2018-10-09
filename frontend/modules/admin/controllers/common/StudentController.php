@@ -27,6 +27,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
     use \frontend\modules\admin\controllers\traits\StudentPhotoTrait;
     use \frontend\modules\admin\controllers\traits\StudentExportTrait;
     use \frontend\modules\admin\controllers\traits\StudentAttendanceTrait;
+    use \frontend\modules\admin\controllers\traits\StudentActivityTrait;
     
     public function beforeAction($action)
     {
@@ -48,6 +49,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             $model->approved = $this->approved;
             $model->unpaid = $this->unpaid;
             $dataProvider = $model->search(\Yii::$app->request->queryParams);
+           
             return $this->render((!$this->approved ? 'index' : 'approved'), [
                         'searchModel' => $model,
                         'dataProvider' => $dataProvider
@@ -335,16 +337,11 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
-        $model = Student::findByGuid($guid, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-        ]);
-        if ($model === NULL) {
-            throw new \yii\web\HttpException("Invalid Student!");
-        }
+        $model = $this->findByModel($guid);
         if ($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID) {
             $transaction = \Yii::$app->db->beginTransaction();
             try {
-                $deleteAllRelatedData = $model->getAllStudentRelatedData($model);
+                $model->getAllStudentRelatedData($model);
                 $model->delete();
                 $this->setSuccessMessage('Student deleted successfully.');
                 $transaction->commit();
@@ -821,7 +818,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
 
     public function findByModel($guid)
     {
-        $stdParams['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
+        $stdParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             $stdParams['inStreamCode'] = [
                 \common\models\Stream::STREAM_1CODE,

@@ -290,11 +290,11 @@ class StudentSearch extends \common\models\Student
         ]);
 
     
-        //echo $query->createCommand()->rawSql; die;
+        
         if(isset($isArray) && !empty($isArray)) {
             return $query->asArray()->all();
         }
-
+        
         return $dataProvider;
     }
     
