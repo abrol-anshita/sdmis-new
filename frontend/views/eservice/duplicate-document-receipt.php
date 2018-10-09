@@ -5,7 +5,7 @@ use yii\helpers\Html;
 
 $this->title = 'Online Admission-NIOS';
 
-$duplicateDocumentsList = \common\models\Eservice::getDuplicateDocuments();
+$typesList = \common\models\Eservice::getList();
 $deliveryModes = \common\models\Eservice::getDeliveryType();
 ?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
@@ -73,7 +73,7 @@ img.sign {
                       
                          <tr>
                           <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; ">Enrollment Number</td>
-                          <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= Yii::$app->student->identity->enrollment_no ?></td>
+                          <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $paymentDetails['enrollment_no'] ?></td>
                         </tr>
                       
                         <tr>
@@ -94,8 +94,20 @@ img.sign {
                         </tr>
                         <tr>
                           <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Document Type</td>
-                          <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $duplicateDocumentsList[$paymentDetails['updated_details']]; ?></td>
+                          <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $typesList[$paymentDetails['eservice_id']]; ?></td>
                         </tr>
+                        <?php if(!empty($paymentDetails['previous_details'])): ?>
+                        <tr>
+                          <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Previous Details</td>
+                          <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $paymentDetails['previous_details']; ?></td>
+                        </tr>
+                        <?php endif; ?>
+                        <?php if(!empty($paymentDetails['updated_details'])): ?>
+                        <tr>
+                          <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Updated Details</td>
+                          <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $paymentDetails['updated_details']; ?></td>
+                        </tr>
+                        <?php endif; ?>
                          <tr>
                           <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Delivery Mode</td>
                           <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $deliveryModes[$paymentDetails['delivery_mode']]; ?></td>
