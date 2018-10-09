@@ -154,7 +154,9 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
         if (Yii::$app->request->isAjax) {
             $offset = ($page == 0) ? $page : ($page * StudentExamAttendance::ATTENDANCE_RECORD_LIMIT);
 
-            $queryParams = [];
+            $queryParams = [
+                'publicExamCenterCode' => $this->publicExamCenterCode
+            ];
             $queryParams['resultCount'] = ModelCache::RETURN_ALL;
             $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
             $queryParams['offset'] = $offset;
@@ -162,7 +164,7 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
             $queryParams['examDate'] = date('Y-m-d');
             $queryParams['orderBy'] = ['st_exam_attendance.course_code' => SORT_ASC];
 
-            $attendanceData = \common\models\StudentExamAttendance::findByExamCenterCode($subExamCenter, $queryParams);
+            $attendanceData = \common\models\StudentExamAttendance::findBySubExamCenterCode($subExamCenter, $queryParams);
 
             if (empty($attendanceData) || $attendanceData === NULL) {
                 return \components\Helper::outputJsonResponse(['success' => 0]);

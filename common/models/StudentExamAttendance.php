@@ -45,11 +45,22 @@ class StudentExamAttendance extends BaseStudentExamAttendance
             $modelAQ->andWhere($tableName.'.exam_date =:examDate', [':examDate' => $params['examDate']]);
         }
         
+        //////////////////////// PLEASE DO NOT USE THIS 2 CONDITIONS //////////////////////
+        
         if (isset($params['parentExamCenter'])) {
             $modelAQ->andWhere($tableName.'.public_exam_center_code =:publicExamCenterCode', [':publicExamCenterCode' => $params['parentExamCenter']]);
         }
         
         if (isset($params['examCenterCode'])) {
+            $modelAQ->andWhere($tableName.'.public_sub_exam_center_code =:publicSubExamCenterCode', [':publicSubExamCenterCode' => $params['publicSubExamCenterCode']]);
+        }
+        ///////////////////////
+        
+        if (isset($params['publicExamCenterCode'])) {
+            $modelAQ->andWhere($tableName.'.public_exam_center_code =:publicExamCenterCode', [':publicExamCenterCode' => $params['publicExamCenterCode']]);
+        }
+        
+        if (isset($params['publicSubExamCenterCode'])) {
             $modelAQ->andWhere($tableName.'.public_sub_exam_center_code =:publicSubExamCenterCode', [':publicSubExamCenterCode' => $params['publicSubExamCenterCode']]);
         }
 
@@ -77,6 +88,11 @@ class StudentExamAttendance extends BaseStudentExamAttendance
     }
     
     public static function findByExamCenterCode($examCenterCode, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['publicSubExamCenterCode' => $examCenterCode], $params));
+    }
+    
+    public static function findBySubExamCenterCode($examCenterCode, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['publicSubExamCenterCode' => $examCenterCode], $params));
     }
