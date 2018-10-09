@@ -1,17 +1,11 @@
 <?php
 
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
 namespace frontend\modules\admin\controllers\traits;
 
 /**
  * Description of StudentActivityTrait
  *
- * @author Pawan
+ * @author Pawan Kumar
  */
 trait StudentActivityTrait
 {
@@ -20,7 +14,7 @@ trait StudentActivityTrait
     {
         $model = $this->findByModel($guid);
 
-        $searchModel = new StudentActivitySearch;
+        $searchModel = new \common\models\search\StudentActivitySearch;
         $searchModel->student_id = $model->id;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
