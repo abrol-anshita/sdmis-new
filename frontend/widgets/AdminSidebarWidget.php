@@ -444,11 +444,23 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/student/secrecy']),
                         'name' => 'Export',
+                    ]
+                ]
+            ],
+            'public-exam' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'Public Exam',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-download',
+                        'url' => Url::toRoute(['/admin/exam/attendance/download-attendance']),
+                        'name' => 'Download Sheet'
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/student/attendance']),
-                        'name' => 'Attendance',
+                        'name' => 'View Attendance',
                     ]
                 ]
             ],
@@ -521,11 +533,7 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/admin/eservice/index']),
                 'name' => 'E-Service'
             ],
-            'download-attendance' => [
-                'icon' => 'fa fa-download',
-                'url' => Url::toRoute(['/admin/exam/attendance/download-attendance']),
-                'name' => 'Download Sheet'
-            ],
+            
             'master' => [
                 'icon' => 'fa fa-server',
                 'url' => 'javascript:void()',
@@ -699,6 +707,18 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Export',
                     ],
                    
+                ]
+            ],
+            'public-exam' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'Public Exam',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/modules/maker/attendance']),
+                        'name' => 'View Attendance',
+                    ]
                 ]
             ],
         ];
