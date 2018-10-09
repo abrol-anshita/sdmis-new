@@ -14,6 +14,8 @@ class PublicExamCenterController extends \frontend\modules\admin\controllers\Adm
 
     private $publicExamCenterCode;
 
+    use \frontend\modules\admin\controllers\traits\StudentAttendanceTrait;
+
     public function beforeAction($action)
     {
         if (!Yii::$app->user->hasPublicExamCenterRole()) {
@@ -28,35 +30,56 @@ class PublicExamCenterController extends \frontend\modules\admin\controllers\Adm
         $this->publicExamCenterCode = $userConnectionModel['public_exam_center_code'];
         return parent::beforeAction($action);
     }
-    
-    public function actionSubCenter()
+
+    public function actionCalendar()
     {
-        $searchModel = new \common\models\search\PublicSubExamCenterSearch;
-        $searchModel->public_exam_center_code = $this->publicExamCenterCode;
-        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-        return $this->render('index', [
-                    'searchModel' => $searchModel,
-                    'dataProvider' => $dataProvider
+        $params = [];
+        $params['publicExamCenterCode'] = $this->publicExamCenterCode;
+        $subExamCenterList = \common\models\PublicSubExamCenter::getExamCenterCodeDropdown($params);
+        return $this->render('calendar', [
+            'subExamCenterList' => $subExamCenterList,
+            'publicExamCenterCode' => $this->publicExamCenterCode
         ]);
     }
-    
-    public function actionCalendar()
+
+    public function actionGetCalendarDetails()
     {
         $postData = Yii::$app->request->post();
         $params = [
-            'parentCenterNo' => $this->publicExamCenterCode
+            'publicExamCenterCode' => $this->publicExamCenterCode
         ];
-        if(!empty($postData) && empty($postData['subCenterCode'])){
-            $params['subCenterNo'] = $postData['subCenterCode'];
+        if (!empty($postData) && empty($postData['publicSubExamCenterCode'])) {
+            $params['publicSubExamCenterCode'] = $postData['publicSubExamCenterCode'];
         }
-        
-        $dateSheetData = \common\models\Datesheet::getExamCenterDatesheet($params);
-//        print"<pre>";var_dump($dateSheetData);die;
-        return $this->render('_calendar', [
-            'month' => 10,
-            'year' => 2018,
+
+        $dateSheetData = \common\models\PublicExamDatesheetDetail::getExamCenterDatesheet($params);
+        $month = (int) date("n");
+        $year = (int) date("Y");
+        $prevMonth = $month - 1;
+        $nextMonth = $month + 1;
+        if (!empty($postData['nextMonth'])) {
+            $month = $postData['nextMonth'];
+            $prevMonth = $month - 1;
+            $nextMonth = $month + 1;
+        }
+        if (!empty($postData['prevMonth'])) {
+            $month = $postData['prevMonth'];
+            $prevMonth = $month - 1;
+            $nextMonth = $month + 1;
+        }
+
+        $calendar = $this->renderPartial('partials/_calendar', [
+            'month' => $month,
+            'year' => $year,
+            'nextMonth' => $nextMonth,
+            'prevMonth' => $prevMonth,
             'dateSheetData' => $dateSheetData
-            
         ]);
+
+        return [
+            'status' => 1,
+            'calendar' => $calendar
+        ];
     }
+
 }

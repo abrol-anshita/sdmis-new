@@ -92,5 +92,11 @@ class PublicExamCenter extends BasePublicExamCenter
 
         return $list;
     }
+    
+    public static function getRegionalCenter($code)
+    {
+        $model = self::find()->where(['code' => $code])->one();
+        return $model->regionalCode->name;
+    }
 
 }

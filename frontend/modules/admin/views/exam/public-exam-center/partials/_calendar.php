@@ -3,14 +3,7 @@ use yii\helpers\ArrayHelper;
 use common\models\Student;
 
 $currentMonth = date("n", strtotime(Date('Y-m-d')));
-$currentDatePlusDays = '';
-if(!empty($studentModel)){
-    if($studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES){
-        $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['existing.learner.exam.date']));
-    }else{
-        $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['nonexisting.learner.exam.date']));
-    }
-}
+
 ?>
 
 <div class="is__calendar-view p-0">
@@ -21,7 +14,7 @@ if(!empty($studentModel)){
                 <?php if($currentMonth < $month){ ?>
                     <span class="arrow-prev prev__month" data-id="<?= $prevMonth; ?>"><i class="fa fa-angle-left"></i></span>
                 <?php } ?>
-                <?php if($month < \common\models\BlockDate::ON_DEMAND_END_DATE){ ?>
+                <?php if($month < 12){ ?>
                     <span class="arrow-next next__month" data-id="<?= $nextMonth; ?>"><i class="fa fa-angle-right"></i></span>
                 <?php } ?>
                 
@@ -63,7 +56,7 @@ if(!empty($studentModel)){
                         //echo $weekday; die;
                         $class = ''; $span = '';
                         if (ArrayHelper::keyExists($date, $dateSheetData)) {
-                            $span = '<span class="badge-area selected__subject" data-date='. $date .' data-code= '.$dateSheetData[$date].'>' . $dateSheetData[$date] . ' </span>';
+                            $span = '<span class="badge-area selected__subject" data-date='. $date .' data-code= '.$dateSheetData[$date].'>' . '' . ' </span>';
                             $class = "booked";
                         }
                         echo '<li  class="allocation ' . $class . '" data-date="' . date('d-m-Y', mktime(0, 0, 0, (int)$month, $list_day, $year)) . '">'

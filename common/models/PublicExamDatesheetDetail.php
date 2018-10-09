@@ -109,5 +109,31 @@ class PublicExamDatesheetDetail extends BasePublicExamDatesheetDetail
         
         return self::findByPublicExamCenterCode($publicExamCenterCode, \yii\helpers\ArrayHelper::merge($params, $queryParams));
     }
+    
+    public static function getExamCenterDatesheet($params)
+    {
+        $list = [];
+        $queryParam = [
+            'publicExamCenterCode' => $params['publicExamCenterCode'],
+            'selectCols' => ['public_exam_datesheet_detail.*', 'public_exam_datesheet.date1 as date'],
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'joinPublicExamDatesheet' => 'innerJoin',
+            'date' => date('Y-m-d')
+        ];
+        if(!empty($params['publicSubExamCenterCode'])){
+            $queryParam['publicSubExamCenterCode'] = $params['publicSubExamCenterCode'];
+        }
+        
+        $data = self::findByParams($queryParam);
+        
+        if(empty($data)){
+            return $list;
+        }
+        
+        foreach ($data as $key => $value) {
+            $list[ $value['date']] =  1;
+        }
+        return $list;
+    }
 
 }
