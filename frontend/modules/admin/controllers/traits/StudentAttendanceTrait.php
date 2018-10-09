@@ -4,6 +4,7 @@ namespace frontend\modules\admin\controllers\traits;
 
 use Yii;
 use common\models\search\AttendanceViewSearch;
+use common\models\AttendanceView;
 
 /**
  * Description of Student Attendance Trait
@@ -15,7 +16,7 @@ trait StudentAttendanceTrait
     {
         try {
             $model = new AttendanceViewSearch;
-            
+            $model->is_freezed = AttendanceView::ATTENDANCE_FREEZED_YES;
             if(Yii::$app->user->hasMakerRole()){
                 $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
                 if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {

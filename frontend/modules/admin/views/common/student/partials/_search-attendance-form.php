@@ -1,5 +1,5 @@
 <?php
-use common\models\ListType;
+use common\models\AttendanceView;
 
 $this->registerJs('CommonStudentController.createUpdate();');
 $searchParams = Yii::$app->request->queryParams;
@@ -43,6 +43,18 @@ $form = yii\bootstrap\ActiveForm::begin([
                     ?>
                 </li>
             <?php endif; ?>
+            <li>
+                <?=
+                    $form->field($model, 'is_freezed', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList([
+                        AttendanceView::ATTENDANCE_FREEZED_YES => 'Yes', 
+                        AttendanceView::ATTENDANCE_FREEZED_NO => 'No'
+                    ], ['class' => 'chzn-select', 'prompt' => 'Is Attendance Marked'])
+                    ->label(FALSE);
+                ?>
+            </li>
             <li>
                 <?=
                 $form->field($model, 'public_sub_exam_center')->textInput([

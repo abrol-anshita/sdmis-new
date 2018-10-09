@@ -12,7 +12,8 @@ use common\models\base\PublicExamDatesheetDetail as BaseAttendanceView;
  */
 class AttendanceView extends BaseAttendanceView
 {
-    const STATUS_ATTENDANCE_FREEZED = 1;
+    const ATTENDANCE_FREEZED_YES = 1;
+    const ATTENDANCE_FREEZED_NO = 0;
     public $regional_code;
 
 
