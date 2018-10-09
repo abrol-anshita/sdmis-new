@@ -154,7 +154,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                 $form->field($model, 'previous_board', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList(common\models\Board::getBoardDropdown([
+                ->dropDownList(common\models\Board::getBoardDropdown(NULL, [
                     'forceCache' => TRUE,
                     'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
                 ]), ['class' => 'chzn-select', 'prompt' => 'Select Board']
