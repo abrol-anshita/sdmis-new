@@ -1,8 +1,5 @@
 <?php
 use yii\helpers\ArrayHelper;
-use common\models\Student;
-
-$currentMonth = date("n", strtotime(Date('Y-m-d')));
 
 ?>
 
@@ -11,10 +8,10 @@ $currentMonth = date("n", strtotime(Date('Y-m-d')));
         <div class="is__calendar-view__header--ls"><?= date('F', mktime(0, 0, 0, (int)$month, 1, $year)); ?>, <?= $year ?></div>
         <div class="is__calendar-view__header--rs">
             <div class="is__calendar-view__header--rs--arrows">
-                <?php if($currentMonth < $month){ ?>
+                <?php if($month != 1){ ?>
                     <span class="arrow-prev prev__month" data-id="<?= $prevMonth; ?>"><i class="fa fa-angle-left"></i></span>
                 <?php } ?>
-                <?php if($month < 12){ ?>
+                <?php if($month != 12){ ?>
                     <span class="arrow-next next__month" data-id="<?= $nextMonth; ?>"><i class="fa fa-angle-right"></i></span>
                 <?php } ?>
                 
@@ -54,13 +51,12 @@ $currentMonth = date("n", strtotime(Date('Y-m-d')));
                         $date = date('Y-m-d', mktime(0, 0, 0, (int)$month, $list_day, $year));
                         $weekday = date('l', strtotime($date));
                         //echo $weekday; die;
-                        $class = ''; $span = '';
+                        $class = '';
                         if (ArrayHelper::keyExists($date, $dateSheetData)) {
-                            $span = '<span class="badge-area selected__subject" data-date='. $date .' data-code= '.$dateSheetData[$date].'>' . '' . ' </span>';
-                            $class = "booked";
+                            $class = "bg-success";
                         }
                         echo '<li  class="allocation ' . $class . '" data-date="' . date('d-m-Y', mktime(0, 0, 0, (int)$month, $list_day, $year)) . '">'
-                                . '<a href="javascript:;">' . $list_day . $span . '</a></li>';
+                                . '<a href="javascript:;">' . $list_day . '</a></li>';
 
 
                         if ($running_day == 6) {

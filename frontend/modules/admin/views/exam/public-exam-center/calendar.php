@@ -34,7 +34,7 @@ $this->registerJs('ExamCenterController.summary()');
                             ]]);
                             ?>
                             <div class="col-md-4 col-sm-6 ">
-                                <select class="chzn-select" name="subExamCenterCode" required="required">
+                                <select id="subExamCenterCode" class="chzn-select" name="subExamCenterCode" required="required">
                                     <option value="">Select Sub Exam Center</option>
                                     <?php foreach ($subExamCenterList as $key => $value): ?>
                                         <option value="<?= $key ?>"><?= $value ?></option>
@@ -43,9 +43,9 @@ $this->registerJs('ExamCenterController.summary()');
                             </div>
                             <?php ActiveForm::end(); ?>
                         </div>
+                        <div class="clearfix"></div>
+                        <div class="row has-margin-bottom-20" id="getExamCenterCalendar" data-examcentercode="<?= $publicExamCenterCode ?>"></div>
                     </div>
-                    <div class="clearfix"></div>
-                    <div id="getExamCenterCalendar" data-examcentercode="<?= $publicExamCenterCode ?>"></div>
                     <!-- End calendar view -->
                 </div> 
             </div>

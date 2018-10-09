@@ -44,42 +44,42 @@ class PublicExamCenterController extends \frontend\modules\admin\controllers\Adm
 
     public function actionGetCalendarDetails()
     {
-        $postData = Yii::$app->request->post();
-        $params = [
-            'publicExamCenterCode' => $this->publicExamCenterCode
-        ];
-        if (!empty($postData) && empty($postData['publicSubExamCenterCode'])) {
-            $params['publicSubExamCenterCode'] = $postData['publicSubExamCenterCode'];
-        }
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            if(empty($postData) || empty($postData['publicExamCenterCode'])){
+                throw new \components\exceptions\AppException('Invalid Arguments');
+            }
 
-        $dateSheetData = \common\models\PublicExamDatesheetDetail::getExamCenterDatesheet($params);
-        $month = (int) date("n");
-        $year = (int) date("Y");
-        $prevMonth = $month - 1;
-        $nextMonth = $month + 1;
-        if (!empty($postData['nextMonth'])) {
-            $month = $postData['nextMonth'];
+            $params = [
+                'publicExamCenterCode' => $postData['publicExamCenterCode']
+            ];
+
+            if (!empty($postData['subExamCenterCode'])) {
+                $params['publicSubExamCenterCode'] = $postData['subExamCenterCode'];
+            }
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $dateSheetData = \common\models\PublicExamDatesheetDetail::getExamCenterDatesheet($params);
+            
+            $year = (int) date("Y");
+            $month = (int) date("n");
+            if (!empty($postData['month'])) {
+                $month = (int)$postData['month'];
+            }
             $prevMonth = $month - 1;
             $nextMonth = $month + 1;
-        }
-        if (!empty($postData['prevMonth'])) {
-            $month = $postData['prevMonth'];
-            $prevMonth = $month - 1;
-            $nextMonth = $month + 1;
-        }
+            $calendar = $this->renderPartial('partials/_calendar', [
+                'month' => $month,
+                'year' => $year,
+                'nextMonth' => $nextMonth,
+                'prevMonth' => $prevMonth,
+                'dateSheetData' => $dateSheetData
+            ]);
 
-        $calendar = $this->renderPartial('partials/_calendar', [
-            'month' => $month,
-            'year' => $year,
-            'nextMonth' => $nextMonth,
-            'prevMonth' => $prevMonth,
-            'dateSheetData' => $dateSheetData
-        ]);
-
-        return [
-            'status' => 1,
-            'calendar' => $calendar
-        ];
+            return [
+                'status' => 1,
+                'calendar' => $calendar
+            ];
+        }
     }
 
 }
