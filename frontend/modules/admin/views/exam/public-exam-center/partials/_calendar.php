@@ -35,7 +35,7 @@ use yii\helpers\ArrayHelper;
             $days_in_month = date('t', mktime(0, 0, 0, (int)$month, 1, $year));
             $days_in_this_week = 1;
             ?>
-            <div class="is__calendar-view__list--days-count">
+            <div class="is__calendar-view__list--days-count withCircle">
                 <ul>
                     <?php
                     /* print "blank" days until the first of the current week */
