@@ -51,6 +51,7 @@ class Permission extends BasePermission
     
     const ESERVICE = 'ESERVICE';
     const ESERVICE_DETAIL = 'ESERVICE_DETAIL';
+    const STUDENT_ESERVICE = 'STUDENT_ESERVICE';
 
    
    

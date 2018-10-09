@@ -178,5 +178,18 @@ class Eservice extends BaseEservice {
             self::DELIVERY_BY_POST => 'By Post',
         ];
     }
+    
+    public static function getList(){
+         $result = Eservice::find()
+                ->select(array('eservice.title', 'eservice.id'))
+//                ->andWhere('eservice.is_active = :is_active', [':is_active' => Eservice::IS_])
+                ->AsArray()->all();
+        $lists = [];
+        foreach($result as $list) {
+            $lists[$list['id']] = $list['title'];
+        }
+        
+        return $lists;
+    }
 
 }

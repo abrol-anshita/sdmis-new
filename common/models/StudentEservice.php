@@ -92,6 +92,7 @@ class StudentEservice extends BaseStudentEservice
                     $model->student_id = $val->student_id;
                     $model->updated_details = isset($val->updated_details) ? $val->updated_details : '' ;
                     $model->previous_details = isset($val->previous_details) ? $val->previous_details : '' ;
+                    $model->document = isset($val->document) ? $val->document : '' ;
                     $model->delivery_mode = isset($val->delivery_mode)? $val->delivery_mode: '';
                     $model->student_fees_id = $studentFeeId;
                     $model->document = isset($val->document) ? $val->document :'';
@@ -148,15 +149,16 @@ class StudentEservice extends BaseStudentEservice
     
     public static function  getTransactionDetails($guid){
          $result = \common\models\StudentEservice::find()
-                ->select(array('student_eservice.updated_details', 'student_eservice.id', 'student_eservice.request_id', 'student_eservice.delivery_mode', 'transaction.amount', 'transaction.created_on'
-                    , 'transaction.transaction_id'))
+                ->select(array('student.enrollment_no','student_eservice.updated_details','student_eservice.previous_details', 'student_eservice.id', 'student_eservice.request_id', 'student_eservice.delivery_mode', 'transaction.amount', 'transaction.created_on'
+                    , 'transaction.transaction_id', 'student_eservice.eservice_id'))
+                ->innerJoin('student', 'student.id = student_eservice.student_id')
                 ->innerJoin('student_fee', 'student_fee.id = student_eservice.student_fees_id')
                 ->innerJoin('transaction', 'transaction.student_fees_id = student_fee.id')
                 ->andWhere('student_eservice.guid = :guid', [':guid' => $guid])
                 ->andWhere('student_eservice.status = :status', [':status' => \common\models\StudentEservice::IS_NOT_PROCESS])
                 ->andWhere('module = :module', [':module' => \common\models\StudentFee::MODULE_E_SERVICES])
                 ->andWhere('transaction.status = :status', [':status' => \common\models\Transaction::TYPE_STATUS_PAID])
-                ->andWhere('document is not null')
+//                ->andWhere('document is not null')
                 ->AsArray()->one();
          
          return $result;
