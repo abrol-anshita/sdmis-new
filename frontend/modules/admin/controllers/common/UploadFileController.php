@@ -42,7 +42,6 @@ class UploadFileController extends \frontend\modules\admin\controllers\AdminCont
 
             $file = \yii\web\UploadedFile::getInstanceByName('file');
 
-
             $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
             $fileName = time() . '_' . $file->name;
             $filePath = $uploadDir . '/' . $fileName;
