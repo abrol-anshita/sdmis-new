@@ -234,7 +234,7 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
             'attendanceIsNull' => true
         ]);
         if($notMarkedStudents === true){
-            throw new \components\exceptions\AppException('Please mark the attendance of all students in all of the sub-centers.');
+            throw new \components\exceptions\AppException('Please save the attendance of all the student, then freez the attendance.');
         }
         
         $result = StudentExamAttendance::FinalSaveAttendance([

@@ -26,10 +26,12 @@ HTML;
         $message = "Window closed. System will allow to you mark student(s) attendance between " . $publicExamFormat['startTime']['12Format'] . " - " . $publicExamFormat['endTime']['12Format'];
     }
     
-if(($dataProvider->getCount() ===  $dataProvider->totalCount) 
-    || ($dataProvider->pagination->pageSize * ($dataProvider->pagination->page + 1)) >=  $dataProvider->totalCount){
+if(($dataProvider->getCount() ===  $dataProvider->totalCount) || ($dataProvider->pagination->pageSize * ($dataProvider->pagination->page + 1)) >=  $dataProvider->totalCount){
     $freezBtn = <<<HTML
-<a class="button red small right  finalSaveAttendance">Final Save Attendance</a>
+<a class="button red small right  finalSaveAttendance">Freeze Attendance</a>
+HTML;
+        $messageSentBtn = <<<HTML
+<button class="button blue small right  submitAttendance">Save</button>
 HTML;
 }
 }
