@@ -159,7 +159,7 @@ var ExamCenterController = (function ($) {
                         if (result == true) {
                             $.ajax({
                                 type: 'POST',
-                                url: baseHttpPath + '/exam/attendance/final-save-attendance',
+                                url: baseHttpPath + '/exam/attendance/freeze-attendance',
                                 dataType: 'json',
                                 data: {_csrf: yii.getCsrfToken()},
                                 success: function (data, textStatus, jqXHR) {

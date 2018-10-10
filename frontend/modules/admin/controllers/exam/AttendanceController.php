@@ -226,7 +226,7 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
         ]);
     }
     
-    public function actionFinalSaveAttendance()
+    public function actionFreezeAttendance()
     {
         $notMarkedStudents = StudentExamAttendance::findByExamCenterCode($this->publicExamCenterCode, [
             'examDate' => date('Y-m-d'),
@@ -237,7 +237,7 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
             throw new \components\exceptions\AppException('Please save the attendance of all the student, then freez the attendance.');
         }
         
-        $result = StudentExamAttendance::FinalSaveAttendance([
+        $result = StudentExamAttendance::FreezeAttendance([
             'publicExamCenterCode' => $this->publicExamCenterCode,
             'examDate' => date('Y-m-d')
         ]);
