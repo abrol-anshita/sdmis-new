@@ -8,10 +8,11 @@ $this->title = 'Student Attendance';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 
 $hasExam = common\models\PublicExamDatesheetDetail::checkTodayExam($publicExamCenterCode, ['existOnly' => TRUE]);
+$hasFreezed = common\models\PublicExamDatesheetDetail::checkFreezedAttendance($publicExamCenterCode);
 
 $messageSentBtn = ''; $freezBtn = '';
 $message = 'Window closed. No exam scheduled on today.';
-if ($hasExam) {
+if ($hasExam && !$hasFreezed) {
     $messageSentBtn = <<<HTML
 <button class="button blue small right  submitAttendance">Save & Continue</button>
 HTML;
