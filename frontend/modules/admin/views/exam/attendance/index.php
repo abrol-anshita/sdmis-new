@@ -25,16 +25,13 @@ HTML;
     if ($networkCurrentTime > $publicExamFormat['endTime']['24Format']) {
         $message = "Window closed. System will allow to you mark student(s) attendance between " . $publicExamFormat['startTime']['12Format'] . " - " . $publicExamFormat['endTime']['12Format'];
     }
-}
-$totalCount = $dataProvider->totalCount;
-$totalPageCount = $dataProvider->getCount();
-$pageSize = $dataProvider->pagination->pageSize;
-$pageCount = $dataProvider->pagination->page;
-
-if(($totalPageCount ===  $totalCount) || ($pageSize * ($pageCount+1)) >=  $totalCount){
+    
+if(($dataProvider->getCount() ===  $dataProvider->totalCount) 
+    || ($dataProvider->pagination->pageSize * ($dataProvider->pagination->page + 1)) >=  $dataProvider->totalCount){
     $freezBtn = <<<HTML
 <a class="button red small right  finalSaveAttendance">Final Save Attendance</a>
 HTML;
+}
 }
 
 $this->registerJs('ExamCenterController.summary()');
