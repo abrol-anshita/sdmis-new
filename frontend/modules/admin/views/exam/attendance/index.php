@@ -31,7 +31,7 @@ $totalPageCount = $dataProvider->getCount();
 $pageSize = $dataProvider->pagination->pageSize;
 $pageCount = $dataProvider->pagination->page;
 
-if(($totalPageCount ===  $totalCount) || ($pageSize * $pageCount) >=  $totalCount){
+if(($totalPageCount ===  $totalCount) || ($pageSize * ($pageCount+1)) >=  $totalCount){
     $freezBtn = <<<HTML
 <a class="button red small right  finalSaveAttendance">Final Save Attendance</a>
 HTML;
