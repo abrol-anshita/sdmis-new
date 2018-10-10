@@ -5,6 +5,7 @@ namespace common\models;
 use Yii;
 use common\models\base\StudentExamAttendance as BaseStudentExamAttendance;
 use common\models\caching\ModelCache;
+use common\models\PublicExamDatesheetDetail;
 
 class StudentExamAttendance extends BaseStudentExamAttendance
 {
@@ -63,6 +64,14 @@ class StudentExamAttendance extends BaseStudentExamAttendance
         if (isset($params['publicSubExamCenterCode'])) {
             $modelAQ->andWhere($tableName.'.public_sub_exam_center_code =:publicSubExamCenterCode', [':publicSubExamCenterCode' => $params['publicSubExamCenterCode']]);
         }
+        
+        if (isset($params['attendanceIsNull'])) {
+            $modelAQ->andWhere($tableName.'.attendance IS NULL');
+        }
+        
+        if (isset($params['attendance'])) {
+            $modelAQ->andWhere($tableName.'.attendance =:attendance', [':attendance' => $params['attendance']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -89,7 +98,7 @@ class StudentExamAttendance extends BaseStudentExamAttendance
     
     public static function findByExamCenterCode($examCenterCode, $params = [])
     {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['publicSubExamCenterCode' => $examCenterCode], $params));
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['publicExamCenterCode' => $examCenterCode], $params));
     }
     
     public static function findBySubExamCenterCode($examCenterCode, $params = [])
@@ -125,6 +134,55 @@ class StudentExamAttendance extends BaseStudentExamAttendance
             $transaction->rollBack();
             return false;
         } 
+    }
+    
+    public static function FinalSaveAttendance($params)
+    {
+        $publicExamCenterCode = $params['publicExamCenterCode'];
+        $examDate = $params['examDate'];
+        
+        $query = "SELECT at.public_exam_center_code exam_center_code, at.public_sub_exam_center_code sub_center_code, d.id datesheet_id,
+            COUNT(at.id) total_students,
+            COUNT(CASE WHEN attendance = 'Present' THEN at.id END) total_present,
+            COUNT(CASE WHEN attendance = 'Absent' THEN at.id END) total_absent,
+            COUNT(CASE WHEN attendance = 'Unfair' THEN at.id END) total_unfair, 
+            COUNT(CASE WHEN qr_attendance = 1 THEN at.id END) total_qr 
+            FROM st_exam_attendance `at`, public_exam_datesheet d
+            WHERE d.is_overseas = at.is_overseas
+            AND d.date1 = at.exam_date
+            AND d.subject_code = at.subject_code 
+            AND at.attendance IS NOT NULL
+            AND at.exam_date = '{$examDate}'
+            AND at.public_exam_center_code = {$publicExamCenterCode}
+            GROUP BY at.public_exam_center_code, at.public_sub_exam_center_code, d.id";
+  
+        $data = Yii::$app->db->createCommand($query)->queryAll();
+        
+        if(empty($data)){
+            return false;
+        }
+//        print"<pre>";var_dump($data);die;
+        foreach($data as $value)
+        {
+            $dateSheetDetailModel = PublicExamDatesheetDetail::findByPublicExamCenterCode($value['exam_center_code'], [
+                'publicSubExamCenterCode' => $value['sub_center_code'],
+                'publicExamDatesheetId' => $value['datesheet_id'],
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if(empty($dateSheetDetailModel)){
+                continue;
+            }
+            
+            $dateSheetDetailModel->attendance_flag = PublicExamDatesheetDetail::ATTENDANCE_STATUS_FREEZED_YES;
+            $dateSheetDetailModel->total_students = $value['total_students'];
+            $dateSheetDetailModel->total_present = $value['total_present'];
+            $dateSheetDetailModel->total_absent = $value['total_absent'];
+            $dateSheetDetailModel->total_unfair = $value['total_unfair'];
+            $dateSheetDetailModel->total_qr_attendance = $value['total_qr'];
+            $dateSheetDetailModel->save(TRUE, ['attendance_flag', 'total_students', 'total_present', 'total_absent', 'total_unfair', 'total_qr_attendance']);
+        }
+        return true;
     }
     
 }

@@ -9,7 +9,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 
 $hasExam = common\models\PublicExamDatesheetDetail::checkTodayExam($publicExamCenterCode, ['existOnly' => TRUE]);
 
-$messageSentBtn = '';
+$messageSentBtn = ''; $freezBtn = '';
 $message = 'Window closed. No exam scheduled on today.';
 if ($hasExam) {
     $messageSentBtn = <<<HTML
@@ -26,7 +26,16 @@ HTML;
         $message = "Window closed. System will allow to you mark student(s) attendance between " . $publicExamFormat['startTime']['12Format'] . " - " . $publicExamFormat['endTime']['12Format'];
     }
 }
+$totalCount = $dataProvider->totalCount;
+$totalPageCount = $dataProvider->getCount();
+$pageSize = $dataProvider->pagination->pageSize;
+$pageCount = $dataProvider->pagination->page;
 
+if(($totalPageCount ===  $totalCount) || ($pageSize * $pageCount) >=  $totalCount){
+    $freezBtn = <<<HTML
+<a class="button red small right  finalSaveAttendance">Final Save Attendance</a>
+HTML;
+}
 
 $this->registerJs('ExamCenterController.summary()');
 ?>
@@ -56,7 +65,7 @@ $this->registerJs('ExamCenterController.summary()');
                                             'class' => 'table'
                                         ],
                                         'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                        'layout' => "<div class='badges pull-right'><span class='bg__green badge_color__element'>Present</span><span class='bg__red badge_color__element'>Absent</span><span class='bg__orange badge_color__element'>Unfair</span></div><div class='table-responsive scrolling noFix $noDataClass'>{items}</div>\n<div class='table__bottom-section'>{summary}\n<div class='table__bottom-section--pagination'>{pager}\n</div></div><div class='clearfix'></div><div class='pull-right has-margin-right-20'>$messageSentBtn</div>",
+                                        'layout' => "<div class='badges pull-right'><span class='bg__green badge_color__element'>Present</span><span class='bg__red badge_color__element'>Absent</span><span class='bg__orange badge_color__element'>Unfair</span></div><div class='table-responsive scrolling noFix $noDataClass'>{items}</div>\n<div class='table__bottom-section'>{summary}\n<div class='table__bottom-section--pagination'>{pager}\n</div></div><div class='clearfix'></div><div class='pull-right has-margin-right-20'>$messageSentBtn $freezBtn</div>",
                                         'dataProvider' => $dataProvider,
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [

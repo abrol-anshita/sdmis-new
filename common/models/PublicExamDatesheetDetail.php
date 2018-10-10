@@ -18,6 +18,8 @@ use common\models\base\PublicExamDatesheetDetail as BasePublicExamDatesheetDetai
  */
 class PublicExamDatesheetDetail extends BasePublicExamDatesheetDetail
 {
+    const ATTENDANCE_STATUS_FREEZED_YES = 1;
+    const ATTENDANCE_STATUS_FREEZED_NO = 0;
 
     /**
      * @inheritdoc

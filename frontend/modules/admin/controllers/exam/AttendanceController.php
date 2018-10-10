@@ -225,5 +225,29 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
                     'code' => !empty($code) ? $code : $this->publicExamCenterCode
         ]);
     }
+    
+    public function actionFinalSaveAttendance()
+    {
+        $notMarkedStudents = StudentExamAttendance::findByExamCenterCode($this->publicExamCenterCode, [
+            'examDate' => date('Y-m-d'),
+            'existOnly' => true,
+            'attendanceIsNull' => true
+        ]);
+        if($notMarkedStudents === true){
+            throw new \components\exceptions\AppException('Please mark the attendance of all students in all of the sub-centers.');
+        }
+        
+        $result = StudentExamAttendance::FinalSaveAttendance([
+            'publicExamCenterCode' => $this->publicExamCenterCode,
+            'examDate' => date('Y-m-d')
+        ]);
+        
+        if($result == false){
+            throw new \components\exceptions\AppException('Something went wrong while saving the data');
+        }
+        
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+        
+    }
 
 }
