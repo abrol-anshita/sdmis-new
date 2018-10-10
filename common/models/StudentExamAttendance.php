@@ -170,7 +170,7 @@ class StudentExamAttendance extends BaseStudentExamAttendance
                             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                 ]);
 
-                if (empty($dateSheetDetailModel)) {
+                if (empty($dateSheetDetailModel) || ($dateSheetDetailModel->attendance_flag == PublicExamDatesheetDetail::ATTENDANCE_STATUS_FREEZED_YES)) {
                     continue;
                 }
 
