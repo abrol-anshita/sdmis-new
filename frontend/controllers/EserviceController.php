@@ -17,6 +17,7 @@ class EserviceController extends AppController {
     private $studentId = 0;
 
     public function beforeAction($action) {
+        throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         $model = new \common\models\Eservice;
         $parentAction = parent::beforeAction($action);
         if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 0 && !in_array($action->id, ['add-subject', 'duplicate-document', 'get-address', 'duplicate-document-receipt'])) {
