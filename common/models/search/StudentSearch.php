@@ -45,6 +45,7 @@ class StudentSearch extends \common\models\Student
     public $short_fee;
     public $part_admission;
     public $admin_action;
+    public $is_doc_reuploaded;
     
     public $paid = FALSE;
     public $approved = FALSE;
@@ -54,6 +55,8 @@ class StudentSearch extends \common\models\Student
     const SHORT_FEE_PAID = 1;
     const SHORT_FEE_UNPAID = 2;
     
+    const DOC_REUPLOADED_YES = 1;
+    
 
     /**
      * @inheritdoc
@@ -62,7 +65,7 @@ class StudentSearch extends \common\models\Student
     {
         return [
             [['name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number', 'transaction_id', 'transaction_date'], 'string'],
-            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee','part_admission'], 'integer']
+            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee','part_admission', 'is_doc_reuploaded'], 'integer']
         ];
     }
 
@@ -159,6 +162,12 @@ class StudentSearch extends \common\models\Student
             $query->innerJoin('student_fee', 'student_fee.student_id = student.id');
             $query->andWhere('student_fee.status != :feeStatus', [':feeStatus' => \common\models\StudentFee::STATUS_UNPAID]);
             $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_SHORT_FEE]);  
+        }
+        
+        if(isset($this->is_doc_reuploaded) && $this->is_doc_reuploaded == self::DOC_REUPLOADED_YES) {
+            $query->innerJoin('student_document', 'student_document.student_id = student.id');
+            $query->andWhere('student_document.is_approved = :docStatus  GROUP BY student_document.student_id HAVING COUNT(student_document.student_id) > 0', 
+                    [':docStatus' => \common\models\StudentDocument::IS_RE_UPLOADED]);
         }
         
         if(isset($this->short_fee) && $this->short_fee == self::SHORT_FEE_UNPAID) {
