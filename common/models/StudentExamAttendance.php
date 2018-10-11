@@ -16,6 +16,11 @@ class StudentExamAttendance extends BaseStudentExamAttendance
     const ATTENDNACE_TYPE_ABSENT = 'Absent';
     const ATTENDNACE_TYPE_UNFAIR = 'Unfair';
     const ATTENDANCE_RECORD_LIMIT = 100;
+    
+    const TYPE_UNFAIR_IMPERSONATION = 1;
+    const TYPE_UNFAIR_PHOTO = 2;
+    const TYPE_UNFAIR_MEANS = 3;
+    const TYPE_UNFAIR_OTHER = 4;
 
     private static function findByParams($params = [])
     {
