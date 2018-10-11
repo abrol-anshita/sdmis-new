@@ -4,7 +4,6 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 
 $this->title = 'Online Admission-NIOS';
-
 $typesList = \common\models\Eservice::getList();
 $deliveryModes = \common\models\Eservice::getDeliveryType();
 ?>

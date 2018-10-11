@@ -9,6 +9,8 @@ class StudentEservice extends BaseStudentEservice
 {
     
     const IS_NOT_PROCESS = 0;
+    const STATUS_APPROVED = 1;
+    const STATUS_REJECTED = 2;
     /**
      * @inheritdoc
      */
@@ -41,6 +43,10 @@ class StudentEservice extends BaseStudentEservice
         if (isset($params['id'])) {
             $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
         }
+        
+        if (isset($params['guid'])) {
+            $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
+        }
 
         if (isset($params['studentId'])) {
             $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
@@ -66,6 +72,10 @@ class StudentEservice extends BaseStudentEservice
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
     
+    public static function findByGuid($guid, $params = []) {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
+    }
+
     public static function findByStudentFeeId($studentFeeId, $params = []) {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentFeeId' => $studentFeeId], $params));
     }
@@ -155,12 +165,11 @@ class StudentEservice extends BaseStudentEservice
                 ->innerJoin('student_fee', 'student_fee.id = student_eservice.student_fees_id')
                 ->innerJoin('transaction', 'transaction.student_fees_id = student_fee.id')
                 ->andWhere('student_eservice.guid = :guid', [':guid' => $guid])
-                ->andWhere('student_eservice.status = :status', [':status' => \common\models\StudentEservice::IS_NOT_PROCESS])
+                //->andWhere('student_eservice.status = :status', [':status' => \common\models\StudentEservice::IS_NOT_PROCESS])
                 ->andWhere('module = :module', [':module' => \common\models\StudentFee::MODULE_E_SERVICES])
                 ->andWhere('transaction.status = :status', [':status' => \common\models\Transaction::TYPE_STATUS_PAID])
 //                ->andWhere('document is not null')
                 ->AsArray()->one();
-         
          return $result;
     }
     

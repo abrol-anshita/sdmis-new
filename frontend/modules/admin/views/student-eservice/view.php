@@ -1,0 +1,118 @@
+<?php
+$docParams = [
+    'selectCols' => ['student_eservice.media_id', 'media.cdn_path'],
+    'joinMedia' => TRUE,
+    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+];
+$requestDocuments = '';
+$deliveryTypeArr = \common\models\Eservice::getDeliveryType();
+$this->registerJs('StudentEserviceController.docRequiredAdmission();');
+$this->registerJs('StudentEserviceController.rejectEservice();');
+$this->registerJs('StudentEserviceController.confirmEservice();');
+?>
+<section class="widget__wrapper">
+    <div class="is__review-container">
+        <?php if(!empty(\Yii::$app->session->has('backUrl'))): ?> 
+            <div class="fullwidth">
+                <a class="button blue pull-right small" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
+            </div> 
+        <?php endif;?>
+       
+        <div class="is__review-section has-margin-top-20">
+            <?php if (!empty($requestDocuments)): ?>
+            <div class="is__review-section--title"><span class="text">DOCUMENTS</span></div>
+                <ul class="is__review-section__img-wrap">
+                </ul>
+            <?php endif; ?>
+            
+            <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
+            <div class="clearfix"></div>
+            <ul class="is__review-section__list">
+                <li>
+                    <span class="is__review-section__list--field">Request ID</span>
+                    <span class="is__review-section__list--detail"><?= $model->request_id ?></span>
+                </li>
+                <li>
+                    <span class="is__review-section__list--field">E-Service</span>
+                    <span class="is__review-section__list--detail"><?= $model->eservice->title ?></span>
+                </li>
+                <li>
+                    <span class="is__review-section__list--field">Delivery Mode</span>
+                    <span class="is__review-section__list--detail"><?= isset($model->delivery_mode) ? $deliveryTypeArr[$model->delivery_mode]: '' ?></span>
+                </li>
+                <li>
+                    <span class="is__review-section__list--field">Enrollment No</span>
+                    <span class="is__review-section__list--detail"><?= $model->student->enrollment_no ?></span>
+                </li>
+                <li>
+                    <span class="is__review-section__list--field">Name Of Candidate</span>
+                    <span class="is__review-section__list--detail"><?= $model->student->name ?></span>
+                </li>
+                <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
+                    <li>
+                        <span class="is__review-section__list--field">Email</span>
+                        <span class="is__review-section__list--detail">
+                            <?= $model->student->email ?>
+                        </span>
+                    </li>
+                <?php else: ?>
+                    <li>
+                        <span class="is__review-section__list--field">Email</span>
+                        <span class="is__review-section__list--detail">
+                            <?php
+                            if (!empty($model->student->email)) {
+                                $emailArr = explode('@', $model->email);
+                                $maskData = \components\Helper::mask($emailArr[0], 0, (strlen($emailArr[0]) - 3));
+                                echo $maskData . '@' . $emailArr[1];
+                            }
+                            ?>
+                        </span>
+                    </li>
+                <?php endif; ?>
+                <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
+                    <li>
+                        <span class="is__review-section__list--field">Mobile</span>
+                        <span class="is__review-section__list--detail"><?= $model->student->mobile_no ?></span>
+                    </li>
+                <?php else: ?>
+                    <li>
+                        <span class="is__review-section__list--field">Mobile</span>
+                        <span class="is__review-section__list--detail"><?= \components\Helper::mask($model->student->mobile_no, 0, 7) ?></span>
+                    </li>
+                <?php endif; ?>
+                    <li>
+                        <span class="is__review-section__list--field">Previous Details</span>
+                        <span class="is__review-section__list--detail"><?= $model->previous_details ?></span>
+                    </li>
+                    <li>
+                        <span class="is__review-section__list--field">Updated Details</span>
+                        <span class="is__review-section__list--detail"><?= $model->updated_details ?></span>
+                    </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+
+<div id="eserviceModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title"><i class="fa fa-bell"></i>Message</h4>
+            </div>
+            <div class="modal-body">
+                <p class="notyMessage">Choose a reason for disapprove this document.</p>
+                <div class="form-group">
+                    <textarea class="form-conrol comments" placeholder="Comments..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="button grey small" data-dismiss="modal">Cancel</button>
+                <button type="button" class="button blue small confirmMessage">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
