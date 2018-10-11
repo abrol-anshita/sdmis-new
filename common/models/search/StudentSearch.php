@@ -166,7 +166,7 @@ class StudentSearch extends \common\models\Student
         
         if(isset($this->is_doc_reuploaded) && $this->is_doc_reuploaded == self::DOC_REUPLOADED_YES) {
             $query->innerJoin('student_document', 'student_document.student_id = student.id');
-            $query->andWhere('student_document.is_approved = :docStatus  GROUP BY student_document.student_id HAVING COUNT(student_document.student_id) > 0', 
+            $query->andWhere('student_document.is_approved = :docStatus  GROUP BY student_document.student_id', 
                     [':docStatus' => \common\models\StudentDocument::IS_RE_UPLOADED]);
         }
         
