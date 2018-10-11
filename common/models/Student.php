@@ -59,7 +59,7 @@ class Student extends BaseStudent implements IdentityInterface
      */
     public static function findIdentity($id)
     {
-        return static::findOne(['id' => ((is_array($id)) ? (int)$id[0] : $id), 'is_active' => caching\ModelCache::IS_ACTIVE_YES]);
+        return static::findOne(['id' => $id, 'is_active' => caching\ModelCache::IS_ACTIVE_YES]);
     }
 
     /**
