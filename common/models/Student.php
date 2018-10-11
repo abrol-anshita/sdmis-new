@@ -266,7 +266,6 @@ class Student extends BaseStudent implements IdentityInterface
         }
         
         if (isset($params['inIds'])) {
-            Yii::error('PAWANQUERY ERROR');
             $modelAQ->andWhere(['IN', $tableName.'.id', $params['inIds']]);
         }
         
