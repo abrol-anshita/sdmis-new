@@ -74,6 +74,7 @@ class LoginForm extends Model
      */
     public function login()
     {
+        return false;
         if ($this->validate()) {
             return Yii::$app->student->login($this->getStudent(), $this->rememberMe ? 3600 * 24 * 30 : 0);
         }
