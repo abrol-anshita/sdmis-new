@@ -23,12 +23,7 @@ class AmazonS3 extends Component
     public $error;
     
     public $existingStudentBucket = FALSE;
-    
-    public function __construct($directory = FALSE, $dirName = NULL, $config = [])
-    {
-        parent::__construct($config);
-    }
-    
+        
     public function init()
     {
         $this->amazons3Key = Yii::$app->params['amazons3.key'];
@@ -41,9 +36,9 @@ class AmazonS3 extends Component
         }
         
         $this->amazons3Bucket = $bucketName;
-//        if (!$this->existingStudentBucket) {
-//            $this->amazons3Bucket = $this->existingStudentBucket;
-//        }
+        if ($this->existingStudentBucket) {
+            $this->amazons3Bucket = $this->existingStudentBucket;
+        }
         
         // Instantiate the S3 client with your AWS credentials
         $this->s3Client = new S3Client(array(
