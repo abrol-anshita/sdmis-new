@@ -195,4 +195,8 @@ class StudentEservice extends BaseStudentEservice
         return TRUE;
     }
     
+    public static function getStudentEservices(){
+        
+    }
+    
 }

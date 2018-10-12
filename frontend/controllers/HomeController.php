@@ -190,6 +190,11 @@ class HomeController extends AppController
     {
         return $this->renderPartial('attendance');  
     }
+    public function actionStudentEservices(){
+        $studentId = $this->studentId;
+        print_r($studentId);exit;
+        return $this->render('student-eservices');
+    }
     
 }
 
