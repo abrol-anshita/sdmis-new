@@ -6,9 +6,6 @@ $params = array_merge(
 return [
     'vendorPath' => dirname(dirname(__DIR__)) . '/vendor',
     'timeZone' => 'Asia/Kolkata',
-    'on afterRequest' => function ($event) {
-        \Yii::error('SERVER ::'. json_encode($_SERVER));
-    },
     'components' => [
         'cache' => [
             'class' => 'yii\redis\Connection',
