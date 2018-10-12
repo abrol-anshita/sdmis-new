@@ -266,7 +266,6 @@ class Student extends BaseStudent implements IdentityInterface
         }
         
         if (isset($params['inIds'])) {
-            die('Disabled Due to some reason');
             $modelAQ->andWhere(['IN', $tableName.'.id', $params['inIds']]);
         }
         

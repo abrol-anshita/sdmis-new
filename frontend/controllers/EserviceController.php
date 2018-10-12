@@ -3,7 +3,6 @@
 namespace frontend\controllers;
 
 use Yii;
-use common\models\caching\ModelCache;
 use common\models\Eservice;
 use yii\helpers\ArrayHelper;
 
@@ -12,26 +11,27 @@ use yii\helpers\ArrayHelper;
  *
  * @author Anshita
  */
-class EserviceController extends AppController {
+class EserviceController extends AppController
+{
 
-    private $studentId = 0;
+    private $studentId = NULL;
 
-    public function beforeAction($action) {
-        throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        $model = new \common\models\Eservice;
+    public function beforeAction($action)
+    {
+
         $parentAction = parent::beforeAction($action);
         if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 0 && !in_array($action->id, ['add-subject', 'duplicate-document', 'get-address', 'duplicate-document-receipt'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
+
         if (!Yii::$app->student->isGuest) {
             $this->studentId = Yii::$app->student->identity->id;
-            //$this->_studentModel = Yii::$app->student->identity;
         }
         return $parentAction;
     }
-    
 
-    public function actionAddSubject() {
+    public function actionAddSubject()
+    {
         $streamCode = Yii::$app->student->identity->stream_code;
         if ($streamCode == \common\models\Stream::STREAM_2CODE) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
@@ -122,7 +122,8 @@ class EserviceController extends AppController {
         ]);
     }
 
-    private function _getNewSubjects($subjects) {
+    private function _getNewSubjects($subjects)
+    {
         $temp = array();
         foreach ($subjects as $subject) {
             if (isset($subject['subjects']) && is_array($subject['subjects']) && !empty($subject['subjects'])) {
@@ -135,7 +136,8 @@ class EserviceController extends AppController {
                         );
                     }
                 }
-            } else {
+            }
+            else {
                 if (isset($subject['subjects']) && !empty($subject['subjects'])) {
                     $temp[] = array(
                         "student_id" => Yii::$app->student->identity->id,
@@ -148,7 +150,8 @@ class EserviceController extends AppController {
         return $temp;
     }
 
-    public function actionDuplicateDocument($guid) {
+    public function actionDuplicateDocument($guid)
+    {
         $payStatus = Yii::$app->student->identity->pay_status;
         if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
@@ -186,7 +189,7 @@ class EserviceController extends AppController {
             $temp['delivery_mode'] = $model->delivery_type;
             $temp['document'] = $model->document_type;
             $studentEservices[] = $temp;
-            
+
             $feesData['otherDetails'] = json_encode($studentEservices);
             $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
             $params['student_fee_id'] = $studentFeeId;
@@ -199,7 +202,6 @@ class EserviceController extends AppController {
             Yii::$app->session['eserviceParams'] = $params;
             Yii::$app->session->close();
             $this->redirect('/payment/payu-eservice-payment');
-
         }
         return $this->render('duplicate-document', [
                     'model' => $model,
@@ -207,7 +209,8 @@ class EserviceController extends AppController {
         ]);
     }
 
-    public function actionGetAddress() {
+    public function actionGetAddress()
+    {
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
             if (empty($postData['enrollmentNo'])) {
@@ -243,10 +246,11 @@ class EserviceController extends AppController {
             ];
         }
     }
-    
-    public function actionDuplicateDocumentReceipt($receipt){
-       $paymentDetails = \common\models\StudentEservice::getTransactionDetails($receipt);
-       return $this->renderPartial('duplicate-document-receipt', ['paymentDetails' => $paymentDetails]);
+
+    public function actionDuplicateDocumentReceipt($receipt)
+    {
+        $paymentDetails = \common\models\StudentEservice::getTransactionDetails($receipt);
+        return $this->renderPartial('duplicate-document-receipt', ['paymentDetails' => $paymentDetails]);
     }
 
 }
