@@ -4,6 +4,7 @@ namespace api\controllers\service\v1;
 
 use Yii;
 use common\models\StudentExamAttendanceForm;
+use api\models\HallTicketForm;
 
 /**
  * Description of StudentController
@@ -28,6 +29,28 @@ class StudentController extends \api\controllers\service\base\BaseApiController
 
         $model = new StudentExamAttendanceForm;
         if ($model->save($postParams, true)) {
+            return $this->outputResponse($this->statusCode, $model->errors, [
+                        'message' => 'Student attendance synced successfully.'
+            ]);
+        }
+
+        return $this->outputResponse($this->internalServerError, !empty($model->errors) ? $model->errors : [
+                    'message' => 'Sorry, attendance  can not be updated please try again.'
+        ]);
+    }
+    
+    public function actionGetData()
+    {
+        $postParams = Yii::$app->request->post('Student');
+        if (empty($postParams) || empty($postParams['enrollmentNo']) || empty($postParams['type'])) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Invalid enrollment number.']);
+        }
+
+        $model = new HallTicketForm;
+        $model->type = $postParams['type'];
+        $model->roll_number = $postParams['enrollmentNo'];
+        
+        if ($model->search($postParams, true)) {
             return $this->outputResponse($this->statusCode, $model->errors, [
                         'message' => 'Student attendance synced successfully.'
             ]);

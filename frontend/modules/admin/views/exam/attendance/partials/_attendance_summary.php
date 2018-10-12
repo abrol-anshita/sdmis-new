@@ -26,7 +26,7 @@
                                 </tr>
                                 <tr>
                                     <td width="65" valign="top">Subject : </td>
-                                    <td class="student--data" valign="top" style="margin-bottom:3mm;"><span class="subject--code"><?= $record->subject_code ?></span>, <span class="subject--name"><?= $record->subjectCode->name ?></span></td> 
+                                    <td class="student--data" valign="top" style="margin-bottom:3mm;"><span class="subject--code"><?= $record->subject_code ?></span>, <span class="subject--name"><?= $record->subjectCode->subjectCode->name ?></span></td> 
                                 </tr>
                                 <tr>
                                     <td height="10"><!-- blank--></td>
@@ -67,7 +67,7 @@
                                 </tr>
                                 <tr>
                                     <td width="65" valign="top">Subject : </td>
-                                    <td class="student--data" valign="top" style="margin-bottom:3mm;"><span class="subject--code"><?= $record->subject_code ?></span>, <span class="subject--name"><?= $record->subjectCode->name ?></span></td> 
+                                    <td class="student--data" valign="top" style="margin-bottom:3mm;"><span class="subject--code"><?= $record->subject_code ?></span>, <span class="subject--name"><?= $record->subjectCode->subjectCode->name ?></span></td> 
                                 </tr>
                                 <tr>
                                     <td height="10"><!-- blank--></td>
