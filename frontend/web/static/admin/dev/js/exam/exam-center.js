@@ -136,6 +136,51 @@ var ExamCenterController = (function ($) {
                 });
                 return false;
             });
+        },
+        finalSaveAttendance: function(){
+            $('.finalSaveAttendance').on('click', function(){
+                var message;
+                message = "Do you really want to final save student(s) attendance ?";
+                bootbox.confirm({
+                    title: "Confirm",
+                    message: message,
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            $.ajax({
+                                type: 'POST',
+                                url: baseHttpPath + '/exam/attendance/freeze-attendance',
+                                dataType: 'json',
+                                data: {_csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                      window.location = window.location;
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    $().showScreenLoader();
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    $().hideScreenLoader();
+                                }
+                            });
+                        }
+                    }
+                });
+            });
         }
     };
 }(jQuery));
@@ -144,6 +189,7 @@ ExamCenterController.Summary = (function ($) {
     var attachEvents = function () {
         ExamCenterController.markAttendance();
         ExamCenterController.getExamCalendar();
+        ExamCenterController.finalSaveAttendance();
     };
     return {
         init: function () {

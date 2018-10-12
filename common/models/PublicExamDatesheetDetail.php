@@ -18,6 +18,8 @@ use common\models\base\PublicExamDatesheetDetail as BasePublicExamDatesheetDetai
  */
 class PublicExamDatesheetDetail extends BasePublicExamDatesheetDetail
 {
+    const ATTENDANCE_STATUS_FREEZED_YES = 1;
+    const ATTENDANCE_STATUS_FREEZED_NO = 0;
 
     /**
      * @inheritdoc
@@ -108,6 +110,31 @@ class PublicExamDatesheetDetail extends BasePublicExamDatesheetDetail
         ];
         
         return self::findByPublicExamCenterCode($publicExamCenterCode, \yii\helpers\ArrayHelper::merge($params, $queryParams));
+    }
+    
+    public static function checkFreezedAttendance($publicExamCenterCode, $params = [])
+    {
+        $today = date('Y-m-d');
+        $queryParams = [
+            'joinPublicExamDatesheet' => 'innerJoin',
+            'date' => $today,
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+        $data = self::findByPublicExamCenterCode($publicExamCenterCode, \yii\helpers\ArrayHelper::merge($params, $queryParams));
+        
+        if(empty($data)){
+            return false;
+        }
+        
+        $flag = true;
+        
+        foreach ($data as $key => $value) {
+            if($value['attendance_flag'] == self::ATTENDANCE_STATUS_FREEZED_NO){
+                $flag = false;
+            }
+        }
+        
+        return $flag;
     }
     
     public static function getExamCenterDatesheet($params)

@@ -8,10 +8,11 @@ $this->title = 'Student Attendance';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 
 $hasExam = common\models\PublicExamDatesheetDetail::checkTodayExam($publicExamCenterCode, ['existOnly' => TRUE]);
+$hasFreezed = common\models\PublicExamDatesheetDetail::checkFreezedAttendance($publicExamCenterCode);
 
-$messageSentBtn = '';
+$messageSentBtn = ''; $freezBtn = '';
 $message = 'Window closed. No exam scheduled on today.';
-if ($hasExam) {
+if ($hasExam && !$hasFreezed) {
     $messageSentBtn = <<<HTML
 <button class="button blue small right  submitAttendance">Save & Continue</button>
 HTML;
@@ -25,8 +26,16 @@ HTML;
     if ($networkCurrentTime > $publicExamFormat['endTime']['24Format']) {
         $message = "Window closed. System will allow to you mark student(s) attendance between " . $publicExamFormat['startTime']['12Format'] . " - " . $publicExamFormat['endTime']['12Format'];
     }
+    
+if(($dataProvider->getCount() ===  $dataProvider->totalCount) || ($dataProvider->pagination->pageSize * ($dataProvider->pagination->page + 1)) >=  $dataProvider->totalCount){
+    $freezBtn = <<<HTML
+<a class="button red small right  finalSaveAttendance">Freeze Attendance</a>
+HTML;
+        $messageSentBtn = <<<HTML
+<button class="button blue small right  submitAttendance">Save</button>
+HTML;
 }
-
+}
 
 $this->registerJs('ExamCenterController.summary()');
 ?>
@@ -56,7 +65,7 @@ $this->registerJs('ExamCenterController.summary()');
                                             'class' => 'table'
                                         ],
                                         'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                        'layout' => "<div class='badges pull-right'><span class='bg__green badge_color__element'>Present</span><span class='bg__red badge_color__element'>Absent</span><span class='bg__orange badge_color__element'>Unfair</span></div><div class='table-responsive scrolling noFix $noDataClass'>{items}</div>\n<div class='table__bottom-section'>{summary}\n<div class='table__bottom-section--pagination'>{pager}\n</div></div><div class='clearfix'></div><div class='pull-right has-margin-right-20'>$messageSentBtn</div>",
+                                        'layout' => "<div class='badges pull-right'><span class='bg__green badge_color__element'>Present</span><span class='bg__red badge_color__element'>Absent</span><span class='bg__orange badge_color__element'>Unfair</span></div><div class='table-responsive scrolling noFix $noDataClass'>{items}</div>\n<div class='table__bottom-section'>{summary}\n<div class='table__bottom-section--pagination'>{pager}\n</div></div><div class='clearfix'></div><div class='pull-right has-margin-right-20'>$messageSentBtn $freezBtn</div>",
                                         'dataProvider' => $dataProvider,
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [

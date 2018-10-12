@@ -301,6 +301,17 @@ $form = yii\bootstrap\ActiveForm::begin([
                 ?>
             </div>
         </li>
+        <li>
+            <div class="cog-select">
+                <?=
+                    $form->field($model, 'is_doc_reuploaded', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList([1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Doc Reuploaded Status']
+                    )->label(FALSE);
+                ?>
+            </div>
+        </li>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>

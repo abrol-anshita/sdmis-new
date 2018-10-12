@@ -86,7 +86,13 @@ class StudentExamAttendanceForm extends Model
                 if ($isApiRequest) {
                     $attendanceModel->qr_attendance = StudentExamAttendance::IS_QR_ATTENDANCE_YES;
                 }
-                if ($attendanceModel->save(TRUE, ['attendance', 'qr_attendance'])) {
+                if($student['attendance'] == StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR && !empty($student['unfairType'])){
+                    $attendanceModel->unfair_type = $student['unfairType'];
+                }
+                if($student['attendance'] == StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR && !empty($student['remarks'])){
+                    $attendanceModel->remarks = $student['remarks'];
+                }
+                if ($attendanceModel->save(TRUE, ['attendance', 'qr_attendance', 'unfair_type', 'remarks'])) {
                     $this->successRecords++;
                 }else{
                     $this->errors['message'][] = "Enrollment -" . $student['enrollmentNo'] . 'not synced.';

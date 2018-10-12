@@ -225,5 +225,29 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
                     'code' => !empty($code) ? $code : $this->publicExamCenterCode
         ]);
     }
+    
+    public function actionFreezeAttendance()
+    {
+        $notMarkedStudents = StudentExamAttendance::findByExamCenterCode($this->publicExamCenterCode, [
+            'examDate' => date('Y-m-d'),
+            'existOnly' => true,
+            'attendanceIsNull' => true
+        ]);
+        if($notMarkedStudents === true){
+            throw new \components\exceptions\AppException('Please save the attendance of all the student, then freez the attendance.');
+        }
+        
+        $result = StudentExamAttendance::FreezeAttendance([
+            'publicExamCenterCode' => $this->publicExamCenterCode,
+            'examDate' => date('Y-m-d')
+        ]);
+        
+        if($result == false){
+            throw new \components\exceptions\AppException('Something went wrong while saving the data');
+        }
+        
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+        
+    }
 
 }
