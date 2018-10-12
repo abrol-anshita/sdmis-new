@@ -75,20 +75,21 @@ class AuthController extends AppController
      */
     public function actionLogin()
     {
-        if (!Yii::$app->student->isGuest) {
-            return $this->goHome();
-        }
-
-        $model = new \frontend\models\LoginForm();
-        if ($model->load(Yii::$app->request->post()) && $model->login()) {
-            return $this->redirect(['home/dashboard']);
-        }
-        else {
-            $model->password = '';
-            return $this->render('login', [
-                        'model' => $model,
-            ]);
-        }
+        return $this->render('index');
+//        if (!Yii::$app->student->isGuest) {
+//            return $this->goHome();
+//        }
+//
+//        $model = new \frontend\models\LoginForm();
+//        if ($model->load(Yii::$app->request->post()) && $model->login()) {
+//            return $this->redirect(['home/dashboard']);
+//        }
+//        else {
+//            $model->password = '';
+//            return $this->render('login', [
+//                        'model' => $model,
+//            ]);
+//        }
     }
 
     /**
