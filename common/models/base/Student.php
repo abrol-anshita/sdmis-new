@@ -132,6 +132,7 @@ use Yii;
  * @property ExamOnDemand[] $examOnDemands
  * @property Notification[] $notifications
  * @property Notification[] $notifications0
+ * @property StudyCenter $studyCenter
  * @property ListType $residencePlace
  * @property AcademicYear $academicYearCode
  * @property ListType $annualFamilyIncome
@@ -218,6 +219,7 @@ class Student extends \yii\db\ActiveRecord
             [['enrollment_no'], 'unique'],
             [['guid'], 'unique'],
             [['email'], 'unique'],
+            [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
             [['residence_place_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['residence_place_id' => 'id']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['annual_family_income_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['annual_family_income_id' => 'id']],
@@ -421,6 +423,14 @@ class Student extends \yii\db\ActiveRecord
     public function getNotifications0()
     {
         return $this->hasMany(Notification::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyCenter()
+    {
+        return $this->hasOne(StudyCenter::className(), ['id' => 'study_center_id']);
     }
 
     /**
@@ -733,14 +743,6 @@ class Student extends \yii\db\ActiveRecord
     public function getXBoard()
     {
         return $this->hasOne(Board::className(), ['code' => 'x_board']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getStudyCenter()
-    {
-        return $this->hasOne(StudyCenter::className(), ['id' => 'study_center_id']);
     }
 
     /**
