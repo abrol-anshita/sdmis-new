@@ -45,19 +45,16 @@ class StudentController extends \api\controllers\service\base\BaseApiController
         if (empty($postParams) || empty($postParams['enrollmentNo']) || empty($postParams['type'])) {
             return $this->outputResponse($this->badRequest, ['message' => 'Invalid enrollment number.']);
         }
-
+        
         $model = new HallTicketForm;
         $model->type = $postParams['type'];
         $model->roll_number = $postParams['enrollmentNo'];
-        
-        if ($model->search($postParams, true)) {
-            return $this->outputResponse($this->statusCode, $model->errors, [
-                        'message' => 'Student attendance synced successfully.'
-            ]);
+        if ($model->search()) {
+            return $this->outputResponse($this->statusCode, $model->errors, $model->data);
         }
 
         return $this->outputResponse($this->internalServerError, !empty($model->errors) ? $model->errors : [
-                    'message' => 'Sorry, attendance  can not be updated please try again.'
+                    'message' => 'Sorry, Invalid enrollment number or type'
         ]);
     }
 
