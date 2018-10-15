@@ -17,7 +17,7 @@ class HallTicketForm extends Model
 
     public $roll_number;
     public $type;
-    public $data = [];
+    public $data = '';
 
     const TYPE_THEORY = 'theory';
     const TYPE_PRACTICAL = 'practical';
@@ -155,6 +155,7 @@ class HallTicketForm extends Model
             return false;
         }
         
+        $list = [];
         $studentPhoto = self::findStudentPhoto($student['ROLLNO_N']);
         if(!$studentPhoto) {
             if($student['COURSE_CODE'] == Course::SECONDARY) {
@@ -166,57 +167,50 @@ class HallTicketForm extends Model
         }
         
         if(!empty($student['ROLLNO_N'])){
-            $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $student['ROLLNO_N']);
-            $this->data ['enrollmentNo'] = $encrypt->getData();
+            $list ['enrollmentNo'] = $student['ROLLNO_N'];
         }
         if(!empty($student['COURSE_CODE'])){
-            $encrypt = Security::encrypt(Yii::$app->params['hashKey'], Course::getNameByCode($student['COURSE_CODE']));
-            $this->data ['Course'] = $encrypt->getData();
+            $list ['Course'] = Course::getNameByCode($student['COURSE_CODE']);
         }
         if(!empty($student['NAME'])){
-            $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $student['NAME']);
-            $this->data ['Name'] = $encrypt->getData();
+            $list ['Name'] = $student['NAME'];
         }
         if(!empty($student['FNAME'])){
-            $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $student['FNAME']);
-            $this->data ['FatherName'] = $encrypt->getData();
+            $list ['FatherName'] = $student['FNAME'];
         }
         if(!empty($student['CENT'])){
-            $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $student['CENT']);
-            $this->data ['ExamCenterCode'] = $encrypt->getData();
+            $list ['ExamCenterCode'] = $student['CENT'];
         }
         if(!empty($studentPhoto)){
-            $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $studentPhoto);
-            $this->data ['Photo'] = $encrypt->getData();
+            $list ['Photo'] = $studentPhoto;
         }
         if(!empty($student['EX_SUB1'])){
-            $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $student['EX_SUB1'].'-'.$student['SUBNAME1']);
-            $this->data ['subject1'] = $encrypt->getData();
+            $list ['subject1'] = $student['EX_SUB1'].'-'.$student['SUBNAME1'];
         }
         if(!empty($student['EX_SUB2'])){
-            $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $student['EX_SUB2'].'-'.$student['SUBNAME2']);
-            $this->data ['subject2'] = $encrypt->getData();
+            $list ['subject2'] = $student['EX_SUB2'].'-'.$student['SUBNAME2'];
         }
         if(!empty($student['EX_SUB3'])){
-            $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $student['EX_SUB3'].'-'.$student['SUBNAME3']);
-            $this->data ['subject3'] = $encrypt->getData();
+            $list ['subject3'] = $student['EX_SUB3'].'-'.$student['SUBNAME3'];
         }
         if(!empty($student['EX_SUB4'])){
-            $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $student['EX_SUB4'].'-'.$student['SUBNAME4']);
-            $this->data ['subject4'] = $encrypt->getData();
+            $list ['subject4'] = $student['EX_SUB4'].'-'.$student['SUBNAME4'];
         }
         if(!empty($student['EX_SUB5'])){
-            $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $student['EX_SUB5'].'-'.$student['SUBNAME5']);
-            $this->data ['subject5'] = $encrypt->getData();
+            $list ['subject5'] = $student['EX_SUB5'].'-'.$student['SUBNAME5'];
         }
         if(!empty($student['EX_SUB6'])){
-            $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $student['EX_SUB6'].'-'.$student['SUBNAME6']);
-            $this->data ['subject6'] = $encrypt->getData();
+            $list ['subject6'] = $student['EX_SUB6'].'-'.$student['SUBNAME6'];
         }
         if(!empty($student['EX_SUB7'])){
-            $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $student['EX_SUB7'].'-'.$student['SUBNAME7']);
-            $this->data ['subject7'] = $encrypt->getData();
+            $list ['subject7'] = $student['EX_SUB7'].'-'.$student['SUBNAME7'];
         }
+        
+        foreach ($list as $key => $value) {
+            $this->data .= "{$key}={$value}|";
+        }
+        $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $this->data);
+        $this->data = $encrypt->getData();
     }
 
 }
