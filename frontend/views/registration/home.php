@@ -9,15 +9,15 @@ use common\models\Block;
 $this->registerJs('RegistrationController.createUpdate();');
 $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
 ?>
-<div class="onload__wrapper">
+<!--<div class="onload__wrapper">
     <div class="onload__wrapper--content text-center">
         <span class="fa fa-close close"></span>
         <figure> 
-            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/PopUpLateFee700_updatedV5.jpg" class="img-fluid"> 
+            <img src="<?php //echo \Yii::$app->params['staticHttpPath'] ?>/dist/images/PopUpLateFee700_updatedV5.jpg" class="img-fluid"> 
         </figure>
         <button type="submit" class="button blue button--small continue2home button--radius">Continue to home</button>
     </div>
-</div>
+</div>-->
 <div class="streams__wrapper">
     <div class="container">
         <div class="row">
