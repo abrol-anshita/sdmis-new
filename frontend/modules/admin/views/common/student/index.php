@@ -242,7 +242,7 @@ $this->registerJs('CommonStudentController.listing();');
                                     'visible' => (Yii::$app->user->hasAdminRole()),
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        return Html::a("<span class='badge badge-info'><span class='title'>View Detail</span></span>", [yii\helpers\Url::toRoute(['action-log/index', 'guid' => $model->guid])], ['class' => 'FeeDetail', 'title' => 'View Detail', 'target' => '_blank']);
+                                        return Html::a("<span class='badge badge-info'><span class='title'>logs</span></span>", [yii\helpers\Url::toRoute(['activity', 'guid' => $model->guid])], ['class' => 'FeeDetail', 'title' => 'View Detail', 'target' => '_blank']);
                                     }
                                 ],
                                 [

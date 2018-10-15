@@ -16,10 +16,13 @@ class Cache extends \yii\base\Component
     const CACHE_120_SECS = 120;
     const CACHE_300_SECS = 300;
     const CACHE_1000_SECS = 1000;
+    const CACHE_FOR_1DAY = 86400;
 
     public $key;
+    public $class;
     private $cache;
-    protected $cachePeriod = self::CACHE_300_SECS; // 5 min    
+    protected $cachePeriod = self::CACHE_300_SECS; // 5 min 
+    
     protected $enableCaching = false;
     
     public function init()
@@ -54,7 +57,7 @@ class Cache extends \yii\base\Component
     
     private function deleteCache()
     {
-        return $this->cache->unlink($this->key);
+        return $this->cache->delete($this->key);
     }
     
     public function exists()
@@ -87,14 +90,14 @@ class Cache extends \yii\base\Component
         return $this->cache->persist($this->key);
     }
     
-    public function removeModelCache($className)
+    public function removeModelCache()
     {
-        $name = (new \ReflectionClass($className))->getShortName();
-        $cacheList = $this->getKeys($name . "__*");
-        if (!empty($cacheList)) {
-            foreach ($cacheList as $key) {
-                $this->key = $key;
-                $this->delete();
+        if ($this->enableCaching) {
+            $cacheList = $this->getKeys($this->class . "__*");
+            if (!empty($cacheList)) {
+                foreach ($cacheList as $key) {
+                    $this->cache->executeCommand("DEL $key");
+                }
             }
         }
         return TRUE;

@@ -38,7 +38,7 @@ class StudentActivity extends \yii\db\ActiveRecord
             [['student_id', 'application_status', 'user_by', 'created_on'], 'integer'],
             [['device_type'], 'string', 'max' => 20],
             [['ip_address'], 'string', 'max' => 15],
-            [['useragent'], 'string', 'max' => 30],
+            [['useragent'], 'string', 'max' => 255],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
             [['user_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['user_by' => 'id']],
         ];

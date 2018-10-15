@@ -295,4 +295,50 @@ class StudentDocument extends BaseStudentDocument
         return $list;
         
     }
+    
+    /**
+     * 
+     * @param type $studentId
+     * @param type $options
+     * @return string
+     */
+    public static function getStudentPhotoForPublicExamAttendance($options = [])
+    {
+        $enrollmentNo = (isset($options['enrollmentNo'])) ? $options['enrollmentNo'] : '';
+        if(empty($enrollmentNo)){
+           return \Yii::$app->params['student.default.photo'];
+        }
+        
+        $studentPhoto = '';
+        $studentModel = \common\models\Student::findByEnrollment($enrollmentNo);
+        
+        if ($studentModel !== NULL) {
+            $params = [
+                'selectCols' => ['media.cdn_path'],
+                'type' => \common\models\StudentDocument::PHOTO,
+                'joinMedia' => 'innerJoin',
+            ];
+            $documentModel = \common\models\StudentDocument::findByStudentId($studentModel['id'], $params);
+            if($documentModel !== NULL) {
+                $studentPhoto =  $documentModel['cdn_path'];
+            }
+        }
+        
+        if(!$studentPhoto) {
+            if($options['courseCode'] == Course::SECONDARY) {
+               $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sec_photo'].'/'.strtolower($enrollmentNo).'.jpg'; 
+            }
+            else {
+               $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/'.strtolower($enrollmentNo).'.jpg'; 
+            }
+        }
+        
+        $header_response = get_headers($studentPhoto, 1); 
+
+        if ( strpos( $header_response[0], "200" ) != true ){
+            $studentPhoto = Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png';
+        }
+       
+        return $studentPhoto;
+    }
 }

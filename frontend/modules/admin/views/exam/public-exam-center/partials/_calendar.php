@@ -1,0 +1,83 @@
+<?php
+use yii\helpers\ArrayHelper;
+
+?>
+
+<div class="is__calendar-view p-0">
+    <div class="is__calendar-view__header">
+        <div class="is__calendar-view__header--ls"><?= date('F', mktime(0, 0, 0, (int)$month, 1, $year)); ?>, <?= $year ?></div>
+        <div class="is__calendar-view__header--rs">
+            <div class="is__calendar-view__header--rs--arrows">
+                <?php if($month != 1){ ?>
+                    <span class="arrow-prev prev__month" data-id="<?= $prevMonth; ?>"><i class="fa fa-angle-left"></i></span>
+                <?php } ?>
+                <?php if($month != 12){ ?>
+                    <span class="arrow-next next__month" data-id="<?= $nextMonth; ?>"><i class="fa fa-angle-right"></i></span>
+                <?php } ?>
+                
+            </div>
+        </div>
+    </div>
+    <div class="is__calendar-view__scrollable">
+        <div class="is__calendar-view__list">
+            <div class="is__calendar-view__list--days">
+                <ul>
+                    <?php
+                    $headings = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                    foreach ($headings as $heading) {
+                        echo "<li>" . $heading . "</li>";
+                    }
+                    ?>
+                </ul>
+            </div>
+            <?php
+            $running_day = date('w', mktime(0, 0, 0, (int)$month, 1, $year));
+            $days_in_month = date('t', mktime(0, 0, 0, (int)$month, 1, $year));
+            $days_in_this_week = 1;
+            ?>
+            <div class="is__calendar-view__list--days-count withCircle">
+                <ul>
+                    <?php
+                    /* print "blank" days until the first of the current week */
+                    for ($x = 0; $x < $running_day; $x++):
+                        echo '<li class="disabled"><a href="javascript:;"></a></li>';
+                        $days_in_this_week++;
+                    endfor;
+                    ?>
+                    <?php
+                    $day_counter = 0;
+                    for ($list_day = 1; $list_day <= $days_in_month; $list_day++) {
+
+                        $date = date('Y-m-d', mktime(0, 0, 0, (int)$month, $list_day, $year));
+                        $weekday = date('l', strtotime($date));
+                        //echo $weekday; die;
+                        $class = '';
+                        if (ArrayHelper::keyExists($date, $dateSheetData)) {
+                            $class = "bg-success";
+                        }
+                        echo '<li  class="allocation ' . $class . '" data-date="' . date('d-m-Y', mktime(0, 0, 0, (int)$month, $list_day, $year)) . '">'
+                                . '<a href="javascript:;">' . $list_day . '</a></li>';
+
+
+                        if ($running_day == 6) {
+                            $running_day = -1;
+                            $days_in_this_week = 0;
+                        }
+                        $days_in_this_week++;
+                        $running_day++;
+                        $day_counter++;
+                    }
+                    ?>
+                    <?php
+                    /* finish the rest of the days in the week */
+                    if ($days_in_this_week > 1 && $days_in_this_week < 8):
+                        for ($x = 1; $x <= (8 - $days_in_this_week); $x++):
+                            echo'<li class="disabled"><a href="javascript:;"></a></li>';
+                        endfor;
+                    endif;
+                    ?>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

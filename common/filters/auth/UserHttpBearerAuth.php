@@ -17,22 +17,28 @@ class UserHttpBearerAuth extends HttpBearerAuth
      * @inheritdoc
      */
     public $model = [];
-    public $authenticate = [];
+    public $publicExamAuthorization = FALSE;
 
     public function authenticate($user, $request, $response)
     {
-        $authHeader = $request->getHeaders()->get('Authorization');
-        if (isset($this->authenticate['basicAuthorization']) && $this->authenticate['basicAuthorization']) {
-            if (!preg_match('/^Bearer\s+(.*?)$/', $authHeader, $matches) || $authHeader === null) {
-                $this->handleFailure($response);
-            }
-            $userModel = $user->loginByAccessToken($matches[1], get_class($this));
-            if ($userModel === null) {
-                $this->handleFailure($response);
+        $authToken = $request->getHeaders()->get('authToken');
+        if ($this->publicExamAuthorization) {
+            if ($authToken === null) {
+               $this->handleFailure($response);
             }
             
-            $this->model['userModel'] = $userModel;
+            $publicExamCenterFacultyModel = \common\models\PublicExamCenterFaculty::findByAuthToken($authToken);
+            if (empty($publicExamCenterFacultyModel)) {
+                $this->handleFailure($response);
+            }
+
+            if (!\common\models\PublicExamCenterFaculty::isTokenValid($publicExamCenterFacultyModel['auth_token_expiry_at'])) {
+                $this->handleFailure($response);
+            }
+
+            $this->model['PublicExamCenterFacultyModel'] = $publicExamCenterFacultyModel;
         }
+
         return $this->model;
     }
 

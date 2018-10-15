@@ -36,7 +36,7 @@ class Notification extends BaseNotification
             ],
         ];
     }
-    
+
     public function afterSave($insert, $changedAttributes)
     {
         if ($insert) {

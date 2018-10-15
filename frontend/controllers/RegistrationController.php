@@ -65,6 +65,9 @@ class RegistrationController extends AppController {
             $this->studentId = Yii::$app->student->identity->id;
             $this->_studentModel = Yii::$app->student->identity;
         }
+//        if($action->id !== 'home') {
+//            return $this->redirect(\yii\helpers\Url::toRoute(['registration/home']));
+//        }
         return $parentAction;
     }
 
@@ -1009,7 +1012,8 @@ class RegistrationController extends AppController {
         $this->layout = false;
         return $this->render('id-card', [
                     'document' => $document,
-                    'subjects' => $subjects
+                    'subjects' => $subjects,
+                    'model' => $this->_studentModel
         ]);
     }
 

@@ -79,11 +79,11 @@ class Stream extends BaseStream
     
     public static function getStreamDropdown($params = [])
     {
-        $streams = self::findByParams([
+        $streams = self::findByParams(\yii\helpers\ArrayHelper::merge([
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
             'status' => caching\ModelCache::IS_ACTIVE_YES,
             'resultCount' => caching\ModelCache::RETURN_ALL
-        ]);
+        ], $params));
         
         $stream = [];
         foreach ($streams as $list) {

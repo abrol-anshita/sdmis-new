@@ -74,19 +74,19 @@ class Medium extends BaseMedium
         return self::findByParams($params);
     }
     
-    public static function getStudyMediumDropdown($courseCode = NULL)
+    public static function getStudyMediumDropdown($courseCode = NULL, $params =[])
     {
-        $params = [
-            'courseCode' => $courseCode,
-        ];
         $queryParams = [
             'selectCols' => [
                 'medium.code', 'medium.name'
             ],
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
-            'resultCount' => 'all',
+            'resultCount' => 'all'
         ];
+        if(!empty($courseCode)) {
+          $queryParams['courseCode'] = $courseCode;
+        }
         $mediumModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = [];
         if ($mediumModel !== NULL) {

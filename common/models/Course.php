@@ -65,7 +65,7 @@ class Course extends BaseCourse
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
     }
 
-    public static function getCourseDropdown()
+    public static function getCourseDropdown($params = [])
     {
         $courses = self::findByParams([
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,

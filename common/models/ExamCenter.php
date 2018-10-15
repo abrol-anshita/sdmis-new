@@ -14,6 +14,9 @@ class ExamCenter extends BaseExamCenter
 {
     const ATTENDANCE_DOWNLOAD_TIME = '10:00';
     const ATTENDANCE_RECORD_LIMIT = 100;
+    
+    const IS_PUBLIC_EXAM_CENTER_YES = 1;
+    const IS_PUBLIC_EXAM_CENTER_NO = 0;
 
     /**
      * @inheritdoc
@@ -71,7 +74,7 @@ class ExamCenter extends BaseExamCenter
         if (isset($params['districtCode'])) {
             $modelAQ->andWhere($tableName . '.district_code =:districtCode', [':districtCode' => $params['districtCode']]);
         }
-
+        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -95,7 +98,7 @@ class ExamCenter extends BaseExamCenter
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['userId' => $userId, 'joinUserConnection' => TRUE], $params));
     }
     
-     public static function getExamCenterDropdown($params = [])
+    public static function getExamCenterDropdown($params = [])
     {
         $queryParams = [
             'selectCols' => [

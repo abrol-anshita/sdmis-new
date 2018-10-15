@@ -64,7 +64,54 @@ class AdminSidebarWidget extends Widget
         }elseif (Yii::$app->user->hasNepiaCheckerRole()) {
             $this->nepiaCheckerMenu();
         }
+        elseif (Yii::$app->user->hasPublicExamCenterRole()) {
+            $this->publicExamCenterMenu();
+        }
     }
+    
+    public function publicExamCenterMenu()
+    {
+        $this->menu = [
+            'home' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/admin/home/exam-center']),
+                'name' => 'Dashboard'
+            ],
+            'attendance' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => Url::toRoute(['/admin/exam/attendance']),
+                'name' => 'Mark Attendance'
+            ],
+            'attendance' => [
+                'icon' => 'fa fa-window-restore"',
+                'url' => 'javascript:void()',
+                'name' => 'Attendance Sheet',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/exam/attendance/download']),
+                        'name' => 'Download Sheet',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/exam/attendance']),
+                        'name' => 'Mark Attendance',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/exam/public-exam-center/attendance']),
+                        'name' => 'View Attendance',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/exam/public-exam-center/calendar']),
+                        'name' => 'View Calendar',
+                    ]
+                ]
+            ]
+        ];
+    }
+
     public function subAdminMenu()
     {
         $this->menu = [
@@ -105,6 +152,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/student/secrecy']),
                         'name' => 'Export',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/student/attendance']),
+                        'name' => 'Attendance',
                     ]
                 ]
             ];
@@ -395,6 +447,23 @@ class AdminSidebarWidget extends Widget
                     ]
                 ]
             ],
+            'public-exam' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'Public Exam',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-download',
+                        'url' => Url::toRoute(['/admin/exam/attendance/download-attendance']),
+                        'name' => 'Download Sheet'
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/student/attendance']),
+                        'name' => 'View Attendance',
+                    ]
+                ]
+            ],
             'regional' => [
                 'icon' => 'fa fa-ravelry',
                 'url' => Url::toRoute(['/admin/regional/index']),
@@ -464,6 +533,7 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/admin/eservice/index']),
                 'name' => 'E-Service'
             ],
+            
             'master' => [
                 'icon' => 'fa fa-server',
                 'url' => 'javascript:void()',
@@ -637,6 +707,18 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Export',
                     ],
                    
+                ]
+            ],
+            'public-exam' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'Public Exam',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/modules/maker/attendance']),
+                        'name' => 'View Attendance',
+                    ]
                 ]
             ],
         ];

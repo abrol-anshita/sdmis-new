@@ -14,10 +14,12 @@ class BaseApiController extends \yii\rest\Controller
 
     protected $encryption = false;
     protected $statusCode = 200;
-    protected $authentication = false;   // disable authentication for particular action
-    protected $basicAuthorization = true;
+    protected $badRequest = 400;
+    protected $internalServerError = 500;
+    protected $authentication = TRUE;   // disable authentication for particular action
     protected $success = 1;
     protected $failed = 0;
+    protected $hashKey;
 
     public function behaviors()
     {
@@ -25,13 +27,17 @@ class BaseApiController extends \yii\rest\Controller
         if ($this->authentication) {
             $behaviors['authenticator'] = [
                 'class' => \common\filters\auth\UserHttpBearerAuth::className(),
-                'authenticate' => [
-                    'basicAuthorization' => $this->basicAuthorization,
-                ]
+                'publicExamAuthorization' => TRUE,
             ];
         }
 
         return $behaviors;
+    }
+    
+    public function beforeAction($action)
+    {
+        $this->hashKey = Yii::$app->params['hashKey'];
+        return parent::beforeAction($action);
     }
 
     protected function outputResponse($status, $errors = [], $data = [])
@@ -39,7 +45,7 @@ class BaseApiController extends \yii\rest\Controller
         return [
             'status' => $status,
             'errors' => $errors,
-            'data' => $this->encryption($data)
+            'data' => $data
         ];
     }
 

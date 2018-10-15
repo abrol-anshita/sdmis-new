@@ -1,6 +1,12 @@
 <?php
-
 $domain = (isset($_SERVER) && isset($_SERVER['HTTP_HOST'])) ? $_SERVER['HTTP_HOST'] : '';
+$isHttps = (isset($_SERVER) && ((isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') || (isset($_SERVER['HTTPS']) && !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on'))) ? TRUE : FALSE;
+if (!$isHttps && isset($_SERVER) && isset($_SERVER['HTTP_CF_VISITOR']) && strpos($_SERVER['HTTP_CF_VISITOR'], 'https') !== false ) { 
+    $isHttps = TRUE;
+} 
+
+$httpProtocol = ($isHttps) ? 'https' : 'http';
+
 return [
     'adminEmail' => ' cm@nios.ac.in',
     'supportEmail' => 'support@example.com',
@@ -10,20 +16,21 @@ return [
     'upload.dir' => dirname(__FILE__) . '/../../frontend/web/uploads',
     'upload.dir.tempFolderName' => 'temp',
     'upload.dir.paperFolderName' => 'paper',
-    'upload.baseHttpPath' => 'http://' . $domain . '/uploads',
+    'upload.baseHttpPath' => $httpProtocol.'://' . $domain . '/uploads',
     'upload.baseHttpPath.relative' => '/uploads',
     'upload.deletelocalfile.afterUploadToS3' => true,
     'upload.uploadToS3' => FALSE,
+    'staticHttpPath' => $httpProtocol.'://'.$domain.'/static',
     
     // Sending email from name and support email
     'email.fromName' => 'NIOS TEAM',
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '15321478064128',
+    'cacheBustingTimestamp' => '15321478064137',
     'master.password' => 'ispl@nios!20!*!',
     
-    'paginationLimit' => 50,
+    'paginationLimit' => 100,
     
     'amazons3.key' => 'AKIAIXM4YCPKQI23TCWA',//'AKIAJZL7HJBJ7AD24HYDDQ',
     'amazons3.secret' => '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',//'qG8MUZt9g3qbjNM0w0DDF5Jbc1gTQXeuryCHIqD5a2',
@@ -38,56 +45,33 @@ return [
     'paper.downloading.time' => '10:00',
     'ondemand.confirm.date.allow' => '10:00',
 
-    'student.default.photo' => 'http://'.$domain.'/static/dist/pdf/images/student-img-blank.jpg',
-    'student.default.signature' => 'http://'.$domain.'/static/dist/pdf/images/signature-blank.jpg',
+    'student.default.photo' => $httpProtocol.'://'.$domain.'/static/dist/pdf/images/student-img-blank.jpg',
+    'student.default.signature' => $httpProtocol.'://'.$domain.'/static/dist/pdf/images/signature-blank.jpg',
     
     'existing_learner.s3.uri' => 'https://s3.ap-south-1.amazonaws.com/nios-existing-students/',
+    'existing_learner.bucket' => 'nios-existing-students',
     'existing_learner.s3.sec_photo' => 'nios-10ph',
     'existing_learner.s3.sr_sec_photo' => 'nios-12ph',
      
     'payu' => [
-//        'dev' => [
-//            'url' => 'https://test.payu.in/_payment',
-//            'surl' => 'http://'.$domain.'/payment/payu-success',
-//            'furl' => 'http://'.$domain.'/payment/payu-failed',
-//            'surlShortFee' => 'http://'.$domain.'/payment/payu-short-fee-success',
-//            'furlShortFee' => 'http://'.$domain.'/payment/payu-short-fee-failed',
-//            'surlReAppearFee' => 'http://'.$domain.'/payment/payu-reappear-fee-success',
-//            'furlReAppearFee' => 'http://'.$domain.'/payment/payu-reappear-fee-failed',
-//            'merchantID' => 4991634,
-//            'UBI' => [
-//                'merchantKey' => 'gtKFFx',
-//                'merchantSalt' => 'eCwWELxi'
-//            ],
-//            'IDBI' => [
-//                'merchantKey' => 'gtKFFx',
-//                'merchantSalt' => 'eCwWELxi'
-//            ],
-//            'HDFC' => [
-//                'merchantKey' => 'IewMtu',
-//                'merchantSalt' => 'yJ8OC2bS'
-//            ]           
-//        ],
-//        'prod' => [
-            'url' => 'https://secure.payu.in/_payment',
-            'surlShortFee' => 'http://'.$domain.'/payment/payu-short-fee-success',
-            'furlShortFee' => 'http://'.$domain.'/payment/payu-short-fee-failed',
-            'surlReAppearFee' => 'http://'.$domain.'/payment/payu-reappear-fee-success',
-            'furlReAppearFee' => 'http://'.$domain.'/payment/payu-reappear-fee-failed',
-            'merchantID' => 4991634,
-            'UBI' => [
-                'merchantKey' => 'J8nizU',
-                'merchantSalt' => 'jZx9FYGq'
-            ],
-            'IDBI' => [
-                'merchantKey' => 'JZ7wme',
-                'merchantSalt' => 'tbjgYrVZ'
-            ],
-            'HDFC' => [
-                'merchantKey' => 'IewMtu',
-                'merchantSalt' => 'yJ8OC2bS'
-            ]
-//        ]
+        'url' => 'https://secure.payu.in/_payment',
+        'surlShortFee' => $httpProtocol.'://' . $domain . '/payment/payu-short-fee-success',
+        'furlShortFee' => $httpProtocol.'://' . $domain . '/payment/payu-short-fee-failed',
+        'surlReAppearFee' => $httpProtocol.'://' . $domain . '/payment/payu-reappear-fee-success',
+        'furlReAppearFee' => $httpProtocol.'://' . $domain . '/payment/payu-reappear-fee-failed',
+        'merchantID' => 4991634,
+        'UBI' => [
+            'merchantKey' => 'J8nizU',
+            'merchantSalt' => 'jZx9FYGq'
+        ],
+        'IDBI' => [
+            'merchantKey' => 'JZ7wme',
+            'merchantSalt' => 'tbjgYrVZ'
+        ],
+        'HDFC' => [
+            'merchantKey' => 'IewMtu',
+            'merchantSalt' => 'yJ8OC2bS'
+        ]
     ],
     'icici' => [
         'url' => 'https://eazypay.icicibank.com/EazyPG',
@@ -189,5 +173,23 @@ return [
     ],
     'existing.learner.exam.date' => "+1 days",
     'nonexisting.learner.exam.date' => "+2 days",
-    'hashKey' => "eqwewq4234sdvsdffdsfdsfdsf",
+    'hashKey' => "27kozQaXwGuNJ35t",
+    'enableGlobalCaching' => TRUE,
+    
+    //8 Hours in seconds
+    'exam.center.login.time' => 28800,
+    'public.exam' => [
+        'qrCode' => [
+            'startTime' => '13:00',
+            'endTime' => '19:00'
+        ],
+        'startTime' => [
+            '12Format' => '3:00 PM',
+            '24Format' => '15:00'
+        ],
+        'endTime' => [
+            '12Format' => '6:00 PM',
+            '24Format' => '18:00'
+        ],
+    ]
 ];

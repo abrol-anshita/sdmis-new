@@ -40,7 +40,7 @@ class StudentActivitySearch extends \common\models\StudentActivity
      */
     public function search($params)
     {
-        $query = StudentActivity::find();
+        $query = \common\models\StudentActivity::find();
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,

@@ -71,8 +71,9 @@ use Yii;
  * @property int $extra_curricular_id
  * @property int $annual_family_income_id
  * @property int $economically_backward_class_id
- * @property string $persuing_pilot_licence
+ * @property int $persuing_pilot_licence
  * @property string $application_for
+ * @property int $is_toc
  * @property int $previous_board
  * @property string $previous_year_of_passing
  * @property string $previous_roll_number
@@ -108,6 +109,7 @@ use Yii;
  * @property int $is_deleted
  * @property int $is_ftl
  * @property int $is_processed
+ * @property int $beanstalk_job_id
  * @property int $verified_by
  * @property int $rejected_by
  * @property int $approved_by
@@ -118,29 +120,67 @@ use Yii;
  * @property int $created_by
  * @property int $modified_on
  * @property int $created_on
+ * @property string $other_docname
+ * @property string $device_type
+ * @property string $ip_address
+ * @property int $test_district
+ * @property string $test_enrollment_no
+ * @property int $district
+ * @property string $enrollment
  *
+ * @property ActionLog[] $actionLogs
  * @property ExamOnDemand[] $examOnDemands
  * @property Notification[] $notifications
  * @property Notification[] $notifications0
- * @property User $verifiedBy
- * @property User $rejectedBy
- * @property User $approvedBy
  * @property StudyCenter $studyCenter
+ * @property ListType $residencePlace
  * @property AcademicYear $academicYearCode
+ * @property ListType $annualFamilyIncome
+ * @property User $approvedBy
+ * @property BeanstalkJob $beanstalkJob
  * @property Block $blockCode
  * @property Country $countryCode
  * @property Course $courseCode
  * @property Country $crosCountryCode
  * @property District $crosDistrictCode
  * @property State $crosStateCode
+ * @property ListType $disability
+ * @property ListType $disadvantageGroup
  * @property District $districtCode
+ * @property ListType $economicallyBackwardClass
+ * @property Country $examCenterCountry
+ * @property District $examCenterDistrict
+ * @property State $examCenterState
+ * @property ListType $extraCurricular
+ * @property ListType $fatherEducationalQualification
+ * @property ListType $geographicalArea
  * @property Medium $mediumCode
+ * @property ListType $motherEducationalQualification
+ * @property ListType $motherTongue
+ * @property ListType $nationality
+ * @property ListType $orphan
  * @property Board $previousBoard
+ * @property ListType $previousQualification
  * @property Regional $regionalCode
+ * @property User $rejectedBy
+ * @property ListType $religion
+ * @property ListType $socialClass
  * @property State $stateCode
  * @property Stream $streamCode
+ * @property Country $studyCenterCountry
+ * @property District $studyCenterDistrict
+ * @property State $studyCenterState
+ * @property User $verifiedBy
+ * @property Board $xBoard
+ * @property StudyCenter $studyCenter
+ * @property ListType $employment
+ * @property StudentActivity[] $studentActivities
  * @property StudentDocument[] $studentDocuments
+ * @property StudentEservice[] $studentEservices
+ * @property StudentEservice[] $studentEservices0
+ * @property StudentEservice[] $studentEservices1
  * @property StudentFee[] $studentFees
+ * @property StudentPreviousSubject[] $studentPreviousSubjects
  * @property StudentStudyCenter[] $studentStudyCenters
  * @property StudentSubject[] $studentSubjects
  * @property Transaction[] $transactions
@@ -161,39 +201,66 @@ class Student extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['is_toc', 'persuing_pilot_licence', 'academic_year_code', 'stream_code', 'block_code', 'course_code', 'regional_code', 'study_center_id', 'existing_learner', 'country_code', 'state_code', 'district_code', 'medium_code', 'cros_country_code', 'cros_state_code', 'cros_district_code', 'cros_pincode', 'same_as_permanent_address', 'social_class_id', 'is_exserviceman', 'disability_id', 'disadvantage_group_id', 'orphan_id', 'mother_tongue_id', 'nationality_id', 'religion_id', 'previous_qualification_id', 'part_admission', 'father_educational_qualification_id', 'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id', 'annual_family_income_id', 'economically_backward_class_id', 'previous_board', 'x_board', 'is_enrolled_in_science', 'is_email_verified', 'is_mobile_verified', 'exam_center', 'exam_center_country', 'exam_center_state', 'exam_center_district', 'study_center_country', 'study_center_state', 'study_center_district', 'is_books_sent', 'form_step', 'transaction_id', 'application_status', 'pay_status', 'is_nepia', 'command_id', 'is_army_ward', 'is_active', 'is_deleted', 'is_ftl', 'is_processed', 'verified_by', 'rejected_by', 'approved_by', 'verified_on', 'rejected_on', 'approved_on', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
+            [['academic_year_code', 'stream_code', 'block_code', 'course_code', 'regional_code', 'study_center_id', 'existing_learner', 'country_code', 'state_code', 'district_code', 'medium_code', 'cros_country_code', 'cros_state_code', 'cros_district_code', 'cros_pincode', 'same_as_permanent_address', 'social_class_id', 'is_exserviceman', 'disability_id', 'disadvantage_group_id', 'orphan_id', 'mother_tongue_id', 'nationality_id', 'religion_id', 'previous_qualification_id', 'part_admission', 'father_educational_qualification_id', 'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id', 'annual_family_income_id', 'economically_backward_class_id', 'persuing_pilot_licence', 'is_toc', 'previous_board', 'x_board', 'is_enrolled_in_science', 'is_email_verified', 'is_mobile_verified', 'exam_center', 'exam_center_country', 'exam_center_state', 'exam_center_district', 'study_center_country', 'study_center_state', 'study_center_district', 'is_books_sent', 'form_step', 'transaction_id', 'application_status', 'pay_status', 'is_nepia', 'command_id', 'is_army_ward', 'is_active', 'is_deleted', 'is_ftl', 'is_processed', 'beanstalk_job_id', 'verified_by', 'rejected_by', 'approved_by', 'verified_on', 'rejected_on', 'approved_on', 'modified_by', 'created_by', 'modified_on', 'created_on', 'test_district', 'district'], 'integer'],
+            [['stream_code', 'course_code', 'name', 'father_name', 'mother_name', 'date_of_birth', 'gender', 'mobile_no'], 'required'],
             [['date_of_birth', 'publisher_download_date', 'registration_date'], 'safe'],
             [['gender', 'publishers_comments'], 'string'],
             [['guid'], 'string', 'max' => 40],
-            [['reference_no'], 'string', 'max' => 12],
+            [['reference_no', 'test_enrollment_no', 'enrollment'], 'string', 'max' => 12],
             [['identity_type', 'identity_no', 'enrollment_no', 'dispatch_date'], 'string', 'max' => 50],
             [['auth_key'], 'string', 'max' => 32],
-            [['api_auth_token', 'password_hash', 'password_reset_token', 'name', 'father_name', 'mother_name', 'email', 'house_number', 'street', 'village', 'pincode', 'cros_house_number', 'cros_street', 'cros_village', 'guardian_name'], 'string', 'max' => 255],
-            [['aadhaar_number', 'previous_roll_number', 'x_passing_year', 'x_roll_number'], 'string', 'max' => 20],
+            [['api_auth_token', 'password_hash', 'password_reset_token', 'name', 'father_name', 'mother_name', 'email', 'house_number', 'street', 'village', 'pincode', 'cros_house_number', 'cros_street', 'cros_village', 'guardian_name', 'other_docname'], 'string', 'max' => 255],
+            [['aadhaar_number', 'previous_roll_number', 'x_passing_year', 'x_roll_number', 'device_type'], 'string', 'max' => 20],
             [['mobile_no'], 'string', 'max' => 10],
             [['std_code', 'telephone', 'cros_std_code', 'cros_telephone'], 'string', 'max' => 11],
             [['application_for', 'previous_year_of_passing', 'book_status', 'post_office', 'tracking_no'], 'string', 'max' => 100],
+            [['ip_address'], 'string', 'max' => 15],
             [['reference_no'], 'unique'],
             [['enrollment_no'], 'unique'],
             [['guid'], 'unique'],
             [['email'], 'unique'],
-            [['verified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['verified_by' => 'id']],
-            [['rejected_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['rejected_by' => 'id']],
-            [['approved_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['approved_by' => 'id']],
             [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
+            [['residence_place_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['residence_place_id' => 'id']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
+            [['annual_family_income_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['annual_family_income_id' => 'id']],
+            [['approved_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['approved_by' => 'id']],
+            [['beanstalk_job_id'], 'exist', 'skipOnError' => true, 'targetClass' => BeanstalkJob::className(), 'targetAttribute' => ['beanstalk_job_id' => 'id']],
             [['block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['block_code' => 'code']],
             [['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['country_code' => 'code']],
             [['course_code'], 'exist', 'skipOnError' => true, 'targetClass' => Course::className(), 'targetAttribute' => ['course_code' => 'code']],
             [['cros_country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['cros_country_code' => 'code']],
             [['cros_district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['cros_district_code' => 'code']],
             [['cros_state_code'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['cros_state_code' => 'code']],
+            [['disability_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['disability_id' => 'id']],
+            [['disadvantage_group_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['disadvantage_group_id' => 'id']],
             [['district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['district_code' => 'code']],
+            [['economically_backward_class_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['economically_backward_class_id' => 'id']],
+            [['exam_center_country'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['exam_center_country' => 'code']],
+            [['exam_center_district'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['exam_center_district' => 'code']],
+            [['exam_center_state'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['exam_center_state' => 'code']],
+            [['extra_curricular_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['extra_curricular_id' => 'id']],
+            [['father_educational_qualification_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['father_educational_qualification_id' => 'id']],
+            [['geographical_area_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['geographical_area_id' => 'id']],
             [['medium_code'], 'exist', 'skipOnError' => true, 'targetClass' => Medium::className(), 'targetAttribute' => ['medium_code' => 'code']],
+            [['mother_educational_qualification_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['mother_educational_qualification_id' => 'id']],
+            [['mother_tongue_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['mother_tongue_id' => 'id']],
+            [['nationality_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['nationality_id' => 'id']],
+            [['orphan_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['orphan_id' => 'id']],
             [['previous_board'], 'exist', 'skipOnError' => true, 'targetClass' => Board::className(), 'targetAttribute' => ['previous_board' => 'code']],
+            [['previous_qualification_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['previous_qualification_id' => 'id']],
             [['regional_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_code' => 'code']],
+            [['rejected_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['rejected_by' => 'id']],
+            [['religion_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['religion_id' => 'id']],
+            [['social_class_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['social_class_id' => 'id']],
             [['state_code'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['state_code' => 'code']],
             [['stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Stream::className(), 'targetAttribute' => ['stream_code' => 'code']],
+            [['study_center_country'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['study_center_country' => 'code']],
+            [['study_center_district'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['study_center_district' => 'code']],
+            [['study_center_state'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['study_center_state' => 'code']],
+            [['verified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['verified_by' => 'id']],
+            [['x_board'], 'exist', 'skipOnError' => true, 'targetClass' => Board::className(), 'targetAttribute' => ['x_board' => 'code']],
+            [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
+            [['employment_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['employment_id' => 'id']],
         ];
     }
 
@@ -269,6 +336,7 @@ class Student extends \yii\db\ActiveRecord
             'economically_backward_class_id' => Yii::t('app', 'Economically Backward Class ID'),
             'persuing_pilot_licence' => Yii::t('app', 'Persuing Pilot Licence'),
             'application_for' => Yii::t('app', 'Application For'),
+            'is_toc' => Yii::t('app', 'Is Toc'),
             'previous_board' => Yii::t('app', 'Previous Board'),
             'previous_year_of_passing' => Yii::t('app', 'Previous Year Of Passing'),
             'previous_roll_number' => Yii::t('app', 'Previous Roll Number'),
@@ -304,6 +372,7 @@ class Student extends \yii\db\ActiveRecord
             'is_deleted' => Yii::t('app', 'Is Deleted'),
             'is_ftl' => Yii::t('app', 'Is Ftl'),
             'is_processed' => Yii::t('app', 'Is Processed'),
+            'beanstalk_job_id' => Yii::t('app', 'Beanstalk Job ID'),
             'verified_by' => Yii::t('app', 'Verified By'),
             'rejected_by' => Yii::t('app', 'Rejected By'),
             'approved_by' => Yii::t('app', 'Approved By'),
@@ -314,7 +383,22 @@ class Student extends \yii\db\ActiveRecord
             'created_by' => Yii::t('app', 'Created By'),
             'modified_on' => Yii::t('app', 'Modified On'),
             'created_on' => Yii::t('app', 'Created On'),
+            'other_docname' => Yii::t('app', 'Other Docname'),
+            'device_type' => Yii::t('app', 'Device Type'),
+            'ip_address' => Yii::t('app', 'Ip Address'),
+            'test_district' => Yii::t('app', 'Test District'),
+            'test_enrollment_no' => Yii::t('app', 'Test Enrollment No'),
+            'district' => Yii::t('app', 'District'),
+            'enrollment' => Yii::t('app', 'Enrollment'),
         ];
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getActionLogs()
+    {
+        return $this->hasMany(ActionLog::className(), ['student_id' => 'id']);
     }
 
     /**
@@ -344,17 +428,33 @@ class Student extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getVerifiedBy()
+    public function getStudyCenter()
     {
-        return $this->hasOne(User::className(), ['id' => 'verified_by']);
+        return $this->hasOne(StudyCenter::className(), ['id' => 'study_center_id']);
     }
 
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getRejectedBy()
+    public function getResidencePlace()
     {
-        return $this->hasOne(User::className(), ['id' => 'rejected_by']);
+        return $this->hasOne(ListType::className(), ['id' => 'residence_place_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAcademicYearCode()
+    {
+        return $this->hasOne(AcademicYear::className(), ['code' => 'academic_year_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAnnualFamilyIncome()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'annual_family_income_id']);
     }
 
     /**
@@ -368,17 +468,9 @@ class Student extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getStudyCenter()
+    public function getBeanstalkJob()
     {
-        return $this->hasOne(StudyCenter::className(), ['id' => 'study_center_id']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getAcademicYearCode()
-    {
-        return $this->hasOne(AcademicYear::className(), ['code' => 'academic_year_code']);
+        return $this->hasOne(BeanstalkJob::className(), ['id' => 'beanstalk_job_id']);
     }
 
     /**
@@ -432,9 +524,81 @@ class Student extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
+    public function getDisability()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'disability_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getDisadvantageGroup()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'disadvantage_group_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
     public function getDistrictCode()
     {
         return $this->hasOne(District::className(), ['code' => 'district_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getEconomicallyBackwardClass()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'economically_backward_class_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getExamCenterCountry()
+    {
+        return $this->hasOne(Country::className(), ['code' => 'exam_center_country']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getExamCenterDistrict()
+    {
+        return $this->hasOne(District::className(), ['code' => 'exam_center_district']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getExamCenterState()
+    {
+        return $this->hasOne(State::className(), ['code' => 'exam_center_state']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getExtraCurricular()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'extra_curricular_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getFatherEducationalQualification()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'father_educational_qualification_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getGeographicalArea()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'geographical_area_id']);
     }
 
     /**
@@ -448,6 +612,38 @@ class Student extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
+    public function getMotherEducationalQualification()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'mother_educational_qualification_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getMotherTongue()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'mother_tongue_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getNationality()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'nationality_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getOrphan()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'orphan_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
     public function getPreviousBoard()
     {
         return $this->hasOne(Board::className(), ['code' => 'previous_board']);
@@ -456,9 +652,41 @@ class Student extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
+    public function getPreviousQualification()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'previous_qualification_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
     public function getRegionalCode()
     {
         return $this->hasOne(Regional::className(), ['code' => 'regional_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getRejectedBy()
+    {
+        return $this->hasOne(User::className(), ['id' => 'rejected_by']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getReligion()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'religion_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSocialClass()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'social_class_id']);
     }
 
     /**
@@ -480,6 +708,62 @@ class Student extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
+    public function getStudyCenterCountry()
+    {
+        return $this->hasOne(Country::className(), ['code' => 'study_center_country']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyCenterDistrict()
+    {
+        return $this->hasOne(District::className(), ['code' => 'study_center_district']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyCenterState()
+    {
+        return $this->hasOne(State::className(), ['code' => 'study_center_state']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getVerifiedBy()
+    {
+        return $this->hasOne(User::className(), ['id' => 'verified_by']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getXBoard()
+    {
+        return $this->hasOne(Board::className(), ['code' => 'x_board']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getEmployment()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'employment_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentActivities()
+    {
+        return $this->hasMany(StudentActivity::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
     public function getStudentDocuments()
     {
         return $this->hasMany(StudentDocument::className(), ['student_id' => 'id']);
@@ -488,9 +772,41 @@ class Student extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
+    public function getStudentEservices()
+    {
+        return $this->hasMany(StudentEservice::className(), ['created_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentEservices0()
+    {
+        return $this->hasMany(StudentEservice::className(), ['modified_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentEservices1()
+    {
+        return $this->hasMany(StudentEservice::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
     public function getStudentFees()
     {
         return $this->hasMany(StudentFee::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentPreviousSubjects()
+    {
+        return $this->hasMany(StudentPreviousSubject::className(), ['student_id' => 'id']);
     }
 
     /**

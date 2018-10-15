@@ -31,17 +31,12 @@ class Country extends BaseCountry
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
-            \components\behaviors\GuidBehavior::className()
+            \components\behaviors\GuidBehavior::className(),
+            \components\behaviors\ModelCacheBehavior::className()
         ];
     }
     
-//    public function afterSave($insert, $changedAttributes)
-//    {
-//       (new \common\components\caching\base\Cache)->removeModelCache(self::className());
-//        return parent::afterSave($insert, $changedAttributes);
-//    }
-
-        public function attributeLabels()
+    public function attributeLabels()
     {
         $baseAttr = parent::attributeLabels();
         $myArrs = [
