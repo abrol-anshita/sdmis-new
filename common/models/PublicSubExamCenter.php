@@ -1,0 +1,109 @@
+<?php
+
+namespace common\models;
+
+use Yii;
+use common\models\base\PublicSubExamCenter as BasePublicSubExamCenter;
+
+/**
+ * Description of PublicSubExamCenter
+ *
+ * @author Pawan Kumar
+ */
+class PublicSubExamCenter extends BasePublicSubExamCenter
+{
+
+    /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ],
+            \components\behaviors\GuidBehavior::className()
+        ];
+    }
+
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName . '.*');
+        }
+
+        if (isset($params['code'])) {
+            $modelAQ->andWhere($tableName . '.code =:code', [':code' => $params['code']]);
+        }
+
+        if (isset($params['guid'])) {
+            $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
+        }
+
+        if (isset($params['publicExamCenterCode'])) {
+            $modelAQ->andWhere($tableName . '.public_exam_center_code =:publicExamCenterCode', [':publicExamCenterCode' => $params['publicExamCenterCode']]);
+        }
+        
+        if (isset($params['joinPublicExamCenter'])) {
+            $modelAQ->{$params['joinPublicExamCenter']}('public_exam_center', 'public_exam_center.code = public_sub_exam_center.public_exam_center_code');
+            
+            if (isset($params['regionalCode'])) {
+                $modelAQ->andWhere('public_exam_center.regional_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
+            }
+        }
+
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+
+    public static function findByCode($code, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
+    }
+
+    public static function findByGuid($guid, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
+    }
+
+    public static function findByPublicExamCenterCode($publicExamCenterCode, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['publicExamCenterCode' => $publicExamCenterCode], $params));
+    }
+    
+    /**
+     * get sub exam-center drop-down
+     * @param type $params
+     * @return type
+     */
+    public static function getExamCenterCodeDropdown($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'public_sub_exam_center.code', 'public_exam_center.name'
+            ],
+            'joinPublicExamCenter' => 'innerJoin',
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+        ];
+
+        $examCenterModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if ($examCenterModel !== NULL) {
+            foreach ($examCenterModel as $examCenter) {
+                $list[$examCenter['code']] = $examCenter['name'] . ' - ' . $examCenter['code'];
+            }
+        }
+        
+        return $list;
+    }
+
+}

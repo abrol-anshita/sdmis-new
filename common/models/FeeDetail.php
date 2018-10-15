@@ -98,6 +98,9 @@ class FeeDetail extends BaseFeeDetail
             'add_subject' => 'Add Subject', 
             'change_subject' => 'Change Subject', 
             'add_toc' => 'Add TOC', 
+            'application_form_fee' => 'Application form fees',
+            'postal_fee' => 'Postal fees',
+            'duplicate_document' => 'Duplicate Document',
         ];
     }
 }

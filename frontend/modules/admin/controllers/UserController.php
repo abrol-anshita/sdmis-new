@@ -60,7 +60,7 @@ class UserController extends AdminController
 
         // Bind User Role Also
         $params = [
-            'selectCols' => ['regional_code', 'exam_center_code'],
+            'selectCols' => ['regional_code', 'exam_center_code', 'public_exam_center_code', 'study_center_id'],
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ];
         $userConnectionModel = \common\models\UserConnection::findByUserId($userModel->id, $params);

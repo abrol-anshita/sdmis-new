@@ -46,7 +46,8 @@ class MessageTemplateSearch extends MessageTemplate
      */
     public function search($params)
     {
-        $query = MessageTemplate::find();
+        $query = MessageTemplate::find()
+                ->where('type =:type', ['type' => $this->type]);
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -60,13 +61,10 @@ class MessageTemplateSearch extends MessageTemplate
             $query->andWhere('message_template.is_active=:status', [':status' => $this->status]);
         }
 
-        if (isset($this->type) && !empty($this->type)) {
-            $query->andWhere('message_template.type=:type', [':type' => $this->type]);
-        }
-
         $query->andWhere(['is_deleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
         $query->andFilterWhere(['like', 'title', $this->title]);
 
+        
         return $dataProvider;
     }
 

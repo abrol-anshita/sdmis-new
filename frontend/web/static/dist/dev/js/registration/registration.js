@@ -1472,7 +1472,7 @@ RegistrationController.CreateUpdate = (function ($) {
                         error = true;
                         $('#ExamCenterForm').submit();
                     } else {
-                        alert('Please select exam centers for all your main subjects');
+                        alert('Please select exam centers for atleast one subjects');
                     }
                 }
             });

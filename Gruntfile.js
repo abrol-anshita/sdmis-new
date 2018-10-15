@@ -55,6 +55,7 @@ module.exports = function (grunt) {
                         "frontend/web/static/dist/plugins/jquery.redirect/jquery.redirect.js", 
                         "frontend/web/static/admin/dist/vendors/fancybox/dist/jquery.fancybox.min.js", 
                         "frontend/web/static/admin/dist/vendors/highcharts/highcharts.js", 
+                        "frontend/web/static/admin/dist/vendors/codemirror/codemirror.js", 
                         "frontend/web/static/admin/dist/js/app.js", 
                         "frontend/web/static/admin/dev/js/common/home.js", 
                         "frontend/web/static/admin/dev/js/common/status.js", 
@@ -67,6 +68,7 @@ module.exports = function (grunt) {
                         "frontend/web/static/admin/dev/js/common/flash-message.js", 
                         "frontend/web/static/admin/dev/js/common/uploadfile.js", 
                         "frontend/web/static/admin/dev/js/common/student.js", 
+                        "frontend/web/static/admin/dev/js/common/template.js", 
                         "frontend/web/static/admin/dev/js/location/location.js", 
                         "frontend/web/static/admin/dev/js/academic-year/academic-year.js", 
                         "frontend/web/static/admin/dev/js/block-date/block-date.js", 
@@ -78,7 +80,9 @@ module.exports = function (grunt) {
                         "frontend/web/static/admin/dev/js/verifier/verifier.js", 
                         "frontend/web/static/admin/dev/js/mpdd/mpdd.js", 
                         "frontend/web/static/admin/dev/js/csc-wallet/csc-wallet.js",
-                        "frontend/web/static/admin/dev/js/examcenter/admin-exam-center.js"
+                        "frontend/web/static/admin/dev/js/examcenter/admin-exam-center.js",
+                        "frontend/web/static/admin/dev/js/exam/attendance.js",
+                        "frontend/web/static/admin/dev/js/exam/exam-center.js"
                     ],
                     'frontend/web/static/dist/deploy/app.min.js': [
                         "frontend/web/static/dist/plugins/jquery/js/jquery.min.js",
@@ -94,6 +98,7 @@ module.exports = function (grunt) {
                         "frontend/web/static/dist/js/app.js",
                         "frontend/web/static/dist/dev/js/common/uploadfile.js",
                         "frontend/web/static/dist/dev/js/registration/registration.js",
+                        "frontend/web/static/dist/dev/js/eservice/eservice.js",
                         "frontend/web/static/dist/dev/js/common/yii.js", 
                         "frontend/web/static/dist/dev/js/common/yii.gridView.js", 
                         "frontend/web/static/dist/dev/js/common/jquery.pjax.js", 
@@ -118,7 +123,8 @@ module.exports = function (grunt) {
                         "frontend/web/static/admin/dist/vendors/dropzone/css/dropzone.css",
                         "frontend/web/static/admin/dist/vendors/toaster/toastr.css",
                         "frontend/web/static/admin/dist/vendors/multiselect-bootstrap/dist/css/bootstrap-select.min.css",
-                        "frontend/web/static/admin/dist/vendors/fancybox/dist/jquery.fancybox.min.css"
+                        "frontend/web/static/admin/dist/vendors/fancybox/dist/jquery.fancybox.min.css",
+                        "frontend/web/static/admin/dist/vendors/codemirror/codemirror.css"
                     ],
                     'frontend/web/static/dist/deploy/app.min.css': [
                         "frontend/web/static/dist/css/vendors.css",
@@ -139,5 +145,5 @@ module.exports = function (grunt) {
     grunt.loadNpmTasks('grunt-contrib-watch');
 
     // Default task(s).
-    grunt.registerTask('default', ['uglify', 'cssmin']);
+    grunt.registerTask('default', ['uglify', 'cssmin', 'sass']);
 };

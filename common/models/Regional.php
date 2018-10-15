@@ -26,10 +26,11 @@ class Regional extends BaseRegional
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
-            \components\behaviors\GuidBehavior::className()
+            \components\behaviors\GuidBehavior::className(),
+            \components\behaviors\ModelCacheBehavior::className()
         ];
     }
-
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();

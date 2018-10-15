@@ -153,6 +153,10 @@ class StudentFee extends BaseStudentFee
                     'resultCount' => 'all',
                     'isToc' => 1
         ]);
+        
+        $onDemandSubjects = \common\models\ExamOnDemand::findByStudentId(Yii::$app->student->identity->id, [
+                    'resultCount' => 'all'
+        ]);
 
         if (empty($subjects)) {
             throw new \components\exceptions\AppException('Subjects Not found !!');
@@ -165,6 +169,7 @@ class StudentFee extends BaseStudentFee
         $changeSubjectCount = count(array_diff_key($subjects, $previousSubjects));
         $additionalSubjectCount = $mainSubjectsCount - 5;
         $totalSubjectCount = $mainSubjectsCount + $previousTocSubjectsCount;
+        $onDemandSubjectsCount = count($onDemandSubjects);
         $lateDays = self::calculateLateDays();
 //        print"<pre>";var_dump($totalSubjectCount);die;
         $list = [];
@@ -381,14 +386,23 @@ class StudentFee extends BaseStudentFee
                     $list[$value['fee_type_id']][] = $mainSubjectsCount;
                     $totalFees += $amount;
                 }
-
-                if ($value['fee_type_id'] == 'exam_fee_per_subject') {
-                    $list[$value['fee_type_id']][] = $amount = ($value['amount'] * $mainSubjectsCount);
-                    $list[$value['fee_type_id']][] = $value['amount'];
-                    $list[$value['fee_type_id']][] = $mainSubjectsCount;
-                    $totalFees += $amount;
+                
+                if(in_array(Yii::$app->student->identity->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])){
+                    if ($value['fee_type_id'] == 'exam_fee_per_subject' && $onDemandSubjectsCount > 0) {
+                        $list[$value['fee_type_id']][] = $amount = ($value['amount'] * $onDemandSubjectsCount);
+                        $list[$value['fee_type_id']][] = $value['amount'];
+                        $list[$value['fee_type_id']][] = $onDemandSubjectsCount;
+                        $totalFees += $amount;
+                    }
+                }else{
+                    if ($value['fee_type_id'] == 'exam_fee_per_subject' && $mainSubjectsCount > 0) {
+                        $list[$value['fee_type_id']][] = $amount = ($value['amount'] * $mainSubjectsCount);
+                        $list[$value['fee_type_id']][] = $value['amount'];
+                        $list[$value['fee_type_id']][] = $mainSubjectsCount;
+                        $totalFees += $amount;
+                    }
                 }
-
+                
                 if ($value['fee_type_id'] == 'practical_fee_per_subject' && $practicalSubjectsCount > 0) {
                     $list[$value['fee_type_id']][] = $amount = ($value['amount'] * $practicalSubjectsCount);
                     $list[$value['fee_type_id']][] = $value['amount'];

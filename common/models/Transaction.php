@@ -62,6 +62,16 @@ class Transaction extends BaseTransaction
             ],
         ];
     }
+    
+    public function afterSave($insert, $changedAttributes)
+    {
+        if (\Yii::$app->id == 'app-frontend') {
+            // Send email notification to student regrading payment
+            \Yii::$app->email->sendTransactionSuccessEmail($this->id);
+        }
+        
+        return parent::afterSave($insert, $changedAttributes);
+    }
 
     private static function findByParams($params = [])
     {
@@ -117,8 +127,6 @@ class Transaction extends BaseTransaction
             $modelAQ->andWhere(['IN', $tableName.'.status', $params['inPayStatus']]);
         }
 
-       
-        
         if (isset($params['likeTransactionId'])) {
           $modelAQ->andFilterWhere(['like', $tableName.'.transaction_id', $params['likeTransactionId']]);
         }
@@ -169,6 +177,11 @@ class Transaction extends BaseTransaction
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
     }
 
+     public static function findByStudentFeeId($studentFeeId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentFeeId' => $studentFeeId], $params));
+    }
+    
     public static function findByType($type, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['type' => $type], $params));

@@ -5,23 +5,30 @@ namespace common\models;
 use Yii;
 use common\models\base\Eservice as BaseEservice;
 
-
 /**
  * Description of Eservice
  *
  * @author Anshita
  */
-class Eservice extends BaseEservice
-{
+class Eservice extends BaseEservice {
+
     const ADMISSION = 1;
     const EXAMINATION = 2;
     const ADD_SUBJECT = 1;
-    
+    const PASS_CERTIFICATE = 2;
+    const PROVISIONAL_CERTIFICATE = 3;
+    const MIGRATION_CERTIFICATE = 4;
+    const MARK_SHEET = 5;
+    const IDENTITY_CARD = 6;
+    const DELIVERY_BY_HAND = 1;
+    const DELIVERY_BY_POST = 2;
+    const POSTAL_FEE = 50;
+    const APPLICATION_FEE = 50;
+
     /**
      * @inheritdoc
      */
-    public function behaviors()
-    {
+    public function behaviors() {
         return [
             [
                 'class' => \yii\behaviors\TimestampBehavior::className(),
@@ -34,100 +41,155 @@ class Eservice extends BaseEservice
         ];
     }
 
-    private static function findByParams($params = [])
-    {
+    private static function findByParams($params = []) {
         $modelAQ = self::find();
         $tableName = self::tableName();
 
         if (isset($params['selectCols']) && !empty($params['selectCols'])) {
             $modelAQ->select($params['selectCols']);
-        }
-        else {
-            $modelAQ->select($tableName.'.*');
+        } else {
+            $modelAQ->select($tableName . '.*');
         }
 
         if (isset($params['id'])) {
-            $modelAQ->andWhere($tableName.'.id =:id', [':id' => $params['id']]);
+            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
         }
 
         if (isset($params['guid'])) {
-            $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
+            $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
         }
         if (isset($params['type'])) {
-            $modelAQ->andWhere($tableName.'.type =:type', [':type' => $params['type']]);
+            $modelAQ->andWhere($tableName . '.type =:type', [':type' => $params['type']]);
         }
-        
-        if (isset($params['title'])) {
-            $modelAQ->andWhere($tableName.'.title =:title', [':title' => $params['title']]);
-        }
-        
-        if (isset($params['joinEServiceDetail'])) {
-            $modelAQ->innerJoin('eservice_detail', 'eservice_detail.eservice_id = eservice.id');
-            $modelAQ->andWhere('eservice_detail.with_effect_date >=:withEffectDate', [':withEffectDate' => date('Y-m-d')]);
-        }
-        
 
+        if (isset($params['title'])) {
+            $modelAQ->andWhere($tableName . '.title =:title', [':title' => $params['title']]);
+        }
+
+        if (isset($params['joinEserviceDetail'])) {
+            $modelAQ->innerJoin('eservice_detail', 'eservice_detail.eservice_id = eservice.id');
+            $modelAQ->andWhere('eservice_detail.with_effect_date <=:withEffectDate', [':withEffectDate' => date('Y-m-d')]);
+            $modelAQ->andWhere('eservice_detail.is_active =:isActive', [':isActive' => caching\ModelCache::IS_ACTIVE_YES]);
+            $modelAQ->andWhere('eservice_detail.is_deleted =:isDeleted', [':isDeleted' => caching\ModelCache::IS_DELETED_NO]);
+        }
+
+        //echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
-    
-    public static function findById($id, $params = [])
-    {
+
+    public static function findById($id, $params = []) {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
 
-    public static function findByGuid($guid, $params = [])
-    {
+    public static function findByGuid($guid, $params = []) {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
-    
-    public static function findByKeys($params = [])
-    {
+
+    public static function findByKeys($params = []) {
         return self::findByParams($params);
     }
-    
-    public static function getTypeList()
-    {
+
+    public static function getTypeList() {
         return [
             self::ADMISSION => 'Admission',
             self::EXAMINATION => 'Examination',
         ];
     }
-    
-    public static function getAllEservices($params = [])
-    {
+
+    public static function getAllEservices($params = []) {
         $queryParams = [
             'selectCols' => [
-                'title', 'eservice.id', 'eservice_detail.fee'
+                'title', 'eservice.id', 'eservice_detail.fee', 'eservice.guid'
             ],
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultCount' => 'all',
-            'joinEServiceDetail' => TRUE
+            'joinEserviceDetail' => TRUE,
+            'orderBy' => ['eservice_detail.id' => SORT_DESC]
         ];
         $eservices = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         return $eservices;
     }
-    
-    public static function checkMaximumSubjectValidation($mainSubjectsCount, $tocSubjectsCount){
-        $courseCode =  Yii::$app->student->identity->course_code;
-        if(Yii::$app->student->identity->part_admission == ListType::PART_ADMISSION_NO){
-           $courseMaxSubjects = Course::getCourseMaximumSubjects($courseCode);
-        }else{
-           $courseMaxSubjects = Course::getCoursePartAdmissionMaxSubjects($courseCode); 
+
+    public static function checkMaximumSubjectValidation($mainSubjectsCount, $tocSubjectsCount) {
+        $courseCode = Yii::$app->student->identity->course_code;
+        if (Yii::$app->student->identity->part_admission == ListType::PART_ADMISSION_NO) {
+            $courseMaxSubjects = Course::getCourseMaximumSubjects($courseCode);
+        } else {
+            $courseMaxSubjects = Course::getCoursePartAdmissionMaxSubjects($courseCode);
         }
-        if($mainSubjectsCount + $tocSubjectsCount > $courseMaxSubjects){
+        if ($mainSubjectsCount + $tocSubjectsCount > $courseMaxSubjects) {
             return false;
         }
         return true;
     }
-    
-     public static function calculateEserviceFees($eserviceId, $noOfUnits){
+
+    public static function calculateEserviceFees($eserviceId, $noOfUnits, $deliveryType = null) {
         $feeDetails = EserviceDetail::findByEserviceId($eserviceId);
         $totalFees = $noOfUnits * $feeDetails['fee'];
-        $eserviceFeeDetails['totalFee'] = $totalFees;
-        $eserviceFeeDetails['unitRate'] = $feeDetails['fee'];
-        $eserviceFeeDetails['noOfUnits'] = $noOfUnits;
+        $eserviceFeeDetails['eservice_fee']['totalFee'] = $totalFees;
+        $eserviceFeeDetails['eservice_fee']['unitRate'] = $feeDetails['fee'];
+        $eserviceFeeDetails['eservice_fee']['noOfUnits'] = $noOfUnits;
+        
+        //Postal Fee
+        if($deliveryType == Eservice::DELIVERY_BY_POST){
+            $eserviceFeeDetails['postal_fee']['totalFee'] = Eservice::POSTAL_FEE;
+            $eserviceFeeDetails['postal_fee']['unitRate'] = Eservice::POSTAL_FEE;
+            $eserviceFeeDetails['postal_fee']['noOfUnits'] = 1;
+            $totalFees = $totalFees + Eservice::POSTAL_FEE;
+        }
+        
+        
+        $eserviceFeeDetails['application_form_fee']['totalFee'] = Eservice::APPLICATION_FEE;
+        $eserviceFeeDetails['application_form_fee']['unitRate'] = Eservice::APPLICATION_FEE;
+        $eserviceFeeDetails['application_form_fee']['noOfUnits'] = 1;
+        $totalFees = $totalFees + Eservice::APPLICATION_FEE;
+        
+        $eserviceFeeDetails['totalFees'] = $totalFees;
         return $eserviceFeeDetails;
     }
+
+    public static function getDuplicateDocuments() {
+        return [
+            self::PASS_CERTIFICATE => 'Duplicate copy of the Pass Certificate',
+            self::PROVISIONAL_CERTIFICATE => 'Duplicate Provisional Certificate',
+            self::MIGRATION_CERTIFICATE => 'Duplicate Migration Certificate',
+            self::MARK_SHEET => 'Duplicate Mark Sheet',
+            self::IDENTITY_CARD => 'Duplicate Identity Card'
+        ];
+    }
+
+    public static function getDocumentList($guid){
+         $result = Eservice::find()
+                ->select(array('eservice.title', 'eservice.id'))
+                ->andWhere('eservice.guid = :guid', [':guid' => $guid])
+                ->AsArray()->all();
+        $lists = [];
+        foreach($result as $list) {
+            $lists[$list['id']] = $list['title'];
+        }
+        
+        return $lists;
+    }
     
+    public static function getDeliveryType() {
+        return [
+            self::DELIVERY_BY_HAND => 'By Hand',
+            self::DELIVERY_BY_POST => 'By Post',
+        ];
+    }
+    
+    public static function getList(){
+         $result = Eservice::find()
+                ->select(array('eservice.title', 'eservice.id'))
+//                ->andWhere('eservice.is_active = :is_active', [':is_active' => Eservice::IS_])
+                ->AsArray()->all();
+        $lists = [];
+        foreach($result as $list) {
+            $lists[$list['id']] = $list['title'];
+        }
+        
+        return $lists;
+    }
+
 }

@@ -54,8 +54,8 @@
                             @include flexbox();
                             @include align-items(center);
                             @include justify-content(center);
-/*                            height: 90px;
-                            @include padding(15px 10px);*/
+                            /*                            height: 90px;
+                                                        @include padding(15px 10px);*/
                             background: $white none repeat scroll 0 0;
                             font-size: ($baseFontSize * 1) + 4;
                             position: relative;
@@ -84,8 +84,8 @@
                             cursor: not-allowed;
                         }
                         &.active, &.active a {
-/*                            background: lighten($green,8%) none repeat scroll 0 0;
-                            color: $white;*/ 
+                            /*                            background: lighten($green,8%) none repeat scroll 0 0;
+                                                        color: $white;*/ 
                         }
                         &.active {
                             a {
@@ -94,34 +94,34 @@
                                 border-radius: 100%; 
                                 width: 40px; 
                                 height: 40px;
-                                
+
                                 &:hover, &:focus {
                                     border-color: lighten($green,8%);
                                 }
                             }
-/*                            &:after {
-                                content:'';
-                                display: block;
-                                width: 40px;
-                                height: 4px;
-                                background: lighten($green,8%) none repeat scroll 0 0;
-                                position: absolute;
-                                bottom: 10px;
-                                left: 0;
-                            }*/
+                            /*                            &:after {
+                                                            content:'';
+                                                            display: block;
+                                                            width: 40px;
+                                                            height: 4px;
+                                                            background: lighten($green,8%) none repeat scroll 0 0;
+                                                            position: absolute;
+                                                            bottom: 10px;
+                                                            left: 0;
+                                                        }*/
                             &.date--selected {
                                 background: darken($green,5%) none repeat scroll 0 0; 
                                 color: $white;
-/*                                a {
-                                    
-                                    color: white; 
-                                    &:after { 
-                                        display: none; 
-                                    }
-                                }*/
+                                /*                                a {
+                                                                    
+                                                                    color: white; 
+                                                                    &:after { 
+                                                                        display: none; 
+                                                                    }
+                                                                }*/
                             } 
                         } 
-                        
+
                         &:hover {
                             cursor: pointer;
                             a {
@@ -138,6 +138,25 @@
                     color: $white;
                     @include padding(12px 10px);
                 }
+            }
+            &--days-count {
+                &.withCircle {
+                    ul {
+                        li { 
+                            &.bg-success {
+                                background: #8ec577 none repeat scroll 0 0;
+                                a {
+                                    width: 40px;
+                                    height: 40px;
+                                    background: #8ec577 none repeat scroll 0 0; 
+                                    border-radius: 100%;
+                                    line-height: 3.6; 
+                                    color: $white;  
+                                }
+                            }
+                        }
+                    }
+                } 
             }
         }
     }

@@ -8,6 +8,7 @@ use yii\helpers\Json;
 use common\models\Student;
 use common\models\Stream;
 use common\models\Permission;
+use common\models\StudentActivity;
 /**
  * Description of StudentController
  *
@@ -25,6 +26,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
     use \frontend\modules\admin\controllers\traits\StudentTrait;
     use \frontend\modules\admin\controllers\traits\StudentPhotoTrait;
     use \frontend\modules\admin\controllers\traits\StudentExportTrait;
+    use \frontend\modules\admin\controllers\traits\StudentAttendanceTrait;
+    use \frontend\modules\admin\controllers\traits\StudentActivityTrait;
     
     public function beforeAction($action)
     {
@@ -46,6 +49,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             $model->approved = $this->approved;
             $model->unpaid = $this->unpaid;
             $dataProvider = $model->search(\Yii::$app->request->queryParams);
+           
             return $this->render((!$this->approved ? 'index' : 'approved'), [
                         'searchModel' => $model,
                         'dataProvider' => $dataProvider
@@ -244,6 +248,12 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 ];
 
                 (new \common\models\Notification)->saveNotification($data);
+                
+                (new StudentActivity)->saveLog([
+                    'student_id' => $model->id,
+                    'application_status' => $model->application_status,
+                    'user_by' => Yii::$app->user->id
+                ]);
             }
         }
         catch (\Exception $ex) {
@@ -327,16 +337,11 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
-        $model = Student::findByGuid($guid, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-        ]);
-        if ($model === NULL) {
-            throw new \yii\web\HttpException("Invalid Student!");
-        }
+        $model = $this->findByModel($guid);
         if ($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID) {
             $transaction = \Yii::$app->db->beginTransaction();
             try {
-                $deleteAllRelatedData = $model->getAllStudentRelatedData($model);
+                $model->getAllStudentRelatedData($model);
                 $model->delete();
                 $this->setSuccessMessage('Student deleted successfully.');
                 $transaction->commit();
@@ -518,10 +523,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         }
 
         try {
-            $model->rejected_by = Yii::$app->user->id;
-            $model->rejected_on = time();
             $model->application_status = Student::APPLICATION_STATUS_REJECTED;
-            if($model->save(TRUE, ['rejected_by', 'rejected_on', 'application_status'])) {
+            if($model->save(TRUE, ['application_status'])) {
                 $data = [
                     'student_id' => $model->id,
                     'type' => \common\models\Notification::TYPE_REJECT_ADMISSION,
@@ -529,6 +532,12 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                     'user_created_by' => Yii::$app->user->id
                 ];
                 (new \common\models\Notification)->saveNotification($data);
+                
+                (new StudentActivity)->saveLog([
+                    'student_id' => $model->id,
+                    'application_status' => $model->application_status,
+                    'user_by' => Yii::$app->user->id
+                ]);
             }
         }
         catch (\Exception $ex) {
@@ -538,6 +547,67 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
     
+    public function actionBulkConfirmAdmission()
+    {
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['students']) || empty($postParams['students'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        $messages = [];
+        foreach ($postParams['students'] as $studentId) {
+            $studentModel = Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+            if ($studentModel == NULL) {
+                $messages[] = "Student ID -$studentId doesn't exist.";
+                continue;
+            }
+
+            if (\common\models\StudentDocument::isRejectedDocument($studentModel->id)) {
+                $messages[] = "Student :- $studentModel->name cannot assign enrollment due to rejected documents.";
+                continue;
+            }
+
+            if (\yii\helpers\ArrayHelper::isIn($studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+                $messages[] = "Student :- $studentModel->name admission has been already approved.";
+                continue;
+            }
+            $transaction = \Yii::$app->db->beginTransaction();
+            try {
+                $studentModel->application_status = Student::APPLICATION_STATUS_APPROVED;
+                $updateAttr = ['application_status'];
+                if ($studentModel->save(TRUE, $updateAttr)) {
+                    if ($studentModel->stream_code === Stream::STREAM_1CODE) {
+                        (new Student)->assignFirstStreamEnrollment($studentModel->id);
+                    }
+                    elseif ($studentModel->stream_code === Stream::STREAM_2CODE) {
+                        (new Student)->assignSecondStreamEnrollment($studentModel->id);
+                    }
+                    else {
+                        (new Student)->generateOtherStreamEnrollment($studentModel->id);
+                    }
+                    
+                    (new StudentActivity)->saveLog([
+                        'student_id' => $studentModel->id,
+                        'application_status' => $studentModel->application_status,
+                        'user_by' => Yii::$app->user->id
+                    ]);
+                }
+                $transaction->commit();
+            }
+            catch (\Exception $ex) {
+                $transaction->rollBack();
+                $messages[] = "Student :- $studentModel->name raised error:-" . $ex->getMessage();
+                continue;
+            }
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
+    }
+
     public function actionVerifyAdmission()
     {
         $postParams = Yii::$app->request->post();
@@ -569,10 +639,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             if ($model->application_status == \common\models\Student::APPLICATION_STATUS_VERIFIED) {
                 throw new \components\exceptions\AppException('Oops! Student admission has been already verified.');
             }
-            $model->verified_by = Yii::$app->user->id;
-            $model->verified_on = time();
             $model->application_status = \common\models\Student::APPLICATION_STATUS_VERIFIED;
-            $updateAttr = ['verified_by', 'verified_on', 'application_status'];
+            $updateAttr = ['application_status'];
         }
         
         if (Yii::$app->user->hasMakerRole() 
@@ -603,10 +671,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 throw new \components\exceptions\AppException('Oops! Student admission has been already approved.');
             }
             
-            $model->approved_by = Yii::$app->user->id;
-            $model->approved_on = time();
             $model->application_status = $applicationStatus;
-            $updateAttr = ['approved_by', 'approved_on', 'application_status'];
+            $updateAttr = ['application_status'];
         }
 
         $transaction = \Yii::$app->db->beginTransaction();
@@ -667,6 +733,12 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                     ];
                     (new \common\models\Notification)->saveNotification($data);
                 }
+                
+                (new StudentActivity)->saveLog([
+                    'student_id' => $model->id,
+                    'application_status' => $model->application_status,
+                    'user_by' => Yii::$app->user->id
+                ]);
             }
             $transaction->commit();
         }
@@ -738,7 +810,6 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             }
         }
         catch (\Exception $ex) {
-            print_r($ex->getMessage());die;
             throw new \components\exceptions\AppException($ex->getMessage());
         }
 
@@ -747,7 +818,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
 
     public function findByModel($guid)
     {
-        $stdParams['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
+        $stdParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             $stdParams['inStreamCode'] = [
                 \common\models\Stream::STREAM_1CODE,
@@ -980,10 +1051,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 throw new \components\exceptions\AppException('Oops! Student admission has been already pending.');
             }
             
-            $model->verified_by = NULL;
-            $model->verified_on = NULL;
             $model->application_status = Student::APPLICATION_STATUS_PENDING;
-            $updateAttr = ['verified_by', 'verified_on', 'application_status'];
+            $updateAttr = ['application_status'];
         }
 
         $transaction = \Yii::$app->db->beginTransaction();
@@ -1006,6 +1075,12 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                             'user_created_by' => Yii::$app->user->id
                         ];
                         (new \common\models\Notification)->saveNotification($data);
+                        
+                        (new StudentActivity)->saveLog([
+                            'student_id' => $model->id,
+                            'application_status' => $model->application_status,
+                            'user_by' => Yii::$app->user->id
+                        ]);
                 }
             }
             $transaction->commit();

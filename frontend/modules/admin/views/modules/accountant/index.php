@@ -12,6 +12,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider,
                 'title' => $this->title,
+                'url' => 'modules/accountant',
                 'actionUrl' => 'modules/accountant/view-details',
                 'searchUrl' => 'modules/accountant/index',
                 'exportUrl' => 'modules/accountant/download',

@@ -74,22 +74,22 @@ class AcademicYear extends BaseAcademicYear
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
     
-    public static function getAcademicYearDropdown()
+    public static function getAcademicYearDropdown($params = [])
     {
-        $academicYears = self::findByParams([
-            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
-            'status' => caching\ModelCache::IS_ACTIVE_YES,
-            'resultCount' => caching\ModelCache::RETURN_ALL
-        ]);
-        
-        $academicYear = [];
-        foreach($academicYears as $list) {
-            $academicYear[$list['code']] = $list['name'];
+        $academicYearModel = self::findByParams(\yii\helpers\ArrayHelper::merge([
+                            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+                            'status' => caching\ModelCache::IS_ACTIVE_YES,
+                            'resultCount' => caching\ModelCache::RETURN_ALL
+                                ], $params));
+
+        $academicYearArr = [];
+        foreach ($academicYearModel as $academicYear) {
+            $academicYearArr[$academicYear['code']] = $academicYear['name'];
         }
-        
-        return $academicYear;
+
+        return $academicYearArr;
     }
-    
+
     public static function getActiveAcademicYearCode()
     {
         $academicYear = self::findByParams([

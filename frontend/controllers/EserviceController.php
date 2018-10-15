@@ -3,7 +3,6 @@
 namespace frontend\controllers;
 
 use Yii;
-use common\models\caching\ModelCache;
 use common\models\Eservice;
 use yii\helpers\ArrayHelper;
 
@@ -12,24 +11,27 @@ use yii\helpers\ArrayHelper;
  *
  * @author Anshita
  */
-class EserviceController extends AppController {
+class EserviceController extends AppController
+{
 
-    private $studentId = 0;
+    private $studentId = NULL;
 
-    public function beforeAction($action) {
-        $model = new \common\models\Eservice;
+    public function beforeAction($action)
+    {
+
         $parentAction = parent::beforeAction($action);
-        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 0 && !in_array($action->id, ['add-subject'])) {
+        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 0 && !in_array($action->id, ['add-subject', 'duplicate-document', 'get-address', 'duplicate-document-receipt'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
+
         if (!Yii::$app->student->isGuest) {
             $this->studentId = Yii::$app->student->identity->id;
-            //$this->_studentModel = Yii::$app->student->identity;
         }
         return $parentAction;
     }
 
-    public function actionAddSubject() {
+    public function actionAddSubject()
+    {
         $streamCode = Yii::$app->student->identity->stream_code;
         if ($streamCode == \common\models\Stream::STREAM_2CODE) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
@@ -50,7 +52,7 @@ class EserviceController extends AppController {
                 $this->setErrorMessage('Before payment please select a payment method.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
             }
-            
+
             $temp = $this->_getNewSubjects($subjects);
             $newSubjectsCount = count($temp);
 
@@ -120,7 +122,8 @@ class EserviceController extends AppController {
         ]);
     }
 
-    private function _getNewSubjects($subjects) {
+    private function _getNewSubjects($subjects)
+    {
         $temp = array();
         foreach ($subjects as $subject) {
             if (isset($subject['subjects']) && is_array($subject['subjects']) && !empty($subject['subjects'])) {
@@ -133,7 +136,8 @@ class EserviceController extends AppController {
                         );
                     }
                 }
-            } else {
+            }
+            else {
                 if (isset($subject['subjects']) && !empty($subject['subjects'])) {
                     $temp[] = array(
                         "student_id" => Yii::$app->student->identity->id,
@@ -144,6 +148,109 @@ class EserviceController extends AppController {
             }
         }
         return $temp;
+    }
+
+    public function actionDuplicateDocument($guid)
+    {
+        $payStatus = Yii::$app->student->identity->pay_status;
+        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+        $model = new \frontend\models\DuplicateDocumentForm;
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
+            $postParams = Yii::$app->request->post();
+            $paymentType = $postParams['paymentMethod'];
+            $eserviceId = $model->document_type;
+            $noOfUnits = 1;
+            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+            $params = [];
+            $studentData = [];
+
+            if ($model->enrollment_no) {
+                $params['enrollmentNumber'] = $model->enrollment_no;
+            }
+
+            $studentModel = \common\models\Student::findByKeys($params);
+
+            if (empty($studentModel)) {
+                throw new \components\exceptions\AppException('No student found with the given details !!', 404);
+            }
+
+            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, $model->delivery_type);
+            // Save Student Fee & Student Fee Detail
+            $feesData = array();
+            $feesData = $eserviceFees;
+            $feesData['duplicate_document'] = $eserviceFees['eservice_fee'];
+            unset($feesData['eservice_fee']);
+
+            $temp = array();
+            $temp['eservice_id'] = $eserviceId;
+            $temp['student_id'] = Yii::$app->student->identity->id;
+            $temp['delivery_mode'] = $model->delivery_type;
+            $temp['document'] = $model->document_type;
+            $studentEservices[] = $temp;
+
+            $feesData['otherDetails'] = json_encode($studentEservices);
+            $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+            $params['student_fee_id'] = $studentFeeId;
+            $params['no_of_units'] = $noOfUnits;
+            $params['payment_method'] = $postParams['paymentMethod'];
+            $params['fees'] = $eserviceFees['totalFees'];
+            if (!Yii::$app->session->getIsActive()) {
+                Yii::$app->session->open();
+            }
+            Yii::$app->session['eserviceParams'] = $params;
+            Yii::$app->session->close();
+            $this->redirect('/payment/payu-eservice-payment');
+        }
+        return $this->render('duplicate-document', [
+                    'model' => $model,
+                    'guid' => $guid
+        ]);
+    }
+
+    public function actionGetAddress()
+    {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            if (empty($postData['enrollmentNo'])) {
+                throw new \components\exceptions\AppException('Invalid Args !!');
+            }
+            $student = \common\models\Student::findByEnrollment($postData['enrollmentNo'], [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+            ]);
+            $data = [];
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            if (empty($student)) {
+                $data = [
+                    'existEnrollment' => 0,
+                ];
+                return $data;
+            }
+            if (!empty($student)) {
+                $address = $student->cros_house_number . ', ' .
+                        $student->cros_street . ', ' .
+                        $student->cros_village . ', ' .
+                        $student->crosDistrictCode->name . ', ' .
+                        $student->crosStateCode->name . ', ' .
+                        $student->crosCountryCode->name . ', ' .
+                        $student->cros_pincode . ', ';
+                $data = [
+                    'existEnrollment' => 1,
+                    'address' => $address
+                ];
+                return $data;
+            }
+            return $data = [
+                'existEnrollment' => 0,
+            ];
+        }
+    }
+
+    public function actionDuplicateDocumentReceipt($receipt)
+    {
+        $paymentDetails = \common\models\StudentEservice::getTransactionDetails($receipt);
+        return $this->renderPartial('duplicate-document-receipt', ['paymentDetails' => $paymentDetails]);
     }
 
 }

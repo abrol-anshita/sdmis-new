@@ -68,6 +68,50 @@ class ScriptController extends \yii\console\Controller
             }//die('here');
         }
     }
+    
+    public function actionAddPublicExamCenterUser()
+    {
+        $successCount = 0;
+        $publicExamCenters = \common\models\PublicExamCenter::find()->select('code')->asArray()->all();
+        foreach($publicExamCenters as $key => $examCenter){
+            $userConnectionExist = \common\models\UserConnection::find()
+                    ->where(['public_exam_center_code' => $examCenter['code']])
+                    ->asArray()
+                    ->one();
+            if(!empty($userConnectionExist)){
+                continue;
+            }
+            
+            $model = new \frontend\modules\admin\models\UserForm;
+            $model->username = $examCenter['code'];
+            $model->firstname = 'Exam Center';
+            $model->lastname = 'N/A';
+            $model->email = "exam{$key}@exam.com";
+            $model->status = \common\models\caching\ModelCache::IS_ACTIVE_YES;
+            
+            $examOriginal = (new \yii\db\Query())
+                ->select(['cent_login', 'password'])
+                ->from('center_original')
+                ->where(['cent_login' => $examCenter['code']])
+                ->one();
+            
+            if(!empty($examOriginal)){
+                $model->password = $examOriginal['password'];
+            }else{
+                $model->password = $examCenterCode.'@2018';
+            }
+            
+            $model->verifypassword = $model->password;
+            $model->role_id = \common\models\Role::ROLE_PUBLIC_EXAM_CENTER;
+            $model->public_exam_center_code = $examCenter['code'];
+            
+            if($model->validate() && $model->save()){
+                $successCount++;
+            }
+        }
+        echo "{$successCount} public exam center users added";
+        exit();
+    }
 
 }
 

@@ -111,11 +111,22 @@ $form = ActiveForm::begin([
         <div class="col-md-6 col-sm-6 col-xs-12 examCenter <?= (isset($model->exam_center_code) && !empty($model->exam_center_code)) ? '' : 'hide' ?>">
             <div class="cog-select">
                 <?=
-                        $form->field($model, 'exam_center_code', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList(common\models\ExamCenter::getExamCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Exam Center']
-                        )->label('Exam Center');
+                    $form->field($model, 'exam_center_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\ExamCenter::getExamCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Exam Center']
+                    )->label('Exam Center');
+                ?>
+            </div>
+        </div>
+        <div class="col-md-6 col-sm-6 col-xs-12 publicExamCenter <?= (isset($model->public_exam_center_code) && !empty($model->public_exam_center_code)) ? '' : 'hide' ?>">
+            <div class="cog-select">
+                <?=
+                    $form->field($model, 'public_exam_center_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\PublicExamCenter::getExamCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Public Exam Center']
+                    )->label('Public Exam Center');
                 ?>
             </div>
         </div>

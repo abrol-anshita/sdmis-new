@@ -18,7 +18,6 @@ class PaymentController extends HomeController
 {
 
     private $payuObj;
-    private $iciciObj;
     private $studentId = 0;
     private $_studentModel = NULL;
     const PAYMENT_SUCCESS = 'success';
@@ -240,6 +239,7 @@ class PaymentController extends HomeController
             if (empty($fees)) {
                 throw new AppException("Sorry, No student re-appear fees details found.");
             }
+
             
             $params = [
                 'payuObj' => $this->payuObj,
@@ -248,6 +248,7 @@ class PaymentController extends HomeController
                 'totalFees' => $fees,
                 'studentFeesId' => $studentFeesId,
                 'productinfo' => $feeParams['moduleType'],
+
             ];
             
             $transactionData = Transaction::InsertTransactionData($params);
@@ -386,6 +387,7 @@ class PaymentController extends HomeController
             $transactionModel->response = \yii\helpers\Json::encode($params);
             if ($transactionModel->save() && $params['status'] == self::PAYMENT_SUCCESS) {
                 Student::processAfterShortFeePayment($transactionModel->student_fees_id);
+                Yii::$app->email->sendTransactionSuccessEmail($transactionModel->id);
             }
 
             $transaction->commit();
@@ -460,7 +462,11 @@ class PaymentController extends HomeController
                 }
 
                 // add record in examOnDemand
+
                 \common\models\ExamOnDemand::addReappearRecord($studentFeesModel->other_details);
+                
+                \Yii::$app->email->sendTransactionSuccessEmail($transactionModel->id);
+
             }
 
 
@@ -469,9 +475,7 @@ class PaymentController extends HomeController
             $session->setFlash($message['type'], $message['message']);
             $session->remove($payuSessionKey);
             $session->remove(Yii::$app->student->identity->id . '-' . StudentFee::MODULE_RE_APPEAR . '-data');
-
-            // Send email notification to student regrading payment
-            Yii::$app->email->sendPaymentSuccessEmail(Yii::$app->student->identity->id);
+  
         }
         catch (Exception $ex) {
             $transaction->rollBack();
@@ -658,143 +662,143 @@ class PaymentController extends HomeController
      * @return type
      * @throws \components\exceptions\AppException
      */
-    public function actionIciciPayment()
-    {
-        $transactionModel = new Transaction;
-        $orderId = $transactionModel->createTransactionId('IC');
+//    public function actionIciciPayment()
+//    {
+//        $transactionModel = new Transaction;
+//        $orderId = $transactionModel->createTransactionId('IC');
+//
+//        $fees = Yii::$app->session->get(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_REGISTRATION);
+//        $studentFeesId = Yii::$app->session->get(Yii::$app->student->identity->id . '-' . 'studentFeeId');
+//        if (empty($fees)) {
+//            throw new AppException("Oops! Student fee details doesn't exists.");
+//        }
+//
+//        $transaction = \Yii::$app->db->beginTransaction();
+//        try {
+//
+//            $amount = $fees;
+//            $studentId = \Yii::$app->student->identity->id;
+//            $mandatory_fields = $orderId . "|" . $this->iciciObj->submerchantKey . "|" . $amount;
+//
+//            $course = \Yii::$app->student->identity->course_code;
+//            $optional_fields = $orderId . "|" . \Yii::$app->student->identity->id . "|" . $course . "|" . \Yii::$app->student->identity->stream_code;
+//
+//            // Start Encrypted Form 
+//            $enc_ref_no = $this->iciciObj->aes128Encrypt($orderId, $this->iciciObj->aesKey);
+//            $enc_amount = $this->iciciObj->aes128Encrypt($amount, $this->iciciObj->aesKey);
+//            $enc_submerchant_id = $this->iciciObj->aes128Encrypt($this->iciciObj->submerchantKey, $this->iciciObj->aesKey);
+//            $enc_return_url = $this->iciciObj->aes128Encrypt($this->iciciObj->response, $this->iciciObj->aesKey);
+//            $enc_paymode = $this->iciciObj->aes128Encrypt($this->iciciObj->paymentMode, $this->iciciObj->aesKey);
+//            $enc_mandacory_fields = $this->iciciObj->aes128Encrypt($mandatory_fields, $this->iciciObj->aesKey);
+//            $enc_optional_fields = $this->iciciObj->aes128Encrypt($optional_fields, $this->iciciObj->aesKey);
+//
+//            $postParams['merchantid'] = $this->iciciObj->merchantKey;
+//            $postParams['optional fields'] = $enc_optional_fields;
+//            $postParams['Reference No'] = $enc_ref_no;
+//            $postParams['transaction amount'] = $enc_amount;
+//            $postParams['submerchantid'] = $enc_submerchant_id;
+//            $postParams['returnurl'] = $enc_return_url;
+//            $postParams['paymode'] = $enc_paymode;
+//            $postParams['mandatory fields'] = $enc_mandacory_fields;
+//
+//            $transactionData = [
+//                'transaction_id' => $orderId,
+//                'type' => Transaction::TYPE_ICICI,
+//                'student_fees_id' => $studentFeesId,
+//                'status' => Transaction::TYPE_STATUS_FOR_CREATED,
+//                'amount' => $amount,
+//                'student_id' => $studentId,
+//            ];
+//
+//            $transactionId = $transactionModel->createTransaction($transactionData);
+//            if (!$transactionId) {
+//                throw new \components\exceptions\AppException("Sorry, While processing payment has been raise error. Please try again.");
+//            }
+//
+//            $transaction->commit();
+//        }
+//        catch (\Exception $ex) {
+//            $transaction->rollBack();
+//        }
+//
+//        $this->iciciObj->getPaymentUrl($postParams);
+////        'https://eazypay.icicibank.com/EazyPG?merchantid=166859&mandatory fields=' . $enrt_mandacory_fields1 . '&optional fields=' . $enrt_optional_fieldss . '&returnurl=' . $enrt_return_url . '&Reference No=' . $enrt_ref_nol . '&submerchantid=' . $enr1_sub_merchant_id . '&transaction amount=' . $enrt_amount1 . '&paymode=' . $enrt_paymode;
+////        $this->redirect('https://eazypay.icicibank.com/EazyPG?'.$url);
+//        return $this->renderPartial('icici-redirect', [
+//                    'action' => $this->iciciObj->url,
+//                    'paramList' => $this->iciciObj->postData //$postParams //
+//        ]);
+//    }
+//
+//    public function actionIciciResponse()
+//    {
+//        $params = Yii::$app->request->post();
+//        $iciciSessionKey = $params["ReferenceNo"];
+//        if (!Yii::$app->session->has($iciciSessionKey)) {
+//            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
+//        }
+//
+//        $transactionId = Yii::$app->session->get($iciciSessionKey);
+//        if (empty($transactionId)) {
+//            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
+//        }
+//
+//        $transaction = \Yii::$app->db->beginTransaction();
+//
+//        try {
+//
+//
+//            $message = [
+//                'type' => 'error',
+//                'message' => 'Payment declined by icici due to cancelation or some error. please try again.'
+//            ];
+//
+//            $status = Transaction::TYPE_STATUS_FAILED;
+//            if (in_array($params['Response_Code'], ['E000', 'E006'])) {
+//                $message = ['type' => 'success', 'message' => 'Payment has been recieved successfully.'];
+//                $status = Transaction::TYPE_STATUS_PAID;
+//            }
+//
+//            $transactionModel = Transaction::findById($transactionId, [
+//                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+//            ]);
+//
+//            $transactionModel->response_amount = $params['amount'];
+//            $transactionModel->response = $params['amount'];
+//            $transactionModel->status = $status;
+//            $transactionModel->response = \yii\helpers\Json::encode($params);
+//            $transactionModel->save();
+//
+//            $transaction->commit();
+//            Yii::$app->session->setFlash($message['type'], $message['message']);
+//            Yii::$app->session->remove($iciciSessionKey);
+//            Yii::$app->session->remove(Yii::$app->student->identity->id . '-' . StudentFee::MODULE_REGISTRATION);
+//            Yii::$app->session->remove(Yii::$app->student->identity->id . '-' . 'studentFeeId');
+//        }
+//        catch (\Exception $ex) {
+//            $transaction->rollBack();
+//            Yii::$app->session->remove($iciciSessionKey);
+//            throw new AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
+//        }
+//
+//        return $this->render('thank-you', ['transactionId' => $transactionId]);
+//    }
 
-        $fees = Yii::$app->session->get(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_REGISTRATION);
-        $studentFeesId = Yii::$app->session->get(Yii::$app->student->identity->id . '-' . 'studentFeeId');
-        if (empty($fees)) {
-            throw new AppException("Oops! Student fee details doesn't exists.");
-        }
-
-        $transaction = \Yii::$app->db->beginTransaction();
-        try {
-
-            $amount = $fees;
-            $studentId = \Yii::$app->student->identity->id;
-            $mandatory_fields = $orderId . "|" . $this->iciciObj->submerchantKey . "|" . $amount;
-
-            $course = \Yii::$app->student->identity->course_code;
-            $optional_fields = $orderId . "|" . \Yii::$app->student->identity->id . "|" . $course . "|" . \Yii::$app->student->identity->stream_code;
-
-            // Start Encrypted Form 
-            $enc_ref_no = $this->iciciObj->aes128Encrypt($orderId, $this->iciciObj->aesKey);
-            $enc_amount = $this->iciciObj->aes128Encrypt($amount, $this->iciciObj->aesKey);
-            $enc_submerchant_id = $this->iciciObj->aes128Encrypt($this->iciciObj->submerchantKey, $this->iciciObj->aesKey);
-            $enc_return_url = $this->iciciObj->aes128Encrypt($this->iciciObj->response, $this->iciciObj->aesKey);
-            $enc_paymode = $this->iciciObj->aes128Encrypt($this->iciciObj->paymentMode, $this->iciciObj->aesKey);
-            $enc_mandacory_fields = $this->iciciObj->aes128Encrypt($mandatory_fields, $this->iciciObj->aesKey);
-            $enc_optional_fields = $this->iciciObj->aes128Encrypt($optional_fields, $this->iciciObj->aesKey);
-
-            $postParams['merchantid'] = $this->iciciObj->merchantKey;
-            $postParams['optional fields'] = $enc_optional_fields;
-            $postParams['Reference No'] = $enc_ref_no;
-            $postParams['transaction amount'] = $enc_amount;
-            $postParams['submerchantid'] = $enc_submerchant_id;
-            $postParams['returnurl'] = $enc_return_url;
-            $postParams['paymode'] = $enc_paymode;
-            $postParams['mandatory fields'] = $enc_mandacory_fields;
-
-            $transactionData = [
-                'transaction_id' => $orderId,
-                'type' => Transaction::TYPE_ICICI,
-                'student_fees_id' => $studentFeesId,
-                'status' => Transaction::TYPE_STATUS_FOR_CREATED,
-                'amount' => $amount,
-                'student_id' => $studentId,
-            ];
-
-            $transactionId = $transactionModel->createTransaction($transactionData);
-            if (!$transactionId) {
-                throw new \components\exceptions\AppException("Sorry, While processing payment has been raise error. Please try again.");
-            }
-
-            $transaction->commit();
-        }
-        catch (\Exception $ex) {
-            $transaction->rollBack();
-        }
-
-        $this->iciciObj->getPaymentUrl($postParams);
-//        'https://eazypay.icicibank.com/EazyPG?merchantid=166859&mandatory fields=' . $enrt_mandacory_fields1 . '&optional fields=' . $enrt_optional_fieldss . '&returnurl=' . $enrt_return_url . '&Reference No=' . $enrt_ref_nol . '&submerchantid=' . $enr1_sub_merchant_id . '&transaction amount=' . $enrt_amount1 . '&paymode=' . $enrt_paymode;
-//        $this->redirect('https://eazypay.icicibank.com/EazyPG?'.$url);
-        return $this->renderPartial('icici-redirect', [
-                    'action' => $this->iciciObj->url,
-                    'paramList' => $this->iciciObj->postData //$postParams //
-        ]);
-    }
-
-    public function actionIciciResponse()
-    {
-        $params = Yii::$app->request->post();
-        $iciciSessionKey = $params["ReferenceNo"];
-        if (!Yii::$app->session->has($iciciSessionKey)) {
-            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
-        }
-
-        $transactionId = Yii::$app->session->get($iciciSessionKey);
-        if (empty($transactionId)) {
-            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
-        }
-
-        $transaction = \Yii::$app->db->beginTransaction();
-
-        try {
-
-
-            $message = [
-                'type' => 'error',
-                'message' => 'Payment declined by icici due to cancelation or some error. please try again.'
-            ];
-
-            $status = Transaction::TYPE_STATUS_FAILED;
-            if (in_array($params['Response_Code'], ['E000', 'E006'])) {
-                $message = ['type' => 'success', 'message' => 'Payment has been recieved successfully.'];
-                $status = Transaction::TYPE_STATUS_PAID;
-            }
-
-            $transactionModel = Transaction::findById($transactionId, [
-                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-            ]);
-
-            $transactionModel->response_amount = $params['amount'];
-            $transactionModel->response = $params['amount'];
-            $transactionModel->status = $status;
-            $transactionModel->response = \yii\helpers\Json::encode($params);
-            $transactionModel->save();
-
-            $transaction->commit();
-            Yii::$app->session->setFlash($message['type'], $message['message']);
-            Yii::$app->session->remove($iciciSessionKey);
-            Yii::$app->session->remove(Yii::$app->student->identity->id . '-' . StudentFee::MODULE_REGISTRATION);
-            Yii::$app->session->remove(Yii::$app->student->identity->id . '-' . 'studentFeeId');
-        }
-        catch (\Exception $ex) {
-            $transaction->rollBack();
-            Yii::$app->session->remove($iciciSessionKey);
-            throw new AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
-        }
-
-        return $this->render('thank-you', ['transactionId' => $transactionId]);
-    }
-
+//    /**
+//     * Set icici configuration
+//     */
+//    private function _setIciciConfig()
+//    {
+//        $iciciParams = Yii::$app->params['icici'];
+//        $this->iciciObj = new \components\Icici($iciciParams);
+//    }
+    
     /**
      * Set payu configuration
      */
     private function _setPayuConfig($paymentMethod)
     {
         $this->payuObj = new \components\PayuMoney(['paymentMethod' => $paymentMethod]);
-    }
-
-    /**
-     * Set icici configuration
-     */
-    private function _setIciciConfig()
-    {
-        $iciciParams = Yii::$app->params['icici'];
-        $this->iciciObj = new \components\Icici($iciciParams);
     }
     
     private function _checkExistingPayment($module)
@@ -842,8 +846,8 @@ class PaymentController extends HomeController
             $params = null;
         }
         
-        //$fees = $params['fees'] ;
-        $fees = 1;
+        $fees = $params['fees'] ;
+        //$fees = 1;
         if (empty($fees) || empty($fees)) {
             throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
         }

@@ -62,5 +62,24 @@ class ExistingStudentController extends AdminController
         
         return $model;
     }
+    
+    public function actionUploadSecondary()
+    {
+        
+        $model = new \frontend\modules\admin\models\MultipleUploadForm();
+        if (Yii::$app->request->isPost) {
+            $model->imageFiles = \yii\web\UploadedFile::getInstances($model, 'imageFiles');
+            if ($model->upload()) {
+                // file is uploaded successfully
+                return;
+            }
+        }
 
+        return $this->render('upload', ['model' => $model]);
+    }
+
+    public function actionUploadSrSecondary()
+    {
+        
+    }
 }

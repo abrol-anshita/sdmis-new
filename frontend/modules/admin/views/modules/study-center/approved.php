@@ -10,6 +10,7 @@ $this->title = 'Approved Student Manager';
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider,
                 'title' => $this->title,
+                'url' => 'modules/study-center',
                 'actionUrl' => 'modules/study-center/view-details',
                 'searchUrl' => 'modules/study-center/approved',
             ]);

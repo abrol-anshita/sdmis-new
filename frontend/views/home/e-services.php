@@ -29,7 +29,13 @@
                                                             <td><?= $eservice['fee']; ?></td>
                                                             <td>
                                                                 <div class="is__button__container--right">
-                                                                    <a href="javascript:;" class="button button--right-res-full button--small blue">Edit</a>
+                                                                   <?php if($eservice['id'] == 1){
+                                                                       $url = "/eservice/add-subject";
+                                                                       
+                                                                   }else{
+                                                                       $url = "/eservice/duplicate-document?guid=".$eservice['guid'] ;
+                                                                   }?>
+ <a href="<?php echo $url;?>" class="button  button--small blue">Edit</a>
                                                                 </div>
                                                             </td> 
                                                         </tr>

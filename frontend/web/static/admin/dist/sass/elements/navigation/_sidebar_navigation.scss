@@ -123,7 +123,7 @@
                 &-picture {
                     @include size($viewportSize);
                     position: absolute;
-                    background-image: url("../../admin/images/avatar.png");
+                   // background-image: url("../../admin/images/avatar.png");
                     top: 0;
                     left: 0; 
                 }

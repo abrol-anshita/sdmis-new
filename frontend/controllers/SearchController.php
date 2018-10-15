@@ -3,6 +3,7 @@
 namespace frontend\controllers;
 
 use Yii;
+use components\Security;
 
 /**
  * Description of SearchController
@@ -42,22 +43,28 @@ class SearchController extends AppController
         ]);
     }
     
-    public function actionQrcode($rollNo, $course, $name, $fname, $examCenterCode)
+    public function actionQrcode($params)
     {
-        $rollNo = Yii::$app->security->validateData($rollNo, Yii::$app->params['hashKey']);
-        $course = Yii::$app->security->validateData($course, Yii::$app->params['hashKey']);
-        $name = Yii::$app->security->validateData($name, Yii::$app->params['hashKey']);
-        $fname = Yii::$app->security->validateData($fname, Yii::$app->params['hashKey']);
-        $examCenterCode = Yii::$app->security->validateData($examCenterCode, Yii::$app->params['hashKey']);
+        if(empty($params)){
+            return;
+        }
+        $text = "";
+        $decrypt = Security::decrypt(Yii::$app->params['hashKey'], $params);
+        $params = $decrypt->getData();
+        $getParams = unserialize($params);
         
-        $text = "enrollmentNo= {$rollNo} course={$course} Name={$name} fatherName={$fname} ExamCenterCode= {$examCenterCode}";
+        foreach ($getParams as $key => $value) {
+            $text .= "{$key}={$value}|";
+        }
+        $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $text);
+        $text = $encrypt->getData();
         $qrcode = Yii::$app->get('qrcode');
         Yii::$app->response->format = \yii\web\Response::FORMAT_RAW;
         Yii::$app->response->headers->add('Content-Type', $qrcode->getContentType());
 
         return $qrcode
             ->setText($text)
-            ->setSize(135)
+            ->setSize(130)
             ->setMargin(5)
             ->writeString();
     }
