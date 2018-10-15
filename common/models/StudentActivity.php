@@ -88,7 +88,7 @@ class StudentActivity extends BaseStudentActivity
             $model->isNewRecord = TRUE;
             $model->setAttributes($params);
             if ($model->save()) {
-                return $model->id;
+                return $model->student_id;
             }
         }
         catch (Exception $ex) {
