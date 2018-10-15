@@ -1,3 +1,10 @@
+<?php
+
+use yii\helpers\Html;
+use yii\grid\GridView;
+use \yii\helpers\Url;
+$eserviceStatus = common\models\StudentEservice::getStatus(); ?>
+?>
 <div class="student-dashboard">
     <div class="container">
         <div class="row">
@@ -26,7 +33,22 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                     
+                                                      <?php $i = 0; foreach($eservices as $eservice): $i++; ?>
+                                                        <tr>
+                                                            <td><?= $i ; ?></td>
+                                                            <td><?= $eservice['title'] ?></td>
+                                                            <td><?= $eservice['request_id'] ?></td>
+                                                            <td><?= $eservice['previous_details'] ?></td>
+                                                            <td><?= $eservice['updated_details'] ?></td>
+                                                            <td><?= $eserviceStatus[$eservice['status']]; ?></td>
+                                                            <td><?php echo Html::a('<i class="fa fa-file"></i>', yii\helpers\Url::toRoute(['/eservice/duplicate-document-receipt',  'receipt' => $eservice['guid']]), [
+                                                        'title' => Yii::t('yii', 'Print'),
+                                                        'target' => '_blank',
+                                                        'class' => 'icons__edit'
+                                                        ]); ?></td>
+                                                        </tr>
+                                                        
+                                                      <?php endforeach; ?>
                                                     </tbody>
                                                 </table>
                                             </div>

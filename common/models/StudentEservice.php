@@ -63,7 +63,22 @@ class StudentEservice extends BaseStudentEservice
         if (isset($params['status'])) {
             $modelAQ->andWhere($tableName . '.status =:status', [':status' => $params['status']]);
         }
+        
+        if (isset($params['joinStudent'])) {
+            $modelAQ->innerJoin('student', 'student.id = student_eservice.student_id');
+        }
 
+        if (isset($params['joinEservice'])) {
+            $modelAQ->innerJoin('eservice', 'eservice.id = student_eservice.eservice_id');
+        }
+        
+        if (isset($params['joinStudentFee'])) {
+            $modelAQ->innerJoin('student_fee', 'student_fee.id = student_eservice.student_fees_id');
+            $modelAQ->andWhere('student_fee.module = :module', [':module' => StudentFee::MODULE_E_SERVICES]);
+            if (isset($params['joinTransaction'])) {
+                $modelAQ->innerJoin('transaction', 'transaction.student_fees_id = student_eservice.student_fees_id');
+            }
+        }
         //echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -195,8 +210,28 @@ class StudentEservice extends BaseStudentEservice
         return TRUE;
     }
     
-    public static function getStudentEservices(){
-        
+    public static function getStudentEservices($studentId){
+        $params = [
+                'selectCols' => array('student_eservice.id','eservice.title','student_eservice.guid', 'student_eservice.request_id','student_eservice.student_fees_id', 'transaction.transaction_id', 'transaction.amount',
+                                        'previous_details', 'updated_details', 'student_eservice.status'),
+                'studentId' => $studentId,
+                'joinStudentFee' => TRUE,
+                'joinTransaction' => TRUE,
+                'joinEservice' => TRUE,
+                'limit' => 1000,
+                'resultCount' => caching\ModelCache::RETURN_ALL
+            ];
+
+            $studentEserviceModel = self::findByParams($params);
+            return $studentEserviceModel;
+    }
+    
+    public static function getStatus() {
+        return [
+            self::IS_NOT_PROCESS => 'Not Processed',
+            self::STATUS_APPROVED => 'Approved',
+            self::STATUS_REJECTED => 'Rejected',
+        ];
     }
     
 }
