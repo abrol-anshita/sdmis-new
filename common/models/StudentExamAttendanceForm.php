@@ -37,7 +37,7 @@ class StudentExamAttendanceForm extends Model
     }
 
     /**
-     * Update Student Data
+     * Update Student Attendance Data
      * @param type $data
      * @return boolean
      */
@@ -47,18 +47,26 @@ class StudentExamAttendanceForm extends Model
         try {
 
             foreach ($students as $student) {
-                $attendanceModel = StudentExamAttendance::findByEnrollmentNo($student['enrollmentNo'], [
-                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-                             'examDate' => date('Y-m-d')
-                ]);
-                
+                if ($isApiRequest) {
+                    $attendanceModel = StudentExamAttendance::findByEnrollmentNo($student['enrollmentNo'], [
+                                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                                'examDate' => date('Y-m-d')
+                    ]);
+                }
+                else {
+                    $attendanceModel = StudentExamAttendance::findById($student['id'], [
+                                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                                'examDate' => date('Y-m-d')
+                    ]);
+                }
+
                 $date = date('d-m-Y');
                 if (empty($attendanceModel)) {
                     $this->errors['message'][] = "No student found with enrollment no: {$student['enrollmentNo']} on exam date : {$date} .";
                     $this->failedRecords++;
                     continue;
                 }
-                
+
                 if ((!empty($attendanceModel->attendance) && $attendanceModel->attendance == StudentExamAttendance::ATTENDNACE_TYPE_PRESENT && $isApiRequest == TRUE)) {
                     if (ucfirst(strtolower($student['attendance'])) == StudentExamAttendance::ATTENDNACE_TYPE_ABSENT) {
                         $this->errors['message'][] = "Attendance already marked as preset for enrollment no: {$student['enrollmentNo']} on exam date : {$date} .";
@@ -79,22 +87,23 @@ class StudentExamAttendanceForm extends Model
                 }
 
                 $attendanceModel->attendance = ucfirst(strtolower($student['attendance']));
-                if(empty($attendanceModel->qr_attendance)){
+                if (empty($attendanceModel->qr_attendance)) {
                     $attendanceModel->qr_attendance = StudentExamAttendance::IS_QR_ATTENDANCE_NO;
                 }
-                
+
                 if ($isApiRequest) {
                     $attendanceModel->qr_attendance = StudentExamAttendance::IS_QR_ATTENDANCE_YES;
                 }
-                if($student['attendance'] == StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR && !empty($student['unfairType'])){
+                if ($student['attendance'] == StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR && !empty($student['unfairType'])) {
                     $attendanceModel->unfair_type = $student['unfairType'];
                 }
-                if($student['attendance'] == StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR && !empty($student['remarks'])){
+                if ($student['attendance'] == StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR && !empty($student['remarks'])) {
                     $attendanceModel->remarks = $student['remarks'];
                 }
                 if ($attendanceModel->save(TRUE, ['attendance', 'qr_attendance', 'unfair_type', 'remarks'])) {
                     $this->successRecords++;
-                }else{
+                }
+                else {
                     $this->errors['message'][] = "Enrollment -" . $student['enrollmentNo'] . 'not synced.';
                     $this->failedRecords++;
                 }
@@ -106,7 +115,7 @@ class StudentExamAttendanceForm extends Model
         catch (\Exception $ex) {
             $transaction->rollBack();
             return FALSE;
-        }  
+        }
         return TRUE;
     }
 

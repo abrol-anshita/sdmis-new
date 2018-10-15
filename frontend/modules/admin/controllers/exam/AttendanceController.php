@@ -73,13 +73,13 @@ class AttendanceController extends \frontend\modules\admin\controllers\AdminCont
         }
 
         $studentList = [];
-        foreach ($postParams['attendance'] as $enrollment => $status) {
+        foreach ($postParams['attendance'] as $id => $status) {
             $studentList[] = [
-                'enrollmentNo' => $enrollment,
+                'id' => $id,
                 'attendance' => $status,
             ];
         }
-
+        
         $model = new \common\models\StudentExamAttendanceForm;
         if (!$model->save($studentList)) {
             $this->setErrorMessage("Sorry, Student attendance cannot be updated please try again.");

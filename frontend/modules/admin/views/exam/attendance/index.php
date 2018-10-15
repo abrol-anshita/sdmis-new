@@ -108,7 +108,7 @@ $this->registerJs('ExamCenterController.summary()');
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return ' <label class="custom-radio pull-left">
-                                                        <input class="present" id="attendancePresent'.$model->id.'" name="attendance[' . $model->enrollment_no . ']" value="'.\common\models\StudentExamAttendance::ATTENDNACE_TYPE_PRESENT.'" type="radio" ' . (( $model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_PRESENT || empty($model->attendance)) ? 'checked ="checked"' : '') . '>
+                                                        <input class="present" id="attendancePresent'.$model->id.'" name="attendance[' . $model->id . ']" value="'.\common\models\StudentExamAttendance::ATTENDNACE_TYPE_PRESENT.'" type="radio" ' . (( $model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_PRESENT || empty($model->attendance)) ? 'checked ="checked"' : '') . '>
                                                         <span for="attendancePresent'.$model->id.'"></span>
                                                     </label>';
                                                 }
@@ -120,7 +120,7 @@ $this->registerJs('ExamCenterController.summary()');
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return ' <label class="custom-radio pull-left absent">
-                                                        <input class="absent" id="attendanceAbsent'.$model->id.'" name="attendance[' . $model->enrollment_no . ']" value="'.\common\models\StudentExamAttendance::ATTENDNACE_TYPE_ABSENT.'" type="radio" ' . (($model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_ABSENT) ? 'checked ="checked"' : '') . '>
+                                                        <input class="absent" id="attendanceAbsent'.$model->id.'" name="attendance[' . $model->id . ']" value="'.\common\models\StudentExamAttendance::ATTENDNACE_TYPE_ABSENT.'" type="radio" ' . (($model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_ABSENT) ? 'checked ="checked"' : '') . '>
                                                         <span for="attendanceAbsent'.$model->id.'"></span>
                                                     </label>';
                                                 }
@@ -132,7 +132,7 @@ $this->registerJs('ExamCenterController.summary()');
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return ' <label class="custom-radio pull-left leave">
-                                                        <input class="unfair" id="attendanceUnfair'.$model->id.'" name="attendance[' . $model->enrollment_no . ']" value="'.StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR.'" type="radio" ' . (($model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR) ? 'checked ="checked"' : '') . '>
+                                                        <input class="unfair" id="attendanceUnfair'.$model->id.'" name="attendance[' . $model->id . ']" value="'.StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR.'" type="radio" ' . (($model->attendance == StudentExamAttendance::ATTENDNACE_TYPE_UNFAIR) ? 'checked ="checked"' : '') . '>
                                                         <span for="attendanceUnfair'.$model->id.'"></span>
                                                     </label>';
                                                 }
