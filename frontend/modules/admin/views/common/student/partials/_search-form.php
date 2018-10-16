@@ -312,6 +312,19 @@ $form = yii\bootstrap\ActiveForm::begin([
                 ?>
             </div>
         </li>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+            <li>
+                <div class="cog-select">
+                    <?=
+                        $form->field($model, 'is_nepia', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList([1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Is Nepia']
+                        )->label(FALSE);
+                    ?>
+                </div>
+            </li>
+        <?php endif;?>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
