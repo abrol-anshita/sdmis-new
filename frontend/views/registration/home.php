@@ -434,11 +434,11 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                     <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/on-demand/ProcessFlow_On-Demand_2018.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
                                                 </div>
                                             </div> 
-                                        <?php $form = ActiveForm::begin([ 'id' => 'ondemand' ]); ?>
-                                            <input hidden="true" name="stream"  value="3" type="text" />
-                                            <input hidden="true" name="block" value="1" type="text" />
-                                            <?= Yii::$app->student->isGuest ? Html::submitButton('Click here to Register', ['class' => 'button blue']) : '' ?>
-                                        <?php ActiveForm::end(); ?>
+                                        <?php //$form = ActiveForm::begin([ 'id' => 'ondemand' ]); ?>
+<!--                                            <input hidden="true" name="stream"  value="3" type="text" />
+                                            <input hidden="true" name="block" value="1" type="text" />-->
+                                            <?php  //echo Yii::$app->student->isGuest ? Html::submitButton('Click here to Register', ['class' => 'button blue']) : '' ?>
+                                        <?php //ActiveForm::end(); ?>
                                     </div>
                                     <?php endif; ?>
                                     <div class="sub-content--area <?= !Yii::$app->student->isGuest ? 'first' : '' ?>" id ="sub22C">
