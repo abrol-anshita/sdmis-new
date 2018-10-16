@@ -101,6 +101,7 @@ class FeeDetail extends BaseFeeDetail
             'application_form_fee' => 'Application form fees',
             'postal_fee' => 'Postal fees',
             'duplicate_document' => 'Duplicate Document',
+            'correction_fee' => 'Correction'
         ];
     }
 }

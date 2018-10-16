@@ -24,6 +24,7 @@ class Eservice extends BaseEservice {
     const DELIVERY_BY_POST = 2;
     const POSTAL_FEE = 50;
     const APPLICATION_FEE = 50;
+    const NAME_CORRECTION = 7;
 
     /**
      * @inheritdoc
@@ -160,16 +161,10 @@ class Eservice extends BaseEservice {
     }
 
     public static function getDocumentList($guid){
-         $result = Eservice::find()
-                ->select(array('eservice.title', 'eservice.id'))
-                ->andWhere('eservice.guid = :guid', [':guid' => $guid])
-                ->AsArray()->all();
-        $lists = [];
-        foreach($result as $list) {
-            $lists[$list['id']] = $list['title'];
-        }
-        
-        return $lists;
+        $results = self::findByGuid($guid);
+        $list = [];
+        $list[$results['id']] = $results['title'];
+        return $list;
     }
     
     public static function getDeliveryType() {
@@ -179,17 +174,26 @@ class Eservice extends BaseEservice {
         ];
     }
     
-    public static function getList(){
-         $result = Eservice::find()
-                ->select(array('eservice.title', 'eservice.id'))
-//                ->andWhere('eservice.is_active = :is_active', [':is_active' => Eservice::IS_])
-                ->AsArray()->all();
-        $lists = [];
-        foreach($result as $list) {
-            $lists[$list['id']] = $list['title'];
+    public static function getList($params = []){
+        $results = self::findByParams([
+            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+            'status' => caching\ModelCache::IS_ACTIVE_YES,
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ]);
+        
+        $list = [];
+        foreach($results as $result) {
+            $list[$result['id']] = $result['title'];
         }
         
-        return $lists;
+        return $list;
+    }
+    
+     public static function getCorrectionType($guid){
+        $results = self::findByGuid($guid);
+        $list = [];
+        $list[$results['id']] = $results['title'];
+        return $list;
     }
 
 }

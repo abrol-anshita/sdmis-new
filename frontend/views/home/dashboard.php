@@ -1,7 +1,5 @@
 <?php
 use common\models\Student;
-$duplicateDocumentRequests = common\models\StudentEservice::getDuplicateDocumentReceipt(Yii::$app->student->identity->id);
-$duplicateDocumentsList = \common\models\Eservice::getDuplicateDocuments();
 ?>
 
 
@@ -97,10 +95,7 @@ $duplicateDocumentsList = \common\models\Eservice::getDuplicateDocuments();
                                                 <?php if(Yii::$app->student->identity->stream_code >= \common\models\Stream::STREAM_3CODE && Yii::$app->student->identity->application_status === \common\models\Student::APPLICATION_STATUS_APPROVED ): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/hall-ticket'])?>" target="_blank">Hall Ticket</a></li>
                                                 <?php endif;  ?>
-                                                <?php if(isset($duplicateDocumentRequests) && !empty($duplicateDocumentRequests)){
-                                                    foreach($duplicateDocumentRequests as $key => $val): ?>
-                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/eservice/duplicate-document-receipt',  'receipt' => $val['guid']])?>" target="_blank"><?php echo $duplicateDocumentsList[$val['updated_details']] . " Receipt"?></a></li>
-                                               <?php endforeach; } ?>
+                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/student-eservices'])?>">My E-services</a></li>
                                             </ul>
 <!--                                            <a class="counters__wrapper__main--tile__action--item" href="javascript:;"><span class="fa fa-eye"></span>View All</a>-->
                                         </div>

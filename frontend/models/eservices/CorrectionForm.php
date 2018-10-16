@@ -1,0 +1,97 @@
+<?php
+namespace frontend\models\eservices;
+
+use Yii;
+use yii\base\Model;
+use common\models\Student;
+
+/**
+ * Correction form
+ */
+class CorrectionForm extends Model
+{
+
+    public $correction_type;
+    public $previous_details;
+    public $new_details;
+    public $supporting_document;
+    public $is_name_correction;
+    /**
+     * @var \common\models\User
+     */
+    private $_student;
+
+
+    /**
+     * {@inheritdoc}
+     */
+    public function rules()
+    {
+       
+        return [
+            [['correction_type', 'previous_details', 'new_details'], 'required'],
+            [['supporting_document'],
+                'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
+//            ['previous_details', 'exist',
+//                'targetAttribute' => 'name',
+//                'targetClass' => '\common\models\Student',
+//                'filter' => ['is_active' => \common\models\caching\ModelCache::IS_ACTIVE_YES],
+//                'message' => 'There is no student with this Name',
+//            ],
+            ['previous_details', 'validateName'],
+            ['new_details', 'validateCorrection'],
+            ['new_details', 'match', 'pattern' => '/^[^-\s][a-zA-Z_\s-]+$/', 'message' => 'Not a Valid Name'],
+
+        ];
+    }
+
+    protected function getStudent()
+    {
+        if ($this->_student === null) {
+            $this->_student = Student::findIdentity(Yii::$app->student->identity->id);
+        }
+        return $this->_student;
+    }
+    
+    public function uploadFile() 
+    {
+        $studentId = Yii::$app->student->identity->id;
+        $response = [];
+        if (\Yii::$app->request->isPost) {
+            $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
+            if (!empty($this->supporting_document)) {
+                $extension = $this->supporting_document->extension;
+                $fileName = time() . '_' . $this->supporting_document->baseName;
+                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
+                //saving the file to temporary folder
+                if ($this->supporting_document->saveAs($filePath)) {
+                    $result = \common\models\Media::saveOnS3($fileName . '.' . $extension, $extension);
+                    if (!empty($result['media'])) {
+                        $mediaId = $result['media']['orig'];
+                        return $mediaId;
+                    }
+                } 
+            }
+        }
+        return 0;
+    }
+    
+    
+    public function validateCorrection() {
+        if(soundex($this->new_details) != soundex($this->previous_details)){
+            $this->addError('new_details', 'This is not a correction, but Change Request');
+            return false;
+        }
+        return true;
+    }
+    
+     public function validateName() {
+        $name = Yii::$app->student->identity->name;
+        if(strtoupper($this->previous_details) != strtoupper($name)){
+            $this->addError('previous_details', 'Not associated with logged in student');
+            return false;
+        }
+        return true;
+    }
+    
+}
