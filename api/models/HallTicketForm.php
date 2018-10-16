@@ -167,43 +167,43 @@ class HallTicketForm extends Model
         }
         
         if(!empty($student['ROLLNO_N'])){
-            $list ['enrollmentNo'] = $student['ROLLNO_N'];
+            $list['enrollmentNo'] = $student['ROLLNO_N'];
         }
         if(!empty($student['COURSE_CODE'])){
-            $list ['Course'] = Course::getNameByCode($student['COURSE_CODE']);
+            $list['Course'] = Course::getNameByCode($student['COURSE_CODE']);
         }
         if(!empty($student['NAME'])){
-            $list ['Name'] = $student['NAME'];
+            $list['Name'] = $student['NAME'];
         }
         if(!empty($student['FNAME'])){
-            $list ['FatherName'] = $student['FNAME'];
+            $list['FatherName'] = $student['FNAME'];
         }
         if(!empty($student['CENT'])){
-            $list ['ExamCenterCode'] = $student['CENT'];
+            $list['ExamCenterCode'] = $student['CENT'];
         }
         if(!empty($studentPhoto)){
-            $list ['Photo'] = $studentPhoto;
+            $list['Photo'] = $studentPhoto;
         }
         if(!empty($student['EX_SUB1'])){
-            $list ['subject1'] = $student['EX_SUB1'].'-'.$student['SUBNAME1'];
+            $list['subject1'] = $student['EX_SUB1'].'-'.$student['SUBNAME1'];
         }
         if(!empty($student['EX_SUB2'])){
-            $list ['subject2'] = $student['EX_SUB2'].'-'.$student['SUBNAME2'];
+            $list['subject2'] = $student['EX_SUB2'].'-'.$student['SUBNAME2'];
         }
         if(!empty($student['EX_SUB3'])){
-            $list ['subject3'] = $student['EX_SUB3'].'-'.$student['SUBNAME3'];
+            $list['subject3'] = $student['EX_SUB3'].'-'.$student['SUBNAME3'];
         }
         if(!empty($student['EX_SUB4'])){
-            $list ['subject4'] = $student['EX_SUB4'].'-'.$student['SUBNAME4'];
+            $list['subject4'] = $student['EX_SUB4'].'-'.$student['SUBNAME4'];
         }
         if(!empty($student['EX_SUB5'])){
-            $list ['subject5'] = $student['EX_SUB5'].'-'.$student['SUBNAME5'];
+            $list['subject5'] = $student['EX_SUB5'].'-'.$student['SUBNAME5'];
         }
         if(!empty($student['EX_SUB6'])){
-            $list ['subject6'] = $student['EX_SUB6'].'-'.$student['SUBNAME6'];
+            $list['subject6'] = $student['EX_SUB6'].'-'.$student['SUBNAME6'];
         }
         if(!empty($student['EX_SUB7'])){
-            $list ['subject7'] = $student['EX_SUB7'].'-'.$student['SUBNAME7'];
+            $list['subject7'] = $student['EX_SUB7'].'-'.$student['SUBNAME7'];
         }
         
         foreach ($list as $key => $value) {

@@ -9,15 +9,15 @@ use common\models\Block;
 $this->registerJs('RegistrationController.createUpdate();');
 $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
 ?>
-<div class="onload__wrapper">
+<!--<div class="onload__wrapper">
     <div class="onload__wrapper--content text-center">
         <span class="fa fa-close close"></span>
         <figure> 
-            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/PopUpLateFee700_updatedV5.jpg" class="img-fluid"> 
+            <img src="<?php //echo \Yii::$app->params['staticHttpPath'] ?>/dist/images/PopUpLateFee700_updatedV5.jpg" class="img-fluid"> 
         </figure>
         <button type="submit" class="button blue button--small continue2home button--radius">Continue to home</button>
     </div>
-</div>
+</div>-->
 <div class="streams__wrapper">
     <div class="container">
         <div class="row">
@@ -40,7 +40,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                 <div class="streams__wrapper-stream">
                     <ul class="nav nav-tabs main--tabs">
                         <li class="nav-item">
-                            <a class="nav-link active" data-toggle="tab" href="#tab1">Stream 1 </a>
+                            <a class="nav-link active" data-toggle="tab" href="#tab1">Stream 1 (Block <?= $blockCode; ?>) </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" data-toggle="tab" href="#tab2">On Demand</a>
@@ -73,9 +73,9 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     <?php if (Yii::$app->student->isGuest): ?>
                                     
                                         <div class="sub-content--area first" id ="sub11C">
-                                            <h4 class="text-center">You are registering for Stream 1 </h4>
+                                            <h4 class="text-center">You are registering for Stream 1 (Block <?= $blockCode; ?>)</h4>
                                             <div class="stream__data">
-                                                <p>After reading the instructions click on the "Register" button in the Stream 1 block 1 section. This will display some other important instructions and a declaration. Read the instructions/declaration and then click on Proceed. The learner can click on Cancel button if he/she does not want to continue the process.</p>
+                                                <p>After reading the instructions click on the "Register" button in the Stream 1 block <?= $blockCode; ?> section. This will display some other important instructions and a declaration. Read the instructions/declaration and then click on Proceed. The learner can click on Cancel button if he/she does not want to continue the process.</p>
                                                 <div class="is__button--left"> 
                                                     <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-1/block-1-nios-admission.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
                                                 </div>
