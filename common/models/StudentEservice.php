@@ -95,6 +95,12 @@ class StudentEservice extends BaseStudentEservice
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentFeeId' => $studentFeeId], $params));
     }
     
+    /**
+     * called after successful payment of eservice
+     * to perform post payment steps
+     * @param type $params
+     * @throws \components\exceptions\AppException
+     */
     public static function processAfterEServicePayment($params)
     {
        $studentFeeId = $params['studentFeeId'];
@@ -102,11 +108,11 @@ class StudentEservice extends BaseStudentEservice
        $status = 0;
        $result = StudentFee::processAfterPayment($studentFeeId);
        if($result){
-           $studentFeeModel = StudentFee::findById($studentFeeId);
-           $otherDetails = $studentFeeModel['other_details'];
-           $otherDetails = json_decode($otherDetails);
-           foreach($otherDetails as $key => $val){
-               try{
+            $studentFeeModel = StudentFee::findById($studentFeeId);
+            $otherDetails = $studentFeeModel['other_details'];
+            $otherDetails = json_decode($otherDetails);
+            foreach($otherDetails as $key => $val){
+                try{
                     $eserviceId = $val->eservice_id;
                     if($eserviceId == Eservice::ADD_SUBJECT){
                         $subjectCodes[] =  $val->updated_details;
@@ -117,6 +123,7 @@ class StudentEservice extends BaseStudentEservice
                     $model->student_id = $val->student_id;
                     $model->updated_details = isset($val->updated_details) ? $val->updated_details : '' ;
                     $model->previous_details = isset($val->previous_details) ? $val->previous_details : '' ;
+                    $model->media_id = isset($val->media_id) ? $val->media_id : '' ;
                     $model->document = isset($val->document) ? $val->document : '' ;
                     $model->delivery_mode = isset($val->delivery_mode)? $val->delivery_mode: '';
                     $model->student_fees_id = $studentFeeId;
@@ -124,26 +131,25 @@ class StudentEservice extends BaseStudentEservice
                     $model->created_by = $studentId;
                     $model->modified_by = $studentId;
                     $model->status = $status;
-                    $model->save(); 
-                    $studentEserviceId = $model->id;
-                    $this->generateRequestId($val->eservice_id, $studentEserviceId);
-               } catch (Exception $ex) {
-                   return false;
-               }
-               
-           }
-            if($eserviceId == Eservice::ADD_SUBJECT){
-                StudentEservice::addSubjects($subjectCodes, $studentId);
+                    
+                    if($model->save()){
+                        $studentEserviceId = $model->id;
+                        self::generateRequestId($val->eservice_id, $studentEserviceId);
+                        if($eserviceId == Eservice::ADD_SUBJECT){
+                            self::addSubjects($subjectCodes, $studentId);
+                        }
+                        self::sendReceiptEmail($studentEserviceId, $eserviceId);
+                    } 
+                 }
+                 catch (Exception $ex) {
+                    return false;
+                }
             }
             
-            if(in_array($eserviceId, array(Eservice::PASS_CERTIFICATE, Eservice::PROVISIONAL_CERTIFICATE, Eservice::MARK_SHEET, Eservice::MIGRATION_CERTIFICATE, Eservice::IDENTITY_CARD))){
-                StudentEservice::sendReceiptEmail($studentEserviceId);
-            }
-            
-       }
+        }
     }
     
-    public static function addSubjects($subjectCodes, $studentId){
+    private static function addSubjects($subjectCodes, $studentId){
         foreach($subjectCodes as $subjectCode){
             $data = array();
             $data['studentId'] = $studentId;
@@ -152,39 +158,42 @@ class StudentEservice extends BaseStudentEservice
         }
     }
     
-    public static function sendReceiptEmail($studentEserviceId){
-        Yii::$app->email->sendDuplicateDocumentSuccessEmail($studentEserviceId);
-    }
-    
-    public static function getDuplicateDocumentReceipt($studentId){
-        $results = StudentEservice::find()
-                ->select(array('student_eservice.updated_details', 'student_eservice.guid', 'student_eservice.delivery_mode'))
-                ->innerJoin('student_fee', 'student_fee.id = student_eservice.student_fees_id')
-                ->innerJoin('transaction', 'transaction.student_fees_id = student_fee.id')
-                ->andWhere('student_eservice.student_id = :studentId', [':studentId' => $studentId])
-                ->andWhere('student_eservice.status = :status', [':status' => StudentEservice::IS_NOT_PROCESS])
-                ->andWhere('module = :module', [':module' => StudentFee::MODULE_E_SERVICES])
-                ->andWhere('transaction.status = :status', [':status' => Transaction::TYPE_STATUS_PAID])
-                ->andWhere('document is not null')
-                ->AsArray()->all();
-       
-        return $results;
-        
+    private static function sendReceiptEmail($studentEserviceId, $eserviceId){
+        if(in_array($eserviceId, array(Eservice::PASS_CERTIFICATE, Eservice::PROVISIONAL_CERTIFICATE, Eservice::MARK_SHEET, Eservice::MIGRATION_CERTIFICATE, Eservice::IDENTITY_CARD))){
+            Yii::$app->email->sendDuplicateDocumentSuccessEmail($studentEserviceId);
+        }
+        if(in_array($eserviceId, array(Eservice::NAME_CORRECTION))){
+            Yii::$app->email->sendCorrectionChangeSuccessEmail($studentEserviceId);
+        }
     }
     
     public static function  getTransactionDetails($guid){
-         $result = \common\models\StudentEservice::find()
-                ->select(array('student.enrollment_no','student_eservice.updated_details','student_eservice.previous_details', 'student_eservice.id', 'student_eservice.request_id', 'student_eservice.delivery_mode', 'transaction.amount', 'transaction.created_on'
-                    , 'transaction.transaction_id', 'student_eservice.eservice_id'))
-                ->innerJoin('student', 'student.id = student_eservice.student_id')
-                ->innerJoin('student_fee', 'student_fee.id = student_eservice.student_fees_id')
-                ->innerJoin('transaction', 'transaction.student_fees_id = student_fee.id')
-                ->andWhere('student_eservice.guid = :guid', [':guid' => $guid])
-                //->andWhere('student_eservice.status = :status', [':status' => \common\models\StudentEservice::IS_NOT_PROCESS])
-                ->andWhere('module = :module', [':module' => \common\models\StudentFee::MODULE_E_SERVICES])
-                ->andWhere('transaction.status = :status', [':status' => \common\models\Transaction::TYPE_STATUS_PAID])
-//                ->andWhere('document is not null')
-                ->AsArray()->one();
+        $params = [
+                'selectCols' => array('student.enrollment_no','student.reference_no','student_eservice.updated_details','student_eservice.previous_details', 'student_eservice.id', 'student_eservice.request_id', 'student_eservice.delivery_mode', 'transaction.amount', 'transaction.created_on'
+                    , 'transaction.transaction_id', 'student_eservice.eservice_id'),
+                'guid' => $guid,
+                'joinStudent' => TRUE,
+                'joinStudentFee' => TRUE,
+                'joinTransaction' => TRUE,
+                'joinEservice' => TRUE,
+                'limit' => 1,
+                'resultCount' => caching\ModelCache::RETURN_ONE
+            ];
+
+        $result = self::findByParams($params);
+        
+//         $result = \common\models\StudentEservice::find()
+//                ->select(array('student.enrollment_no','student.reference_no','student_eservice.updated_details','student_eservice.previous_details', 'student_eservice.id', 'student_eservice.request_id', 'student_eservice.delivery_mode', 'transaction.amount', 'transaction.created_on'
+//                    , 'transaction.transaction_id', 'student_eservice.eservice_id'))
+//                ->innerJoin('student', 'student.id = student_eservice.student_id')
+//                ->innerJoin('student_fee', 'student_fee.id = student_eservice.student_fees_id')
+//                ->innerJoin('transaction', 'transaction.student_fees_id = student_fee.id')
+//                ->andWhere('student_eservice.guid = :guid', [':guid' => $guid])
+//                //->andWhere('student_eservice.status = :status', [':status' => \common\models\StudentEservice::IS_NOT_PROCESS])
+//                ->andWhere('module = :module', [':module' => \common\models\StudentFee::MODULE_E_SERVICES])
+//                ->andWhere('transaction.status = :status', [':status' => \common\models\Transaction::TYPE_STATUS_PAID])
+////                ->andWhere('document is not null')
+//                ->AsArray()->one();
          return $result;
     }
     
@@ -196,7 +205,6 @@ class StudentEservice extends BaseStudentEservice
         $eserviceId = str_pad($eserviceId, 2, '0', STR_PAD_LEFT); 
         $buildStr = $year . $month . $day . $eserviceId;
         try {
-
             $query = "UPDATE student_eservice AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(request_id), 9 , 4), 0)+1, 4, 0)) AS newRequestId FROM student_eservice WHERE LEFT(request_id, 8) = '{$buildStr}') as mu
                   SET s.request_id = mu.newRequestId WHERE s.id = $id";
             Yii::$app->db->createCommand($query)->execute();
@@ -207,7 +215,7 @@ class StudentEservice extends BaseStudentEservice
             throw $ex;
         }
 
-        return TRUE;
+        return true;
     }
     
     public static function getStudentEservices($studentId){
@@ -222,8 +230,8 @@ class StudentEservice extends BaseStudentEservice
                 'resultCount' => caching\ModelCache::RETURN_ALL
             ];
 
-            $studentEserviceModel = self::findByParams($params);
-            return $studentEserviceModel;
+        $studentEserviceModel = self::findByParams($params);
+        return $studentEserviceModel;
     }
     
     public static function getStatus() {

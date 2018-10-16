@@ -153,6 +153,7 @@ class StudentEserviceController extends AdminController
             $model->status_on = time();
             $model->comments = $postParams['comments'];
             if($model->save()) {
+                $this->postApprovalAction($model);
             }
         }
         catch (\Exception $ex) {
@@ -161,4 +162,17 @@ class StudentEserviceController extends AdminController
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
+    
+    private function postApprovalAction($model){
+        $studentId = $model->student_id;
+        $studentModel = \common\models\Student::findById($studentId, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        if($model->eservice_id == \common\models\Eservice::NAME_CORRECTION){
+            $studentModel->name = $model->updated_details;
+            $studentModel->save();
+        }
+    }
+    
+    
 }

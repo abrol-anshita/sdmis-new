@@ -10,7 +10,7 @@ use common\models\StudentEservice;
         <?php else: ?>
             <a href="javascript:void(0);" class="button blue small pull-right confirmEservice has-margin-right-10" data-guid='<?= $model->guid ?>'> Confirm Request</a>
             <a href="javascript:void(0);" class="button red small pull-right rejectEservice has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Request</a>
-            <a href="javascript:void(0);" class="button grey small pull-right docRequiredEservice has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</a>
+<!--            <a href="javascript:void(0);" class="button grey small pull-right docRequiredEservice has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</a>-->
         <?php endif; ?>
     </div>
 <?php endif; ?>

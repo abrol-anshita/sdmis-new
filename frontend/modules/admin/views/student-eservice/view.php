@@ -19,11 +19,15 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
         <?php endif;?>
        
         <div class="is__review-section has-margin-top-20">
-            <?php if (!empty($requestDocuments)): ?>
+          
             <div class="is__review-section--title"><span class="text">DOCUMENTS</span></div>
                 <ul class="is__review-section__img-wrap">
+                    <li class="danger">
+                        <figure  data-fancybox="gallery" href="<?= $model->media->cdn_path ?>">
+                            <img src="<?= $model->media->cdn_path ?>" alt="image">
+                        </figure>
+                    </li>
                 </ul>
-            <?php endif; ?>
             
             <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
             <div class="clearfix"></div>

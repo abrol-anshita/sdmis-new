@@ -68,11 +68,15 @@ img.sign {
                   <td valign="top" align="left" style="width:10%;"></td>
                   <td valign="top" align="left" style="width:80%;"><table  cellspacing="0" cellpadding="0" style="width: 100%; border: solid 0.264583333mm #000000;" align="center">
                       <tbody>
-                      
-                      
-                         <tr>
+                          
+                        <tr>
                           <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; ">Enrollment Number</td>
                           <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $paymentDetails['enrollment_no'] ?></td>
+                        </tr>
+                        
+                        <tr>
+                          <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; ">Reference Number</td>
+                          <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $paymentDetails['reference_no'] ?></td>
                         </tr>
                       
                         <tr>
@@ -92,7 +96,7 @@ img.sign {
                           <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $paymentDetails['amount']; ?></td>
                         </tr>
                         <tr>
-                          <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Document Type</td>
+                          <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">E-Service Type</td>
                           <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $typesList[$paymentDetails['eservice_id']]; ?></td>
                         </tr>
                         <?php if(!empty($paymentDetails['previous_details'])): ?>
@@ -107,10 +111,12 @@ img.sign {
                           <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $paymentDetails['updated_details']; ?></td>
                         </tr>
                         <?php endif; ?>
+                        <?php if(!empty($paymentDetails['delivery_mode'])): ?>
                          <tr>
                           <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Delivery Mode</td>
                           <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $deliveryModes[$paymentDetails['delivery_mode']]; ?></td>
                         </tr>
+                        <?php endif; ?>
                       </tbody>
                     </table></td>
                   <td valign="top" align="left" style="width:10%;"></td>

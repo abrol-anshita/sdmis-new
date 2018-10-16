@@ -25,6 +25,7 @@ class MessageTemplate extends BaseMessageTemplate
     const SERVICE_ENROLLMENT_GENERATION = 'ENROLLMENT';
     const SERVICE_BOOK_SENT = 'SENT_BOOK';
     const SERVICE_DUPLICATE_DOCUMENT = 'DUPLICATE_DOCUMENT';
+    const CORRECTION_CHANGE_PAYMENT = 'CORRECTION_CHANGE_PAYMENT';
     
 
     /**
@@ -59,7 +60,8 @@ class MessageTemplate extends BaseMessageTemplate
             self::SERVICE_CONFIRM_ADMISSION => 'Confirmed Admission',
             self::SERVICE_RE_APPEAR_TRANSACTION => 'Re appear Transaction',
             self::SERVICE_SHORT_FEE_TRANSACTION => 'Short Fee Transaction',
-            self::SERVICE_DUPLICATE_DOCUMENT => 'Duplicate Document'
+            self::SERVICE_DUPLICATE_DOCUMENT => 'Duplicate Document',
+            self::CORRECTION_CHANGE_PAYMENT => 'Correction Change Payment'
             
         ];
 

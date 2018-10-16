@@ -24,6 +24,7 @@ class Eservice extends BaseEservice {
     const DELIVERY_BY_POST = 2;
     const POSTAL_FEE = 50;
     const APPLICATION_FEE = 50;
+    const NAME_CORRECTION = 7;
 
     /**
      * @inheritdoc
@@ -185,6 +186,13 @@ class Eservice extends BaseEservice {
             $list[$result['id']] = $result['title'];
         }
         
+        return $list;
+    }
+    
+     public static function getCorrectionType($guid){
+        $results = self::findByGuid($guid);
+        $list = [];
+        $list[$results['id']] = $results['title'];
         return $list;
     }
 

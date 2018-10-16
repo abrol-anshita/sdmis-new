@@ -41,7 +41,7 @@ $eserviceStatus = common\models\StudentEservice::getStatus(); ?>
                                                             <td><?= $eservice['previous_details'] ?></td>
                                                             <td><?= $eservice['updated_details'] ?></td>
                                                             <td><?= $eserviceStatus[$eservice['status']]; ?></td>
-                                                            <td><?php echo Html::a('<i class="fa fa-file"></i>', yii\helpers\Url::toRoute(['/eservice/duplicate-document-receipt',  'receipt' => $eservice['guid']]), [
+                                                            <td><?php echo Html::a('<i class="fa fa-file"></i>', yii\helpers\Url::toRoute(['/eservice/eservice-payment-receipt',  'receipt' => $eservice['guid']]), [
                                                         'title' => Yii::t('yii', 'Print'),
                                                         'target' => '_blank',
                                                         'class' => 'icons__edit'
