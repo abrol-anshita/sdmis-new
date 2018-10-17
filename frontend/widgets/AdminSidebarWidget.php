@@ -444,6 +444,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/student/secrecy']),
                         'name' => 'Export',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/student/all-activity']),
+                        'name' => 'Student Activity',
                     ]
                 ]
             ],

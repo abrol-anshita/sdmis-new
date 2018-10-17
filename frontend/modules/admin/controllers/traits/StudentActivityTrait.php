@@ -23,5 +23,17 @@ trait StudentActivityTrait
                     'dataProvider' => $dataProvider
         ]);
     }
+    
+    
+    public function actionAllActivity()
+    {
+        $searchModel = new \common\models\search\StudentActivitySearch;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+
+        return $this->render('activity', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider
+        ]);
+    }
 
 }

@@ -1,0 +1,64 @@
+<?php
+
+use common\models\StudentActivity;
+
+$searchParams = Yii::$app->request->queryParams;
+$form = yii\bootstrap\ActiveForm::begin([
+            'action' => (isset($url) && !empty($url)) ? yii\helpers\Url::toRoute([$url]) : '',
+            'method' => 'GET',
+            'options' => [
+                'autocomplete' => 'off',
+                'id' => 'StudentSearchForm',
+            ]
+        ]);
+?>
+<div class="filters-wrapper" <?= (isset($searchParams['StudentSearch']) && !empty($searchParams['StudentSearch'])) ? "style='display:block;'" : "" ?>>
+    <ul>
+        <li>
+            <?=
+            $form->field($model, 'reference_no')->textInput([
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Reference No',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'enrollment_no')->textInput([
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Enrollment No',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'application_status', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\Student::getStatusDropdown(), ['class' => 'chzn-select'
+                        , 'prompt' => 'Select Application Status']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'device_type', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\StudentActivity::getDeviceTypeDropDown(), ['class' => 'chzn-select'
+                        , 'prompt' => 'Select Device Type']
+                    )->label(FALSE);
+            ?>
+        </li>
+
+        <li class="action-button">
+            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
+        </li>
+        <li class="action-button">
+            <a href="<?= yii\helpers\Url::toRoute(['/' . Yii::$app->request->getPathInfo()]) ?>" class="button grey small has-margin-left-10">Reset</a>
+        </li>
+    </ul>
+</div>
+<?php \yii\bootstrap\ActiveForm::end(); ?>

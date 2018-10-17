@@ -113,5 +113,18 @@ class StudentActivity extends BaseStudentActivity
             return self::DESKTOP_DEVICE;
         }
     }
+    
+    /**
+     * Get the device type via mobileDetect component.
+     * @return type
+     */
+    public static function getDeviceTypeDropDown()
+    {
+        return [
+            self::MOBILE_DEVICE => 'Mobile',
+            self::TAB_DEVICE => 'Tab',
+            self::DESKTOP_DEVICE => 'Desktop',
+        ];
+    }
 
 }
