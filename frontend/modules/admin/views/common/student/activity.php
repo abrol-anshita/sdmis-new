@@ -21,7 +21,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         <div class="section-head__optionSets--filter" style="flex: none;">Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>
                                 </div>
-                                <?php //echo $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                                <?= $this->render('partials/_search-activity-form.php', ['model' => $searchModel]) ?>
                             </div>
                             <?php
                             $gridView = GridView::begin([
@@ -38,6 +38,15 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                     'nextPageLabel' => 'Next',
                                 ],
                                 'columns' => [
+                                    [
+                                        'attribute' => 'student_id',
+                                        'filter' => false,
+                                        'label' => 'Name',
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function($model){
+                                            return $model->student->name; 
+                                        }
+                                    ],
                                     [
                                         'attribute' => 'application_status',
                                         'filter' => false,
