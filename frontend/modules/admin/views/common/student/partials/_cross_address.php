@@ -7,7 +7,7 @@
     </li>
     <li>
         <span class="is__review-section__list--field">Street/Village/Ward No</span>
-        <span class="is__review-section__list--detail"><?= $model->cros_street.''.!empty($model->cros_village) ? ','.$model->cros_village : '' ?></span>
+        <span class="is__review-section__list--detail"><?= $model->cros_street; ?> <?= !empty($model->cros_village) ? ', '.$model->cros_village : '' ?></span>
     </li>
      <li>
         <span class="is__review-section__list--field">State </span>

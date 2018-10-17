@@ -48,6 +48,24 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         }
                                     ],
                                     [
+                                        'attribute' => 'student_id',
+                                        'filter' => false,
+                                        'label' => 'Reference No',
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function($model){
+                                            return $model->student->reference_no; 
+                                        }
+                                    ],
+                                    [
+                                        'attribute' => 'student_id',
+                                        'filter' => false,
+                                        'label' => 'Enrollment No',
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function($model){
+                                            return $model->student->enrollment_no; 
+                                        }
+                                    ],
+                                    [
                                         'attribute' => 'application_status',
                                         'filter' => false,
                                         'format' => 'raw',
