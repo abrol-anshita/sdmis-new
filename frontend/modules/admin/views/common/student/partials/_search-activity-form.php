@@ -1,6 +1,9 @@
 <?php
 
 use common\models\StudentActivity;
+use common\models\Student;
+use common\models\Role;
+use common\models\User;
 
 $searchParams = Yii::$app->request->queryParams;
 $form = yii\bootstrap\ActiveForm::begin([
@@ -37,8 +40,25 @@ $form = yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'application_status', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\Student::getStatusDropdown(), ['class' => 'chzn-select'
+                    ->dropDownList(Student::getStatusDropdown(), ['class' => 'chzn-select'
                         , 'prompt' => 'Select Application Status']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'user_by', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(User::getUserDropdown([
+                        'roleId' => [
+                            Role::ROLE_MAKER, 
+                            Role::ROLE_VERIFIER, 
+                            Role::ROLE_ONDEMAND_MAKER, 
+                            Role::ROLE_ONDEMAND_CHECKER
+                        ]
+                    ]), ['class' => 'chzn-select'
+                        , 'prompt' => 'Select User']
                     )->label(FALSE);
             ?>
         </li>
