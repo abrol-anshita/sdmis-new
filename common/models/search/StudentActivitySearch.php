@@ -16,6 +16,8 @@ class StudentActivitySearch extends \common\models\StudentActivity
     public $ip_address;
     public $useragent;
     public $created_on;
+    public $from_date;
+    public $to_date;
     public $student_id;
     public $application_status;
     public $user_by;
@@ -28,7 +30,7 @@ class StudentActivitySearch extends \common\models\StudentActivity
     public function rules()
     {
         return [
-            [['device_type', 'ip_address', 'useragent', 'created_on', 'reference_no', 'enrollment_no'], 'string'],
+            [['device_type', 'ip_address', 'useragent', 'created_on', 'reference_no', 'enrollment_no', 'from_date', 'to_date'], 'string'],
             [['student_id', 'application_status', 'user_by'], 'integer'],
         ];
     }    
@@ -69,7 +71,6 @@ class StudentActivitySearch extends \common\models\StudentActivity
             'useragent' => $this->useragent
         ]);
         $query->andFilterWhere(['like', 'ip_address', $this->ip_address]);
-        $query->andFilterWhere(['like', 'created_on', $this->created_on]);
         
         if(!empty($this->reference_no)){
             $query->innerJoin('student', 'student_activity.student_id = student.id');
@@ -81,6 +82,15 @@ class StudentActivitySearch extends \common\models\StudentActivity
             $query->andWhere('student.enrollment_no = :enrollmentNo', [':enrollmentNo' => $this->enrollment_no]);
         }
         
+        if(!empty($this->from_date)){
+            $fromDate = strtotime($this->from_date);
+            $query->andWhere('student_activity.created_on >= :fromDate', [':fromDate' => $fromDate]);
+        }
+        
+        if(!empty($this->to_date)){
+            $toDate = strtotime($this->to_date);
+            $query->andWhere('student_activity.created_on <= :toDate', [':toDate' => $toDate]);
+        }
         return $dataProvider;
     }
 }

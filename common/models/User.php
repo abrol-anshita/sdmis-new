@@ -428,13 +428,11 @@ class User extends BaseUser implements IdentityInterface
         $queryParams = [
             'resultCount' => caching\ModelCache::RETURN_ALL,
         ];
-
-
         $users = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         
         $list = [];
         foreach ($users as $value) {
-            $list[$value['id']] = $value['firstname'].'-'.$value['username'];
+            $list[$value['id']] = $value['username'];
         }
         return $list;
     }

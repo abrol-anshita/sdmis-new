@@ -5,6 +5,7 @@ use common\models\Student;
 use common\models\Role;
 use common\models\User;
 
+$this->registerJs('CommonStudentController.createUpdate();');
 $searchParams = Yii::$app->request->queryParams;
 $form = yii\bootstrap\ActiveForm::begin([
             'action' => (isset($url) && !empty($url)) ? yii\helpers\Url::toRoute([$url]) : '',
@@ -51,15 +52,33 @@ $form = yii\bootstrap\ActiveForm::begin([
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(User::getUserDropdown([
-                        'roleId' => [
-                            Role::ROLE_MAKER, 
-                            Role::ROLE_VERIFIER, 
-                            Role::ROLE_ONDEMAND_MAKER, 
-                            Role::ROLE_ONDEMAND_CHECKER
-                        ]
-                    ]), ['class' => 'chzn-select'
+                                'roleId' => [
+                                    Role::ROLE_MAKER,
+                                    Role::ROLE_VERIFIER,
+                                    Role::ROLE_ONDEMAND_MAKER,
+                                    Role::ROLE_ONDEMAND_CHECKER
+                                ]
+                            ]), ['class' => 'chzn-select'
                         , 'prompt' => 'Select User']
                     )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'from_date')->textInput([
+                'class' => 'c9n-ippt from__date',
+                'placeholder' => 'From Date',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'to_date')->textInput([
+                'class' => 'c9n-ippt from__date',
+                'placeholder' => 'To Date',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
             ?>
         </li>
         <li>
@@ -74,7 +93,7 @@ $form = yii\bootstrap\ActiveForm::begin([
         </li>
 
         <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
+<?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
         <li class="action-button">
             <a href="<?= yii\helpers\Url::toRoute(['/' . Yii::$app->request->getPathInfo()]) ?>" class="button grey small has-margin-left-10">Reset</a>
