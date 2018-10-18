@@ -10,6 +10,7 @@ namespace console\controllers;
 
 use Yii;
 use common\models\Student;
+
 /**
  * Description of ScriptController
  *
@@ -17,46 +18,48 @@ use common\models\Student;
  */
 class ScriptController extends \yii\console\Controller
 {
+
     public function actionGenerateReferenceNo()
     {
         $students = Student::find()
-                ->select('id')
-                ->where(['pay_status' => 1, 'existing_learner' => 0])
-                ->andWhere('reference_no IS NULL')
-                ->andWhere('regional_code is NOT NULL')
+                        ->select('id')
+                        ->where(['pay_status' => 1, 'existing_learner' => 0])
+                        ->andWhere('reference_no IS NULL')
+                        ->andWhere('regional_code is NOT NULL')
 //                ->andWhere(['>', 'id', 436482])
 //                ->orderBy(['stream_code' => SORT_ASC])
-                ->asArray()->all();
+                        ->asArray()->all();
 //        var_dump($students->createCommand()->getRawSql());die;
 //        var_dump(count($students));die;
         foreach ($students as $value) {
             Student::generateReferenceNumber($value['id']);
         }
     }
-    
+
     public function actionGenerateSingleReferenceNo($id)
     {
         $student = Student::find()
-                ->select('id')
-                ->where(['pay_status' => 1, 'existing_learner' => 0, 'id' => $id])
-                ->andWhere('regional_code is NOT NULL')
-                ->andWhere('reference_no IS NULL')->asArray()->one();
-        var_dump(count($student));die;
-        if(!empty($student['id'])) {
+                        ->select('id')
+                        ->where(['pay_status' => 1, 'existing_learner' => 0, 'id' => $id])
+                        ->andWhere('regional_code is NOT NULL')
+                        ->andWhere('reference_no IS NULL')->asArray()->one();
+        var_dump(count($student));
+        die;
+        if (!empty($student['id'])) {
             Student::generateReferenceNumber($student['id']);
         }
     }
-    
+
     public function actionCopyCountryName()
     {
         $district = \common\models\location\District::find()->all();
 //        var_dump(count($district));
         foreach ($district as $key => $value) {
 //            var_dump($value, $value->country_code);die;
-            if(empty($value->country_code)){
+            if (empty($value->country_code)) {
                 $countryCode = substr($value->state_code, 0, 2);
-                if($countryCode == '91'){
-                    $value->country_code = (int)$countryCode;
+                if ($countryCode == '91') {
+                    $value->country_code = (int) $countryCode;
 //                    if($value->validate()){
 //                        var_dump($value);die;
 //                    }else{
@@ -68,44 +71,45 @@ class ScriptController extends \yii\console\Controller
             }//die('here');
         }
     }
-    
+
     public function actionAddPublicExamCenterUser()
     {
         $successCount = 0;
         $publicExamCenters = \common\models\PublicExamCenter::find()->select('code')->asArray()->all();
-        foreach($publicExamCenters as $key => $examCenter){
+        foreach ($publicExamCenters as $key => $examCenter) {
             $userConnectionExist = \common\models\UserConnection::find()
                     ->where(['public_exam_center_code' => $examCenter['code']])
                     ->asArray()
                     ->one();
-            if(!empty($userConnectionExist)){
+            if (!empty($userConnectionExist)) {
                 continue;
             }
-            
+
             $model = new \frontend\modules\admin\models\UserForm;
             $model->username = $examCenter['code'];
             $model->firstname = 'Exam Center';
             $model->lastname = 'N/A';
             $model->email = "exam{$key}@exam.com";
             $model->status = \common\models\caching\ModelCache::IS_ACTIVE_YES;
-            
+
             $examOriginal = (new \yii\db\Query())
-                ->select(['cent_login', 'password'])
-                ->from('center_original')
-                ->where(['cent_login' => $examCenter['code']])
-                ->one();
-            
-            if(!empty($examOriginal)){
+                    ->select(['cent_login', 'password'])
+                    ->from('center_original')
+                    ->where(['cent_login' => $examCenter['code']])
+                    ->one();
+
+            if (!empty($examOriginal)) {
                 $model->password = $examOriginal['password'];
-            }else{
-                $model->password = $examCenterCode.'@2018';
             }
-            
+            else {
+                $model->password = $examCenterCode . '@2018';
+            }
+
             $model->verifypassword = $model->password;
             $model->role_id = \common\models\Role::ROLE_PUBLIC_EXAM_CENTER;
             $model->public_exam_center_code = $examCenter['code'];
-            
-            if($model->validate() && $model->save()){
+
+            if ($model->validate() && $model->save()) {
                 $successCount++;
             }
         }
@@ -113,6 +117,81 @@ class ScriptController extends \yii\console\Controller
         exit();
     }
 
+    public function actionRepairEnrollment()
+    {
+        $rows = (new \yii\db\Query())
+                ->select(['*'])
+                ->from('enrollmentno_correction')
+                ->orderBy(['study_center_id' => SORT_ASC, 'course_code' => SORT_DESC])
+                ->all();
+        $i = 0;
+//        $transaction = Yii::$app->db->beginTransaction();
+        try {
+            foreach ($rows as $key => $value) {
+                $studentData = Student::find()->where([
+                            'stream_code' => 1,
+                            'block_code' => 1,
+                            'course_code' => $value['course_code'],
+                            'pay_status' => 1,
+                            'existing_learner' => 0,
+                            'study_center_id' => $value['study_center_id']
+                        ])
+                        ->andWhere(['in', 'application_status', [1, 5]])
+                        ->andWhere('enrollment_no IS NOT NULL')
+                        ->asArray()
+                        ->all()
+                ;
+                if (empty($studentData)) {
+                    continue;
+                }
+                $enrollments = \yii\helpers\ArrayHelper::getColumn($studentData, 'enrollment_no');
+                $break = $this->getBreakPoint($enrollments);
+                
+                if ($break) {
+                    if (strlen($break) == 1) {
+                        $break = '00' . $break;
+                    }
+                    elseif (strlen($break) == 2) {
+                        $break = '0' . $break;
+                    }
+
+                    $newEnrollmentNo = substr($value['ex_enrollment_no'], 0, 9) . $break;
+                    $studentCheck = Student::find()->where(['enrollment_no' => $newEnrollmentNo])->asArray()->one();
+                    if (empty($studentCheck)) {
+                        $query = "UPDATE student set enrollment_no = '{$newEnrollmentNo}' where id={$value['student_id']}";
+                        Yii::$app->db->createCommand($query)->execute();
+//                        $transaction->commit();
+                        echo ++$i . '  student_id: ' . $value['student_id'] . ' study_center_id: ' . $value['study_center_id'] . ' ' . $value['ex_enrollment_no'] . ' ----> ' . $newEnrollmentNo . "\n";
+                    }
+                }
+            }
+        }
+        catch (\Exception $ex) {
+//            $transaction->rollBack();
+        }
+    }
+
+    private function getBreakPoint($enrollments)
+    {
+        if(empty($enrollments)){
+            return false;
+        }
+        $data = [];
+        foreach ($enrollments as $key => $value) {
+            $data[] = substr($value, -3);
+        }
+
+        if (empty($data)) {
+            return false;
+        }
+
+        for ($i = 1; $i <= 500; $i++) {
+            if (!in_array($i, $data)) {
+                return $i;
+            }
+        }
+
+        return false;
+    }
+
 }
-
-
