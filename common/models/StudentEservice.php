@@ -162,7 +162,16 @@ class StudentEservice extends BaseStudentEservice
         if(in_array($eserviceId, array(Eservice::PASS_CERTIFICATE, Eservice::PROVISIONAL_CERTIFICATE, Eservice::MARK_SHEET, Eservice::MIGRATION_CERTIFICATE, Eservice::IDENTITY_CARD))){
             Yii::$app->email->sendDuplicateDocumentSuccessEmail($studentEserviceId);
         }
-        if(in_array($eserviceId, array(Eservice::NAME_CORRECTION))){
+        if(in_array($eserviceId, array(Eservice::NAME_CORRECTION,
+                                        Eservice::NAME_CHANGE,
+                                        Eservice::FATHER_NAME_CORRECTION,
+                                        Eservice::FATHER_NAME_CHANGE,
+                                        Eservice::MOTHER_NAME_CHANGE,
+                                        Eservice::MOTHER_NAME_CORRECTION,
+                                        Eservice::RELIGION_CHANGE))){
+            Yii::$app->email->sendCorrectionChangeSuccessEmail($studentEserviceId);
+        }
+        if(in_array($eserviceId, array(Eservice::RELIGION_CHANGE, ))){
             Yii::$app->email->sendCorrectionChangeSuccessEmail($studentEserviceId);
         }
     }
@@ -236,7 +245,7 @@ class StudentEservice extends BaseStudentEservice
     
     public static function getStatus() {
         return [
-            self::IS_NOT_PROCESS => 'Not Processed',
+            self::IS_NOT_PROCESS => 'Pending',
             self::STATUS_APPROVED => 'Approved',
             self::STATUS_REJECTED => 'Rejected',
         ];

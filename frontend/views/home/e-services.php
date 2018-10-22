@@ -40,6 +40,10 @@
                                                                                                        common\models\Eservice::MOTHER_NAME_CHANGE,])){
                                                                        $url = "/eservice/update-details?guid=".$eservice['guid'] ;
                                                                    }
+                                                                   else if(in_array($eservice['id'], [common\models\Eservice::RELIGION_CHANGE,
+                                                                                                      ])){
+                                                                       $url = "/eservice/other-details-change?guid=".$eservice['guid'] ;
+                                                                   }
                                                                    else{
                                                                        $url = "/eservice/duplicate-document?guid=".$eservice['guid'] ;
                                                                    }?>

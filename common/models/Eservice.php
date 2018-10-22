@@ -30,6 +30,7 @@ class Eservice extends BaseEservice {
     const FATHER_NAME_CHANGE = 10;
     const MOTHER_NAME_CORRECTION = 11;
     const MOTHER_NAME_CHANGE = 12;
+    const RELIGION_CHANGE = 13;
 
     /**
      * @inheritdoc
