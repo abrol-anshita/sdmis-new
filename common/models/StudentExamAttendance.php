@@ -155,7 +155,6 @@ class StudentExamAttendance extends BaseStudentExamAttendance
             WHERE d.is_overseas = at.is_overseas
             AND d.date1 = at.exam_date
             AND d.subject_code = at.subject_code 
-            AND at.attendance IS NOT NULL
             AND at.exam_date = '{$examDate}'
             AND at.public_exam_center_code = {$publicExamCenterCode}
             GROUP BY at.public_exam_center_code, at.public_sub_exam_center_code, d.id";

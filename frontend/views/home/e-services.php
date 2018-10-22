@@ -29,10 +29,13 @@
                                                             <td><?= $eservice['fee']; ?></td>
                                                             <td>
                                                                 <div class="is__button__container--right">
-                                                                   <?php if($eservice['id'] == 1){
+                                                                   <?php if($eservice['id'] == common\models\Eservice::ADD_SUBJECT){
                                                                        $url = "/eservice/add-subject";
                                                                        
-                                                                   }else{
+                                                                   }else if($eservice['id'] == common\models\Eservice::NAME_CORRECTION){
+                                                                       $url = "/eservice/correction?guid=".$eservice['guid'] ;
+                                                                   }
+                                                                   else{
                                                                        $url = "/eservice/duplicate-document?guid=".$eservice['guid'] ;
                                                                    }?>
  <a href="<?php echo $url;?>" class="button  button--small blue">Edit</a>

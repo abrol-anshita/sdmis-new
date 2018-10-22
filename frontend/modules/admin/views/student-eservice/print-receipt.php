@@ -1,3 +1,3 @@
 <?=
-$this->render('//eservice/duplicate-document-receipt.php', ['paymentDetails' => $paymentDetails]);
+$this->render('//eservice/eservice-payment-receipt.php', ['paymentDetails' => $paymentDetails]);
 ?>

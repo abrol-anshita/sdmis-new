@@ -444,6 +444,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/admin/student/secrecy']),
                         'name' => 'Export',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/admin/student/all-activity']),
+                        'name' => 'Student Activity',
                     ]
                 ]
             ],
@@ -534,6 +539,11 @@ class AdminSidebarWidget extends Widget
                 'name' => 'E-Service'
             ],
             
+            'student-eservice' => [
+                'icon' => 'fa fa-universal-access',
+                'url' => Url::toRoute(['/admin/student-eservice/index']),
+                'name' => 'Student E-Services'
+            ],
             'master' => [
                 'icon' => 'fa fa-server',
                 'url' => 'javascript:void()',
