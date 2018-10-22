@@ -87,6 +87,13 @@ return [
             'aesKey' => '1615802168501001'
         ]
     ],
+    'csc.wallet' => [
+        'clientId' => 'fc65ca98-b68c-487d-b41b-90d03045a022',
+        'clientSecret' => '3E0VWpwROS9h',
+        'clientToken' => 'HMOrYjPnxaBecvR4',
+        'responseType' => 'code',
+        'redirectUrl' => $domain.'/payment/csc-connect-response'
+    ],
     
     'payment.gateway.env' => 'dev',
     'icici.enabled.payment.gateway' => 'dev',
