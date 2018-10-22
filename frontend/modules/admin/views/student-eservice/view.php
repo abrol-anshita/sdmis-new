@@ -42,7 +42,7 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Request Date</span>
-                    <span class="is__review-section__list--detail"><?= $model->created_on ?></span>
+                    <span class="is__review-section__list--detail"><?= \components\Helper::convertNetworkTimeZone($model->created_on, 'd-m-Y', Yii::$app->timeZone, 'UTC'); ?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Reference No</span>

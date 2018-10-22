@@ -14,12 +14,14 @@ use common\models\StudentEservice;
  */
 class StudentEserviceSearch extends StudentEservice {
 
+    public $status;
+    public $delivery_mode;
     /**
      * * @inheritdoc
      */
     public function rules() {
         return [
-            [['eservice_id'], 'integer'],
+            [['eservice_id', 'status', 'delivery_mode'], 'integer'],
             [['request_id'], 'safe'],
         ];
     }
@@ -56,7 +58,8 @@ class StudentEserviceSearch extends StudentEservice {
             'eservice_id' => $this->eservice_id
         ]);
         $query->andFilterWhere(['like', 'student_eservice.request_id', $this->request_id]);
-
+        $query->andFilterWhere(['status' => $this->status]);
+        $query->andFilterWhere(['delivery_mode' => $this->delivery_mode]);
         return $dataProvider;
     }
 
