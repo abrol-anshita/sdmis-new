@@ -304,10 +304,10 @@ $form = yii\bootstrap\ActiveForm::begin([
         <li>
             <div class="cog-select">
                 <?=
-                    $form->field($model, 'is_doc_reuploaded', [
+                    $form->field($model, 'doc_status', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList([1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Doc Reuploaded Status']
+                    ->dropDownList([1 => 'Document Reuploaded', 2 => 'No Document'], ['class' => 'chzn-select', 'prompt' => 'Select Document Status']
                     )->label(FALSE);
                 ?>
             </div>
