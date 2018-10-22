@@ -3,6 +3,7 @@
 namespace frontend\modules\admin\controllers;
 
 use Yii;
+
 /**
  * Description of HomeController
  *
@@ -16,10 +17,10 @@ class HomeController extends AdminController
         if (Yii::$app->user->hasPublicExamCenterRole()) {
             return $this->redirect(\yii\helpers\Url::toRoute(['home/exam-center']));
         }
-        
+
         $cacheParams = [
             'forceCache' => TRUE,
-            'cacheTime' => 15*60 // 15 min
+            'cacheTime' => 15 * 60 // 15 min
         ];
 
         $dashboardCacheObj = new \frontend\components\caching\DashboardCache(Yii::$app->user->id, $cacheParams);
@@ -153,14 +154,14 @@ class HomeController extends AdminController
             'graphData' => $graphData
         ];
     }
-    
+
     public function actionRegistrationDashboard()
     {
-        
+
         if (!Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
+
         $params = [];
         if (Yii::$app->user->hasRegionalCenterRole()) {
 
@@ -176,19 +177,19 @@ class HomeController extends AdminController
 
         $params['payStatus'] = \common\models\Student::PAY_STATUS_UNPAID;
         $totalUnpaidStudents = \common\models\Student::getTotalStudents($params);
-        
+
         $params['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
         $totalPaidStudents = \common\models\Student::getTotalStudents($params);
-        
+
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $totalApprovedStudents = \common\models\Student::getTotalStudents($params);
-        
+
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_VERIFIED;
         $totalVerifiedStudents = \common\models\Student::getTotalStudents($params);
-        
+
         unset($params['payStatus']);
         unset($params['applicationStatus']);
-        
+
         // For Stream 1 and block 1 and Secondary
         $params['streamCode'] = \common\models\Stream::STREAM_1CODE;
         $params['blockCode'] = \common\models\Block::STREAM_1BLOCK_1_CODE;
@@ -198,16 +199,16 @@ class HomeController extends AdminController
 
         $params['payStatus'] = \common\models\Student::PAY_STATUS_UNPAID;
         $totalStreamOneSecUnpaidStudents = \common\models\Student::getTotalStudents($params);
-        
+
         $params['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
         $totalStreamOneSecPaidStudents = \common\models\Student::getTotalStudents($params);
-                
+
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $totalStreamOneSecApprovedStudents = \common\models\Student::getTotalStudents($params);
-        
+
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_VERIFIED;
         $totalStreamOneSecVerifiedStudents = \common\models\Student::getTotalStudents($params);
-        
+
         unset($params['payStatus']);
         unset($params['applicationStatus']);
 
@@ -217,19 +218,19 @@ class HomeController extends AdminController
 
         $params['payStatus'] = \common\models\Student::PAY_STATUS_UNPAID;
         $totalStreamOneSrUnpaidStudents = \common\models\Student::getTotalStudents($params);
-        
+
         $params['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
         $totalStreamOneSrPaidStudents = \common\models\Student::getTotalStudents($params);
-                
+
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $totalStreamOneSrApprovedStudents = \common\models\Student::getTotalStudents($params);
-        
+
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_VERIFIED;
         $totalStreamOneSrVerifiedStudents = \common\models\Student::getTotalStudents($params);
-        
+
         unset($params['payStatus']);
         unset($params['applicationStatus']);
-        
+
         // For Stream 1 and block 2 and Secondary
         $params['streamCode'] = \common\models\Stream::STREAM_1CODE;
         $params['blockCode'] = \common\models\Block::STREAM_1BLOCK_2_CODE;
@@ -239,16 +240,16 @@ class HomeController extends AdminController
 
         $params['payStatus'] = \common\models\Student::PAY_STATUS_UNPAID;
         $totalStreamOneBlockTwoSecUnpaidStudents = \common\models\Student::getTotalStudents($params);
-        
+
         $params['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
         $totalStreamOneBlockTwoSecPaidStudents = \common\models\Student::getTotalStudents($params);
-                
+
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $totalStreamOneBlockTwoSecApprovedStudents = \common\models\Student::getTotalStudents($params);
-        
+
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_VERIFIED;
         $totalStreamOneBlockTwoSecVerifiedStudents = \common\models\Student::getTotalStudents($params);
-        
+
         unset($params['payStatus']);
         unset($params['applicationStatus']);
 
@@ -258,16 +259,16 @@ class HomeController extends AdminController
 
         $params['payStatus'] = \common\models\Student::PAY_STATUS_UNPAID;
         $totalStreamOneBlockTwoSrUnpaidStudents = \common\models\Student::getTotalStudents($params);
-        
+
         $params['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
         $totalStreamOneBlockTwoSrPaidStudents = \common\models\Student::getTotalStudents($params);
-                
+
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $totalStreamOneBlockTwoSrApprovedStudents = \common\models\Student::getTotalStudents($params);
-        
+
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_VERIFIED;
         $totalStreamOneBlockTwoSrVerifiedStudents = \common\models\Student::getTotalStudents($params);
-        
+
         unset($params['payStatus']);
         unset($params['applicationStatus']);
         unset($params['blockCode']);
@@ -280,16 +281,16 @@ class HomeController extends AdminController
 
         $params['payStatus'] = \common\models\Student::PAY_STATUS_UNPAID;
         $totalStreamTwoSecUnpaidStudents = \common\models\Student::getTotalStudents($params);
-        
+
         $params['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
         $totalStreamTwoSecPaidStudents = \common\models\Student::getTotalStudents($params);
-                
+
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $totalStreamTwoSecApprovedStudents = \common\models\Student::getTotalStudents($params);
-        
+
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_VERIFIED;
         $totalStreamTwoSecVerifiedStudents = \common\models\Student::getTotalStudents($params);
-        
+
         unset($params['payStatus']);
         unset($params['applicationStatus']);
 
@@ -299,41 +300,41 @@ class HomeController extends AdminController
 
         $params['payStatus'] = \common\models\Student::PAY_STATUS_UNPAID;
         $totalStreamTwoSrUnpaidStudents = \common\models\Student::getTotalStudents($params);
-        
+
         $params['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
         $totalStreamTwoSrPaidStudents = \common\models\Student::getTotalStudents($params);
-                
+
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $totalStreamTwoSrApprovedStudents = \common\models\Student::getTotalStudents($params);
-        
+
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_VERIFIED;
         $totalStreamTwoSrVerifiedStudents = \common\models\Student::getTotalStudents($params);
-        
+
         unset($params['payStatus']);
         unset($params['applicationStatus']);
         unset($params['streamCode']);
 
         // For OnDemand and Secondary
         $params['inStreamCode'] = [
-                \common\models\Stream::STREAM_3CODE,
-                \common\models\Stream::STREAM_4CODE
-            ];
+            \common\models\Stream::STREAM_3CODE,
+            \common\models\Stream::STREAM_4CODE
+        ];
 
         $params['courseCode'] = \common\models\Course::SECONDARY;
         $totalOnDemandSecStudents = \common\models\Student::getTotalStudents($params);
 
         $params['payStatus'] = \common\models\Student::PAY_STATUS_UNPAID;
         $totalOnDemandSecUnpaidStudents = \common\models\Student::getTotalStudents($params);
-        
+
         $params['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
         $totalOnDemandSecPaidStudents = \common\models\Student::getTotalStudents($params);
-                
+
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $totalOnDemandSecApprovedStudents = \common\models\Student::getTotalStudents($params);
-        
+
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_VERIFIED;
         $totalOnDemandSecVerifiedStudents = \common\models\Student::getTotalStudents($params);
-        
+
         unset($params['payStatus']);
         unset($params['applicationStatus']);
 
@@ -343,16 +344,16 @@ class HomeController extends AdminController
 
         $params['payStatus'] = \common\models\Student::PAY_STATUS_UNPAID;
         $totalOnDemandSrUnpaidStudents = \common\models\Student::getTotalStudents($params);
-        
+
         $params['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
         $totalOnDemandSrPaidStudents = \common\models\Student::getTotalStudents($params);
-                
+
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
-        $totalOnDemandSrApprovedStudents = \common\models\Student::getTotalStudents($params); 
-        
+        $totalOnDemandSrApprovedStudents = \common\models\Student::getTotalStudents($params);
+
         $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_VERIFIED;
-        $totalOnDemandSrVerifiedStudents = \common\models\Student::getTotalStudents($params); 
-        
+        $totalOnDemandSrVerifiedStudents = \common\models\Student::getTotalStudents($params);
+
         return $this->render('registration-dashboard.php', [
                     'counters' => [
                         'stream-1-block-1' => [
@@ -371,11 +372,11 @@ class HomeController extends AdminController
                                 'verified' => $totalStreamOneSrVerifiedStudents['total']
                             ],
                             'total' => [
-                                'total' => (int)$totalStreamOneSecStudents['total'] + (int)$totalStreamOneSrStudents['total'],
-                                'unpaid' => (int)$totalStreamOneSecUnpaidStudents['total'] + (int)$totalStreamOneSrUnpaidStudents['total'],
-                                'paid' => (int)$totalStreamOneSecPaidStudents['total'] + (int)$totalStreamOneSrPaidStudents['total'],
-                                'approved' => (int)$totalStreamOneSecApprovedStudents['total'] + (int)$totalStreamOneSrApprovedStudents['total'],
-                                'verified' => (int)$totalStreamOneSecVerifiedStudents['total'] + (int)$totalStreamOneSrVerifiedStudents['total']
+                                'total' => (int) $totalStreamOneSecStudents['total'] + (int) $totalStreamOneSrStudents['total'],
+                                'unpaid' => (int) $totalStreamOneSecUnpaidStudents['total'] + (int) $totalStreamOneSrUnpaidStudents['total'],
+                                'paid' => (int) $totalStreamOneSecPaidStudents['total'] + (int) $totalStreamOneSrPaidStudents['total'],
+                                'approved' => (int) $totalStreamOneSecApprovedStudents['total'] + (int) $totalStreamOneSrApprovedStudents['total'],
+                                'verified' => (int) $totalStreamOneSecVerifiedStudents['total'] + (int) $totalStreamOneSrVerifiedStudents['total']
                             ]
                         ],
                         'stream-1-block-2' => [
@@ -394,11 +395,11 @@ class HomeController extends AdminController
                                 'verified' => $totalStreamOneBlockTwoSrVerifiedStudents['total']
                             ],
                             'total' => [
-                                'total' => (int)$totalStreamOneBlockTwoSecStudents['total'] + (int)$totalStreamOneBlockTwoSrStudents['total'],
-                                'unpaid' => (int)$totalStreamOneBlockTwoSecUnpaidStudents['total'] + (int)$totalStreamOneBlockTwoSrUnpaidStudents['total'],
-                                'paid' => (int)$totalStreamOneBlockTwoSecPaidStudents['total'] + (int)$totalStreamOneBlockTwoSrPaidStudents['total'],
-                                'approved' => (int)$totalStreamOneBlockTwoSecApprovedStudents['total'] + (int)$totalStreamOneBlockTwoSrApprovedStudents['total'],
-                                'verified' => (int)$totalStreamOneBlockTwoSecVerifiedStudents['total'] + (int)$totalStreamOneBlockTwoSrVerifiedStudents['total']
+                                'total' => (int) $totalStreamOneBlockTwoSecStudents['total'] + (int) $totalStreamOneBlockTwoSrStudents['total'],
+                                'unpaid' => (int) $totalStreamOneBlockTwoSecUnpaidStudents['total'] + (int) $totalStreamOneBlockTwoSrUnpaidStudents['total'],
+                                'paid' => (int) $totalStreamOneBlockTwoSecPaidStudents['total'] + (int) $totalStreamOneBlockTwoSrPaidStudents['total'],
+                                'approved' => (int) $totalStreamOneBlockTwoSecApprovedStudents['total'] + (int) $totalStreamOneBlockTwoSrApprovedStudents['total'],
+                                'verified' => (int) $totalStreamOneBlockTwoSecVerifiedStudents['total'] + (int) $totalStreamOneBlockTwoSrVerifiedStudents['total']
                             ]
                         ],
                         'stream-2' => [
@@ -417,11 +418,11 @@ class HomeController extends AdminController
                                 'verified' => $totalStreamTwoSrVerifiedStudents['total']
                             ],
                             'total' => [
-                                'total' => (int)$totalStreamTwoSecStudents['total'] + (int)$totalStreamTwoSrStudents['total'],
-                                'unpaid' => (int)$totalStreamTwoSecUnpaidStudents['total'] + (int)$totalStreamTwoSrUnpaidStudents['total'],
-                                'paid' => (int)$totalStreamTwoSecPaidStudents['total'] + (int)$totalStreamTwoSrPaidStudents['total'],
-                                'approved' => (int)$totalStreamTwoSecApprovedStudents['total'] + (int)$totalStreamTwoSrApprovedStudents['total'],
-                                'verified' => (int)$totalStreamTwoSecVerifiedStudents['total'] + (int)$totalStreamTwoSrVerifiedStudents['total']
+                                'total' => (int) $totalStreamTwoSecStudents['total'] + (int) $totalStreamTwoSrStudents['total'],
+                                'unpaid' => (int) $totalStreamTwoSecUnpaidStudents['total'] + (int) $totalStreamTwoSrUnpaidStudents['total'],
+                                'paid' => (int) $totalStreamTwoSecPaidStudents['total'] + (int) $totalStreamTwoSrPaidStudents['total'],
+                                'approved' => (int) $totalStreamTwoSecApprovedStudents['total'] + (int) $totalStreamTwoSrApprovedStudents['total'],
+                                'verified' => (int) $totalStreamTwoSecVerifiedStudents['total'] + (int) $totalStreamTwoSrVerifiedStudents['total']
                             ]
                         ],
                         'on-demand' => [
@@ -440,11 +441,11 @@ class HomeController extends AdminController
                                 'verified' => $totalOnDemandSrVerifiedStudents['total']
                             ],
                             'total' => [
-                                'total' => (int)$totalOnDemandSecStudents['total'] + (int)$totalOnDemandSrStudents['total'],
-                                'unpaid' => (int)$totalOnDemandSecUnpaidStudents['total'] + (int)$totalOnDemandSrUnpaidStudents['total'],
-                                'paid' => (int)$totalOnDemandSecPaidStudents['total'] + (int)$totalOnDemandSrPaidStudents['total'],
-                                'approved' => (int)$totalOnDemandSecApprovedStudents['total'] + (int)$totalOnDemandSrApprovedStudents['total'],
-                                'verified' => (int)$totalOnDemandSecVerifiedStudents['total'] + (int)$totalOnDemandSrVerifiedStudents['total']
+                                'total' => (int) $totalOnDemandSecStudents['total'] + (int) $totalOnDemandSrStudents['total'],
+                                'unpaid' => (int) $totalOnDemandSecUnpaidStudents['total'] + (int) $totalOnDemandSrUnpaidStudents['total'],
+                                'paid' => (int) $totalOnDemandSecPaidStudents['total'] + (int) $totalOnDemandSrPaidStudents['total'],
+                                'approved' => (int) $totalOnDemandSecApprovedStudents['total'] + (int) $totalOnDemandSrApprovedStudents['total'],
+                                'verified' => (int) $totalOnDemandSecVerifiedStudents['total'] + (int) $totalOnDemandSrVerifiedStudents['total']
                             ]
                         ],
                         'grand-total' => [
@@ -455,8 +456,9 @@ class HomeController extends AdminController
                             'verified' => $totalVerifiedStudents['total']
                         ]
                     ]
-                ]);
+        ]);
     }
+
     public function actionExamCenter()
     {
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
@@ -468,7 +470,7 @@ class HomeController extends AdminController
         $searchModel = new \common\models\search\PublicSubExamCenterSearch;
         $searchModel->public_exam_center_code = $userConnectionModel['public_exam_center_code'];
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-        
+
         return $this->render('public-exam-center', [
                     'publicExamCenterModel' => $publicExamCenterModel,
                     'searchModel' => $searchModel,
@@ -489,10 +491,21 @@ class HomeController extends AdminController
             $userModel->save(TRUE, ['access_token']);
         }
 
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+        if ($userConnectionModel == NULL || empty($userConnectionModel['public_exam_center_code'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $examCenterCode = $userConnectionModel['public_exam_center_code'];
+
+        $qrParams = \yii\helpers\Json::encode([
+                    'token' => $accessToken,
+                    'examCenterCode' => $examCenterCode
+        ]);
+
         $qrcode = Yii::$app->get('qrcode');
         Yii::$app->response->format = \yii\web\Response::FORMAT_RAW;
         Yii::$app->response->headers->add('Content-Type', $qrcode->getContentType());
-        return $qrcode->setText($accessToken)
+        return $qrcode->setText($qrParams)
                         ->setSize(500)
                         ->setMargin(5)
                         ->writeString();
