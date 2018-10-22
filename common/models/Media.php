@@ -147,4 +147,16 @@ class Media extends BaseMedia
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
+    
+    public static function saveOnS3($fileName, $extension) {
+        $options = [
+            'ProcessLocalFile' => true,
+            'RenameFile' => true
+        ];
+        $filePath = \Yii::getAlias('@webroot') . \Yii::$app->params['upload.baseHttpPath.relative'] . '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . $fileName;
+
+        $model = new \common\models\Media;
+        $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
+        return $response = ['success' => 1, 'extension' => $extension, 'fileName' => $fileName, 'media' => $awsResponse];
+    }
 }

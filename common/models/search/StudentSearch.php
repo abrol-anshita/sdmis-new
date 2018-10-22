@@ -46,6 +46,7 @@ class StudentSearch extends \common\models\Student
     public $part_admission;
     public $admin_action;
     public $is_doc_reuploaded;
+    public $is_nepia;
     
     public $paid = FALSE;
     public $approved = FALSE;
@@ -65,7 +66,7 @@ class StudentSearch extends \common\models\Student
     {
         return [
             [['name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number', 'transaction_id', 'transaction_date'], 'string'],
-            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee','part_admission', 'is_doc_reuploaded'], 'integer']
+            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee','part_admission', 'is_doc_reuploaded', 'is_nepia'], 'integer']
         ];
     }
 
@@ -201,6 +202,9 @@ class StudentSearch extends \common\models\Student
             }
             if ($this->unpaid) {
                 $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_UNPAID]);
+            }
+            if (!empty($this->is_nepia)) {
+                $query->andWhere('student.is_nepia = :isNepia', [':isNepia' => $this->is_nepia]);
             }
         }
 

@@ -347,6 +347,15 @@ class User extends BaseUser implements IdentityInterface
             $modelAQ->andWhere('user.username =:username', [':username' => $params['username']]);
         }
         
+        if (isset($params['roleId'])) {
+            if(is_array($params['roleId'])){
+                $modelAQ->andWhere(['in', 'user.role_id', $params['roleId']]);
+            }else{
+                $modelAQ->andWhere('user.role_id =:roleId', [':roleId' => $params['roleId']]);
+            }
+            
+        }
+        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
@@ -412,6 +421,20 @@ class User extends BaseUser implements IdentityInterface
         }
         
         return '';
+    }
+    
+    public static function getUserDropdown($params)
+    {
+        $queryParams = [
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+        ];
+        $users = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        $list = [];
+        foreach ($users as $value) {
+            $list[$value['id']] = $value['username'];
+        }
+        return $list;
     }
     
 }

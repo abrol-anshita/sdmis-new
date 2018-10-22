@@ -58,9 +58,8 @@ class StudentEserviceController extends AdminController
         $model = StudentEservice::findByGuid($guid, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-
         if ($model === NULL) {
-            throw new \components\exceptions\AppException("Oops! You are trying to access course doesn't exist or deleted.");
+            throw new \components\exceptions\AppException("Oops! You are trying to access student eservice doesn't exist or deleted.");
         }
         return $model;
     }
@@ -71,5 +70,109 @@ class StudentEserviceController extends AdminController
        $paymentDetails = \common\models\StudentEservice::getTransactionDetails($guid);
        return $this->renderPartial('print-receipt', ['paymentDetails' => $paymentDetails]);
     }
+    
+    public function actionView($guid)
+    {
+        $model = $this->findByModel($guid);
+        
+        return $this->render('view', [
+                    'model' => $model
+        ]);
+    }
 
+    public function actionRejectEservice()
+    {
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
+            throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
+        }
+        
+        if (!isset($postParams['reason']) || empty($postParams['reason'])) {
+            throw new \components\exceptions\AppException("Eservice reject request reason can not be empty.");
+        }
+        
+        
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+           throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
+        }
+        
+        
+        $model = $this->findByModel($postParams['requestGuid']);
+        if ($model->status == StudentEservice::STATUS_REJECTED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
+        }
+        
+        if ($model->status == StudentEservice::STATUS_APPROVED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
+        }
+       
+        try {
+            $model->status = StudentEservice::STATUS_REJECTED;
+            $model->status_by = Yii::$app->user->id;
+            $model->status_on = time();
+            $model->comments = $postParams['reason'];
+            if($model->save()) {
+            }
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+    
+    public function actionApproveEservice()
+    {
+        $postParams = Yii::$app->request->post();
+        
+        if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
+            throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
+        }
+        
+        if (!isset($postParams['comments']) || empty($postParams['comments'])) {
+            throw new \components\exceptions\AppException("Eservice reject approval comments can not be empty.");
+        }
+        
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+           throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
+        }
+        
+        
+        $model = $this->findByModel($postParams['requestGuid']);
+        if ($model->status == StudentEservice::STATUS_REJECTED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
+        }
+        
+        if ($model->status == StudentEservice::STATUS_APPROVED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
+        }
+       
+        try {
+            $model->status = StudentEservice::STATUS_APPROVED;
+            $model->status_by = Yii::$app->user->id;
+            $model->status_on = time();
+            $model->comments = $postParams['comments'];
+            if($model->save()) {
+                $this->postApprovalAction($model);
+            }
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+    
+    private function postApprovalAction($model){
+        $studentId = $model->student_id;
+        $studentModel = \common\models\Student::findById($studentId, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        if($model->eservice_id == \common\models\Eservice::NAME_CORRECTION){
+            $studentModel->name = $model->updated_details;
+            $studentModel->save();
+        }
+    }
+    
+    
 }

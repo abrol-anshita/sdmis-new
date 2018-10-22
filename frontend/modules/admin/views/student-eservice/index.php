@@ -2,11 +2,13 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use \yii\helpers\Url;
 
 $this->title = 'Student E-Service Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $typeArr = \common\models\Eservice::getList();
 $deliveryTypeArr = \common\models\Eservice::getDeliveryType();
+Yii::$app->session->set('backUrl', Url::current([], TRUE));
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -69,35 +71,20 @@ $deliveryTypeArr = \common\models\Eservice::getDeliveryType();
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($data) use($deliveryTypeArr) {
-                                            return isset($data->delivey_mode) ? $deliveryTypeArr[$data->delivery_mode] : '';
-                                        },
-                                    ],
-                                    [
-                                        'attribute' => 'is_active',
-                                        'header' => 'Status',
-                                        'format' => 'raw',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($model) {
-                                            if ($model->status) {
-                                                return Html::a("<span class='badge badge-success'><span class='title'>Active</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['student-eservice/status', 'guid' => $model->guid])]);
-                                            }
-                                            else {
-                                                return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['student-eservice/status', 'guid' => $model->guid])]);
-                                            }
+                                            return isset($data->delivery_mode) ? $deliveryTypeArr[$data->delivery_mode] : '';
                                         },
                                     ],
                                     [
                                         'header' => 'Action',
                                         'class' => 'yii\grid\ActionColumn',
-                                        'template' => '{update}{print}',
+                                        'template' => '{view}{print}',
                                         'buttons' => [
-//                                            'update' => function ($url, $model, $key) {
-//                                                return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['student-eservice/save', 'guid' => $model->guid]), [
-//                                                    'title' => Yii::t('yii', 'Update'),
-//                                                    'class' => 'update'
-//                                                ]);
-//                                            },
+                                            'view' => function ($url, $model, $key) {
+                                                return Html::a('<i class="fa fa-eye"></i>', yii\helpers\Url::toRoute(['student-eservice/view', 'guid' => $model->guid]), [
+                                                    'title' => Yii::t('yii', 'View'),
+                                                    'class' => 'icons__edit'
+                                                ]);
+                                            },
                                             'print' => function ($url, $model, $key) {
                                                 return Html::a('<i class="fa fa-file"></i>', yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]), [
                                                         'title' => Yii::t('yii', 'Print'),

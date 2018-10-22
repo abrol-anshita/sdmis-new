@@ -13,6 +13,10 @@ $list = yii\helpers\ArrayHelper::map($listTypeModel, 'id', 'name');
         <span class="is__review-section__list--detail"><?= isset($list[$model->social_class_id]) ? $list[$model->social_class_id] : $model->social_class_id ?></span>
     </li>
     <li>
+        <span class="is__review-section__list--field">Disability</span>
+        <span class="is__review-section__list--detail"><?= isset($list[$model->disability_id]) ? $list[$model->disability_id] : $model->disability_id ?></span>
+    </li>
+    <li>
         <span class="is__review-section__list--field">Disadvantaged Group</span>
         <span class="is__review-section__list--detail"><?= isset($list[$model->disadvantage_group_id]) ? $list[$model->disadvantage_group_id] : $model->disadvantage_group_id ?></span>
     </li>
