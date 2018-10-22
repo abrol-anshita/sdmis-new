@@ -173,6 +173,30 @@ $queryParam = Yii::$app->request->queryParams;
                                         </select>                
                                     </div>
                                 </li>
+                                <li>
+                                    <div class="form-group">
+                                        <select name="column" class="form-control">
+                                            <option value="">Select Column</option>
+                                            <option value="<?= 'regional' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'regional') ? 'selected' : '' ?>>REGIONAL CENTER</option>
+                                            <option value="<?= 'total' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'total') ? 'selected' : '' ?>>TOTAL</option>
+                                            <option value="<?= 'approved' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'approved') ? 'selected' : '' ?>>APPROVED</option>
+                                            <option value="<?= 'verified' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'verified') ? 'selected' : '' ?>>VERIFIED</option>
+                                            <option value="<?= 'paid' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'paid') ? 'selected' : '' ?>>PAID</option>
+                                            <option value="<?= 'approved' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'approved') ? 'selected' : '' ?>>APPROVED(%)</option>
+                                            <option value="<?= 'verified' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'verified') ? 'selected' : '' ?>>VERIFIED(%)</option>
+                                            <option value="<?= 'unpaid' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'unpaid') ? 'selected' : '' ?>>UNPAID</option>
+                                            <option value="<?= 'rejected' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'rejected') ? 'selected' : '' ?>>REJECTED</option>
+                                        </select>                
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="form-group">
+                                        <select name="order" class="form-control">
+                                            <option value="<?= 'SORT_ASC' ?>" <?= (isset($queryParam['order']) && $queryParam['order'] == 'SORT_ASC') ? 'selected' : '' ?>>SORT_ASC</option>
+                                            <option value="<?= 'SORT_DESC' ?>" <?= (isset($queryParam['order']) && $queryParam['order'] == 'SORT_DESC') ? 'selected' : '' ?>>SORT_DESC</option>
+                                        </select>                
+                                    </div>
+                                </li>
                                 <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute(['auth/rc-wise-report']) ?>" class="btn button blue">Reset</a></li>
                                 <li><p><?= date('d-M-Y H:i:s') ?></p></li>
                             </ul>

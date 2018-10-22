@@ -123,9 +123,18 @@ class AuthController extends AdminController
         if(isset($queryParams['course']) && !empty($queryParams['course'])) {
             $params['courseCode'] = $queryParams['course'];
         }
+        
+        if(isset($queryParams['column']) && !empty($queryParams['column'])) {
+            $params['orderBy'] = $queryParams['column'];
+            $params['orderDirection'] = ($queryParams['order'] == 'SORT_ASC') ? SORT_ASC : SORT_DESC;
+        }
+        else {
+            $params['orderBy'] = ['approved' => SORT_ASC];
+        }
             
         $records = \common\models\Student::getStudentGroupByRegion($params);
         
+        unset($params['orderBy']);
         // student count regional not allocated
         $params['isNullRegional'] = TRUE;
         $nonAllocated = \common\models\Student::getTotalStudents($params);
