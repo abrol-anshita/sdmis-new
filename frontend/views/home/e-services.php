@@ -32,8 +32,13 @@
                                                                    <?php if($eservice['id'] == common\models\Eservice::ADD_SUBJECT){
                                                                        $url = "/eservice/add-subject";
                                                                        
-                                                                   }else if($eservice['id'] == common\models\Eservice::NAME_CORRECTION){
-                                                                       $url = "/eservice/correction?guid=".$eservice['guid'] ;
+                                                                   }else if(in_array($eservice['id'], [common\models\Eservice::NAME_CORRECTION,
+                                                                                                       common\models\Eservice::NAME_CHANGE,
+                                                                                                       common\models\Eservice::FATHER_NAME_CORRECTION,
+                                                                                                       common\models\Eservice::FATHER_NAME_CHANGE,
+                                                                                                       common\models\Eservice::MOTHER_NAME_CORRECTION,
+                                                                                                       common\models\Eservice::MOTHER_NAME_CHANGE,])){
+                                                                       $url = "/eservice/update-details?guid=".$eservice['guid'] ;
                                                                    }
                                                                    else{
                                                                        $url = "/eservice/duplicate-document?guid=".$eservice['guid'] ;

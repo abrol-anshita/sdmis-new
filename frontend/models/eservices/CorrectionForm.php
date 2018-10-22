@@ -27,17 +27,10 @@ class CorrectionForm extends Model
      */
     public function rules()
     {
-       
         return [
             [['correction_type', 'previous_details', 'new_details'], 'required'],
             [['supporting_document'],
                 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
-//            ['previous_details', 'exist',
-//                'targetAttribute' => 'name',
-//                'targetClass' => '\common\models\Student',
-//                'filter' => ['is_active' => \common\models\caching\ModelCache::IS_ACTIVE_YES],
-//                'message' => 'There is no student with this Name',
-//            ],
             ['previous_details', 'validateName'],
             ['new_details', 'validateCorrection'],
             ['new_details', 'match', 'pattern' => '/^[^-\s][a-zA-Z_\s-]+$/', 'message' => 'Not a Valid Name'],
@@ -78,7 +71,8 @@ class CorrectionForm extends Model
     
     
     public function validateCorrection() {
-        if(soundex($this->new_details) != soundex($this->previous_details)){
+        $correction_types = array(\common\models\Eservice::NAME_CORRECTION, \common\models\Eservice::FATHER_NAME_CORRECTION,\common\models\Eservice::MOTHER_NAME_CORRECTION);
+        if(soundex($this->new_details) != soundex($this->previous_details)  && in_array($this->correction_type, $correction_types)){
             $this->addError('new_details', 'This is not a correction, but Change Request');
             return false;
         }
@@ -87,7 +81,20 @@ class CorrectionForm extends Model
     
      public function validateName() {
         $name = Yii::$app->student->identity->name;
-        if(strtoupper($this->previous_details) != strtoupper($name)){
+        $fname = Yii::$app->student->identity->father_name;
+        $mname = Yii::$app->student->identity->mother_name;
+        if(strtoupper($this->previous_details) != strtoupper($name) 
+            && in_array($this->correction_type, [\common\models\Eservice::NAME_CORRECTION, \common\models\Eservice::NAME_CHANGE])){
+            $this->addError('previous_details', 'Not associated with logged in student');
+            return false;
+        }
+        if(strtoupper($this->previous_details) != strtoupper($fname) 
+            && in_array($this->correction_type, [\common\models\Eservice::FATHER_NAME_CORRECTION, \common\models\Eservice::FATHER_NAME_CHANGE])){
+            $this->addError('previous_details', 'Not associated with logged in student');
+            return false;
+        }
+        if(strtoupper($this->previous_details) != strtoupper($mname) 
+            && in_array($this->correction_type, [\common\models\Eservice::MOTHER_NAME_CORRECTION, \common\models\Eservice::MOTHER_NAME_CHANGE])){
             $this->addError('previous_details', 'Not associated with logged in student');
             return false;
         }
