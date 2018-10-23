@@ -1376,7 +1376,8 @@ class Student extends BaseStudent implements IdentityInterface
         $password = Yii::$app->security->generateRandomString(8);
         $studentModel->setPassword($password);
         $studentModel->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode();
-        
+        $studentModel->ip_address = \components\Helper::GetUserIp();
+        $studentModel->device_type = \common\models\StudentActivity::getDeviceType();
         if($studentModel->save()){
             Yii::$app->email->sendRegistrationSuccessEmail($studentModel->id, $password);
             Yii::$app->student->login($studentModel, 3600 * 60 * 60);
