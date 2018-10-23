@@ -129,7 +129,7 @@ class AuthController extends AdminController
             $params['orderDirection'] = ($queryParams['order'] == 'SORT_ASC') ? SORT_ASC : SORT_DESC;
         }
         else {
-            $params['orderBy'] = ['approved' => SORT_ASC];
+            $params['orderBy'] = ['approved_percentage' => SORT_ASC];
         }
             
         $records = \common\models\Student::getStudentGroupByRegion($params);

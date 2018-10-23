@@ -182,8 +182,8 @@ $queryParam = Yii::$app->request->queryParams;
                                             <option value="<?= 'approved' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'approved') ? 'selected' : '' ?>>APPROVED</option>
                                             <option value="<?= 'verified' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'verified') ? 'selected' : '' ?>>VERIFIED</option>
                                             <option value="<?= 'paid' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'paid') ? 'selected' : '' ?>>PAID</option>
-                                            <option value="<?= 'approved' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'approved') ? 'selected' : '' ?>>APPROVED(%)</option>
-                                            <option value="<?= 'verified' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'verified') ? 'selected' : '' ?>>VERIFIED(%)</option>
+                                            <option value="<?= 'approved_percentage' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'approved_percentage') ? 'selected' : '' ?>>APPROVED(%)</option>
+                                            <option value="<?= 'verified_percentage' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'verified_percentage') ? 'selected' : '' ?>>VERIFIED(%)</option>
                                             <option value="<?= 'unpaid' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'unpaid') ? 'selected' : '' ?>>UNPAID</option>
                                             <option value="<?= 'rejected' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'rejected') ? 'selected' : '' ?>>REJECTED</option>
                                         </select>                
@@ -239,8 +239,8 @@ $queryParam = Yii::$app->request->queryParams;
                                         <td align="right"><?= $record['approved']; ?></td>
                                         <td align="right"><?= $record['verified']; ?></td>
                                         <td align="right"><?= $record['paid']; ?></td>                                        
-                                        <td align="right" bgcolor="#e6fff3"><?= (!empty($record['paid'])) ? round(sprintf('%0.2f', (($record['approved']/$record['paid'])*100))) . '%' : 0 . '%'; ?></td>
-                                        <td align="right" bgcolor="#e6fff3"><?= (!empty($record['paid'])) ? round(sprintf('%0.2f', (($record['verified']/$record['paid'])*100))) . '%' : 0 . '%'; ?></td>
+                                        <td align="right" bgcolor="#e6fff3"><?= $record['approved_percentage'] . '%'; ?></td>
+                                        <td align="right" bgcolor="#e6fff3"><?= $record['verified_percentage'] . '%'; ?></td>
                                         <td align="right"><?= $record['unpaid']; ?></td>
                                         <td align="right"><?= $record['rejected']; ?></td>
                                     </tr>
