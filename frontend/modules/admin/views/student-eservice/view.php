@@ -17,7 +17,7 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                 <a class="button blue pull-right small" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
             </div> 
         <?php endif;?>
-       
+       <?php $studentFee = common\models\StudentFee::findById($model->student_fees_id); ?>
         <div class="is__review-section has-margin-top-20">
           
             <div class="is__review-section--title"><span class="text">DOCUMENTS</span></div>
@@ -37,21 +37,31 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                     <span class="is__review-section__list--detail"><?= $model->request_id ?></span>
                 </li>
                 <li>
-                    <span class="is__review-section__list--field">E-Service</span>
-                    <span class="is__review-section__list--detail"><?= $model->eservice->title ?></span>
-                </li>
-                <li>
-                    <span class="is__review-section__list--field">Delivery Mode</span>
-                    <span class="is__review-section__list--detail"><?= isset($model->delivery_mode) ? $deliveryTypeArr[$model->delivery_mode]: '' ?></span>
-                </li>
-                <li>
                     <span class="is__review-section__list--field">Enrollment No</span>
                     <span class="is__review-section__list--detail"><?= $model->student->enrollment_no ?></span>
+                </li>
+                <li>
+                    <span class="is__review-section__list--field">Request Date</span>
+                    <span class="is__review-section__list--detail"><?= \components\Helper::convertNetworkTimeZone($model->created_on, 'd-m-Y', Yii::$app->timeZone, 'UTC'); ?></span>
+                </li>
+                <li>
+                    <span class="is__review-section__list--field">Reference No</span>
+                    <span class="is__review-section__list--detail"><?= $model->student->reference_no ?></span>
+                </li>
+                <li>
+                    <span class="is__review-section__list--field">E-Service</span>
+                    <span class="is__review-section__list--detail"><?= $model->eservice->title ?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Name Of Candidate</span>
                     <span class="is__review-section__list--detail"><?= $model->student->name ?></span>
                 </li>
+                <li>
+                    <span class="is__review-section__list--field">Delivery Mode</span>
+                    <span class="is__review-section__list--detail"><?= isset($model->delivery_mode) ? $deliveryTypeArr[$model->delivery_mode]: '' ?></span>
+                </li>
+               
+                
                 <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
                     <li>
                         <span class="is__review-section__list--field">Email</span>
@@ -73,6 +83,10 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                         </span>
                     </li>
                 <?php endif; ?>
+                    <li>
+                        <span class="is__review-section__list--field">Fees</span>
+                        <span class="is__review-section__list--detail"><?= $studentFee['total_fee']; ?></span>
+                    </li>
                 <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
                     <li>
                         <span class="is__review-section__list--field">Mobile</span>
@@ -84,19 +98,30 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                         <span class="is__review-section__list--detail"><?= \components\Helper::mask($model->student->mobile_no, 0, 7) ?></span>
                     </li>
                 <?php endif; ?>
-                    <li>
-                        <span class="is__review-section__list--field">Previous Details</span>
-                        <span class="is__review-section__list--detail"><?= $model->previous_details ?></span>
-                    </li>
-                    <li>
-                        <span class="is__review-section__list--field">Updated Details</span>
-                        <span class="is__review-section__list--detail"><?= $model->updated_details ?></span>
-                    </li>
             </ul>
+        </div>
+        <div class="clearfix"></div>
+        <div class="is__review-section has-margin-top-20">
+            <table width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Other Information</td>
+                </tr>
+            </table>
+            <table class="table">
+                <tr>
+                    <th>Previous Details</th>
+                    <th>Updated Details</th>
+                </tr>
+                <tbody>
+                    <tr>
+                        <td><?= $model->previous_details ?></td>
+                        <td><?= $model->updated_details ?></td>
+                    </tr>
+                </tbody>
+        </table>
         </div>
     </div>
 </section>
-
 
 <div id="eserviceModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel">
     <div class="modal-dialog" role="document">

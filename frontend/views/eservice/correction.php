@@ -3,7 +3,7 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 $this->registerJs('EserviceController.createUpdate();');
-$this->title = 'Correction';
+$this->title = $title;
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -18,7 +18,7 @@ $form = ActiveForm::begin([
 <div class="container">
     <div class="row">
         <div class="col-12">
-            <div class="is__section-head">Correction Screen for Stream <?= Yii::$app->student->identity->stream_code ?> | 
+            <div class="is__section-head"><?php echo $title ?> Screen for Stream <?= Yii::$app->student->identity->stream_code ?> | 
                 <?= \common\models\Course::getNameByCode(Yii::$app->student->identity->course_code) ?></div>
             <div class="is__accordion">
                 <div id="accordion">
@@ -42,7 +42,7 @@ $form = ActiveForm::begin([
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                     ->dropDownList(\common\models\Eservice::getCorrectionType($guid), ['class' => 'chzn-search chznSearchSingle'])
-                                                    ->label('<span class="is__form__label--title">Correction Type</span>');
+                                                    ->label('<span class="is__form__label--title">E-Service Type</span>');
                                             ?>
                                         </div>
                                         <div class="col-12">                 
@@ -50,7 +50,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'previous_details', [
                                                         'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->textInput(['autofocus' => true, 'placeholder' => 'Previous Name', 'class' => 'form-control is__form__field'])
+                                                    ->textInput(['autofocus' => true, 'placeholder' => 'Previous Name', 'class' => 'form-control is__form__field','value' => $previous_name, 'readOnly'=>true])
                                                     ->label('<label class="is__form__label">Previous Name</label>');
                                             ?>
                                         </div>
@@ -72,11 +72,6 @@ $form = ActiveForm::begin([
                                                     ->fileInput(['class' => 'd-none upload',])
                                                     ->label('<span class="is__form__label--title">Supporting Document</span>')
                                             ?>
-                                        </div>
-                                        <div class="col-12 postal-address" style ='display:none'>
-                                            <label class="is__form__label is__form__label__required" for="duplicatedocumentform-enrollment_no">
-                                                <label class="is__form__label">Postal Address</label></label>
-                                            <h2 id = 'correspondence_address'></h2>
                                         </div>
                                     </div>  
                                 </div>
@@ -119,11 +114,7 @@ $form = ActiveForm::begin([
                                             </div>
                                         </li>
                                     </ul>
-
                                 </div>
-                                <!--                <div class="is__accordion__paging white--bg">
-                                <?= \yii\helpers\Html::submitButton('Add Subject', ['class' => 'button blue small pull-right', 'name' => 'button']) ?>
-                                                </div>-->
                             </div>
                         </div>
                     </div>

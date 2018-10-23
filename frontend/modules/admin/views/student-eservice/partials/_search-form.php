@@ -22,6 +22,32 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 ->dropDownList(\common\models\Eservice::getList(), ['class' => 'chzn-select', 'prompt' => 'Select EService'])->label(FALSE)
             ?>
         </li>
+        <li>
+            <?php
+            $statusArr = common\models\StudentEservice::getStatus();
+            ?>
+            <?=
+                    $form->field($model, 'status', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                    $statusArr, ['class' => 'chzn-select', 'prompt' => 'Select Status']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?php
+            $statusArr = common\models\Eservice::getDeliveryType()
+            ?>
+            <?=
+                    $form->field($model, 'delivery_mode', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                    $statusArr, ['class' => 'chzn-select', 'prompt' => 'Select Delivery Mode']
+                    )->label(FALSE);
+            ?>
+        </li>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>

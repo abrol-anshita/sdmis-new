@@ -44,6 +44,9 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                 ],
                                 'columns' => [
                                     [
+                                        'class' => 'yii\grid\SerialColumn',
+                                    ],
+                                    [
                                         'attribute' => 'eservice_id',
                                         'label' => 'E-Service', 
                                         'format' => 'html',
@@ -55,6 +58,15 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                     ],
                                     ['attribute' => 'request_id'],
                                     [
+                                        'attribute' => 'created_on',
+                                        'label' => 'Request Date',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return \components\Helper::convertNetworkTimeZone($model->created_on, 'd-m-Y', Yii::$app->timeZone, 'UTC');
+                                        }
+                                    ],            
+                                    [
                                         'attribute' => 'enrollment_no',
                                         'label' => 'Enrollment No', 
                                         'filter' => false,
@@ -63,6 +75,35 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                             return (isset($model->student->enrollment_no)) ? $model->student->enrollment_no : '';
                                         }
                                     ], 
+                                    [
+                                        'attribute' => 'reference_no',
+                                        'label' => 'Reference No', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return (isset($model->student->reference_no)) ? $model->student->reference_no : '';
+                                        }
+                                    ], 
+                                    [
+                                        'attribute' => 'status',
+                                        'label' => 'Adm. Status',
+                                        'format' => 'raw',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                           if ($model->status === common\models\StudentEservice::STATUS_APPROVED) {
+                                                return '<div class="check-status green__color">Approved</div>';
+                                            }
+                                            elseif ($model->status === common\models\StudentEService::STATUS_REJECTED) {
+                                                return '<div class="check-status red__color">Rejected</div>';
+                                            }
+                                            else {
+                                                return '<div class="check-status red__color">Pending</div>';
+                                            }
+
+                                            return '-';
+                                        },
+                                    ],
                                     ['attribute' => 'previous_details'],
                                     ['attribute' => 'updated_details'],
                                     [

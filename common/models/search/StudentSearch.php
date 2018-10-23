@@ -45,7 +45,7 @@ class StudentSearch extends \common\models\Student
     public $short_fee;
     public $part_admission;
     public $admin_action;
-    public $is_doc_reuploaded;
+    public $doc_status;
     public $is_nepia;
     
     public $paid = FALSE;
@@ -57,6 +57,7 @@ class StudentSearch extends \common\models\Student
     const SHORT_FEE_UNPAID = 2;
     
     const DOC_REUPLOADED_YES = 1;
+    const NO_DOCUMENT_YES = 2;
     
 
     /**
@@ -66,7 +67,7 @@ class StudentSearch extends \common\models\Student
     {
         return [
             [['name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number', 'transaction_id', 'transaction_date'], 'string'],
-            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee','part_admission', 'is_doc_reuploaded', 'is_nepia'], 'integer']
+            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee','part_admission', 'doc_status', 'is_nepia'], 'integer']
         ];
     }
 
@@ -165,11 +166,16 @@ class StudentSearch extends \common\models\Student
             $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_SHORT_FEE]);  
         }
         
-        if(isset($this->is_doc_reuploaded) && $this->is_doc_reuploaded == self::DOC_REUPLOADED_YES) {
+        if(isset($this->doc_status) && $this->doc_status == self::DOC_REUPLOADED_YES) {
             $query->innerJoin('student_document', 'student_document.student_id = student.id');
             $query->andWhere('student_document.is_approved = :docStatus', 
                     [':docStatus' => \common\models\StudentDocument::IS_RE_UPLOADED]);
             $query->groupBy('student_document.student_id');
+        }
+        
+        if(isset($this->doc_status) && $this->doc_status == self::NO_DOCUMENT_YES) {
+            $query->leftJoin('student_document', 'student_document.student_id = student.id');
+            $query->andWhere('student_document.student_id IS NULL');
         }
         
         if(isset($this->short_fee) && $this->short_fee == self::SHORT_FEE_UNPAID) {

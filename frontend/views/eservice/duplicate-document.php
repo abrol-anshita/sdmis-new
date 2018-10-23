@@ -58,7 +58,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'enrollment_no', [
                                                         'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->textInput(['autofocus' => true, 'placeholder' => 'Enrollment No', 'class' => 'form-control is__form__field'])
+                                                    ->textInput(['autofocus' => true, 'placeholder' => 'Enrollment No', 'class' => 'form-control is__form__field','value' => Yii::$app->student->identity->enrollment_no,  'readOnly'=>true])
                                                     ->label('<label class="is__form__label">Enrollment No</label>');
                                             ?>
                                         </div>

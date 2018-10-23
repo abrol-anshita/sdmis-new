@@ -65,6 +65,10 @@ class PublicExamCenterFaculty extends BasePublicExamCenterFaculty
         if (isset($params['authToken'])) {
             $modelAQ->andWhere($tableName.'.auth_token =:authToken', [':authToken' => $params['authToken']]);
         }
+        
+        if (isset($params['email'])) {
+            $modelAQ->andWhere($tableName.'.email =:email', [':email' => $params['email']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
