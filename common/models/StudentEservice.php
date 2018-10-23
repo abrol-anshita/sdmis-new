@@ -171,9 +171,6 @@ class StudentEservice extends BaseStudentEservice
                                         Eservice::RELIGION_CHANGE))){
             Yii::$app->email->sendCorrectionChangeSuccessEmail($studentEserviceId);
         }
-        if(in_array($eserviceId, array(Eservice::RELIGION_CHANGE, ))){
-            Yii::$app->email->sendCorrectionChangeSuccessEmail($studentEserviceId);
-        }
     }
     
     public static function  getTransactionDetails($guid){
@@ -190,20 +187,7 @@ class StudentEservice extends BaseStudentEservice
             ];
 
         $result = self::findByParams($params);
-        
-//         $result = \common\models\StudentEservice::find()
-//                ->select(array('student.enrollment_no','student.reference_no','student_eservice.updated_details','student_eservice.previous_details', 'student_eservice.id', 'student_eservice.request_id', 'student_eservice.delivery_mode', 'transaction.amount', 'transaction.created_on'
-//                    , 'transaction.transaction_id', 'student_eservice.eservice_id'))
-//                ->innerJoin('student', 'student.id = student_eservice.student_id')
-//                ->innerJoin('student_fee', 'student_fee.id = student_eservice.student_fees_id')
-//                ->innerJoin('transaction', 'transaction.student_fees_id = student_fee.id')
-//                ->andWhere('student_eservice.guid = :guid', [':guid' => $guid])
-//                //->andWhere('student_eservice.status = :status', [':status' => \common\models\StudentEservice::IS_NOT_PROCESS])
-//                ->andWhere('module = :module', [':module' => \common\models\StudentFee::MODULE_E_SERVICES])
-//                ->andWhere('transaction.status = :status', [':status' => \common\models\Transaction::TYPE_STATUS_PAID])
-////                ->andWhere('document is not null')
-//                ->AsArray()->one();
-         return $result;
+        return $result;
     }
     
     public static function generateRequestId($eserviceId, $id){
