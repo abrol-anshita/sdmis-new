@@ -167,6 +167,18 @@ RegistrationController.CreateUpdate = (function ($) {
             }
         });
         $('#registrationform-existing_learner').trigger('change');
+        
+        $('#registrationform-identity_type').on('change', function () {
+            var val = $(this).val();
+            if (val == 'other_govt_identity') {
+                $('#other-identity-name').removeClass('d-none');
+            } else {
+                $('#other-identity-name').addClass('d-none');
+                $('#registrationform-other_identity_name').val('');
+            }
+        });
+        $('#registrationform-identity_type').trigger('change');
+        
         if ($('#existing__learner').hasClass('d-none')) {
             $('#enrolment__no').addClass('d-none');
         }
@@ -847,6 +859,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 identityNo: $('#registrationform-identity_no').val(),
                 isNepia: $('#registrationform-is_nepia').val(),
                 commandId: $('#registrationform-command_id').val(),
+                otherIdentityName: $('#registrationform-other_identity_name').val(),
                 stateCode: $('#registrationform-permanent_state').val(),
                 name: name,
                 fname: fname,

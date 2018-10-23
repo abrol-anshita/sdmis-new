@@ -1354,6 +1354,7 @@ class Student extends BaseStudent implements IdentityInterface
         $studentModel->identity_no = $studentData['identityNo'];
         $studentModel->is_nepia = !empty($studentData['isNepia']) ? $studentData['isNepia'] : 0;
         $studentModel->command_id = !empty($studentData['commandId']) ? $studentData['commandId'] : 0;
+        $studentModel->other_docname = !empty($studentData['otherIdentityName']) ? $studentData['otherIdentityName'] : NULL;
         $studentModel->state_code = !empty($studentData['stateCode']) ? $studentData['stateCode'] : NULL;
         $studentModel->name = $studentData['name'];
         $studentModel->father_name = $studentData['fname'];

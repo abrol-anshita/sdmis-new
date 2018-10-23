@@ -60,6 +60,14 @@ $form = ActiveForm::begin([
                                                     )->label('<span class="is__form__label--title">Identity Type</span>');
                                             ?>
                                         </div>
+                                        <div id="other-identity-name" class="col-12 col-md-4">
+                                            <?=
+                                                    $form->field($model, 'other_identity_name', [
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
+                                                    ->textInput(['class' => 'form-control is__form__field'])
+                                                    ->label('<span class="is__form__label--title">Other Identity Document Name</span>');
+                                            ?>
+                                        </div>
                                         <div class="col-12 col-md-4">
                                             <?=
                                                     $form->field($model, 'identity_no', [

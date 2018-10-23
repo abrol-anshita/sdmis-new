@@ -145,6 +145,7 @@ class RegistrationController extends AppController {
                 Yii::$app->session->set('filled_state', 1);
                 Yii::$app->session->set('is_nepia', $model->is_nepia);
                 Yii::$app->session->set('command_id', $model->command_id);
+                Yii::$app->session->set('other_identity_name', $model->other_identity_name);
                 return $this->redirect(['basic-detail']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -175,6 +176,7 @@ class RegistrationController extends AppController {
             $model->enrolment_no = Yii::$app->session->get('enrolment_no');
             $model->is_nepia = Yii::$app->session->get('is_nepia');
             $model->command_id = Yii::$app->session->get('command_id');
+            $model->other_identity_name = Yii::$app->session->get('other_identity_name');
             if($model->is_nepia == 1){
                 $model->email_verified = 1;
                 $model->mobile_verified = 1;
@@ -201,6 +203,7 @@ class RegistrationController extends AppController {
 //            }
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();
+                $model->saveAddress($this->studentId);
                 if($model->existing_learner == 1){
                     return $this->redirect(['subject']);
                 }
