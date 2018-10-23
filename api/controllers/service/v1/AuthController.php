@@ -31,6 +31,10 @@ class AuthController extends \api\controllers\service\base\BaseApiController
         if (empty($postParams['firstname'])) {
             return $this->outputResponse($this->badRequest, ['message' => 'Firstname can not be empty.']);
         }
+        
+        if (empty($postParams['email'])) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Email Id can not be empty.']);
+        }
 
         try {
 
@@ -61,7 +65,8 @@ class AuthController extends \api\controllers\service\base\BaseApiController
             $dataParams = [
                 'public_exam_center_code' => $postParams['examCenterCode'],
                 'imei' => $postParams['imei'],
-                'firstname' => $postParams['firstname']
+                'firstname' => $postParams['firstname'],
+                'email' => $postParams['email']
             ];
             if(!empty($postParams['lastname'])){
                 $dataParams['lastname'] = $postParams['lastname'];
