@@ -1,9 +1,47 @@
+<?php
+
+use common\models\Course;
+use components\Security;
+
+if(!empty($studentModel->reference_no)){
+    $params ['RollNo'] = $studentModel->reference_no;
+}
+if(!empty($studentModel->course_code)){
+    $params ['Course'] = Course::getNameByCode($studentModel->course_code);
+}
+if(!empty($studentModel->name)){
+    $params ['Name'] = $studentModel->name;
+}
+if(!empty($studentModel->father_name)){
+    $params ['FatherName'] = $studentModel->father_name;
+}
+if(!empty($studentModel->exam_center)){
+    $params ['ExamCenterCode'] = $studentModel->exam_center;
+}
+$params = serialize($params);
+$encrypt = Security::encrypt(Yii::$app->params['hashKey'], $params);
+$params = $encrypt->getData();
+?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<title>::Hall Ticket::</title>
-    <link rel="stylesheet" type="text/css"  href="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/print.css"  />
+<title>Hall Ticket</title>
+
+<link rel="apple-touch-icon" sizes="57x57" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="<?= \Yii::$app->params['staticHttpPath'] ?>admin//dist/images/favicon/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/favicon-16x16.png">      
+<link rel="stylesheet" type="text/css"  href="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/print.css"  />
 <style>
 * {
   margin: 0px;
@@ -123,13 +161,7 @@ size:portrait;
               </table>
             </td>
             <td style="width: 18%; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left">
-                <img align="center" src="<?= yii\helpers\Url::toRoute(['/search/qrcode', 
-                                    'rollNo' => Yii::$app->security->hashData($studentModel->reference_no, Yii::$app->params['hashKey']), 
-                                    'course' => Yii::$app->security->hashData(\common\models\Course::getNameByCode($studentModel->course_code), Yii::$app->params['hashKey']), 
-                                    'name' => Yii::$app->security->hashData($studentModel->name, Yii::$app->params['hashKey']), 
-                                    'fname' => Yii::$app->security->hashData($studentModel->father_name, Yii::$app->params['hashKey']),
-                                    'examCenterCode' => Yii::$app->security->hashData($studentModel->exam_center, Yii::$app->params['hashKey'])
-                                        ]);?>"/>
+                <img align="center" src="<?= yii\helpers\Url::toRoute(['/search/qrcode', 'params' => $params]);?>" />
             </td>
             <td style="width:18%;  padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; color:#000;" align="center" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
@@ -156,24 +188,24 @@ size:portrait;
           </tr>
           <?php 
             $rebook = [];
-            foreach ($examOnDemandModel as $key => $model):
+            foreach ($examOnDemandModel as $key => $studentModel):
 
-              $date = (!empty($model->confirm_date)) ? date('d-F-Y', strtotime($model->confirm_date)) : 'Not-Confirmed';
+              $date = (!empty($studentModel->confirm_date)) ? date('d-F-Y', strtotime($studentModel->confirm_date)) : 'Not-Confirmed';
 
-            $rebookText = (in_array($model->subject_code, $rebook)) ? ' (Re-appear)' : '';
+            $rebookText = (in_array($studentModel->subject_code, $rebook)) ? ' (Re-appear)' : '';
 
-            if((!empty($model->confirm_date))) {
-              $rebook[$model->subject_code] = $model->subject_code;
-              $date = date('d-F-Y', strtotime($model->confirm_date));
+            if((!empty($studentModel->confirm_date))) {
+              $rebook[$studentModel->subject_code] = $studentModel->subject_code;
+              $date = date('d-F-Y', strtotime($studentModel->confirm_date));
             }
             else {
               $date =  'Not-Confirmed';
             }
           ?>
           <tr>
-            <td align="center" style="  font-size:11pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $model->examCenterCode->name; ?></td>
-            <td align="left" style="border-top: solid 0.264583333mm #000000; font-size:11pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $model->subject_code; ?></td>
-            <td align="left" style="border-top: solid 0.264583333mm #000000; font-size:11pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $model->subjectCode->name; ?></td>
+            <td align="center" style="  font-size:11pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $studentModel->examCenterCode->name; ?></td>
+            <td align="left" style="border-top: solid 0.264583333mm #000000; font-size:11pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $studentModel->subject_code; ?></td>
+            <td align="left" style="border-top: solid 0.264583333mm #000000; font-size:11pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $studentModel->subjectCode->name; ?></td>
             <td align="center" style="border-top: solid 0.264583333mm #000000; font-size:11pt;  text-align:center; padding:2mm; border-left: solid 0.264583333mm #000000; "><?= $date.$rebookText; ?></td>
           </tr>
           <?php endforeach; ?>
@@ -242,7 +274,7 @@ size:portrait;
   <a href="javascript:;" class="print">Print</a>
 </div>
 
-<?= $this->render('../layouts/partials/_javascript.php') ?>
+<?= $this->render('/layouts/partials/_javascript.php') ?>
 <script type="text/javascript">
   $('.print').on('click', function() {
     window.print();
