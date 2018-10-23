@@ -13,6 +13,7 @@ class CscWallet extends \yii\base\Component
     public $clientId;
     public $clientSecret;
     public $clientToken;
+    public $cscConnectRedirectUrl;
     public $redirectUrl;
     public $paymentMethod;
        
@@ -37,6 +38,7 @@ class CscWallet extends \yii\base\Component
         $this->clientId = Yii::$app->params['csc.wallet']['clientId'];
         $this->clientSecret = Yii::$app->params['csc.wallet']['clientSecret'];
         $this->clientToken = Yii::$app->params['csc.wallet']['clientToken'];
+        $this->cscConnectRedirectUrl = Yii::$app->params['csc.wallet']['redirectUrl'];
     }
 
     public function hashSalt($params = [])
@@ -101,6 +103,51 @@ class CscWallet extends \yii\base\Component
         catch (\Exception $ex) {
             throw new exceptions\AppException('Payu Verify Payment Error - ' . $ex->getMessage());
         }
+    }
+    
+    public function fetch_data($url, $post, $heads)
+    {
+        
+        $curl = curl_init();
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
+        curl_setopt($curl, CURLOPT_URL, $url);
+        curl_setopt($curl, CURLOPT_HEADER, false);
+        curl_setopt($curl, CURLINFO_HEADER_OUT, false);
+        curl_setopt($curl, CURLOPT_USERAGENT, 'Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.0)');
+        curl_setopt($curl, CURLOPT_POST, 1);
+        
+        if ($post && is_array($post) && count($post) > 0){
+            curl_setopt($curl, CURLOPT_POSTFIELDS, $post);
+        }            
+
+        if ($heads && is_array($heads) && count($heads) > 0) {
+            curl_setopt($curl, CURLOPT_HTTPHEADER, $heads);
+        }
+        
+        $result = \yii\helpers\Json::decode(curl_exec($curl), TRUE);
+        if (!$result) {
+            $httpcode = curl_getinfo($curl);
+            echo '<pre>';
+            print_r(array('Error code' => $httpcode, 'URL' => $url, 'post' => $post, 'LOG' => ""));
+            exit("Error: 378972");
+        }
+        curl_close($curl);
+
+
+        return $result;
+    }
+    
+    public function encrypt($in_t) 
+    {
+        $key = $this->clientToken;
+        $pre = ":";
+        $post = "@";
+        $plaintext = rand(10, 99) . $pre . $in_t . $post . rand(10, 99);
+        $iv = "0000000000000000";
+        $pval = 16 - (strlen($plaintext) % 16);
+        $ptext = $plaintext . str_repeat(chr($pval), $pval);
+        $dec = @mcrypt_encrypt(MCRYPT_RIJNDAEL_128, $key, $ptext, MCRYPT_MODE_CBC, $iv);
+        return bin2hex($dec);
     }
 
 }

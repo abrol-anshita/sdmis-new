@@ -88,11 +88,11 @@ return [
         ]
     ],
     'csc.wallet' => [
-        'clientId' => 'fc65ca98-b68c-487d-b41b-90d03045a022',
-        'clientSecret' => '3E0VWpwROS9h',
-        'clientToken' => 'HMOrYjPnxaBecvR4',
+        'clientId' => 'e3aa5a67-ba10-4e6e-a821-501b3f4826d1',
+        'clientSecret' => 'b5Xg7Wv0FRry',
+        'clientToken' => 'TZydhH1rS8gmjZkB',
         'responseType' => 'code',
-        'redirectUrl' => $domain.'/payment/csc-connect-response'
+        'redirectUrl' => $httpProtocol.'://' .$domain.'/payment/csc-connect-response'
     ],
     
     'payment.gateway.env' => 'dev',

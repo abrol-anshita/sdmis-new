@@ -1092,8 +1092,9 @@ class PaymentController extends HomeController
             
             $this->_setCscConfig($postParams['paymentMethod']);
             
-            $authParameters = "response_type=code&client_id=e3aa5a67-ba10-4e6e-a821-501b3f4826d1&redirect_uri=http://sdmis.nios.ac.in/payment/csc-connect-response&state=".$this->_studentModel->guid;		
+            $authParameters = "response_type=".Yii::$app->params['csc.wallet']['responseType']."&client_id=".$this->cscObj->clientId."&redirect_uri=".$this->cscObj->cscConnectRedirectUrl."&state=".$this->_studentModel->guid;		
             $url = $this->cscObj->authorizationEndpointUrl . "?" . $authParameters;
+            //echo $url;die;
         }
 
         return $this->redirect($url);
@@ -1101,21 +1102,28 @@ class PaymentController extends HomeController
     
     public function actionCscConnectResponse($code, $state)
     {
+        if (empty($code) || empty($state)) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from csc connect.");
+        }
         
-        echo $code;die;
+        $this->_setCscConfig(\common\models\StudentFee::PAYMENT_MODE_CSC_WALLET);
+
         //fetch token
-        $post_data = array(
+        $postData = [
             'code' => $code,
-            'redirect_uri' => REDIRECT_URI,
+            'redirect_uri' => $this->cscObj->cscConnectRedirectUrl,
             'grant_type' => 'authorization_code',
-            'client_id' => CLIENT_ID,
-            'client_secret' => $this->encrypt(CLIENT_SECRET)
-        );
-        $token_resp = $this->fetch_data(TOKEN_ENDPOINT, $post_data, false);
+            'client_id' => $this->cscObj->clientId,
+            'client_secret' => $this->cscObj->encrypt($this->cscObj->clientSecret)
+        ];
+        
+
+        $token_resp = $this->cscObj->fetch_data($this->cscObj->tokenEndpointUrl, $postData, false);
+        echo '<pre>'; print_r($token_resp);die;
         $token_resp_data = (array) json_decode($token_resp);
 
         $access_token = $token_resp_data && isset($token_resp_data['access_token']) ? $token_resp_data['access_token'] : false;
-
+echo '<pre>'; print_r($postData);die;
         if (!$access_token)
             exit('No token');
         $header_data = array(
