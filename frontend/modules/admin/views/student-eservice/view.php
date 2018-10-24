@@ -20,6 +20,7 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
        <?php $studentFee = common\models\StudentFee::findById($model->student_fees_id); ?>
         <div class="is__review-section has-margin-top-20">
           
+            <?php if(isset($model->media->cdn_path) && !empty($model->media->cdn_path)): ?>
             <div class="is__review-section--title"><span class="text">DOCUMENTS</span></div>
                 <ul class="is__review-section__img-wrap">
                     <li class="danger">
@@ -28,6 +29,7 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                         </figure>
                     </li>
                 </ul>
+            <?php endif; ?>
             
             <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
             <div class="clearfix"></div>
@@ -107,6 +109,7 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                     <td style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Other Information</td>
                 </tr>
             </table>
+            <?php if(isset($model->previous_details) || isset($model->updated_details)) : ?>
             <table class="table">
                 <tr>
                     <th>Previous Details</th>
@@ -114,11 +117,26 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                 </tr>
                 <tbody>
                     <tr>
-                        <td><?= $model->previous_details ?></td>
-                        <td><?= $model->updated_details ?></td>
+                        <td>
+                            <?php   if( in_array([$model->eservice_id], array(
+                                    \common\models\Eservice::RELIGION_CHANGE))) : echo \common\models\ListType::getListTypeName($model->previous_details);
+                                    else :
+                                        echo  $model->previous_details; 
+                                    endif;
+                            ?>   
+                        </td>
+                        <td>
+                            <?php   if( in_array([$model->eservice_id], array(
+                                    \common\models\Eservice::RELIGION_CHANGE))) : echo \common\models\ListType::getListTypeName($model->updated_details);
+                                    else :
+                                        echo  $model->updated_details; 
+                                    endif;
+                            ?>
+                        </td>
                     </tr>
                 </tbody>
-        </table>
+            </table>
+            <?php endif ; ?>
         </div>
     </div>
 </section>

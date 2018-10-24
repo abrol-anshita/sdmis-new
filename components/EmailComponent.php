@@ -558,6 +558,12 @@ class EmailComponent extends \yii\base\Component
             'staticPath' => $this->staticPath,
             'content' => $templateModel['template']
         ];
+        
+        if(in_array($eserviceDetail['eservice_id'], array(
+                                        Eservice::RELIGION_CHANGE))){
+            $templateParams['previous_details'] = \common\models\ListType::getListTypeName($eserviceDetail['previous_details']);
+            $templateParams['new_details'] = \common\models\ListType::getListTypeName($eserviceDetail['updated_details']);
+        }
 
         $emailParams = [
             'toName' => $studentModel->name,

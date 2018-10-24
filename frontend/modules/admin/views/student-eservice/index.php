@@ -104,8 +104,32 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                             return '-';
                                         },
                                     ],
-                                    ['attribute' => 'previous_details'],
-                                    ['attribute' => 'updated_details'],
+                                    [
+                                        'attribute' => 'previous_details',
+                                        'value' => function ($model) {
+                                           if (in_array($model->eservice_id , array(common\models\Eservice::RELIGION_CHANGE))) {
+                                                return \common\models\ListType::getListTypeName($model->previous_details);
+                                            }
+                                            else {
+                                                return $model->previous_details;
+                                            }
+
+                                            return '-';
+                                        },
+                                    ],
+                                    [
+                                        'attribute' => 'updated_details',
+                                        'value' => function ($model) {
+                                            if (in_array($model->eservice_id , array(common\models\Eservice::RELIGION_CHANGE))) {
+                                                 return \common\models\ListType::getListTypeName($model->updated_details);
+                                             }
+                                             else {
+                                                 return $model->updated_details;
+                                             }
+
+                                             return '-';
+                                        },
+                                    ],
                                     [
                                         'attribute' => 'delivery_mode',
                                         'format' => 'html',
