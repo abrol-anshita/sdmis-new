@@ -105,26 +105,33 @@ class CscWallet extends \yii\base\Component
         }
     }
     
+    /**
+     * 
+     * @param type $url
+     * @param type $post
+     * @param type $heads
+     * @return type
+     */
     public function fetch_data($url, $post, $heads)
     {
-        
         $curl = curl_init();
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
         curl_setopt($curl, CURLOPT_URL, $url);
         curl_setopt($curl, CURLOPT_HEADER, false);
         curl_setopt($curl, CURLINFO_HEADER_OUT, false);
-        curl_setopt($curl, CURLOPT_USERAGENT, 'Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.0)');
         curl_setopt($curl, CURLOPT_POST, 1);
         
         if ($post && is_array($post) && count($post) > 0){
             curl_setopt($curl, CURLOPT_POSTFIELDS, $post);
-        }            
+        }
 
         if ($heads && is_array($heads) && count($heads) > 0) {
             curl_setopt($curl, CURLOPT_HTTPHEADER, $heads);
         }
         
         $result = \yii\helpers\Json::decode(curl_exec($curl), TRUE);
+        echo '<pre>';print_r($result);die;
+        echo curl_errno($curl);die;
         if (!$result) {
             $httpcode = curl_getinfo($curl);
             echo '<pre>';

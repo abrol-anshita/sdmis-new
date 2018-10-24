@@ -1115,8 +1115,7 @@ class PaymentController extends HomeController
             'grant_type' => 'authorization_code',
             'client_id' => $this->cscObj->clientId,
             'client_secret' => $this->cscObj->encrypt($this->cscObj->clientSecret)
-        ];
-        
+        ];        
 
         $token_resp = $this->cscObj->fetch_data($this->cscObj->tokenEndpointUrl, $postData, false);
         echo '<pre>'; print_r($token_resp);die;
@@ -1153,41 +1152,6 @@ echo '<pre>'; print_r($postData);die;
         //session_start();
         $action = "paymentpending/{$username}/{$guid}";
         $this->redirect(array("controller" => 'orders', 'action' => $action));
-    }
-    
-    private function fetch_data($url, $post, $heads) {
-
-        $curl = curl_init();
-
-        $curl_opts = array(
-            CURLOPT_RETURNTRANSFER => 1,
-            CURLOPT_URL => $url,
-            CURLOPT_HEADER => false,
-            CURLINFO_HEADER_OUT => false,
-            CURLOPT_USERAGENT => 'Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.0)',
-            CURLOPT_POST => 1,
-//			CURLOPT_POSTFIELDS => $post
-        );
-
-        if ($post && is_array($post) && count($post) > 0)
-            $curl_opts[CURLOPT_POSTFIELDS] = $post;
-
-        if ($heads && is_array($heads) && count($heads) > 0)
-            $curl_opts[CURLOPT_HTTPHEADER] = $heads;
-
-        curl_setopt_array($curl, $curl_opts);
-
-        $result = curl_exec($curl);
-        if (!$result) {
-            $httpcode = curl_getinfo($curl);
-            print_r(array('Error code' => $httpcode, 'URL' => $url, 'post' => $post, 'LOG' => ""));
-            exit("Error: 378972");
-        }
-        curl_close($curl);
-
-
-        return $result;
-        //echo $result . "\n\n";
     }
     
     /**
