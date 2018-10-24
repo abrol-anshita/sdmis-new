@@ -4,6 +4,7 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use frontend\models\RegistrationForm;
+use common\models\Student;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
@@ -11,8 +12,8 @@ $filled_state = Yii::$app->session->get('filled_state');
 $disableClassEl = '';
 $disableClass = '';
 $disableClassAddr = '';
-$disableClassEl = $model->existing_learner == 1 ? 'disabled' : '';
-if($model->is_nepia != 1){
+$disableClassEl = $model->existing_learner == Student::IS_EXISTING_LEARNER_YES ? 'disabled' : '';
+if($model->is_nepia != Student::IS_NEPIA_YES){
     $disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? 'disabled' : '';
 }
 $disableClassAddr = !empty($model->same_as_permanent_address) ? 'disabled' : '';
@@ -160,7 +161,7 @@ $form = ActiveForm::begin([
                             </div>
                         </div>             
                     </div>
-                    <?php if($model->existing_learner != 1){ ?>
+                    <?php if($model->existing_learner != Student::IS_EXISTING_LEARNER_YES){ ?>
                     <div class="card">
                         <div class="card-header is__accordion__header" id="headingTwo">
                             <h5 class="mb-0">
@@ -264,7 +265,7 @@ $form = ActiveForm::begin([
                                         <div class="col-12 col-md-6">
                                             <div class="is__form__sub-head">
                                                 <div class="is__form__sub-head--title">Correspondence Address</div>
-                                                <?php if($model->is_nepia != 1){ ?>
+                                                <?php if($model->is_nepia != Student::IS_NEPIA_YES){ ?>
                                                     <div class="is__form__sub-head--optionSet">
                                                         <div class="checkbox pull-left field-RememberMe">
                                                             <label>
@@ -308,7 +309,7 @@ $form = ActiveForm::begin([
                                                 </div>
                                                 <div class="col-12 col-md-12">
                                                     <?php
-                                                        if($model->is_nepia == 1){
+                                                        if($model->is_nepia == Student::IS_NEPIA_YES){
                                                             $states = \common\models\location\State::getStateDropdown();
                                                         }else{
                                                             $states = \common\models\location\State::getStateDropdown([
@@ -327,7 +328,7 @@ $form = ActiveForm::begin([
                                                 </div>
                                                 <div class="col-12 col-md-12">
                                                     <?php
-                                                        if($model->is_nepia == 1){
+                                                        if($model->is_nepia == Student::IS_NEPIA_YES){
                                                             $districts = \common\models\location\District::getDistrictDropdown();
                                                         }else{
                                                             $districts = \common\models\location\District::getDistrictDropdown([
@@ -485,7 +486,7 @@ $form = ActiveForm::begin([
                                                     ->label('<span class="is__form__label--title">Part Admission or Dual Enrollment</span>');
                                             ?>
                                         </div>
-                                        <?php if ($model->is_nepia == 1) { ?>
+                                        <?php if ($model->is_nepia == Student::IS_NEPIA_YES) { ?>
                                             <div class="col-12 col-md-6">
                                                 <?=
                                                         $form->field($model, 'is_army_ward', [
