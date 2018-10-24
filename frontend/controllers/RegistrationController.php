@@ -384,6 +384,7 @@ class RegistrationController extends AppController {
         $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
         $studentDocuments = \common\models\StudentDocument::getDocuments($this->studentId);
         $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($this->studentId);
+        $studentAddress = \common\models\StudentAddress::getStudentAddress($this->studentId);
         if ($this->_studentModel->pay_status != 1) {
             $fees = \common\models\StudentFee::calculateStudentFees();
         }
@@ -395,7 +396,8 @@ class RegistrationController extends AppController {
                     'studentExamCentes' => $studentExamCentes,
                     'studentDocuments' => $studentDocuments,
                     'studentFees' => $studentFees,
-                    'studentTransaction' => $studentTransaction
+                    'studentTransaction' => $studentTransaction,
+                    'studentAddress' => $studentAddress
         ]);
     }
 

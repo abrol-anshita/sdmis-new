@@ -70,13 +70,15 @@ class HomeController extends AppController
         $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($this->studentId, [
                     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ]);
+        $studentAddress = \common\models\StudentAddress::getStudentAddress($this->studentId);
         return $this->renderAjax('_print-form', [
                     'subjects' => $subjects,
                     'studentPreviousSubjects' => $studentPreviousSubjects,
                     'studentStudyCentes' => $studentStudyCentes,
                     'studentExamCentes' => $studentExamCentes,
                     'studentDocuments' => $studentDocuments,
-                    'studentFees' => $studentFees
+                    'studentFees' => $studentFees,
+                    'studentAddress' => $studentAddress
         ]);
         
     }

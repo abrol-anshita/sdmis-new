@@ -62,4 +62,58 @@ class StudentAddress extends BaseStudentAddress
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
     }
+    
+    public static function getStudentAddress($studentId)
+    {
+        $list = [];
+        $studentModel = \common\models\Student::findById($studentId);
+        if(empty($studentModel)){
+            return $list;
+        }
+        
+        $permanentAddress = self::findByStudentId($studentId, [
+            'addressType' => self::TYPE_PERMANENT
+        ]);
+        
+        if(!empty($permanentAddress)){
+            $list['permanentAddress'] = [
+                'house_number' => $permanentAddress['house_number'],
+                'street' => $permanentAddress['street'],
+                'village' => $permanentAddress['village'],
+                'district_code' => $permanentAddress['district_code'],
+                'state_code' => $permanentAddress['state_code'],
+                'pincode' => $permanentAddress['pincode'],
+                'std_code' => $permanentAddress['std_code'],
+                'telephone' => $permanentAddress['telephone'],
+            ];
+            if($studentModel['same_as_permanent_address']){
+                $list['correspondenceAddress'] = [
+                    'house_number' => $permanentAddress['house_number'],
+                    'street' => $permanentAddress['street'],
+                    'village' => $permanentAddress['village'],
+                    'district_code' => $permanentAddress['district_code'],
+                    'state_code' => $permanentAddress['state_code'],
+                    'pincode' => $permanentAddress['pincode'],
+                    'std_code' => $permanentAddress['std_code'],
+                    'telephone' => $permanentAddress['telephone'],
+                ];
+            }else{
+                $correspondenceAddress = self::findByStudentId($studentId, [
+                    'addressType' => self::TYPE_CORRESPONDENCE
+                ]);
+                
+                $list['correspondenceAddress'] = [
+                    'house_number' => $correspondenceAddress['house_number'],
+                    'street' => $correspondenceAddress['street'],
+                    'village' => $correspondenceAddress['village'],
+                    'district_code' => $correspondenceAddress['district_code'],
+                    'state_code' => $correspondenceAddress['state_code'],
+                    'pincode' => $correspondenceAddress['pincode'],
+                    'std_code' => $correspondenceAddress['std_code'],
+                    'telephone' => $correspondenceAddress['telephone'],
+                ];
+            }
+        }
+        return $list;
+    }
 }

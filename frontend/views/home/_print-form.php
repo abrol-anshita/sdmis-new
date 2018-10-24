@@ -124,47 +124,51 @@ use common\models\Student;
                                         </table>
                                         <table width="100%" cellpadding="0" cellspacing="0">
                                             <tr>
-                                                <td style="width:49.5%"><table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
-                                                        <tr>
-                                                            <td><strong>House / Flat No</strong> <span>: <?= Yii::$app->student->identity->house_number; ?> </span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>Street / Village</strong> <span>: <?= Yii::$app->student->identity->street; ?>, <?= Yii::$app->student->identity->village; ?> </span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>State/UT</strong> <span>: <?= \common\models\location\State::getName(Yii::$app->student->identity->state_code); ?></span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>District</strong> <span>: <?= \common\models\location\District::getName(Yii::$app->student->identity->district_code); ?> </span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>Pin Code</strong> <span>: <?= Yii::$app->student->identity->pincode; ?></span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>Telephone</strong> <span>: <?= Yii::$app->student->identity->std_code; ?> <?= Yii::$app->student->identity->telephone ? Yii::$app->student->identity->telephone : 'N/A'; ?> </span></td>
-                                                        </tr>
-                                                    </table></td>
+                                                <?php if(!empty($studentAddress) && !empty($studentAddress['permanentAddress'])): ?>
+                                                    <td style="width:49.5%"><table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
+                                                            <tr>
+                                                                <td><strong>House / Flat No</strong> <span>: <?= $studentAddress['permanentAddress']['house_number']; ?> </span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>Street / Village</strong> <span>: <?= $studentAddress['permanentAddress']['street']; ?>, <?= $studentAddress['permanentAddress']['village']; ?> </span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>State/UT</strong> <span>: <?= \common\models\location\State::getName($studentAddress['permanentAddress']['state_code']); ?></span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>District</strong> <span>: <?= \common\models\location\District::getName($studentAddress['permanentAddress']['district_code']); ?> </span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>Pin Code</strong> <span>: <?= $studentAddress['permanentAddress']['pincode']; ?></span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>Telephone</strong> <span>: <?= $studentAddress['permanentAddress']['std_code']; ?> <?= $studentAddress['permanentAddress']['telephone'] ? $studentAddress['permanentAddress']['telephone'] : 'N/A'; ?> </span></td>
+                                                            </tr>
+                                                        </table></td>
+                                                <?php endif; ?>
                                                 <td style="width:1%"></td>
-                                                <td style="width:49.5%"><table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
-                                                        <tr>
-                                                            <td><strong>House / Flat No</strong> <span>: <?= Yii::$app->student->identity->cros_house_number; ?> </span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>Street / Village</strong> <span>: <?= Yii::$app->student->identity->cros_street; ?>, <?= Yii::$app->student->identity->cros_village; ?> </span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>State/UT</strong> <span>: <?= \common\models\location\State::getName(Yii::$app->student->identity->cros_state_code); ?></span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>District</strong> <span>: <?= \common\models\location\District::getName(Yii::$app->student->identity->cros_district_code); ?> </span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>Pin Code</strong> <span>: <?= Yii::$app->student->identity->cros_pincode; ?></span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><strong>Telephone</strong> <span>: <?= Yii::$app->student->identity->cros_std_code; ?> <?= Yii::$app->student->identity->cros_telephone ? Yii::$app->student->identity->cros_telephone : 'N/A'; ?> </span></td>
-                                                        </tr>
-                                                    </table></td>
+                                                <?php if(!empty($studentAddress) && !empty($studentAddress['correspondenceAddress'])): ?>
+                                                    <td style="width:49.5%"><table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
+                                                            <tr>
+                                                                <td><strong>House / Flat No</strong> <span>: <?= $studentAddress['correspondenceAddress']['house_number']; ?> </span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>Street / Village</strong> <span>: <?= $studentAddress['correspondenceAddress']['street']; ?>, <?= $studentAddress['correspondenceAddress']['village']; ?> </span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>State/UT</strong> <span>: <?= \common\models\location\State::getName($studentAddress['correspondenceAddress']['state_code']); ?></span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>District</strong> <span>: <?= \common\models\location\District::getName($studentAddress['correspondenceAddress']['district_code']); ?> </span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>Pin Code</strong> <span>: <?= $studentAddress['correspondenceAddress']['pincode']; ?></span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>Telephone</strong> <span>: <?= $studentAddress['correspondenceAddress']['std_code']; ?> <?= $studentAddress['correspondenceAddress']['telephone'] ? $studentAddress['correspondenceAddress']['telephone'] : 'N/A'; ?> </span></td>
+                                                            </tr>
+                                                        </table></td>
+                                                    <?php endif; ?>
                                             </tr>
                                         </table></td>
                                 </tr>
