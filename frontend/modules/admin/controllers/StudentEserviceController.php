@@ -168,8 +168,26 @@ class StudentEserviceController extends AdminController
         $studentModel = \common\models\Student::findById($studentId, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        if($model->eservice_id == \common\models\Eservice::NAME_CORRECTION){
+        if(in_array($model->eservice_id , array(\common\models\Eservice::NAME_CORRECTION,
+                                               \common\models\Eservice::NAME_CHANGE,
+                                               ))){
             $studentModel->name = $model->updated_details;
+            $studentModel->save();
+        }
+        if(in_array($model->eservice_id , array(\common\models\Eservice::FATHER_NAME_CORRECTION,
+                                               \common\models\Eservice::FATHER_NAME_CHANGE,
+                                               ))){
+            $studentModel->father_name = $model->updated_details;
+            $studentModel->save();
+        }
+        if(in_array($model->eservice_id , array(\common\models\Eservice::MOTHER_NAME_CORRECTION,
+                                               \common\models\Eservice::MOTHER_NAME_CHANGE,
+                                               ))){
+            $studentModel->mother_name = $model->updated_details;
+            $studentModel->save();
+        }
+        if($model->eservice_id == \common\models\Eservice::RELIGION_CHANGE ){
+            $studentModel->religion_id = $model->updated_details;
             $studentModel->save();
         }
     }
