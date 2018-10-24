@@ -92,7 +92,8 @@ class RegistrationController extends AppController {
         return $this->render('home');
     }
 
-    public function actionIndex() {
+    public function actionIndex() 
+    {
         if (empty(Yii::$app->session->get('stream_code')) || empty(Yii::$app->session->get('block_code'))) {
             return $this->redirect(['home']);
         }
@@ -153,7 +154,8 @@ class RegistrationController extends AppController {
         return $this->render('index', ['model' => $model]);
     }
 
-    public function actionBasicDetail() {
+    public function actionBasicDetail() 
+    {
         if (Yii::$app->student->isGuest && empty(Yii::$app->session->get('stream_code'))) {
             return $this->redirect(['home']);
         }
@@ -163,7 +165,7 @@ class RegistrationController extends AppController {
         $model = new \frontend\models\RegistrationForm;
         if (!empty($this->_studentModel->guid)) {
             $model->loadBasicDetails();
-//            $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP_UPDATE;
+            $model->loadAddressDetails($this->studentId);
         } else {
             $model->permanent_state = Yii::$app->session->get('state_code');
             $model->stream_code = Yii::$app->session->get('stream_code');
@@ -186,7 +188,6 @@ class RegistrationController extends AppController {
                 $model->loadExistingData();
             }
         }
-//        print"<pre>";var_dump($model);die;
         if($model->existing_learner == 1){
             $model->scenario = RegistrationForm::SCENARIO_EXISTING_LEARNER;
         } else {
@@ -194,16 +195,10 @@ class RegistrationController extends AppController {
         }
         
         if (Yii::$app->request->isPost) {
-
             $model->load(Yii::$app->request->post());
-//            if($model->validate()){
-//                print"<pre>";var_dump($model);die;
-//            }else{
-//                print"<pre>";var_dump($model->getErrors());die;
-//            }
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();
-                $model->saveAddress($this->studentId);
+                $model->postAddressDetails($this->studentId);
                 if($model->existing_learner == 1){
                     return $this->redirect(['subject']);
                 }

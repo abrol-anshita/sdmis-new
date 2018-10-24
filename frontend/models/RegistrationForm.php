@@ -507,7 +507,8 @@ class RegistrationForm extends \yii\base\Model {
         ];
     }
 
-    public function resetStateData() {
+    public function resetStateData() 
+    {
         Yii::$app->session->remove('state_code');
         Yii::$app->session->remove('identity_type');
         Yii::$app->session->remove('identity_no');
@@ -516,7 +517,8 @@ class RegistrationForm extends \yii\base\Model {
         Yii::$app->session->remove('enrolment_no');
     }
 
-    public function loadBasicDetails($guid = NULL) {
+    public function loadBasicDetails($guid = NULL) 
+    {
         $studentModel = \common\models\Student::findByGuid(Yii::$app->student->identity->guid);
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('Invalid guid');
@@ -533,23 +535,6 @@ class RegistrationForm extends \yii\base\Model {
         $this->aadhaar_no = $studentModel['aadhaar_number'];
         $this->mobile_no = $studentModel['mobile_no'];
         $this->email = $studentModel['email'];
-        $this->permanent_house_no = $studentModel['house_number'];
-        $this->permanent_street = $studentModel['street'];
-        $this->permanent_village = $studentModel['village'];
-        $this->permanent_state = $studentModel['state_code'];
-        $this->state_code = $studentModel['state_code'];
-        $this->permanent_district = $studentModel['district_code'];
-        $this->permanent_telephone_code = $studentModel['std_code'];
-        $this->permanent_telephone_no = $studentModel['telephone'];
-        $this->permanent_pin_code = $studentModel['pincode'];
-        $this->correspondence_house_no = $studentModel['cros_house_number'];
-        $this->correspondence_street = $studentModel['cros_street'];
-        $this->correspondence_village = $studentModel['cros_village'];
-        $this->correspondence_state = $studentModel['cros_state_code'];
-        $this->correspondence_district = $studentModel['cros_district_code'];
-        $this->correspondence_telephone_code = $studentModel['cros_std_code'];
-        $this->correspondence_telephone_no = $studentModel['cros_telephone'];
-        $this->correspondence_pin_code = $studentModel['cros_pincode'];
         $this->category = $studentModel['social_class_id'];
         $this->ex_serviceman = $studentModel['is_exserviceman'];
         $this->disability = $studentModel['disability_id'];
@@ -575,6 +560,48 @@ class RegistrationForm extends \yii\base\Model {
         $this->command_id = $studentModel['command_id'];
         $this->is_army_ward = $studentModel['is_army_ward'];
         $this->other_identity_name = $studentModel['other_docname'];
+    }
+    
+    public function loadAddressDetails($studentId)
+    {
+        $permanentAddress = StudentAddress::findByStudentId($studentId, [
+            'addressType' => StudentAddress::TYPE_PERMANENT
+        ]);
+        
+        if(!empty($permanentAddress)){
+            $this->permanent_house_no = $permanentAddress['house_number'];
+            $this->permanent_street = $permanentAddress['street'];
+            $this->permanent_village = $permanentAddress['village'];
+            $this->permanent_state = $permanentAddress['state_code'];
+            $this->state_code = $permanentAddress['state_code'];
+            $this->permanent_district = $permanentAddress['district_code'];
+            $this->permanent_telephone_code = $permanentAddress['std_code'];
+            $this->permanent_telephone_no = $permanentAddress['telephone'];
+            $this->permanent_pin_code = $permanentAddress['pincode'];
+            
+            if($this->same_as_permanent_address){
+                $this->correspondence_house_no = $permanentAddress['house_number'];
+                $this->correspondence_street = $permanentAddress['street'];
+                $this->correspondence_village = $permanentAddress['village'];
+                $this->correspondence_state = $permanentAddress['state_code'];
+                $this->correspondence_district = $permanentAddress['district_code'];
+                $this->correspondence_telephone_code = $permanentAddress['std_code'];
+                $this->correspondence_telephone_no = $permanentAddress['telephone'];
+                $this->correspondence_pin_code = $permanentAddress['pincode'];
+            }else{
+                $correspondenceAddress = StudentAddress::findByStudentId($studentId, [
+                    'addressType' => StudentAddress::TYPE_CORRESPONDENCE
+                ]);
+                $this->correspondence_house_no = $correspondenceAddress['house_number'];
+                $this->correspondence_street = $correspondenceAddress['street'];
+                $this->correspondence_village = $correspondenceAddress['village'];
+                $this->correspondence_state = $correspondenceAddress['state_code'];
+                $this->correspondence_district = $correspondenceAddress['district_code'];
+                $this->correspondence_telephone_code = $correspondenceAddress['std_code'];
+                $this->correspondence_telephone_no = $correspondenceAddress['telephone'];
+                $this->correspondence_pin_code = $correspondenceAddress['pincode'];
+            }
+        }
     }
     
     public function loadExistingData()
@@ -677,23 +704,6 @@ class RegistrationForm extends \yii\base\Model {
             $student->mobile_no = Yii::$app->student->identity->mobile_no;
             $student->email = Yii::$app->student->identity->email;
         }
-        $student->house_number = $this->permanent_house_no;
-        $student->street = $this->permanent_street;
-        $student->village = $this->permanent_village;
-        $student->village = $this->permanent_village;
-        $student->state_code = $this->state_code;
-        $student->district_code = $this->permanent_district;
-        $student->std_code = $this->permanent_telephone_code;
-        $student->telephone = $this->permanent_telephone_no;
-        $student->pincode = $this->permanent_pin_code;
-        $student->cros_house_number = $this->correspondence_house_no;
-        $student->cros_street = $this->correspondence_street;
-        $student->cros_village = $this->correspondence_village;
-        $student->cros_state_code = $this->correspondence_state;
-        $student->cros_district_code = $this->correspondence_district;
-        $student->cros_std_code = $this->correspondence_telephone_code;
-        $student->cros_telephone = $this->correspondence_telephone_no;
-        $student->cros_pincode = $this->correspondence_pin_code;
         $student->social_class_id = $this->category;
         $student->is_exserviceman = $this->ex_serviceman;
         $student->disability_id = $this->disability;
@@ -789,7 +799,7 @@ class RegistrationForm extends \yii\base\Model {
         return true;
     }
     
-    public function saveAddress($studentId)
+    public function postAddressDetails($studentId)
     {
         $permanentAddress = StudentAddress::findByStudentId($studentId, [
             'addressType' => StudentAddress::TYPE_PERMANENT,
@@ -804,6 +814,8 @@ class RegistrationForm extends \yii\base\Model {
             'district_code' => $this->permanent_district,
             'state_code' => $this->permanent_state,
             'pincode' => $this->permanent_pin_code,
+            'std_code' => $this->permanent_telephone_code,
+            'telephone' => $this->permanent_telephone_no,
             'address_type' => StudentAddress::TYPE_PERMANENT,
         ];
         if(empty($permanentAddress)){
@@ -827,6 +839,8 @@ class RegistrationForm extends \yii\base\Model {
                 'district_code' => $this->correspondence_district,
                 'state_code' => $this->correspondence_state,
                 'pincode' => $this->correspondence_pin_code,
+                'std_code' => $this->correspondence_telephone_code,
+                'telephone' => $this->correspondence_telephone_no,
                 'address_type' => StudentAddress::TYPE_CORRESPONDENCE,
             ];
             if(empty($correspondenceAddress)){

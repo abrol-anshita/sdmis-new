@@ -19,6 +19,8 @@ use Yii;
  * @property int $modified_by
  * @property int $modified_on
  * @property int $address_type
+ * @property string $std_code
+ * @property string $telephone
  *
  * @property Country $countryCode
  * @property District $districtCode
@@ -46,6 +48,7 @@ class StudentAddress extends \yii\db\ActiveRecord
             [['student_id', 'district_code', 'state_code', 'country_code', 'modified_by', 'modified_on', 'address_type'], 'integer'],
             [['house_number', 'street', 'village'], 'string', 'max' => 255],
             [['pincode'], 'string', 'max' => 6],
+            [['std_code', 'telephone'], 'string', 'max' => 11],
             [['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['country_code' => 'code']],
             [['district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['district_code' => 'code']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
@@ -72,6 +75,8 @@ class StudentAddress extends \yii\db\ActiveRecord
             'modified_by' => Yii::t('app', 'Modified By'),
             'modified_on' => Yii::t('app', 'Modified On'),
             'address_type' => Yii::t('app', 'Address Type'),
+            'std_code' => Yii::t('app', 'Std Code'),
+            'telephone' => Yii::t('app', 'Telephone'),
         ];
     }
 
