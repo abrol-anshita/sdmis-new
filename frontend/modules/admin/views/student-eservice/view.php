@@ -118,16 +118,19 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                 <tbody>
                     <tr>
                         <td>
-                            <?php   if( in_array([$model->eservice_id], array(
-                                    \common\models\Eservice::RELIGION_CHANGE))) : echo \common\models\ListType::getListTypeName($model->previous_details);
+                            <?php   if(in_array($model->eservice_id, array(
+                                    \common\models\Eservice::RELIGION_CHANGE
+                                        , common\models\Eservice::PREV_QUALIFICATION_CHANGE))) : 
+                                    echo \common\models\ListType::getListTypeName($model->previous_details);
                                     else :
                                         echo  $model->previous_details; 
                                     endif;
                             ?>   
                         </td>
                         <td>
-                            <?php   if( in_array([$model->eservice_id], array(
-                                    \common\models\Eservice::RELIGION_CHANGE))) : echo \common\models\ListType::getListTypeName($model->updated_details);
+                            <?php   if( in_array($model->eservice_id, array(
+                                    \common\models\Eservice::RELIGION_CHANGE
+                                    , common\models\Eservice::PREV_QUALIFICATION_CHANGE))) : echo \common\models\ListType::getListTypeName($model->updated_details);
                                     else :
                                         echo  $model->updated_details; 
                                     endif;

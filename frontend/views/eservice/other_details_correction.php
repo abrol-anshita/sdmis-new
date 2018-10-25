@@ -4,7 +4,6 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 $this->registerJs('EserviceController.createUpdate();');
 $this->title = $title;
-$type = common\models\ListType::RELIGION;
 ?>
 <?php
 $form = ActiveForm::begin([

@@ -148,22 +148,27 @@ class StudentEserviceController extends AdminController
         }
        
         try {
+            $transaction = \Yii::$app->db->beginTransaction();
             $model->status = StudentEservice::STATUS_APPROVED;
             $model->status_by = Yii::$app->user->id;
             $model->status_on = time();
             $model->comments = $postParams['comments'];
             if($model->save()) {
-                $this->postApprovalAction($model);
+                $this->_postApprovalAction($model);
             }
+            $transaction->commit();
+            
         }
         catch (\Exception $ex) {
+            $transaction->rollBack();
             throw new \components\exceptions\AppException($ex->getMessage());
         }
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
     
-    private function postApprovalAction($model){
+    private function _postApprovalAction($model){
+           
         $studentId = $model->student_id;
         $studentModel = \common\models\Student::findById($studentId, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -189,6 +194,34 @@ class StudentEserviceController extends AdminController
         if($model->eservice_id == \common\models\Eservice::RELIGION_CHANGE ){
             $studentModel->religion_id = $model->updated_details;
             $studentModel->save();
+        }
+        if($model->eservice_id == \common\models\Eservice::PREV_QUALIFICATION_CHANGE ){
+            $studentModel->previous_qualification_id = $model->updated_details;
+            $studentModel->save();
+            $this->_updateDocument($model, $studentModel);
+        }
+    }
+    
+    
+    private function _updateDocument($model, $studentModel){
+         if(in_array($model->eservice_id , array(\common\models\Eservice::PREV_QUALIFICATION_CHANGE,))){
+            if($model->eservice_id == \common\models\Eservice::PREV_QUALIFICATION_CHANGE ){
+                $type = \common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE;
+            }
+            $queryParams = [
+                'type' => $type,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ];
+            $documentModel = \common\models\StudentDocument::findByStudentId($studentModel->id, $queryParams);
+            if ($documentModel === NULL) {
+                throw new \components\exceptions\AppException("Oops! You are trying to access student document doesn't exist or deleted.");
+            }else{
+                $model->previous_media_id = $documentModel->media_id;
+                if($model->save()) {
+                    $documentModel->media_id = $model->media_id;
+                    $documentModel->save(); 
+                }
+            }
         }
     }
     
