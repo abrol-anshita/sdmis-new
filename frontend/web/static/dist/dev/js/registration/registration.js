@@ -96,6 +96,25 @@ RegistrationController.CreateUpdate = (function ($) {
         checkAdmissionStatus();
         locateStudyCenter();
         var studentData;
+        $('#registrationform-previous_qualification').on('change', function(){
+            var val = $(this).val();
+            if (val == 122) {
+                $('#self-certificate').removeClass('d-none');
+            } else {
+                $('#self-certificate').addClass('d-none');
+                $('#registrationform-is_self_certificate').val(0);
+            }
+        });
+        $('#registrationform-previous_qualification').trigger('change');
+        
+        var selfCertificate = $('#registrationform-is_self_certificate').val();
+        selfCertificate == 1 ? $("#is_self_certificate").prop("checked", true) : $("#is_self_certificate").prop("checked", false);
+        
+        $("#is_self_certificate").change(function () {
+            var value = $(this).prop("checked") ? true : false;
+            $("#registrationform-is_self_certificate").val(value ? 1 : 0);
+        });
+        
         $('#registrationform-aadhaar_no').on('blur', function(){
             var uid = $(this).val();
             if(!uid){

@@ -172,6 +172,7 @@ class RegistrationForm extends \yii\base\Model {
     public $other_identity_name;
     
     public $is_toc;
+    public $is_self_certificate;
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
@@ -241,6 +242,13 @@ class RegistrationForm extends \yii\base\Model {
             [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender',
             'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code',
             'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
+            ['is_self_certificate', 'required', 'when' => function ($model) {
+                    return $model->previous_qualification == 122;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-previous_qualification').val() == '122';
+                }"
+                , 'on' => self::SCENARIO_SECOND_STEP
+            ],
             [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender'], 'required', 'on' => self::SCENARIO_EXISTING_LEARNER],
             [['email'], 'email'],
             [['mobile_no'], 'string', 'max' => 10],
@@ -436,7 +444,7 @@ class RegistrationForm extends \yii\base\Model {
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
-            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'is_army_ward', 'guardian_name'];
+            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'is_army_ward', 'guardian_name', 'is_self_certificate'];
         $scenarios[self::SCENARIO_EXISTING_LEARNER] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
@@ -560,6 +568,7 @@ class RegistrationForm extends \yii\base\Model {
         $this->command_id = $studentModel['command_id'];
         $this->is_army_ward = $studentModel['is_army_ward'];
         $this->other_identity_name = $studentModel['other_docname'];
+        $this->is_self_certificate = $studentModel['is_self_certificate'];
     }
     
     public function loadAddressDetails($studentId)
@@ -729,6 +738,7 @@ class RegistrationForm extends \yii\base\Model {
         $student->command_id = $this->command_id;
         $student->is_army_ward = $this->is_army_ward;
         $student->other_docname = $this->other_identity_name;
+        $student->is_self_certificate = $this->is_self_certificate;
         if(empty($student->other_docname)){
             $student->other_docname = NULL;
         }
@@ -744,6 +754,10 @@ class RegistrationForm extends \yii\base\Model {
         
         if(empty($student->is_nepia)){
             $student->is_nepia = 0;
+        }
+        
+        if(empty($student->is_self_certificate)){
+            $student->is_self_certificate = 0;
         }
         
         if(empty($student->is_army_ward)){
