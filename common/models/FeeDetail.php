@@ -22,6 +22,22 @@ use common\models\base\FeeDetail as BaseFeeDetail;
  */
 class FeeDetail extends BaseFeeDetail
 {
+    const GEN_CATEGORY_MALE_FEE = 1;
+    const GEN_CATEGORY_FEMALE_FEE = 2;
+    const EXEMPTED_CATEGORY_FEE = 3;
+    const GEN_CATEGORY_MALE_FEE_ADDITIONAL_SUBJECT = 4;
+    const GEN_CATEGORY_FEMALE_FEE_ADDITIONAL_SUBJECT = 5;
+    const EXEMPTED_CATEGORY_FEE_ADDITIONAL_SUBJECT = 6;
+    const TOC_FEE_PER_SUBJECT = 7;
+    const PART_ADMISSION_REGISTRATION_FEE_PER_SUBJECT = 8;
+    const COST_OF_COURSE_MATERIAL_PER_SUBJECT = 9;
+    const APPLICATION_FORM_FEE = 10;
+    const LATE_FEE = 11;
+    const REGISTRATION_FEE_PER_SUBJECT = 12;
+    const EXAM_FEE_PER_SUBJECT = 13;
+    const ADDITIONAL_FEE_PER_SUBJECT = 14;
+    const PRACTICAL_FEE_PER_SUBJECT = 15;
+    
     /**
      * @inheritdoc
      */
@@ -36,6 +52,38 @@ class FeeDetail extends BaseFeeDetail
                 ],
             ],
         ];
+    }
+    
+    public function rules()
+    {
+        $parentRules = parent::rules();
+        
+        $rules = [
+            ['no_of_days', 'required', 'when' => function ($model) {
+                return $model->fee_type == self::LATE_FEE;
+            }, 'whenClient' => "function (attribute, value) {
+                return $('#feedetail-fee_type').val() == '11';
+                }"
+            ],
+
+            ['amount', 'validateAmount', 'when' => function ($model) {
+                return $model->fee_type == self::LATE_FEE;
+            }, 'whenClient' => "function (attribute, value) {
+                return $('#feedetail-fee_type').val() == '11';
+                }"
+            ],
+
+            [['fee_type', 'fee_id'], 'unique', 
+                'targetAttribute' => ['fee_type', 'fee_id'], 
+                'comboNotUnique' => 'You have already entered this fee type',
+                'when' => function($model){
+                    return $model->fee_type !== self::LATE_FEE;
+                }, 'whenClient' => "function (attribute, value) {
+                    return $('#feedetail-fee_type').val() != '11';
+                }"
+            ],
+        ];
+        return \yii\helpers\ArrayHelper::merge($parentRules, $rules);
     }
     
     private static function findByParams($params = [])
@@ -61,6 +109,27 @@ class FeeDetail extends BaseFeeDetail
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
+    public function validateAmount()
+    {
+        $feeDetails = self::find()
+                ->where('fee_id =:feeId',[':feeId' => $this->fee_id])
+                ->andWhere('fee_type_id =:feeTypeId',[':feeTypeId' => $this->fee_type_id])
+                ->all();
+        foreach ($feeDetails as $key => $value) {
+            if($this->no_of_days >= $value->no_of_days){
+                if($this->amount <=  $value->amount){
+                    $this->addError('amount','Please enter correct amount');
+                }
+            }
+            if($this->no_of_days <= $value->no_of_days){
+                if($this->amount >=  $value->amount){
+                    $this->addError('amount','Please enter correct amount');
+                }
+            }
+        }
+        
+    }
+    
     public static function findById($id, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
@@ -74,21 +143,21 @@ class FeeDetail extends BaseFeeDetail
     public static function getFeeType()
     {
         return [ 
-            'gen_category_male_fee' => 'Registration Fee', 
-            'gen_category_female_fee' => 'Registration Fee', 
-            'exempted_category_fee' => 'Registration Fee', 
-            'gen_category_male_fee_additional_subject' => 'Additional Subject Fee', 
-            'gen_category_female_fee_addtional_subject' => 'Additional Subject Fee', 
-            'extemped_category_fee_additional_subject' => 'Additional Subject Fee', 
-            'toc_fee_per_subject' => 'TOC fee ', 
-            'part_admission_registration_fee_per_subject' => 'Part admission registration fees ', 
-            'cost_of_course_material_per_subject' => 'Cost of course material ', 
-            'application_form_fee' => 'Application form fees', 
-            'late_fee' => 'Late fees',
-            'registration_fee_per_subject' => 'Registration fees ',
-            'exam_fee_per_subject' => 'Exam fees ',
-            'additional_fee_per_subject' => 'Additional/Change of subject fees',
-            'practical_fee_per_subject' => 'Practical fees '
+            self::GEN_CATEGORY_MALE_FEE => 'Registration Fee', 
+            self::GEN_CATEGORY_FEMALE_FEE => 'Registration Fee', 
+            self::EXEMPTED_CATEGORY_FEE => 'Registration Fee', 
+            self::GEN_CATEGORY_MALE_FEE_ADDITIONAL_SUBJECT => 'Additional Subject Fee', 
+            self::GEN_CATEGORY_FEMALE_FEE_ADDITIONAL_SUBJECT => 'Additional Subject Fee', 
+            self::EXEMPTED_CATEGORY_FEE_ADDITIONAL_SUBJECT => 'Additional Subject Fee', 
+            self::TOC_FEE_PER_SUBJECT => 'TOC fee', 
+            self::PART_ADMISSION_REGISTRATION_FEE_PER_SUBJECT => 'Part admission registration fees', 
+            self::COST_OF_COURSE_MATERIAL_PER_SUBJECT => 'Cost of course material', 
+            self::APPLICATION_FORM_FEE => 'Application form fees', 
+            self::LATE_FEE => 'Late fees',
+            self::REGISTRATION_FEE_PER_SUBJECT => 'Registration fees',
+            self::EXAM_FEE_PER_SUBJECT => 'Exam fees',
+            self::ADDITIONAL_FEE_PER_SUBJECT => 'Additional/Change of subject fees',
+            self::PRACTICAL_FEE_PER_SUBJECT => 'Practical fees'
         ];
     }
     

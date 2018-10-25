@@ -10,19 +10,25 @@ use Yii;
  * @property int $id
  * @property int $fee_id
  * @property string $fee_type_id
+ * @property int $fee_type
  * @property double $amount
+ * @property int $no_of_days
+ * @property int $display_order
  * @property int $is_active
+ * @property int $is_deleted
  * @property int $created_on
  * @property int $created_by
  * @property int $modified_on
  * @property int $modified_by
  *
- * @property Fees $fee
+ * @property User $createdBy
+ * @property User $modifiedBy
+ * @property Fee $fee
  */
 class FeeDetail extends \yii\db\ActiveRecord
 {
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public static function tableName()
     {
@@ -30,81 +36,57 @@ class FeeDetail extends \yii\db\ActiveRecord
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function rules()
     {
         return [
-            [['fee_id', 'fee_type_id', 'amount'], 'required'],
-            [['fee_id', 'created_on', 'created_by', 'modified_on', 'modified_by', 'display_order'], 'integer'],
-            [['is_active', 'is_deleted'], 'integer'],
-            [['amount', 'no_of_days'], 'number'],
+            [['fee_id', 'fee_type_id', 'amount', 'created_by'], 'required'],
+            [['fee_id', 'fee_type', 'no_of_days', 'display_order', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['fee_type_id'], 'string'],
+            [['amount'], 'number'],
+            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
+            [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
             [['fee_id'], 'exist', 'skipOnError' => true, 'targetClass' => Fee::className(), 'targetAttribute' => ['fee_id' => 'id']],
-            
-            ['no_of_days', 'required', 'when' => function ($model) {
-                return $model->fee_type_id == 'late_fee';
-            }, 'whenClient' => "function (attribute, value) {
-                return $('#feedetail-fee_type_id').val() == 'late_fee';
-                }"
-            ],
-            
-            ['amount', 'validateAmount', 'when' => function ($model) {
-                return $model->fee_type_id == 'late_fee';
-            }, 'whenClient' => "function (attribute, value) {
-                return $('#feedetail-fee_type_id').val() == 'late_fee';
-                }"
-            ],
-            
-            [['fee_type_id', 'fee_id'], 'unique', 
-                'targetAttribute' => ['fee_type_id', 'fee_id'], 
-                'comboNotUnique' => 'You have already entered this fee type',
-                'when' => function($model){
-                    return $model->fee_type_id !== 'late_fee';
-                }, 'whenClient' => "function (attribute, value) {
-                    return $('#feedetail-fee_type_id').val() != 'late_fee';
-                }"
-            ],
         ];
     }
-    
-    public function validateAmount(){
-        $feeDetails = self::find()
-                ->where('fee_id =:feeId',[':feeId' => $this->fee_id])
-                ->andWhere('fee_type_id =:feeTypeId',[':feeTypeId' => $this->fee_type_id])
-                ->all();
-        foreach ($feeDetails as $key => $value) {
-            if($this->no_of_days >= $value->no_of_days){
-                if($this->amount <=  $value->amount){
-                    $this->addError('amount','Please enter correct amount');
-                }
-            }
-            if($this->no_of_days <= $value->no_of_days){
-                if($this->amount >=  $value->amount){
-                    $this->addError('amount','Please enter correct amount');
-                }
-            }
-        }
-        
-    }
-    
+
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'fee_id' => 'Fee',
-            'fee_type_id' => 'Fee Type',
-            'amount' => 'Amount',
-            'is_active' => 'Is Active',
-            'created_on' => 'Created On',
-            'created_by' => 'Created By',
-            'modified_on' => 'Modified On',
-            'modified_by' => 'Modified By',
-            'no_of_days' => 'No. of Days'
+            'id' => Yii::t('app', 'ID'),
+            'fee_id' => Yii::t('app', 'Fee ID'),
+            'fee_type_id' => Yii::t('app', 'Fee Type ID'),
+            'fee_type' => Yii::t('app', 'Fee Type'),
+            'amount' => Yii::t('app', 'Amount'),
+            'no_of_days' => Yii::t('app', 'No Of Days'),
+            'display_order' => Yii::t('app', 'Display Order'),
+            'is_active' => Yii::t('app', 'Is Active'),
+            'is_deleted' => Yii::t('app', 'Is Deleted'),
+            'created_on' => Yii::t('app', 'Created On'),
+            'created_by' => Yii::t('app', 'Created By'),
+            'modified_on' => Yii::t('app', 'Modified On'),
+            'modified_by' => Yii::t('app', 'Modified By'),
         ];
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCreatedBy()
+    {
+        return $this->hasOne(User::className(), ['id' => 'created_by']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getModifiedBy()
+    {
+        return $this->hasOne(User::className(), ['id' => 'modified_by']);
     }
 
     /**
