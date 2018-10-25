@@ -398,15 +398,15 @@ $form = ActiveForm::begin([
                         <ul class="is__review-section__list">
                             <li class="third">
                                 <span class="is__review-section__list--field">Registration Fees</span>
-                                <span class="is__review-section__list--detail"><?= $studentFees['registrationFees'] . '.00' ?></span>
+                                <span class="is__review-section__list--detail"><?=  !empty($studentFees['registrationFees']) ? $studentFees['registrationFees'] . '.00' : '' ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Online Application Fees</span>
-                                <span class="is__review-section__list--detail"><?= $studentFees['applicationFees'] ?></span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentFees['applicationFees']) ? $studentFees['applicationFees'] : '' ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Total Fees</span>
-                                <span class="is__review-section__list--detail"><?= $studentFees['totalFees'] ?></span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentFees['totalFees']) ? $studentFees['totalFees'] : '' ?></span>
                             </li> 
                         </ul>
 
