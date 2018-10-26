@@ -40,6 +40,7 @@ class Student extends BaseStudent implements IdentityInterface
     
     const IS_EX_SERVICEMAN_YES = 1;
     const IS_EX_SERVICEMAN_NO = 0;
+    const PART_ADMISSION_SUBJECT_COUNT = 4;
     
     public $jobError;
 
@@ -1414,6 +1415,37 @@ class Student extends BaseStudent implements IdentityInterface
             if($newStudentDataString === $studentDataString){
                 return true;
             }
+        }
+        return false;
+    }
+    
+    /**
+     * Set part_admission flag after payment if no. subject are <= 4
+     * @param type $studentId
+     * @return boolean
+     */
+    public static function setPartAdmission($studentId)
+    {
+        $studentSubjectCount = StudentSubject::findByStudentId($studentId, [
+            'resultCount' => ModelCache::RETURN_ALL,
+            'countOnly' => true
+        ]);
+        
+        if($studentSubjectCount <= Student::PART_ADMISSION_SUBJECT_COUNT){
+            $studentModel = Student::findById($studentId, [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if(empty($studentModel)){
+                return false;
+            }
+            if($studentModel->part_admission == Student::IS_PART_ADMISSION_YES){
+                return false;
+            }
+            
+            $studentModel->part_admission = Student::IS_PART_ADMISSION_YES;
+            $studentModel->save(true, ['part_admission']);
+            return true;
         }
         return false;
     }

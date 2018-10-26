@@ -13,16 +13,6 @@ use yii\web\BadRequestHttpException;
  */
 class AuthController extends AppController
 {
-    public function beforeAction($action)
-    {
-        $parentAction = parent::beforeAction($action);
-        
-        if($action->id === 'login'){
-            throw new \components\exceptions\AppException('The site is currently under maintanance. We will be resuming after 4:00 PM');
-        }
-        
-        return $parentAction;
-    }
     /**
      * {@inheritdoc}
      */
