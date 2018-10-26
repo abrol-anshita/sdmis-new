@@ -141,16 +141,15 @@ class Eservice extends BaseEservice {
         
         //Postal Fee
         if($deliveryType == Eservice::DELIVERY_BY_POST){
-            $eserviceFeeDetails['postal_fee']['totalFee'] = Eservice::POSTAL_FEE;
-            $eserviceFeeDetails['postal_fee']['unitRate'] = Eservice::POSTAL_FEE;
-            $eserviceFeeDetails['postal_fee']['noOfUnits'] = 1;
+            $eserviceFeeDetails[FeeDetail::POSTAL_FEE]['totalFee'] = Eservice::POSTAL_FEE;
+            $eserviceFeeDetails[FeeDetail::POSTAL_FEE]['unitRate'] = Eservice::POSTAL_FEE;
+            $eserviceFeeDetails[FeeDetail::POSTAL_FEE]['noOfUnits'] = 1;
             $totalFees = $totalFees + Eservice::POSTAL_FEE;
         }
         
-        
-        $eserviceFeeDetails['application_form_fee']['totalFee'] = Eservice::APPLICATION_FEE;
-        $eserviceFeeDetails['application_form_fee']['unitRate'] = Eservice::APPLICATION_FEE;
-        $eserviceFeeDetails['application_form_fee']['noOfUnits'] = 1;
+        $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['totalFee'] = Eservice::APPLICATION_FEE;
+        $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['unitRate'] = Eservice::APPLICATION_FEE;
+        $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['noOfUnits'] = 1;
         $totalFees = $totalFees + Eservice::APPLICATION_FEE;
         
         $eserviceFeeDetails['totalFees'] = $totalFees;

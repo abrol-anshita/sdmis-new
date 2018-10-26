@@ -181,7 +181,7 @@ class EserviceController extends AppController
             // Save Student Fee & Student Fee Detail
             $feesData = array();
             $feesData = $eserviceFees;
-            $feesData['duplicate_document'] = $eserviceFees['eservice_fee'];
+            $feesData[\common\models\FeeDetail::DUPLICATE_DOCUMENT] = $eserviceFees['eservice_fee'];
             unset($feesData['eservice_fee']);
 
             $temp = array();
@@ -252,7 +252,7 @@ class EserviceController extends AppController
     public function actionUpdateDetails($guid){
         $payStatus = Yii::$app->student->identity->pay_status;
         if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+           // throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         $eserviceModel = Eservice::findByGuid($guid);
         $title = $eserviceModel['title'];
@@ -272,7 +272,6 @@ class EserviceController extends AppController
                 if($media_id > 0){
                     $eserviceId = $model->correction_type;
                     $noOfUnits = 1;
-                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
                     $params = [];
                     $studentData = [];
 
@@ -280,9 +279,8 @@ class EserviceController extends AppController
                     // Save Student Fee & Student Fee Detail
                     $feesData = array();
                     $feesData = $eserviceFees;
-                    $feesData['correction_fee'] = $eserviceFees['eservice_fee'];
+                    $feesData[\common\models\FeeDetail::CORRECTION_FEE] = $eserviceFees['eservice_fee'];
                     unset($feesData['eservice_fee']);
-
                     $temp = array();
                     $temp['eservice_id'] = $eserviceId;
                     $temp['student_id'] = Yii::$app->student->identity->id;
@@ -374,7 +372,7 @@ class EserviceController extends AppController
                     // Save Student Fee & Student Fee Detail
                     $feesData = array();
                     $feesData = $eserviceFees;
-                    $feesData['change_fee'] = $eserviceFees['eservice_fee'];
+                    $feesData[\common\models\FeeDetail::CHANGE_FEE] = $eserviceFees['eservice_fee'];
                     unset($feesData['eservice_fee']);
 
                     $temp = array();
