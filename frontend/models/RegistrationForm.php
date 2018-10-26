@@ -6,9 +6,9 @@ use Yii;
 use common\models\location\State;
 use common\models\Stream;
 use common\models\Block;
-
 use common\models\Student;
 use common\models\caching\ModelCache;
+use common\models\StudentAddress;
 
 /**
  * Description of RegistrationForm
@@ -169,8 +169,10 @@ class RegistrationForm extends \yii\base\Model {
     public $is_army_ward;
     public $command_id;
     public $regional_code;
+    public $other_identity_name;
     
     public $is_toc;
+    public $is_self_certificate;
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
@@ -194,6 +196,13 @@ class RegistrationForm extends \yii\base\Model {
                     return $model->stream_code == '3';
                 }, 'whenClient' => "function (attribute, value) {
                 return $('#registrationform-stream_code').val() == '3';
+                }"
+                , 'on' => self::SCENARIO_FIRST_STEP
+            ],
+            ['other_identity_name', 'required', 'when' => function ($model) {
+                    return $model->identity_type == 'other_govt_identity';
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-identity_type').val() == 'other_govt_identity';
                 }"
                 , 'on' => self::SCENARIO_FIRST_STEP
             ],
@@ -233,6 +242,13 @@ class RegistrationForm extends \yii\base\Model {
             [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender',
             'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code',
             'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
+            ['is_self_certificate', 'required', 'when' => function ($model) {
+                    return $model->previous_qualification == 122;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-previous_qualification').val() == '122';
+                }"
+                , 'on' => self::SCENARIO_SECOND_STEP
+            ],
             [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender'], 'required', 'on' => self::SCENARIO_EXISTING_LEARNER],
             [['email'], 'email'],
             [['mobile_no'], 'string', 'max' => 10],
@@ -422,13 +438,13 @@ class RegistrationForm extends \yii\base\Model {
     
     public function scenarios() {
         $scenarios = parent::scenarios();
-        $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'is_nepia', 'command_id'];
+        $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'is_nepia', 'command_id', 'other_identity_name'];
 
         $scenarios[self::SCENARIO_SECOND_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
-            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'is_army_ward', 'guardian_name'];
+            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'is_army_ward', 'guardian_name', 'is_self_certificate'];
         $scenarios[self::SCENARIO_EXISTING_LEARNER] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
@@ -499,7 +515,8 @@ class RegistrationForm extends \yii\base\Model {
         ];
     }
 
-    public function resetStateData() {
+    public function resetStateData() 
+    {
         Yii::$app->session->remove('state_code');
         Yii::$app->session->remove('identity_type');
         Yii::$app->session->remove('identity_no');
@@ -508,7 +525,8 @@ class RegistrationForm extends \yii\base\Model {
         Yii::$app->session->remove('enrolment_no');
     }
 
-    public function loadBasicDetails($guid = NULL) {
+    public function loadBasicDetails($guid = NULL) 
+    {
         $studentModel = \common\models\Student::findByGuid(Yii::$app->student->identity->guid);
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('Invalid guid');
@@ -525,23 +543,6 @@ class RegistrationForm extends \yii\base\Model {
         $this->aadhaar_no = $studentModel['aadhaar_number'];
         $this->mobile_no = $studentModel['mobile_no'];
         $this->email = $studentModel['email'];
-        $this->permanent_house_no = $studentModel['house_number'];
-        $this->permanent_street = $studentModel['street'];
-        $this->permanent_village = $studentModel['village'];
-        $this->permanent_state = $studentModel['state_code'];
-        $this->state_code = $studentModel['state_code'];
-        $this->permanent_district = $studentModel['district_code'];
-        $this->permanent_telephone_code = $studentModel['std_code'];
-        $this->permanent_telephone_no = $studentModel['telephone'];
-        $this->permanent_pin_code = $studentModel['pincode'];
-        $this->correspondence_house_no = $studentModel['cros_house_number'];
-        $this->correspondence_street = $studentModel['cros_street'];
-        $this->correspondence_village = $studentModel['cros_village'];
-        $this->correspondence_state = $studentModel['cros_state_code'];
-        $this->correspondence_district = $studentModel['cros_district_code'];
-        $this->correspondence_telephone_code = $studentModel['cros_std_code'];
-        $this->correspondence_telephone_no = $studentModel['cros_telephone'];
-        $this->correspondence_pin_code = $studentModel['cros_pincode'];
         $this->category = $studentModel['social_class_id'];
         $this->ex_serviceman = $studentModel['is_exserviceman'];
         $this->disability = $studentModel['disability_id'];
@@ -566,6 +567,50 @@ class RegistrationForm extends \yii\base\Model {
         $this->is_nepia = $studentModel['is_nepia'];
         $this->command_id = $studentModel['command_id'];
         $this->is_army_ward = $studentModel['is_army_ward'];
+        $this->other_identity_name = $studentModel['other_docname'];
+        $this->is_self_certificate = $studentModel['is_self_certificate'];
+    }
+    
+    public function loadAddressDetails($studentId)
+    {
+        $permanentAddress = StudentAddress::findByStudentId($studentId, [
+            'addressType' => StudentAddress::TYPE_PERMANENT
+        ]);
+        
+        if(!empty($permanentAddress)){
+            $this->permanent_house_no = $permanentAddress['house_number'];
+            $this->permanent_street = $permanentAddress['street'];
+            $this->permanent_village = $permanentAddress['village'];
+            $this->permanent_state = $permanentAddress['state_code'];
+            $this->state_code = $permanentAddress['state_code'];
+            $this->permanent_district = $permanentAddress['district_code'];
+            $this->permanent_telephone_code = $permanentAddress['std_code'];
+            $this->permanent_telephone_no = $permanentAddress['telephone'];
+            $this->permanent_pin_code = $permanentAddress['pincode'];
+            
+            if($this->same_as_permanent_address){
+                $this->correspondence_house_no = $permanentAddress['house_number'];
+                $this->correspondence_street = $permanentAddress['street'];
+                $this->correspondence_village = $permanentAddress['village'];
+                $this->correspondence_state = $permanentAddress['state_code'];
+                $this->correspondence_district = $permanentAddress['district_code'];
+                $this->correspondence_telephone_code = $permanentAddress['std_code'];
+                $this->correspondence_telephone_no = $permanentAddress['telephone'];
+                $this->correspondence_pin_code = $permanentAddress['pincode'];
+            }else{
+                $correspondenceAddress = StudentAddress::findByStudentId($studentId, [
+                    'addressType' => StudentAddress::TYPE_CORRESPONDENCE
+                ]);
+                $this->correspondence_house_no = $correspondenceAddress['house_number'];
+                $this->correspondence_street = $correspondenceAddress['street'];
+                $this->correspondence_village = $correspondenceAddress['village'];
+                $this->correspondence_state = $correspondenceAddress['state_code'];
+                $this->correspondence_district = $correspondenceAddress['district_code'];
+                $this->correspondence_telephone_code = $correspondenceAddress['std_code'];
+                $this->correspondence_telephone_no = $correspondenceAddress['telephone'];
+                $this->correspondence_pin_code = $correspondenceAddress['pincode'];
+            }
+        }
     }
     
     public function loadExistingData()
@@ -605,25 +650,40 @@ class RegistrationForm extends \yii\base\Model {
         $this->regional_code = '1'.substr($studentData['REGION'], -2);
     }
 
-    public function validateBasicDetail() {
+    public function validateBasicDetail() 
+    {
         $student = \common\models\Student::findByUsername($this->email);
         if (Yii::$app->student->isGuest && !empty($student)) {
-            throw new \components\exceptions\AppException('This email is alteady registered !!', 501);
+            throw new \components\exceptions\AppException('This email is alteady registered. Please register from a different email', 501);
         }
-
-        $studentCount = \common\models\Student::findByMobileNo($this->mobile_no, [
+        
+        $studentCount = Student::findByMobileNo($this->mobile_no, [
                     'countOnly' => 1,
                     'resultCount' => 'all'
         ]);
         if(Yii::$app->student->isGuest && $studentCount >= 3){
             throw new \components\exceptions\AppException('You can register only 3 time with a single mobile No.!!', 501);
         }
-        \common\models\Student::ValidateDateOfBirth([
+        Student::ValidateDateOfBirth([
             'dob' => $this->date_of_birth,
             'streamCode' => $this->stream_code,
             'blockCode' => $this->block_code,
             'courseCode' => $this->course_code
         ]);
+        
+//        if(Yii::$app->student->isGuest){
+//            $result = Student::checkUniqueStudent([
+//                'name' => strtolower($this->name),
+//                'fatherName' => strtolower($this->father_name),
+//                'motherName' => strtolower($this->mother_name),
+//                'gender' => strtolower($this->gender),
+//                'dob' => date('Y-m-d', strtotime($this->date_of_birth)),
+//            ]);
+//            if($result === true){
+//                throw new \components\exceptions\AppException("Student already exist with Name={$this->name} Father's Name = {$this->father_name} Mother's Name= {$this->mother_name} Gender= {$this->gender} and Date of Birth= {$this->date_of_birth}");
+//            }
+//        }
+        
 
         return true;
     }
@@ -653,23 +713,6 @@ class RegistrationForm extends \yii\base\Model {
             $student->mobile_no = Yii::$app->student->identity->mobile_no;
             $student->email = Yii::$app->student->identity->email;
         }
-        $student->house_number = $this->permanent_house_no;
-        $student->street = $this->permanent_street;
-        $student->village = $this->permanent_village;
-        $student->village = $this->permanent_village;
-        $student->state_code = $this->state_code;
-        $student->district_code = $this->permanent_district;
-        $student->std_code = $this->permanent_telephone_code;
-        $student->telephone = $this->permanent_telephone_no;
-        $student->pincode = $this->permanent_pin_code;
-        $student->cros_house_number = $this->correspondence_house_no;
-        $student->cros_street = $this->correspondence_street;
-        $student->cros_village = $this->correspondence_village;
-        $student->cros_state_code = $this->correspondence_state;
-        $student->cros_district_code = $this->correspondence_district;
-        $student->cros_std_code = $this->correspondence_telephone_code;
-        $student->cros_telephone = $this->correspondence_telephone_no;
-        $student->cros_pincode = $this->correspondence_pin_code;
         $student->social_class_id = $this->category;
         $student->is_exserviceman = $this->ex_serviceman;
         $student->disability_id = $this->disability;
@@ -694,6 +737,11 @@ class RegistrationForm extends \yii\base\Model {
         $student->is_nepia = $this->is_nepia;
         $student->command_id = $this->command_id;
         $student->is_army_ward = $this->is_army_ward;
+        $student->other_docname = $this->other_identity_name;
+        $student->is_self_certificate = $this->is_self_certificate;
+        if(empty($student->other_docname)){
+            $student->other_docname = NULL;
+        }
         if(empty($student->enrollment_no)){
             $student->enrollment_no = NULL;
         }
@@ -706,6 +754,10 @@ class RegistrationForm extends \yii\base\Model {
         
         if(empty($student->is_nepia)){
             $student->is_nepia = 0;
+        }
+        
+        if(empty($student->is_self_certificate)){
+            $student->is_self_certificate = 0;
         }
         
         if(empty($student->is_army_ward)){
@@ -744,50 +796,82 @@ class RegistrationForm extends \yii\base\Model {
             }
         }
         
-        if(Yii::$app->student->isGuest 
-                && date('Y-m-d H:i:s') < Stream::STREAM1_BLOCK1_ENDTIME_KERALA
+        if(date('Y-m-d H:i:s') < Stream::STREAM1_BLOCK1_ENDTIME_KERALA
                 && $student->state_code == State::KERALA_STATE 
                 && $student->cros_state_code == State::KERALA_STATE 
                 && $student->stream_code == Stream::STREAM_1CODE
                 && $student->block_code == 2){
             $student->block_code = 1;
         }
-//        if($student->validate()){
-//            print"<pre>";var_dump($student);die;
-//        }else{
-//            print"<pre>";var_dump($student->getErrors());die;
-//        }
+        
         $result = $student->save();
-        if ($result) {
-//            $this->UploadFiles($student->id);
-        }
-        if ($result && Yii::$app->student->isGuest) {// Yii::$app->email->sendWelcomeStudentEmail($student->id, $password);
-            $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
-                        'service' => \common\models\MessageTemplate::SERVICE_LOGIN_DETAIL
-            ]);
-            if(!empty($templateModel)){
-                $templateParams = [
-                    'name' => $student->name,
-                    'username' => $student->email,
-                    'password' => $password,
-                    'staticPath' => Yii::$app->params['staticHttpPath'],
-                    'siteUrl' => \yii\helpers\Url::base(TRUE),
-                    'content' => $templateModel['template']
-                ];
-                $emailParams = [
-                    'fromName' => 'NIOS TEAM',
-                    'fromEmail' => 'admin@nios.ac.in',
-                    'toName' => $student->name,
-                    'toEmail' => $student->email,
-                    'template' => !empty($templateModel['template']) ? Yii::$app->template->GenerateTemplate($templateParams) : Yii::$app->template->LoginDetailsMail($student->name, $student->email, $password),
-                    'subject' => 'Login Details'
-                ];
-                $result = Yii::$app->sendgrid->sendEmail($emailParams);
-            }
-            
+        
+        if ($result && Yii::$app->student->isGuest) {
+            Yii::$app->email->sendRegistrationSuccessEmail($student->id, $password);
             return Yii::$app->student->login($student, 3600 * 60 * 60);
         }
         return true;
+    }
+    
+    public function postAddressDetails($studentId)
+    {
+        $permanentAddress = StudentAddress::findByStudentId($studentId, [
+            'addressType' => StudentAddress::TYPE_PERMANENT,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        $params1 = [
+            'student_id' => $studentId,
+            'house_number' => $this->permanent_house_no,
+            'street' => $this->permanent_street,
+            'village' => $this->permanent_village,
+            'district_code' => $this->permanent_district,
+            'state_code' => $this->permanent_state,
+            'pincode' => $this->permanent_pin_code,
+            'std_code' => $this->permanent_telephone_code,
+            'telephone' => $this->permanent_telephone_no,
+            'address_type' => StudentAddress::TYPE_PERMANENT,
+        ];
+        if(empty($permanentAddress)){
+            $permanentAddress = new StudentAddress;
+        }
+        
+        $permanentAddress->setAttributes($params1);
+        $permanentAddress->save();
+        
+        if(!$this->same_as_permanent_address){
+            $correspondenceAddress = StudentAddress::findByStudentId($studentId, [
+                'addressType' => StudentAddress::TYPE_CORRESPONDENCE,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+
+            $params2 = [
+                'student_id' => $studentId,
+                'house_number' => $this->correspondence_house_no,
+                'street' => $this->correspondence_street,
+                'village' => $this->correspondence_village,
+                'district_code' => $this->correspondence_district,
+                'state_code' => $this->correspondence_state,
+                'pincode' => $this->correspondence_pin_code,
+                'std_code' => $this->correspondence_telephone_code,
+                'telephone' => $this->correspondence_telephone_no,
+                'address_type' => StudentAddress::TYPE_CORRESPONDENCE,
+            ];
+            if(empty($correspondenceAddress)){
+                $correspondenceAddress = new StudentAddress;
+            }
+            
+            $correspondenceAddress->setAttributes($params2);
+            $correspondenceAddress->save();
+        }else{
+            $correspondenceAddress = StudentAddress::findByStudentId($studentId, [
+                'addressType' => StudentAddress::TYPE_CORRESPONDENCE,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            if(!empty($correspondenceAddress)){
+                $correspondenceAddress->delete();
+            }
+        }
     }
 
     public function postOptionalDetail() {
@@ -1511,7 +1595,7 @@ class RegistrationForm extends \yii\base\Model {
             }
         }
         
-        if(Yii::$app->student->identity->part_admission == 131 && count($mainSubjectCount) > 4){
+        if(Yii::$app->student->identity->part_admission == Student::IS_PART_ADMISSION_YES && count($mainSubjectCount) > 4){
             throw new \components\exceptions\AppException('You can apply in maximum of 4 subjects in Part Admission');
         }
         
@@ -1929,10 +2013,10 @@ class RegistrationForm extends \yii\base\Model {
             $this->isDisabilityUpload = 1;
         }
         
-        if( Yii::$app->student->identity->is_exserviceman == 129 && 
+        if( Yii::$app->student->identity->is_exserviceman == Student::IS_EX_SERVICEMAN_YES && 
                 in_array(\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE, $docs)){
             $this->isExServicemanUpload = 1;
-        }else if(Yii::$app->student->identity->is_exserviceman == 129){
+        }else if(Yii::$app->student->identity->is_exserviceman == Student::IS_EX_SERVICEMAN_YES){
             $this->isExServicemanUpload = 0;
         }else{
             $this->isExServicemanUpload = 1;

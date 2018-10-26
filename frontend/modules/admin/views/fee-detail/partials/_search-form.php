@@ -10,7 +10,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
     <ul>
         <li>
             <?=
-                $form->field($model, 'fee_type_id', [
+                $form->field($model, 'fee_type', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(\common\models\FeeDetail::getFeeType(), 

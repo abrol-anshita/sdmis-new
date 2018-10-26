@@ -41,10 +41,10 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 ],
                                 'columns' => [
                                     [
-                                        'attribute' => 'fee_type_id',
+                                        'attribute' => 'fee_type',
                                         'label' => 'Fee Type',
                                         'value' => function ($data) {
-                                            return (isset($data->fee_type_id)) ? \common\models\FeeDetail::getFeeType()[$data->fee_type_id] : '';
+                                            return (isset($data->fee_type)) ? \common\models\FeeDetail::getFeeType()[$data->fee_type] : '';
                                         }
                                     ],
                                     [

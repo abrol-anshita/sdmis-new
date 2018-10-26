@@ -10,14 +10,15 @@ use Yii;
  * @property int $id
  * @property int $otp_type
  * @property string $otp
+ * @property string $sent_to
  * @property int $is_verified
- * @property string $created_on
- * @property string $modified_on
+ * @property int $created_on
+ * @property int $modified_on
  */
 class OtpLogs extends \yii\db\ActiveRecord
 {
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public static function tableName()
     {
@@ -25,21 +26,20 @@ class OtpLogs extends \yii\db\ActiveRecord
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function rules()
     {
         return [
             [['otp_type', 'otp'], 'required'],
-            [['otp_type'], 'integer'],
-            [['created_on', 'modified_on'], 'safe'],
+            [['otp_type', 'is_verified', 'created_on', 'modified_on'], 'integer'],
             [['otp'], 'string', 'max' => 20],
-            [['is_verified'], 'string', 'max' => 1],
+            [['sent_to'], 'string', 'max' => 255],
         ];
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function attributeLabels()
     {
@@ -47,6 +47,7 @@ class OtpLogs extends \yii\db\ActiveRecord
             'id' => 'ID',
             'otp_type' => 'Otp Type',
             'otp' => 'Otp',
+            'sent_to' => 'Sent To',
             'is_verified' => 'Is Verified',
             'created_on' => 'Created On',
             'modified_on' => 'Modified On',

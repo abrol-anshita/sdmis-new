@@ -44,7 +44,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                 $form->field($model, 'disadvanteged_group', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    'labelOptions' => ['class' => 'is__form__label']])
                                                 ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::DISADVANTAGED_GROUP), ['class' => 'chzn-search chznSearchSingle'])
                                                 ->label('<span class="is__form__label--title">Disadvantaged Group</span>');
                                             ?>
@@ -53,7 +53,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                 $form->field($model, 'mother_tongue', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    'labelOptions' => ['class' => 'is__form__label ']])
                                                 ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::MOTHER_TONUGE), ['class' => 'chzn-search chznSearchSingle'])
                                                 ->label('<span class="is__form__label--title">Mother Tongue</span>');
                                             ?>
@@ -62,7 +62,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                 $form->field($model, 'nationality', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    'labelOptions' => ['class' => 'is__form__label ']])
                                                 ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::NATIONALITY), ['class' => 'chzn-search chznSearchSingle'])
                                                 ->label('<span class="is__form__label--title">Nationality</span>');
                                             ?>
@@ -71,7 +71,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                 $form->field($model, 'religion', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    'labelOptions' => ['class' => 'is__form__label ']])
                                                 ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::RELIGION), ['class' => 'chzn-search chznSearchSingle'])
                                                 ->label('<span class="is__form__label--title">Religion </span>');
                                             ?>
@@ -80,7 +80,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                 $form->field($model, 'father_qualification', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    'labelOptions' => ['class' => 'is__form__label ']])
                                                 ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::EDUCATIONAL_QUALIFICATION), ['class' => 'chzn-search chznSearchSingle'])
                                                 ->label('<span class="is__form__label--title">Father\'s Qualification</span>');
                                             ?>
@@ -89,7 +89,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                 $form->field($model, 'mother_qualification', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    'labelOptions' => ['class' => 'is__form__label ']])
                                                 ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::EDUCATIONAL_QUALIFICATION), ['class' => 'chzn-search chznSearchSingle'])
                                                 ->label('<span class="is__form__label--title">Mother\'s Qualification</span>');
                                             ?>
@@ -98,7 +98,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                 $form->field($model, 'residence_place', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    'labelOptions' => ['class' => 'is__form__label ']])
                                                 ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::RESIDENCE_PLACE), ['class' => 'chzn-search chznSearchSingle'])
                                                 ->label('<span class="is__form__label--title">Place of Residence</span>');
                                             ?>
@@ -107,7 +107,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                 $form->field($model, 'geographical_area', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    'labelOptions' => ['class' => 'is__form__label ']])
                                                 ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::GEOGRAPHICAL_AREA), ['class' => 'chzn-search chznSearchSingle'])
                                                 ->label('<span class="is__form__label--title">Your Geographical Area</span>');
                                             ?>
@@ -116,7 +116,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                 $form->field($model, 'employment', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    'labelOptions' => ['class' => 'is__form__label ']])
                                                 ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::EMPLOYMENT), ['class' => 'chzn-search chznSearchSingle'])
                                                 ->label('<span class="is__form__label--title">Employment</span>');
                                             ?>
@@ -125,7 +125,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                 $form->field($model, 'extra_curricular', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    'labelOptions' => ['class' => 'is__form__label ']])
                                                 ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::CURRICULAR), ['class' => 'chzn-search chznSearchSingle'])
                                                 ->label('<span class="is__form__label--title">Extra Curricular </span>');
                                             ?>
@@ -134,7 +134,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                 $form->field($model, 'family_income', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    'labelOptions' => ['class' => 'is__form__label ']])
                                                 ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::ANNUAL_FAMILY_INCOME), ['class' => 'chzn-search chznSearchSingle'])
                                                 ->label('<span class="is__form__label--title">Annual Family Income</span>');
                                             ?>
@@ -143,7 +143,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                 $form->field($model, 'economically_backward', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    'labelOptions' => ['class' => 'is__form__label ']])
                                                 ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::ECONOMICALLY_BACKWORDS), ['class' => 'chzn-search chznSearchSingle'])
                                                 ->label('<span class="is__form__label--title">Economically Backward Class </span>');
                                             ?>

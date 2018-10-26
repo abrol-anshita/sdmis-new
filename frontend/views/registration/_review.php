@@ -3,6 +3,7 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+use common\models\Student;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
@@ -55,65 +56,69 @@ $form = ActiveForm::begin([
                             <?php } ?>
                         </ul>  
                     </div>
-                    <?php if (Yii::$app->student->identity->existing_learner != 1) { ?>
-                    <div class="is__review-section multi">
-                        <div class="is__review-section--title"><span class="text">Permanent Address Details</span> <a class="icon" href="<?= Url::toRoute(['basic-detail']) ?>"><span class="fa fa-pencil"></span></a></div>
-                        <ul class="is__review-section__list">
-                            <li class="single">
-                                <span class="is__review-section__list--field">House / Flat No</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->house_number; ?></span>
-                            </li> 
-                            <li class="single">
-                                <span class="is__review-section__list--field">Street / Village</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->street; ?>, <?= Yii::$app->student->identity->village; ?></span>
-                            </li> 
-                            <li class="single">
-                                <span class="is__review-section__list--field">State/UT</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\location\State::getName(Yii::$app->student->identity->state_code); ?> </span>
-                            </li> 
-                            <li class="single">
-                                <span class="is__review-section__list--field">District</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\location\District::getName(Yii::$app->student->identity->district_code); ?> </span>
-                            </li> 
-                            <li class="single">
-                                <span class="is__review-section__list--field">Pin Code</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->pincode; ?> </span>
-                            </li> 
-                            <li class="single">
-                                <span class="is__review-section__list--field">Telephone</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->std_code; ?> <?= Yii::$app->student->identity->telephone; ?> </span>
-                            </li> 
-                        </ul>    
-                    </div>
-                    <div class="is__review-section multi">
-                        <div class="is__review-section--title"><span class="text">Correspondence Address Details</span> <a class="icon" href="<?= Url::toRoute(['basic-detail']) ?>"><span class="fa fa-pencil"></span></a></div>
-                        <ul class="is__review-section__list">
-                            <li class="single">
-                                <span class="is__review-section__list--field">House / Flat No</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->cros_house_number; ?></span>
-                            </li> 
-                            <li class="single">
-                                <span class="is__review-section__list--field">Street / Village</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->cros_street; ?>, <?= Yii::$app->student->identity->cros_village; ?></span>
-                            </li> 
-                            <li class="single">
-                                <span class="is__review-section__list--field">State/UT</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\location\State::getName(Yii::$app->student->identity->cros_state_code); ?> </span>
-                            </li> 
-                            <li class="single">
-                                <span class="is__review-section__list--field">District</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\location\District::getName(Yii::$app->student->identity->cros_district_code); ?> </span>
-                            </li> 
-                            <li class="single">
-                                <span class="is__review-section__list--field">Pin Code</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->cros_pincode; ?> </span>
-                            </li> 
-                            <li class="single">
-                                <span class="is__review-section__list--field">Telephone</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->cros_std_code; ?> <?= Yii::$app->student->identity->cros_telephone; ?> </span>
-                            </li> 
-                        </ul>    
-                    </div>
+                    <?php if (Yii::$app->student->identity->existing_learner != Student::IS_EXISTING_LEARNER_YES) { ?>
+                    <?php if(!empty($studentAddress) && !empty($studentAddress['permanentAddress'])): ?>
+                        <div class="is__review-section multi">
+                            <div class="is__review-section--title"><span class="text">Permanent Address Details</span> <a class="icon" href="<?= Url::toRoute(['basic-detail']) ?>"><span class="fa fa-pencil"></span></a></div>
+                            <ul class="is__review-section__list">
+                                <li class="single">
+                                    <span class="is__review-section__list--field">House / Flat No</span>
+                                    <span class="is__review-section__list--detail"><?= $studentAddress['permanentAddress']['house_number']; ?></span>
+                                </li> 
+                                <li class="single">
+                                    <span class="is__review-section__list--field">Street / Village</span>
+                                    <span class="is__review-section__list--detail"><?= $studentAddress['permanentAddress']['street']; ?>, <?= $studentAddress['permanentAddress']['village']; ?></span>
+                                </li> 
+                                <li class="single">
+                                    <span class="is__review-section__list--field">State/UT</span>
+                                    <span class="is__review-section__list--detail"><?= \common\models\location\State::getName($studentAddress['permanentAddress']['state_code']); ?> </span>
+                                </li> 
+                                <li class="single">
+                                    <span class="is__review-section__list--field">District</span>
+                                    <span class="is__review-section__list--detail"><?= \common\models\location\District::getName($studentAddress['permanentAddress']['district_code']); ?> </span>
+                                </li> 
+                                <li class="single">
+                                    <span class="is__review-section__list--field">Pin Code</span>
+                                    <span class="is__review-section__list--detail"><?= $studentAddress['permanentAddress']['pincode']; ?> </span>
+                                </li> 
+                                <li class="single">
+                                    <span class="is__review-section__list--field">Telephone</span>
+                                    <span class="is__review-section__list--detail"><?= $studentAddress['permanentAddress']['std_code']; ?> <?= $studentAddress['permanentAddress']['telephone']; ?> </span>
+                                </li> 
+                            </ul>    
+                        </div>
+                    <?php endif; ?>
+                    <?php if(!empty($studentAddress) && !empty($studentAddress['correspondenceAddress'])): ?>
+                        <div class="is__review-section multi">
+                            <div class="is__review-section--title"><span class="text">Correspondence Address Details</span> <a class="icon" href="<?= Url::toRoute(['basic-detail']) ?>"><span class="fa fa-pencil"></span></a></div>
+                            <ul class="is__review-section__list">
+                                <li class="single">
+                                    <span class="is__review-section__list--field">House / Flat No</span>
+                                    <span class="is__review-section__list--detail"><?= $studentAddress['correspondenceAddress']['house_number']; ?></span>
+                                </li> 
+                                <li class="single">
+                                    <span class="is__review-section__list--field">Street / Village</span>
+                                    <span class="is__review-section__list--detail"><?= $studentAddress['correspondenceAddress']['street']; ?>, <?= $studentAddress['correspondenceAddress']['village']; ?></span>
+                                </li> 
+                                <li class="single">
+                                    <span class="is__review-section__list--field">State/UT</span>
+                                    <span class="is__review-section__list--detail"><?= \common\models\location\State::getName($studentAddress['correspondenceAddress']['state_code']); ?> </span>
+                                </li> 
+                                <li class="single">
+                                    <span class="is__review-section__list--field">District</span>
+                                    <span class="is__review-section__list--detail"><?= \common\models\location\District::getName($studentAddress['correspondenceAddress']['district_code']); ?> </span>
+                                </li> 
+                                <li class="single">
+                                    <span class="is__review-section__list--field">Pin Code</span>
+                                    <span class="is__review-section__list--detail"><?= $studentAddress['correspondenceAddress']['pincode']; ?> </span>
+                                </li> 
+                                <li class="single">
+                                    <span class="is__review-section__list--field">Telephone</span>
+                                    <span class="is__review-section__list--detail"><?= $studentAddress['correspondenceAddress']['std_code']; ?> <?= $studentAddress['correspondenceAddress']['telephone']; ?> </span>
+                                </li> 
+                            </ul>    
+                        </div>
+                    <?php endif; ?>
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">Other Details</span> <a class="icon" href="<?= Url::toRoute(['basic-detail']) ?>"><span class="fa fa-pencil"></span></a></div>
                         <ul class="is__review-section__list">
@@ -155,7 +160,7 @@ $form = ActiveForm::begin([
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Ex-serviceman</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->is_exserviceman); ?></span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->is_exserviceman == Student::IS_EX_SERVICEMAN_YES ? 'Yes' : 'No'; ?></span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Orphan</span>
@@ -175,7 +180,7 @@ $form = ActiveForm::begin([
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Are You Applying Under Part Admission or Dual Enrollment</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->part_admission); ?></span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->part_admission == Student::IS_PART_ADMISSION_YES ? 'Yes' : 'No'; ?></span>
                             </li>
                             <?php if (Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
                                 <li class="third">
@@ -393,15 +398,15 @@ $form = ActiveForm::begin([
                         <ul class="is__review-section__list">
                             <li class="third">
                                 <span class="is__review-section__list--field">Registration Fees</span>
-                                <span class="is__review-section__list--detail"><?= $studentFees['registrationFees'] . '.00' ?></span>
+                                <span class="is__review-section__list--detail"><?=  !empty($studentFees['registrationFees']) ? $studentFees['registrationFees'] . '.00' : '' ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Online Application Fees</span>
-                                <span class="is__review-section__list--detail"><?= $studentFees['applicationFees'] ?></span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentFees['applicationFees']) ? $studentFees['applicationFees'] : '' ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Total Fees</span>
-                                <span class="is__review-section__list--detail"><?= $studentFees['totalFees'] ?></span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentFees['totalFees']) ? $studentFees['totalFees'] : '' ?></span>
                             </li> 
                         </ul>
 

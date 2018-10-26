@@ -35,6 +35,12 @@ class Student extends BaseStudent implements IdentityInterface
     const IS_READY_TO_PROCESS = 2;
     const IS_PROCESSED_FAILED = -1;
     
+    const IS_PART_ADMISSION_YES = 1;
+    const IS_PART_ADMISSION_NO = 0;
+    
+    const IS_EX_SERVICEMAN_YES = 1;
+    const IS_EX_SERVICEMAN_NO = 0;
+    
     public $jobError;
 
     /**
@@ -1305,6 +1311,111 @@ class Student extends BaseStudent implements IdentityInterface
         if($params['courseCode'] == \common\models\Course::SENIOR_SECONDARY && $dob > $maxDateSrSecondary){
             throw new \components\exceptions\AppException("Invalid Date of birth. {$seniorSecondaryMessage}", 501);
         }
+    }
+    
+    /**
+     * Register student with specified Data and send Email.
+     * @param type $studentData
+     * @return int
+     */
+    public static function registerStudent($studentData)
+    {
+        if(empty($studentData) || empty($studentData['streamCode']) 
+                || empty($studentData['blockCode'])
+                || empty($studentData['courseCode'])
+                || empty($studentData['email'])
+                || empty($studentData['mobile'])){
+            return 0;
+        }
+        $studentModel = self::findByUsername($studentData['email']);
+        if(!empty($studentModel)){
+            return 1;
+        }
+        
+//        $result = self::checkUniqueStudent([
+//            'name' => strtolower($studentData['name']),
+//            'fatherName' => strtolower($studentData['fname']),
+//            'motherName' => strtolower($studentData['mname']),
+//            'gender' => strtolower($studentData['gender']),
+//            'dob' => date('Y-m-d', strtotime($studentData['dob'])),
+//        ]);
+//        
+//        if($result === true){
+//            return 3;
+//        }
+        
+        $studentModel = new Student();
+        $studentModel->stream_code = $studentData['streamCode'];
+        $studentModel->block_code = $studentData['blockCode'];
+        $studentModel->course_code = $studentData['courseCode'];
+        $studentModel->existing_learner = $studentData['existingLearner'];
+        $studentModel->enrollment_no = !empty($studentData['enrollmentNo']) ? $studentData['enrollmentNo'] : NULL ;
+        $studentModel->identity_type = $studentData['identityType'];
+        $studentModel->identity_no = $studentData['identityNo'];
+        $studentModel->is_nepia = !empty($studentData['isNepia']) ? $studentData['isNepia'] : 0;
+        $studentModel->command_id = !empty($studentData['commandId']) ? $studentData['commandId'] : 0;
+        $studentModel->other_docname = !empty($studentData['otherIdentityName']) ? $studentData['otherIdentityName'] : NULL;
+        $studentModel->state_code = !empty($studentData['stateCode']) ? $studentData['stateCode'] : NULL;
+        $studentModel->name = $studentData['name'];
+        $studentModel->father_name = $studentData['fname'];
+        $studentModel->mother_name = $studentData['mname'];
+        $studentModel->date_of_birth = date('Y-m-d', strtotime($studentData['dob']));
+        $studentModel->gender = $studentData['gender'];
+        $studentModel->email = $studentData['email'];
+        $studentModel->mobile_no = $studentData['mobile'];
+        $studentModel->same_as_permanent_address = !empty($studentData['sameAsPermanentAddress']) ? $studentData['sameAsPermanentAddress'] : 0;
+        $studentModel->persuing_pilot_licence = !empty($studentData['persuingPilotLicence']) ? $studentData['persuingPilotLicence'] : 0;
+        $studentModel->is_toc = !empty($studentData['isToc']) ? $studentData['isToc'] : 0;
+        $studentModel->is_books_sent = !empty($studentData['isBooksSent']) ? $studentData['isBooksSent'] : 0;
+        $studentModel->is_army_ward = !empty($studentData['isArmyWard']) ? $studentData['isArmyWard'] : 0;
+        $studentModel->is_email_verified = !empty($studentData['emailVerified']) ? $studentData['emailVerified'] : 0;
+        $studentModel->is_mobile_verified = !empty($studentData['mobileVerified']) ? $studentData['mobileVerified'] : 0;
+        $studentModel->is_active = 1;
+        $studentModel->is_deleted = 0;
+        $studentModel->is_ftl = 1;
+        $studentModel->form_step = 0;
+        $password = Yii::$app->security->generateRandomString(8);
+        $studentModel->setPassword($password);
+        $studentModel->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode();
+        $studentModel->ip_address = \components\Helper::GetUserIp();
+        $studentModel->device_type = \common\models\StudentActivity::getDeviceType();
+        if($studentModel->save()){
+            Yii::$app->email->sendRegistrationSuccessEmail($studentModel->id, $password);
+            Yii::$app->student->login($studentModel, 3600 * 60 * 60);
+        }
+        
+        return 2;
+    }
+    
+    /**
+     * Check Unique student by Name, Father's Name, Mother's Name, Gender, and Date of birth. 
+     * @param type $params
+     * @return boolean
+     * @throws \components\exceptions\AppException
+     */
+    public static function checkUniqueStudent($params)
+    {
+        if(empty($params)){
+            return false;
+        }
+        
+        $newStudentDataString = \components\Helper::convertParamsToString($params);
+        $columns = ['name', 'father_name', 'mother_name', 'gender', 'date_of_birth'];
+        
+        foreach (self::find()->select($columns)->each(1000) as $student) {
+            $studentData = [
+                'name' => strtolower($student->name),
+                'fatherName' => strtolower($student->father_name),
+                'motherName' => strtolower($student->mother_name),
+                'gender' => strtolower($student->gender),
+                'dob' => $student->date_of_birth,
+            ];
+            $studentDataString = \components\Helper::convertParamsToString($studentData);
+            if($newStudentDataString === $studentDataString){
+                return true;
+            }
+        }
+        return false;
     }
 
 }

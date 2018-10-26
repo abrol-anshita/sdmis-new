@@ -3,6 +3,80 @@ var RegistrationController = (function ($) {
     return {
         createUpdate: function () {
             RegistrationController.CreateUpdate.init();
+        },
+        
+        validateAadhaar: function (uid) {
+            var Verhoeff = {
+                "d": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+                    [1, 2, 3, 4, 0, 6, 7, 8, 9, 5],
+                    [2, 3, 4, 0, 1, 7, 8, 9, 5, 6],
+                    [3, 4, 0, 1, 2, 8, 9, 5, 6, 7],
+                    [4, 0, 1, 2, 3, 9, 5, 6, 7, 8],
+                    [5, 9, 8, 7, 6, 0, 4, 3, 2, 1],
+                    [6, 5, 9, 8, 7, 1, 0, 4, 3, 2],
+                    [7, 6, 5, 9, 8, 2, 1, 0, 4, 3],
+                    [8, 7, 6, 5, 9, 3, 2, 1, 0, 4],
+                    [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]],
+                "p": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+                    [1, 5, 7, 6, 2, 8, 3, 0, 9, 4],
+                    [5, 8, 0, 3, 7, 9, 6, 1, 4, 2],
+                    [8, 9, 1, 6, 0, 4, 3, 5, 2, 7],
+                    [9, 4, 5, 3, 1, 2, 6, 8, 7, 0],
+                    [4, 2, 8, 6, 5, 7, 3, 9, 0, 1],
+                    [2, 7, 9, 3, 8, 0, 6, 4, 1, 5],
+                    [7, 0, 4, 6, 9, 1, 3, 2, 5, 8]],
+                "j": [0, 4, 3, 2, 1, 5, 6, 7, 8, 9],
+                "check": function (str) {
+                    var c = 0;
+                    str.replace(/\D+/g, "").split("").reverse().join("").replace(/[\d]/g, function (u, i) {
+                        c = Verhoeff.d[c][Verhoeff.p[i % 8][parseInt(u, 10)]];
+                    });
+                    return c;
+
+                },
+                "get": function (str) {
+
+                    var c = 0;
+                    str.replace(/\D+/g, "").split("").reverse().join("").replace(/[\d]/g, function (u, i) {
+                        c = Verhoeff.d[c][Verhoeff.p[(i + 1) % 8][parseInt(u, 10)]];
+                    });
+                    return Verhoeff.j[c];
+                }
+            };
+
+            String.prototype.verhoeffCheck = (function () {
+                var d = [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+                    [1, 2, 3, 4, 0, 6, 7, 8, 9, 5],
+                    [2, 3, 4, 0, 1, 7, 8, 9, 5, 6],
+                    [3, 4, 0, 1, 2, 8, 9, 5, 6, 7],
+                    [4, 0, 1, 2, 3, 9, 5, 6, 7, 8],
+                    [5, 9, 8, 7, 6, 0, 4, 3, 2, 1],
+                    [6, 5, 9, 8, 7, 1, 0, 4, 3, 2],
+                    [7, 6, 5, 9, 8, 2, 1, 0, 4, 3],
+                    [8, 7, 6, 5, 9, 3, 2, 1, 0, 4],
+                    [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]];
+                var p = [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+                    [1, 5, 7, 6, 2, 8, 3, 0, 9, 4],
+                    [5, 8, 0, 3, 7, 9, 6, 1, 4, 2],
+                    [8, 9, 1, 6, 0, 4, 3, 5, 2, 7],
+                    [9, 4, 5, 3, 1, 2, 6, 8, 7, 0],
+                    [4, 2, 8, 6, 5, 7, 3, 9, 0, 1],
+                    [2, 7, 9, 3, 8, 0, 6, 4, 1, 5],
+                    [7, 0, 4, 6, 9, 1, 3, 2, 5, 8]];
+
+                return function () {
+                    var c = 0;
+                    this.replace(/\D+/g, "").split("").reverse().join("").replace(/[\d]/g, function (u, i) {
+                        c = d[c][p[i % 8][parseInt(u, 10)]];
+                    });
+                    return (c === 0);
+                };
+            })();
+            if (Verhoeff['check'](uid) === 0) {
+                return true
+            } else {
+                return false;
+            }
         }
     };
 }(jQuery));
@@ -21,6 +95,42 @@ RegistrationController.CreateUpdate = (function ($) {
         chooseExamDate();
         checkAdmissionStatus();
         locateStudyCenter();
+        var studentData;
+        $('#registrationform-previous_qualification').on('change', function(){
+            var val = $(this).val();
+            if (val == 122) {
+                $('#self-certificate').removeClass('d-none');
+            } else {
+                $('#self-certificate').addClass('d-none');
+                $('#registrationform-is_self_certificate').val('');
+            }
+        });
+        $('#registrationform-previous_qualification').trigger('change');
+        
+        var selfCertificate = $('#registrationform-is_self_certificate').val();
+        selfCertificate == 1 ? $("#is_self_certificate").prop("checked", true) : $("#is_self_certificate").prop("checked", false);
+        
+        $("#is_self_certificate").change(function () {
+            var value = $(this).prop("checked") ? true : false;
+            $("#registrationform-is_self_certificate").val(value ? 1 : '');
+        });
+        
+        $('#registrationform-aadhaar_no').on('blur', function(){
+            var uid = $(this).val();
+            if(!uid){
+                return false;
+            }
+            if (uid.length != 12) {
+                bootbox.alert('Aadhaar No- '+ uid +' is not invalid.');
+                return false;
+            }
+            var result = RegistrationController.validateAadhaar(uid);
+            if(result === false){
+                bootbox.alert('Aadhaar No- '+ uid +' is not invalid.');
+                $('#registrationform-aadhaar_no').val('');
+            }
+        });
+        
         $('#state-reset').on('click', function(){
            location.reload(); 
         });
@@ -76,6 +186,18 @@ RegistrationController.CreateUpdate = (function ($) {
             }
         });
         $('#registrationform-existing_learner').trigger('change');
+        
+        $('#registrationform-identity_type').on('change', function () {
+            var val = $(this).val();
+            if (val == 'other_govt_identity') {
+                $('#other-identity-name').removeClass('d-none');
+            } else {
+                $('#other-identity-name').addClass('d-none');
+                $('#registrationform-other_identity_name').val('');
+            }
+        });
+        $('#registrationform-identity_type').trigger('change');
+        
         if ($('#existing__learner').hasClass('d-none')) {
             $('#enrolment__no').addClass('d-none');
         }
@@ -140,6 +262,24 @@ RegistrationController.CreateUpdate = (function ($) {
                     return false;
                 }
             }
+            
+            var identityType = $('#registrationform-identity_type').val();
+            if(identityType === 'aadhar'){
+                var uid = $('#registrationform-identity_no').val();
+                if(!uid){
+                    return false;
+                }
+                if (uid.length != 12) {
+                    bootbox.alert('Aadhaar No- '+ uid +' is not invalid.');
+                    return false;
+                }
+                var result = RegistrationController.validateAadhaar(uid);
+                if(result === false){
+                    bootbox.alert('Aadhaar No- '+ uid +' is not invalid.');
+                    $('#registrationform-identity_no').val('');
+                    return false;
+                }
+            }    
         });
     }
     
@@ -660,9 +800,39 @@ RegistrationController.CreateUpdate = (function ($) {
             });
         }
     }
+    
+    function addStudent(studentData){
+        if(jQuery.isEmptyObject(studentData)){
+            return;
+        }
+        $.ajax({
+            url: 'add-student',
+            method: 'post',
+            data: studentData,
+            success: function (data) {
+                if (data.status == 2) {
+                    window.location = window.location;
+                }
+                if (data.status == 1) {
+                    bootbox.alert(data.message);
+                }
+                if (data.status == 0) {
+                    bootbox.alert(data.message);
+                }
+                if (data.status == 3) {
+                    bootbox.alert(data.message);
+                }
+            }
+        });
+    }
+    
     function getSendOtp() {
         $('#GenerateOTP').on('click', function () {
             var name = $('#registrationform-name').val();
+            var fname = $('#registrationform-father_name').val();
+            var mname = $('#registrationform-mother_name').val();
+            var dob = $('#registrationform-date_of_birth').val();
+            var gender = $('#registrationform-gender').val();
             var email = $('#registrationform-email').val();
             var mobile = $('#registrationform-mobile_no').val();
             var existStudentEmail;
@@ -670,6 +840,22 @@ RegistrationController.CreateUpdate = (function ($) {
             
             if (!name.trim() || $('#registrationform-name').closest('div.form-group').hasClass('has-error')) {
                 alert('Enter a valid Name');
+                return false;
+            }
+            if (!fname.trim() || $('#registrationform-father_name').closest('div.form-group').hasClass('has-error')) {
+                alert('Enter a valid Father\'s Name');
+                return false;
+            }
+            if (!mname.trim() || $('#registrationform-mother_name').closest('div.form-group').hasClass('has-error')) {
+                alert('Enter a valid Mother\'s Name');
+                return false;
+            }
+            if (!dob.trim() || $('#registrationform-date_of_birth').closest('div.form-group').hasClass('has-error')) {
+                alert('Enter date of birth');
+                return false;
+            }
+            if (!gender.trim() || $('#registrationform-gender').closest('div.form-group').hasClass('has-error')) {
+                alert('Select Gender');
                 return false;
             }
 
@@ -682,6 +868,26 @@ RegistrationController.CreateUpdate = (function ($) {
                 alert('Enter a valid Email');
                 return false;
             }
+            studentData = {
+                streamCode: $('#registrationform-stream_code').val(),
+                blockCode: $('#registrationform-block_code').val(),
+                courseCode: $('#registrationform-course_code').val(),
+                existingLearner: $('#registrationform-existing_learner').val(),
+                enrollmentNo: $('#registrationform-enrolment_no').val(),
+                identityType: $('#registrationform-identity_type').val(),
+                identityNo: $('#registrationform-identity_no').val(),
+                isNepia: $('#registrationform-is_nepia').val(),
+                commandId: $('#registrationform-command_id').val(),
+                otherIdentityName: $('#registrationform-other_identity_name').val(),
+                stateCode: $('#registrationform-permanent_state').val(),
+                name: name,
+                fname: fname,
+                mname: mname,
+                dob: dob,
+                gender: gender,
+                mobile: mobile,
+                email: email,
+            };
             $.ajax({
                 url: 'check-student-data',
                 method: 'post',
@@ -780,6 +986,9 @@ RegistrationController.CreateUpdate = (function ($) {
                     if ($('#emailOtp').closest('div.form-group').hasClass('disabled') && $('#mobileOtp').closest('div.form-group').hasClass('disabled')) {
                         $("#otpModal").modal('hide');
                         $("#GenerateOTP").closest('div.row').addClass('hide');
+                        studentData.emailVerified = $('#registrationform-email_verified').val();
+                        studentData.mobileVerified = $('#registrationform-mobile_verified').val();
+                        addStudent(studentData);
                     }
                     $('.form-group.disabled').children('input').attr('readonly', 'true');
                 }

@@ -22,7 +22,7 @@ $form = ActiveForm::begin([
 <div class="row">
     <div class="col-md-4 col-sm-4 col-xs-12">
         <?=
-            $form->field($model, 'fee_type_id', [
+            $form->field($model, 'fee_type', [
                 'template' => "{label}\n{input}\n{hint}\n{error}",
             ])
             ->dropDownList(\common\models\FeeDetail::getFeeType(), ['class' => 'chzn-select', 'prompt' => 'Select Fee Type']

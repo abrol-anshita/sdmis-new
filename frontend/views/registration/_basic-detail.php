@@ -3,6 +3,8 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+use frontend\models\RegistrationForm;
+use common\models\Student;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
@@ -10,8 +12,8 @@ $filled_state = Yii::$app->session->get('filled_state');
 $disableClassEl = '';
 $disableClass = '';
 $disableClassAddr = '';
-$disableClassEl = $model->existing_learner == 1 ? 'disabled' : '';
-if($model->is_nepia != 1){
+$disableClassEl = $model->existing_learner == Student::IS_EXISTING_LEARNER_YES ? 'disabled' : '';
+if($model->is_nepia != Student::IS_NEPIA_YES){
     $disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? 'disabled' : '';
 }
 $disableClassAddr = !empty($model->same_as_permanent_address) ? 'disabled' : '';
@@ -142,14 +144,24 @@ $form = ActiveForm::begin([
                                         <?php } ?>
                                         <?= $form->field($model, 'email_verified')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'mobile_verified')->hiddenInput()->label(false); ?>
-
+                                        <?= $form->field($model, 'stream_code')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'block_code')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'course_code')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'existing_learner')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'enrolment_no')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'identity_type')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'identity_no')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'is_nepia')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'command_id')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'other_identity_name')->hiddenInput()->label(false); ?>
+                                        
                                     </div>
 
                                 </div>
                             </div>
                         </div>             
                     </div>
-                    <?php if($model->existing_learner != 1){ ?>
+                    <?php if($model->existing_learner != Student::IS_EXISTING_LEARNER_YES){ ?>
                     <div class="card">
                         <div class="card-header is__accordion__header" id="headingTwo">
                             <h5 class="mb-0">
@@ -253,7 +265,7 @@ $form = ActiveForm::begin([
                                         <div class="col-12 col-md-6">
                                             <div class="is__form__sub-head">
                                                 <div class="is__form__sub-head--title">Correspondence Address</div>
-                                                <?php if($model->is_nepia != 1){ ?>
+                                                <?php if($model->is_nepia != Student::IS_NEPIA_YES){ ?>
                                                     <div class="is__form__sub-head--optionSet">
                                                         <div class="checkbox pull-left field-RememberMe">
                                                             <label>
@@ -297,7 +309,7 @@ $form = ActiveForm::begin([
                                                 </div>
                                                 <div class="col-12 col-md-12">
                                                     <?php
-                                                        if($model->is_nepia == 1){
+                                                        if($model->is_nepia == Student::IS_NEPIA_YES){
                                                             $states = \common\models\location\State::getStateDropdown();
                                                         }else{
                                                             $states = \common\models\location\State::getStateDropdown([
@@ -316,7 +328,7 @@ $form = ActiveForm::begin([
                                                 </div>
                                                 <div class="col-12 col-md-12">
                                                     <?php
-                                                        if($model->is_nepia == 1){
+                                                        if($model->is_nepia == Student::IS_NEPIA_YES){
                                                             $districts = \common\models\location\District::getDistrictDropdown();
                                                         }else{
                                                             $districts = \common\models\location\District::getDistrictDropdown([
@@ -414,7 +426,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'ex_serviceman', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::EX_SERVICEMAN), ['class' => 'chzn-search chznSearchSingle'])
+                                                    ->dropDownList(RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle'])
                                                     ->label('<span class="is__form__label--title">Ex-Serviceman</span>');
                                             ?>
                                         </div>
@@ -453,6 +465,17 @@ $form = ActiveForm::begin([
                                                     ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::PREVIOUS_QUAL, ['courseCode' => $model->course_code]), ['class' => 'chzn-search chznSearchSingle'])
                                                     ->label('<span class="is__form__label--title">Your Previous Qualification</span>');
                                             ?>
+                                            <div id="self-certificate">
+                                                <div class="is__form__sub-head--optionSet">
+                                                    <div class="checkbox pull-left field-RememberMe">
+                                                        <label>
+                                                            <input id="is_self_certificate" name="registrationform_is_self_certificate" value="1" type="checkbox">
+                                                            <span for="RememberMe">Certified that I have studied enough to be able to pursue the secondary level course.</span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <?= $form->field($model, 'is_self_certificate')->hiddenInput()->label(false); ?>
+                                            </div>
                                         </div>
                                         <?php if ($model->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
                                             <div class="col-12 col-md-6">
@@ -460,7 +483,7 @@ $form = ActiveForm::begin([
                                                         $form->field($model, 'pursuing_pilot_licence', [
                                                             'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label']])
-                                                        ->dropDownList(\frontend\models\RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle'])
+                                                        ->dropDownList(RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle'])
                                                         ->label('<span class="is__form__label--title">Pursuing Pilot Licence</span>');
                                                 ?>
                                             </div>
@@ -470,17 +493,17 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'part_admission', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::PART_ADMISSION), ['class' => 'chzn-search chznSearchSingle'])
+                                                    ->dropDownList(RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle'])
                                                     ->label('<span class="is__form__label--title">Part Admission or Dual Enrollment</span>');
                                             ?>
                                         </div>
-                                        <?php if ($model->is_nepia == 1) { ?>
+                                        <?php if ($model->is_nepia == Student::IS_NEPIA_YES) { ?>
                                             <div class="col-12 col-md-6">
                                                 <?=
                                                         $form->field($model, 'is_army_ward', [
                                                             'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList(\frontend\models\RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle'])
+                                                        ->dropDownList(RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle'])
                                                         ->label('<span class="is__form__label--title">Is Army Ward</span>');
                                                 ?>
                                             </div>
@@ -509,7 +532,7 @@ $form = ActiveForm::begin([
                                                         $form->field($model, 'x_passing_year', [
                                                             'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList(\frontend\models\RegistrationForm::getYear(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Year'])
+                                                        ->dropDownList(RegistrationForm::getYear(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Year'])
                                                         ->label('<span class="is__form__label--title">Year of Passing</span>');
                                                 ?>
                                             </div>

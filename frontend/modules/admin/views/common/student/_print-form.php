@@ -156,47 +156,51 @@
                                             </table>
                                             <table width="100%" cellpadding="0" cellspacing="0">
                                                 <tr>
-                                                    <td style="width:49.5%"><table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
-                                                            <tr>
-                                                                <td><strong>House / Flat No</strong> <span>: <?= $student->house_number; ?> </span></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>Street / Village</strong> <span>: <?= $student->street; ?>, <?= $student->village; ?> </span></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>State/UT</strong> <span>: <?= \common\models\location\State::getName($student->state_code); ?></span></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>District</strong> <span>: <?= \common\models\location\District::getName($student->district_code); ?> </span></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>Pin Code</strong> <span>: <?= $student->pincode; ?></span></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>Telephone</strong> <span>: <?= $student->std_code; ?> <?= $student->telephone ? $student->telephone : 'N/A'; ?> </span></td>
-                                                            </tr>
-                                                        </table></td>
+                                                    <?php if(!empty($studentAddress) && !empty($studentAddress['permanentAddress'])): ?>
+                                                        <td style="width:49.5%"><table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
+                                                                <tr>
+                                                                    <td><strong>House / Flat No</strong> <span>: <?= $studentAddress['permanentAddress']['house_number']; ?> </span></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><strong>Street / Village</strong> <span>: <?= $studentAddress['permanentAddress']['street']; ?>, <?= $studentAddress['permanentAddress']['village']; ?> </span></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><strong>State/UT</strong> <span>: <?= \common\models\location\State::getName($studentAddress['permanentAddress']['state_code']); ?></span></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><strong>District</strong> <span>: <?= \common\models\location\District::getName($studentAddress['permanentAddress']['district_code']); ?> </span></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><strong>Pin Code</strong> <span>: <?= $studentAddress['permanentAddress']['pincode']; ?></span></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><strong>Telephone</strong> <span>: <?= $studentAddress['permanentAddress']['std_code']; ?> <?= $studentAddress['permanentAddress']['telephone'] ? $studentAddress['permanentAddress']['telephone'] : 'N/A'; ?> </span></td>
+                                                                </tr>
+                                                            </table></td>
+                                                    <?php endif; ?>
                                                     <td style="width:1%"></td>
-                                                    <td style="width:49.5%"><table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
-                                                            <tr>
-                                                                <td><strong>House / Flat No</strong> <span>: <?= $student->cros_house_number; ?> </span></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>Street / Village</strong> <span>: <?= $student->cros_street; ?>, <?= $student->cros_village; ?> </span></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>State/UT</strong> <span>: <?= \common\models\location\State::getName($student->cros_state_code); ?></span></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>District</strong> <span>: <?= \common\models\location\District::getName($student->cros_district_code); ?> </span></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>Pin Code</strong> <span>: <?= $student->cros_pincode; ?></span></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>Telephone</strong> <span>: <?= $student->cros_std_code; ?> <?= $student->cros_telephone ? $student->cros_telephone : 'N/A'; ?> </span></td>
-                                                            </tr>
-                                                        </table></td>
+                                                    <?php if(!empty($studentAddress) && !empty($studentAddress['correspondenceAddress'])): ?>
+                                                        <td style="width:49.5%"><table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
+                                                                <tr>
+                                                                    <td><strong>House / Flat No</strong> <span>: <?= $studentAddress['correspondenceAddress']['house_number']; ?> </span></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><strong>Street / Village</strong> <span>: <?= $studentAddress['correspondenceAddress']['street']; ?>, <?= $studentAddress['correspondenceAddress']['village']; ?> </span></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><strong>State/UT</strong> <span>: <?= \common\models\location\State::getName($studentAddress['correspondenceAddress']['state_code']); ?></span></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><strong>District</strong> <span>: <?= \common\models\location\District::getName($studentAddress['correspondenceAddress']['district_code']); ?> </span></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><strong>Pin Code</strong> <span>: <?= $studentAddress['correspondenceAddress']['pincode']; ?></span></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><strong>Telephone</strong> <span>: <?= $studentAddress['correspondenceAddress']['std_code']; ?> <?= $studentAddress['correspondenceAddress']['telephone'] ? $studentAddress['correspondenceAddress']['telephone'] : 'N/A'; ?> </span></td>
+                                                                </tr>
+                                                            </table></td>
+                                                    <?php endif; ?>
                                                 </tr>
                                             </table></td>
                                     </tr>

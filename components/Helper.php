@@ -413,4 +413,17 @@ class Helper
         curl_close($ch);
         return ($response == 200) ? TRUE : FALSE;
     }
+    
+    
+    public static function convertParamsToString($params)
+    {
+        if(empty($params)){
+            return false;
+        }
+        $string = '';
+        foreach ($params as $key => $value) {
+            $string .= preg_replace('/\s+/', '', $value);
+        }
+        return $string;
+    }
 }

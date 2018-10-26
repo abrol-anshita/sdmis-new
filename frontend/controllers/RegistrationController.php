@@ -7,6 +7,7 @@ use frontend\models\RegistrationForm;
 use common\models\caching\ModelCache;
 use yii\web\UploadedFile;
 use common\models\Student;
+use common\models\Stream;
 use common\models\OtpLogs;
 use yii\helpers\ArrayHelper;
 
@@ -67,6 +68,9 @@ class RegistrationController extends AppController {
 //        if($action->id !== 'home') {
 //            return $this->redirect(\yii\helpers\Url::toRoute(['registration/home']));
 //        }
+        if($action->id !== 'home'){
+            throw new \components\exceptions\AppException('The site is currently under maintanance. We will be resuming after 4:00 PM');
+        }
         return $parentAction;
     }
 
@@ -91,7 +95,8 @@ class RegistrationController extends AppController {
         return $this->render('home');
     }
 
-    public function actionIndex() {
+    public function actionIndex() 
+    {
         if (empty(Yii::$app->session->get('stream_code')) || empty(Yii::$app->session->get('block_code'))) {
             return $this->redirect(['home']);
         }
@@ -111,7 +116,7 @@ class RegistrationController extends AppController {
             $model->load(Yii::$app->request->post());
             if ($model->validate()) {
 
-                if (Yii::$app->session->get('stream_code') < 3) {
+                if (Yii::$app->session->get('stream_code') < Stream::STREAM_3CODE) {
                     $model->existing_learner = 0;
                     $model->enrolment_no = NULL;
                 }
@@ -119,13 +124,13 @@ class RegistrationController extends AppController {
                     $model->command_id = NULL;
                 }
 
-                if (Yii::$app->session->get('stream_code') == 3 && $model->course_code == \common\models\Course::SENIOR_SECONDARY) {
-                    Yii::$app->session->set('stream_code', 4);
-                } else if (Yii::$app->session->get('stream_code') == 4 && $model->course_code == \common\models\Course::SECONDARY) {
-                    Yii::$app->session->set('stream_code', 3);
+                if (Yii::$app->session->get('stream_code') == Stream::STREAM_3CODE && $model->course_code == \common\models\Course::SENIOR_SECONDARY) {
+                    Yii::$app->session->set('stream_code', Stream::STREAM_4CODE);
+                } else if (Yii::$app->session->get('stream_code') == Stream::STREAM_4CODE && $model->course_code == \common\models\Course::SECONDARY) {
+                    Yii::$app->session->set('stream_code', Stream::STREAM_3CODE);
                 }
                 
-                if(Yii::$app->session->get('stream_code') >= 3){
+                if(Yii::$app->session->get('stream_code') >= Stream::STREAM_3CODE){
                     
                     $blockCode = \common\models\Block::getActiveBlock(Yii::$app->session->get('stream_code'));
                     if(empty($blockCode)){
@@ -144,6 +149,7 @@ class RegistrationController extends AppController {
                 Yii::$app->session->set('filled_state', 1);
                 Yii::$app->session->set('is_nepia', $model->is_nepia);
                 Yii::$app->session->set('command_id', $model->command_id);
+                Yii::$app->session->set('other_identity_name', $model->other_identity_name);
                 return $this->redirect(['basic-detail']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -151,7 +157,8 @@ class RegistrationController extends AppController {
         return $this->render('index', ['model' => $model]);
     }
 
-    public function actionBasicDetail() {
+    public function actionBasicDetail() 
+    {
         if (Yii::$app->student->isGuest && empty(Yii::$app->session->get('stream_code'))) {
             return $this->redirect(['home']);
         }
@@ -161,7 +168,10 @@ class RegistrationController extends AppController {
         $model = new \frontend\models\RegistrationForm;
         if (!empty($this->_studentModel->guid)) {
             $model->loadBasicDetails();
-//            $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP_UPDATE;
+            if(!empty(Yii::$app->session->get('state_code'))){
+                $model->permanent_state = Yii::$app->session->get('state_code');
+            }
+            $model->loadAddressDetails($this->studentId);
         } else {
             $model->permanent_state = Yii::$app->session->get('state_code');
             $model->stream_code = Yii::$app->session->get('stream_code');
@@ -174,6 +184,7 @@ class RegistrationController extends AppController {
             $model->enrolment_no = Yii::$app->session->get('enrolment_no');
             $model->is_nepia = Yii::$app->session->get('is_nepia');
             $model->command_id = Yii::$app->session->get('command_id');
+            $model->other_identity_name = Yii::$app->session->get('other_identity_name');
             if($model->is_nepia == 1){
                 $model->email_verified = 1;
                 $model->mobile_verified = 1;
@@ -183,7 +194,6 @@ class RegistrationController extends AppController {
                 $model->loadExistingData();
             }
         }
-//        print"<pre>";var_dump($model);die;
         if($model->existing_learner == 1){
             $model->scenario = RegistrationForm::SCENARIO_EXISTING_LEARNER;
         } else {
@@ -191,15 +201,10 @@ class RegistrationController extends AppController {
         }
         
         if (Yii::$app->request->isPost) {
-
             $model->load(Yii::$app->request->post());
-//            if($model->validate()){
-//                print"<pre>";var_dump($model);die;
-//            }else{
-//                print"<pre>";var_dump($model->getErrors());die;
-//            }
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();
+                $model->postAddressDetails($this->studentId);
                 if($model->existing_learner == 1){
                     return $this->redirect(['subject']);
                 }
@@ -385,10 +390,11 @@ class RegistrationController extends AppController {
         $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
         $studentDocuments = \common\models\StudentDocument::getDocuments($this->studentId);
         $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($this->studentId);
+        $studentAddress = \common\models\StudentAddress::getStudentAddress($this->studentId);
         if ($this->_studentModel->pay_status != 1) {
-            $fees = \common\models\StudentFee::calculateStudentFees();
+            $fees = \common\models\StudentFee::calculateStudentFees($this->studentId);
         }
-        $studentFees = \common\models\StudentFee::getStudentFees();
+        $studentFees = \common\models\StudentFee::getStudentFees($this->studentId);
         return $this->render('_review', [
                     'subjects' => $subjects,
                     'studentPreviousSubjects' => $studentPreviousSubjects,
@@ -396,7 +402,8 @@ class RegistrationController extends AppController {
                     'studentExamCentes' => $studentExamCentes,
                     'studentDocuments' => $studentDocuments,
                     'studentFees' => $studentFees,
-                    'studentTransaction' => $studentTransaction
+                    'studentTransaction' => $studentTransaction,
+                    'studentAddress' => $studentAddress
         ]);
     }
 
@@ -454,14 +461,15 @@ class RegistrationController extends AppController {
         ]);
     }
 
+
     private function generateAndSendOtp($params = [])
     {
         //Send OTP in email
-        $otpLogModel = OtpLogs::generateOtp(OtpLogs::EMAIL_OTP);
+        $otpLogModel = OtpLogs::generateOtp(OtpLogs::EMAIL_OTP, $params['email']);
         Yii::$app->email->sendRegistrationOtpEmail($params['email'], $params['name'], $otpLogModel->otp);
 
         // Send OTP in mobile
-        $mobileOtpModel = OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP);
+        $mobileOtpModel = OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, $params['mobile']);
         $smsModel = new \components\Sms();
         $smsModel->type = \components\Sms::API_SMSBUSINESS;
         $smsModel->send($params['mobile'], $smsModel->__otpTemplate($mobileOtpModel->otp));
@@ -1422,5 +1430,43 @@ class RegistrationController extends AppController {
         $params['courseCode'] = $this->_studentModel->course_code;
         $params['enrollmentNo'] = $this->_studentModel->enrollment_no;
         return \common\models\Subject::getExistingLearnerSubject($params);
+    }
+    
+    
+    public function actionAddStudent()
+    {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            if (empty($postData)) {
+                throw new \components\exceptions\AppException('Invalid Args !!');
+            }
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $result = Student::registerStudent($postData);
+            if($result == 0){
+                return [
+                    'status' => $result,
+                    'message' => 'Something Went wrong while saving the data'
+                ];
+            }
+            if($result == 1){
+                return [
+                    'status' => $result,
+                    'message' => 'This email is already registered. Please register by using a different email address'
+                ];
+            }
+            if($result == 2){
+                return [
+                    'status' => $result,
+                    'message' => ''
+                ];
+            }
+            
+            if($result == 3){
+                return [
+                    'status' => $result,
+                    'message' => 'Student Unique check failed'
+                ];
+            }
+        }
     }
 }
