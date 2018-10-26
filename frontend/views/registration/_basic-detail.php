@@ -465,15 +465,17 @@ $form = ActiveForm::begin([
                                                     ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::PREVIOUS_QUAL, ['courseCode' => $model->course_code]), ['class' => 'chzn-search chznSearchSingle'])
                                                     ->label('<span class="is__form__label--title">Your Previous Qualification</span>');
                                             ?>
-                                            <div id="self-certificate" class="is__form__sub-head--optionSet">
-                                                <div class="checkbox pull-left field-RememberMe">
-                                                    <label>
-                                                        <input id="is_self_certificate" name="registrationform_is_self_certificate" value="1" type="checkbox">
-                                                        <span for="RememberMe">Certified that I have studied enough to be able to pursue the secondary level course.</span>
-                                                    </label>
+                                            <div id="self-certificate">
+                                                <div class="is__form__sub-head--optionSet">
+                                                    <div class="checkbox pull-left field-RememberMe">
+                                                        <label>
+                                                            <input id="is_self_certificate" name="registrationform_is_self_certificate" value="1" type="checkbox">
+                                                            <span for="RememberMe">Certified that I have studied enough to be able to pursue the secondary level course.</span>
+                                                        </label>
+                                                    </div>
                                                 </div>
+                                                <?= $form->field($model, 'is_self_certificate')->hiddenInput()->label(false); ?>
                                             </div>
-                                            <?= $form->field($model, 'is_self_certificate')->hiddenInput()->label(false); ?>
                                         </div>
                                         <?php if ($model->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
                                             <div class="col-12 col-md-6">

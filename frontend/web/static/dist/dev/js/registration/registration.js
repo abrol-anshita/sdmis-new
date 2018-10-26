@@ -102,7 +102,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 $('#self-certificate').removeClass('d-none');
             } else {
                 $('#self-certificate').addClass('d-none');
-                $('#registrationform-is_self_certificate').val(0);
+                $('#registrationform-is_self_certificate').val('');
             }
         });
         $('#registrationform-previous_qualification').trigger('change');
@@ -112,7 +112,7 @@ RegistrationController.CreateUpdate = (function ($) {
         
         $("#is_self_certificate").change(function () {
             var value = $(this).prop("checked") ? true : false;
-            $("#registrationform-is_self_certificate").val(value ? 1 : 0);
+            $("#registrationform-is_self_certificate").val(value ? 1 : '');
         });
         
         $('#registrationform-aadhaar_no').on('blur', function(){
