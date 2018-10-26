@@ -17,6 +17,7 @@ use Yii;
  * @property string $updated_details
  * @property int $delivery_mode
  * @property string $request_id
+ * @property int $previous_media_id
  * @property int $media_id
  * @property string $comments
  * @property int $status
@@ -32,6 +33,7 @@ use Yii;
  * @property Eservice $eservice
  * @property Media $media
  * @property Student $modifiedBy
+ * @property Media $previousMedia
  * @property Student $student
  */
 class StudentEservice extends \yii\db\ActiveRecord
@@ -51,7 +53,7 @@ class StudentEservice extends \yii\db\ActiveRecord
     {
         return [
             [['eservice_id', 'student_id'], 'required'],
-            [['eservice_id', 'student_id', 'student_fees_id', 'delivery_mode', 'media_id', 'status', 'status_on', 'status_by', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
+            [['eservice_id', 'student_id', 'student_fees_id', 'delivery_mode', 'previous_media_id', 'media_id', 'status', 'status_on', 'status_by', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['guid'], 'string', 'max' => 45],
             [['document', 'previous_details', 'updated_details', 'comments'], 'string', 'max' => 255],
             [['request_id'], 'string', 'max' => 13],
@@ -61,6 +63,7 @@ class StudentEservice extends \yii\db\ActiveRecord
             [['eservice_id'], 'exist', 'skipOnError' => true, 'targetClass' => Eservice::className(), 'targetAttribute' => ['eservice_id' => 'id']],
             [['media_id'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['media_id' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['modified_by' => 'id']],
+            [['previous_media_id'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['previous_media_id' => 'id']],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
         ];
     }
@@ -81,6 +84,7 @@ class StudentEservice extends \yii\db\ActiveRecord
             'updated_details' => 'Updated Details',
             'delivery_mode' => 'Delivery Mode',
             'request_id' => 'Request ID',
+            'previous_media_id' => 'Previous Media ID',
             'media_id' => 'Media ID',
             'comments' => 'Comments',
             'status' => 'Status',
@@ -131,6 +135,14 @@ class StudentEservice extends \yii\db\ActiveRecord
     public function getModifiedBy()
     {
         return $this->hasOne(Student::className(), ['id' => 'modified_by']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPreviousMedia()
+    {
+        return $this->hasOne(Media::className(), ['id' => 'previous_media_id']);
     }
 
     /**

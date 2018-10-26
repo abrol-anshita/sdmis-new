@@ -363,7 +363,7 @@ class EserviceController extends AppController
             
             if ($model->validate()) {
                 $media_id = $model->uploadFile();
-               // if($media_id > 0){
+                if($media_id > 0){
                     $eserviceId = $model->correction_type;
                     $noOfUnits = 1;
                     $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
@@ -393,27 +393,38 @@ class EserviceController extends AppController
                     $params['fees'] = $eserviceFees['totalFees'];
                     $this->setSession($params);
                     $this->redirect('/payment/payu-eservice-payment');
-                //}else{
-                  //  $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
-                //}
+                }else{
+                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+                }
                 
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        if($eserviceId == \common\models\Eservice::RELIGION_CHANGE){
+           $type = \common\models\ListType::RELIGION;
+        }
+        if($eserviceId == \common\models\Eservice::PREV_QUALIFICATION_CHANGE){
+           $type = \common\models\ListType::PREVIOUS_QUAL;
         }
         return $this->render('other_details_correction', [
                     'model' => $model,
                     'guid' => $guid, 
                     'title' => $title,
-                    'previous_detail' => $previous_detail
+                    'previous_detail' => $previous_detail,
+                    'type' => $type
         ]);
     }
     
     private function fetchPreviousOtherDetails($eserviceId){
        
         $previous_detail = '';
-        if(in_array($eserviceId, [\common\models\Eservice::RELIGION_CHANGE, \common\models\Eservice::NAME_CHANGE])){
+        if($eserviceId == \common\models\Eservice::RELIGION_CHANGE){
            $previous_detail = Yii::$app->student->identity->religion_id;
         }
+        if($eserviceId == \common\models\Eservice::PREV_QUALIFICATION_CHANGE){
+           $previous_detail = Yii::$app->student->identity->previous_qualification_id;
+        }
+        
         return $previous_detail;
     }
 
