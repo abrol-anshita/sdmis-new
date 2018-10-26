@@ -6,6 +6,7 @@ use Yii;
 use yii\web\IdentityInterface;
 use common\models\base\Student as BaseStudent;
 use common\models\caching\ModelCache;
+use common\models\StudentAddress;
 
 /**
  * Description of Student
@@ -1356,7 +1357,6 @@ class Student extends BaseStudent implements IdentityInterface
         $studentModel->is_nepia = !empty($studentData['isNepia']) ? $studentData['isNepia'] : 0;
         $studentModel->command_id = !empty($studentData['commandId']) ? $studentData['commandId'] : 0;
         $studentModel->other_docname = !empty($studentData['otherIdentityName']) ? $studentData['otherIdentityName'] : NULL;
-        $studentModel->state_code = !empty($studentData['stateCode']) ? $studentData['stateCode'] : NULL;
         $studentModel->name = $studentData['name'];
         $studentModel->father_name = $studentData['fname'];
         $studentModel->mother_name = $studentData['mname'];
@@ -1383,6 +1383,7 @@ class Student extends BaseStudent implements IdentityInterface
         if($studentModel->save()){
             Yii::$app->email->sendRegistrationSuccessEmail($studentModel->id, $password);
             Yii::$app->student->login($studentModel, 3600 * 60 * 60);
+            StudentAddress::addPermanentAddress($studentModel->id, $studentData['stateCode']);
         }
         
         return 2;
