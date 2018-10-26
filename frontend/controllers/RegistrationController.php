@@ -165,6 +165,9 @@ class RegistrationController extends AppController {
         $model = new \frontend\models\RegistrationForm;
         if (!empty($this->_studentModel->guid)) {
             $model->loadBasicDetails();
+            if(!empty(Yii::$app->session->get('state_code'))){
+                $model->permanent_state = Yii::$app->session->get('state_code');
+            }
             $model->loadAddressDetails($this->studentId);
         } else {
             $model->permanent_state = Yii::$app->session->get('state_code');

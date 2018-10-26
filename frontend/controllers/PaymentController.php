@@ -66,7 +66,7 @@ class PaymentController extends HomeController
     public function actionPayuPayment()
     {
         if(Yii::$app->request->isPost){
-            $studentFees = StudentFee::getStudentFees();
+            $studentFees = StudentFee::getStudentFees($this->studentId);
             $postParams = Yii::$app->request->post();
             
             if(empty($studentFees) || empty($studentFees['totalFees'])){
