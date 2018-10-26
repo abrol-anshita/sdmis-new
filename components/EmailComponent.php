@@ -560,7 +560,7 @@ class EmailComponent extends \yii\base\Component
         ];
         
         if(in_array($eserviceDetail['eservice_id'], array(
-                                        Eservice::RELIGION_CHANGE))){
+                                        \common\models\Eservice::RELIGION_CHANGE, \common\models\Eservice::PREV_QUALIFICATION_CHANGE))){
             $templateParams['previous_details'] = \common\models\ListType::getListTypeName($eserviceDetail['previous_details']);
             $templateParams['new_details'] = \common\models\ListType::getListTypeName($eserviceDetail['updated_details']);
         }
