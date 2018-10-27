@@ -385,6 +385,7 @@ class PaymentController extends HomeController
             $transaction->commit();
             if($params['status'] == self::PAYMENT_SUCCESS){
                 Student::generateReferenceNumberAndSendEmail($this->studentId);
+                Student::setPartAdmission($this->studentId);
             }
             $session->setFlash($message['type'], $message['message']);
             $session->remove($payuSessionKey);

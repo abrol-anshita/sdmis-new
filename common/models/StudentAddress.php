@@ -4,6 +4,7 @@ namespace common\models;
 
 use Yii;
 use common\models\base\StudentAddress as BaseStudentAddress;
+use common\models\caching\ModelCache;
 
 /**
  * Description of StudentAddress
@@ -115,5 +116,22 @@ class StudentAddress extends BaseStudentAddress
             }
         }
         return $list;
+    }
+    
+    public static function addPermanentAddress($studentId, $stateCode)
+    {
+        $permanentAddress = self::findByStudentId($studentId, [
+            'resultType' => ModelCache::RETURN_TYPE_OBJECT,
+            'addressType' => self::TYPE_PERMANENT
+        ]);
+        
+        if(empty($permanentAddress)){
+            $permanentAddress = new StudentAddress;
+        }
+        
+        $permanentAddress->student_id = $studentId;
+        $permanentAddress->state_code = $stateCode;
+        $permanentAddress->address_type = self::TYPE_PERMANENT;
+        $permanentAddress->save(true, ['student_id', 'state_code', 'address_type']);
     }
 }

@@ -68,9 +68,6 @@ class RegistrationController extends AppController {
 //        if($action->id !== 'home') {
 //            return $this->redirect(\yii\helpers\Url::toRoute(['registration/home']));
 //        }
-        if($action->id !== 'home'){
-            throw new \components\exceptions\AppException('The site is currently under maintanance. We will be resuming after 4:00 PM');
-        }
         return $parentAction;
     }
 
@@ -168,9 +165,6 @@ class RegistrationController extends AppController {
         $model = new \frontend\models\RegistrationForm;
         if (!empty($this->_studentModel->guid)) {
             $model->loadBasicDetails();
-            if(!empty(Yii::$app->session->get('state_code'))){
-                $model->permanent_state = Yii::$app->session->get('state_code');
-            }
             $model->loadAddressDetails($this->studentId);
         } else {
             $model->permanent_state = Yii::$app->session->get('state_code');
