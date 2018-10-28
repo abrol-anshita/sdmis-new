@@ -559,6 +559,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         }
 
         $messages = [];
+        $transaction = \Yii::$app->db->beginTransaction();
         foreach ($postParams['students'] as $studentId) {
             $studentModel = Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
             if ($studentModel == NULL) {
@@ -575,7 +576,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 $messages[] = "Student :- $studentModel->name admission has been already approved.";
                 continue;
             }
-            $transaction = \Yii::$app->db->beginTransaction();
+            
             try {
                 $studentModel->application_status = Student::APPLICATION_STATUS_APPROVED;
                 $updateAttr = ['application_status'];
