@@ -426,4 +426,15 @@ class Helper
         }
         return $string;
     }
+    
+    public static function range($start = 0, $end, $leadingWithZero = 0)
+    {
+        $temp = [];
+        $range = range($start, $end);
+        foreach ($range as $number) {
+            $temp[] = ($leadingWithZero > 0) ? sprintf("%0{$leadingWithZero}s", $number) : $number;
+        }
+        return $temp;
+    }
+
 }
