@@ -253,7 +253,6 @@ CommonStudentController.Listing = (function ($) {
             if ($('.selectAction :selected').val() === 'provisional') {
                 CommonStudentController.bulkConfirmAdmission(students, 'provisionalConfirm');
             }
-
         });
     };
     return {

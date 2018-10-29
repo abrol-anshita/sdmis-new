@@ -559,7 +559,9 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             $status = Student::APPLICATION_STATUS_PROVISIONAL_APPROVED;
         }
 
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+        if (!Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasOnDemandMakerRole()
+                && !Yii::$app->user->hasSubAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
@@ -571,14 +573,19 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 $messages[] = "Student ID -$studentId doesn't exist.";
                 continue;
             }
-           
+            
+            if (Yii::$app->user->hasOnDemandMakerRole() && \yii\helpers\ArrayHelper::isIn($studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE])) {
+                $messages[] = "Student :- $studentModel->name can not generate enrollment number due to invalid access.";
+                continue;
+            }
+
             if (\common\models\StudentDocument::isRejectedDocument($studentModel->id)) {
                 $messages[] = "Student :- $studentModel->name cannot assign enrollment due to rejected documents.";
                 continue;
             }
             
             if ($studentModel->application_status !== Student::APPLICATION_STATUS_VERIFIED) {
-                $messages[] = "Student :- $studentModel->name cannot assign enrollment due to unverified admission.";
+                $messages[] = "Student :- $studentModel->name cannot assign enrollment due to un verified admission.";
                 continue;
             }
 
@@ -608,6 +615,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                         'user_by' => Yii::$app->user->id
                     ]);
                 } 
+                
                 $transaction->commit();
             }
             catch (\Exception $ex) {

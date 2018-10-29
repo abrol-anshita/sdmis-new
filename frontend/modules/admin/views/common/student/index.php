@@ -14,7 +14,8 @@ if(!empty(\Yii::$app->request->queryParams)) {
 }
 
 $actionDropdown = '';
-if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()) {
+if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()
+        || Yii::$app->user->hasOnDemandMakerRole()) {
     
     $actionDropdown = "<div class='cog-select'>"
             . "<select class='chzn-select selectAction'>"
