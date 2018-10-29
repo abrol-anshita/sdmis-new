@@ -20,6 +20,7 @@ if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()) {
             . "<select class='chzn-select selectAction'>"
             . "<option value=''>Select Action</option>"
             . "<option value='confirm'>Confirm Admission</option>"
+            . "<option value='provisionalConfirm'>Provisional Confirm Admission</option>"
             . "</select>"
             . "</div>"
             . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";

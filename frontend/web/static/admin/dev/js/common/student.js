@@ -165,10 +165,10 @@ var CommonStudentController = (function ($) {
                 });
             });
         },
-        bulkConfirmAdmission: function (students) {
+        bulkConfirmAdmission: function (students, type) {
             bootbox.confirm({
                 title: "Confirm",
-                message: 'Do you really want to confirm selected students admission?',
+                message: 'Do you really want to '+((type === 'provisionalConfirm') ? 'provisional confirm' : 'confirm' )+' selected students admission?',
                 className: "modal__wrapper",
                 buttons: {
                     confirm: {
@@ -186,7 +186,7 @@ var CommonStudentController = (function ($) {
                             type: 'POST',
                             url: baseHttpPath + '/student/bulk-confirm-admission',
                             dataType: 'json',
-                            data: {students: students, _csrf: yii.getCsrfToken()},
+                            data: {students: students, type: type, _csrf: yii.getCsrfToken()},
                             success: function (data, textStatus, jqXHR) {
                                 if (data.success == "1") {
                                     if (data.failedMessages.length <= 0) {
@@ -247,7 +247,11 @@ CommonStudentController.Listing = (function ($) {
             }
 
             if ($('.selectAction :selected').val() === 'confirm') {
-                CommonStudentController.bulkConfirmAdmission(students);
+                CommonStudentController.bulkConfirmAdmission(students, 'confirm');
+            }
+            
+            if ($('.selectAction :selected').val() === 'provisional') {
+                CommonStudentController.bulkConfirmAdmission(students, 'provisionalConfirm');
             }
 
         });
