@@ -600,6 +600,11 @@ class EmailComponent extends \yii\base\Component
             $templateParams['new_details'] = \common\models\ListType::getListTypeName($eserviceDetail['updated_details']);
         }
 
+        if($eserviceDetail['eservice_id'] == \common\models\Eservice::STUDY_MEDIUM_CHANGE){
+            $templateParams['previous_details'] = \common\models\Medium::getName($eserviceDetail['previous_details']);;
+            $templateParams['new_details'] =  \common\models\Medium::getName($eserviceDetail['updated_details']);
+        }
+        
         $emailParams = [
             'toName' => $studentModel->name,
             'toEmail' => $studentModel->email,

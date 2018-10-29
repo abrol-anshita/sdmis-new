@@ -330,6 +330,9 @@ class EserviceController extends AppController
         if(in_array($eserviceId, [\common\models\Eservice::MOTHER_NAME_CORRECTION, \common\models\Eservice::MOTHER_NAME_CHANGE])){
             $previous_name = $mname;
         }
+        if(in_array($eserviceId, [\common\models\Eservice::GUARDIAN_NAME_CHANGE, \common\models\Eservice::GUARDIAN_NAME_CORRECTION])){
+            $previous_name = $gname;
+        }
         return $previous_name;
     }
     
@@ -404,6 +407,9 @@ class EserviceController extends AppController
         if($eserviceId == \common\models\Eservice::PREV_QUALIFICATION_CHANGE){
            $type = \common\models\ListType::PREVIOUS_QUAL;
         }
+        if($eserviceId == \common\models\Eservice::STUDY_MEDIUM_CHANGE){
+            $type = Eservice::STUDY_MEDIUM_CHANGE;
+        }
         return $this->render('other_details_correction', [
                     'model' => $model,
                     'guid' => $guid, 
@@ -421,6 +427,9 @@ class EserviceController extends AppController
         }
         if($eserviceId == \common\models\Eservice::PREV_QUALIFICATION_CHANGE){
            $previous_detail = Yii::$app->student->identity->previous_qualification_id;
+        }
+        if($eserviceId == \common\models\Eservice::STUDY_MEDIUM_CHANGE){
+           $previous_detail = Yii::$app->student->identity->medium_code;
         }
         
         return $previous_detail;

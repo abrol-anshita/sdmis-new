@@ -107,10 +107,11 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                     [
                                         'attribute' => 'previous_details',
                                         'value' => function ($model) {
-                                           if (in_array($model->eservice_id , array(common\models\Eservice::RELIGION_CHANGE, common\models\Eservice::PREV_QUALIFICATION_CHANGE))) {
+                                            if (in_array($model->eservice_id , array(common\models\Eservice::RELIGION_CHANGE, common\models\Eservice::PREV_QUALIFICATION_CHANGE))) {
                                                 return \common\models\ListType::getListTypeName($model->previous_details);
-                                            }
-                                            else {
+                                            }elseif($model->eservice_id == common\models\Eservice::STUDY_MEDIUM_CHANGE){
+                                                return \common\models\Medium::getName($model->previous_details);
+                                            }else {
                                                 return $model->previous_details;
                                             }
 
@@ -122,10 +123,12 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                         'value' => function ($model) {
                                             if (in_array($model->eservice_id , array(common\models\Eservice::RELIGION_CHANGE,  common\models\Eservice::PREV_QUALIFICATION_CHANGE))) {
                                                  return \common\models\ListType::getListTypeName($model->updated_details);
-                                             }
-                                             else {
+                                            }elseif($model->eservice_id == common\models\Eservice::STUDY_MEDIUM_CHANGE){
+                                                return \common\models\Medium::getName($model->updated_details);
+                                            }else {
                                                  return $model->updated_details;
-                                             }
+                                            }
+
 
                                              return '-';
                                         },
