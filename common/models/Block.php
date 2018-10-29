@@ -24,13 +24,13 @@ class Block extends BaseBlock
 {
 
     
-    const BLOCK_1CODE = 1;
-    const BLOCK_2CODE = 2;
-    const BLOCK_3CODE = 3;
+    const BLOCK_1CODE = 11;
+    const BLOCK_2CODE = 12;
+    const BLOCK_3CODE = 21;
 
-    const STREAM_1BLOCK_1_CODE = 1;
-    const STREAM_1BLOCK_2_CODE = 2;
-    const STREAM_2_BLOCK = 3;
+    const STREAM_1BLOCK_1_CODE = 11;
+    const STREAM_1BLOCK_2_CODE = 12;
+    const STREAM_2_BLOCK = 21;
 
     
     /**
