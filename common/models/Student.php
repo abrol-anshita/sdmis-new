@@ -6,6 +6,7 @@ use Yii;
 use yii\web\IdentityInterface;
 use common\models\base\Student as BaseStudent;
 use common\models\caching\ModelCache;
+use common\models\StudentAddress;
 
 /**
  * Description of Student
@@ -40,6 +41,7 @@ class Student extends BaseStudent implements IdentityInterface
     
     const IS_EX_SERVICEMAN_YES = 1;
     const IS_EX_SERVICEMAN_NO = 0;
+    const PART_ADMISSION_SUBJECT_COUNT = 4;
     
     public $jobError;
 
@@ -65,7 +67,7 @@ class Student extends BaseStudent implements IdentityInterface
      */
     public static function findIdentity($id)
     {
-        return static::findOne(['id' => (is_array($id) ? (int) $id : $id), 'is_active' => caching\ModelCache::IS_ACTIVE_YES]);
+        return static::findOne(['id' => $id, 'is_active' => caching\ModelCache::IS_ACTIVE_YES]);
     }
 
     /**
@@ -105,11 +107,8 @@ class Student extends BaseStudent implements IdentityInterface
      */
     public static function findIdentityByAccessToken($token, $type = null)
     {
-        //throw new NotSupportedException('"findIdentityByAccessToken" is not implemented.');
-
         return static::findOne(['api_auth_token' => $token]);
     }
-
 
     /**
      * Removes password reset token
@@ -263,6 +262,7 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName . '.reference_no =:referenceNo', [':referenceNo' => $params['referenceNo']]);
         }
         
+        // This Parameter is depricated soon please don't use it.
         if (isset($params['enrolmentNo'])) {
             $modelAQ->andWhere($tableName . '.enrollment_no =:enrolmentNo', [':enrolmentNo' => $params['enrolmentNo']]);
         }
@@ -273,6 +273,10 @@ class Student extends BaseStudent implements IdentityInterface
         
         if (isset($params['inIds'])) {
             $modelAQ->andWhere(['IN', $tableName.'.id', $params['inIds']]);
+        }
+        
+        if (isset($params['inRegionalCode'])) {
+            $modelAQ->andWhere(['IN', $tableName.'.regional_code', $params['inRegionalCode']]);
         }
         
         if (isset($params['isNullRegional'])) {
@@ -301,6 +305,10 @@ class Student extends BaseStudent implements IdentityInterface
           
         if (isset($params['isNotNullStudyCenter'])) {
             $modelAQ->andWhere($tableName.'.study_center_id IS NOT NULL');
+        }
+        
+        if (isset($params['isNotNullEnrollment'])) {
+            $modelAQ->andWhere($tableName.'.enrollment_no IS NOT NULL');
         }
         
         if (isset($params['studyCenterId'])) {
@@ -423,27 +431,16 @@ class Student extends BaseStudent implements IdentityInterface
     
     public function generateFirstStreamEnrollment($studentModel, $studyCenterModel, $isFirstPreference, $preview = FALSE)
     {
-        // 1 Stream 
-        // study center seat
-        // is study center inactive or not
-        // sudy 500 : // availabe -consumed > 0 -> available for assginment
-        // after allocate : seats consumed counter + 1
-        // after allocate : prefence1 counter - 1
-        // 2 , 3 Stream
-        //  is study center inactive or not
-        //  availabe -consumed-preference1 > 0 -> available for assginment
-        //  after allocate : consumed + 1
-        
         $studentCenterCode = $studyCenterModel['code'];
         $academicYearCode = substr($studentModel->academic_year_code, -2);
         $courseCode = $studentModel->course_code;
         $streamCode = $studentModel->stream_code;
         $blockCode = $studentModel->block_code;
         
-        
         if (empty($studentCenterCode) ) {
             throw new \components\exceptions\AppException("Oops! Student study center details can not be blank. While generating enrollment number.");
         }
+        
         if (empty($academicYearCode)) {
             throw new \components\exceptions\AppException("Oops! Student academic year details can not be blank. While generating enrollment number.");
         }
@@ -459,65 +456,169 @@ class Student extends BaseStudent implements IdentityInterface
         if (empty($blockCode)) {
             throw new \components\exceptions\AppException("Oops! Student block details can not be blank. While generating enrollment number.");
         }
+        
+        $buildStr = $studentCenterCode . '' . $academicYearCode . '' . $courseCode;
+        $selectParams = [
+            'courseCode' => $courseCode,
+            'studyCenterId' => $studyCenterModel['study_center_id'],
+            'streamCode' => $streamCode,
+            'blockCode' => $blockCode,
+            'academicYearCode' => $studentModel->academic_year_code,
+        ];
 
+        $selectParams['selectCols'] = new \yii\db\Expression("CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0)+1, 3, 0)) AS newEnrollment");
+        if ($blockCode == Block::BLOCK_2CODE) {
+            $selectParams['selectCols'] = new \yii\db\Expression("CONCAT('$buildStr', RPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 4)+1, 3, 0)) AS newEnrollment");
+        }
 
-        $transaction = \Yii::$app->db->beginTransaction();
+        $newEnrollment = NULL;
+        $student = Student::findByParams($selectParams);
+        if ($blockCode == Block::BLOCK_1CODE && !empty($student['newEnrollment'])) {
+            $lastThreeDigit = substr($student['newEnrollment'], -3);
+            if ($lastThreeDigit > 500) {
+                $selectParams = [
+                    'selectCols' => 'SUBSTRING(enrollment_no, -3) AS enrollment',
+                    'courseCode' => $courseCode,
+                    'studyCenterId' => $studyCenterModel['study_center_id'],
+                    'streamCode' => $streamCode,
+                    'blockCode' => $blockCode,
+                    'academicYearCode' => $studentModel->academic_year_code,
+                    'isNotNullEnrollment' => TRUE,
+                    'resultCount' => ModelCache::RETURN_ALL
+                ];
+                
+                $studentEnrollmentList = Student::findByParams($selectParams);
+                if (!empty($studentEnrollmentList)) {
+                    $enrollmentArr = \yii\helpers\ArrayHelper::getColumn($studentEnrollmentList, 'enrollment');
+                    $range = \components\Helper::range(1, 499, 3);
+                    $notUsed = sort(array_diff($range, $enrollmentArr));
+                    if (!empty($notUsed)) {
+                        $newEnrollment = $buildStr . '' . $notUsed[0];
+                    }
+                }
+            }
+        }
+        
+        if ($blockCode == Block::BLOCK_2CODE && !empty($student['newEnrollment'])) {
+            $lastThreeDigit = substr($student['newEnrollment'], -3);
+            if ($lastThreeDigit < 500) {
+
+                $selectParams = [
+                    'selectCols' => 'SUBSTRING(enrollment_no, -3) AS enrollment',
+                    'courseCode' => $courseCode,
+                    'studyCenterId' => $studyCenterModel['study_center_id'],
+                    'streamCode' => $streamCode,
+                    'blockCode' => $blockCode,
+                    'academicYearCode' => $studentModel->academic_year_code,
+                    'isNotNullEnrollment' => TRUE,
+                    'resultCount' => ModelCache::RETURN_ALL
+                ];
+                
+                $studentEnrollmentList = Student::findByParams($selectParams);
+                if (!empty($studentEnrollmentList)) {
+                    $enrollmentArr = \yii\helpers\ArrayHelper::getColumn($studentEnrollmentList, 'enrollment');
+                    $range = \components\Helper::range(500, 999);
+                    $notUsed = sort(array_diff($range, $enrollmentArr));
+                    if (!empty($notUsed)) {
+                        $newEnrollment = $buildStr . '' . $notUsed[0];
+                    }
+                }
+            }
+        }
+
+        // Before adding enrollment number check duplication
+        $enrollment = ($newEnrollment !== NULL) ? $newEnrollment : $student['newEnrollment'];
+        while (true) {
+            $validateParams = [
+                'courseCode' => $courseCode,
+                'studyCenterId' => $studyCenterModel['study_center_id'],
+                'streamCode' => $streamCode,
+                'blockCode' => $blockCode,
+                'academicYearCode' => $studentModel->academic_year_code,
+                'enrollmentNumber' => $enrollment,
+                'existOnly' => TRUE
+            ];
+            if (Student::findByParams($validateParams)) {
+                $enrollment = $enrollment + 1;
+            }
+            else {
+                break;
+            }
+        }
+
+        if ($preview) {
+            return [
+                'studyCenterId' => $studyCenterModel['study_center_id'],
+                'enrollment' => $enrollment
+            ];
+        }
+        
         try {
-           
-            $buildStr = $studentCenterCode . '' . $academicYearCode . '' . $courseCode;
-            
-            if ($preview) {
-                if ($blockCode == Block::BLOCK_2CODE) {
-                    $queryData = "SELECT CONCAT('$buildStr', RPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 4)+1, 3, 0)) AS newEnrollment FROM student WHERE course_code = {$courseCode} AND study_center_id = {$studyCenterModel['study_center_id']} AND stream_code = '{$streamCode}' AND block_code='{$blockCode}'";
+            $studentModel->enrollment_no = $enrollment;
+            $studentModel->study_center_id = $studyCenterModel['study_center_id'];
+            if ($studentModel->save(TRUE, ['enrollment_no', 'study_center_id'])) {
+                if ($isFirstPreference) {
+                    StudyCenterSeat::updateAll([
+                        'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
+                        'preference1' => new \yii\db\Expression('preference1-1')
+                            ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+                        ':studyCenterId' => $studyCenterModel['study_center_id'],
+                        ':streamCode' => $studentModel->stream_code,
+                        ':blockCode' => $studentModel->block_code,
+                    ]);
                 }
                 else {
-                    $queryData = "SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0)+1, 3, 0)) AS newEnrollment FROM student WHERE course_code = {$courseCode} AND study_center_id = {$studyCenterModel['study_center_id']} AND stream_code = '{$streamCode}' AND block_code ='{$blockCode}'";
-                }
-                $student = Yii::$app->db->createCommand($queryData)->queryOne();
-                return [
-                    'studyCenterId' => $studyCenterModel['study_center_id'],
-                    'enrollment' => $student['newEnrollment']
-                ];
-            }
-
-            //Block 2 Enrollment Series Start with 500
-            if ($blockCode == Block::BLOCK_2CODE) {
-                $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', RPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 4)+1, 3, 0)) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' AND study_center_id = '{$studyCenterModel['study_center_id']}' AND stream_code = '{$streamCode}' AND block_code='{$blockCode}') as mu
-                  SET s.enrollment_no = mu.newEnrollment, s.study_center_id = {$studyCenterModel['study_center_id']} WHERE s.id = $studentModel->id";
-            }
-            else {
-                //Block 1,3,4 Enrollment Series Start with 001
-                $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0)+1, 3, 0)) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' AND study_center_id = '{$studyCenterModel['study_center_id']}' AND stream_code = '{$streamCode}' AND block_code ='{$blockCode}') as mu
-                  SET s.enrollment_no = mu.newEnrollment, s.study_center_id = {$studyCenterModel['study_center_id']} WHERE s.id = $studentModel->id";
-            }
-
-            Yii::$app->db->createCommand($query)->execute();
-
-            if ($isFirstPreference) {
-                StudyCenterSeat::updateAll([
-                    'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
-                    'preference1' => new \yii\db\Expression('preference1-1')
-                        ], 
-                        'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+                    StudyCenterSeat::updateAll([
+                        'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
+                            ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
                         ':studyCenterId' => $studyCenterModel['study_center_id'],
-                        ':streamCode' => $studentModel['stream_code'],
-                        ':blockCode' => $studentModel['block_code'],
+                        ':streamCode' => $studentModel->stream_code,
+                        ':blockCode' => $studentModel->block_code,
                     ]);
+                }
             }
-            else {
-                StudyCenterSeat::updateAll([
-                    'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
-                        ], 
-                        'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
-                        ':studyCenterId' => $studyCenterModel['study_center_id'],
-                        ':streamCode' => $studentModel['stream_code'],
-                        ':blockCode' => $studentModel['block_code'],
-                ]);
-            }
-            $transaction->commit();
+
+//            //Block 2 Enrollment Series Start with 500
+//            if ($blockCode == Block::BLOCK_2CODE) {
+//                $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', RPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 4)+1, 3, 0)) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' AND study_center_id = '{$studyCenterModel['study_center_id']}' AND stream_code = '{$streamCode}' AND block_code='{$blockCode}' AND academic_year_code = '{$studentModel->academic_year_code}') as mu
+//                  SET s.enrollment_no = mu.newEnrollment, s.study_center_id = {$studyCenterModel['study_center_id']} WHERE s.id = $studentModel->id";
+//            }
+//            else {
+//                //Block 1,3,4 Enrollment Series Start with 001
+//                $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0)+1, 3, 0)) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' AND study_center_id = '{$studyCenterModel['study_center_id']}' AND stream_code = '{$streamCode}' AND block_code ='{$blockCode}' AND academic_year_code = '{$studentModel->academic_year_code}') as mu
+//                  SET s.enrollment_no = mu.newEnrollment, s.study_center_id = {$studyCenterModel['study_center_id']} WHERE s.id = $studentModel->id";
+//            }
+
+//            Yii::$app->db->createCommand($query)->execute();
+//
+//            if ($isFirstPreference) {
+//                StudyCenterSeat::updateAll([
+//                    'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
+//                    'preference1' => new \yii\db\Expression('preference1-1')
+//                        ], 
+//                        'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+//                        ':studyCenterId' => $studyCenterModel['study_center_id'],
+//                        ':streamCode' => $studentModel['stream_code'],
+//                        ':blockCode' => $studentModel['block_code'],
+//                    ]);
+//            }
+//            else {
+//                StudyCenterSeat::updateAll([
+//                    'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
+//                        ], 
+//                        'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+//                        ':studyCenterId' => $studyCenterModel['study_center_id'],
+//                        ':streamCode' => $studentModel['stream_code'],
+//                        ':blockCode' => $studentModel['block_code'],
+//                ]);
+//            }
+            //$transaction->commit();
+        }
+        catch (\yii\db\Exception $e) {
+            throw new \components\exceptions\AppException('Oops! Enrollment duplication issue raised.');
         }
         catch (\Exception $ex) {
-            $transaction->rollBack();
+            //$transaction->rollBack();
             throw new \components\exceptions\AppException($ex->getMessage());
         }
         return TRUE;
@@ -586,48 +687,110 @@ class Student extends BaseStudent implements IdentityInterface
         if (empty($courseCode)) {
             throw new \components\exceptions\AppException("Oops! Student course details can not be blank. While generating enrollment number.");
         }
-        
+
         if (!isset($studentModel->streamCode->enrolment_code) || empty($studentModel->streamCode->enrolment_code)) {
             throw new \components\exceptions\AppException("Oops! Student stream details can not be blank. While generating enrollment number.");
         }
+
+        $newEnrollment = NULL;
+        $buildStr = $studentModel->streamCode->enrolment_code . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
         
-        $transaction = \Yii::$app->db->beginTransaction();
-        try {
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression("CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0))+1, 5, 0) ) AS newEnrollment")
+            ],
+            'courseCode' => $courseCode,
+            'regionalCode' => $studentModel->regional_code,
+            'streamCode' => $streamCode,
+            'academicYearCode' => $studentModel->academic_year_code,
+            'notExistingLearner' => TRUE,
+            'isNotNullEnrollment' => TRUE,
+        ];
+
+        $student = Student::findByParams($queryParams);
+        if (!empty($student['newEnrollment'])) {
             
-            $buildStr = $studentModel->streamCode->enrolment_code . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
-            
-            if ($preview) {
-                $queryData = "SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0))+1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = {$courseCode} and regional_code = {$studentModel->regional_code} AND stream_code = {$streamCode} and existing_learner = 0";
-                $student = Yii::$app->db->createCommand($queryData)->queryOne();
-                return [
-                    'studyCenterId' => $studentStudyCenter['study_center_id'],
-                    'enrollment' => $student['newEnrollment']
+            $lastFiveDigit = substr($student['newEnrollment'], -5);
+            if ($lastFiveDigit < 50000) {
+                
+                $selectParams = [
+                    'selectCols' => [
+                        new \yii\db\Expression("SUBSTRING(enrollment_no, -5) AS enrollment")
+                    ],
+                    'courseCode' => $courseCode,
+                    'regionalCode' => $studentModel->regional_code,
+                    'streamCode' => $streamCode,
+                    'academicYearCode' => $studentModel->academic_year_code,
+                    'notExistingLearner' => TRUE,
+                    'isNotNullEnrollment' => TRUE,
+                    'resultCount' => ModelCache::RETURN_ALL
                 ];
+
+                $studentEnrollmentList = Student::findByParams($selectParams);
+                if (!empty($studentEnrollmentList)) {
+                    $enrollmentArr = \yii\helpers\ArrayHelper::getColumn($studentEnrollmentList, 'enrollment');
+                    $range = \components\Helper::range(1, 49999, 5);
+                    $notUsed = sort(array_diff($range, $enrollmentArr));
+                    if (!empty($notUsed)) {
+                        $newEnrollment = $buildStr . '' . $notUsed[0];
+                    }
+                }
             }
-            
-            $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0))+1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' and regional_code = '{$studentModel->regional_code}' AND stream_code = '{$streamCode}' AND existing_learner = 0) AS mu
-                    SET s.enrollment_no = mu.newEnrollment, s.study_center_id = {$studentStudyCenter['study_center_id']}  WHERE s.id = $studentModel->id";
+        }
 
-            Yii::$app->db->createCommand($query)->execute();
-            
-            StudyCenterSeat::updateAll([
-                'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
-            ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
-                ':studyCenterId' => $studentStudyCenter['study_center_id'],
-                ':streamCode' => $studentModel['stream_code'],
-                ':blockCode' => $studentModel['block_code'],
-            ]);
+        // Before adding enrollment number check duplication
+        $enrollment = ($newEnrollment !== NULL) ? $newEnrollment : $student['newEnrollment'];
+        while (true) {
 
-            $transaction->commit();
+            $validateParams = [
+                'courseCode' => $courseCode,
+                'regionalCode' => $studentModel->regional_code,
+                'streamCode' => $streamCode,
+                'academicYearCode' => $studentModel->academic_year_code,
+                'notExistingLearner' => TRUE,
+                'isNotNullEnrollment' => TRUE,
+                'enrollmentNumber' => $enrollment,
+                'existOnly' => TRUE
+            ];
+            if (Student::findByParams($validateParams)) {
+                $enrollment = $enrollment + 1;
+            }
+            else {
+                break;
+            }
+        }
+
+        if ($preview) {
+            return [
+                'studyCenterId' => $studentStudyCenter['study_center_id'],
+                'enrollment' => $enrollment
+            ];
+        }
+
+        try {
+
+            $studentModel->enrollment_no = $enrollment;
+            $studentModel->study_center_id = $studentStudyCenter['study_center_id'];
+            if ($studentModel->save(TRUE, ['enrollment_no', 'study_center_id'])) {
+                StudyCenterSeat::updateAll([
+                    'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
+                        ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+                    ':studyCenterId' => $studentStudyCenter['study_center_id'],
+                    ':streamCode' => $studentModel['stream_code'],
+                    ':blockCode' => $studentModel['block_code'],
+                ]);
+            }
+        }
+        catch (\yii\db\Exception $e) {
+            throw new \components\exceptions\AppException('Oops! Enrollment duplication issue raised.');
         }
         catch (\Exception $ex) {
-            $transaction->rollBack();
             throw new \components\exceptions\AppException($ex->getMessage());
         }
-        
+
         return TRUE;
     }
-    
+
     public function generateOtherStreamEnrollment($studentId, $preview = FALSE)
     {
         $studentModel = Student::findById($studentId, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
@@ -640,12 +803,12 @@ class Student extends BaseStudent implements IdentityInterface
         $academicYearCode = substr($studentModel->academic_year_code, -2);
         $courseCode = $studentModel->course_code;
         $blockCode = $studentModel->block_code;
-        
+
         // Regional Code : 100 Then use code 08 for enrollment creation
-        if($studentModel->regional_code == 100) {
+        if ($studentModel->regional_code == 100) {
             $regionalCode = '08';
         }
-        
+
         if (!isset($studentModel->streamCode->enrolment_code) || empty($studentModel->streamCode->enrolment_code)) {
             throw new \components\exceptions\AppException("Oops! Student stream details can not be blank. While generating enrollment number.");
         }
@@ -665,82 +828,155 @@ class Student extends BaseStudent implements IdentityInterface
         if (empty($courseCode)) {
             throw new \components\exceptions\AppException("Oops! Student course details can not be blank. While generating enrollment number.");
         }
-        
+
         if (empty($blockCode)) {
             throw new \components\exceptions\AppException("Oops! Student block details can not be blank. While generating enrollment number.");
         }
-        
+
         $buildStr = $studentModel->streamCode->enrolment_code . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression("CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0))+1, 5, 0) ) AS newEnrollment"),
+            ],
+            'courseCode' => $courseCode,
+            'streamCode' => $streamCode,
+            'blockCode' => $blockCode,
+            'regionalCode' => $studentModel->regional_code,
+            'academicYearCode' => $studentModel->academic_year_code,
+            'notExistingLearner' => TRUE,
+        ];
         
         // Regional Code : 100 Then search enrollment  108 for enrollment.
-        $condition = " regional_code = {$studentModel->regional_code}";
-        if($studentModel->regional_code == 100) {
-            $condition = " regional_code IN ($studentModel->regional_code, 108)";
-        }
-        
-        if ($preview) {
-            if ($studentModel->block_code == Block::BLOCK_2CODE) {
-                $queryData = "SELECT CONCAT('$buildStr', RPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),4))+1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = {$courseCode} AND {$condition} AND stream_code = {$streamCode} AND block_code = {$blockCode} AND existing_learner = 0";
-            }
-            else {
-                $queryData = "SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0))+1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = {$courseCode} AND {$condition} AND stream_code = {$streamCode} AND block_code ={$blockCode} AND existing_learner = 0";
-            }
-            $student = Yii::$app->db->createCommand($queryData)->queryOne();
-            return ['enrollment' => $student['newEnrollment']];
+        if ($studentModel->regional_code == 100) {
+            unset($queryParams['regionalCode']);
+            $queryParams['inRegionalCode'] = [
+                $studentModel->regional_code,
+                108
+            ];
         }
 
-        $transaction = \Yii::$app->db->beginTransaction();
-        try {
-             //Check Logic
-            $examOnDemandModel = ExamOnDemand::findByStudentId($studentModel->id, ['resultCount' => ModelCache::RETURN_ALL]);
-            if($examOnDemandModel !== NULL) {
-                foreach($examOnDemandModel as $examOnDemand) {
-                    if($examOnDemand['confirm_date'] <= date('Y-m-d')) {
-                        
-                        if ($examOnDemand['confirm_date'] < date('Y-m-d')) {
-                            ExamOnDemand::updateAll(['confirm_date' => NULL], 'id =:id', [':id' => $examOnDemand['id']]);
-                        }
-                        else {
-                            $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
-                            if ($networkCurrentTime > \Yii::$app->params['ondemand.confirm.date.allow']) {
-                                ExamOnDemand::updateAll(['confirm_date' => NULL], 'id =:id', [':id' => $examOnDemand['id']]);
-                            }
-                        }
+        if ($studentModel->block_code == Block::BLOCK_2CODE) {
+            $queryParams['selectCols'] = [
+                new \yii\db\Expression("CONCAT('$buildStr', RPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),4))+1, 5, 0) ) AS newEnrollment")
+            ];
+        }
 
-                        // Exam Center Calendar
-                        $examCalParams = [
-                            'date' => date('Y-m-d'),
-                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-                        ];
-                       $examCenterCalendarModel = ExamCenterCalendar::findByExamCenterCode($examOnDemand['exam_center_code'], $examCalParams);
-                       if($examCenterCalendarModel !== NULL) {
-                          $examCenterCalendarModel->seats_consume = new \yii\db\Expression('seats_consume-1'); 
-                          $examCenterCalendarModel->save(TRUE, ['seats_available', 'seats_consume']);
-                       } 
+        $newEnrollment = NULL;
+        $student = Student::findByParams($queryParams);
+        if ($studentModel->block_code == Block::BLOCK_1CODE && !empty($student['newEnrollment'])) {
+
+            $lastFiveDigit = substr($student['newEnrollment'], -5);
+            if ($lastFiveDigit > 50000) {
+                $selectParams = [
+                    'selectCols' => [
+                        new \yii\db\Expression("SUBSTRING(enrollment_no, -5) AS enrollment"),
+                    ],
+                    'isNotNullEnrollment' => TRUE,
+                    'resultCount' => ModelCache::RETURN_ALL
+                ];
+
+                $studentEnrollmentList = Student::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $selectParams));
+                if (!empty($studentEnrollmentList)) {
+                    $enrollmentArr = \yii\helpers\ArrayHelper::getColumn($studentEnrollmentList, 'enrollment');
+                    $range = \components\Helper::range(1, 49999, 5);
+                    $notUsed = sort(array_diff($range, $enrollmentArr));
+                    if (!empty($notUsed)) {
+                        $newEnrollment = $buildStr . '' . $notUsed[0];
                     }
                 }
             }
-            
-             //Block 2 Enrollment Series Start with 5000
-            if ($studentModel->block_code == Block::BLOCK_2CODE) {
-                $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', RPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),6))+1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' AND {$condition} AND stream_code = '{$streamCode}' AND block_code = '{$blockCode}' AND existing_learner = 0) AS mu
-                    SET s.enrollment_no = mu.newEnrollment WHERE s.id = $studentModel->id";
+        }
+
+        if ($studentModel->block_code == Block::BLOCK_2CODE && !empty($student['newEnrollment'])) {
+            $lastFiveDigit = substr($student['newEnrollment'], -5);
+            if ($lastFiveDigit < 50000) {
+
+                $selectParams = [
+                    'selectCols' => [
+                        new \yii\db\Expression("SUBSTRING(enrollment_no, -5) AS enrollment"),
+                    ],
+                    'isNotNullEnrollment' => TRUE,
+                    'resultCount' => ModelCache::RETURN_ALL
+                ];
+
+                $studentEnrollmentList = Student::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $selectParams));
+                if (!empty($enrollmentList)) {
+                    $enrollmentArr = \yii\helpers\ArrayHelper::getColumn($studentEnrollmentList, 'enrollment');
+                    $range = \components\Helper::range(50000, 99999);
+                    $notUsed = sort(array_diff($range, $enrollmentArr));
+                    if (!empty($notUsed)) {
+                        $newEnrollment = $buildStr . '' . $notUsed[0];
+                    }
+                }
+            }
+        }
+
+        // Before adding enrollment number check duplication
+        $enrollment = ($newEnrollment !== NULL) ? $newEnrollment : $student['newEnrollment'];
+        while (true) {
+
+            $validateParams = [
+                'selectCols' => ['id'],
+                'enrollmentNumber' => $enrollment,
+                'isNotNullEnrollment' => TRUE,
+                'existOnly' => TRUE
+            ];
+
+            if (Student::findByParams(\yii\helpers\ArrayHelper::merge($selectParams, $validateParams))) {
+                $enrollment = $enrollment + 1;
             }
             else {
-                //Block 1,3,4 Enrollment Series Start with 0001
-                $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0))+1, 5, 0) ) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' AND {$condition} AND stream_code = '{$streamCode}' AND block_code = '{$blockCode}' AND  existing_learner = 0) AS mu
-                    SET s.enrollment_no = mu.newEnrollment WHERE s.id = $studentModel->id";
+                break;
             }
+        }
 
-            Yii::$app->db->createCommand($query)->execute();
+        if ($preview) {
+            return [
+                'enrollment' => $enrollment
+            ];
+        }
 
-            $transaction->commit();
+        try {
+
+            $studentModel->enrollment_no = $enrollment;
+            if ($studentModel->save(TRUE, ['enrollment_no'])) {
+                $examOnDemandModel = ExamOnDemand::findByStudentId($studentModel->id, ['resultCount' => ModelCache::RETURN_ALL]);
+                if ($examOnDemandModel !== NULL) {
+                    foreach ($examOnDemandModel as $examOnDemand) {
+                        if ($examOnDemand['confirm_date'] <= date('Y-m-d')) {
+
+                            if ($examOnDemand['confirm_date'] < date('Y-m-d')) {
+                                ExamOnDemand::updateAll(['confirm_date' => NULL], 'id =:id', [':id' => $examOnDemand['id']]);
+                            }
+                            else {
+                                $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
+                                if ($networkCurrentTime > \Yii::$app->params['ondemand.confirm.date.allow']) {
+                                    ExamOnDemand::updateAll(['confirm_date' => NULL], 'id =:id', [':id' => $examOnDemand['id']]);
+                                }
+                            }
+
+                            // Exam Center Calendar
+                            $examCalParams = [
+                                'date' => date('Y-m-d'),
+                                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                            ];
+                            $examCenterCalendarModel = ExamCenterCalendar::findByExamCenterCode($examOnDemand['exam_center_code'], $examCalParams);
+                            if ($examCenterCalendarModel !== NULL) {
+                                $examCenterCalendarModel->seats_consume = new \yii\db\Expression('seats_consume-1');
+                                $examCenterCalendarModel->save(TRUE, ['seats_available', 'seats_consume']);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        catch (\yii\db\Exception $e) {
+            throw new \components\exceptions\AppException('Oops! Enrollment duplication issue raised.');
         }
         catch (\Exception $ex) {
-            $transaction->rollBack();
-            throw new \components\exceptions\AppException($ex->getMessage()); 
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
-        
+
         return TRUE;
     }
 
@@ -911,29 +1147,6 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         $buildStr = $stream . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
-
-//        $counter = 1;
-//        while (true) {
-//            $params = [
-//                'selectCols' => new \yii\db\Expression("CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 5), 0)+$counter, 5, 0)) AS newReferenceNo"),
-//                'courseCode' => $courseCode,
-//                'streamCode' => $studentModel->stream_code,
-//                'regionalCode' => $regional,
-//                'notExistingLearner' => TRUE
-//            ];
-//
-//            $studentData = Student::findByParams($params);
-//            if (empty($studentData)) {
-//                break;
-//            }
-//
-//            $existRefStudentModel = Student::findByParams(['referenceNo' => $studentData['newReferenceNo'], 'existOnly' => TRUE]);
-//            if (!$existRefStudentModel) {
-//                break;
-//            }
-//
-//            $counter++;
-//        }
 
         $transaction = \Yii::$app->db->beginTransaction();
         try {
@@ -1355,7 +1568,6 @@ class Student extends BaseStudent implements IdentityInterface
         $studentModel->is_nepia = !empty($studentData['isNepia']) ? $studentData['isNepia'] : 0;
         $studentModel->command_id = !empty($studentData['commandId']) ? $studentData['commandId'] : 0;
         $studentModel->other_docname = !empty($studentData['otherIdentityName']) ? $studentData['otherIdentityName'] : NULL;
-        $studentModel->state_code = !empty($studentData['stateCode']) ? $studentData['stateCode'] : NULL;
         $studentModel->name = $studentData['name'];
         $studentModel->father_name = $studentData['fname'];
         $studentModel->mother_name = $studentData['mname'];
@@ -1382,6 +1594,7 @@ class Student extends BaseStudent implements IdentityInterface
         if($studentModel->save()){
             Yii::$app->email->sendRegistrationSuccessEmail($studentModel->id, $password);
             Yii::$app->student->login($studentModel, 3600 * 60 * 60);
+            StudentAddress::addPermanentAddress($studentModel->id, $studentData['stateCode']);
         }
         
         return 2;
@@ -1416,6 +1629,43 @@ class Student extends BaseStudent implements IdentityInterface
             }
         }
         return false;
+    }
+    
+    /**
+     * Set part_admission flag after payment if no. subject are <= 4
+     * @param type $studentId
+     * @return boolean
+     */
+    public static function setPartAdmission($studentId)
+    {
+
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if (empty($studentModel) || $studentModel->part_admission == Student::IS_PART_ADMISSION_YES) {
+            return FALSE;
+        }
+
+        $studentSubjectCount = StudentSubject::findByStudentId($studentId, [
+                    'resultCount' => ModelCache::RETURN_ALL,
+                    'countOnly' => true
+        ]);
+
+        if ($studentSubjectCount > Student::PART_ADMISSION_SUBJECT_COUNT) {
+            return FALSE;
+        }
+
+        try {
+
+            $studentModel->part_admission = Student::IS_PART_ADMISSION_YES;
+            $studentModel->save(true, ['part_admission']);
+        }
+        catch (\Exception $ex) {
+            return FALSE;
+        }
+
+        return TRUE;
     }
 
 }

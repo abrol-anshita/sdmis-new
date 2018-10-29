@@ -88,6 +88,7 @@ module.exports = function (grunt) {
                     'frontend/web/static/dist/deploy/app.min.js': [
                         "frontend/web/static/dist/plugins/jquery/js/jquery.min.js",
                         "frontend/web/static/dist/plugins/dropzone/dropzone.min.js",
+                        "frontend/web/static/dist/plugins/bootbox.min.js",
                         "frontend/web/static/dist/plugins/bootstrap/js/popper.min.js",
                         "frontend/web/static/dist/plugins/bootstrap/js/bootstrap.min.js",
                         "frontend/web/static/dist/plugins/slick/js/slick.min.js",
