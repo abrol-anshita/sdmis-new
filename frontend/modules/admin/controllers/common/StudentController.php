@@ -559,8 +559,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         }
 
         $messages = [];
-        $transaction = \Yii::$app->db->beginTransaction();
         foreach ($postParams['students'] as $studentId) {
+            
             $studentModel = Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
             if ($studentModel == NULL) {
                 $messages[] = "Student ID -$studentId doesn't exist.";
@@ -577,6 +577,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 continue;
             }
             
+            $transaction = \Yii::$app->db->beginTransaction();
             try {
                 $studentModel->application_status = Student::APPLICATION_STATUS_APPROVED;
                 $updateAttr = ['application_status'];
@@ -596,7 +597,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                         'application_status' => $studentModel->application_status,
                         'user_by' => Yii::$app->user->id
                     ]);
-                }
+                } 
                 $transaction->commit();
             }
             catch (\Exception $ex) {
@@ -604,6 +605,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 $messages[] = "Student :- $studentModel->name raised error:-" . $ex->getMessage();
                 continue;
             }
+           
         }
 
         return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
