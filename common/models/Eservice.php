@@ -35,6 +35,7 @@ class Eservice extends BaseEservice {
     const GUARDIAN_NAME_CHANGE = 15;
     const GUARDIAN_NAME_CORRECTION = 16;
     const STUDY_MEDIUM_CHANGE = 17;
+    const PHOTOGRAPH_CHANGE = 18;
 
     /**
      * @inheritdoc

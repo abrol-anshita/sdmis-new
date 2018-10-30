@@ -48,7 +48,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'correction_type', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList($list, ['class' => 'chzn-search chznSearchSingle'])
+                                                    ->dropDownList(\common\models\Eservice::getCorrectionType($guid), ['class' => 'chzn-search chznSearchSingle'])
                                                     ->label('<span class="is__form__label--title">E-Service Type</span>');
                                             ?>
                                         </div>
