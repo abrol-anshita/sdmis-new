@@ -555,7 +555,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         }
         
         $status = Student::APPLICATION_STATUS_APPROVED;
-        if (isset($postParams['type']) || $postParams['type'] == 'provisionalConfirm') {
+        if (isset($postParams['type']) && $postParams['type'] == 'provisionalConfirm') {
             $status = Student::APPLICATION_STATUS_PROVISIONAL_APPROVED;
         }
 
@@ -585,7 +585,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             }
             
             if ($studentModel->application_status !== Student::APPLICATION_STATUS_VERIFIED) {
-                $messages[] = "Student :- $studentModel->name cannot assign enrollment due to un verified admission.";
+                $messages[] = "Student :- $studentModel->name cannot assign enrollment due to unverified admission.";
                 continue;
             }
 
@@ -827,6 +827,10 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 }
                 if (!empty($responseData['enrollment'])) {
                     $responseArr['enrollment'] = $responseData['enrollment'];
+                }
+                if (!empty($responseData['error'])) {
+                    $responseArr['success'] = 0;
+                    $responseArr['error'] = $responseData['error'];
                 }
             }
         }

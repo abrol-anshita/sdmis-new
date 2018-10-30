@@ -245,12 +245,12 @@ CommonStudentController.Listing = (function ($) {
                 $().General_ShowErrorMessage({message: "Oops! no students selected for perform this action."});
                 return;
             }
-
+            
             if ($('.selectAction :selected').val() === 'confirm') {
                 CommonStudentController.bulkConfirmAdmission(students, 'confirm');
             }
             
-            if ($('.selectAction :selected').val() === 'provisional') {
+            if ($('.selectAction :selected').val() === 'provisionalConfirm') {
                 CommonStudentController.bulkConfirmAdmission(students, 'provisionalConfirm');
             }
         });

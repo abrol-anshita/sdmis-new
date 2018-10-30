@@ -144,8 +144,8 @@ var VerifierController = (function ($) {
                             });
                         }
                         else {
-                        $().hideScreenLoader();
-                           $().General_ShowErrorMessage({message: 'Oops! Student Regional Center or Course or Stream data missing.'}); 
+                            $().hideScreenLoader();
+                            $().General_ShowErrorMessage({message: data.error}); 
                         }
                     },
                     error: function (jqXHR, textStatus, errorThrown) {
