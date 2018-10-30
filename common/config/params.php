@@ -22,12 +22,12 @@ return [
     'upload.uploadToS3' => FALSE,
     'staticHttpPath' => $httpProtocol.'://'.$domain.'/static',
     
-    // Sending email from name and support email
+    // Sending email from name and support mail
     'email.fromName' => 'NIOS TEAM',
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '15321478064142',
+    'cacheBustingTimestamp' => '15321478064143',
     'master.password' => 'ispl@nios!20!*!',
     
     'paginationLimit' => 100,

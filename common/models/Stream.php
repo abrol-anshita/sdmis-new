@@ -4,6 +4,7 @@ namespace common\models;
 
 use Yii;
 use common\models\base\Stream as BaseStream;
+use common\models\Block;
 
 /**
  * Description of Stream
@@ -112,9 +113,9 @@ class Stream extends BaseStream
     public static function getStreamReference($studentModel)
     {
         $streamCode = $studentModel->stream_code;
-        if($streamCode === self::STREAM_1CODE && $studentModel->block_code == 1){
+        if($streamCode === self::STREAM_1CODE && $studentModel->block_code == Block::STREAM_1BLOCK_1_CODE){
             return 'A';
-        }elseif ($streamCode === self::STREAM_1CODE && $studentModel->block_code == 2) {
+        }elseif ($streamCode === self::STREAM_1CODE && $studentModel->block_code == Block::STREAM_1BLOCK_2_CODE) {
             return 'N';
         }elseif ($streamCode === self::STREAM_2CODE) {
             return 'B';

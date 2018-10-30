@@ -146,13 +146,13 @@ RegistrationController.CreateUpdate = (function ($) {
         var courseCode = $(".date_of_birth").data('course');
         var blockCode = $(".date_of_birth").data('block');
         var initialDate = '';
-        if (blockCode == 1 && courseCode && courseCode == "2") {
+        if (blockCode == 11 && courseCode && courseCode == "2") {
             initialDate = '31-07-2004';
-        }else if (blockCode == 1 && courseCode && courseCode == "3") {
+        }else if (blockCode == 11 && courseCode && courseCode == "3") {
             initialDate = '31-07-2003';
-        }else if (blockCode == 2 && courseCode && courseCode == "2") {
+        }else if (blockCode == 12 && courseCode && courseCode == "2") {
             initialDate = '31-01-2005';
-        }else if (blockCode == 2 && courseCode && courseCode == "3") {
+        }else if (blockCode == 12 && courseCode && courseCode == "3") {
             initialDate = '31-01-2004';
         }
 
