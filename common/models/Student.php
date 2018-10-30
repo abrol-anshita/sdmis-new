@@ -477,7 +477,7 @@ class Student extends BaseStudent implements IdentityInterface
             $lastThreeDigit = substr($student['newEnrollment'], -3);
             if ($lastThreeDigit > 500) {
                 $selectParams = [
-                    'selectCols' => 'SUBSTRING(enrollment_no, -3) AS enrollment',
+                    'selectCols' => new \yii\db\Expression('SUBSTRING(enrollment_no, -3) AS enrollment'),
                     'courseCode' => $courseCode,
                     'studyCenterId' => $studyCenterModel['study_center_id'],
                     'streamCode' => $streamCode,
@@ -504,7 +504,7 @@ class Student extends BaseStudent implements IdentityInterface
             if ($lastThreeDigit < 500) {
 
                 $selectParams = [
-                    'selectCols' => 'SUBSTRING(enrollment_no, -3) AS enrollment',
+                    'selectCols' => new \yii\db\Expression('SUBSTRING(enrollment_no, -3) AS enrollment'),
                     'courseCode' => $courseCode,
                     'studyCenterId' => $studyCenterModel['study_center_id'],
                     'streamCode' => $streamCode,
