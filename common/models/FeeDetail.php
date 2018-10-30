@@ -44,6 +44,7 @@ class FeeDetail extends BaseFeeDetail
     const ADD_SUBJECT = 20;
     const CHANGE_SUBJECT = 21;
     const ADD_TOC = 22;
+    const CHANGE_PHOTOGRAPH = 23;
     
     
     /**
@@ -179,7 +180,8 @@ class FeeDetail extends BaseFeeDetail
             self:: POSTAL_FEE => 'Postal fees',
             self::DUPLICATE_DOCUMENT => 'Duplicate Document',
             self::CORRECTION_FEE => 'Correction Fee',
-            self::CHANGE_FEE => 'Change Fee'
+            self::CHANGE_FEE => 'Change Fee',
+            self::CHANGE_PHOTOGRAPH => 'Change Photograph'
         ];
     }
 }

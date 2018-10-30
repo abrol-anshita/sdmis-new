@@ -48,6 +48,12 @@
                                                                                                       ])){
                                                                        $url = "/eservice/other-details-change?guid=".$eservice['guid'] ;
                                                                    }
+                                                                   else if($eservice['id'] == common\models\Eservice::PHOTOGRAPH_CHANGE )                                                                                                     {
+                                                                       $url = "/eservice/photograph-change?guid=".$eservice['guid'] ;
+                                                                   }
+                                                                   else if($eservice['id'] == common\models\Eservice::DOB_CORRECTION )                                                                                                     {
+                                                                       $url = "/eservice/update-dob?guid=".$eservice['guid'] ;
+                                                                   }
                                                                    else{
                                                                        $url = "/eservice/duplicate-document?guid=".$eservice['guid'] ;
                                                                    }?>

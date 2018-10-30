@@ -26,8 +26,17 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                     <li class="danger">
                         <figure  data-fancybox="gallery" href="<?= $model->media->cdn_path ?>">
                             <img src="<?= $model->media->cdn_path ?>" alt="image">
+                            <figcaption>New Document</figcaption>
                         </figure>
                     </li>
+                    <?php if(isset($model->previousMedia->cdn_path) && !empty($model->previousMedia->cdn_path)): ?>
+                    <li class="danger">
+                        <figure  data-fancybox="gallery" href="<?= $model->previousMedia->cdn_path ?>">
+                            <img src="<?= $model->previousMedia->cdn_path ?>" alt="image">
+                             <figcaption>Previous Document</figcaption>
+                        </figure>
+                    </li>
+                    <?php endif; ?>
                 </ul>
             <?php endif; ?>
             
@@ -144,6 +153,18 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                 </tbody>
             </table>
             <?php endif ; ?>
+            <?php if(!empty($studentDocuments[\common\models\StudentDocument::PHOTO]) && $model->eservice_id == \common\models\Eservice::PHOTOGRAPH_CHANGE): ?>
+            <div class="is__review-section--title"><span class="text">Student Photograph</span></div>
+                <ul class="is__review-section__img-wrap">
+                     <li>
+                        <a href="javascript:;">
+                            <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::PHOTO] ?>">
+                                <img src="<?= $studentDocuments[\common\models\StudentDocument::PHOTO] ?>" alt="image" />
+                            </figure>
+                        </a>
+                    </li>
+                </ul>
+            <?php endif; ?>
         </div>
     </div>
 </section>

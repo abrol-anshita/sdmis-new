@@ -3,7 +3,7 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
-$eserviceStatus = common\models\StudentEservice::getStatus(); ?>
+$eserviceStatus = common\models\StudentEservice::getStatus(); 
 ?>
 <div class="student-dashboard">
     <div class="container">
