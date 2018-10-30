@@ -455,7 +455,7 @@
                                                     <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Exam Centers</td>
                                                 </tr>
                                             </table>
-                                            <table width="100%" cellpadding="0" cellspacing="0" class="detailTable twoColumn">
+                                            <table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
                                                 <?php if (!empty($studentExamCentes)) { ?>
                                                     <thead>
                                                         <tr>
