@@ -22,7 +22,7 @@ use common\models\Student;
     </div>
     <?php if (!empty($studentModel) 
             && $studentModel->stream_code >= Stream::STREAM_3CODE 
-            && $studentModel->pay_status = Student::PAY_STATUS_PAID): ?>
+            && $studentModel->pay_status == Student::PAY_STATUS_PAID): ?>
         <?=
             $this->render('partials/_not-confirmed-dates', [
                 'studentId' => $studentModel->id
