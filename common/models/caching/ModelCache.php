@@ -103,7 +103,7 @@ class ModelCache extends BaseCache
         if (isset($params['countOnly']) && $params['countOnly']) {
             $returnAllOrOne = 'count';
         }
-
+//echo $modelAQ->createCommand()->rawSql; die;
         return $this->getOrSet($modelAQ, $returnAllOrOne);
     }
 
