@@ -5,6 +5,8 @@
 /* @var $exception Exception */
 
 use yii\helpers\Html;
+use common\models\Stream;
+use common\models\Student;
 ?>
 <!-- Begin Success section -->
 <div class="msg__theme success">
@@ -18,5 +20,14 @@ use yii\helpers\Html;
     <div class="msg__theme__action">
         <a href="<?= Yii::$app->homeUrl; ?>">Back to Home</a>
     </div>
+    <?php if (!empty($studentModel) 
+            && $studentModel->stream_code >= Stream::STREAM_3CODE 
+            && $studentModel->pay_status = Student::PAY_STATUS_PAID): ?>
+        <?=
+            $this->render('partials/_not-confirmed-dates', [
+                'studentId' => $studentModel->id
+            ]);
+        ?>
+    <?php endif; ?>
 </div>
 <!-- End Success section -->
