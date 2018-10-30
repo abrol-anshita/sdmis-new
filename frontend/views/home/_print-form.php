@@ -471,6 +471,60 @@ use common\models\Student;
                                     </td>
                                 </tr>
                             </table>
+                            
+                            <?php if(!empty($studentTransaction)): ?>
+                                <table cellpadding="0" cellspacing="0" width="100%">
+                                    <tr>
+                                        <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
+                                                <tr>
+                                                    <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Transactions</td>
+                                                </tr>
+                                            </table>
+                                            <table width="100%" cellpadding="0" cellspacing="0" class="detailTable twoColumn">
+                                                <thead>
+                                                    <tr>
+                                                        <td>
+                                                            <span>#</span>    
+                                                        </td>
+                                                        <td>
+                                                            <span>Transaction ID</span>    
+                                                        </td>
+                                                        <td>
+                                                            <span>Bank</span>    
+                                                        </td>
+                                                        <td>
+                                                            <span>Amount</span>    
+                                                        </td>
+                                                        <td>
+                                                            <span>Mode</span>    
+                                                        </td>
+                                                        <td>
+                                                            <span>Status</span>    
+                                                        </td>
+                                                        <td>
+                                                            <span>Consumed</span>    
+                                                        </td>
+                                                        <td>
+                                                            <span>Transaction Date</span>    
+                                                        </td>
+                                                    </tr>
+                                                </thead>
+                                                    <?php foreach ($studentTransaction as $key => $value): ?>
+                                                        <tr>
+                                                            <td><?= ++$key; ?></td>
+                                                            <td><?= $value['transaction_id']; ?></td>
+                                                            <td><?= $value['type'] ?></td>
+                                                            <td><?= $value['amount'] ?></td>
+                                                            <td><?= $value['payment_mode'] ?></td>
+                                                            <td><?= $value['status'] ?></td>
+                                                            <td><?= $value['is_consumed'] == 1 ? 'Yes' : 'No' ?></td>
+                                                            <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
+                                                        </tr>
+                                                    <?php endforeach; ?>
+                                            </table></td>
+                                    </tr>
+                                </table>
+                            <?php endif; ?>
 
                             <!--....................-->
 

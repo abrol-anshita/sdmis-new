@@ -72,6 +72,7 @@ class HomeController extends AppController
                     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ]);
         $studentAddress = \common\models\StudentAddress::getStudentAddress($this->studentId);
+        $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($this->studentId);
         return $this->renderAjax('_print-form', [
                     'subjects' => $subjects,
                     'studentPreviousSubjects' => $studentPreviousSubjects,
@@ -79,7 +80,8 @@ class HomeController extends AppController
                     'studentExamCentes' => $studentExamCentes,
                     'studentDocuments' => $studentDocuments,
                     'studentFees' => $studentFees,
-                    'studentAddress' => $studentAddress
+                    'studentAddress' => $studentAddress,
+                    'studentTransaction' => $studentTransaction
         ]);
         
     }
