@@ -21,7 +21,7 @@ class EserviceController extends AppController
     {
 
         $parentAction = parent::beforeAction($action);
-        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 0 && !in_array($action->id, ['add-subject', 'duplicate-document', 'get-address', 'eservice-payment-receipt', 'update-details','other-details-change', 'photograph-change'])) {
+        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 0 && !in_array($action->id, ['add-subject', 'duplicate-document', 'get-address', 'eservice-payment-receipt', 'update-details','other-details-change', 'photograph-change', 'update-dob'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
 
@@ -314,24 +314,25 @@ class EserviceController extends AppController
     
     
     private function fetchPreviousDetails($eserviceId){
-        $name = Yii::$app->student->identity->name;
-        $fname = Yii::$app->student->identity->father_name;
-        $mname = Yii::$app->student->identity->mother_name;
-       
+        
         $previous_name = '';
         if(in_array($eserviceId, [\common\models\Eservice::NAME_CORRECTION, \common\models\Eservice::NAME_CHANGE])){
-            $previous_name = $name;
+            $previous_name = Yii::$app->student->identity->name;
         }
         
         if(in_array($eserviceId, [\common\models\Eservice::FATHER_NAME_CORRECTION, \common\models\Eservice::FATHER_NAME_CHANGE])){
-            $previous_name = $fname;
+            $previous_name =  Yii::$app->student->identity->father_name;
         }
         
         if(in_array($eserviceId, [\common\models\Eservice::MOTHER_NAME_CORRECTION, \common\models\Eservice::MOTHER_NAME_CHANGE])){
-            $previous_name = $mname;
+            $previous_name = Yii::$app->student->identity->mother_name;
         }
         if(in_array($eserviceId, [\common\models\Eservice::GUARDIAN_NAME_CHANGE, \common\models\Eservice::GUARDIAN_NAME_CORRECTION])){
-            $previous_name = $gname;
+            $previous_name = Yii::$app->student->identity->guardian_name;
+        }
+        
+        if(in_array($eserviceId, [\common\models\Eservice::DOB_CORRECTION,])){
+            $previous_name = Yii::$app->student->identity->date_of_birth;
         }
         return $previous_name;
     }
@@ -494,6 +495,69 @@ class EserviceController extends AppController
                     'guid' => $guid, 
                     'title' => $title,
                     'studentDocuments' => $studentDocuments,
+        ]);
+    }
+    
+    public function actionUpdateDob($guid){
+        $payStatus = Yii::$app->student->identity->pay_status;
+        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
+           //throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+        $eserviceModel = Eservice::findByGuid($guid);
+        $title = $eserviceModel['title'];
+        $eserviceId = $eserviceModel['id'];
+        
+        //Fetching Previous Details
+        $previous_dob = $this->fetchPreviousDetails($eserviceId);
+        
+        $model = new \frontend\models\eservices\DobCorrectionForm;
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() && $model->validateCorrection()) {
+            $postParams = Yii::$app->request->post();
+            $model->load(Yii::$app->request->post());
+            $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
+            
+            if ($model->validate()) {
+                $media_id = $model->uploadFile();
+                if($media_id > 0){
+                    $eserviceId = $model->correction_type;
+                    $noOfUnits = 1;
+                    $params = [];
+                    $studentData = [];
+
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+                    // Save Student Fee & Student Fee Detail
+                    $feesData = array();
+                    $feesData = $eserviceFees;
+                    $feesData[\common\models\FeeDetail::CORRECTION_FEE] = $eserviceFees['eservice_fee'];
+                    unset($feesData['eservice_fee']);
+                    $temp = array();
+                    $temp['eservice_id'] = $eserviceId;
+                    $temp['student_id'] = Yii::$app->student->identity->id;
+                    $temp['media_id'] = $media_id;
+                    $temp['previous_details'] = $postParams['DobCorrectionForm']['previous_details'];
+                    $temp['updated_details'] = $postParams['DobCorrectionForm']['new_details'];
+                    $studentEservices[] = $temp;
+                    
+                    $feesData['otherDetails'] = json_encode($studentEservices);
+                    $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                    $params['student_fee_id'] = $studentFeeId;
+                    $params['no_of_units'] = $noOfUnits;
+                    $params['payment_method'] = $postParams['paymentMethod'];
+                    $params['fees'] = $eserviceFees['totalFees'];
+                    $this->setSession($params);
+                    $this->redirect('/payment/payu-eservice-payment');
+                }else{
+                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+                }
+                
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        return $this->render('dob_correction', [
+                    'model' => $model,
+                    'guid' => $guid, 
+                    'title' => $title,
+                    'previous_dob' => $previous_dob
         ]);
     }
 

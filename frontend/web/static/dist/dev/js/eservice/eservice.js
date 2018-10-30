@@ -10,8 +10,16 @@ EserviceController.CreateUpdate = (function ($) {
     
     var attachEvents = function () {
         checkEnrollmentNo();
+        prev_dob = $(".previous_dob").val();
+        $(".date_of_birth").datepicker({
+            format: 'dd-mm-yyyy',
+            autoclose: true,
+            startDate : prev_dob,
+        });
     };
     
+   
+        
     function checkEnrollmentNo()
     {
         $('#duplicatedocumentform-enrollment_no').on('change', function(e){
