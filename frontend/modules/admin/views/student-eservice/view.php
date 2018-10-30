@@ -122,15 +122,19 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                                     \common\models\Eservice::RELIGION_CHANGE
                                         , common\models\Eservice::PREV_QUALIFICATION_CHANGE))) : 
                                     echo \common\models\ListType::getListTypeName($model->previous_details);
+                                    elseif($model->eservice_id == common\models\Eservice::STUDY_MEDIUM_CHANGE):
+                                        echo \common\models\Medium::getName($model->previous_details);
                                     else :
                                         echo  $model->previous_details; 
                                     endif;
-                            ?>   
+                            ?>     
                         </td>
                         <td>
                             <?php   if( in_array($model->eservice_id, array(
                                     \common\models\Eservice::RELIGION_CHANGE
                                     , common\models\Eservice::PREV_QUALIFICATION_CHANGE))) : echo \common\models\ListType::getListTypeName($model->updated_details);
+                                    elseif($model->eservice_id == common\models\Eservice::STUDY_MEDIUM_CHANGE):
+                                        echo \common\models\Medium::getName($model->updated_details);
                                     else :
                                         echo  $model->updated_details; 
                                     endif;

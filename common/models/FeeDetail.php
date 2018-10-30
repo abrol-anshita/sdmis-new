@@ -37,6 +37,14 @@ class FeeDetail extends BaseFeeDetail
     const EXAM_FEE_PER_SUBJECT = 13;
     const ADDITIONAL_FEE_PER_SUBJECT = 14;
     const PRACTICAL_FEE_PER_SUBJECT = 15;
+    const POSTAL_FEE = 16;
+    const DUPLICATE_DOCUMENT = 17;
+    const CORRECTION_FEE = 18;
+    const CHANGE_FEE = 19;
+    const ADD_SUBJECT = 20;
+    const CHANGE_SUBJECT = 21;
+    const ADD_TOC = 22;
+    
     
     /**
      * @inheritdoc
@@ -164,13 +172,14 @@ class FeeDetail extends BaseFeeDetail
     public static function getEServiceFeeType()
     {
         return [ 
-            'add_subject' => 'Add Subject', 
-            'change_subject' => 'Change Subject', 
-            'add_toc' => 'Add TOC', 
-            'application_form_fee' => 'Application form fees',
-            'postal_fee' => 'Postal fees',
-            'duplicate_document' => 'Duplicate Document',
-            'correction_fee' => 'Correction'
+            self::ADD_SUBJECT => 'Add Subject', 
+            self::CHANGE_SUBJECT => 'Change Subject', 
+            self::ADD_TOC => 'Add TOC', 
+            self::APPLICATION_FORM_FEE => 'Application form fees',
+            self:: POSTAL_FEE => 'Postal fees',
+            self::DUPLICATE_DOCUMENT => 'Duplicate Document',
+            self::CORRECTION_FEE => 'Correction Fee',
+            self::CHANGE_FEE => 'Change Fee'
         ];
     }
 }

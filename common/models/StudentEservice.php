@@ -169,7 +169,10 @@ class StudentEservice extends BaseStudentEservice
                                         Eservice::MOTHER_NAME_CHANGE,
                                         Eservice::MOTHER_NAME_CORRECTION,
                                         Eservice::RELIGION_CHANGE,
-                                        Eservice::PREV_QUALIFICATION_CHANGE))){
+                                        Eservice::PREV_QUALIFICATION_CHANGE,
+                                        Eservice::GUARDIAN_NAME_CHANGE,
+                                        Eservice::GUARDIAN_NAME_CORRECTION.
+                                        Eservice::STUDY_MEDIUM_CHANGE))){
             Yii::$app->email->sendCorrectionChangeSuccessEmail($studentEserviceId);
         }
     }

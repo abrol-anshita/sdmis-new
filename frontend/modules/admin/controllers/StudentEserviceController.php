@@ -191,6 +191,12 @@ class StudentEserviceController extends AdminController
             $studentModel->mother_name = $model->updated_details;
             $studentModel->save();
         }
+        if(in_array($model->eservice_id , array(\common\models\Eservice::GUARDIAN_NAME_CORRECTION,
+                                               \common\models\Eservice::GUARDIAN_NAME_CHANGE,
+                                               ))){
+            $studentModel->guardian_name = $model->updated_details;
+            $studentModel->save();
+        }
         if($model->eservice_id == \common\models\Eservice::RELIGION_CHANGE ){
             $studentModel->religion_id = $model->updated_details;
             $studentModel->save();
@@ -199,6 +205,10 @@ class StudentEserviceController extends AdminController
             $studentModel->previous_qualification_id = $model->updated_details;
             $studentModel->save();
             $this->_updateDocument($model, $studentModel);
+        }
+        if($model->eservice_id == \common\models\Eservice::STUDY_MEDIUM_CHANGE ){
+            $studentModel->medium_code = $model->updated_details;
+            $studentModel->save();
         }
     }
     

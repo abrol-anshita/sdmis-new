@@ -31,7 +31,6 @@ class CorrectionForm extends Model
             [['correction_type', 'previous_details', 'new_details'], 'required'],
             [['supporting_document'],
                 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
-            ['previous_details', 'validateName'],
             ['new_details', 'validateCorrection'],
             ['new_details', 'match', 'pattern' => '/^[^-\s][a-zA-Z_\s-]+$/', 'message' => 'Not a Valid Name'],
 
@@ -70,12 +69,29 @@ class CorrectionForm extends Model
     }
     
     
-    public function validateCorrection() {
-        $correction_types = array(\common\models\Eservice::NAME_CORRECTION, \common\models\Eservice::FATHER_NAME_CORRECTION,\common\models\Eservice::MOTHER_NAME_CORRECTION);
+     public function validateCorrection() {
+        $name = strtoupper(Yii::$app->student->identity->name);
+        $fname = strtoupper(Yii::$app->student->identity->father_name);
+        $mname = strtoupper(Yii::$app->student->identity->mother_name);
+        $gname = strtoupper(Yii::$app->student->identity->guardian_name);
+        
+        $correction_types = array(\common\models\Eservice::NAME_CORRECTION, \common\models\Eservice::FATHER_NAME_CORRECTION,\common\models\Eservice::MOTHER_NAME_CORRECTION, \common\models\Eservice::GUARDIAN_NAME_CORRECTION);
         if(soundex($this->new_details) != soundex($this->previous_details)  && in_array($this->correction_type, $correction_types)){
             $this->addError('new_details', 'This is not a correction, but Change Request');
             return false;
         }
+        
+        if(strtoupper($this->previous_details) == strtoupper($this->new_details)){
+            $this->addError('new_details', 'Previous Name and New name cannot be same');
+            return false;
+        }
+        
+        if(strtoupper($this->new_details) == strtoupper($fname) 
+            && in_array($this->correction_type, [\common\models\Eservice::NAME_CORRECTION, \common\models\Eservice::NAME_CHANGE])){
+            $this->addError('new_details', 'Name and father name cannot be same');
+            return false;
+        }
+        
         return true;
     }
     
