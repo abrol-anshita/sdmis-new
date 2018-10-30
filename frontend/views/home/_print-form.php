@@ -113,116 +113,116 @@ use common\models\Student;
 
                             <!-- Head Section end--> 
                             <!--....................-->
-
-                            <table cellpadding="0" cellspacing="0" width="100%">
-                                <tr>
-                                    <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
-                                            <tr>
-                                                <td width="50%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Permanent Address Details</td>
-                                                <td width="50%" style="background:#e3e4e4; border-left:solid 0.264583333mm #000000; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Correspondence Address Details</td>
-                                            </tr>
-                                        </table>
-                                        <table width="100%" cellpadding="0" cellspacing="0">
-                                            <tr>
-                                                <?php if(!empty($studentAddress) && !empty($studentAddress['permanentAddress'])): ?>
-                                                    <td style="width:49.5%"><table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
-                                                            <tr>
-                                                                <td><strong>House / Flat No</strong> <span>: <?= $studentAddress['permanentAddress']['house_number']; ?> </span></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>Street / Village</strong> <span>: <?= $studentAddress['permanentAddress']['street']; ?>, <?= $studentAddress['permanentAddress']['village']; ?> </span></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>State/UT</strong> <span>: <?= \common\models\location\State::getName($studentAddress['permanentAddress']['state_code']); ?></span></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>District</strong> <span>: <?= \common\models\location\District::getName($studentAddress['permanentAddress']['district_code']); ?> </span></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>Pin Code</strong> <span>: <?= $studentAddress['permanentAddress']['pincode']; ?></span></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>Telephone</strong> <span>: <?= $studentAddress['permanentAddress']['std_code']; ?> <?= $studentAddress['permanentAddress']['telephone'] ? $studentAddress['permanentAddress']['telephone'] : 'N/A'; ?> </span></td>
-                                                            </tr>
-                                                        </table></td>
-                                                <?php endif; ?>
-                                                <td style="width:1%"></td>
-                                                <?php if(!empty($studentAddress) && !empty($studentAddress['correspondenceAddress'])): ?>
-                                                    <td style="width:49.5%"><table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
-                                                            <tr>
-                                                                <td><strong>House / Flat No</strong> <span>: <?= $studentAddress['correspondenceAddress']['house_number']; ?> </span></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>Street / Village</strong> <span>: <?= $studentAddress['correspondenceAddress']['street']; ?>, <?= $studentAddress['correspondenceAddress']['village']; ?> </span></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>State/UT</strong> <span>: <?= \common\models\location\State::getName($studentAddress['correspondenceAddress']['state_code']); ?></span></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>District</strong> <span>: <?= \common\models\location\District::getName($studentAddress['correspondenceAddress']['district_code']); ?> </span></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>Pin Code</strong> <span>: <?= $studentAddress['correspondenceAddress']['pincode']; ?></span></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td><strong>Telephone</strong> <span>: <?= $studentAddress['correspondenceAddress']['std_code']; ?> <?= $studentAddress['correspondenceAddress']['telephone'] ? $studentAddress['correspondenceAddress']['telephone'] : 'N/A'; ?> </span></td>
-                                                            </tr>
-                                                        </table></td>
-                                                    <?php endif; ?>
-                                            </tr>
-                                        </table></td>
-                                </tr>
-                            </table>
-
-                            <!--....................--> 
-                            <!--....................-->
-
-                            <table cellpadding="0" cellspacing="0" width="100%">
-                                <tr>
-                                    <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
-                                            <tr>
-                                                <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Other Details</td>
-                                            </tr>
-                                        </table>
-                                        <table width="100%" cellpadding="0" cellspacing="0" class="detailTable threeColumn">
-                                            <tr>
-                                                <td><strong>Aadhaar No</strong> <span>: <?= Yii::$app->student->identity->aadhaar_number; ?></span></td>
-                                                <td><strong>Mobile No</strong> <span>: <?= Yii::$app->student->identity->mobile_no; ?></span></td>
-                                                <td><strong>Date of Birth</strong> <span>: <?= date('d-m-Y', strtotime(Yii::$app->student->identity->date_of_birth)); ?></span></td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Gender</strong> <span>: <?= Yii::$app->student->identity->gender; ?></span></td>
-                                                <td><strong>Identity Type</strong> <span>: <?= Yii::$app->student->identity->identity_type; ?></span></td>
-                                                <td><strong>Identity No</strong> <span>: <?= Yii::$app->student->identity->identity_no; ?></span></td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Social Category / Caste</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->social_class_id); ?></span></td>
-                                                <td><strong>Disability</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->disability_id); ?></span></td>
-                                                <td><strong>Ex-serviceman</strong> <span>: <?= Yii::$app->student->identity->is_exserviceman == Student::IS_EX_SERVICEMAN_YES ? 'Yes' : 'No';; ?></span></td>
-                                            </tr>
-                                            <tr>
-                                                <td><strong>Orphan</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->orphan_id); ?></span></td>
-                                                <td><strong>Course Applied For</strong> <span>: <?= \common\models\Course::getNameByCode(Yii::$app->student->identity->course_code); ?></span></td>
-                                                <td><strong>Medium of Study</strong> <span>: <?= \common\models\Medium::getName(Yii::$app->student->identity->medium_code); ?></span></td>
-                                            </tr>
-                                            <?php if (Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
+                            <?php if(Yii::$app->student->identity->stream_code < \common\models\Stream::STREAM_3CODE): ?>
+                                <table cellpadding="0" cellspacing="0" width="100%">
+                                    <tr>
+                                        <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
                                                 <tr>
-                                                    <td><strong>Persuing Pilot Licence</strong> <span>: <?= !empty(Yii::$app->student->identity->persuing_pilot_licence) ? 'Yes' : 'No'; ?></span></td>
-                                                    <td><strong>Existing Learner</strong> <span>: <?= !empty(Yii::$app->student->identity->existing_learner) ? 'Yes' : 'No'; ?></span></td>
-                                                    <td><strong>Enrollment No</strong> <span>: <?= Yii::$app->student->identity->enrollment_no ? Yii::$app->student->identity->enrollment_no : 'N/A'; ?></span></td>
+                                                    <td width="50%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Permanent Address Details</td>
+                                                    <td width="50%" style="background:#e3e4e4; border-left:solid 0.264583333mm #000000; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Correspondence Address Details</td>
                                                 </tr>
-                                            <?php } ?>
-                                            <tr>
-                                                <td><strong>Your Previous Qualification</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->previous_qualification_id); ?></span></td>
-                                                <td><strong>Are You Applying Under Part Admission or Dual Enrollment</strong> <span>: <?= Yii::$app->student->identity->part_admission == Student::IS_PART_ADMISSION_YES ? 'Yes' : 'No'; ?></span></td>
-                                                <td><strong></strong> <span></span></td>
-                                            </tr>
+                                            </table>
+                                            <table width="100%" cellpadding="0" cellspacing="0">
+                                                <tr>
+                                                    <?php if(!empty($studentAddress) && !empty($studentAddress['permanentAddress'])): ?>
+                                                        <td style="width:49.5%"><table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
+                                                                <tr>
+                                                                    <td><strong>House / Flat No</strong> <span>: <?= $studentAddress['permanentAddress']['house_number']; ?> </span></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><strong>Street / Village</strong> <span>: <?= $studentAddress['permanentAddress']['street']; ?>, <?= $studentAddress['permanentAddress']['village']; ?> </span></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><strong>State/UT</strong> <span>: <?= \common\models\location\State::getName($studentAddress['permanentAddress']['state_code']); ?></span></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><strong>District</strong> <span>: <?= \common\models\location\District::getName($studentAddress['permanentAddress']['district_code']); ?> </span></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><strong>Pin Code</strong> <span>: <?= $studentAddress['permanentAddress']['pincode']; ?></span></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><strong>Telephone</strong> <span>: <?= $studentAddress['permanentAddress']['std_code']; ?> <?= $studentAddress['permanentAddress']['telephone'] ? $studentAddress['permanentAddress']['telephone'] : 'N/A'; ?> </span></td>
+                                                                </tr>
+                                                            </table></td>
+                                                    <?php endif; ?>
+                                                    <td style="width:1%"></td>
+                                                    <?php if(!empty($studentAddress) && !empty($studentAddress['correspondenceAddress'])): ?>
+                                                        <td style="width:49.5%"><table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
+                                                                <tr>
+                                                                    <td><strong>House / Flat No</strong> <span>: <?= $studentAddress['correspondenceAddress']['house_number']; ?> </span></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><strong>Street / Village</strong> <span>: <?= $studentAddress['correspondenceAddress']['street']; ?>, <?= $studentAddress['correspondenceAddress']['village']; ?> </span></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><strong>State/UT</strong> <span>: <?= \common\models\location\State::getName($studentAddress['correspondenceAddress']['state_code']); ?></span></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><strong>District</strong> <span>: <?= \common\models\location\District::getName($studentAddress['correspondenceAddress']['district_code']); ?> </span></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><strong>Pin Code</strong> <span>: <?= $studentAddress['correspondenceAddress']['pincode']; ?></span></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><strong>Telephone</strong> <span>: <?= $studentAddress['correspondenceAddress']['std_code']; ?> <?= $studentAddress['correspondenceAddress']['telephone'] ? $studentAddress['correspondenceAddress']['telephone'] : 'N/A'; ?> </span></td>
+                                                                </tr>
+                                                            </table></td>
+                                                        <?php endif; ?>
+                                                </tr>
+                                            </table></td>
+                                    </tr>
+                                </table>
+
+                                <!--....................--> 
+                                <!--....................-->
+
+                                <table cellpadding="0" cellspacing="0" width="100%">
+                                    <tr>
+                                        <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
+                                                <tr>
+                                                    <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Other Details</td>
+                                                </tr>
+                                            </table>
+                                            <table width="100%" cellpadding="0" cellspacing="0" class="detailTable threeColumn">
+                                                <tr>
+                                                    <td><strong>Aadhaar No</strong> <span>: <?= Yii::$app->student->identity->aadhaar_number; ?></span></td>
+                                                    <td><strong>Mobile No</strong> <span>: <?= Yii::$app->student->identity->mobile_no; ?></span></td>
+                                                    <td><strong>Date of Birth</strong> <span>: <?= date('d-m-Y', strtotime(Yii::$app->student->identity->date_of_birth)); ?></span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Gender</strong> <span>: <?= Yii::$app->student->identity->gender; ?></span></td>
+                                                    <td><strong>Identity Type</strong> <span>: <?= Yii::$app->student->identity->identity_type; ?></span></td>
+                                                    <td><strong>Identity No</strong> <span>: <?= Yii::$app->student->identity->identity_no; ?></span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Social Category / Caste</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->social_class_id); ?></span></td>
+                                                    <td><strong>Disability</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->disability_id); ?></span></td>
+                                                    <td><strong>Ex-serviceman</strong> <span>: <?= Yii::$app->student->identity->is_exserviceman == Student::IS_EX_SERVICEMAN_YES ? 'Yes' : 'No';; ?></span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Orphan</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->orphan_id); ?></span></td>
+                                                    <td><strong>Course Applied For</strong> <span>: <?= \common\models\Course::getNameByCode(Yii::$app->student->identity->course_code); ?></span></td>
+                                                    <td><strong>Medium of Study</strong> <span>: <?= \common\models\Medium::getName(Yii::$app->student->identity->medium_code); ?></span></td>
+                                                </tr>
+                                                <?php if (Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
+                                                    <tr>
+                                                        <td><strong>Persuing Pilot Licence</strong> <span>: <?= !empty(Yii::$app->student->identity->persuing_pilot_licence) ? 'Yes' : 'No'; ?></span></td>
+                                                        <td><strong>Existing Learner</strong> <span>: <?= !empty(Yii::$app->student->identity->existing_learner) ? 'Yes' : 'No'; ?></span></td>
+                                                        <td><strong>Enrollment No</strong> <span>: <?= Yii::$app->student->identity->enrollment_no ? Yii::$app->student->identity->enrollment_no : 'N/A'; ?></span></td>
+                                                    </tr>
+                                                <?php } ?>
+                                                <tr>
+                                                    <td><strong>Your Previous Qualification</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->previous_qualification_id); ?></span></td>
+                                                    <td><strong>Are You Applying Under Part Admission or Dual Enrollment</strong> <span>: <?= Yii::$app->student->identity->part_admission == Student::IS_PART_ADMISSION_YES ? 'Yes' : 'No'; ?></span></td>
+                                                    <td><strong></strong> <span></span></td>
+                                                </tr>
 
 
-                                        </table></td>
-                                </tr>
-                            </table>
-
+                                            </table></td>
+                                    </tr>
+                                </table>
+                            <?php endif; ?>    
                             <!--....................--> 
 
                             <!--....................-->
