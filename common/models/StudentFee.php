@@ -697,7 +697,7 @@ class StudentFee extends BaseStudentFee
                     $feeDetailsModel->component_amount = $value['totalFee'];
                     $feeDetailsModel->unit_rate = $value['unitRate'];
                     $feeDetailsModel->no_of_unit = $value['noOfUnits'];
-                    $feeDetailsModel->save();
+                    $feeDetailsModel->save(false);
                 }
             }
             return $model->id;
