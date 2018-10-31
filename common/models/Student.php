@@ -419,7 +419,7 @@ class Student extends BaseStudent implements IdentityInterface
                 }
                 else {
                     $isSheetAvailable = $studyCenterSeats['seats_available'] - $studyCenterSeats['seats_consumed'] - $studyCenterSeats['preference1'];
-                    echo $isSheetAvailable; die;
+                    
                     if ($isSheetAvailable <= 0) {
                         $errorMessage = 'Oops! This study center seats occupied. please choose other study center.';
                         continue;
