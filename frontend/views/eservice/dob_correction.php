@@ -51,8 +51,25 @@ $form = ActiveForm::begin([
                                                         'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                     ->textInput(['autofocus' => true, 'placeholder' => 'dd-mm-yyyy', 'class' => 'previous_dob form-control is__form__field','value' => date('d-m-Y',strtotime($previous_dob)), 'readOnly'=>true])
-                                                    ->label('<label class="is__form__label">Previous Name</label>');
+                                                    ->label('<label class="is__form__label">Previous DOB</label>');
                                             ?>
+                                            <?php 
+                                                $startDate =  date("01-m-Y", strtotime($previous_dob));
+                                                $endDate =  date("t-m-Y", strtotime($previous_dob));
+                                            ?>
+                                            <?=
+                                                $form->field($model, 'start_date') 
+                                                ->hiddenInput(['class' => 'start_date form-control is__form__field','value' => $startDate, 'readOnly'=>true])
+                                                ->label(false)
+                                                ;
+                                            ?>
+                                            <?=
+                                                $form->field($model, 'end_date') 
+                                                ->hiddenInput(['class' => 'end_date form-control is__form__field','value' => $endDate, 'readOnly'=>true])
+                                                ->label(false)
+                                                ;
+                                            ?>
+                                                    
                                         </div>
                                          <div class="col-12">                 
                                             <?=
@@ -60,7 +77,7 @@ $form = ActiveForm::begin([
                                                         'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => ' is__form__label is__form__label__required']])
                                                     ->textInput(['autofocus' => true, 'placeholder' => 'dd-mm-yyyy', 'class' => 'date_of_birth form-control is__form__field'])
-                                                    ->label('<label class="is__form__label">New Name</label>');
+                                                    ->label('<label class="is__form__label">New DOB</label>');
                                             ?>
                                         </div>
                                         <div class="col-12">

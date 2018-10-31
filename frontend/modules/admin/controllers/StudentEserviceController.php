@@ -178,25 +178,25 @@ class StudentEserviceController extends AdminController
         if(in_array($model->eservice_id , array(\common\models\Eservice::NAME_CORRECTION,
                                                \common\models\Eservice::NAME_CHANGE,
                                                ))){
-            $studentModel->name = $model->updated_details;
+            $studentModel->name = strtoupper(trim($model->updated_details));
             $studentModel->save();
         }
         if(in_array($model->eservice_id , array(\common\models\Eservice::FATHER_NAME_CORRECTION,
                                                \common\models\Eservice::FATHER_NAME_CHANGE,
                                                ))){
-            $studentModel->father_name = $model->updated_details;
+            $studentModel->father_name = strtoupper(trim($model->updated_details));
             $studentModel->save();
         }
         if(in_array($model->eservice_id , array(\common\models\Eservice::MOTHER_NAME_CORRECTION,
                                                \common\models\Eservice::MOTHER_NAME_CHANGE,
                                                ))){
-            $studentModel->mother_name = $model->updated_details;
+            $studentModel->mother_name = strtoupper(trim($model->updated_details));
             $studentModel->save();
         }
         if(in_array($model->eservice_id , array(\common\models\Eservice::GUARDIAN_NAME_CORRECTION,
                                                \common\models\Eservice::GUARDIAN_NAME_CHANGE,
                                                ))){
-            $studentModel->guardian_name = $model->updated_details;
+            $studentModel->guardian_name = strtoupper(trim($model->updated_details));
             $studentModel->save();
         }
         if($model->eservice_id == \common\models\Eservice::RELIGION_CHANGE ){
@@ -215,16 +215,27 @@ class StudentEserviceController extends AdminController
             $studentModel->medium_code = $model->updated_details;
             $studentModel->save();
         }
+        
+       if(in_array($model->eservice_id , array(\common\models\Eservice::DOB_CORRECTION,
+                                               \common\models\Eservice::DOB_CHANGE,
+                                               ))){
+            $studentModel->date_of_birth = date('Y-m-d', strtotime($model->updated_details));
+            $studentModel->save();
+            $this->_updateDocument($model, $studentModel);
+        }
     }
     
     
     private function _updateDocument($model, $studentModel){
-         if(in_array($model->eservice_id , array(\common\models\Eservice::PREV_QUALIFICATION_CHANGE, \common\models\Eservice::PHOTOGRAPH_CHANGE))){
+         if(in_array($model->eservice_id , array(\common\models\Eservice::PREV_QUALIFICATION_CHANGE, \common\models\Eservice::PHOTOGRAPH_CHANGE, \common\models\Eservice::DOB_CORRECTION))){
             if($model->eservice_id == \common\models\Eservice::PREV_QUALIFICATION_CHANGE ){
                 $type = \common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE;
             }
             if($model->eservice_id == \common\models\Eservice::PHOTOGRAPH_CHANGE ){
                 $type = \common\models\StudentDocument::PHOTO;
+            }
+            if($model->eservice_id == \common\models\Eservice::DOB_CORRECTION ){
+                $type = \common\models\StudentDocument::BIRTH_CERTIFICATE;
             }
             $queryParams = [
                 'type' => $type,
