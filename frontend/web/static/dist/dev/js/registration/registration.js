@@ -1657,7 +1657,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 return false;
             }
             getCalendar({
-                nextMonth: nextMonth
+                month: nextMonth
             });
         });
         $('.calendar__view').on('click', '.prev__month', function () {
@@ -1666,7 +1666,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 return false;
             }
             getCalendar({
-                prevMonth: prevMonth
+                month: prevMonth
             });
         });
         var error = false;

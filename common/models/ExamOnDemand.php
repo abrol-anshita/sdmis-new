@@ -209,7 +209,7 @@ class ExamOnDemand extends BaseExamOnDemand {
                 ->leftJoin('subject', 'exam_on_demand.subject_code = subject.code')
                 ->where('exam_on_demand.exam_center_code=:centerCode', [':centerCode' => $centerCode])
                 ->andWhere('exam_on_demand.student_id=:studentId', [':studentId' => Yii::$app->student->identity->id])
-                ->orderBy(['subject.name' => SORT_ASC])
+                ->orderBy(['exam_on_demand.proposed_date' => SORT_ASC])
                 ->asArray()
                 ->all();
         $list = [];

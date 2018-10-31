@@ -642,18 +642,16 @@ class RegistrationController extends AppController {
                 $date = Date('Y-m-d');
                 $month = date("n", strtotime($date));
                 $year = date("Y", strtotime($date));
+                if (!empty($postData['month'])) {
+                    $month = (int)$postData['month'];
+                }
+                if(!empty($studentExamDates) && empty($postData['month'])){
+                    foreach ($studentExamDates as $key => $val) break;
+                    $month = date("n", strtotime($key));
+                }
                 $prevMonth = $month - 1;
                 $nextMonth = $month + 1;
-                if (!empty($postData['nextMonth'])) {
-                    $month = $postData['nextMonth'];
-                    $prevMonth = $month - 1;
-                    $nextMonth = $month + 1;
-                }
-                if (!empty($postData['prevMonth'])) {
-                    $month = $postData['prevMonth'];
-                    $prevMonth = $month - 1;
-                    $nextMonth = $month + 1;
-                }
+                
                 $seats = $examCenterDetail['seats_available'];
                 $calendar = $this->renderPartial('partials/_calendar', [
                     'month' => (int)$month,
