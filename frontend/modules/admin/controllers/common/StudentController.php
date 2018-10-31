@@ -584,7 +584,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 continue;
             }
             
-            if ($studentModel->application_status !== Student::APPLICATION_STATUS_VERIFIED) {
+            if (Yii::$app->user->hasOnDemandMakerRole() && $studentModel->application_status !== Student::APPLICATION_STATUS_VERIFIED) {
                 $messages[] = "Student :- $studentModel->name cannot assign enrollment due to unverified admission.";
                 continue;
             }
