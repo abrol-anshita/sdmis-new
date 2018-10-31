@@ -75,6 +75,9 @@
         background: $info none repeat scroll 0 0;
     }
 }
+.selected__exam__dates {
+    margin-top: 25px;
+}
 .image-covered {
     @include background-size(cover);
     background-position: center center;
