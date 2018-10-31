@@ -77,6 +77,7 @@ $form = ActiveForm::begin([
                                             ?>
                                         </div> 
                                     </div>
+                                    <?= $form->field($model, 'not_stream_one')->hiddenInput()->label(false); ?>
                                     <?php if(Yii::$app->student->identity->existing_learner != 1){ ?>
                                     <div id="previous__subject" data-partAdmission="<?= Yii::$app->student->identity->part_admission ?>" data-pilot="<?= Yii::$app->student->identity->persuing_pilot_licence ?>">
                                         <div class="row">

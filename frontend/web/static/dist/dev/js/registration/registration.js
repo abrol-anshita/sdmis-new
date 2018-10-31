@@ -1364,7 +1364,7 @@ RegistrationController.CreateUpdate = (function ($) {
         
         $('#registrationform-is_toc').on("change", function(){
             var elem = $(this);
-            if(elem.val() == 1){
+            if(elem.val() == 1 || $('#registrationform-not_stream_one').val() == 1){
                 $('#previous__subject').removeClass('hide');
                 $('#previous_board').removeClass('hide');
                 $('#previous_passing_year').removeClass('hide');
@@ -1385,7 +1385,7 @@ RegistrationController.CreateUpdate = (function ($) {
             }
         });
         $('#registrationform-is_toc').trigger("change");
-        
+               
         $('#SubjectDetailForm').on('beforeSubmit', function () {
             var tocCount = 0;
             var subjectCount = 0;

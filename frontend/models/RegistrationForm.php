@@ -173,6 +173,7 @@ class RegistrationForm extends \yii\base\Model {
     
     public $is_toc;
     public $is_self_certificate;
+    public $not_stream_one;
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
@@ -372,11 +373,17 @@ class RegistrationForm extends \yii\base\Model {
             [['previous_theory1', 'previous_theory2', 'previous_theory3', 'previous_theory4', 'previous_theory5',
             'previous_theory5', 'previous_theory7', 'previous_practical1', 'previous_practical2', 'previous_practical3',
             'previous_practical4', 'previous_practical5', 'previous_practical6', 'previous_practical7'], 'number'],
-            [['is_toc'], 'integer'],            
+            [['is_toc', 'not_stream_one'], 'integer'],            
             [['previous_board', 'previous_passing_year', 'previous_roll_number'], 'required','when' => function ($model) {
                     return $model->is_toc == 1;
                 }, 'whenClient' => "function (attribute, value) {
                 return $('#registrationform-is_toc').val() == '1';
+                }"
+                ,  'on' => self::SCENARIO_FOURTH_STEP],
+            [['previous_board', 'previous_passing_year', 'previous_roll_number'], 'required','when' => function ($model) {
+                    return $model->not_stream_one == 1;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-not_stream_one').val() == '1';
                 }"
                 ,  'on' => self::SCENARIO_FOURTH_STEP],
             [['previous_marksheet'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
@@ -455,7 +462,7 @@ class RegistrationForm extends \yii\base\Model {
             , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
             'family_income', 'economically_backward'];
 
-        $scenarios[self::SCENARIO_FOURTH_STEP] = ['is_toc', 'course_code', 'previous_board', 'previous_subject1', 'previous_subject2', 'previous_subject3', 'previous_subject4', 'previous_subject5',
+        $scenarios[self::SCENARIO_FOURTH_STEP] = ['is_toc', 'not_stream_one', 'course_code', 'previous_board', 'previous_subject1', 'previous_subject2', 'previous_subject3', 'previous_subject4', 'previous_subject5',
             'previous_subject6', 'previous_subject7', 'previous_toc1', 'previous_toc2', 'previous_toc3', 'previous_toc4', 'previous_toc5',
             'previous_toc6', 'previous_toc7', 'previous_group_aa', 'previous_group_ab', 'previous_group_b', 'previous_passing_year', 'previous_roll_number', 'previous_other_subject1', 'previous_other_subject2', 'previous_other_subject3',
             'previous_other_subject4', 'previous_other_subject5', 'previous_other_subject6', 'previous_other_subject7'

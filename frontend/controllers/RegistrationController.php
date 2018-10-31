@@ -250,6 +250,11 @@ class RegistrationController extends AppController {
         if (!empty($StudentGuid)) {
             $model->loadSubjectDetail($StudentGuid);
         }
+        if(in_array($this->_studentModel->stream_code, [Stream::STREAM_2CODE, Stream::STREAM_3CODE, Stream::STREAM_4CODE])){
+            $model->not_stream_one = 1;
+        }else{
+           $model->not_stream_one = 0; 
+        }
         $model->scenario = RegistrationForm::SCENARIO_FOURTH_STEP;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
