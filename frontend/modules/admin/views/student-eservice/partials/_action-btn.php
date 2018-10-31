@@ -1,5 +1,8 @@
 <?php
 use common\models\StudentEservice;
+$actionUrl = "/admin/student/view-details"; 
+$params['selectCols'] = array('id','guid');
+$studentModel = \common\models\Student::findById($model->student_id, $params);
 ?>
 <?php if (Yii::$app->user->hasAdminRole() ||  Yii::$app->user->hasSubAdminRole()): ?>
     <div class="action-btn">
@@ -12,5 +15,6 @@ use common\models\StudentEservice;
             <a href="javascript:void(0);" class="button red small pull-right rejectEservice has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Request</a>
 <!--            <a href="javascript:void(0);" class="button grey small pull-right docRequiredEservice has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</a>-->
         <?php endif; ?>
+        <a href="<?php echo isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $studentModel['guid']]): 'javascript:void(0);' ; ?>" class="button blue small pull-right has-margin-right-10" data-guid='<?= $model->guid ?>'> View Student</a>
     </div>
 <?php endif; ?>

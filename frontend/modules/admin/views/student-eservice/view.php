@@ -26,8 +26,17 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                     <li class="danger">
                         <figure  data-fancybox="gallery" href="<?= $model->media->cdn_path ?>">
                             <img src="<?= $model->media->cdn_path ?>" alt="image">
+                            <figcaption>New Document</figcaption>
                         </figure>
                     </li>
+                    <?php if(isset($model->previousMedia->cdn_path) && !empty($model->previousMedia->cdn_path)): ?>
+                    <li class="danger">
+                        <figure  data-fancybox="gallery" href="<?= $model->previousMedia->cdn_path ?>">
+                            <img src="<?= $model->previousMedia->cdn_path ?>" alt="image">
+                             <figcaption>Previous Document</figcaption>
+                        </figure>
+                    </li>
+                    <?php endif; ?>
                 </ul>
             <?php endif; ?>
             
@@ -122,15 +131,19 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                                     \common\models\Eservice::RELIGION_CHANGE
                                         , common\models\Eservice::PREV_QUALIFICATION_CHANGE))) : 
                                     echo \common\models\ListType::getListTypeName($model->previous_details);
+                                    elseif($model->eservice_id == common\models\Eservice::STUDY_MEDIUM_CHANGE):
+                                        echo \common\models\Medium::getName($model->previous_details);
                                     else :
                                         echo  $model->previous_details; 
                                     endif;
-                            ?>   
+                            ?>     
                         </td>
                         <td>
                             <?php   if( in_array($model->eservice_id, array(
                                     \common\models\Eservice::RELIGION_CHANGE
                                     , common\models\Eservice::PREV_QUALIFICATION_CHANGE))) : echo \common\models\ListType::getListTypeName($model->updated_details);
+                                    elseif($model->eservice_id == common\models\Eservice::STUDY_MEDIUM_CHANGE):
+                                        echo \common\models\Medium::getName($model->updated_details);
                                     else :
                                         echo  $model->updated_details; 
                                     endif;
@@ -140,6 +153,18 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                 </tbody>
             </table>
             <?php endif ; ?>
+            <?php if(!empty($studentDocuments[\common\models\StudentDocument::PHOTO]) && $model->eservice_id == \common\models\Eservice::PHOTOGRAPH_CHANGE): ?>
+            <div class="is__review-section--title"><span class="text">Student Photograph</span></div>
+                <ul class="is__review-section__img-wrap">
+                     <li>
+                        <a href="javascript:;">
+                            <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::PHOTO] ?>">
+                                <img src="<?= $studentDocuments[\common\models\StudentDocument::PHOTO] ?>" alt="image" />
+                            </figure>
+                        </a>
+                    </li>
+                </ul>
+            <?php endif; ?>
         </div>
     </div>
 </section>

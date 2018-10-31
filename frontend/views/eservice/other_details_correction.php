@@ -37,6 +37,13 @@ $form = ActiveForm::begin([
                                 <div class="is__form white--bg">
                                     <div class="row"> 
                                         <div class="col-12">
+                                            <?php 
+                                                if($type == common\models\Eservice::STUDY_MEDIUM_CHANGE){
+                                                    $list = \common\models\CourseMedium::getMediumDropdown(Yii::$app->student->identity->course_code);
+                                                }else{
+                                                    $list = \common\models\ListType::getListTypeDropdown($type);
+                                                }
+                                            ?>
                                             <?=
                                                     $form->field($model, 'correction_type', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
@@ -50,7 +57,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'previous_details', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\ListType::getListTypeDropdown($type), ['class' => 'chzn-search chznSearchSingle',  'prompt' => 'Please Select', 'value' => $previous_detail, 'disabled'=>true])
+                                                    ->dropDownList($list, ['class' => 'chzn-search chznSearchSingle',  'prompt' => 'Please Select', 'value' => $previous_detail, 'disabled'=>true])
                                                     ->label('<span class="is__form__label--title">Previous Details</span>');
                                             ?>
                                             <?=

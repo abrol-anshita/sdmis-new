@@ -74,9 +74,11 @@ class StudentEserviceController extends AdminController
     public function actionView($guid)
     {
         $model = $this->findByModel($guid);
-        
+        $data = \common\models\StudentDocument::getDocuments($model->student_id);
+        $studentDocuments = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
         return $this->render('view', [
-                    'model' => $model
+                    'model' => $model,
+                    'studentDocuments' => $studentDocuments,
         ]);
     }
 
@@ -191,6 +193,12 @@ class StudentEserviceController extends AdminController
             $studentModel->mother_name = $model->updated_details;
             $studentModel->save();
         }
+        if(in_array($model->eservice_id , array(\common\models\Eservice::GUARDIAN_NAME_CORRECTION,
+                                               \common\models\Eservice::GUARDIAN_NAME_CHANGE,
+                                               ))){
+            $studentModel->guardian_name = $model->updated_details;
+            $studentModel->save();
+        }
         if($model->eservice_id == \common\models\Eservice::RELIGION_CHANGE ){
             $studentModel->religion_id = $model->updated_details;
             $studentModel->save();
@@ -200,13 +208,23 @@ class StudentEserviceController extends AdminController
             $studentModel->save();
             $this->_updateDocument($model, $studentModel);
         }
+        if($model->eservice_id == \common\models\Eservice::PHOTOGRAPH_CHANGE ){
+            $this->_updateDocument($model, $studentModel);
+        }
+        if($model->eservice_id == \common\models\Eservice::STUDY_MEDIUM_CHANGE ){
+            $studentModel->medium_code = $model->updated_details;
+            $studentModel->save();
+        }
     }
     
     
     private function _updateDocument($model, $studentModel){
-         if(in_array($model->eservice_id , array(\common\models\Eservice::PREV_QUALIFICATION_CHANGE,))){
+         if(in_array($model->eservice_id , array(\common\models\Eservice::PREV_QUALIFICATION_CHANGE, \common\models\Eservice::PHOTOGRAPH_CHANGE))){
             if($model->eservice_id == \common\models\Eservice::PREV_QUALIFICATION_CHANGE ){
                 $type = \common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE;
+            }
+            if($model->eservice_id == \common\models\Eservice::PHOTOGRAPH_CHANGE ){
+                $type = \common\models\StudentDocument::PHOTO;
             }
             $queryParams = [
                 'type' => $type,

@@ -588,8 +588,8 @@ class EmailComponent extends \yii\base\Component
             'date' => date('d-m-Y H:i:s', $transactionModel['created_on']),
             'eservice_type' => $eserviceDetail['title'],
             'request_id' => $eserviceDetail['request_id'],
-            'previous_details' => $eserviceDetail['previous_details'],
-            'new_details' => $eserviceDetail['updated_details'],
+            'previous_details' => isset($eserviceDetail['previous_details'])? $eserviceDetail['previous_details']: '',
+            'new_details' => isset($eserviceDetail['updated_details'])? $eserviceDetail['updated_details'] : '',
             'staticPath' => $this->staticPath,
             'content' => $templateModel['template']
         ];
@@ -600,6 +600,11 @@ class EmailComponent extends \yii\base\Component
             $templateParams['new_details'] = \common\models\ListType::getListTypeName($eserviceDetail['updated_details']);
         }
 
+        if($eserviceDetail['eservice_id'] == \common\models\Eservice::STUDY_MEDIUM_CHANGE){
+            $templateParams['previous_details'] = \common\models\Medium::getName($eserviceDetail['previous_details']);;
+            $templateParams['new_details'] =  \common\models\Medium::getName($eserviceDetail['updated_details']);
+        }
+        
         $emailParams = [
             'toName' => $studentModel->name,
             'toEmail' => $studentModel->email,

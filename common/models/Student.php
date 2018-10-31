@@ -396,6 +396,7 @@ class Student extends BaseStudent implements IdentityInterface
             ],
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
+       $errorMessage = FALSE;
        $studentStudyCenterModel = StudentStudyCenter::findByStudentId($studentModel->id, $params);
        if (!empty($studentStudyCenterModel)) {
             foreach ($studentStudyCenterModel as $studentStudyCenter) {
@@ -411,13 +412,16 @@ class Student extends BaseStudent implements IdentityInterface
                 if ($studentStudyCenter['perference'] == 1) {
                     $isSheetAvailable = $studyCenterSeats['seats_available'] - $studyCenterSeats['seats_consumed'];
                     if ($isSheetAvailable <= 0) {
+                        $errorMessage = 'Oops! This study center seats occupied. please choose other study center.';
                         continue;
                     }
                     return $this->generateFirstStreamEnrollment($studentModel, $studentStudyCenter, TRUE, $perview);
                 }
                 else {
                     $isSheetAvailable = $studyCenterSeats['seats_available'] - $studyCenterSeats['seats_consumed'] - $studyCenterSeats['preference1'];
+                    
                     if ($isSheetAvailable <= 0) {
+                        $errorMessage = 'Oops! This study center seats occupied. please choose other study center.';
                         continue;
                     }
                     
@@ -426,7 +430,9 @@ class Student extends BaseStudent implements IdentityInterface
             }
         }
         
-        return FALSE;
+        return [
+            'error' =>$errorMessage
+        ];
     }
     
     public function generateFirstStreamEnrollment($studentModel, $studyCenterModel, $isFirstPreference, $preview = FALSE)
@@ -456,7 +462,7 @@ class Student extends BaseStudent implements IdentityInterface
         if (empty($blockCode)) {
             throw new \components\exceptions\AppException("Oops! Student block details can not be blank. While generating enrollment number.");
         }
-        
+              
         $buildStr = $studentCenterCode . '' . $academicYearCode . '' . $courseCode;
         $selectParams = [
             'courseCode' => $courseCode,
@@ -477,7 +483,7 @@ class Student extends BaseStudent implements IdentityInterface
             $lastThreeDigit = substr($student['newEnrollment'], -3);
             if ($lastThreeDigit > 500) {
                 $selectParams = [
-                    'selectCols' => 'SUBSTRING(enrollment_no, -3) AS enrollment',
+                    'selectCols' => new \yii\db\Expression('SUBSTRING(enrollment_no, -3) AS enrollment'),
                     'courseCode' => $courseCode,
                     'studyCenterId' => $studyCenterModel['study_center_id'],
                     'streamCode' => $streamCode,
@@ -504,7 +510,7 @@ class Student extends BaseStudent implements IdentityInterface
             if ($lastThreeDigit < 500) {
 
                 $selectParams = [
-                    'selectCols' => 'SUBSTRING(enrollment_no, -3) AS enrollment',
+                    'selectCols' => new \yii\db\Expression('SUBSTRING(enrollment_no, -3) AS enrollment'),
                     'courseCode' => $courseCode,
                     'studyCenterId' => $studyCenterModel['study_center_id'],
                     'streamCode' => $streamCode,

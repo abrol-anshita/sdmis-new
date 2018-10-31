@@ -37,12 +37,22 @@
                                                                                                        common\models\Eservice::FATHER_NAME_CORRECTION,
                                                                                                        common\models\Eservice::FATHER_NAME_CHANGE,
                                                                                                        common\models\Eservice::MOTHER_NAME_CORRECTION,
-                                                                                                       common\models\Eservice::MOTHER_NAME_CHANGE,])){
+                                                                                                       common\models\Eservice::MOTHER_NAME_CHANGE,
+                                                                                                       common\models\Eservice::GUARDIAN_NAME_CHANGE,
+                                                                                                       common\models\Eservice::GUARDIAN_NAME_CORRECTION])){
                                                                        $url = "/eservice/update-details?guid=".$eservice['guid'] ;
                                                                    }
-                                                                   else if(in_array($eservice['id'], [common\models\Eservice::RELIGION_CHANGE,  common\models\Eservice::PREV_QUALIFICATION_CHANGE
+                                                                   else if(in_array($eservice['id'], [common\models\Eservice::RELIGION_CHANGE,
+                                                                                                       common\models\Eservice::PREV_QUALIFICATION_CHANGE,
+                                                                                                       common\models\Eservice::STUDY_MEDIUM_CHANGE
                                                                                                       ])){
                                                                        $url = "/eservice/other-details-change?guid=".$eservice['guid'] ;
+                                                                   }
+                                                                   else if($eservice['id'] == common\models\Eservice::PHOTOGRAPH_CHANGE )                                                                                                     {
+                                                                       $url = "/eservice/photograph-change?guid=".$eservice['guid'] ;
+                                                                   }
+                                                                   else if($eservice['id'] == common\models\Eservice::DOB_CORRECTION )                                                                                                     {
+                                                                       $url = "/eservice/update-dob?guid=".$eservice['guid'] ;
                                                                    }
                                                                    else{
                                                                        $url = "/eservice/duplicate-document?guid=".$eservice['guid'] ;
