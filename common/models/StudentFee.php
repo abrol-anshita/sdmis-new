@@ -178,7 +178,7 @@ class StudentFee extends BaseStudentFee
         $onDemandSubjects = \common\models\ExamOnDemand::findByStudentId($studentModel->id, [
                     'resultCount' => 'all'
         ]);
-
+        
         if (empty($subjects)) {
             throw new \components\exceptions\AppException('Subjects Not found !!');
         }
@@ -191,9 +191,15 @@ class StudentFee extends BaseStudentFee
         $totalSubjectCount = $mainSubjectsCount + $previousTocSubjectsCount;
         $onDemandSubjectsCount = count($onDemandSubjects);
         $lateDays = self::calculateLateDays($studentId);
+        $countExamCenterChange = 0;
         $list = [];
         $totalFees = 0;
         $lateFees = 0;
+        if(!empty($onDemandSubjects)){
+            $examcenters = \yii\helpers\ArrayHelper::getColumn($onDemandSubjects, 'exam_center_code');
+            $uniqueExamCenters = array_unique($examcenters);
+            $countExamCenterChange = count($uniqueExamCenters) - 1;
+        }
         if($studentModel->stream_code >= Stream::STREAM_3CODE && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES){
             $changeSubjectCount = 0;
         }
@@ -439,6 +445,12 @@ class StudentFee extends BaseStudentFee
                     $list[$value['fee_type']][] = $amount = ($value['amount'] * $changeSubjectCount);
                     $list[$value['fee_type']][] = $value['amount'];
                     $list[$value['fee_type']][] = $changeSubjectCount;
+                    $totalFees += $amount;
+                }
+                if ($value['fee_type'] == FeeDetail::CHANGE_EXAMC_ENTER && $countExamCenterChange > 0) {
+                    $list[$value['fee_type']][] = $amount = ($value['amount'] * $countExamCenterChange);
+                    $list[$value['fee_type']][] = $value['amount'];
+                    $list[$value['fee_type']][] = $countExamCenterChange;
                     $totalFees += $amount;
                 }
                 if ($value['fee_type'] == FeeDetail::APPLICATION_FORM_FEE) {

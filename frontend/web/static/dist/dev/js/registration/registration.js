@@ -1617,7 +1617,7 @@ RegistrationController.CreateUpdate = (function ($) {
                         $('#subjectModal').modal('hide');
                         var nextMonth = $('.next__month').data('id');
                         getCalendar({
-                            nextMonth: nextMonth - 1
+                            month: nextMonth - 1
                         });
                     }
                     if(data.status == 0){
@@ -1644,7 +1644,7 @@ RegistrationController.CreateUpdate = (function ($) {
                             $('#subjectModal').modal('hide');
                             var nextMonth = $('.next__month').data('id');
                             getCalendar({
-                                nextMonth: nextMonth - 1
+                                month: nextMonth - 1
                             });
                         }
                     }
