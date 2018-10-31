@@ -1716,16 +1716,19 @@ class RegistrationForm extends \yii\base\Model {
 
     }
 
-    public function loadExamCenter() {
-        $StudentGuid = Yii::$app->student->identity->guid;
-        if (!empty($StudentGuid)) {
-            $student = \common\models\Student::findByGuid($StudentGuid);
-
-            $this->exam_center_country = $student['exam_center_country'];
-            $this->exam_center_state = $student['exam_center_state'];
-            $this->exam_center_district = $student['exam_center_district'];
-            $this->exam_center = $student['exam_center'];
+    public function loadExamCenter($studentId) 
+    {
+        $studentExams = \common\models\ExamOnDemand::findByStudentId($studentId, [
+                'orderBy' => ['proposed_date' => SORT_ASC]
+        ]);
+        if(empty($studentExams)){
+            return false;
         }
+        $examCenterModel = \common\models\ExamCenter::findByCode($studentExams['exam_center_code']);
+        $this->exam_center = $studentExams['exam_center_code'];
+        $this->exam_center_country = $examCenterModel['country_code'];
+        $this->exam_center_state = $examCenterModel['state_code'];
+        $this->exam_center_district = $examCenterModel['district_code'];
     }
 
     public function postExamCenter() {
@@ -1734,11 +1737,16 @@ class RegistrationForm extends \yii\base\Model {
             $student = \common\models\Student::findByGuid($StudentGuid, [
                         'resultFormat' => 'object'
             ]);
-            $student->exam_center_country = $this->exam_center_country;
-            $student->exam_center_state = $this->exam_center_state;
-            $student->exam_center_district = $this->exam_center_district;
-            $student->exam_center = $this->exam_center;
-            $student->regional_code = \common\models\ExamCenter::findByRegionalCode($this->exam_center);
+            
+            $studentExams = \common\models\ExamOnDemand::findByStudentId($student->id, [
+                'orderBy' => ['proposed_date' => SORT_ASC]
+            ]);
+
+            if(empty($studentExams)){
+                throw new \components\exceptions\AppException('Please select exam date for atleast one subject');
+            }
+            
+            $student->regional_code = \common\models\ExamCenter::findByRegionalCode($studentExams['exam_center_code']);
             if (Yii::$app->student->identity->form_step < 4) {
                 if (Yii::$app->student->identity->existing_learner == 1) {
                     $student->form_step = 5;
@@ -1747,7 +1755,6 @@ class RegistrationForm extends \yii\base\Model {
                 }
                 
             }
-//            print"<pre>";print_r($student);die;
             $student->save();
         }
     }

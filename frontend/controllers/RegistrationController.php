@@ -281,7 +281,7 @@ class RegistrationController extends AppController {
         $StudentGuid = $this->_studentModel->guid;
 
         $model = new \frontend\models\RegistrationForm;
-        $model->loadExamCenter();
+        $model->loadExamCenter($this->studentId);
         $model->scenario = RegistrationForm::SCENARIO_FIFTH_STEP;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
@@ -665,9 +665,13 @@ class RegistrationController extends AppController {
                     'prevMonth' => $prevMonth,
                     'studentModel' => $this->_studentModel,
                 ]);
+                $selectedExamDates = $this->renderPartial('partials/_selected-exam-dates', [
+                    'studentId' => $this->studentId
+                ]);
                 return [
                     'status' => 1,
-                    'calendar' => $calendar
+                    'calendar' => $calendar,
+                    'selectedExamDates' => $selectedExamDates
                 ];
             } else {
                 return [
@@ -770,10 +774,8 @@ class RegistrationController extends AppController {
             throw new \components\exceptions\AppException('Invalid Args supplied !!');
         }
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-        $model = \common\models\ExamOnDemand::findByKeys([
-                    'examCenterCode' => $postData['centerId'],
-                    'subjectCode' => $postData['subjectCode'],
-                    'proposeDate' => $postData['date'],
+        $id = Yii::$app->security->validateData($postData['id'], Yii::$app->params['hashKey']);
+        $model = \common\models\ExamOnDemand::findById($id, [
                     'studentId' => $this->studentId,
                     'resultFormat' => 'object'
         ]);

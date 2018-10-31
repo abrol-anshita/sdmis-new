@@ -94,6 +94,12 @@ $form = ActiveForm::begin([
 
                                         </div>
                                     </div>
+                                    <div class="row">
+                                        <div class="col-12 selected__exam__dates">
+
+                                        </div>
+                                    </div>
+                                    
                                 </div>
                             </div>
                         </div>

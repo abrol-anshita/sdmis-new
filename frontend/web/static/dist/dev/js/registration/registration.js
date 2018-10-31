@@ -1563,6 +1563,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 success: function (data) {
                     if (data.status == 1) {
                         $('.calendar__view').html(data.calendar);
+                        $('.selected__exam__dates').html(data.selectedExamDates);
                     }
                 }
             });
@@ -1627,11 +1628,9 @@ RegistrationController.CreateUpdate = (function ($) {
             });
         });
 
-        $('.calendar__view').on('click', '.selected__subject', function () {
-            var subject = $(this).data('code');
-            var date = $(this).data('date');
-            var centerId = $('#registrationform-exam_center').val();
-            if (!subject || !centerId || !date) {
+        $('.selected__exam__dates').on('click', '.selected__subject', function () {
+            var id = $(this).data('id');
+            if (!id) {
                 return false;
             }
             var result = confirm("Are you sure you want to De-Select this date!!");
@@ -1639,7 +1638,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 $.ajax({
                     url: 'delete-main-subject',
                     method: 'post',
-                    data: {subjectCode: subject, centerId: centerId, date: date},
+                    data: {id: id},
                     success: function (data) {
                         if (data.status == 1) {
                             $('#subjectModal').modal('hide');
