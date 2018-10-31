@@ -17,6 +17,9 @@ class ExamCenter extends BaseExamCenter
     
     const IS_PUBLIC_EXAM_CENTER_YES = 1;
     const IS_PUBLIC_EXAM_CENTER_NO = 0;
+    
+    const NIOS_HQ_CODE = 10000;
+    const NIOS_HQ_NAME = 'NIOS, HQ (NOIDA), Delhi/NCR';
 
     /**
      * @inheritdoc
@@ -113,6 +116,12 @@ class ExamCenter extends BaseExamCenter
         if ($examCenterModel !== NULL) {
             foreach ($examCenterModel as $examCenter) {
                 $list[$examCenter['code']] = $examCenter['name'];
+            }
+        }
+        if(!empty($params['districtCode'])){
+            $districtModel = \common\models\location\District::findByCode($params['districtCode']);
+            if(!empty($districtModel['state_code']) && $districtModel['state_code'] == \common\models\location\State::DELHI_STATE){
+                $list[self::NIOS_HQ_CODE] = self::NIOS_HQ_NAME;
             }
         }
        

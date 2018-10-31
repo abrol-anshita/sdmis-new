@@ -3,6 +3,7 @@
 namespace frontend\controllers;
 
 use Yii;
+use common\models\Student;
 /**
  * Description of HomeController
  *
@@ -59,18 +60,19 @@ class HomeController extends AppController
     
     public function actionPrintForm()
     {
-        if(Yii::$app->student->identity->pay_status !== 1){
+        if(Yii::$app->student->identity->pay_status !== Student::PAY_STATUS_PAID){
             throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
         }
         $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($this->studentId);
         $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
         $studentDocuments = \yii\helpers\ArrayHelper::map(\common\models\StudentDocument::getDocuments($this->studentId), 'type', 'cdn_path');
-        $studentFees = \common\models\StudentFee::getStudentFees();
+        $studentFees = \common\models\StudentFee::getStudentFees($this->studentId);
         $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($this->studentId, [
                     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ]);
         $studentAddress = \common\models\StudentAddress::getStudentAddress($this->studentId);
+        $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($this->studentId);
         return $this->renderAjax('_print-form', [
                     'subjects' => $subjects,
                     'studentPreviousSubjects' => $studentPreviousSubjects,
@@ -78,7 +80,8 @@ class HomeController extends AppController
                     'studentExamCentes' => $studentExamCentes,
                     'studentDocuments' => $studentDocuments,
                     'studentFees' => $studentFees,
-                    'studentAddress' => $studentAddress
+                    'studentAddress' => $studentAddress,
+                    'studentTransaction' => $studentTransaction
         ]);
         
     }

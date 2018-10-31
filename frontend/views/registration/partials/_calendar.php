@@ -63,7 +63,7 @@ if(!empty($studentModel)){
                         //echo $weekday; die;
                         $class = ''; $span = '';
                         if (ArrayHelper::keyExists($date, $studentExamDates)) {
-                            $span = '<span class="badge-area selected__subject" data-date='. $date .' data-code= '.$studentExamDates[$date][0].'>' . $studentExamDates[$date][1] . ' </span>';
+                            $span = '<span class="badge-area" data-date='. $date .' data-code= '.$studentExamDates[$date][0].'>' . $studentExamDates[$date][1] . ' </span>';
                             $class = "purpose";
                         }elseif (ArrayHelper::keyExists($date, $examCenterDates)) {
                             if(!empty($currentDatePlusDays) && $date < $currentDatePlusDays){

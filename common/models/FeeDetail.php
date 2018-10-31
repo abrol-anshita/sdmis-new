@@ -45,6 +45,7 @@ class FeeDetail extends BaseFeeDetail
     const CHANGE_SUBJECT = 21;
     const ADD_TOC = 22;
     const CHANGE_PHOTOGRAPH = 23;
+    const CHANGE_EXAMC_ENTER = 24;
     
     
     /**
@@ -166,7 +167,8 @@ class FeeDetail extends BaseFeeDetail
             self::REGISTRATION_FEE_PER_SUBJECT => 'Registration fees',
             self::EXAM_FEE_PER_SUBJECT => 'Exam fees',
             self::ADDITIONAL_FEE_PER_SUBJECT => 'Additional/Change of subject fees',
-            self::PRACTICAL_FEE_PER_SUBJECT => 'Practical fees'
+            self::PRACTICAL_FEE_PER_SUBJECT => 'Practical fees',
+            self::CHANGE_EXAMC_ENTER => 'Change of exam center'
         ];
     }
     

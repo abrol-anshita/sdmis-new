@@ -37,10 +37,11 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                     </figure>
                 </div>
                 <?php $blockCode = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);?>
+                <?php $blockName = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
                 <div class="streams__wrapper-stream">
                     <ul class="nav nav-tabs main--tabs">
                         <li class="nav-item">
-                            <a class="nav-link active" data-toggle="tab" href="#tab1">Stream 1 (Block <?= $blockCode; ?>) </a>
+                            <a class="nav-link active" data-toggle="tab" href="#tab1">Stream 1 (<?= $blockName; ?>) </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" data-toggle="tab" href="#tab2">On Demand</a>
@@ -73,7 +74,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     <?php if (Yii::$app->student->isGuest): ?>
                                     
                                         <div class="sub-content--area first" id ="sub11C">
-                                            <h4 class="text-center">You are registering for Stream 1 (Block <?= $blockCode; ?>)</h4>
+                                            <h4 class="text-center">You are registering for Stream 1 (<?= $blockName; ?>)</h4>
                                             <div class="stream__data">
                                                 <p>After reading the instructions click on the "Register" button in the Stream 1 block <?= $blockCode; ?> section. This will display some other important instructions and a declaration. Read the instructions/declaration and then click on Proceed. The learner can click on Cancel button if he/she does not want to continue the process.</p>
                                                 <div class="is__button--left"> 
@@ -434,11 +435,11 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                     <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/on-demand/ProcessFlow_On-Demand_2018.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
                                                 </div>
                                             </div> 
-                                        <?php //$form = ActiveForm::begin([ 'id' => 'ondemand' ]); ?>
-<!--                                            <input hidden="true" name="stream"  value="3" type="text" />
-                                            <input hidden="true" name="block" value="1" type="text" />-->
-                                            <?php  //echo Yii::$app->student->isGuest ? Html::submitButton('Click here to Register', ['class' => 'button blue']) : '' ?>
-                                        <?php //ActiveForm::end(); ?>
+                                        <?php $form = ActiveForm::begin([ 'id' => 'ondemand' ]); ?>
+                                            <input hidden="true" name="stream"  value="3" type="text" />
+                                            <input hidden="true" name="block" value="1" type="text" />
+                                            <?php  echo Yii::$app->student->isGuest ? Html::submitButton('Click here to Register', ['class' => 'button blue']) : '' ?>
+                                        <?php ActiveForm::end(); ?>
                                     </div>
                                     <?php endif; ?>
                                     <div class="sub-content--area <?= !Yii::$app->student->isGuest ? 'first' : '' ?>" id ="sub22C">

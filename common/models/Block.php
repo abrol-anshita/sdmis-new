@@ -180,4 +180,14 @@ class Block extends BaseBlock
         }
         return $blockCode;
     }
+    
+    public static function getNameByCode($code)
+    {
+        $model = self::findByCode($code);
+        if(empty($model)){
+            return '';
+        }
+        
+        return $model['name'];
+    }
 }

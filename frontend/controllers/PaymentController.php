@@ -396,7 +396,10 @@ class PaymentController extends HomeController
             throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
         }
 
-        return $this->render('thank-you', ['transactionId' => $transactionId]);
+        return $this->render('thank-you', [
+            'transactionId' => $transactionId,
+            'studentModel' => $this->_studentModel
+        ]);
     }
 
     /**

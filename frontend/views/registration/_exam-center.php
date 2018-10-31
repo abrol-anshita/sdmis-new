@@ -21,7 +21,7 @@ $form = ActiveForm::begin([
         <div class="col-12">
             <?= $this->render('partials/_tabs.php', ['examCenter' => 1]) ?>
             <div class="is__section-head">Online Registration Form For Stream <?= Yii::$app->student->identity->stream_code ?> | 
-            <?= \common\models\Course::getNameByCode(Yii::$app->student->identity->course_code) ?></div>
+                <?= \common\models\Course::getNameByCode(Yii::$app->student->identity->course_code) ?></div>
             <div class="is__accordion">
                 <div id="accordion">
                     <div class="card">
@@ -94,6 +94,12 @@ $form = ActiveForm::begin([
 
                                         </div>
                                     </div>
+                                    <div class="row">
+                                        <div class="col-12 selected__exam__dates">
+
+                                        </div>
+                                    </div>
+
                                 </div>
                             </div>
                         </div>

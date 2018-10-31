@@ -281,7 +281,8 @@ class RegistrationController extends AppController {
         $StudentGuid = $this->_studentModel->guid;
 
         $model = new \frontend\models\RegistrationForm;
-        $model->loadExamCenter();
+        $model->loadExamCenter($this->studentId);
+        $model->validateExamCenter($this->_studentModel);
         $model->scenario = RegistrationForm::SCENARIO_FIFTH_STEP;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
@@ -642,18 +643,16 @@ class RegistrationController extends AppController {
                 $date = Date('Y-m-d');
                 $month = date("n", strtotime($date));
                 $year = date("Y", strtotime($date));
+                if (!empty($postData['month'])) {
+                    $month = (int)$postData['month'];
+                }
+                if(!empty($studentExamDates) && empty($postData['month'])){
+                    foreach ($studentExamDates as $key => $val) break;
+                    $month = date("n", strtotime($key));
+                }
                 $prevMonth = $month - 1;
                 $nextMonth = $month + 1;
-                if (!empty($postData['nextMonth'])) {
-                    $month = $postData['nextMonth'];
-                    $prevMonth = $month - 1;
-                    $nextMonth = $month + 1;
-                }
-                if (!empty($postData['prevMonth'])) {
-                    $month = $postData['prevMonth'];
-                    $prevMonth = $month - 1;
-                    $nextMonth = $month + 1;
-                }
+                
                 $seats = $examCenterDetail['seats_available'];
                 $calendar = $this->renderPartial('partials/_calendar', [
                     'month' => (int)$month,
@@ -665,9 +664,13 @@ class RegistrationController extends AppController {
                     'prevMonth' => $prevMonth,
                     'studentModel' => $this->_studentModel,
                 ]);
+                $selectedExamDates = $this->renderPartial('partials/_selected-exam-dates', [
+                    'studentId' => $this->studentId
+                ]);
                 return [
                     'status' => 1,
-                    'calendar' => $calendar
+                    'calendar' => $calendar,
+                    'selectedExamDates' => $selectedExamDates
                 ];
             } else {
                 return [
@@ -770,10 +773,8 @@ class RegistrationController extends AppController {
             throw new \components\exceptions\AppException('Invalid Args supplied !!');
         }
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-        $model = \common\models\ExamOnDemand::findByKeys([
-                    'examCenterCode' => $postData['centerId'],
-                    'subjectCode' => $postData['subjectCode'],
-                    'proposeDate' => $postData['date'],
+        $id = Yii::$app->security->validateData($postData['id'], Yii::$app->params['hashKey']);
+        $model = \common\models\ExamOnDemand::findById($id, [
                     'studentId' => $this->studentId,
                     'resultFormat' => 'object'
         ]);
