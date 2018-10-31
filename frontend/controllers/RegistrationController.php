@@ -282,6 +282,7 @@ class RegistrationController extends AppController {
 
         $model = new \frontend\models\RegistrationForm;
         $model->loadExamCenter($this->studentId);
+        $model->validateExamCenter($this->_studentModel);
         $model->scenario = RegistrationForm::SCENARIO_FIFTH_STEP;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());

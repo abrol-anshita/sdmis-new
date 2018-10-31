@@ -1730,6 +1730,21 @@ class RegistrationForm extends \yii\base\Model {
         $this->exam_center_state = $examCenterModel['state_code'];
         $this->exam_center_district = $examCenterModel['district_code'];
     }
+    
+    public function validateExamCenter($studentModel)
+    {
+        if(empty($studentModel) || $studentModel->existing_learner == Student::IS_EX_SERVICEMAN_NO){
+            return;
+        }
+        $existingStudentModel = \common\models\ExistingStudent::findByEnrollmentNo($studentModel['enrollment_no']);
+        
+        if(empty($existingStudentModel)){
+            return;
+        }
+        if(!empty($existingStudentModel['PREX'])){
+            throw new \components\exceptions\AppException('SUBJECT AND DATE SELECTION IS ACTIVATED AFTER OCT-2018 RESULT DECLARATION');
+        }
+    }
 
     public function postExamCenter() {
         $StudentGuid = Yii::$app->student->identity->guid;
