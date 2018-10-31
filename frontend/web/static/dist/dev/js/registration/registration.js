@@ -1615,10 +1615,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 success: function (data) {
                     if (data.status == 1) {
                         $('#subjectModal').modal('hide');
-                        var nextMonth = $('.next__month').data('id');
-                        getCalendar({
-                            month: nextMonth - 1
-                        });
+                        location.reload();
                     }
                     if(data.status == 0){
                         $('#subjectModal').modal('hide');
@@ -1643,9 +1640,7 @@ RegistrationController.CreateUpdate = (function ($) {
                         if (data.status == 1) {
                             $('#subjectModal').modal('hide');
                             var nextMonth = $('.next__month').data('id');
-                            getCalendar({
-                                month: nextMonth - 1
-                            });
+                            location.reload();
                         }
                     }
                 });
