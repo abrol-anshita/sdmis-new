@@ -11,10 +11,16 @@ EserviceController.CreateUpdate = (function ($) {
     var attachEvents = function () {
         checkEnrollmentNo();
         prev_dob = $(".previous_dob").val();
+        start_date = $(".start_date").val();
+        end_date = $(".end_date").val();
+        //month_year = prev_dob.substring(3,2);
+       // start_date = '01-'+ month_year;
+        //end_date = '31-' + month_year;
         $(".date_of_birth").datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,
-            startDate : prev_dob,
+            startDate: start_date,
+            endDate : end_date,
         });
     };
     

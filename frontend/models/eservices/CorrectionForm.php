@@ -75,11 +75,27 @@ class CorrectionForm extends Model
         $mname = strtoupper(Yii::$app->student->identity->mother_name);
         $gname = strtoupper(Yii::$app->student->identity->guardian_name);
         
+        $newName = explode(" ", trim($this->new_details));
+        $prevName = explode(" ", trim($this->previous_details));
+        
         $correction_types = array(\common\models\Eservice::NAME_CORRECTION, \common\models\Eservice::FATHER_NAME_CORRECTION,\common\models\Eservice::MOTHER_NAME_CORRECTION, \common\models\Eservice::GUARDIAN_NAME_CORRECTION);
-        if(soundex($this->new_details) != soundex($this->previous_details)  && in_array($this->correction_type, $correction_types)){
+        if((count($newName) != count($prevName))  && in_array($this->correction_type, $correction_types)){
             $this->addError('new_details', 'This is not a correction, but Change Request');
             return false;
         }
+        
+        if(in_array($this->correction_type, $correction_types)){
+            for($i= 0; $i < count($newName) ; $i++){
+                if(soundex($newName[$i]) != soundex($prevName[$i])){
+                    $this->addError('new_details', 'This is not a correction, but Change Request');
+                    return false; 
+                }
+            }
+        }
+//        if(soundex($this->new_details) != soundex($this->previous_details)  && in_array($this->correction_type, $correction_types)){
+//            $this->addError('new_details', 'This is not a correction, but Change Request');
+//            return false;
+//        }
         
         if(strtoupper($this->previous_details) == strtoupper($this->new_details)){
             $this->addError('new_details', 'Previous Name and New name cannot be same');

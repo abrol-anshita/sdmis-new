@@ -173,7 +173,8 @@ class StudentEservice extends BaseStudentEservice
                                         Eservice::GUARDIAN_NAME_CHANGE,
                                         Eservice::GUARDIAN_NAME_CORRECTION.
                                         Eservice::STUDY_MEDIUM_CHANGE,
-                                        Eservice::PHOTOGRAPH_CHANGE))){
+                                        Eservice::PHOTOGRAPH_CHANGE,
+                                        Eservice::DOB_CORRECTION))){
             Yii::$app->email->sendCorrectionChangeSuccessEmail($studentEserviceId);
         }
     }
