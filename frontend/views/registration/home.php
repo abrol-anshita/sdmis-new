@@ -37,10 +37,11 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                     </figure>
                 </div>
                 <?php $blockCode = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);?>
+                <?php $blockName = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
                 <div class="streams__wrapper-stream">
                     <ul class="nav nav-tabs main--tabs">
                         <li class="nav-item">
-                            <a class="nav-link active" data-toggle="tab" href="#tab1">Stream 1 (Block <?= $blockCode; ?>) </a>
+                            <a class="nav-link active" data-toggle="tab" href="#tab1">Stream 1 (<?= $blockName; ?>) </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" data-toggle="tab" href="#tab2">On Demand</a>
@@ -73,7 +74,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     <?php if (Yii::$app->student->isGuest): ?>
                                     
                                         <div class="sub-content--area first" id ="sub11C">
-                                            <h4 class="text-center">You are registering for Stream 1 (Block <?= $blockCode; ?>)</h4>
+                                            <h4 class="text-center">You are registering for Stream 1 (<?= $blockName; ?>)</h4>
                                             <div class="stream__data">
                                                 <p>After reading the instructions click on the "Register" button in the Stream 1 block <?= $blockCode; ?> section. This will display some other important instructions and a declaration. Read the instructions/declaration and then click on Proceed. The learner can click on Cancel button if he/she does not want to continue the process.</p>
                                                 <div class="is__button--left"> 
