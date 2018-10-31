@@ -37,6 +37,7 @@ class Eservice extends BaseEservice {
     const STUDY_MEDIUM_CHANGE = 17;
     const PHOTOGRAPH_CHANGE = 18;
     const DOB_CORRECTION = 19;
+    const DOB_CHANGE = 20;
 
     /**
      * @inheritdoc
