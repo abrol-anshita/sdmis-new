@@ -379,6 +379,45 @@ class Student extends BaseStudent implements IdentityInterface
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['mobileNo' => $mobileNo], $params));
     }
     
+    public function assignEnrollment($preview = FALSE)
+    {
+        try {
+            if ($this->stream_code === Stream::STREAM_1CODE) {
+                $enrollment = new \common\components\enrollment\stream\first\Enrollment;
+                if (!$enrollment->init($this->id, $preview)) {
+                    throw new \components\exceptions\AppException("While creating enrollment number raise error.");
+                }
+                if (!empty($enrollment->error)) {
+                    throw new \components\exceptions\AppException($enrollment->error);
+                }
+                
+                return ($preview) ? $enrollment->output : TRUE;
+            }
+            elseif ($this->stream_code === Stream::STREAM_2CODE) {
+                $enrollment = new \common\components\enrollment\stream\second\Enrollment;
+                if (!$enrollment->init($this->id, $preview)) {
+                    throw new \components\exceptions\AppException("While creating enrollment number raise error.");
+                }
+                if (!empty($enrollment->error)) {
+                    throw new \components\exceptions\AppException($enrollment->error);
+                }
+                return ($preview) ? $enrollment->output : TRUE;
+            }
+            else {
+                $this->generateOtherStreamEnrollment($this->id);
+            }
+
+            (new StudentActivity)->saveLog([
+                'student_id' => $this->id,
+                'application_status' => $this->application_status,
+                'user_by' => Yii::$app->user->id
+            ]);
+        }
+        catch (\Exception $ex) {
+            throw  $ex;
+        }
+    }
+
     public function assignFirstStreamEnrollment($studentId, $perview = FALSE)
     {
         $studentModel = Student::findById($studentId, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
@@ -396,39 +435,69 @@ class Student extends BaseStudent implements IdentityInterface
             ],
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
-       $errorMessage = FALSE;
+      
        $studentStudyCenterModel = StudentStudyCenter::findByStudentId($studentModel->id, $params);
-       if (!empty($studentStudyCenterModel)) {
-            foreach ($studentStudyCenterModel as $studentStudyCenter) {
-                $seatsParams = [
-                    'streamCode' => $studentModel->stream_code,
-                    'blockCode' => $studentModel->block_code,
-                    'academicYearCode' => $studentModel->academic_year_code
-                ];
-                $studyCenterSeats = StudyCenterSeat::findByStudyCenterId($studentStudyCenter['study_center_id'], $seatsParams);
-                if($studyCenterSeats === NULL) {
+       if (empty($studentStudyCenterModel)) {
+          throw new \components\exceptions\AppException('Oops! student not filled study center.'); 
+       }
+       
+        $errorMessage = FALSE;
+        foreach ($studentStudyCenterModel as $studentStudyCenter) {
+            $seatsParams = [
+                'streamCode' => $studentModel->stream_code,
+                'blockCode' => $studentModel->block_code,
+                'academicYearCode' => $studentModel->academic_year_code
+            ];
+            $studyCenterSeats = StudyCenterSeat::findByStudyCenterId($studentStudyCenter['study_center_id'], $seatsParams);
+            if($studyCenterSeats === NULL) {
+                continue;
+            }
+            
+            if ($studentStudyCenter['perference'] == 1) {
+                //Calculating sheets dynamic
+                $allocateSheet = Student::findByParams(\yii\helpers\ArrayHelper::merge($seatsParams, [
+                    'studyCenterId' => $studentStudyCenter['study_center_id'],
+                    'isNotNullEnrollment' => TRUE,
+                    'selectCols' => [
+                        new \yii\db\Expression('COUNT(id) AS totalSheet')
+                    ]
+                ]));
+                
+                $isSheetAvailable = $studyCenterSeats['seats_available'] - $allocateSheet['totalSheet'];
+                //$isSheetAvailable = $studyCenterSeats['seats_available'] - $allocateSheet['seats_consumed'];
+                if ($isSheetAvailable <= 0) {
+                    $errorMessage = 'Oops! This study center seats occupied. please choose other study center.';
                     continue;
                 }
-                if ($studentStudyCenter['perference'] == 1) {
-                    $isSheetAvailable = $studyCenterSeats['seats_available'] - $studyCenterSeats['seats_consumed'];
-                    if ($isSheetAvailable <= 0) {
-                        $errorMessage = 'Oops! This study center seats occupied. please choose other study center.';
-                        continue;
-                    }
-                    return $this->generateFirstStreamEnrollment($studentModel, $studentStudyCenter, TRUE, $perview);
+                return $this->generateFirstStreamEnrollment($studentModel, $studentStudyCenter, TRUE, $perview);
+            }
+            else {
+                
+                $allocateSheet = Student::findByParams(\yii\helpers\ArrayHelper::merge($seatsParams, [
+                    'studyCenterId' => $studentStudyCenter['study_center_id'],
+                    'isNotNullEnrollment' => TRUE,
+                    'selectCols' => [
+                        new \yii\db\Expression('COUNT(id) AS totalSheet')
+                    ]
+                ]));
+                
+                $isSheetAvailable = $studyCenterSeats['seats_available'] - $allocateSheet['totalSheet'];
+                //$isSheetAvailable = $studyCenterSeats['seats_available'] - $studyCenterSeats['seats_consumed'] - $studyCenterSeats['preference1'];
+                if ($isSheetAvailable <= 0) {
+                    $errorMessage = 'Oops! This study center seats occupied. please choose other study center.';
+                    continue;
                 }
-                else {
-                    $isSheetAvailable = $studyCenterSeats['seats_available'] - $studyCenterSeats['seats_consumed'] - $studyCenterSeats['preference1'];
-                    
-                    if ($isSheetAvailable <= 0) {
-                        $errorMessage = 'Oops! This study center seats occupied. please choose other study center.';
-                        continue;
-                    }
-                    
-                    return $this->generateFirstStreamEnrollment($studentModel, $studentStudyCenter, FALSE, $perview);
-                }
+                return $this->generateFirstStreamEnrollment($studentModel, $studentStudyCenter, FALSE, $perview);
             }
         }
+        
+        // Re try to those study center they doesn't have maximum 500 sheets
+         foreach ($studentStudyCenterModel as $studentStudyCenter) {
+             
+         }
+        
+        
+        
         
         throw new \components\exceptions\AppException($errorMessage);
     }

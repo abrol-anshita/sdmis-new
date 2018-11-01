@@ -9,6 +9,7 @@ use common\models\Student;
 use common\models\Stream;
 use common\models\Permission;
 use common\models\StudentActivity;
+use common\components\enrollment\stream\first\Enrollment;
 /**
  * Description of StudentController
  *
@@ -599,23 +600,9 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 $studentModel->application_status = $status;
                 $updateAttr = ['application_status'];
                 if ($studentModel->save(TRUE, $updateAttr)) {
-                    if ($studentModel->stream_code === Stream::STREAM_1CODE) {
-                        (new Student)->assignFirstStreamEnrollment($studentModel->id);
-                    }
-                    elseif ($studentModel->stream_code === Stream::STREAM_2CODE) {
-                        (new Student)->assignSecondStreamEnrollment($studentModel->id);
-                    }
-                    else {
-                        (new Student)->generateOtherStreamEnrollment($studentModel->id);
-                    }
-                    
-                    (new StudentActivity)->saveLog([
-                        'student_id' => $studentModel->id,
-                        'application_status' => $studentModel->application_status,
-                        'user_by' => Yii::$app->user->id
-                    ]);
-                } 
-                
+                    $studentModel->assignEnrollment();
+                }
+
                 $transaction->commit();
             }
             catch (\Exception $ex) {
@@ -708,21 +695,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                     
                     if (empty($model->enrollment_no) && ($model->application_status == Student::APPLICATION_STATUS_APPROVED || $model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED)) {
 
-                        if ($model->stream_code === Stream::STREAM_1CODE) {
-                            if (!(new Student)->assignFirstStreamEnrollment($model->id)) {
-                                throw new \components\exceptions\AppException("Sorry, While creating enrollment number raised error");
-                            }
-                        }
-                        elseif ($model->stream_code === Stream::STREAM_2CODE) {
-                            if (!(new Student)->assignSecondStreamEnrollment($model->id)) {
-                                throw new \components\exceptions\AppException("Sorry, While creating enrollment number raised error");
-                            }
-                        }
-                        else {
-                            if (!(new Student)->generateOtherStreamEnrollment($model->id)) {
-                                throw new \components\exceptions\AppException("Sorry, While creating enrollment number raised error");
-                            }
-                        }
+                        $model->assignEnrollment();
                         
                         $message = 'Admission confirmed';
                         $type = \common\models\Notification::TYPE_CONFIRM_ADMISSION;
@@ -803,18 +776,9 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         $responseData = [];
         try {
             if (empty($model->enrollment_no)) {
-                $studentObj = new Student;
-                if ($model->stream_code == Stream::STREAM_1CODE) {
-                    $responseData = $studentObj->assignFirstStreamEnrollment($model->id, TRUE);
-                }
-                elseif ($model->stream_code == Stream::STREAM_2CODE) {
-                    $responseData = $studentObj->assignSecondStreamEnrollment($model->id, TRUE);
-                }
-                else {
-                    $responseData = $studentObj->generateOtherStreamEnrollment($model->id, TRUE);
-                }
+                $responseData = $model->assignEnrollment(TRUE);
             }
-
+            
             $responseArr['success'] = 0;
             if (!empty($responseData)) {
                 $responseArr['success'] = 1;
