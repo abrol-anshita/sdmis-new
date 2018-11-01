@@ -331,7 +331,7 @@ class EserviceController extends AppController
             $previous_name = Yii::$app->student->identity->guardian_name;
         }
         
-        if(in_array($eserviceId, [\common\models\Eservice::DOB_CORRECTION,])){
+        if(in_array($eserviceId, [\common\models\Eservice::DOB_CORRECTION, \common\models\Eservice::DOB_CHANGE])){
             $previous_name = Yii::$app->student->identity->date_of_birth;
         }
         return $previous_name;
@@ -452,10 +452,12 @@ class EserviceController extends AppController
             $postParams = Yii::$app->request->post();
             $model->load(Yii::$app->request->post());
             $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
+            $model->new_photograph = UploadedFile::getInstance($model, 'new_photograph');
             
             if ($model->validate()) {
                 $media_id = $model->uploadFile();
-                if($media_id > 0){
+                $photograph_id = $model->uploadPhotograph();
+                if($media_id > 0 && $photograph_id > 0){
                     $eserviceId = $model->correction_type;
                     $noOfUnits = 1;
                     $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
@@ -473,6 +475,7 @@ class EserviceController extends AppController
                     $temp['eservice_id'] = $eserviceId;
                     $temp['student_id'] = Yii::$app->student->identity->id;
                     $temp['media_id'] = $media_id;
+                    $temp['previous_media_id'] = $photograph_id;
                     $studentEservices[] = $temp;
                     
                     $feesData['otherDetails'] = json_encode($studentEservices);
@@ -501,7 +504,7 @@ class EserviceController extends AppController
     public function actionUpdateDob($guid){
         $payStatus = Yii::$app->student->identity->pay_status;
         if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
-           throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+           //throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         $eserviceModel = Eservice::findByGuid($guid);
         $title = $eserviceModel['title'];
@@ -509,6 +512,19 @@ class EserviceController extends AppController
         
         //Fetching Previous Details
         $previous_dob = $this->fetchPreviousDetails($eserviceId);
+        
+        if($eserviceId == Eservice::DOB_CORRECTION){
+            $startDate =  date("01-m-Y", strtotime($previous_dob));
+            $endDate =  date("t-m-Y", strtotime($previous_dob));
+        }
+        
+        if($eserviceId == Eservice::DOB_CHANGE){
+            $blockCode = Yii::$app->student->identity->block_code;
+            $academicYearCode = Yii::$app->student->identity->academic_year_code;
+            $courseCode = Yii::$app->student->identity->course_code;
+            $endDate = \common\models\StudentEservice::getMinDOBForBlock($blockCode, $academicYearCode, $courseCode);
+            $startDate = '01-01-1900';
+        }
         
         $model = new \frontend\models\eservices\DobCorrectionForm;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() && $model->validateCorrection()) {
@@ -557,7 +573,9 @@ class EserviceController extends AppController
                     'model' => $model,
                     'guid' => $guid, 
                     'title' => $title,
-                    'previous_dob' => $previous_dob
+                    'previous_dob' => $previous_dob,
+                    'startDate' => $startDate,
+                    'endDate' => $endDate
         ]);
     }
 

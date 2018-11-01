@@ -54,8 +54,8 @@ $form = ActiveForm::begin([
                                                     ->label('<label class="is__form__label">Previous DOB</label>');
                                             ?>
                                             <?php 
-                                                $startDate =  date("01-m-Y", strtotime($previous_dob));
-                                                $endDate =  date("t-m-Y", strtotime($previous_dob));
+//                                                $startDate =  date("01-m-Y", strtotime($previous_dob));
+//                                                $endDate =  date("t-m-Y", strtotime($previous_dob));
                                             ?>
                                             <?=
                                                 $form->field($model, 'start_date') 

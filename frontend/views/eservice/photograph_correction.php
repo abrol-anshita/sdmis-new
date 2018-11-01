@@ -59,7 +59,17 @@ $form = ActiveForm::begin([
                                                 </ul>
                                             <?php endif; ?>
                                         </div>
-                                           
+                                         
+                                       <div class="col-12">
+                                            <?=
+                                                    $form->field($model, 'new_photograph', [
+                                                    'template' => "{label}\n <div class='custom-upload'><input id='newPhotograph' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
+                                                    )
+                                                    ->fileInput(['class' => 'd-none upload',])
+                                                    ->label('<span class="is__form__label--title">New Photograph</span>')
+                                            ?>
+                                        </div>
                                         <div class="col-12">
                                             <?=
                                                     $form->field($model, 'supporting_document', [
@@ -67,7 +77,7 @@ $form = ActiveForm::begin([
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                     )
                                                     ->fileInput(['class' => 'd-none upload',])
-                                                    ->label('<span class="is__form__label--title">New Photograph</span>')
+                                                    ->label('<span class="is__form__label--title">Supporting Document</span>')
                                             ?>
                                         </div>
                                     </div>  

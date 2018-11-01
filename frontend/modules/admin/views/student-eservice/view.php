@@ -26,14 +26,14 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                     <li class="danger">
                         <figure  data-fancybox="gallery" href="<?= $model->media->cdn_path ?>">
                             <img src="<?= $model->media->cdn_path ?>" alt="image">
-                            <figcaption>New Document</figcaption>
+                            <figcaption>Supporting Document</figcaption>
                         </figure>
                     </li>
                     <?php if(isset($model->previousMedia->cdn_path) && !empty($model->previousMedia->cdn_path)): ?>
                     <li class="danger">
                         <figure  data-fancybox="gallery" href="<?= $model->previousMedia->cdn_path ?>">
                             <img src="<?= $model->previousMedia->cdn_path ?>" alt="image">
-                             <figcaption>Previous Document</figcaption>
+                             <figcaption>Document</figcaption>
                         </figure>
                     </li>
                     <?php endif; ?>
