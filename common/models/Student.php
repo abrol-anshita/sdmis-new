@@ -1118,9 +1118,13 @@ class Student extends BaseStudent implements IdentityInterface
 
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-
-            $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 5), 0)+1, 5, 0)) AS newReferenceNo FROM student WHERE course_code = '{$courseCode}' AND regional_code = '{$regional}' AND stream_code = '{$studentModel->stream_code}' AND block_code = '{$studentModel->block_code}' AND academic_year_code = '{$studentModel->academic_year_code}' AND existing_learner = 0) as mu
+            if(in_array($blockCode, [Block::STREAM_3BLOCK_2_CODE, Block::STREAM_4BLOCK_2_CODE])){
+                $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', RPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 5), 4)+1, 5, 0)) AS newReferenceNo FROM student WHERE course_code = '{$courseCode}' AND regional_code = '{$regional}' AND stream_code = '{$studentModel->stream_code}' AND block_code = '{$studentModel->block_code}' AND academic_year_code = '{$studentModel->academic_year_code}' AND existing_learner = 0) as mu
                   SET s.reference_no = mu.newReferenceNo WHERE s.id = $studentId";
+            }else{
+                $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 5), 0)+1, 5, 0)) AS newReferenceNo FROM student WHERE course_code = '{$courseCode}' AND regional_code = '{$regional}' AND stream_code = '{$studentModel->stream_code}' AND block_code = '{$studentModel->block_code}' AND academic_year_code = '{$studentModel->academic_year_code}' AND existing_learner = 0) as mu
+                  SET s.reference_no = mu.newReferenceNo WHERE s.id = $studentId";
+            }
             Yii::$app->db->createCommand($query)->execute();
             $transaction->commit();
         }
