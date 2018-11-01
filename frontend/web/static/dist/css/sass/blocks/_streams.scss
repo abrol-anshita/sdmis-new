@@ -410,9 +410,9 @@
                     }
 
                     &.active {
-                        background: darken($blue,12%) none repeat scroll 0 0 !important;
+                        background: #fb4d66 none repeat scroll 0 0 !important;
                         color: $white !important;
-                        
+                         
                         &:after {
                             content:'';
                             display: block;
@@ -420,7 +420,7 @@
                             height: 0;
                             border-style: solid;
                             border-width: 40px 100px 0 100px;
-                            border-color: #20a9e3 transparent transparent transparent;
+                            border-color: #fb4d66 transparent transparent transparent;
                             position: absolute;
                             bottom: -30px;
                             left: 50%;

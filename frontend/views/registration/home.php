@@ -76,7 +76,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                         <div class="sub-content--area first" id ="sub11C">
                                             <h4 class="text-center">You are registering for Stream 1 (<?= $blockName; ?>)</h4>
                                             <div class="stream__data">
-                                                <p>After reading the instructions click on the "Register" button in the Stream 1 block <?= $blockCode; ?> section. This will display some other important instructions and a declaration. Read the instructions/declaration and then click on Proceed. The learner can click on Cancel button if he/she does not want to continue the process.</p>
+                                                <p>After reading the instructions click on the "Register" button in the Stream 1 <?= $blockName; ?> section. This will display some other important instructions and a declaration. Read the instructions/declaration and then click on Proceed. The learner can click on Cancel button if he/she does not want to continue the process.</p>
                                                 <div class="is__button--left"> 
                                                     <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-1/block-1-nios-admission.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
                                                 </div>
@@ -371,9 +371,194 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                             <h4>Transfer of Credit (TOC)</h4>
                                             <p>Ex-Secondary/Senior Secondary learners of the following Boards of School Education who have passed in at least one subject, but have not qualified in the course, may seek admission in the respective course at NIOS and avail facility of TOC.</p>
                                             <p>A learner should seek Transfer of Credits (TOC) at the time of admission in the subjects which are included in NIOS scheme of studies.</p>
-                                            <div class="is__button--left">
-                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/toc/toc.pdf" target="_blank" class="button orange"><span>Click here for see</span> Transfer of Credit (TOC)</a>
-                                            </div> 
+                                            <p>The learners who had applied for Transfer of Credit (TOC) have to send original failed marksheet mentioning the Reference Number on the back of Mark Sheet to Online Cell, NIOS, Room No. 408, A-24-25, Institutional Area, Sector-62, NOIDA-201309, Uttar Pradesh.</p>
+                                            <div class="theme__accordion">
+                                                <button type="button" class="btn btn-primary" data-toggle="collapse" data-target="#tocSt1"><span>Click here to see</span> Transfer of Credit (TOC)</button>
+                                                <div id="tocSt1" class="collapse mt-4">
+                                                    <div class="data--table">
+                                                        <table class="table table-bordered table-responsive"> 
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td><strong>S.No.</strong></td> 
+                                                                    <td><strong>Code No.</strong></td> 
+                                                                    <td><strong>Name of the Board</strong></td>   
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>1.</td>
+                                                                    <td>0103</td>
+                                                                    <td>Andhra Pradesh Open School Society, Hyderabad, Andhra Pradesh</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>2.</td>
+                                                                    <td>0201</td>
+                                                                    <td>Assam Higher Secondary Education Council, Guwahati, Assam</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>3.</td>
+                                                                    <td>0301</td>
+                                                                    <td>Bihar Intermediate Education Council, Patna, Bihar</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>4.</td>
+                                                                    <td>0302</td>
+                                                                    <td>Bihar School Examination Board, Patna, Bihar</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>5.</td>
+                                                                    <td>0401</td>
+                                                                    <td>Gujarat Secondary & Higher Secondary Education Board, Gandhinagar, Gujarat</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>6.</td>
+                                                                    <td>0502</td>
+                                                                    <td>Haryana Open School, Bhiwani, Haryana</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>7.</td>
+                                                                    <td>0601</td>
+                                                                    <td>Himachal Pardesh Board of School Education, Dharmasala</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>8.</td>
+                                                                    <td>0702</td>
+                                                                    <td>J&K State Open School, Srinagar</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>9.</td>
+                                                                    <td>0801</td>
+                                                                    <td>Department of Pre-Univesity Education, Government of Karnataka</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>10.</td>
+                                                                    <td>0803</td>
+                                                                    <td>Karnataka Open School, Mysore, Karnataka</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>11.</td>
+                                                                    <td>0903</td>
+                                                                    <td>Kerala State Open School, Thiruvananthapuram</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>12.</td>
+                                                                    <td>1001</td>
+                                                                    <td>Madhya Pradesh Board of Secondary Education, Bhopal, Madhya Pradesh</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>13.</td>
+                                                                    <td>1002</td>
+                                                                    <td>M.P. State Open School, Bhopal, Madhya Pradesh</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>14.</td>
+                                                                    <td>1101</td>
+                                                                    <td>Maharashtra State Board of Secondary and Higher Secondary Education, Pune</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>15.</td>
+                                                                    <td>1301</td>
+                                                                    <td>Meghalaya Board of School Education, Meghalaya</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>16.</td>
+                                                                    <td>1601</td>
+                                                                    <td>Punjab School Education Board, Mohali, Punjab</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>17.</td>
+                                                                    <td>1602</td>
+                                                                    <td>Punjab Open School, Punjab</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>18.</td>
+                                                                    <td>1701</td>
+                                                                    <td>Madhyamik Shiksha Board, Ajmer, Rajasthan</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>19.</td>
+                                                                    <td>1702</td>
+                                                                    <td>Rajasthan State Open School, Jaipur, Rajasthan</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>20.</td>
+                                                                    <td>2001</td>
+                                                                    <td>Tripura Board of Secondary Education, Agartala, Tripura West</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>21.</td>
+                                                                    <td>2101</td>
+                                                                    <td>UP Board of Secondary Education, Allahabad, U.P.</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>22.</td>
+                                                                    <td>2201</td>
+                                                                    <td>W.B. Board of Secondary Education, Kolkata, West Bengal</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>23.</td>
+                                                                    <td>2202</td>
+                                                                    <td>West Bengal Council of higher Secondary Education, Kolkata, West Bengal</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>24.</td>
+                                                                    <td>2203</td>
+                                                                    <td>West Bengal Council for Ravindra Open Schooling</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>25.</td>
+                                                                    <td>2601</td>
+                                                                    <td>Jharkhand Academic Council, Ranchi, Jharkhand</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>26.</td>
+                                                                    <td>2801</td>
+                                                                    <td>Goa Board of Secondary and Higher Secondry Education, Goa</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>27.</td>
+                                                                    <td>2901</td>
+                                                                    <td>Chhattisgarh Madhyamik Shiksha Mandal, Raipur, Chhattisgarh</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>28.</td>
+                                                                    <td>2902</td>
+                                                                    <td>Chhattisgarh State Open School, Raipur</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>29.</td>
+                                                                    <td>3401</td>
+                                                                    <td>Uttarakhand Board of Examination, Nainital, Uttarakhand</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>30.</td>
+                                                                    <td>9809</td>
+                                                                    <td>International Baccalaureate - Asia Pacific</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>31.</td>
+                                                                    <td>9901</td>
+                                                                    <td>National Institute of Open Schooling (See Section 2.5)</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>32.</td>
+                                                                    <td>9902</td>
+                                                                    <td>Central Board of Secondary Education (CBSE), Delhi</td> 
+                                                                </tr>
+                                                                <tr> 
+                                                                    <td>33.</td>
+                                                                    <td>9903</td>
+                                                                    <td>Council for the Indian School Certificate Examinations (CISCE), Delhi</td> 
+                                                                </tr>
+                                                                 
+
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div class="is__button--left">
+                                                        <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/toc/toc.pdf" target="_blank" class="button orange"><span>Click here to see</span> Transfer of Credit (TOC)</a>
+                                                    </div>
+                                                </div> 
+                                            </div>
+                                             
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id ="sub17C">
@@ -429,8 +614,8 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     <div class="sub-content--area first" id ="sub21C">
                                         <h4 class="text-center">You are registering for On Demand</h4>
                                         <div class="stream__data">
-                                                <h4>On-line Admission for learners who want to appear under the On Demand Examination System (ODES) of NIOS for Secondary level (Stream-3):</h4>
-                                                <p>stream for On-line admission is open throughout the year for those learners who have already passed the Secondary Examination from the recognised Board and wish to take part admission in one subject or up to 4 subjects for updating their qualification, or learners who had appeared but could not clear, or who were eligible but could not appear in the Public Examination of the Secondary level from any recognised Board and want to appear through On Demand Examination System of NIOS for the Secondary level only and entry requirement of age, address proof as per table 3. The learners may upload the failed marksheet/Admit Card (Hall Ticket) alongwith relevant/supporting document and photograph on appropriate space available in the Online Admission Form for confirmation of the admission. The learners who had applied for Transfer of Credit (TOC) have to send original failed marksheet mentioning the Reference Number on the back of Mark Sheet to Online Cell, NIOS, Room No. 408, A-24-25, Institutional Area, Sector-62, NOIDA-201309, Uttar Pradesh. The Subjects available for appearing through ODES at Secondary level are Hindi (201), English (202), Sanskrit (209), Mathematics (211), Science & Technology (212), Social Science (213), Economics (214), Business Studies (215), Home Science (216), Psychology (222), Indian Culture & Heritage (223), Painting (225) and Data Entry Operations (229).</p>
+                                                <h4>On-line Admission for learners who want to appear under the On Demand Examination System (ODES) of NIOS for Secondary level (Stream-3)or Sr. Secondary level (Stream-4)</h4>
+                                                <p>Stream for On-line admission is open throughout the year for those learners who have already passed the Secondary Examination from the recognised Board and wish to take part admission in one subject or up to 4 subjects for updating their qualification, or learners who had appeared but could not clear, or who were eligible but could not appear in the Public Examination of the Secondary level from any recognised Board and want to appear through On Demand Examination System of NIOS for the Secondary level only and entry requirement of age, address proof as per table 3. The learners may upload the failed marksheet/Admit Card (Hall Ticket) alongwith relevant/supporting document and photograph on appropriate space available in the Online Admission Form for confirmation of the admission. The learners who had applied for Transfer of Credit (TOC) have to send original failed marksheet mentioning the Reference Number on the back of Mark Sheet to Online Cell, NIOS, Room No. 408, A-24-25, Institutional Area, Sector-62, NOIDA-201309, Uttar Pradesh. The Subjects available for appearing through ODES at Secondary level are Hindi (201), English (202), Sanskrit (209), Mathematics (211), Science & Technology (212), Social Science (213), Economics (214), Business Studies (215), Home Science (216), Psychology (222), Indian Culture & Heritage (223), Painting (225) and Data Entry Operations (229).</p>
                                                 <div class="is__button--left"> 
                                                     <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/on-demand/ProcessFlow_On-Demand_2018.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
                                                 </div>
@@ -651,6 +836,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                             <h4>Transfer of Credit (TOC)</h4>
                                             <p>Ex-Secondary/Senior Secondary learners of the following Boards of School Education who have passed in at least one subject, but have not qualified in the course, may seek admission in the respective course at NIOS and avail facility of TOC.</p>
                                             <p>A learner should seek Transfer of Credits (TOC) at the time of admission in the subjects which are included in NIOS scheme of studies.</p>
+                                            <p>The learners who had applied for Transfer of Credit (TOC) have to send original failed marksheet mentioning the Reference Number on the back of Mark Sheet to the concerned Regional Centre.</p>
                                             <div class="is__button--left">
                                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/toc/toc.pdf" target="_blank" class="button orange"><span>Click here for see</span> Transfer of Credit (TOC)</a>
                                             </div> 
