@@ -1635,5 +1635,19 @@ class Student extends BaseStudent implements IdentityInterface
 
         return TRUE;
     }
+    
+    public static function checkUnpaidShortFee($studentId)
+    {
+        $shortFeeStatus = StudentFee::findByStudentId($studentId, [
+            'module' => StudentFee::MODULE_SHORT_FEE,
+            'payStatus' => 0
+        ]);
+        
+        if(empty($shortFeeStatus)){
+            return true;
+        }
+        
+        return false;
+    }
 
 }

@@ -104,13 +104,13 @@ class PaymentController extends HomeController
                 throw new AppException('Sorry, Payment for stream 2 is now closed.');
             }
             
-            $currentDateTime = date('Y-m-d H:i:s');
-            if ($this->_studentModel->stream_code == Stream::STREAM_1CODE 
-                    && $this->_studentModel->block_code == \common\models\Block::STREAM_1BLOCK_1_CODE
-                    && $currentDateTime > Stream::STREAM1_BLOCK1_ENDTIME
-                    ) {
-                throw new AppException('Sorry, Payment for stream 1 Block 1 is now closed.');
-            }
+//            $currentDateTime = date('Y-m-d H:i:s');
+//            if ($this->_studentModel->stream_code == Stream::STREAM_1CODE 
+//                    && $this->_studentModel->block_code == \common\models\Block::STREAM_1BLOCK_1_CODE
+//                    && $currentDateTime > Stream::STREAM1_BLOCK1_ENDTIME
+//                    ) {
+//                throw new AppException('Sorry, Payment for stream 1 Block 1 is now closed.');
+//            }
             
             $transactionModel = new Transaction;
             $orderId = $this->payuObj->createTransactionId();
