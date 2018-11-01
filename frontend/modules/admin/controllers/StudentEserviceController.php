@@ -244,6 +244,13 @@ class StudentEserviceController extends AdminController
             $documentModel = \common\models\StudentDocument::findByStudentId($studentModel->id, $queryParams);
             if ($documentModel === NULL) {
                 throw new \components\exceptions\AppException("Oops! You are trying to access student document doesn't exist or deleted.");
+            }elseif($model->eservice_id == \common\models\Eservice::PHOTOGRAPH_CHANGE){
+                $new_document = $model->previous_media_id;
+                $model->previous_media_id = $documentModel->media_id;
+                if($model->save()) {
+                    $documentModel->media_id = $new_document;
+                    $documentModel->save(); 
+                }
             }else{
                 $model->previous_media_id = $documentModel->media_id;
                 if($model->save()) {

@@ -124,6 +124,7 @@ class StudentEservice extends BaseStudentEservice
                     $model->updated_details = isset($val->updated_details) ? $val->updated_details : '' ;
                     $model->previous_details = isset($val->previous_details) ? $val->previous_details : '' ;
                     $model->media_id = isset($val->media_id) ? $val->media_id : '' ;
+                    $model->previous_media_id = isset($val->previous_media_id) ? $val->previous_media_id : '' ;
                     $model->document = isset($val->document) ? $val->document : '' ;
                     $model->delivery_mode = isset($val->delivery_mode)? $val->delivery_mode: '';
                     $model->student_fees_id = $studentFeeId;
@@ -174,7 +175,8 @@ class StudentEservice extends BaseStudentEservice
                                         Eservice::GUARDIAN_NAME_CORRECTION.
                                         Eservice::STUDY_MEDIUM_CHANGE,
                                         Eservice::PHOTOGRAPH_CHANGE,
-                                        Eservice::DOB_CORRECTION))){
+                                        Eservice::DOB_CORRECTION,
+                                        Eservice::DOB_CHANGE))){
             Yii::$app->email->sendCorrectionChangeSuccessEmail($studentEserviceId);
         }
     }
@@ -239,6 +241,38 @@ class StudentEservice extends BaseStudentEservice
             self::STATUS_APPROVED => 'Approved',
             self::STATUS_REJECTED => 'Rejected',
         ];
+    }
+    
+    public static function getMinDOBForBlock($blockCode, $academicYearCode, $courseCode){
+        $block_1_codes =  array(\common\models\Block::STREAM_1BLOCK_1_CODE, 
+                                           \common\models\Block::STREAM_3BLOCK_1_CODE,
+                                           \common\models\Block::STREAM_4BLOCK_1_CODE,
+                                           \common\models\Block::STREAM_2_BLOCK);
+
+        $block_2_codes = array(\common\models\Block::STREAM_1BLOCK_2_CODE, 
+                                        \common\models\Block::STREAM_3BLOCK_2_CODE,
+                                        \common\models\Block::STREAM_4BLOCK_2_CODE);
+        if(in_array($blockCode, $block_1_codes) && $courseCode == \common\models\Course::SECONDARY){
+            $dayMonth = \common\models\Block::BLOCK_1_DAYMONTH;
+            $year = $academicYearCode - 15;
+        }
+
+        if(in_array($blockCode, $block_2_codes) && $courseCode == \common\models\Course::SECONDARY){
+            $dayMonth = \common\models\Block::BLOCK_2_DAYMONTH;
+            $year = $academicYearCode - 14;
+        }
+
+        if(in_array($blockCode, $block_1_codes) && $courseCode == \common\models\Course::SENIOR_SECONDARY){
+            $dayMonth = \common\models\Block::BLOCK_1_DAYMONTH;
+            $year = $academicYearCode - 14;
+        }
+
+        if(in_array($blockCode, $block_2_codes) && $courseCode == \common\models\Course::SENIOR_SECONDARY){
+            $dayMonth = \common\models\Block::BLOCK_2_DAYMONTH;
+            $year = $academicYearCode - 13;
+        }
+        $dobDate =  $dayMonth . "-" . $year;
+        return $dobDate;
     }
     
 }

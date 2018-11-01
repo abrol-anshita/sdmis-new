@@ -31,6 +31,14 @@ class Block extends BaseBlock
     const STREAM_1BLOCK_1_CODE = 11;
     const STREAM_1BLOCK_2_CODE = 12;
     const STREAM_2_BLOCK = 21;
+    const STREAM_3BLOCK_1_CODE = 31;
+    const STREAM_3BLOCK_2_CODE = 32;
+    const STREAM_4BLOCK_1_CODE = 41;
+    const STREAM_4BLOCK_2_CODE = 42;
+    
+    //Constants for DOB Validation
+    const BLOCK_1_DAYMONTH = '31-07';
+    const BLOCK_2_DAYMONTH = '31-01';
 
     
     /**

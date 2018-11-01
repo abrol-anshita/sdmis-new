@@ -51,7 +51,7 @@
                                                                    else if($eservice['id'] == common\models\Eservice::PHOTOGRAPH_CHANGE )                                                                                                     {
                                                                        $url = "/eservice/photograph-change?guid=".$eservice['guid'] ;
                                                                    }
-                                                                   else if($eservice['id'] == common\models\Eservice::DOB_CORRECTION )                                                                                                     {
+                                                                   else if(in_array($eservice['id'], [common\models\Eservice::DOB_CORRECTION, common\models\Eservice::DOB_CHANGE ]))                                                                                                     {
                                                                        $url = "/eservice/update-dob?guid=".$eservice['guid'] ;
                                                                    }
                                                                    else{

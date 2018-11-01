@@ -81,31 +81,20 @@ class DobCorrectionForm extends Model
         }
         
         if(strtotime($this->new_details) > strtotime($this->end_date)){
-            $this->addError('new_details', 'Year or Month cannot be changed in Correction');
+            $this->addError('new_details', 'Correction or Change not valid');
             return false;
         }
-        return true;
-    }
-    
-     public function validateName() {
-        $name = Yii::$app->student->identity->name;
-        $fname = Yii::$app->student->identity->father_name;
-        $mname = Yii::$app->student->identity->mother_name;
-        if(strtoupper($this->previous_details) != strtoupper($name) 
-            && in_array($this->correction_type, [\common\models\Eservice::NAME_CORRECTION, \common\models\Eservice::NAME_CHANGE])){
-            $this->addError('previous_details', 'Not associated with logged in student');
+        
+        $blockCode = Yii::$app->student->identity->block_code;
+        $academicYearCode = Yii::$app->student->identity->academic_year_code;
+        $courseCode = Yii::$app->student->identity->course_code;
+        $dobDate = \common\models\StudentEservice::getMinDOBForBlock($blockCode, $academicYearCode, $courseCode);
+        
+        if(strtotime($this->new_details) > strtotime($dobDate)){
+            $this->addError('new_details', 'Date of Birth should meet the age criteria');
             return false;
         }
-        if(strtoupper($this->previous_details) != strtoupper($fname) 
-            && in_array($this->correction_type, [\common\models\Eservice::FATHER_NAME_CORRECTION, \common\models\Eservice::FATHER_NAME_CHANGE])){
-            $this->addError('previous_details', 'Not associated with logged in student');
-            return false;
-        }
-        if(strtoupper($this->previous_details) != strtoupper($mname) 
-            && in_array($this->correction_type, [\common\models\Eservice::MOTHER_NAME_CORRECTION, \common\models\Eservice::MOTHER_NAME_CHANGE])){
-            $this->addError('previous_details', 'Not associated with logged in student');
-            return false;
-        }
+        
         return true;
     }
     
