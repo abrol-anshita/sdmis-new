@@ -830,7 +830,6 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 }
                 if (!empty($responseData['error'])) {
                     $responseArr['success'] = 0;
-                    $responseArr['error'] = $responseData['error'];
                 }
             }
         }

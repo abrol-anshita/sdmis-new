@@ -430,9 +430,7 @@ class Student extends BaseStudent implements IdentityInterface
             }
         }
         
-        return [
-            'error' =>$errorMessage
-        ];
+        throw new \components\exceptions\AppException($errorMessage);
     }
     
     public function generateFirstStreamEnrollment($studentModel, $studyCenterModel, $isFirstPreference, $preview = FALSE)
@@ -583,42 +581,6 @@ class Student extends BaseStudent implements IdentityInterface
                     ]);
                 }
             }
-
-//            //Block 2 Enrollment Series Start with 500
-//            if ($blockCode == Block::BLOCK_2CODE) {
-//                $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', RPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 4)+1, 3, 0)) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' AND study_center_id = '{$studyCenterModel['study_center_id']}' AND stream_code = '{$streamCode}' AND block_code='{$blockCode}' AND academic_year_code = '{$studentModel->academic_year_code}') as mu
-//                  SET s.enrollment_no = mu.newEnrollment, s.study_center_id = {$studyCenterModel['study_center_id']} WHERE s.id = $studentModel->id";
-//            }
-//            else {
-//                //Block 1,3,4 Enrollment Series Start with 001
-//                $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0)+1, 3, 0)) AS newEnrollment FROM student WHERE course_code = '{$courseCode}' AND study_center_id = '{$studyCenterModel['study_center_id']}' AND stream_code = '{$streamCode}' AND block_code ='{$blockCode}' AND academic_year_code = '{$studentModel->academic_year_code}') as mu
-//                  SET s.enrollment_no = mu.newEnrollment, s.study_center_id = {$studyCenterModel['study_center_id']} WHERE s.id = $studentModel->id";
-//            }
-
-//            Yii::$app->db->createCommand($query)->execute();
-//
-//            if ($isFirstPreference) {
-//                StudyCenterSeat::updateAll([
-//                    'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
-//                    'preference1' => new \yii\db\Expression('preference1-1')
-//                        ], 
-//                        'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
-//                        ':studyCenterId' => $studyCenterModel['study_center_id'],
-//                        ':streamCode' => $studentModel['stream_code'],
-//                        ':blockCode' => $studentModel['block_code'],
-//                    ]);
-//            }
-//            else {
-//                StudyCenterSeat::updateAll([
-//                    'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
-//                        ], 
-//                        'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
-//                        ':studyCenterId' => $studyCenterModel['study_center_id'],
-//                        ':streamCode' => $studentModel['stream_code'],
-//                        ':blockCode' => $studentModel['block_code'],
-//                ]);
-//            }
-            //$transaction->commit();
         }
         catch (\yii\db\Exception $e) {
             throw new \components\exceptions\AppException('Oops! Enrollment duplication issue raised.');
