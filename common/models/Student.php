@@ -387,6 +387,7 @@ class Student extends BaseStudent implements IdentityInterface
                 if (!$enrollment->init($this->id, $preview)) {
                     throw new \components\exceptions\AppException("While creating enrollment number raise error.");
                 }
+                
                 if (!empty($enrollment->error)) {
                     throw new \components\exceptions\AppException($enrollment->error);
                 }
@@ -394,17 +395,19 @@ class Student extends BaseStudent implements IdentityInterface
                 return ($preview) ? $enrollment->output : TRUE;
             }
             elseif ($this->stream_code === Stream::STREAM_2CODE) {
-                $enrollment = new \common\components\enrollment\stream\second\Enrollment;
-                if (!$enrollment->init($this->id, $preview)) {
-                    throw new \components\exceptions\AppException("While creating enrollment number raise error.");
-                }
-                if (!empty($enrollment->error)) {
-                    throw new \components\exceptions\AppException($enrollment->error);
-                }
-                return ($preview) ? $enrollment->output : TRUE;
+                throw new \components\exceptions\AppException("Enrollment confirmation blocked");
+//                $enrollment = new \common\components\enrollment\stream\second\Enrollment;
+//                if (!$enrollment->init($this->id, $preview)) {
+//                    throw new \components\exceptions\AppException("While creating enrollment number raise error.");
+//                }
+//                if (!empty($enrollment->error)) {
+//                    throw new \components\exceptions\AppException($enrollment->error);
+//                }
+//                return ($preview) ? $enrollment->output : TRUE;
             }
             else {
-                $this->generateOtherStreamEnrollment($this->id);
+                throw new \components\exceptions\AppException("Enrollment confirmation blocked");
+                //$this->generateOtherStreamEnrollment($this->id);
             }
 
             (new StudentActivity)->saveLog([
@@ -414,8 +417,10 @@ class Student extends BaseStudent implements IdentityInterface
             ]);
         }
         catch (\Exception $ex) {
-            throw  $ex;
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
+        
+        return true;
     }
 
     public function assignFirstStreamEnrollment($studentId, $perview = FALSE)
@@ -1351,6 +1356,15 @@ class Student extends BaseStudent implements IdentityInterface
             $data['exam_on_demand'] = \yii\helpers\ArrayHelper::toArray($examsOnDemand);
             \common\models\ExamOnDemand::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
+
+        $data['student_activity'] = [];
+         $studentActivityModel = StudentActivity::findByStudentId( $model->id, ['resultCount' => 'all']);
+         if(!empty($studentActivityModel)){
+             $data['student_activity'] = \yii\helpers\ArrayHelper::toArray($studentActivityModel);
+            StudentActivity::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+         }
+
+
         return $data;
     }
     
