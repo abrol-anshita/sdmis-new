@@ -1286,7 +1286,7 @@ class RegistrationController extends AppController {
         }
 
         $model = new \frontend\models\RegistrationForm;
-        $model->loadExamCenter();
+        $model->loadExamCenter($this->studentId);
         return $this->render('book-exam-date', ['model' => $model, 'subjectCode' => $subjectCode]);
     }
     
