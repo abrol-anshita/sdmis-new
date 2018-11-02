@@ -214,7 +214,6 @@ class DeletedPaidStudent extends BaseDeletedPaidStudent
             foreach ($deletedPaidStudentData['student_activity'] as $value) {
                 $studentActivity = new \common\models\StudentActivity();
                 $studentActivity->setAttributes($value);
-                $studentActivity->id = $value['id'];
                 if($studentActivity->validate()){
                     $studentActivity->save();
                 }else{
