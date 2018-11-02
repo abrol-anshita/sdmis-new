@@ -385,13 +385,8 @@ class Student extends BaseStudent implements IdentityInterface
             if ($this->stream_code === Stream::STREAM_1CODE) {
                 $enrollment = new \common\components\enrollment\stream\first\Enrollment;
                 if (!$enrollment->init($this->id, $preview)) {
-                    throw new \components\exceptions\AppException("While creating enrollment number raise error.");
-                }
-                
-                if (!empty($enrollment->error)) {
                     throw new \components\exceptions\AppException($enrollment->error);
                 }
-                
                 return ($preview) ? $enrollment->output : TRUE;
             }
             elseif ($this->stream_code === Stream::STREAM_2CODE) {
