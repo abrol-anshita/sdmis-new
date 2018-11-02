@@ -324,6 +324,18 @@ $form = yii\bootstrap\ActiveForm::begin([
                     ?>
                 </div>
             </li>
+            <li>
+                <?=
+                    $form->field($model, 'study_center_id', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\Studycenter::getStudyCenterDropdown([
+                        'forceCache' => TRUE,
+                        'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                    ]), ['class' => 'chzn-select', 'prompt' => 'Select Study Center']
+                    )->label(FALSE);
+                ?>
+            </li>
         <?php endif;?>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
