@@ -1084,6 +1084,16 @@ class RegistrationController extends AppController {
             if(!empty($model->code)){
                 $params['code'] = $model->code;
             }
+            if (!empty($model->stream_code)) {
+                if (strlen($model->stream_code) > 1) {
+                    $arr = str_split($model->stream_code);
+                    $params['stream_code'] = $arr[0];
+                    $params['block_code'] = $model->stream_code;
+                }
+                else {
+                    $params['stream_code'] = $model->stream_code;
+                }
+            }
             $studyCenterData = \common\models\StudyCenter::buildStudyCenterData($params);
             return $this->render('_locate_study_center', [
                         'model' => $model,

@@ -66,6 +66,21 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         </div>
                                         <div class="col-12 col-md-4">
                                             <?=
+                                                    $form->field($model, 'stream_code', [
+                                                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
+                                                        'options' => ['class' => 'form-group'],
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->dropDownList(array_slice(common\models\Stream::getStreamDropdown([
+                                                        'showBlock' => TRUE,
+                                                        'forceCache' => TRUE,
+                                                        'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                                                    ]), 0, 2), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Stream'])
+                                                    ->label('<span class="is__form__label--title">Stream</span>');
+                                            ?>
+          
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <?=
                                                     $form->field($model, 'code', [
                                                         'labelOptions' => ['class' => 'is__form__label']])
                                                     ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'AI Code'])

@@ -165,8 +165,8 @@ class StudyCenter extends BaseStudyCenter {
         
             $seats = \common\models\StudyCenterSeat::findByStudyCenterId($value['id'], [
                         'forceCache' => TRUE,
-                        'streamCode' => \common\models\Stream::STREAM_1CODE,
-                        'blockCode' => \common\models\Block::STREAM_1BLOCK_1_CODE
+                        'streamCode' => !empty($params['stream_code']) ? $params['stream_code'] : \common\models\Stream::STREAM_1CODE,
+                        'blockCode' => !empty($params['block_code']) ? $params['block_code'] : \common\models\Block::STREAM_1BLOCK_1_CODE
                         
             ]);
             $mediums = \common\models\StudyCenterMedium::findByStudyCenterId($value['id'], [
