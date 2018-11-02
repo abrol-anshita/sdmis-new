@@ -286,6 +286,10 @@ class StudentSearch extends \common\models\Student
             }
         }
         
+        if (!empty($this->study_center_id)) {
+            $query->andFilterWhere(['student.study_center_id' => $this->study_center_id]);
+        }
+            
         if (isset($this->is_toc) && $this->is_toc != null) {
             $query->andWhere('student.is_toc = :isToc', [':isToc' => $this->is_toc]);
         }
@@ -314,7 +318,7 @@ class StudentSearch extends \common\models\Student
         if(isset($isArray) && !empty($isArray)) {
             return $query->asArray()->all();
         }
-
+        
         return $dataProvider;
     }
     
