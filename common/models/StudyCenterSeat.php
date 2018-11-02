@@ -48,7 +48,7 @@ class StudyCenterSeat extends BaseStudyCenterSeat
         if (isset($params['academicYearCode'])) {
             $modelAQ->andWhere($tableName . '.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
         }
-
+//        var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
