@@ -26,7 +26,6 @@ class ExamCenterForm extends \yii\base\Model
     public $district_code;
     public $pincode;
     public $seats_available;
-    public $is_public_exam_center;
     public $is_active;
     public $modified_by;
     public $created_by;
@@ -38,7 +37,7 @@ class ExamCenterForm extends \yii\base\Model
     {
         return [
             [['name', 'code', 'address', 'regional_code', 'country_code', 'state_code', 'district_code', 'pincode', 'seats_available'], 'required'],
-            [['regional_code', 'country_code', 'state_code', 'district_code', 'pincode', 'seats_available', 'is_active', 'modified_by', 'created_by', 'is_public_exam_center'], 'integer'],
+            [['regional_code', 'country_code', 'state_code', 'district_code', 'pincode', 'seats_available', 'is_active', 'modified_by', 'created_by'], 'integer'],
             [['name', 'address', 'address1', 'address2'], 'string'],
             [['guid'], 'string', 'max' => 36],
          ];
