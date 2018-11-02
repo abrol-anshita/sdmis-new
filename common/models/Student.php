@@ -1362,7 +1362,16 @@ class Student extends BaseStudent implements IdentityInterface
              $data['student_activity'] = \yii\helpers\ArrayHelper::toArray($studentActivityModel);
             StudentActivity::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
          }
-
+         
+        $studentAddress = \common\models\StudentAddress::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_address'] = [];
+        if(!empty($studentAddress)){
+            $data['student_address'] = \yii\helpers\ArrayHelper::toArray($studentAddress);
+            \common\models\StudentAddress::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
 
         return $data;
     }

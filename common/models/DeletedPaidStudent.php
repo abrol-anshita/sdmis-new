@@ -210,6 +210,32 @@ class DeletedPaidStudent extends BaseDeletedPaidStudent
             }
         }
         
+        if(!empty($deletedPaidStudentData['student_activity'])){
+            foreach ($deletedPaidStudentData['student_activity'] as $value) {
+                $studentActivity = new \common\models\StudentActivity();
+                $studentActivity->setAttributes($value);
+                $studentActivity->id = $value['id'];
+                if($studentActivity->validate()){
+                    $studentActivity->save();
+                }else{
+                    throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($studentActivity->getErrors()));
+                }
+            }
+        }
+        
+        if(!empty($deletedPaidStudentData['student_address'])){
+            foreach ($deletedPaidStudentData['student_address'] as $value) {
+                $studentAddress = new \common\models\StudentAddress();
+                $studentAddress->setAttributes($value);
+                $studentAddress->id = $value['id'];
+                if($studentAddress->validate()){
+                    $studentAddress->save();
+                }else{
+                    throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($studentAddress->getErrors()));
+                }
+            }
+        }
+        
         return true;
     }
     
