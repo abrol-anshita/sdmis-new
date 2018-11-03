@@ -98,6 +98,8 @@ class StudentStudyCenter extends BaseStudentStudyCenter
     }
     public static function getStudentStudyCenter($studentId = NULL)
     {
+        $studentModel = Student::findById($studentId);
+        
         $model = self::findByStudentId($studentId, [
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             'orderBy' => ['student_study_center.perference' => SORT_ASC]
@@ -108,7 +110,10 @@ class StudentStudyCenter extends BaseStudentStudyCenter
         }
         
         foreach ($model as $key => $value) {
-            $studyCenterSeat = \common\models\StudyCenterSeat::findByStudyCenterId($value['study_center_id']);
+            $studyCenterSeat = \common\models\StudyCenterSeat::findByStudyCenterId($value['study_center_id'], [
+                'blockCode' => $studentModel['block_code']
+            ]);
+            
             if($studyCenterSeat['seats_available'] > ($studyCenterSeat['seats_consumed'] + $studyCenterSeat['preference1'])){
                 return $value['study_center_id'];
             }
