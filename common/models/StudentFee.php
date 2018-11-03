@@ -584,6 +584,7 @@ class StudentFee extends BaseStudentFee
         ]);
         
         $moduleType = (isset($params['moduleType'])) ? $params['moduleType'] : '';
+        $postExamCenter = (isset($params['examCenter'])) ? $params['examCenter'] : '';
 
         if (empty($fees)) {
             throw new \components\exceptions\AppException('Fees data Not found !!');
@@ -604,11 +605,24 @@ class StudentFee extends BaseStudentFee
         if (empty($subject)) {
             throw new \components\exceptions\AppException('Subject Not found !!');
         }
+        
+        $onDemandSubjects = \common\models\ExamOnDemand::findByStudentId(Yii::$app->student->identity->id, [
+                'resultCount' => 'all'
+        ]);
 
 //        print"<pre>";var_dump($totalSubjectCount);die;
         $list = [];
         $totalFees = 0;
         $lateFees = 0;
+        $onDemandSubjectsCount = count($onDemandSubjects);
+        $countExamCenterChange = 0;
+        
+        if(!empty($onDemandSubjects)){
+            $examcenters = \yii\helpers\ArrayHelper::getColumn($onDemandSubjects, 'exam_center_code');
+            $uniqueExamCenters = array_unique($examcenters);
+            $countExamCenterChange = \yii\helpers\ArrayHelper::isIn($postExamCenter, $uniqueExamCenters) ? 0 : 1;
+        }
+        
         if (Yii::$app->student->identity->stream_code == 3 || Yii::$app->student->identity->stream_code == 4) {
             foreach ($feeDetail as $value) {
                 
@@ -631,6 +645,12 @@ class StudentFee extends BaseStudentFee
                     $list[$value['fee_type_id']][] = $value['amount'];
                     $list[$value['fee_type_id']][] = 1;
                     $totalFees += $value['amount'];
+                }
+                if ($value['fee_type'] == FeeDetail::CHANGE_EXAMC_ENTER && $countExamCenterChange > 0) {
+                    $list[$value['fee_type_id']][] = $amount = ($value['amount'] * $countExamCenterChange);
+                    $list[$value['fee_type_id']][] = $value['amount'];
+                    $list[$value['fee_type_id']][] = $countExamCenterChange;
+                    $totalFees += $amount;
                 }
             }
             $list['totalFees'] = $totalFees;
