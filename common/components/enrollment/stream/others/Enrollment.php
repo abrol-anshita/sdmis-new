@@ -98,6 +98,34 @@ class Enrollment
     }
     
     
+    
+    private function findEmptyNumber($studentModel, $studyCenterId, $start, $end)
+    {
+        $params = [
+            'selectCols' => [
+                new \yii\db\Expression("SUBSTRING(enrollment_no, -5) AS enrollment"),
+            ],
+            'courseCode' => $studentModel->course_code,
+            'streamCode' => $studentModel->stream_code,
+            'blockCode' => $studentModel->block_code,
+            'regionalCode' => $studentModel->regional_code,
+            'academicYearCode' => $studentModel->academic_year_code,
+            'notExistingLearner' => TRUE,
+            'isNotNullEnrollment' => TRUE,
+            'resultCount' => ModelCache::RETURN_ALL
+        ];
+
+        $studentEnrollmentList = Student::findByKeys(\yii\helpers\ArrayHelper::merge($queryParams, $selectParams));
+        if (!empty($studentEnrollmentList)) {
+            $enrollmentArr = \yii\helpers\ArrayHelper::getColumn($studentEnrollmentList, 'enrollment');
+            $range = \components\Helper::range($start, $end, 5);
+            $notUsed = sort(array_diff($range, $enrollmentArr));
+            if (!empty($notUsed)) {
+                $newEnrollment = $buildStr . '' . $notUsed[0];
+            }
+        }
+        return FALSE;
+    }
 
     public function generateOtherStreamEnrollment($studentId, $preview = FALSE)
     {
@@ -106,9 +134,9 @@ class Enrollment
 
       
         $enrollment = $this->getMaximumEnrollment($studentModel, $buildStr);
-        if ($studentModel->block_code == Block::BLOCK_1CODE && !empty($student['newEnrollment'])) {
+        if ($studentModel->block_code == Block::BLOCK_1CODE && !empty($enrollment)) {
 
-            $lastFiveDigit = substr($student['newEnrollment'], -5);
+            $lastFiveDigit = substr($enrollment, -5);
             if ($lastFiveDigit > 50000) {
                 $selectParams = [
                     'selectCols' => [

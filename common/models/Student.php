@@ -399,7 +399,7 @@ class Student extends BaseStudent implements IdentityInterface
             }
             else {
                 throw new \components\exceptions\AppException("Enrollment confirmation blocked");
-                //$this->generateOtherStreamEnrollment($this->id);
+                $this->generateOtherStreamEnrollment($this->id, $preview);
             }
 
             (new StudentActivity)->saveLog([
