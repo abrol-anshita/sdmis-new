@@ -391,14 +391,11 @@ class Student extends BaseStudent implements IdentityInterface
             }
             elseif ($this->stream_code === Stream::STREAM_2CODE) {
                 throw new \components\exceptions\AppException("Enrollment confirmation blocked");
-//                $enrollment = new \common\components\enrollment\stream\second\Enrollment;
-//                if (!$enrollment->init($this->id, $preview)) {
-//                    throw new \components\exceptions\AppException("While creating enrollment number raise error.");
-//                }
-//                if (!empty($enrollment->error)) {
-//                    throw new \components\exceptions\AppException($enrollment->error);
-//                }
-//                return ($preview) ? $enrollment->output : TRUE;
+                $enrollment = new \common\components\enrollment\stream\second\Enrollment;
+                if (!$enrollment->init($this->id, $preview)) {
+                    throw new \components\exceptions\AppException($enrollment->error);
+                }
+                return ($preview) ? $enrollment->output : TRUE;
             }
             else {
                 throw new \components\exceptions\AppException("Enrollment confirmation blocked");
@@ -418,415 +415,415 @@ class Student extends BaseStudent implements IdentityInterface
         return true;
     }
 
-    public function assignFirstStreamEnrollment($studentId, $perview = FALSE)
-    {
-        $studentModel = Student::findById($studentId, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
-        if ($studentModel == NULL) {
-            return FALSE;
-        }
-        
-        $params = [
-            'selectCols' => [
-               'student_study_center.*', 'study_center.code' 
-            ],
-            'joinStudyCenter' => TRUE,
-            'orderBy' => [
-                'student_study_center.perference' => SORT_ASC
-            ],
-            'resultCount' => caching\ModelCache::RETURN_ALL
-        ];
-      
-       $studentStudyCenterModel = StudentStudyCenter::findByStudentId($studentModel->id, $params);
-       if (empty($studentStudyCenterModel)) {
-          throw new \components\exceptions\AppException('Oops! student not filled study center.'); 
-       }
-       
-        $errorMessage = FALSE;
-        foreach ($studentStudyCenterModel as $studentStudyCenter) {
-            $seatsParams = [
-                'streamCode' => $studentModel->stream_code,
-                'blockCode' => $studentModel->block_code,
-                'academicYearCode' => $studentModel->academic_year_code
-            ];
-            $studyCenterSeats = StudyCenterSeat::findByStudyCenterId($studentStudyCenter['study_center_id'], $seatsParams);
-            if($studyCenterSeats === NULL) {
-                continue;
-            }
-            
-            if ($studentStudyCenter['perference'] == 1) {
-                //Calculating sheets dynamic
-                $allocateSheet = Student::findByParams(\yii\helpers\ArrayHelper::merge($seatsParams, [
-                    'studyCenterId' => $studentStudyCenter['study_center_id'],
-                    'isNotNullEnrollment' => TRUE,
-                    'selectCols' => [
-                        new \yii\db\Expression('COUNT(id) AS totalSheet')
-                    ]
-                ]));
-                
-                $isSheetAvailable = $studyCenterSeats['seats_available'] - $allocateSheet['totalSheet'];
-                //$isSheetAvailable = $studyCenterSeats['seats_available'] - $allocateSheet['seats_consumed'];
-                if ($isSheetAvailable <= 0) {
-                    $errorMessage = 'Oops! This study center seats occupied. please choose other study center.';
-                    continue;
-                }
-                return $this->generateFirstStreamEnrollment($studentModel, $studentStudyCenter, TRUE, $perview);
-            }
-            else {
-                
-                $allocateSheet = Student::findByParams(\yii\helpers\ArrayHelper::merge($seatsParams, [
-                    'studyCenterId' => $studentStudyCenter['study_center_id'],
-                    'isNotNullEnrollment' => TRUE,
-                    'selectCols' => [
-                        new \yii\db\Expression('COUNT(id) AS totalSheet')
-                    ]
-                ]));
-                
-                $isSheetAvailable = $studyCenterSeats['seats_available'] - $allocateSheet['totalSheet'];
-                //$isSheetAvailable = $studyCenterSeats['seats_available'] - $studyCenterSeats['seats_consumed'] - $studyCenterSeats['preference1'];
-                if ($isSheetAvailable <= 0) {
-                    $errorMessage = 'Oops! This study center seats occupied. please choose other study center.';
-                    continue;
-                }
-                return $this->generateFirstStreamEnrollment($studentModel, $studentStudyCenter, FALSE, $perview);
-            }
-        }
-        
-        // Re try to those study center they doesn't have maximum 500 sheets
-         foreach ($studentStudyCenterModel as $studentStudyCenter) {
-             
-         }
-        
-        
-        
-        
-        throw new \components\exceptions\AppException($errorMessage);
-    }
-    
-    public function generateFirstStreamEnrollment($studentModel, $studyCenterModel, $isFirstPreference, $preview = FALSE)
-    {
-        $studentCenterCode = $studyCenterModel['code'];
-        $academicYearCode = substr($studentModel->academic_year_code, -2);
-        $courseCode = $studentModel->course_code;
-        $streamCode = $studentModel->stream_code;
-        $blockCode = $studentModel->block_code;
-        
-        if (empty($studentCenterCode) ) {
-            throw new \components\exceptions\AppException("Oops! Student study center details can not be blank. While generating enrollment number.");
-        }
-        
-        if (empty($academicYearCode)) {
-            throw new \components\exceptions\AppException("Oops! Student academic year details can not be blank. While generating enrollment number.");
-        }
-
-        if (empty($courseCode)) {
-            throw new \components\exceptions\AppException("Oops! Student course details can not be blank. While generating enrollment number.");
-        }
-        
-        if (empty($streamCode)) {
-            throw new \components\exceptions\AppException("Oops!Student stream details can not be blank. While generating enrollment number.");
-        }
-        
-        if (empty($blockCode)) {
-            throw new \components\exceptions\AppException("Oops! Student block details can not be blank. While generating enrollment number.");
-        }
-              
-        $buildStr = $studentCenterCode . '' . $academicYearCode . '' . $courseCode;
-        $selectParams = [
-            'courseCode' => $courseCode,
-            'studyCenterId' => $studyCenterModel['study_center_id'],
-            'streamCode' => $streamCode,
-            'blockCode' => $blockCode,
-            'academicYearCode' => $studentModel->academic_year_code,
-        ];
-
-        $selectParams['selectCols'] = new \yii\db\Expression("CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0)+1, 3, 0)) AS newEnrollment");
-        if ($blockCode == Block::BLOCK_2CODE) {
-            $selectParams['selectCols'] = new \yii\db\Expression("CONCAT('$buildStr', RPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 4)+1, 3, 0)) AS newEnrollment");
-        }
-
-        $newEnrollment = NULL;
-        $student = Student::findByParams($selectParams);
-        if ($blockCode == Block::BLOCK_1CODE && !empty($student['newEnrollment'])) {
-            $lastThreeDigit = substr($student['newEnrollment'], -3);
-            if ($lastThreeDigit > 500) {
-                $selectParams = [
-                    'selectCols' => new \yii\db\Expression('SUBSTRING(enrollment_no, -3) AS enrollment'),
-                    'courseCode' => $courseCode,
-                    'studyCenterId' => $studyCenterModel['study_center_id'],
-                    'streamCode' => $streamCode,
-                    'blockCode' => $blockCode,
-                    'academicYearCode' => $studentModel->academic_year_code,
-                    'isNotNullEnrollment' => TRUE,
-                    'resultCount' => ModelCache::RETURN_ALL
-                ];
-                
-                $studentEnrollmentList = Student::findByParams($selectParams);
-                if (!empty($studentEnrollmentList)) {
-                    $enrollmentArr = \yii\helpers\ArrayHelper::getColumn($studentEnrollmentList, 'enrollment');
-                    $range = \components\Helper::range(1, 499, 3);
-                    $notUsed = sort(array_diff($range, $enrollmentArr));
-                    if (!empty($notUsed)) {
-                        $newEnrollment = $buildStr . '' . $notUsed[0];
-                    }
-                }
-            }
-        }
-        
-        if ($blockCode == Block::BLOCK_2CODE && !empty($student['newEnrollment'])) {
-            $lastThreeDigit = substr($student['newEnrollment'], -3);
-            if ($lastThreeDigit < 500) {
-
-                $selectParams = [
-                    'selectCols' => new \yii\db\Expression('SUBSTRING(enrollment_no, -3) AS enrollment'),
-                    'courseCode' => $courseCode,
-                    'studyCenterId' => $studyCenterModel['study_center_id'],
-                    'streamCode' => $streamCode,
-                    'blockCode' => $blockCode,
-                    'academicYearCode' => $studentModel->academic_year_code,
-                    'isNotNullEnrollment' => TRUE,
-                    'resultCount' => ModelCache::RETURN_ALL
-                ];
-                
-                $studentEnrollmentList = Student::findByParams($selectParams);
-                if (!empty($studentEnrollmentList)) {
-                    $enrollmentArr = \yii\helpers\ArrayHelper::getColumn($studentEnrollmentList, 'enrollment');
-                    $range = \components\Helper::range(500, 999);
-                    $notUsed = sort(array_diff($range, $enrollmentArr));
-                    if (!empty($notUsed)) {
-                        $newEnrollment = $buildStr . '' . $notUsed[0];
-                    }
-                }
-            }
-        }
-
-        // Before adding enrollment number check duplication
-        $enrollment = ($newEnrollment !== NULL) ? $newEnrollment : $student['newEnrollment'];
-        while (true) {
-            $validateParams = [
-                'courseCode' => $courseCode,
-                'studyCenterId' => $studyCenterModel['study_center_id'],
-                'streamCode' => $streamCode,
-                'blockCode' => $blockCode,
-                'academicYearCode' => $studentModel->academic_year_code,
-                'enrollmentNumber' => $enrollment,
-                'existOnly' => TRUE
-            ];
-            if (Student::findByParams($validateParams)) {
-                $enrollment = $enrollment + 1;
-            }
-            else {
-                break;
-            }
-        }
-
-        if ($preview) {
-            return [
-                'studyCenterId' => $studyCenterModel['study_center_id'],
-                'enrollment' => $enrollment
-            ];
-        }
-        
-        try {
-            $studentModel->enrollment_no = $enrollment;
-            $studentModel->study_center_id = $studyCenterModel['study_center_id'];
-            if ($studentModel->save(TRUE, ['enrollment_no', 'study_center_id'])) {
-                if ($isFirstPreference) {
-                    StudyCenterSeat::updateAll([
-                        'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
-                        'preference1' => new \yii\db\Expression('preference1-1')
-                            ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
-                        ':studyCenterId' => $studyCenterModel['study_center_id'],
-                        ':streamCode' => $studentModel->stream_code,
-                        ':blockCode' => $studentModel->block_code,
-                    ]);
-                }
-                else {
-                    StudyCenterSeat::updateAll([
-                        'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
-                            ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
-                        ':studyCenterId' => $studyCenterModel['study_center_id'],
-                        ':streamCode' => $studentModel->stream_code,
-                        ':blockCode' => $studentModel->block_code,
-                    ]);
-                }
-            }
-        }
-        catch (\yii\db\Exception $e) {
-            throw new \components\exceptions\AppException('Oops! Enrollment duplication issue raised.');
-        }
-        catch (\Exception $ex) {
-            //$transaction->rollBack();
-            throw new \components\exceptions\AppException($ex->getMessage());
-        }
-        return TRUE;
-    }
-    
-    public function assignSecondStreamEnrollment($studentId, $preview = FALSE)
-    {
-        $studentModel = Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-        if ($studentModel == NULL) {
-            return FALSE;
-        }
-
-        $params = [
-            'selectCols' => [
-                'student_study_center.*', 'study_center.code'
-            ],
-            'joinStudyCenter' => TRUE,
-            'orderBy' => [
-                'student_study_center.perference' => SORT_ASC
-            ],
-            'resultCount' => ModelCache::RETURN_ALL
-        ];
-        $studentStudyCenterModel = StudentStudyCenter::findByStudentId($studentModel->id, $params);
-        if (!empty($studentStudyCenterModel)) {
-            foreach ($studentStudyCenterModel as $studentStudyCenter) {
-                $seatsParams = [
-                    'streamCode' => $studentModel->stream_code,
-                    'blockCode' => $studentModel->block_code,
-                    'academicYearCode' => $studentModel->academic_year_code
-                ];
-                $studyCenterSeats = StudyCenterSeat::findByStudyCenterId($studentStudyCenter['study_center_id'], $seatsParams);
-                if ($studyCenterSeats === NULL) {
-                    continue;
-                }
-                //@we can not consider now seats on stream 2
-//                $isSheetAvailable = $studyCenterSeats['seats_available'] - $studyCenterSeats['seats_consumed'] - $studyCenterSeats['preference1'];
+//    public function assignFirstStreamEnrollment($studentId, $perview = FALSE)
+//    {
+//        $studentModel = Student::findById($studentId, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+//        if ($studentModel == NULL) {
+//            return FALSE;
+//        }
+//        
+//        $params = [
+//            'selectCols' => [
+//               'student_study_center.*', 'study_center.code' 
+//            ],
+//            'joinStudyCenter' => TRUE,
+//            'orderBy' => [
+//                'student_study_center.perference' => SORT_ASC
+//            ],
+//            'resultCount' => caching\ModelCache::RETURN_ALL
+//        ];
+//      
+//       $studentStudyCenterModel = StudentStudyCenter::findByStudentId($studentModel->id, $params);
+//       if (empty($studentStudyCenterModel)) {
+//          throw new \components\exceptions\AppException('Oops! student not filled study center.'); 
+//       }
+//       
+//        $errorMessage = FALSE;
+//        foreach ($studentStudyCenterModel as $studentStudyCenter) {
+//            $seatsParams = [
+//                'streamCode' => $studentModel->stream_code,
+//                'blockCode' => $studentModel->block_code,
+//                'academicYearCode' => $studentModel->academic_year_code
+//            ];
+//            $studyCenterSeats = StudyCenterSeat::findByStudyCenterId($studentStudyCenter['study_center_id'], $seatsParams);
+//            if($studyCenterSeats === NULL) {
+//                continue;
+//            }
+//            
+//            if ($studentStudyCenter['perference'] == 1) {
+//                //Calculating sheets dynamic
+//                $allocateSheet = Student::findByParams(\yii\helpers\ArrayHelper::merge($seatsParams, [
+//                    'studyCenterId' => $studentStudyCenter['study_center_id'],
+//                    'isNotNullEnrollment' => TRUE,
+//                    'selectCols' => [
+//                        new \yii\db\Expression('COUNT(id) AS totalSheet')
+//                    ]
+//                ]));
+//                
+//                $isSheetAvailable = $studyCenterSeats['seats_available'] - $allocateSheet['totalSheet'];
+//                //$isSheetAvailable = $studyCenterSeats['seats_available'] - $allocateSheet['seats_consumed'];
 //                if ($isSheetAvailable <= 0) {
+//                    $errorMessage = 'Oops! This study center seats occupied. please choose other study center.';
 //                    continue;
 //                }
-
-                return $this->generateSecondStreamEnrollment($studentModel, $studentStudyCenter, $preview);
-            }
-        }
-        return FALSE;
-    }
-
-    public function generateSecondStreamEnrollment($studentModel, $studentStudyCenter, $preview = FALSE)
-    {
-        $streamCode = $studentModel->stream_code;
-        $regionalCode = substr($studentModel->regional_code, -2);
-        $academicYearCode = substr($studentModel->academic_year_code, -2);
-        $courseCode = $studentModel->course_code;
-
-        if (empty($streamCode)) {
-            throw new \components\exceptions\AppException("Oops! Student stream details can not be blank. While generating enrollment number.");
-        }
-
-        if (empty($regionalCode)) {
-            throw new \components\exceptions\AppException("Oops! Student regional center details can not be blank. While generating enrollment number.");
-        }
-
-        if (empty($academicYearCode)) {
-            throw new \components\exceptions\AppException("Oops! Student academic year details can not be blank. While generating enrollment number.");
-        }
-
-        if (empty($courseCode)) {
-            throw new \components\exceptions\AppException("Oops! Student course details can not be blank. While generating enrollment number.");
-        }
-
-        if (!isset($studentModel->streamCode->enrolment_code) || empty($studentModel->streamCode->enrolment_code)) {
-            throw new \components\exceptions\AppException("Oops! Student stream details can not be blank. While generating enrollment number.");
-        }
-
-        $newEnrollment = NULL;
-        $buildStr = $studentModel->streamCode->enrolment_code . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
-        
-        $queryParams = [
-            'selectCols' => [
-                new \yii\db\Expression("CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0))+1, 5, 0) ) AS newEnrollment")
-            ],
-            'courseCode' => $courseCode,
-            'regionalCode' => $studentModel->regional_code,
-            'streamCode' => $streamCode,
-            'academicYearCode' => $studentModel->academic_year_code,
-            'notExistingLearner' => TRUE,
-            'isNotNullEnrollment' => TRUE,
-        ];
-
-        $student = Student::findByParams($queryParams);
-        if (!empty($student['newEnrollment'])) {
-            
-            $lastFiveDigit = substr($student['newEnrollment'], -5);
-            if ($lastFiveDigit < 50000) {
-                
-                $selectParams = [
-                    'selectCols' => [
-                        new \yii\db\Expression("SUBSTRING(enrollment_no, -5) AS enrollment")
-                    ],
-                    'courseCode' => $courseCode,
-                    'regionalCode' => $studentModel->regional_code,
-                    'streamCode' => $streamCode,
-                    'academicYearCode' => $studentModel->academic_year_code,
-                    'notExistingLearner' => TRUE,
-                    'isNotNullEnrollment' => TRUE,
-                    'resultCount' => ModelCache::RETURN_ALL
-                ];
-
-                $studentEnrollmentList = Student::findByParams($selectParams);
-                if (!empty($studentEnrollmentList)) {
-                    $enrollmentArr = \yii\helpers\ArrayHelper::getColumn($studentEnrollmentList, 'enrollment');
-                    $range = \components\Helper::range(1, 49999, 5);
-                    $notUsed = sort(array_diff($range, $enrollmentArr));
-                    if (!empty($notUsed)) {
-                        $newEnrollment = $buildStr . '' . $notUsed[0];
-                    }
-                }
-            }
-        }
-
-        // Before adding enrollment number check duplication
-        $enrollment = ($newEnrollment !== NULL) ? $newEnrollment : $student['newEnrollment'];
-        while (true) {
-
-            $validateParams = [
-                'courseCode' => $courseCode,
-                'regionalCode' => $studentModel->regional_code,
-                'streamCode' => $streamCode,
-                'academicYearCode' => $studentModel->academic_year_code,
-                'notExistingLearner' => TRUE,
-                'isNotNullEnrollment' => TRUE,
-                'enrollmentNumber' => $enrollment,
-                'existOnly' => TRUE
-            ];
-            if (Student::findByParams($validateParams)) {
-                $enrollment = $enrollment + 1;
-            }
-            else {
-                break;
-            }
-        }
-
-        if ($preview) {
-            return [
-                'studyCenterId' => $studentStudyCenter['study_center_id'],
-                'enrollment' => $enrollment
-            ];
-        }
-
-        try {
-
-            $studentModel->enrollment_no = $enrollment;
-            $studentModel->study_center_id = $studentStudyCenter['study_center_id'];
-            if ($studentModel->save(TRUE, ['enrollment_no', 'study_center_id'])) {
-                StudyCenterSeat::updateAll([
-                    'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
-                        ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
-                    ':studyCenterId' => $studentStudyCenter['study_center_id'],
-                    ':streamCode' => $studentModel['stream_code'],
-                    ':blockCode' => $studentModel['block_code'],
-                ]);
-            }
-        }
-        catch (\yii\db\Exception $e) {
-            throw new \components\exceptions\AppException('Oops! Enrollment duplication issue raised.');
-        }
-        catch (\Exception $ex) {
-            throw new \components\exceptions\AppException($ex->getMessage());
-        }
-
-        return TRUE;
-    }
+//                return $this->generateFirstStreamEnrollment($studentModel, $studentStudyCenter, TRUE, $perview);
+//            }
+//            else {
+//                
+//                $allocateSheet = Student::findByParams(\yii\helpers\ArrayHelper::merge($seatsParams, [
+//                    'studyCenterId' => $studentStudyCenter['study_center_id'],
+//                    'isNotNullEnrollment' => TRUE,
+//                    'selectCols' => [
+//                        new \yii\db\Expression('COUNT(id) AS totalSheet')
+//                    ]
+//                ]));
+//                
+//                $isSheetAvailable = $studyCenterSeats['seats_available'] - $allocateSheet['totalSheet'];
+//                //$isSheetAvailable = $studyCenterSeats['seats_available'] - $studyCenterSeats['seats_consumed'] - $studyCenterSeats['preference1'];
+//                if ($isSheetAvailable <= 0) {
+//                    $errorMessage = 'Oops! This study center seats occupied. please choose other study center.';
+//                    continue;
+//                }
+//                return $this->generateFirstStreamEnrollment($studentModel, $studentStudyCenter, FALSE, $perview);
+//            }
+//        }
+//        
+//        // Re try to those study center they doesn't have maximum 500 sheets
+//         foreach ($studentStudyCenterModel as $studentStudyCenter) {
+//             
+//         }
+//        
+//        
+//        
+//        
+//        throw new \components\exceptions\AppException($errorMessage);
+//    }
+    
+//    public function generateFirstStreamEnrollment($studentModel, $studyCenterModel, $isFirstPreference, $preview = FALSE)
+//    {
+//        $studentCenterCode = $studyCenterModel['code'];
+//        $academicYearCode = substr($studentModel->academic_year_code, -2);
+//        $courseCode = $studentModel->course_code;
+//        $streamCode = $studentModel->stream_code;
+//        $blockCode = $studentModel->block_code;
+//        
+//        if (empty($studentCenterCode) ) {
+//            throw new \components\exceptions\AppException("Oops! Student study center details can not be blank. While generating enrollment number.");
+//        }
+//        
+//        if (empty($academicYearCode)) {
+//            throw new \components\exceptions\AppException("Oops! Student academic year details can not be blank. While generating enrollment number.");
+//        }
+//
+//        if (empty($courseCode)) {
+//            throw new \components\exceptions\AppException("Oops! Student course details can not be blank. While generating enrollment number.");
+//        }
+//        
+//        if (empty($streamCode)) {
+//            throw new \components\exceptions\AppException("Oops!Student stream details can not be blank. While generating enrollment number.");
+//        }
+//        
+//        if (empty($blockCode)) {
+//            throw new \components\exceptions\AppException("Oops! Student block details can not be blank. While generating enrollment number.");
+//        }
+//              
+//        $buildStr = $studentCenterCode . '' . $academicYearCode . '' . $courseCode;
+//        $selectParams = [
+//            'courseCode' => $courseCode,
+//            'studyCenterId' => $studyCenterModel['study_center_id'],
+//            'streamCode' => $streamCode,
+//            'blockCode' => $blockCode,
+//            'academicYearCode' => $studentModel->academic_year_code,
+//        ];
+//
+//        $selectParams['selectCols'] = new \yii\db\Expression("CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0)+1, 3, 0)) AS newEnrollment");
+//        if ($blockCode == Block::BLOCK_2CODE) {
+//            $selectParams['selectCols'] = new \yii\db\Expression("CONCAT('$buildStr', RPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 4)+1, 3, 0)) AS newEnrollment");
+//        }
+//
+//        $newEnrollment = NULL;
+//        $student = Student::findByParams($selectParams);
+//        if ($blockCode == Block::BLOCK_1CODE && !empty($student['newEnrollment'])) {
+//            $lastThreeDigit = substr($student['newEnrollment'], -3);
+//            if ($lastThreeDigit > 500) {
+//                $selectParams = [
+//                    'selectCols' => new \yii\db\Expression('SUBSTRING(enrollment_no, -3) AS enrollment'),
+//                    'courseCode' => $courseCode,
+//                    'studyCenterId' => $studyCenterModel['study_center_id'],
+//                    'streamCode' => $streamCode,
+//                    'blockCode' => $blockCode,
+//                    'academicYearCode' => $studentModel->academic_year_code,
+//                    'isNotNullEnrollment' => TRUE,
+//                    'resultCount' => ModelCache::RETURN_ALL
+//                ];
+//                
+//                $studentEnrollmentList = Student::findByParams($selectParams);
+//                if (!empty($studentEnrollmentList)) {
+//                    $enrollmentArr = \yii\helpers\ArrayHelper::getColumn($studentEnrollmentList, 'enrollment');
+//                    $range = \components\Helper::range(1, 499, 3);
+//                    $notUsed = sort(array_diff($range, $enrollmentArr));
+//                    if (!empty($notUsed)) {
+//                        $newEnrollment = $buildStr . '' . $notUsed[0];
+//                    }
+//                }
+//            }
+//        }
+//        
+//        if ($blockCode == Block::BLOCK_2CODE && !empty($student['newEnrollment'])) {
+//            $lastThreeDigit = substr($student['newEnrollment'], -3);
+//            if ($lastThreeDigit < 500) {
+//
+//                $selectParams = [
+//                    'selectCols' => new \yii\db\Expression('SUBSTRING(enrollment_no, -3) AS enrollment'),
+//                    'courseCode' => $courseCode,
+//                    'studyCenterId' => $studyCenterModel['study_center_id'],
+//                    'streamCode' => $streamCode,
+//                    'blockCode' => $blockCode,
+//                    'academicYearCode' => $studentModel->academic_year_code,
+//                    'isNotNullEnrollment' => TRUE,
+//                    'resultCount' => ModelCache::RETURN_ALL
+//                ];
+//                
+//                $studentEnrollmentList = Student::findByParams($selectParams);
+//                if (!empty($studentEnrollmentList)) {
+//                    $enrollmentArr = \yii\helpers\ArrayHelper::getColumn($studentEnrollmentList, 'enrollment');
+//                    $range = \components\Helper::range(500, 999);
+//                    $notUsed = sort(array_diff($range, $enrollmentArr));
+//                    if (!empty($notUsed)) {
+//                        $newEnrollment = $buildStr . '' . $notUsed[0];
+//                    }
+//                }
+//            }
+//        }
+//
+//        // Before adding enrollment number check duplication
+//        $enrollment = ($newEnrollment !== NULL) ? $newEnrollment : $student['newEnrollment'];
+//        while (true) {
+//            $validateParams = [
+//                'courseCode' => $courseCode,
+//                'studyCenterId' => $studyCenterModel['study_center_id'],
+//                'streamCode' => $streamCode,
+//                'blockCode' => $blockCode,
+//                'academicYearCode' => $studentModel->academic_year_code,
+//                'enrollmentNumber' => $enrollment,
+//                'existOnly' => TRUE
+//            ];
+//            if (Student::findByParams($validateParams)) {
+//                $enrollment = $enrollment + 1;
+//            }
+//            else {
+//                break;
+//            }
+//        }
+//
+//        if ($preview) {
+//            return [
+//                'studyCenterId' => $studyCenterModel['study_center_id'],
+//                'enrollment' => $enrollment
+//            ];
+//        }
+//        
+//        try {
+//            $studentModel->enrollment_no = $enrollment;
+//            $studentModel->study_center_id = $studyCenterModel['study_center_id'];
+//            if ($studentModel->save(TRUE, ['enrollment_no', 'study_center_id'])) {
+//                if ($isFirstPreference) {
+//                    StudyCenterSeat::updateAll([
+//                        'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
+//                        'preference1' => new \yii\db\Expression('preference1-1')
+//                            ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+//                        ':studyCenterId' => $studyCenterModel['study_center_id'],
+//                        ':streamCode' => $studentModel->stream_code,
+//                        ':blockCode' => $studentModel->block_code,
+//                    ]);
+//                }
+//                else {
+//                    StudyCenterSeat::updateAll([
+//                        'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
+//                            ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+//                        ':studyCenterId' => $studyCenterModel['study_center_id'],
+//                        ':streamCode' => $studentModel->stream_code,
+//                        ':blockCode' => $studentModel->block_code,
+//                    ]);
+//                }
+//            }
+//        }
+//        catch (\yii\db\Exception $e) {
+//            throw new \components\exceptions\AppException('Oops! Enrollment duplication issue raised.');
+//        }
+//        catch (\Exception $ex) {
+//            //$transaction->rollBack();
+//            throw new \components\exceptions\AppException($ex->getMessage());
+//        }
+//        return TRUE;
+//    }
+    
+//    public function assignSecondStreamEnrollment($studentId, $preview = FALSE)
+//    {
+//        $studentModel = Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+//        if ($studentModel == NULL) {
+//            return FALSE;
+//        }
+//
+//        $params = [
+//            'selectCols' => [
+//                'student_study_center.*', 'study_center.code'
+//            ],
+//            'joinStudyCenter' => TRUE,
+//            'orderBy' => [
+//                'student_study_center.perference' => SORT_ASC
+//            ],
+//            'resultCount' => ModelCache::RETURN_ALL
+//        ];
+//        $studentStudyCenterModel = StudentStudyCenter::findByStudentId($studentModel->id, $params);
+//        if (!empty($studentStudyCenterModel)) {
+//            foreach ($studentStudyCenterModel as $studentStudyCenter) {
+//                $seatsParams = [
+//                    'streamCode' => $studentModel->stream_code,
+//                    'blockCode' => $studentModel->block_code,
+//                    'academicYearCode' => $studentModel->academic_year_code
+//                ];
+//                $studyCenterSeats = StudyCenterSeat::findByStudyCenterId($studentStudyCenter['study_center_id'], $seatsParams);
+//                if ($studyCenterSeats === NULL) {
+//                    continue;
+//                }
+//                //@we can not consider now seats on stream 2
+////                $isSheetAvailable = $studyCenterSeats['seats_available'] - $studyCenterSeats['seats_consumed'] - $studyCenterSeats['preference1'];
+////                if ($isSheetAvailable <= 0) {
+////                    continue;
+////                }
+//
+//                return $this->generateSecondStreamEnrollment($studentModel, $studentStudyCenter, $preview);
+//            }
+//        }
+//        return FALSE;
+//    }
+//
+//    public function generateSecondStreamEnrollment($studentModel, $studentStudyCenter, $preview = FALSE)
+//    {
+//        $streamCode = $studentModel->stream_code;
+//        $regionalCode = substr($studentModel->regional_code, -2);
+//        $academicYearCode = substr($studentModel->academic_year_code, -2);
+//        $courseCode = $studentModel->course_code;
+//
+//        if (empty($streamCode)) {
+//            throw new \components\exceptions\AppException("Oops! Student stream details can not be blank. While generating enrollment number.");
+//        }
+//
+//        if (empty($regionalCode)) {
+//            throw new \components\exceptions\AppException("Oops! Student regional center details can not be blank. While generating enrollment number.");
+//        }
+//
+//        if (empty($academicYearCode)) {
+//            throw new \components\exceptions\AppException("Oops! Student academic year details can not be blank. While generating enrollment number.");
+//        }
+//
+//        if (empty($courseCode)) {
+//            throw new \components\exceptions\AppException("Oops! Student course details can not be blank. While generating enrollment number.");
+//        }
+//
+//        if (!isset($studentModel->streamCode->enrolment_code) || empty($studentModel->streamCode->enrolment_code)) {
+//            throw new \components\exceptions\AppException("Oops! Student stream details can not be blank. While generating enrollment number.");
+//        }
+//
+//        $newEnrollment = NULL;
+//        $buildStr = $studentModel->streamCode->enrolment_code . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
+//        
+//        $queryParams = [
+//            'selectCols' => [
+//                new \yii\db\Expression("CONCAT('$buildStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0))+1, 5, 0) ) AS newEnrollment")
+//            ],
+//            'courseCode' => $courseCode,
+//            'regionalCode' => $studentModel->regional_code,
+//            'streamCode' => $streamCode,
+//            'academicYearCode' => $studentModel->academic_year_code,
+//            'notExistingLearner' => TRUE,
+//            'isNotNullEnrollment' => TRUE,
+//        ];
+//
+//        $student = Student::findByParams($queryParams);
+//        if (!empty($student['newEnrollment'])) {
+//            
+//            $lastFiveDigit = substr($student['newEnrollment'], -5);
+//            if ($lastFiveDigit < 50000) {
+//                
+//                $selectParams = [
+//                    'selectCols' => [
+//                        new \yii\db\Expression("SUBSTRING(enrollment_no, -5) AS enrollment")
+//                    ],
+//                    'courseCode' => $courseCode,
+//                    'regionalCode' => $studentModel->regional_code,
+//                    'streamCode' => $streamCode,
+//                    'academicYearCode' => $studentModel->academic_year_code,
+//                    'notExistingLearner' => TRUE,
+//                    'isNotNullEnrollment' => TRUE,
+//                    'resultCount' => ModelCache::RETURN_ALL
+//                ];
+//
+//                $studentEnrollmentList = Student::findByParams($selectParams);
+//                if (!empty($studentEnrollmentList)) {
+//                    $enrollmentArr = \yii\helpers\ArrayHelper::getColumn($studentEnrollmentList, 'enrollment');
+//                    $range = \components\Helper::range(1, 49999, 5);
+//                    $notUsed = sort(array_diff($range, $enrollmentArr));
+//                    if (!empty($notUsed)) {
+//                        $newEnrollment = $buildStr . '' . $notUsed[0];
+//                    }
+//                }
+//            }
+//        }
+//
+//        // Before adding enrollment number check duplication
+//        $enrollment = ($newEnrollment !== NULL) ? $newEnrollment : $student['newEnrollment'];
+//        while (true) {
+//
+//            $validateParams = [
+//                'courseCode' => $courseCode,
+//                'regionalCode' => $studentModel->regional_code,
+//                'streamCode' => $streamCode,
+//                'academicYearCode' => $studentModel->academic_year_code,
+//                'notExistingLearner' => TRUE,
+//                'isNotNullEnrollment' => TRUE,
+//                'enrollmentNumber' => $enrollment,
+//                'existOnly' => TRUE
+//            ];
+//            if (Student::findByParams($validateParams)) {
+//                $enrollment = $enrollment + 1;
+//            }
+//            else {
+//                break;
+//            }
+//        }
+//
+//        if ($preview) {
+//            return [
+//                'studyCenterId' => $studentStudyCenter['study_center_id'],
+//                'enrollment' => $enrollment
+//            ];
+//        }
+//
+//        try {
+//
+//            $studentModel->enrollment_no = $enrollment;
+//            $studentModel->study_center_id = $studentStudyCenter['study_center_id'];
+//            if ($studentModel->save(TRUE, ['enrollment_no', 'study_center_id'])) {
+//                StudyCenterSeat::updateAll([
+//                    'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
+//                        ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+//                    ':studyCenterId' => $studentStudyCenter['study_center_id'],
+//                    ':streamCode' => $studentModel['stream_code'],
+//                    ':blockCode' => $studentModel['block_code'],
+//                ]);
+//            }
+//        }
+//        catch (\yii\db\Exception $e) {
+//            throw new \components\exceptions\AppException('Oops! Enrollment duplication issue raised.');
+//        }
+//        catch (\Exception $ex) {
+//            throw new \components\exceptions\AppException($ex->getMessage());
+//        }
+//
+//        return TRUE;
+//    }
 
     public function generateOtherStreamEnrollment($studentId, $preview = FALSE)
     {

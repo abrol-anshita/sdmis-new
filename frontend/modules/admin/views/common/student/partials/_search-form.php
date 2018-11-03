@@ -329,7 +329,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'study_center_id', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\Studycenter::getStudyCenterDropdown([
+                    ->dropDownList(common\models\StudyCenter::getStudyCenterDropdown([
                         'forceCache' => TRUE,
                         'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
                     ]), ['class' => 'chzn-select', 'prompt' => 'Select Study Center']
