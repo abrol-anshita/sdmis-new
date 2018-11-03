@@ -657,7 +657,11 @@ class RegistrationController extends AppController {
                 }
                 if(!empty($studentExamDates) && empty($postData['month'])){
                     foreach ($studentExamDates as $key => $val) break;
+                    $year = date("Y", strtotime($key));
                     $month = date("n", strtotime($key));
+                    if($year > date("Y")){
+                        $postData['month'] = $month + BlockDate::MAX_MONTH;
+                    }
                 }
                 $prevMonth = !empty($postData['month']) ? ((int)$postData['month'] - 1) : ($month - 1);
                 $nextMonth = !empty($postData['month']) ? ((int)$postData['month'] + 1) : ($month + 1);
