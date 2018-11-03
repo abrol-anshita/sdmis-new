@@ -104,6 +104,10 @@ class StudyCenterSeat extends BaseStudyCenterSeat
     {
         try {
             $studyCenterId = \common\models\StudentStudyCenter::getStudentStudyCenter($studentId);
+            if (empty($studyCenterId)) {
+                return FALSE;
+            }
+            
             $seatModel = self::findByStudyCenterId($studyCenterId, [
                         'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
                         'streamCode' => $streamCode,
