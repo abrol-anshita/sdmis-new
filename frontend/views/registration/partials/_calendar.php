@@ -1,6 +1,7 @@
 <?php
 use yii\helpers\ArrayHelper;
 use common\models\Student;
+use common\models\BlockDate;
 
 $currentMonth = date("n", strtotime(Date('Y-m-d')));
 $currentDatePlusDays = '';
@@ -18,10 +19,10 @@ if(!empty($studentModel)){
         <div class="is__calendar-view__header--ls"><?= date('F', mktime(0, 0, 0, (int)$month, 1, $year)); ?>, <?= $year ?></div>
         <div class="is__calendar-view__header--rs">
             <div class="is__calendar-view__header--rs--arrows">
-                <?php if($currentMonth < $month){ ?>
+                <?php if($prevMonth >= BlockDate::ON_DEMAND_CALENDAR_START_MONTH){ ?>
                     <span class="arrow-prev prev__month" data-id="<?= $prevMonth; ?>"><i class="fa fa-angle-left"></i></span>
                 <?php } ?>
-                <?php if($month < \common\models\BlockDate::ON_DEMAND_END_DATE){ ?>
+                <?php if($nextMonth <= \common\models\BlockDate::ON_DEMAND_END_MONTH){ ?>
                     <span class="arrow-next next__month" data-id="<?= $nextMonth; ?>"><i class="fa fa-angle-right"></i></span>
                 <?php } ?>
                 
