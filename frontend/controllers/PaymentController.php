@@ -8,6 +8,7 @@ use common\models\Stream;
 use common\models\Student;
 use common\models\Transaction;
 use components\exceptions\AppException;
+use components\bridge\PHP_BridgePG\BridgePGUtil;
 
 /**
  * Description of PaymentController
@@ -1107,7 +1108,11 @@ class PaymentController extends HomeController
         }
         
         $this->_setCscConfig(\common\models\StudentFee::PAYMENT_MODE_CSC_WALLET);
-
+        
+        if(!$state || $state != $this->_studentModel->guid ){
+            throw new AppException("Oops! STATE mismatch.");
+        }
+        
         //fetch token
         $postData = [
             'code' => $code,
@@ -1118,40 +1123,26 @@ class PaymentController extends HomeController
         ];        
 
         $token_resp = $this->cscObj->fetch_data($this->cscObj->tokenEndpointUrl, $postData, false);
-        echo '<pre>'; print_r($token_resp);die;
-        $token_resp_data = (array) json_decode($token_resp);
+        $token_resp_data = (array) \yii\helpers\Json::decode($token_resp);
 
         $access_token = $token_resp_data && isset($token_resp_data['access_token']) ? $token_resp_data['access_token'] : false;
-echo '<pre>'; print_r($postData);die;
+
         if (!$access_token)
             exit('No token');
-        $header_data = array(
+        
+        $header_data = [
             'Authorization' => 'Bearer ' . $access_token
-        );
+        ];
 
-        $response = $this->fetch_data(RESOURCE_URL . '?access_token=' . $access_token, false, $header_data);
+        $response = $this->cscObj->fetch_data($this->cscObj->resourceUrl . '?access_token=' . $access_token, false, $header_data);
+        $response = \yii\helpers\Json::decode($response);
 
-        $resp_json = (array) json_decode($response);
-
-
-        if (!isset($resp_json['User']->email) || !isset($resp_json['User']->username)) {
-            redirect("login.php", "Login Failure  ");
+        if (!isset($response['User']['email']) || !isset($response['User']['username'])) {
+            $this->setErrorMessage('Invalid CSC Login!');
+            return $this->redirect(['/home/dashboard']);
         }
 
-        //print_r($resp_json);die;
-
-        $username = $resp_json['User']->username; // 56486
-        $email = $resp_json['User']->email; // neeraj@csc.gov.in
-        $csc_id = $resp_json['User']->csc_id; // 56486
-        $state_code = $resp_json['User']->state_code; // DL
-        $active_status = $resp_json['User']->active_status; // 1
-        $user_type = $resp_json['User']->user_type; // 03
-        $last_active = $resp_json['User']->last_active; // 2017-02-21 17:10:30
-        //$user_id		=	$resp_json['User']->user_id;
-        //$aadhaar		=	$resp_json['User']->aadhar_number;
-        //session_start();
-        $action = "paymentpending/{$username}/{$guid}";
-        $this->redirect(array("controller" => 'orders', 'action' => $action));
+        return $this->redirect(['/payment/csc-payment']);
     }
     
     /**
@@ -1161,19 +1152,13 @@ echo '<pre>'; print_r($postData);die;
      */
     public function actionCscPayment()
     {
-        if(Yii::$app->request->isPost){
             $studentFees = StudentFee::getStudentFees();
-            $postParams = Yii::$app->request->post();
             
             if(empty($studentFees) || empty($studentFees['totalFees'])){
                 throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
             }
             
-            if (empty($postParams['paymentMethod'])) {
-                throw new AppException('Before payment please select a payment method.');
-            }
-            
-            $this->_setCscConfig($postParams['paymentMethod']);
+            $this->_setCscConfig(\common\models\StudentFee::PAYMENT_MODE_CSC_WALLET);
             $existingDataResponse = $this->_checkExistingRegistrationPayment();
             if($existingDataResponse == true){
                 $this->setSuccessMessage('You have already initiated Payment and your payment is under process. '
@@ -1181,15 +1166,15 @@ echo '<pre>'; print_r($postData);die;
                 return $this->redirect(['/home/dashboard']);
             }
             if($this->_studentModel->stream_code < Stream::STREAM_3CODE){
-                \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId);
+//  uncomment              \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId);
             }
             
             if($this->_studentModel->stream_code >= Stream::STREAM_3CODE){
-                \common\models\ExamOnDemand::checkStudentExamSubjects($this->studentId);
+//  un-comment              \common\models\ExamOnDemand::checkStudentExamSubjects($this->studentId);
             }
             
             if(empty($this->_studentModel->regional_code)){
-                throw new AppException('Oops!! Regional Center can\'t be blank, kindly fill the form correctly');
+//  un-comment              throw new AppException('Oops!! Regional Center can\'t be blank, kindly fill the form correctly');
             }
             
             if ($this->_studentModel->stream_code < Stream::STREAM_3CODE && $this->_studentModel->is_nepia !== Student::IS_NEPIA_YES) {
@@ -1201,35 +1186,41 @@ echo '<pre>'; print_r($postData);die;
             }
             
             $transactionModel = new Transaction;
-            $orderId = $this->payuObj->createTransactionId();
+//            $orderId = $this->cscObj->createTransactionId();
+            $orderId = 1;
 
             $fees = $studentFees['totalFees'];
             $studentFeesId = $studentFees['id'];
             if (empty($fees)) {
                 throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
             }
-
+            $csc_id = '114987600012';
             $requestedParams = [
-                'key' => $this->payuObj->merchantKey,
-                'txnid' => $orderId,
-                'amount' => $fees,
-                'productinfo' => \common\models\StudentFee::MODULE_REGISTRATION,
-                'firstname' => $this->_studentModel->name,
-                'udf1' => $this->_studentModel->stream_code,
-                'udf2' => $this->_studentModel->course_code,
-                'udf3' => $this->_studentModel->father_name
+                'csc_id' => $csc_id,
+                'merchant_receipt_no' => $orderId,
+                'txn_amount' => $fees,
+                'return_url' => $this->cscObj->surlFee,
+                'cancel_url' => $this->cscObj->furlFee,
+                'product_id' => '9920326969',
+                'merchant_txn' => $orderId,
+                'param_1' => $this->_studentModel->name
             ];
-
-            $hash = $this->payuObj->hashSalt($requestedParams);
-
-            $requestedParams['hash'] = $hash;
-            $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-success']);
-            $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-failed']);
+            
+            echo '<pre>'; 
+            //print_r($requestedParams);die;
+            $bconn = new BridgePGUtil();
+            $bconn->set_params($requestedParams);
+            $enc_text = $bconn->get_parameter_string();
+            $frac = $bconn->get_fraction();
+            print_r($enc_text);
+            echo '<br/>';
+            print_r($frac);
+            die;
 
             // Create Order In Table while generate transaction
             $transactionData = [
                 'transaction_id' => $orderId,
-                'type' => $postParams['paymentMethod'],
+                'type' => \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET,
                 'student_fees_id' => $studentFeesId,
                 'student_id' => $this->_studentModel->id,
                 'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
@@ -1243,7 +1234,6 @@ echo '<pre>'; print_r($postData);die;
             }
             
             Yii::$app->session->set($orderId, $transactionId);
-        }
 
         return $this->renderPartial('payu-redirect', [
                     'action' => Yii::$app->params['payu']['url'] . '/_payment',

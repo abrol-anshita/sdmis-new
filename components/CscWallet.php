@@ -16,6 +16,8 @@ class CscWallet extends \yii\base\Component
     public $cscConnectRedirectUrl;
     public $redirectUrl;
     public $paymentMethod;
+    public $surlFee;
+    public $furlFee;
        
     public $authorizationEndpointUrl = "https://connect.csc.gov.in/account/authorize";
     public $tokenEndpointUrl = "https://connect.csc.gov.in/account/token";
@@ -39,6 +41,8 @@ class CscWallet extends \yii\base\Component
         $this->clientSecret = Yii::$app->params['csc.wallet']['clientSecret'];
         $this->clientToken = Yii::$app->params['csc.wallet']['clientToken'];
         $this->cscConnectRedirectUrl = Yii::$app->params['csc.wallet']['redirectUrl'];
+        $this->surlFee = Yii::$app->params['csc.wallet']['surlFee'];
+        $this->furlFee = Yii::$app->params['csc.wallet']['furlFee'];
     }
 
     public function hashSalt($params = [])
@@ -129,15 +133,10 @@ class CscWallet extends \yii\base\Component
         if ($heads && is_array($heads) && count($heads) > 0) {
             curl_setopt($curl, CURLOPT_HTTPHEADER, $heads);
         }
-        //echo '<pre>'; print_r($curl);die;
+        
         $result = curl_exec($curl);
-        //echo '<pre>';print_r($result);die;
-        //echo curl_errno($curl);die;
-        if (!$result) {
-            $httpcode = curl_getinfo($curl);
-            echo '<pre>';
-            print_r(array('Error code' => $httpcode, 'URL' => $url, 'post' => $post, 'LOG' => ""));
-            exit("Error: 378972");
+        if (curl_errno($curl)) {
+            throw new exceptions\AppException(curl_error($curl));
         }
         curl_close($curl);
 

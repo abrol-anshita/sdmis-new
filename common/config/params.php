@@ -92,7 +92,10 @@ return [
         'clientSecret' => 'b5Xg7Wv0FRry',
         'clientToken' => 'TZydhH1rS8gmjZkB',
         'responseType' => 'code',
-        'redirectUrl' => $httpProtocol.'://' .$domain.'/payment/csc-connect-response'
+        'productId' => '9920326969',
+        'redirectUrl' => $httpProtocol.'://' .$domain.'/payment/csc-connect-response',
+        'surlFee' => $httpProtocol.'://' .$domain.'/payment/csc-wallet-success',
+        'furlFee' => $httpProtocol.'://' .$domain.'/payment/csc-wallet-failed'
     ],
     
     'payment.gateway.env' => 'dev',
