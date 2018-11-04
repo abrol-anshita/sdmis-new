@@ -10,6 +10,7 @@ use common\models\Student;
 use common\models\Stream;
 use common\models\OtpLogs;
 use yii\helpers\ArrayHelper;
+use common\models\BlockDate;
 
 /**
  * Description of RegistrationController
@@ -644,19 +645,26 @@ class RegistrationController extends AppController {
             $studentExamDates = \common\models\ExamOnDemand::getStudentExamDates($postData['examCenterId']);
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             if (!empty($examCenterDates)) {
-
-                $date = Date('Y-m-d');
-                $month = date("n", strtotime($date));
-                $year = date("Y", strtotime($date));
+                
+                $month = BlockDate::ON_DEMAND_CALENDAR_START_MONTH;
+                $year = BlockDate::ON_DEMAND_CALENDAR_START_YEAR;
                 if (!empty($postData['month'])) {
                     $month = (int)$postData['month'];
+                    if($month > BlockDate::MAX_MONTH){
+                        $month = $month - BlockDate::MAX_MONTH;
+                        $year += 1;
+                    }
                 }
                 if(!empty($studentExamDates) && empty($postData['month'])){
                     foreach ($studentExamDates as $key => $val) break;
+                    $year = date("Y", strtotime($key));
                     $month = date("n", strtotime($key));
+                    if($year > date("Y")){
+                        $postData['month'] = $month + BlockDate::MAX_MONTH;
+                    }
                 }
-                $prevMonth = $month - 1;
-                $nextMonth = $month + 1;
+                $prevMonth = !empty($postData['month']) ? ((int)$postData['month'] - 1) : ($month - 1);
+                $nextMonth = !empty($postData['month']) ? ((int)$postData['month'] + 1) : ($month + 1);
                 
                 $seats = $examCenterDetail['seats_available'];
                 $calendar = $this->renderPartial('partials/_calendar', [

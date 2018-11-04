@@ -27,7 +27,10 @@ use common\models\base\BlockDate as BaseBlockDate;
  */
 class BlockDate extends BaseBlockDate
 {
-    const ON_DEMAND_END_DATE = 12;
+    const ON_DEMAND_END_MONTH = 15;
+    const MAX_MONTH = 12;
+    const ON_DEMAND_CALENDAR_START_MONTH = 12;
+    const ON_DEMAND_CALENDAR_START_YEAR = 2018;
 
     /**
      * @inheritdoc

@@ -1413,7 +1413,7 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         if ($studentModel->stream_code < Stream::STREAM_3CODE) {
-            StudyCenterSeat::calculateSeats($studentModel->study_center_id, $studentModel->stream_code, $studentModel->block_code);
+            StudyCenterSeat::calculateSeats($studentModel->id, $studentModel->stream_code, $studentModel->block_code);
         }
         else {
             ExamOnDemand::calculateSeats($studentModel->id);
