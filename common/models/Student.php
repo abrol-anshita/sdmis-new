@@ -398,8 +398,11 @@ class Student extends BaseStudent implements IdentityInterface
                 return ($preview) ? $enrollment->output : TRUE;
             }
             else {
-                throw new \components\exceptions\AppException("Enrollment confirmation blocked");
-                $this->generateOtherStreamEnrollment($this->id, $preview);
+                $enrollment = new \common\components\enrollment\stream\others\Enrollment;
+                if (!$enrollment->init($this->id, $preview)) {
+                    throw new \components\exceptions\AppException($enrollment->error);
+                }
+                return ($preview) ? $enrollment->output : TRUE;
             }
 
             (new StudentActivity)->saveLog([
