@@ -35,7 +35,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                     <figure>
                         <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-1V2.jpg" class="img-fluid">
                     </figure>
-                </div>
+                </div> 
                 <?php $blockCode = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);?>
                 <?php $blockName = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
                 <div class="streams__wrapper-stream">
