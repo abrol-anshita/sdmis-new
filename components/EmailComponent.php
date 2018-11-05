@@ -336,7 +336,7 @@ class EmailComponent extends \yii\base\Component
         }
 
         if ($studentFeeModel['module'] == \common\models\StudentFee::MODULE_RE_APPEAR) {
-            $service = MessageTemplate::RE_APPEAR_TRANSACTION;
+            $service = MessageTemplate::SERVICE_RE_APPEAR_TRANSACTION;
         }
 
         if (empty($service)) {
