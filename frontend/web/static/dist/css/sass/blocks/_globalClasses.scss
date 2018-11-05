@@ -624,3 +624,41 @@
     color: $zblack !important;
 }
  
+/* Center View Section Begin */
+.center__view { 
+    .center__content {
+        @include flexbox();
+        @include justify-content(space-between); 
+        border: 2px solid $grey;
+        @include border-radius(2px);
+        @include padding(20);
+        @include box-shadow (0px 0px 47px -8px rgba(0,0,0,0.10)); 
+        background: $white none repeat scroll 0 0;
+        @include margin-bottom(20);
+        
+        &--leftblock {
+            h2 {
+                @include font-size(20);
+                @extend .font-exBold;
+                @include margin-bottom(20);
+                color: #f58700;
+                span {
+                    display: block;
+                    @include font-size(16); 
+                    color: $zblack;
+                } 
+            }
+            p {
+                @include margin-bottom(10);
+            }
+        }
+        &--rightblock {
+            max-width: 400px;
+            background: $grey none repeat scroll 0 0;
+            @include padding(20);
+            @include border-radius(2px);
+            @include box-shadow (0px 0px 47px -8px rgba(0,0,0,0.05));
+        }
+    } 
+}
+/* Center View Section End */

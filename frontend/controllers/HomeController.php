@@ -195,6 +195,10 @@ class HomeController extends AppController
     {
         return $this->renderPartial('attendance');  
     }
+    public function actionRegionalCenters()
+    {
+        return $this->render('regional-centers');  
+    }
     public function actionStudentEservices(){
         $studentId = $this->studentId;
         $eservices = \common\models\StudentEservice::getStudentEservices($studentId);

@@ -373,7 +373,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                             <p>A learner should seek Transfer of Credits (TOC) at the time of admission in the subjects which are included in NIOS scheme of studies.</p>
                                             <p>The learners who had applied for Transfer of Credit (TOC) have to send original failed marksheet mentioning the Reference Number on the back of Mark Sheet to the concerned Regional Centre.</p>
                                             <div class="theme__accordion">
-                                                <button type="button" class="btn btn-primary" data-toggle="collapse" data-target="#tocSt1">List of Reconise Board</button>
+                                                <button type="button" class="btn btn-primary" data-toggle="collapse" data-target="#tocSt1">List of Recognised Board</button>
                                                 <div id="tocSt1" class="collapse mt-4">
                                                     <div class="data--table">
                                                         <table class="table table-bordered table-responsive"> 
@@ -837,7 +837,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                             <p>A learner should seek Transfer of Credits (TOC) at the time of admission in the subjects which are included in NIOS scheme of studies.</p>
                                             <p>The learners who had applied for Transfer of Credit (TOC) have to send original failed marksheet mentioning the Reference Number on the back of Mark Sheet to Online Cell, NIOS, Room No. 408, A-24-25, Institutional Area, Sector-62, NOIDA-201309, Uttar Pradesh.</p>
                                             <div class="theme__accordion">
-                                                <button type="button" class="btn btn-primary" data-toggle="collapse" data-target="#tocOd1">List of Reconise Board</button>
+                                                <button type="button" class="btn btn-primary" data-toggle="collapse" data-target="#tocOd1">List of Recognised Board</button>
                                                 <div id="tocOd1" class="collapse mt-4">
                                                     <div class="data--table">
                                                         <table class="table table-bordered table-responsive"> 
