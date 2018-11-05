@@ -96,6 +96,10 @@ class District extends BaseDistrict
         if (isset($params['isPermanent'])) {
             $modelAQ->andWhere('district.is_permanent = :isPermanent', [':isPermanent' => $params['isPermanent']]);
         }
+        
+        if (isset($params['joinExamCenter'])) {
+            $modelAQ->innerJoin('exam_center', 'exam_center.district_code = district.code');
+        }
 
         return (new \common\models\caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

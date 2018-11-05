@@ -1523,7 +1523,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 return false;
             }
             $.ajax({
-                url: 'get-district',
+                url: 'get-district-for-calendar',
                 method: 'post',
                 data: {state: state},
                 success: function (data) {

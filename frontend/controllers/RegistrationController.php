@@ -27,7 +27,7 @@ class RegistrationController extends AppController {
             'ajax' => [
                 'class' => \components\filters\AjaxFilter::className(),
                 'only' => [
-                            'check-existing-student','get-district', 'send-otp', 'validate-otp', 're-send-otp', 
+                            'check-existing-student','get-district', 'get-district-for-calendar', 'send-otp', 'validate-otp', 're-send-otp', 
                             'get-board-detail', 'get-state', 'get-pincode', 'get-exam-center', 'submit-study-center', 
                             'remove-study-center', 'check-study-center-status', 'check-student-data', 'check-subject',
                             'get-nepia-study-center', 'submit-subject-confirm-date', 'get-exam-center-calendar'
@@ -59,7 +59,7 @@ class RegistrationController extends AppController {
     {
         $parentAction = parent::beforeAction($action);
         if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 1 && !in_array($action->id, ['review', 'hall-ticket', 'id-card', 'document-upload', 'short-fee', 'home', 'locate-study-center',
-                    'check-admission-status', 'resolve', 'exam-dates', 'book-exam-date', 'get-state', 'get-district', 'get-exam-center', 'submit-subject-confirm-date', 'get-exam-center-calendar'])) {
+                    'check-admission-status', 'resolve', 'exam-dates', 'book-exam-date', 'get-state', 'get-district', 'get-district-for-calendar', 'get-exam-center', 'submit-subject-confirm-date', 'get-exam-center-calendar', 'exam-center-seats'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         if (!Yii::$app->student->isGuest) {
@@ -430,6 +430,30 @@ class RegistrationController extends AppController {
         }
         return $str;
     }
+    
+    public function actionGetDistrictForCalendar() {
+        if (Yii::$app->request->isAjax) {
+            $state = Yii::$app->request->post()['state'];
+            if (empty($state)) {
+                throw new \components\exceptions\AppException('state not found');
+            }
+            $params = [
+                'stateCode' => $state,
+                'joinExamCenter' => true
+            ];
+            $districts = \common\models\location\District::getDistrictDropdown($params);
+            $str = '';
+            if (!empty($districts)) {
+                $str .= "<option value=''>Select District</option>";
+                foreach ($districts as $key => $district) {
+                    $str .= "<option value='" . $key . "'>" . $district . "</option>";
+                }
+            } else {
+                $str .= "<option value=''>Select District</option>";
+            }
+        }
+        return $str;
+    }
 
     public function actionSendOtp()
     {
@@ -642,7 +666,12 @@ class RegistrationController extends AppController {
             $examCenterDates = \common\models\ExamCenterCalendar::getExamDates($postData['examCenterId'], [
                         'seat' => $examCenterDetail['seats_available']
             ]);
-            $studentExamDates = \common\models\ExamOnDemand::getStudentExamDates($postData['examCenterId']);
+            
+            $studentExamDates = [];
+            if(!empty(Yii::$app->student->identity->id)) {
+                $studentExamDates = \common\models\ExamOnDemand::getStudentExamDates($postData['examCenterId']);
+            }
+            
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             if (!empty($examCenterDates)) {
                 
@@ -1486,5 +1515,11 @@ class RegistrationController extends AppController {
                 ];
             }
         }
+    }
+    
+    public function actionExamCenterSeats() {
+        
+        $model = new \frontend\models\RegistrationForm;
+        return $this->render('_exam-center-seats', ['model' => $model]);
     }
 }
