@@ -27,7 +27,7 @@ class Enrollment
 
     public function init($studentId, $perview = FALSE)
     {
-        $studyCenters = [];
+        $studyCenters = $output = [];
         $studentModel = $this->validateModel($studentId);
         $studentCenterModel = $this->validateStudyCenterModel($studentId);
         foreach ($studentCenterModel as $studentStudyCenter) {
@@ -43,32 +43,39 @@ class Enrollment
             if($studyCenterSeats['seats_available'] <  500) {
                 $studyCenters[] = $studentStudyCenter['study_center_id'];
             }
+            
             if ($available <= 0) {
                 $this->error = 'Oops! This study center seats occupied. please choose other study center.';
                 continue;
             }
 
-            return $this->generate($studentModel, $studentStudyCenter, $first, $perview);
+            $output =  $this->generate($studentModel, $studentStudyCenter, $first, $perview);
+            if(empty($output) || empty($output['enrollment'])) {
+               throw new AppException("Oops! Something went wrong while creating enrollment number."); 
+            }
         }
         
         //Retry on those study center whom sheet below 500
-        if (!empty($studyCenters)) {
+        if (!empty($studyCenters) && empty($output)) {
             foreach ($studyCenters as $centerId) {
                 if ($this->getTotalOccupiedSheet($centerId, $studentModel) < 500) {
                     $centerModel = $this->validateStudyCenterModel($studentId, $centerId);
-                    return $this->generate($studentModel, $centerModel, FALSE, $perview);
+                    $output = $this->generate($studentModel, $centerModel, FALSE, $perview);
+                    if (empty($output) || empty($output['enrollment'])) {
+                        throw new AppException("Oops! Something went wrong while creating enrollment number.");
+                    }
                 }
             }
         }
 
-        return FALSE;
+        return $output;
     }
 
     private function validateModel($studentId)
     {
         $model = Student::findById($studentId, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
         if ($model == NULL) {
-            return FALSE;
+            throw new AppException("Oops! You trying to access student doesn't exist or deleted.");
         }
         return $model;
     }
@@ -139,18 +146,17 @@ class Enrollment
         }
         elseif ($three < 500 && $studentModel->block_code == Block::BLOCK_2CODE) {
             $number = $this->findEmptyNumber($studentModel, $studyCenterModel['study_center_id'], 500, 999);
-            if (!$number) {
+            if (!$number && $number > 0) {
                 $enrollment = $buildStr . '' . $number;
             }
         }
 
         $enrollment = $this->getUniqueEnrollment($studentModel, $studyCenterModel['study_center_id'], $enrollment);
         if ($preview) {
-            $this->output =  [
+            return [
                 'studyCenterId' => $studyCenterModel['study_center_id'],
                 'enrollment' => $enrollment
             ];
-            return true;
         }
 
         try {
@@ -186,7 +192,9 @@ class Enrollment
             throw new \components\exceptions\AppException($ex->getMessage());
         }
 
-        return $studentModel->enrollment_no;
+        return [
+            'enrollment' => $studentModel->enrollment_no
+        ];
     }
 
     private function build($studentModel, $studyCenterModel)

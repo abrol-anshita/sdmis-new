@@ -384,18 +384,16 @@ class Student extends BaseStudent implements IdentityInterface
         try {
             if ($this->stream_code === Stream::STREAM_1CODE) {
                 $enrollment = new \common\components\enrollment\stream\first\Enrollment;
-                if (!$enrollment->init($this->id, $preview)) {
-                    throw new \components\exceptions\AppException($enrollment->error);
-                }
-                return ($preview) ? $enrollment->output : TRUE;
+                $output = $enrollment->init($this->id, $preview);
+                return ($preview) ? $output : TRUE;
             }
             elseif ($this->stream_code === Stream::STREAM_2CODE) {
                 throw new \components\exceptions\AppException("Enrollment confirmation blocked");
-                $enrollment = new \common\components\enrollment\stream\second\Enrollment;
-                if (!$enrollment->init($this->id, $preview)) {
-                    throw new \components\exceptions\AppException($enrollment->error);
-                }
-                return ($preview) ? $enrollment->output : TRUE;
+//                $enrollment = new \common\components\enrollment\stream\second\Enrollment;
+//                if (!$enrollment->init($this->id, $preview)) {
+//                    throw new \components\exceptions\AppException($enrollment->error);
+//                }
+//                return ($preview) ? $enrollment->output : TRUE;
             }
             else {
                 $enrollment = new \common\components\enrollment\stream\others\Enrollment;
