@@ -80,9 +80,40 @@
             } 
             &.clr6 { 
                background: url('../images/counter-bg.png') no-repeat #ee45b0;
-            } 
+            }
+            &.clr7 { 
+               background: url('../images/counter-bg.png') no-repeat #ecc748;
+            }
+            &.clr8 { 
+               background: url('../images/counter-bg.png') no-repeat #fa6486;
+            }
+            &.clr9 { 
+               background: url('../images/counter-bg.png') no-repeat #686cca;
+            }
+            &.swayam { 
+                background: rgba(241,111,92,1);
+                background: -moz-linear-gradient(top, rgba(241,111,92,1) 0%, rgba(58,70,151,1) 0%, rgba(6,162,223,1) 100%);
+                background: -webkit-gradient(left top, left bottom, color-stop(0%, rgba(241,111,92,1)), color-stop(0%, rgba(58,70,151,1)), color-stop(100%, rgba(6,162,223,1)));
+                background: -webkit-linear-gradient(top, rgba(241,111,92,1) 0%, rgba(58,70,151,1) 0%, rgba(6,162,223,1) 100%);
+                background: -o-linear-gradient(top, rgba(241,111,92,1) 0%, rgba(58,70,151,1) 0%, rgba(6,162,223,1) 100%);
+                background: -ms-linear-gradient(top, rgba(241,111,92,1) 0%, rgba(58,70,151,1) 0%, rgba(6,162,223,1) 100%);
+                background: linear-gradient(to bottom, rgba(241,111,92,1) 0%, rgba(58,70,151,1) 0%, rgba(6,162,223,1) 100%);
+                filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#f16f5c', endColorstr='#06a2df', GradientType=0 ); 
+                position: relative;
+                
+                .swyam--icon {
+                    position: absolute;
+                    top: 10px;
+                    right: 10px;
+                    max-width: 120px;
+                    width: $viewportSize;
+                    background: $white none repeat scroll 0 0;
+                    @include padding(10);
+                    @include border-radius(2px);
+                }
+            }
             &.digilocker {
-                background: url('../images/digilocker-bg.png') no-repeat #ee45b0 !important;
+                background: url('../images/digilocker-bg.png') no-repeat #6c45fd !important;
                 background-position: center right !important;
             }
             /* Begin action status section */

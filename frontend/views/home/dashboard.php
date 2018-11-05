@@ -70,13 +70,15 @@ use common\models\Student;
                                     <div class="counters__wrapper__main--tile clr4"> 
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-book"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
-                                            Study Material Status
-                                        </div>
+                                            Study Material
+                                        </div> 
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-<!--                                                <li>Dispatched</li> -->
+                                                <!--                                                <li>Dispatched</li> -->
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="https://nios.ac.in/student-information-section/question-paper-of-previous-year-examination-academic.aspx" target="_blank">Sample Question Papers</a></li>
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/price-listV2.pdf" target="_blank">Book Price List</a></li> 
                                             </ul>
-                                            <a class="counters__wrapper__main--tile__action--item" href="http://nios.ac.in/online-course-material/secondary-courses.aspx" target="_blank"><span class="fa fa-download"></span>Download Online</a>
+<!--                                            <a class="counters__wrapper__main--tile__action--item" href="http://nios.ac.in/online-course-material/secondary-courses.aspx" target="_blank"><span class="fa fa-download"></span>Download Online</a>-->
                                         </div>
                                     </div>
                                     <div class="counters__wrapper__main--tile clr5"> 
@@ -100,19 +102,21 @@ use common\models\Student;
 <!--                                            <a class="counters__wrapper__main--tile__action--item" href="javascript:;"><span class="fa fa-eye"></span>View All</a>-->
                                         </div>
                                     </div>
-                                    <div class="counters__wrapper__main--tile clr6 digilocker">  
+                                    <div class="counters__wrapper__main--tile clr6">  
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
-                                            Link Digilocker
+                                            E-Service
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <li><a class="counters__wrapper__main--tile__action--item" href="javascript:;">Link Digilocker</a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/e-services'])?>">Apply</a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/student-eservices'])?>">My Request</a></li> 
                                             </ul> 
                                         </div>
                                     </div>
                                     <?php if(Yii::$app->student->identity->pay_status && 
                                             \yii\helpers\ArrayHelper::isIn(Yii::$app->student->identity->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE])): ?>
-                                    <div class="counters__wrapper__main--tile clr5"> 
+                                    <div class="counters__wrapper__main--tile clr7"> 
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-book"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
                                             Exam Dates
@@ -124,6 +128,38 @@ use common\models\Student;
                                         </div>
                                     </div>
                                     <?php endif; ?>
+                                    <div class="counters__wrapper__main--tile clr8">  
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-slideshare"></span></div>
+                                        <div class="counters__wrapper__main--tile--title">
+                                            Personal Contract Programme (PCP) Schedule
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                              
+                                        </div>
+                                    </div>
+                                    <div class="counters__wrapper__main--tile swayam">  
+                                        <div class="counters__wrapper__main--tile--title">
+                                            Swayam
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                            <ul>
+                                                <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="https://swayam.gov.in/">Free Online Education</a></li> 
+                                            </ul> 
+                                        </div>
+                                        <div class="swyam--icon">
+                                            <figure><img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/swayam.png" class="img-fluid"></figure>
+                                        </div>
+                                    </div>
+                                    <div class="counters__wrapper__main--tile digilocker">  
+                                        <div class="counters__wrapper__main--tile--title">
+                                            Link Digilocker
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                            <ul>
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="javascript:;">Link Digilocker</a></li> 
+                                            </ul> 
+                                        </div>
+                                    </div> 
                                 </div>
                             </div> 
                         </div> 
@@ -135,11 +171,13 @@ use common\models\Student;
                                     <div class="portal__wrapper__main--tile">
                                         <div class="portal__wrapper__main--tile--head">
                                             Latest News &amp; Events
-                                            <a href="#">View All</a>
+<!--                                            <a href="#">View All</a>-->
                                         </div>
                                         <div class="portal__wrapper__main--tile--content">
                                             <ul class="newsSlide list__card">
-                                                <li class="news-item"><a href="#">Online Admission starting from 13 June 2018<span class="meta--info">Wed, 13 Jun , 4:30PM and more dates</span><span class="location-info">Bihar, India</span></a></li>
+                                                <li class="news-item"><a href="#">On DD-DTH Swayam Prabha CHANNEL-30 inauguration by Sh. Prakash Javadekar, Hon'ble Minister, MHRD, Govt. of India.<span class="meta--info">Tue, 02 Oct , 10:00AM</span></a></li>
+                                                <li class="news-item"><a href="#">Stream 1 Block-II Online Admissions 2018-19 Secondary and Senior Secondary Courses</a></li>
+                                                <li class="news-item"><a href="#">Stream II Hall Ticket October 2018 Examination (Theory & Practical)</a></li>
                                             </ul>
                                         </div>
                                     </div>
