@@ -216,6 +216,12 @@ class StudentEserviceController extends AdminController
             $studentModel->save();
         }
         
+        if($model->eservice_id == \common\models\Eservice::SOCIAL_CATEGORY_CHANGE ){
+            $studentModel->social_class_id = $model->updated_details;
+            $studentModel->save();
+            $this->_updateDocument($model, $studentModel);
+        }
+        
        if(in_array($model->eservice_id , array(\common\models\Eservice::DOB_CORRECTION,
                                                \common\models\Eservice::DOB_CHANGE,
                                                ))){
@@ -236,6 +242,12 @@ class StudentEserviceController extends AdminController
             }
             if($model->eservice_id == \common\models\Eservice::DOB_CORRECTION ){
                 $type = \common\models\StudentDocument::BIRTH_CERTIFICATE;
+            }
+            if($model->eservice_id == \common\models\Eservice::DOB_CHANGE ){
+                $type = \common\models\StudentDocument::BIRTH_CERTIFICATE;
+            }
+            if($model->eservice_id == \common\models\Eservice::SOCIAL_CATEGORY_CHANGE ){
+                $type = \common\models\StudentDocument::CATEGORY_CERTIFICATE;
             }
             $queryParams = [
                 'type' => $type,

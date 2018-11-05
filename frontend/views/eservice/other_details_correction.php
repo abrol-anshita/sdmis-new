@@ -87,6 +87,11 @@ $form = ActiveForm::begin([
                                                     ->label('<span class="is__form__label--title">Supporting Document</span>')
                                             ?>
                                         </div>
+                                        <div class="col-12 change-fee" style ='display:none'>
+                                            <label class="is__form__label is__form__label__required" for="duplicatedocumentform-enrollment_no">
+                                                <label class="is__form__label">Additional Change Fees</label></label>
+                                            <h2 id = 'fee_amount'></h2>
+                                        </div>
                                     </div>  
                                 </div>
                             </div>

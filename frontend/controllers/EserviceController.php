@@ -21,7 +21,7 @@ class EserviceController extends AppController
     {
 
         $parentAction = parent::beforeAction($action);
-        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 0 && !in_array($action->id, ['add-subject', 'duplicate-document', 'get-address', 'eservice-payment-receipt', 'update-details','other-details-change', 'photograph-change', 'update-dob'])) {
+        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 0 && !in_array($action->id, ['add-subject', 'duplicate-document', 'get-address', 'eservice-payment-receipt', 'update-details','other-details-change', 'photograph-change', 'update-dob', 'change-fees'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
 
@@ -243,6 +243,31 @@ class EserviceController extends AppController
             ];
         }
     }
+   
+    
+     public function actionChangeFees()
+    {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            if (empty($postData['new_details'])) {
+                throw new \components\exceptions\AppException('Invalid Args !!');
+            }
+            
+            $differenceFees = \common\models\StudentEservice::getCategoryChangeFees(Yii::$app->student->identity->id, $postData['new_details']);
+            
+            $data = [];
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            if (!empty($differenceFees)) {
+                $data = [
+                    'differenceFees' => $differenceFees,
+                ];
+                return $data;
+            }
+            return $data = [
+                'differenceFees' => 0,
+            ];
+        }
+    }
     
     public function actionEservicePaymentReceipt($receipt){
        $paymentDetails = \common\models\StudentEservice::getTransactionDetails($receipt);
@@ -348,7 +373,7 @@ class EserviceController extends AppController
     public function actionOtherDetailsChange($guid){
         $payStatus = Yii::$app->student->identity->pay_status;
         if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+            //throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         $eserviceModel = Eservice::findByGuid($guid);
         $title = $eserviceModel['title'];
@@ -368,17 +393,26 @@ class EserviceController extends AppController
                 if($media_id > 0){
                     $eserviceId = $model->correction_type;
                     $noOfUnits = 1;
-                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
                     $params = [];
                     $studentData = [];
 
                     $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+                    
+                    if($eserviceId == Eservice::SOCIAL_CATEGORY_CHANGE){
+                        $differenceFees = \common\models\StudentEservice::getCategoryChangeFees(Yii::$app->student->identity->id, $postParams['OtherDetailsChangeForm']['new_details']);
+                        if($differenceFees > 0){
+                            $eserviceFees[\common\models\FeeDetail::CHANGE_CATEGORY_FEE]['totalFee'] = $differenceFees;
+                            $eserviceFees[\common\models\FeeDetail::CHANGE_CATEGORY_FEE]['unitRate'] = $differenceFees;
+                            $eserviceFees[\common\models\FeeDetail::CHANGE_CATEGORY_FEE]['noOfUnits'] = 1;
+                            $eserviceFees['totalFees'] = $eserviceFees['totalFees'] + $differenceFees;
+                        }
+                    }
                     // Save Student Fee & Student Fee Detail
                     $feesData = array();
                     $feesData = $eserviceFees;
                     $feesData[\common\models\FeeDetail::CHANGE_FEE] = $eserviceFees['eservice_fee'];
                     unset($feesData['eservice_fee']);
-
+                    
                     $temp = array();
                     $temp['eservice_id'] = $eserviceId;
                     $temp['student_id'] = Yii::$app->student->identity->id;
@@ -386,7 +420,6 @@ class EserviceController extends AppController
                     $temp['previous_details'] = $postParams['OtherDetailsChangeForm']['previous_details'];
                     $temp['updated_details'] = $postParams['OtherDetailsChangeForm']['new_details'];
                     $studentEservices[] = $temp;
-                    
                     $feesData['otherDetails'] = json_encode($studentEservices);
                     $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
                     $params['student_fee_id'] = $studentFeeId;
@@ -411,6 +444,9 @@ class EserviceController extends AppController
         if($eserviceId == \common\models\Eservice::STUDY_MEDIUM_CHANGE){
             $type = Eservice::STUDY_MEDIUM_CHANGE;
         }
+         if($eserviceId == \common\models\Eservice::SOCIAL_CATEGORY_CHANGE){
+           $type = \common\models\ListType::CATEGORY;
+        }
         return $this->render('other_details_correction', [
                     'model' => $model,
                     'guid' => $guid, 
@@ -432,7 +468,9 @@ class EserviceController extends AppController
         if($eserviceId == \common\models\Eservice::STUDY_MEDIUM_CHANGE){
            $previous_detail = Yii::$app->student->identity->medium_code;
         }
-        
+        if($eserviceId == \common\models\Eservice::SOCIAL_CATEGORY_CHANGE){
+           $previous_detail = Yii::$app->student->identity->social_class_id;
+        }
         return $previous_detail;
     }
     

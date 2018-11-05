@@ -46,6 +46,7 @@ class FeeDetail extends BaseFeeDetail
     const ADD_TOC = 22;
     const CHANGE_PHOTOGRAPH = 23;
     const CHANGE_EXAMC_ENTER = 24;
+    const CHANGE_CATEGORY_FEE = 25;
     
     
     /**
@@ -115,6 +116,10 @@ class FeeDetail extends BaseFeeDetail
         if (isset($params['feeId'])) {
             $modelAQ->andWhere($tableName.'.fee_id =:feeId', [':feeId' => $params['feeId']]);
         }
+        
+        if (isset($params['feeTypeId'])) {
+            $modelAQ->andWhere($tableName.'.fee_type_id =:feeTypeId', [':feeTypeId' => $params['feeTypeId']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -183,7 +188,8 @@ class FeeDetail extends BaseFeeDetail
             self::DUPLICATE_DOCUMENT => 'Duplicate Document',
             self::CORRECTION_FEE => 'Correction Fee',
             self::CHANGE_FEE => 'Change Fee',
-            self::CHANGE_PHOTOGRAPH => 'Change Photograph'
+            self::CHANGE_PHOTOGRAPH => 'Change Photograph',
+            self::CHANGE_CATEGORY_FEE => 'Change Category Fee'
         ];
     }
 }
