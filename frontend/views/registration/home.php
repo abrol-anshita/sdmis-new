@@ -845,7 +845,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                                 <tr>
                                                                     <td><strong>S.No.</strong></td> 
                                                                     <td><strong>Code No.</strong></td> 
-                                                                    <td><strong>Name of the Board</strong></td>   
+                                                                    <td><strong>Name of the Board</strong></td> 
                                                                 </tr>
                                                                 <tr> 
                                                                     <td>1.</td>
