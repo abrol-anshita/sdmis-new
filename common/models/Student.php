@@ -412,8 +412,6 @@ class Student extends BaseStudent implements IdentityInterface
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
-        
-        return true;
     }
 
 //    public function assignFirstStreamEnrollment($studentId, $perview = FALSE)
