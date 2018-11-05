@@ -4,6 +4,7 @@ namespace components\bridge\PHP_BridgePG;
 
 use Yii;
 use yii\base\Component;
+use components\bridge\PHP_BridgePG\BridgePG;
 
 /**
  * Author: Sandeep Kumar
@@ -12,7 +13,6 @@ use yii\base\Component;
  * Version: 1.36
  */
 include_once __DIR__ . "/bridge_config.php";
-include_once __DIR__ . "/BridgePG.php";
 
 defined('MERCHANT_ID') OR exit('MERCHANT_ID not defined in Environment. Please include bridge config file(s)');
 

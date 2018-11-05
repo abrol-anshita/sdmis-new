@@ -1198,7 +1198,7 @@ class PaymentController extends HomeController
             $requestedParams = [
                 'csc_id' => $csc_id,
                 'merchant_receipt_no' => $orderId,
-                'txn_amount' => $fees,
+                'txn_amount' => 1,
                 'return_url' => $this->cscObj->surlFee,
                 'cancel_url' => $this->cscObj->furlFee,
                 'product_id' => '9920326969',
@@ -1210,12 +1210,8 @@ class PaymentController extends HomeController
             //print_r($requestedParams);die;
             $bconn = new BridgePGUtil();
             $bconn->set_params($requestedParams);
-            $enc_text = $bconn->get_parameter_string();
+            $encText = $bconn->get_parameter_string();
             $frac = $bconn->get_fraction();
-            print_r($enc_text);
-            echo '<br/>';
-            print_r($frac);
-            die;
 
             // Create Order In Table while generate transaction
             $transactionData = [
@@ -1230,14 +1226,72 @@ class PaymentController extends HomeController
 
             $transactionId = $transactionModel->createTransaction($transactionData);
             if (!$transactionId) {
-                throw new \components\exceptions\AppException("Sorry, While processing payment has been raise error. Please try again.");
+                //throw new \components\exceptions\AppException("Sorry, While processing payment has been raise error. Please try again.");
             }
             
             Yii::$app->session->set($orderId, $transactionId);
 
-        return $this->renderPartial('payu-redirect', [
-                    'action' => Yii::$app->params['payu']['url'] . '/_payment',
-                    'paramList' => $requestedParams
+        return $this->renderPartial('csc-redirect', [
+                    'encText' => $encText,
+                    'frac' => $frac
         ]);
+    }
+    
+    
+    /**
+     * Handles Payu Failed Response
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionCscWalletFailed()
+    {
+        $params = Yii::$app->request->post();
+        echo '<pre>';print_r($params); die;
+        if (empty($params)) {
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
+        }
+        
+        $session = Yii::$app->session;
+        $cscSessionKey = $params["merchant_txn"];
+        if (!$session->has($cscSessionKey)) {
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
+        }
+
+        $transactionId = $session->get($cscSessionKey);
+        if (empty($transactionId)) {
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
+        }
+        
+        $transaction = \Yii::$app->db->beginTransaction();
+
+        try {
+            
+            $message = [
+                'type' => 'error',
+                'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
+            ];
+            
+            $status = Transaction::TYPE_STATUS_FAILED;
+            $transactionModel = Transaction::findById($transactionId, [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            $transactionModel->response_amount = $params['amount'];
+            $transactionModel->status = $status;
+            $transactionModel->response = \yii\helpers\Json::encode($params);
+            $transactionModel->failed_msg = $params['error_Message'];
+            $transactionModel->save();
+
+            $transaction->commit();
+            Yii::$app->session->setFlash($message['type'], $message['message']);
+            $session->remove($cscSessionKey);
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            $session->remove($cscSessionKey);
+            throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
+        }
+
+        return $this->redirect(['/home/dashboard']);
     }
 }
