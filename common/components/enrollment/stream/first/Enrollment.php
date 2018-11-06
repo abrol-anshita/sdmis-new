@@ -23,8 +23,6 @@ use common\models\caching\ModelCache;
 class Enrollment
 {
     public $error;
-    public $output;
-
     public function init($studentId, $perview = FALSE)
     {
         $studyCenters = $output = [];
@@ -62,14 +60,14 @@ class Enrollment
                     $centerModel = $this->validateStudyCenterModel($studentId, $centerId);
                     $output = $this->generate($studentModel, $centerModel, FALSE, $perview);
                     if (empty($output) || empty($output['enrollment'])) {
-                        throw new AppException("Oops! Something went wrong while creating enrollment number.");
+                        throw new AppException((!empty($this->error) ? $this->error : "Oops! Something went wrong while creating enrollment number."));
                     }
                 }
             }
         }
 
         if (empty($output) || empty($output['enrollment'])) {
-            throw new AppException("Oops! Something went wrong while creating enrollment number.");
+            throw new AppException((!empty($this->error) ? $this->error : "Oops! Something went wrong while creating enrollment number."));
         }
         return $output;
     }
