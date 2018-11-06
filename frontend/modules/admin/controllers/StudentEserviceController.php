@@ -216,10 +216,22 @@ class StudentEserviceController extends AdminController
             $studentModel->save();
         }
         
-       if(in_array($model->eservice_id , array(\common\models\Eservice::DOB_CORRECTION,
+        if($model->eservice_id == \common\models\Eservice::SOCIAL_CATEGORY_CHANGE ){
+            $studentModel->social_class_id = $model->updated_details;
+            $studentModel->save();
+            $this->_updateDocument($model, $studentModel);
+        }
+        
+        if(in_array($model->eservice_id , array(\common\models\Eservice::DOB_CORRECTION,
                                                \common\models\Eservice::DOB_CHANGE,
                                                ))){
             $studentModel->date_of_birth = date('Y-m-d', strtotime($model->updated_details));
+            $studentModel->save();
+            $this->_updateDocument($model, $studentModel);
+        }
+        
+        if($model->eservice_id == \common\models\Eservice::DISABILITY_CHANGE ){
+            $studentModel->disability_id = $model->updated_details;
             $studentModel->save();
             $this->_updateDocument($model, $studentModel);
         }
@@ -227,7 +239,12 @@ class StudentEserviceController extends AdminController
     
     
     private function _updateDocument($model, $studentModel){
-         if(in_array($model->eservice_id , array(\common\models\Eservice::PREV_QUALIFICATION_CHANGE, \common\models\Eservice::PHOTOGRAPH_CHANGE, \common\models\Eservice::DOB_CORRECTION))){
+         if(in_array($model->eservice_id , array(\common\models\Eservice::PREV_QUALIFICATION_CHANGE,
+                                            \common\models\Eservice::PHOTOGRAPH_CHANGE, 
+                                            \common\models\Eservice::DOB_CORRECTION,
+                                            \common\models\Eservice::DOB_CHANGE,
+                                            \common\models\Eservice::SOCIAL_CATEGORY_CHANGE,
+                                            \common\models\Eservice::DISABILITY_CHANGE))){
             if($model->eservice_id == \common\models\Eservice::PREV_QUALIFICATION_CHANGE ){
                 $type = \common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE;
             }
@@ -237,14 +254,28 @@ class StudentEserviceController extends AdminController
             if($model->eservice_id == \common\models\Eservice::DOB_CORRECTION ){
                 $type = \common\models\StudentDocument::BIRTH_CERTIFICATE;
             }
+            if($model->eservice_id == \common\models\Eservice::DOB_CHANGE ){
+                $type = \common\models\StudentDocument::BIRTH_CERTIFICATE;
+            }
+            if($model->eservice_id == \common\models\Eservice::SOCIAL_CATEGORY_CHANGE ){
+                $type = \common\models\StudentDocument::CATEGORY_CERTIFICATE;
+            }
+            if($model->eservice_id == \common\models\Eservice::DISABILITY_CHANGE ){
+                $type = \common\models\StudentDocument::DISABILITY_CERTIFICATE;
+            }
             $queryParams = [
                 'type' => $type,
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ];
             $documentModel = \common\models\StudentDocument::findByStudentId($studentModel->id, $queryParams);
             if ($documentModel === NULL) {
-                throw new \components\exceptions\AppException("Oops! You are trying to access student document doesn't exist or deleted.");
-            }elseif($model->eservice_id == \common\models\Eservice::PHOTOGRAPH_CHANGE){
+                $documentModel = new \common\models\StudentDocument();
+                $documentModel['type'] = $type;
+                $documentModel['student_id'] = $studentModel->id;
+                $documentModel->media_id = '';
+            }
+            
+            if($model->eservice_id == \common\models\Eservice::PHOTOGRAPH_CHANGE){
                 $new_document = $model->previous_media_id;
                 $model->previous_media_id = $documentModel->media_id;
                 if($model->save()) {

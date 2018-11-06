@@ -129,7 +129,7 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                         <td>
                             <?php   if(in_array($model->eservice_id, array(
                                     \common\models\Eservice::RELIGION_CHANGE
-                                        , common\models\Eservice::PREV_QUALIFICATION_CHANGE))) : 
+                                        , common\models\Eservice::PREV_QUALIFICATION_CHANGE, common\models\Eservice::SOCIAL_CATEGORY_CHANGE, common\models\Eservice::DISABILITY_CHANGE))) : 
                                     echo \common\models\ListType::getListTypeName($model->previous_details);
                                     elseif($model->eservice_id == common\models\Eservice::STUDY_MEDIUM_CHANGE):
                                         echo \common\models\Medium::getName($model->previous_details);
@@ -141,7 +141,9 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                         <td>
                             <?php   if( in_array($model->eservice_id, array(
                                     \common\models\Eservice::RELIGION_CHANGE
-                                    , common\models\Eservice::PREV_QUALIFICATION_CHANGE))) : echo \common\models\ListType::getListTypeName($model->updated_details);
+                                    , common\models\Eservice::PREV_QUALIFICATION_CHANGE
+                                    ,  common\models\Eservice::DISABILITY_CHANGE
+                                    ,  common\models\Eservice::SOCIAL_CATEGORY_CHANGE))) : echo \common\models\ListType::getListTypeName($model->updated_details);
                                     elseif($model->eservice_id == common\models\Eservice::STUDY_MEDIUM_CHANGE):
                                         echo \common\models\Medium::getName($model->updated_details);
                                     else :

@@ -42,7 +42,8 @@ class Student extends BaseStudent implements IdentityInterface
     const IS_EX_SERVICEMAN_YES = 1;
     const IS_EX_SERVICEMAN_NO = 0;
     const PART_ADMISSION_SUBJECT_COUNT = 4;
-    
+    const GENDER_MALE = 'male';
+
     public $jobError;
 
     /**

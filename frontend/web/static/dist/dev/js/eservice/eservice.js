@@ -10,12 +10,11 @@ EserviceController.CreateUpdate = (function ($) {
     
     var attachEvents = function () {
         checkEnrollmentNo();
+        checkFeeChange();
         prev_dob = $(".previous_dob").val();
         start_date = $(".start_date").val();
         end_date = $(".end_date").val();
-        //month_year = prev_dob.substring(3,2);
-       // start_date = '01-'+ month_year;
-        //end_date = '31-' + month_year;
+        
         $(".date_of_birth").datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true,
@@ -55,6 +54,34 @@ EserviceController.CreateUpdate = (function ($) {
                         }
                     }
                 });
+        });
+    }
+    
+    
+    function checkFeeChange()
+    {
+        $('#otherdetailschangeform-new_details').on('change', function(e){
+            var detail_id  = $(this).val();
+            var eservice_id = $('#otherdetailschangeform-correction_type').val();
+            if(detail_id === 'undefined' || detail_id === ''){
+                alert('Please enter valid detail.');
+                return false;
+            }
+
+            if((detail_id == 1 || detail_id == 4 || detail_id == 33)){
+                $.ajax({
+                    url: 'change-fees',
+                    method: 'post',
+                    data: {new_details: detail_id, eservice_id : eservice_id},
+                    success: function(data){
+                        if(data.differenceFees > 0){
+                            $(".change-fee").show();
+                            $('#fee_amount').text(data.differenceFees);
+                        }
+                    }
+                });
+            }
+            
         });
     }
     

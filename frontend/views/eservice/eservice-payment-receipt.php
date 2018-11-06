@@ -105,7 +105,8 @@ img.sign {
                           <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Previous Details</td>
                           <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;">
                              <?php if( in_array($paymentDetails['eservice_id'], array(
-                                    \common\models\Eservice::RELIGION_CHANGE , common\models\Eservice::PREV_QUALIFICATION_CHANGE))) : 
+                                    \common\models\Eservice::RELIGION_CHANGE , common\models\Eservice::PREV_QUALIFICATION_CHANGE,
+                                 common\models\Eservice::DISABILITY_CHANGE, common\models\Eservice::SOCIAL_CATEGORY_CHANGE))) : 
                                         echo \common\models\ListType::getListTypeName($paymentDetails['previous_details']);
                                     elseif($paymentDetails['eservice_id'] == common\models\Eservice::STUDY_MEDIUM_CHANGE) :
                                         echo \common\models\Medium::getName($paymentDetails['previous_details']);
@@ -121,7 +122,8 @@ img.sign {
                           <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Updated Details</td>
                           <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;">
                             <?php if( in_array($paymentDetails['eservice_id'], array(
-                                    \common\models\Eservice::RELIGION_CHANGE,  common\models\Eservice::PREV_QUALIFICATION_CHANGE))) : echo \common\models\ListType::getListTypeName($paymentDetails['updated_details']);
+                                    \common\models\Eservice::RELIGION_CHANGE,  common\models\Eservice::PREV_QUALIFICATION_CHANGE,
+                                common\models\Eservice::DISABILITY_CHANGE, common\models\Eservice::SOCIAL_CATEGORY_CHANGE))) : echo \common\models\ListType::getListTypeName($paymentDetails['updated_details']);
                                     elseif($paymentDetails['eservice_id'] == common\models\Eservice::STUDY_MEDIUM_CHANGE) :
                                         echo \common\models\Medium::getName($paymentDetails['updated_details']);
                                     else:

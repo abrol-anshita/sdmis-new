@@ -36,6 +36,9 @@ class ListType extends BaseListType
     
     const PART_ADMISSION_YES = 131;
     const PART_ADMISSION_NO = 130;
+    const GENERAL_CATEGORY = 1;
+    const OBC_CATEGORY = 4;
+    const DISABILITY_NOT_APPLICABLE = 33;
 
     /**
      * @inheritdoc

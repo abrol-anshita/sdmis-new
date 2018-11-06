@@ -107,7 +107,8 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                     [
                                         'attribute' => 'previous_details',
                                         'value' => function ($model) {
-                                            if (in_array($model->eservice_id , array(common\models\Eservice::RELIGION_CHANGE, common\models\Eservice::PREV_QUALIFICATION_CHANGE))) {
+                                            if (in_array($model->eservice_id , array(common\models\Eservice::RELIGION_CHANGE, common\models\Eservice::PREV_QUALIFICATION_CHANGE,
+                                            common\models\Eservice::SOCIAL_CATEGORY_CHANGE, common\models\Eservice::DISABILITY_CHANGE))) {
                                                 return \common\models\ListType::getListTypeName($model->previous_details);
                                             }elseif($model->eservice_id == common\models\Eservice::STUDY_MEDIUM_CHANGE){
                                                 return \common\models\Medium::getName($model->previous_details);
@@ -121,7 +122,8 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                     [
                                         'attribute' => 'updated_details',
                                         'value' => function ($model) {
-                                            if (in_array($model->eservice_id , array(common\models\Eservice::RELIGION_CHANGE,  common\models\Eservice::PREV_QUALIFICATION_CHANGE))) {
+                                            if (in_array($model->eservice_id , array(common\models\Eservice::RELIGION_CHANGE,  common\models\Eservice::PREV_QUALIFICATION_CHANGE,
+                                            common\models\Eservice::SOCIAL_CATEGORY_CHANGE, common\models\Eservice::DISABILITY_CHANGE))) {
                                                  return \common\models\ListType::getListTypeName($model->updated_details);
                                             }elseif($model->eservice_id == common\models\Eservice::STUDY_MEDIUM_CHANGE){
                                                 return \common\models\Medium::getName($model->updated_details);
