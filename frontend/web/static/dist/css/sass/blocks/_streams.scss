@@ -597,13 +597,18 @@
 .marquee__wrapper {
     @include flexbox();
     @include justify-content(space-between);
-    
+    margin-left: -5px;  
+    margin-right: -5px;
+    @media #{$media-ipadPortrait} {
+        flex-wrap: wrap;
+    }
     &-content {
         background: #fb4d66 none repeat scroll 0 0;
         @include padding(12 20);
         @include margin-top(10);
         color: $white !important;
         width: calc(50% - 5px); 
+
         @media #{$media-tablet} {
             width: calc(100% - 0px);
         }
@@ -612,8 +617,11 @@
         width: calc(50% - 5px);
         text-align: center;
         background: #f58700 none repeat scroll 0 0;
-        @include margin-top(10);
-        
+        margin: 10px 5px 0px 5px !important;
+        @media #{$media-ipadPortrait} {
+            width: calc(100% / 2 - 11px);
+        }
+
         @media #{$media-tablet} {
             width: calc(100% - 0px);
         }
@@ -627,7 +635,7 @@
                 background: $blue none repeat scroll 1 0;
                 @include transition(all 0.3s ease-in-out);
             }
-            
+
             span { 
                 background: $white;
                 position: absolute;
@@ -639,14 +647,14 @@
                 @include font-size(12);
                 text-transform: none;
                 margin-left: 5px; 
-                
+
                 &.new--highlighter {
                     -webkit-animation-name: newHighlighter;  
                     -webkit-animation-duration: 2.5s;  
                     animation-name: newHighlighter;
                     animation-duration: 2.5s;
                     animation-iteration-count: infinite; 
-                    
+
                     @-webkit-keyframes newHighlighter {
                         0%   {background-color:red;}
                         25%  {background-color:yellow;}
@@ -654,7 +662,7 @@
                         75%  {background-color:pink;}
                         100% {background-color:red;}
                     }
-  
+
                     @keyframes newHighlighter {
                         0%   {background-color:red;}
                         25%  {background-color:yellow;}
@@ -670,5 +678,9 @@
         color: $white !important;
         text-transform: uppercase;
         @include font-size(14);
+        @media #{$media-desktop} {
+            font-size: 13px;
+        }
+
     }
 }

@@ -23,12 +23,20 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
         <div class="row">
             <div class="col-12">
                 <div class="marquee__wrapper">
-                    <div class="marquee__wrapper-content">
+<!--                    <div class="marquee__wrapper-content">
                         <marquee onMouseOver="this.stop()" onMouseOut="this.start()"><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/all-india-datesheet-october-2018.pdf" target="_blank">Date Sheet for Secondary (Class-X)/Sr. Secondary (Class-XII) Examinations, October-November - 2018</a></marquee>
-                    </div> 
+                                                            </div> -->
                     <div class="marquee__wrapper-action">
-                        <a href="/search" target="_blank">Download Hall Ticket <span class="new--highlighter">New</span></a>
-                        
+                        <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheet_oct_nov_2018_voc_28_08_18.pdf" target="_blank">Voc. Examination Date Sheet</a> 
+                    </div>
+                    <div class="marquee__wrapper-action">
+                        <a href="javascript:;">Voc. Hall Ticket</a>  
+                    </div>
+                    <div class="marquee__wrapper-action">
+                        <a href="/registration/exam-center-seats" target="_blank">Seat Availability (On-demand)</a> 
+                    </div>
+                    <div class="marquee__wrapper-action">
+                        <a href="/registration/locate-study-center" target="_blank">Locate AI (Study Centres)</a> 
                     </div>
                 </div>
                 <div class="streams__wrapper-banner">
@@ -600,8 +608,8 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                         <?php if(Yii::$app->student->isGuest): ?>
                                         <a class="sub-tabs--links selected" id="sub21" href="javascript:;">Register</a>
                                         <?php endif; ?>
-                                        <a class="sub-tabs--links <?= !Yii::$app->student->isGuest ? 'selected' : '' ?>" id="sub22" href="javascript:;">Eligibility Criteria</a>
-<!--                                        <a class="sub-tabs--links" id="sub23" href="javascript:;">Important Dates</a>-->
+                                        <a class="sub-tabs--links" id="sub23" href="javascript:;">Seat Availability</a>
+                                        <a class="sub-tabs--links <?= !Yii::$app->student->isGuest ? 'selected' : '' ?>" id="sub22" href="javascript:;">Eligibility Criteria</a> 
                                         <a class="sub-tabs--links" id="sub24" href="javascript:;">Fee Details</a> 
                                         <a class="sub-tabs--links" id="sub25" href="javascript:;">Document Required</a>
                                         <a class="sub-tabs--links" id="sub26" href="javascript:;">Results</a> 
@@ -617,7 +625,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                 <p>Stream for On-line admission is open throughout the year for those learners who have already passed the Secondary Examination from the recognised Board and wish to take part admission in one subject or up to 4 subjects for updating their qualification, or learners who had appeared but could not clear, or who were eligible but could not appear in the Public Examination of the Secondary level from any recognised Board and want to appear through On Demand Examination System of NIOS for the Secondary level only and entry requirement of age, address proof as per table 3. The learners may upload the failed marksheet/Admit Card (Hall Ticket) alongwith relevant/supporting document and photograph on appropriate space available in the Online Admission Form for confirmation of the admission. The learners who had applied for Transfer of Credit (TOC) have to send original failed marksheet mentioning the Reference Number on the back of Mark Sheet to Online Cell, NIOS, Room No. 408, A-24-25, Institutional Area, Sector-62, NOIDA-201309, Uttar Pradesh. The Subjects available for appearing through ODES at Secondary level are Hindi (201), English (202), Sanskrit (209), Mathematics (211), Science & Technology (212), Social Science (213), Economics (214), Business Studies (215), Home Science (216), Psychology (222), Indian Culture & Heritage (223), Painting (225) and Data Entry Operations (229).</p>
                                                 <div class="is__button--left"> 
                                                     <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/on-demand/ProcessFlow_On-Demand_2018.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
-                                                    <a href="/registration/exam-center-seats" target="_blank" class="button orange"><span>Click here for</span> View Seat Availability</a>
+                                                    <a href="/registration/exam-center-seats" target="_blank" class="button orange"><span>Click here to</span> View Seat Availability</a>
                                                 </div>
                                             </div> 
                                         <?php $form = ActiveForm::begin([ 'id' => 'ondemand' ]); ?>
@@ -664,7 +672,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     </div>
                                     <div class="sub-content--area" id ="sub23C">
                                         <div class="stream__data"> 
-                                            <h4>Coming Soon</h4>  
+                                            <a href="/registration/exam-center-seats" target="_blank" class="button orange"><span>Click here to</span> View Seat Availability</a>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id ="sub24C">
