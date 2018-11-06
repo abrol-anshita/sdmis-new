@@ -68,6 +68,9 @@ class Enrollment
             }
         }
 
+        if (empty($output) || empty($output['enrollment'])) {
+            throw new AppException("Oops! Something went wrong while creating enrollment number.");
+        }
         return $output;
     }
 
