@@ -1127,8 +1127,9 @@ class PaymentController extends HomeController
 
         $access_token = $token_resp_data && isset($token_resp_data['access_token']) ? $token_resp_data['access_token'] : false;
 
-        if (!$access_token)
-            exit('No token');
+        if (!$access_token) {
+            throw new AppException("Oops! No token");
+        }
         
         $header_data = [
             'Authorization' => 'Bearer ' . $access_token
@@ -1142,7 +1143,7 @@ class PaymentController extends HomeController
             return $this->redirect(['/home/dashboard']);
         }
 
-        return $this->redirect(['/payment/csc-payment']);
+        return $this->redirect(['/payment/csc-payment', 'csc' => $response['User']['username']]);
     }
     
     /**
@@ -1150,87 +1151,86 @@ class PaymentController extends HomeController
      * @return type
      * @throws \components\exceptions\AppException
      */
-    public function actionCscPayment()
+    public function actionCscPayment($csc)
     {
-            $studentFees = StudentFee::getStudentFees();
-            
-            if(empty($studentFees) || empty($studentFees['totalFees'])){
-                throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
-            }
-            
-            $this->_setCscConfig(\common\models\StudentFee::PAYMENT_MODE_CSC_WALLET);
-            $existingDataResponse = $this->_checkExistingRegistrationPayment();
-            if($existingDataResponse == true){
-                $this->setSuccessMessage('You have already initiated Payment and your payment is under process. '
-                    . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
-                return $this->redirect(['/home/dashboard']);
-            }
-            if($this->_studentModel->stream_code < Stream::STREAM_3CODE){
-//  uncomment              \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId);
-            }
-            
-            if($this->_studentModel->stream_code >= Stream::STREAM_3CODE){
-//  un-comment              \common\models\ExamOnDemand::checkStudentExamSubjects($this->studentId);
-            }
-            
-            if(empty($this->_studentModel->regional_code)){
-//  un-comment              throw new AppException('Oops!! Regional Center can\'t be blank, kindly fill the form correctly');
-            }
-            
-            if ($this->_studentModel->stream_code < Stream::STREAM_3CODE && $this->_studentModel->is_nepia !== Student::IS_NEPIA_YES) {
-                \common\models\StudentStudyCenter::checkStudyCenterData();
-            }
-            
-            if ($this->_studentModel->stream_code == Stream::STREAM_2CODE) {
-                throw new AppException('Sorry, Payment for stream 2 is now closed.');
-            }
-            
-            $transactionModel = new Transaction;
-//            $orderId = $this->cscObj->createTransactionId();
-            $orderId = 1;
+        if(!isset($csc) || empty($csc)){
+            throw new AppException("Sorry, Invalid csc detail.");
+        }
+        
+        $studentFees = StudentFee::getStudentFees();
+        if(empty($studentFees) || empty($studentFees['totalFees'])){
+            throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
+        }
 
-            $fees = $studentFees['totalFees'];
-            $studentFeesId = $studentFees['id'];
-            if (empty($fees)) {
-                throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
-            }
-            $csc_id = '114987600012';
-            $requestedParams = [
-                'csc_id' => $csc_id,
-                'merchant_receipt_no' => $orderId,
-                'txn_amount' => 1,
-                'return_url' => $this->cscObj->surlFee,
-                'cancel_url' => $this->cscObj->furlFee,
-                'product_id' => '9920326969',
-                'merchant_txn' => $orderId,
-                'param_1' => $this->_studentModel->name
-            ];
-            
-            echo '<pre>'; 
-            //print_r($requestedParams);die;
-            $bconn = new BridgePGUtil();
-            $bconn->set_params($requestedParams);
-            $encText = $bconn->get_parameter_string();
-            $frac = $bconn->get_fraction();
+        $this->_setCscConfig(\common\models\StudentFee::PAYMENT_MODE_CSC_WALLET);
+        $existingDataResponse = $this->_checkExistingRegistrationPayment();
+        if($existingDataResponse == true){
+            $this->setSuccessMessage('You have already initiated Payment and your payment is under process. '
+                . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
+            return $this->redirect(['/home/dashboard']);
+        }
+        if($this->_studentModel->stream_code < Stream::STREAM_3CODE){
+            \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId);
+        }
 
-            // Create Order In Table while generate transaction
-            $transactionData = [
-                'transaction_id' => $orderId,
-                'type' => \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET,
-                'student_fees_id' => $studentFeesId,
-                'student_id' => $this->_studentModel->id,
-                'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
-                'amount' => $fees,
-                'requested_data' => \yii\helpers\Json::encode($requestedParams)
-            ];
+        if($this->_studentModel->stream_code >= Stream::STREAM_3CODE){
+            //\common\models\ExamOnDemand::checkStudentExamSubjects($this->studentId);
+        }
 
-            $transactionId = $transactionModel->createTransaction($transactionData);
-            if (!$transactionId) {
-                //throw new \components\exceptions\AppException("Sorry, While processing payment has been raise error. Please try again.");
-            }
-            
-            Yii::$app->session->set($orderId, $transactionId);
+        if(empty($this->_studentModel->regional_code)){
+            throw new AppException('Oops!! Regional Center can\'t be blank, kindly fill the form correctly');
+        }
 
+        if ($this->_studentModel->stream_code < Stream::STREAM_3CODE && $this->_studentModel->is_nepia !== Student::IS_NEPIA_YES) {
+            \common\models\StudentStudyCenter::checkStudyCenterData();
+        }
+
+        if ($this->_studentModel->stream_code == Stream::STREAM_2CODE) {
+            throw new AppException('Sorry, Payment for stream 2 is now closed.');
+        }
+
+        $transactionModel = new Transaction;
+        $orderId = $this->cscObj->createTransactionId();
+
+        $fees = $studentFees['totalFees'];
+        $studentFeesId = $studentFees['id'];
+        if (empty($fees)) {
+            throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
+        }
+        
+        $requestedParams = [
+            'csc_id' => $csc,
+            'merchant_receipt_no' => $orderId,
+            'txn_amount' => 1,
+            'return_url' => $this->cscObj->surlFee,
+            'cancel_url' => $this->cscObj->furlFee,
+            'product_id' => '9920326969',
+            'merchant_txn' => $orderId,
+            'param_1' => $this->_studentModel->name
+        ];
+
+        $bconn = new BridgePGUtil();
+        $bconn->set_params($requestedParams);
+        $encText = $bconn->get_parameter_string();
+        $frac = $bconn->get_fraction();
+
+        // Create Order In Table while generate transaction
+        $transactionData = [
+            'transaction_id' => $orderId,
+            'type' => \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET,
+            'student_fees_id' => $studentFeesId,
+            'student_id' => $this->_studentModel->id,
+            'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
+            'amount' => $fees,
+            'requested_data' => \yii\helpers\Json::encode($requestedParams)
+        ];
+
+        $transactionId = $transactionModel->createTransaction($transactionData);
+        if (!$transactionId) {
+            throw new \components\exceptions\AppException("Sorry, While processing payment has been raise error. Please try again.");
+        }
+
+        Yii::$app->session->set($orderId, $transactionId);
         return $this->renderPartial('csc-redirect', [
                     'encText' => $encText,
                     'frac' => $frac
@@ -1246,7 +1246,6 @@ class PaymentController extends HomeController
     public function actionCscWalletFailed()
     {
         $params = Yii::$app->request->post();
-        echo '<pre>';print_r($params); die;
         if (empty($params)) {
             throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
         }
@@ -1276,10 +1275,10 @@ class PaymentController extends HomeController
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
             
-            $transactionModel->response_amount = $params['amount'];
+            $transactionModel->response_amount = $transactionModel->amount;
             $transactionModel->status = $status;
             $transactionModel->response = \yii\helpers\Json::encode($params);
-            $transactionModel->failed_msg = $params['error_Message'];
+            $transactionModel->failed_msg = $params['error_message'];
             $transactionModel->save();
 
             $transaction->commit();
