@@ -249,11 +249,17 @@ class EserviceController extends AppController
     {
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
-            if (empty($postData['new_details'])) {
+            if (empty($postData['new_details']) || empty($postData['eservice_id'])) {
                 throw new \components\exceptions\AppException('Invalid Args !!');
             }
             
-            $differenceFees = \common\models\StudentEservice::getCategoryChangeFees(Yii::$app->student->identity->id, $postData['new_details']);
+            if($postData['eservice_id'] == Eservice::SOCIAL_CATEGORY_CHANGE){
+                $differenceFees = \common\models\StudentEservice::getCategoryChangeFees(Yii::$app->student->identity->id, $postData['new_details']);
+            }
+            
+            if($postData['eservice_id'] == Eservice::DISABILITY_CHANGE){
+                $differenceFees = \common\models\StudentEservice::getDisabilityChangeFees(Yii::$app->student->identity->id, $postData['new_details']);
+            }
             
             $data = [];
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -371,6 +377,10 @@ class EserviceController extends AppController
     }
     
     public function actionOtherDetailsChange($guid){
+         $params['studentFeeId'] = 718400;
+       $params['studentId'] = 564077;
+       \common\models\StudentEservice::processAfterEServicePayment($params);exit;
+
         $payStatus = Yii::$app->student->identity->pay_status;
         if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
             //throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
@@ -398,14 +408,8 @@ class EserviceController extends AppController
 
                     $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
                     
-                    if($eserviceId == Eservice::SOCIAL_CATEGORY_CHANGE){
-                        $differenceFees = \common\models\StudentEservice::getCategoryChangeFees(Yii::$app->student->identity->id, $postParams['OtherDetailsChangeForm']['new_details']);
-                        if($differenceFees > 0){
-                            $eserviceFees[\common\models\FeeDetail::CHANGE_CATEGORY_FEE]['totalFee'] = $differenceFees;
-                            $eserviceFees[\common\models\FeeDetail::CHANGE_CATEGORY_FEE]['unitRate'] = $differenceFees;
-                            $eserviceFees[\common\models\FeeDetail::CHANGE_CATEGORY_FEE]['noOfUnits'] = 1;
-                            $eserviceFees['totalFees'] = $eserviceFees['totalFees'] + $differenceFees;
-                        }
+                    if(in_array($eserviceId, array(Eservice::SOCIAL_CATEGORY_CHANGE, Eservice::DISABILITY_CHANGE))){
+                       $this->_getChangeFees($eserviceId, $eserviceFees,$postParams['OtherDetailsChangeForm']['new_details'] ) ;
                     }
                     // Save Student Fee & Student Fee Detail
                     $feesData = array();
@@ -444,8 +448,11 @@ class EserviceController extends AppController
         if($eserviceId == \common\models\Eservice::STUDY_MEDIUM_CHANGE){
             $type = Eservice::STUDY_MEDIUM_CHANGE;
         }
-         if($eserviceId == \common\models\Eservice::SOCIAL_CATEGORY_CHANGE){
+        if($eserviceId == \common\models\Eservice::SOCIAL_CATEGORY_CHANGE){
            $type = \common\models\ListType::CATEGORY;
+        }
+        if($eserviceId == \common\models\Eservice::DISABILITY_CHANGE){
+           $type = \common\models\ListType::DISABILITY;
         }
         return $this->render('other_details_correction', [
                     'model' => $model,
@@ -454,6 +461,28 @@ class EserviceController extends AppController
                     'previous_detail' => $previous_detail,
                     'type' => $type
         ]);
+    }
+    
+    private function _getChangeFees($eserviceId,&$eserviceFees, $newDetails){
+        if($eserviceId == Eservice::SOCIAL_CATEGORY_CHANGE){
+            $differenceFees = \common\models\StudentEservice::getCategoryChangeFees(Yii::$app->student->identity->id, $newDetails);
+            if($differenceFees > 0){
+                $eserviceFees[\common\models\FeeDetail::CHANGE_CATEGORY_FEE]['totalFee'] = $differenceFees;
+                $eserviceFees[\common\models\FeeDetail::CHANGE_CATEGORY_FEE]['unitRate'] = $differenceFees;
+                $eserviceFees[\common\models\FeeDetail::CHANGE_CATEGORY_FEE]['noOfUnits'] = 1;
+                $eserviceFees['totalFees'] = $eserviceFees['totalFees'] + $differenceFees;
+            }
+        }
+        
+        if($eserviceId == Eservice::DISABILITY_CHANGE){
+            $differenceFees = \common\models\StudentEservice::getDisabilityChangeFees(Yii::$app->student->identity->id, $newDetails);
+            if($differenceFees > 0){
+                $eserviceFees[\common\models\FeeDetail::CHANGE_DISABILITY_FEE]['totalFee'] = $differenceFees;
+                $eserviceFees[\common\models\FeeDetail::CHANGE_DISABILITY_FEE]['unitRate'] = $differenceFees;
+                $eserviceFees[\common\models\FeeDetail::CHANGE_DISABILITY_FEE]['noOfUnits'] = 1;
+                $eserviceFees['totalFees'] = $eserviceFees['totalFees'] + $differenceFees;
+            }
+        }
     }
     
     private function fetchPreviousOtherDetails($eserviceId){
@@ -470,6 +499,9 @@ class EserviceController extends AppController
         }
         if($eserviceId == \common\models\Eservice::SOCIAL_CATEGORY_CHANGE){
            $previous_detail = Yii::$app->student->identity->social_class_id;
+        }
+        if($eserviceId == \common\models\Eservice::DISABILITY_CHANGE){
+           $previous_detail = Yii::$app->student->identity->disability_id;
         }
         return $previous_detail;
     }

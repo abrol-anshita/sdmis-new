@@ -39,6 +39,7 @@ class Eservice extends BaseEservice {
     const DOB_CORRECTION = 19;
     const DOB_CHANGE = 20;
     const SOCIAL_CATEGORY_CHANGE = 21;
+    const DISABILITY_CHANGE = 22;
 
     /**
      * @inheritdoc

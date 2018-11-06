@@ -62,16 +62,17 @@ EserviceController.CreateUpdate = (function ($) {
     {
         $('#otherdetailschangeform-new_details').on('change', function(e){
             var detail_id  = $(this).val();
+            var eservice_id = $('#otherdetailschangeform-correction_type').val();
             if(detail_id === 'undefined' || detail_id === ''){
                 alert('Please enter valid detail.');
                 return false;
             }
 
-            if((detail_id == 1 || detail_id == 4)){
+            if((detail_id == 1 || detail_id == 4 || detail_id == 33)){
                 $.ajax({
                     url: 'change-fees',
                     method: 'post',
-                    data: {new_details: detail_id},
+                    data: {new_details: detail_id, eservice_id : eservice_id},
                     success: function(data){
                         if(data.differenceFees > 0){
                             $(".change-fee").show();

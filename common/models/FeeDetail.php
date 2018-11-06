@@ -47,6 +47,7 @@ class FeeDetail extends BaseFeeDetail
     const CHANGE_PHOTOGRAPH = 23;
     const CHANGE_EXAMC_ENTER = 24;
     const CHANGE_CATEGORY_FEE = 25;
+    const CHANGE_DISABILITY_FEE = 26;
     
     
     /**
@@ -184,7 +185,7 @@ class FeeDetail extends BaseFeeDetail
             self::CHANGE_SUBJECT => 'Change Subject', 
             self::ADD_TOC => 'Add TOC', 
             self::APPLICATION_FORM_FEE => 'Application form fees',
-            self:: POSTAL_FEE => 'Postal fees',
+            self::POSTAL_FEE => 'Postal fees',
             self::DUPLICATE_DOCUMENT => 'Duplicate Document',
             self::CORRECTION_FEE => 'Correction Fee',
             self::CHANGE_FEE => 'Change Fee',

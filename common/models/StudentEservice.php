@@ -177,7 +177,9 @@ class StudentEservice extends BaseStudentEservice
                                         Eservice::STUDY_MEDIUM_CHANGE,
                                         Eservice::PHOTOGRAPH_CHANGE,
                                         Eservice::DOB_CORRECTION,
-                                        Eservice::DOB_CHANGE))){
+                                        Eservice::DOB_CHANGE,
+                                        Eservice::SOCIAL_CATEGORY_CHANGE,
+                                        Eservice::DISABILITY_CHANGE))){
             Yii::$app->email->sendCorrectionChangeSuccessEmail($studentEserviceId);
         }
     }
@@ -341,4 +343,68 @@ class StudentEservice extends BaseStudentEservice
        
     }
     
+    public static function getDisabilityChangeFees($studentId, $newDetails){
+        $studentModel = Student::findById($studentId,[
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
+        }
+        
+        // Return Difference as 0 if Stream is not Stream 1
+        if($studentModel->stream_code != Stream::STREAM_1CODE){
+            return 0;
+        }
+        
+        // Return Difference in Fees as 0 if new DISABILITY is not APPLICABLE
+        if($newDetails != ListType::DISABILITY_NOT_APPLICABLE){
+            return 0;
+        }
+        
+         // Return Difference in Fees as 0 if Previous category is  GENERAL or OBC
+        if(in_array($studentModel->disability_id, array(ListType::DISABILITY_NOT_APPLICABLE))){
+            return 0;
+        }
+        
+        // Return Difference in Fees as 0 if Subjects count less than 5, as part admission
+        $subjects = \common\models\StudentSubject::getStudentSubject($studentModel->id);
+        if(count($subjects) < 5){
+            return 0;
+        }
+        
+        // Get Fees for the Student
+        $fees = \common\models\Fee::findByKeys([
+                    'academicYearCode' => $studentModel->academic_year_code,
+                    'streamCode' => $studentModel->stream_code,
+                    'courseCode' => $studentModel->course_code
+        ]);
+
+        if (empty($fees)) {
+            throw new \components\exceptions\AppException('Fees data Not found !!');
+        }
+
+        $type =  FeeDetail::GEN_CATEGORY_FEMALE_FEE;
+        if($studentModel->gender == Student::GENDER_MALE){
+            $type =  FeeDetail::GEN_CATEGORY_MALE_FEE;
+        }
+        
+        $feeDetail = \common\models\FeeDetail::findByFeeId($fees['id'], [
+                    'resultCount' => 'one',
+                     'feeTypeId' => $type
+        ]);
+       
+        $feeDetailExempted = \common\models\FeeDetail::findByFeeId($fees['id'], [
+                    'resultCount' => 'one',
+                     'feeTypeId' => FeeDetail::EXEMPTED_CATEGORY_FEE
+        ]);
+        
+        if (empty($feeDetail) || empty($feeDetailExempted)) {
+            throw new \components\exceptions\AppException('Fees Detail data Not found !!');
+        }
+        
+        $differenceFees = $feeDetail['amount'] - $feeDetailExempted['amount'];
+        return $differenceFees;
+       
+    }
 }
