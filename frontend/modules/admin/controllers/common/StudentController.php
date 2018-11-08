@@ -602,9 +602,9 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                 if ($studentModel->save(TRUE, $updateAttr)) {
                     $studentModel->assignEnrollment();
                     (new StudentActivity)->saveLog([
-                        'student_id' => $this->id,
-                        'application_status' => $this->application_status,
-                        'user_by' => Yii::$app->user->id
+                        'student_id' => $studentModel->id,
+                        'application_status' => $studentModel->application_status,
+                        'user_by' => \Yii::$app->user->id
                     ]);
                 }
 
