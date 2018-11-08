@@ -18,10 +18,17 @@ use common\models\ExamCenterCalendar;
 class Enrollment
 {
 
+    public $error;
+    
     public function init($studentId, $perview = FALSE)
     {
         $studentModel = $this->validateModel($studentId);
-        return $this->generate($studentModel, $perview);
+        $output = $this->generate($studentModel, $perview);
+        if (empty($output) || empty($output['enrollment'])) {
+            throw new AppException((!empty($this->error) ? $this->error : "Oops! Something went wrong while creating enrollment number."));
+        }
+        
+        return $output;
     }
 
     public function generate($studentModel, $preview = FALSE)
@@ -45,10 +52,9 @@ class Enrollment
 
         $enrollment = $this->getUniqueEnrollment($studentModel, $enrollment);
         if ($preview) {
-            $this->output = [
+            return [
                 'enrollment' => $enrollment
             ];
-            return TRUE;
         }
 
         try {
@@ -86,10 +92,10 @@ class Enrollment
             }
         }
         catch (\yii\db\Exception $e) {
-            throw new \components\exceptions\AppException('Oops! System trying to generate duplicate enrollment.');
+            throw new AppException('Oops! Duplicate enrollment issue :'. $e->getMessage());
         }
         catch (\Exception $ex) {
-            throw new \components\exceptions\AppException($ex->getMessage());
+            throw new AppException($ex->getMessage());
         }
 
         return $studentModel->enrollment_no;
@@ -99,7 +105,7 @@ class Enrollment
     {
         $model = Student::findById($studentId, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
         if ($model == NULL) {
-            return FALSE;
+           throw new AppException("Oops! You trying to access student doesn't exist or deleted.");
         }
         return $model;
     }
@@ -118,27 +124,27 @@ class Enrollment
         }
 
         if (!isset($studentModel->streamCode->enrolment_code) || empty($studentModel->streamCode->enrolment_code)) {
-            throw new \components\exceptions\AppException("Oops! Student stream details can not be blank. While generating enrollment number.");
+            throw new AppException("Oops! Student stream details can not be blank. While generating enrollment number.");
         }
 
         if (empty($streamCode)) {
-            throw new \components\exceptions\AppException("Oops! Student stream details can not be blank. While generating enrollment number.");
+            throw new AppException("Oops! Student stream details can not be blank. While generating enrollment number.");
         }
 
         if (empty($regionalCode)) {
-            throw new \components\exceptions\AppException("Oops! Student regional center details can not be blank. While generating enrollment number.");
+            throw new AppException("Oops! Student regional center details can not be blank. While generating enrollment number.");
         }
 
         if (empty($academicYearCode)) {
-            throw new \components\exceptions\AppException("Oops! Student academic year details can not be blank. While generating enrollment number.");
+            throw new AppException("Oops! Student academic year details can not be blank. While generating enrollment number.");
         }
 
         if (empty($courseCode)) {
-            throw new \components\exceptions\AppException("Oops! Student course details can not be blank. While generating enrollment number.");
+            throw new AppException("Oops! Student course details can not be blank. While generating enrollment number.");
         }
 
         if (empty($blockCode)) {
-            throw new \components\exceptions\AppException("Oops! Student block details can not be blank. While generating enrollment number.");
+            throw new AppException("Oops! Student block details can not be blank. While generating enrollment number.");
         }
 
         return $studentModel->streamCode->enrolment_code . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;

@@ -389,26 +389,15 @@ class Student extends BaseStudent implements IdentityInterface
                 return ($preview) ? $output : TRUE;
             }
             elseif ($this->stream_code === Stream::STREAM_2CODE) {
-                throw new \components\exceptions\AppException("Enrollment confirmation blocked");
-//                $enrollment = new \common\components\enrollment\stream\second\Enrollment;
-//                if (!$enrollment->init($this->id, $preview)) {
-//                    throw new \components\exceptions\AppException($enrollment->error);
-//                }
-//                return ($preview) ? $enrollment->output : TRUE;
+                $enrollment = new \common\components\enrollment\stream\second\Enrollment;
+                $output = $enrollment->init($this->id, $preview);
+                return ($preview) ? $output : TRUE;
             }
             else {
                 $enrollment = new \common\components\enrollment\stream\others\Enrollment;
-                if (!$enrollment->init($this->id, $preview)) {
-                    throw new \components\exceptions\AppException($enrollment->error);
-                }
-                return ($preview) ? $enrollment->output : TRUE;
+                $output = $enrollment->init($this->id, $preview);
+                return ($preview) ? $output : TRUE;
             }
-
-            (new StudentActivity)->saveLog([
-                'student_id' => $this->id,
-                'application_status' => $this->application_status,
-                'user_by' => Yii::$app->user->id
-            ]);
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());

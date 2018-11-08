@@ -1,11 +1,5 @@
 <?php
 
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
 namespace common\components\enrollment\stream\second;
 
 use Yii;
@@ -14,6 +8,7 @@ use common\models\StudentStudyCenter;
 use common\models\Block;
 use common\models\StudyCenterSeat;
 use common\models\caching\ModelCache;
+use components\exceptions\AppException;
 
 /**
  * Description of Enrollment
@@ -23,10 +18,9 @@ use common\models\caching\ModelCache;
 class Enrollment
 {
     public $error;
-    public $output;
-
     public function init($studentId, $perview = FALSE)
     {
+        $output = [];
         $studentModel = $this->validateModel($studentId);
         $studentCenterModel = $this->validateStudyCenterModel($studentId);
         foreach ($studentCenterModel as $studentStudyCenter) {
@@ -35,18 +29,25 @@ class Enrollment
             if ($studyCenterSeats === NULL) {
                 continue;
             }
-            
-            return $this->generate($studentModel, $studentStudyCenter, $perview);
+
+            $output = $this->generate($studentModel, $studentStudyCenter, $perview);
+            if (empty($output) || empty($output['enrollment'])) {
+                throw new AppException((!empty($this->error) ? $this->error : "Oops! Something went wrong while creating enrollment number."));
+            }
         }
 
-        return FALSE;
+        if (empty($output) || empty($output['enrollment'])) {
+            throw new AppException((!empty($this->error) ? $this->error : "Oops! Something went wrong while creating enrollment number."));
+        }
+        
+        return $output;
     }
 
     private function validateModel($studentId)
     {
         $model = Student::findById($studentId, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
         if ($model == NULL) {
-            return FALSE;
+            throw new AppException("Oops! You trying to access student doesn't exist or deleted.");
         }
         return $model;
     }
@@ -66,7 +67,7 @@ class Enrollment
 
         $model = StudentStudyCenter::findByStudentId($studentId, $params);
         if (empty($model)) {
-            throw new \components\exceptions\AppException("Oops! You trying to access student study center doesn't exist.");
+            throw new AppException("Oops! You trying to access student study center doesn't exist.");
         }
 
         return $model;
@@ -97,11 +98,10 @@ class Enrollment
         
         $enrollment = $this->getUniqueEnrollment($studentModel, $enrollment);
         if ($preview) {
-            $this->output = [
+            return [
                 'studyCenterId' => $studyCenterModel['study_center_id'],
                 'enrollment' => $enrollment
             ];
-            return TRUE;
         }
 
         try {
@@ -119,13 +119,15 @@ class Enrollment
             }
         }
         catch (\yii\db\Exception $e) {
-            throw new \components\exceptions\AppException('Oops! System trying to generate duplicate enrollment.');
+            throw new AppException('Oops! Duplicate enrollment issue : '.$e->getMessage());
         }
         catch (\Exception $ex) {
-            throw new \components\exceptions\AppException($ex->getMessage());
+            throw new AppException($ex->getMessage());
         }
 
-        return $studentModel->enrollment_no;
+        return [
+            'enrollment' => $studentModel->enrollment_no
+        ];
     }
 
     private function build($studentModel)
@@ -136,23 +138,23 @@ class Enrollment
         $courseCode = $studentModel->course_code;
 
         if (empty($streamCode)) {
-            throw new \components\exceptions\AppException("Oops! Student stream details can not be blank. While generating enrollment number.");
+            throw new AppException("Oops! Student stream details can not be blank. While generating enrollment number.");
         }
 
         if (empty($regionalCode)) {
-            throw new \components\exceptions\AppException("Oops! Student regional center details can not be blank. While generating enrollment number.");
+            throw new AppException("Oops! Student regional center details can not be blank. While generating enrollment number.");
         }
 
         if (empty($academicYearCode)) {
-            throw new \components\exceptions\AppException("Oops! Student academic year details can not be blank. While generating enrollment number.");
+            throw new AppException("Oops! Student academic year details can not be blank. While generating enrollment number.");
         }
 
         if (empty($courseCode)) {
-            throw new \components\exceptions\AppException("Oops! Student course details can not be blank. While generating enrollment number.");
+            throw new AppException("Oops! Student course details can not be blank. While generating enrollment number.");
         }
 
         if (!isset($studentModel->streamCode->enrolment_code) || empty($studentModel->streamCode->enrolment_code)) {
-            throw new \components\exceptions\AppException("Oops! Student stream details can not be blank. While generating enrollment number.");
+            throw new AppException("Oops! Student stream details can not be blank. While generating enrollment number.");
         }
 
        return $studentModel->streamCode->enrolment_code . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
@@ -175,7 +177,7 @@ class Enrollment
 
         $model = Student::findByKeys($params);
         if (empty($model) || empty($model['enrollment'])) {
-            throw new \components\exceptions\AppException("Oops! Something went wrong while generating enrollment number.");
+            throw new AppException("Oops! Something went wrong while generating enrollment number.");
         }
         return $model['enrollment'];
     }
