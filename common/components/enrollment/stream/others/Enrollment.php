@@ -57,7 +57,7 @@ class Enrollment
                 'enrollment' => $enrollment
             ];
         }
-
+        
         try {
 
             $studentModel->enrollment_no = $enrollment;
@@ -71,7 +71,7 @@ class Enrollment
                                 ExamOnDemand::updateAll(['confirm_date' => NULL], 'id =:id', [':id' => $examOnDemand['id']]);
                             }
                             else {
-                                $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
+                                $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', \Yii::$app->timeZone, 'UTC');
                                 if ($networkCurrentTime > \Yii::$app->params['ondemand.confirm.date.allow']) {
                                     ExamOnDemand::updateAll(['confirm_date' => NULL], 'id =:id', [':id' => $examOnDemand['id']]);
                                 }
@@ -98,8 +98,10 @@ class Enrollment
         catch (\Exception $ex) {
             throw new AppException($ex->getMessage());
         }
-
-        return $studentModel->enrollment_no;
+        
+        return [
+            'enrollment' => $studentModel->enrollment_no
+        ];
     }
 
     private function validateModel($studentId)
