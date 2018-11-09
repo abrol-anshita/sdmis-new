@@ -8,6 +8,7 @@ use common\models\Student;
 use common\models\ExamOnDemand;
 use common\models\caching\ModelCache;
 use common\models\ExamCenterCalendar;
+use components\exceptions\AppException;
 
 /*
  * Description of Enrollment
