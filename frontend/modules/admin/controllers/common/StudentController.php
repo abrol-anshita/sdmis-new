@@ -593,7 +593,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             if (\yii\helpers\ArrayHelper::isIn($studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
                 $messages[] = "Student :- $studentModel->name admission has been already approved.";
                 continue;
-            }
+            } 
             
             $transaction = \Yii::$app->db->beginTransaction();
             try {
