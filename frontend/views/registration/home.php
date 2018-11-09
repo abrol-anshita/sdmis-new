@@ -30,7 +30,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                         <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheet_oct_nov_2018_voc_28_08_18.pdf" target="_blank">Voc. Examination Date Sheet</a> 
                     </div>
                     <div class="marquee__wrapper-action">
-                        <a href="javascript:;">Voc. Hall Ticket</a>  
+                        <a href="/search" target="_blank">Voc. Hall Ticket</a>  
                     </div>
                     <div class="marquee__wrapper-action">
                         <a href="/registration/exam-center-seats" target="_blank">Seat Availability (On-demand)</a> 
