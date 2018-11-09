@@ -701,12 +701,7 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
                     if (empty($model->enrollment_no) && ($model->application_status == Student::APPLICATION_STATUS_APPROVED || $model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED)) {
 
                         $model->assignEnrollment();
-                        (new StudentActivity)->saveLog([
-                            'student_id' => $this->id,
-                            'application_status' => $this->application_status,
-                            'user_by' => Yii::$app->user->id
-                        ]);
-
+                        
                         $message = 'Admission confirmed';
                         $type = \common\models\Notification::TYPE_CONFIRM_ADMISSION;
                         if ($model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
