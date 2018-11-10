@@ -136,12 +136,12 @@ class StudentSearch extends \common\models\Student
                 $streamCode = $arr[0];
                 $blockCode = $arr[1];
                 $query->andFilterWhere([
-                    'stream_code' => $streamCode,
-                    'block_code' => $this->stream_code
+                    'student.stream_code' => $streamCode,
+                    'student.block_code' => $this->stream_code
                 ]);
             }
             else {
-                $query->andFilterWhere(['stream_code' => $this->stream_code]);
+                $query->andFilterWhere(['student.stream_code' => $this->stream_code]);
             }
         }
 
