@@ -1,0 +1,518 @@
+/* Global classes
+================================ */
+.upper { 
+    text-transform: uppercase; 
+}
+.fullwidth { 
+    width: $viewportSize !important;
+}
+.green-color {
+    color: $green;
+}
+.link-blue {
+    color: $blue !important;
+}
+.white {
+    &__bg {
+        background: $white !important;
+    }
+    &__color {
+        color: $white !important;
+    }
+}
+.red {
+    &__bg {
+        background: $red !important;
+    }
+    &__color {
+        color: $red !important;
+    }
+}
+.green {
+    &__bg {
+        background: $green !important;
+    }
+    &__color {
+        color: $green !important;
+    }
+}
+.orangePeach {
+    &__bg {
+        background: $themePeach2 !important;
+    }
+    &__color {
+        color: $themePeach2 !important;
+    }
+}
+.badge, .label {
+    &-success {
+        background: $success none repeat scroll 0 0 !important;
+    }
+    &-danger {
+        background: $error none repeat scroll 0 0 !important;
+    }
+    &-warning {
+        background: $warning none repeat scroll 0 0 !important;
+    }
+    &-info {
+        background: $info none repeat scroll 0 0 !important;
+    }
+}
+.content {
+    &__wrap {
+        width: calc(#{$viewportSize} - 10%);
+        margin: 0 auto;
+        @media #{$media-ipadPortrait} {
+            width: $viewportSize;
+        }
+        &-full {
+            width: $viewportSize;
+        }
+    } 
+}
+.image-covered {
+    @include background-size(cover);
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+.mob__fullwidth {
+    @media #{$media-phone} {
+        width: $viewportSize;
+    }
+    &-599 {
+        @media #{$media-tablet} {
+            width: $viewportSize;
+        }
+    }
+}
+.text-link {
+    color: $blue;
+    border-bottom: 1px solid $blue;
+    display: inline-block;
+    cursor : pointer;
+    position: relative;
+    @include transition(all 0.6s ease-in);
+    &:after {
+        content: '';
+        width: 0px;
+        height: 1px;
+        background: darken($blue, 20%);
+        @include transition(all 0.6s ease-in);
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+    }
+    &:hover, &:focus {
+        color: darken($blue, 20%);
+        &:after {
+            width: $viewportSize;
+        }
+    }
+}
+.content__preview {
+    .page {
+        &__highlight {
+            background: $offwhite none repeat scroll 0 0;
+            @include padding(10px 20px);
+            position: relative;
+            margin-bottom: 25px;
+            span {
+                position: absolute;
+                top: 5%;
+                background: $white none repeat scroll 0 0;
+                @include translate(0, -50%);
+                @include padding(0px 15px);
+                @include text-md($font-multiplier: 0.8572);
+            }
+            h2 {
+                margin-top: 15px;
+                color: $blue;
+            }
+        }
+    }
+    .modal-footer {
+        @include padding(0px);
+        border: none;
+        .footerSection {
+            ul li {
+                width: 50%;
+                @media #{$media-ipadSmall} {
+                    width: $viewportSize;
+                }
+            }
+        }
+    }
+}
+.scrollingEvent {
+    max-height: 250px; 
+}
+/* Begin table icons */
+
+.icons { 
+    @include border-radius(50%);
+    border: 1px solid darken($border, 10%); 
+    @include size(30px);
+    text-align: center;
+    display: inline-block;
+    padding-top: 3px;
+    @media #{$media-phone} {
+        @include border-radius(0%);
+        border: none; 
+        @include size(auto);
+        padding-top: 0px; 
+    }
+    &__edit {
+        color: $blk50 !important;
+    }
+    &__delete {
+        color: $red !important;
+    }
+    &__view {
+        color: $blue !important;
+    }
+    &__mark {
+        color: $success !important; 
+    }
+    &__download {
+        @include text-md($font-multiplier: 1.1429, $line-height: 1);
+        color: $green !important;
+        &:hover, &:focus {
+            color: darken($green, 20%) !important;
+        }
+    }
+    &:hover, &:focus {
+        &.icons__edit {
+            color: darken($blk50, 20%) !important; 
+        }
+        &.icons__delete {
+            color: darken($red, 20%) !important; 
+        }
+        &.icons__view {
+            color: darken($blue, 20%) !important; 
+        }
+        
+    }
+    + .icons {
+        margin-left: 12px; 
+    }
+    &--inside-table {
+        @include size(inherit);
+        border: none;
+        font-size: ($baseFontSize *1) + 4;
+        line-height: 20px;
+        @include padding(0);
+    }
+}
+
+/* End table icons */
+
+.permission {
+    &__bg1 {
+        background: $themelightBlue none repeat scroll 0 0;
+        color: $white;  
+    }
+    &__bg2 {
+        background: $yellow none repeat scroll 0 0;
+        color: $white;  
+    }
+    &__bg3 {
+        background: $success none repeat scroll 0 0;
+        color: $white;
+    }
+}
+
+.genderIcon{
+    @include text-md($font-multiplier: 1.2858, $font-weight: bold);
+    &.female {
+        color: #f78f8f;  
+    }
+    &.male {
+        color: #4587c7;
+    }
+}
+.attendace-detail {
+    @include padding(10px 30px !important);
+    .icons {
+        cursor: default;
+        color: darken($border, 10%);
+        &.active { 
+            &.icons {
+                &__present {
+                    background: $success none repeat scroll 0 0;
+                    color: $white;
+                    border-color: darken($success, 10%);
+                }
+                &__absent {
+                    background: $error none repeat scroll 0 0;
+                    color: $white;
+                    border-color: darken($error, 10%);
+                }
+                &__leave {
+                    background: $warning none repeat scroll 0 0;
+                    color: $white;
+                    border-color: darken($warning, 10%);
+                }
+            } 
+        }
+    }
+}
+.scrollingVertical {
+    max-height: 550px; 
+    @media #{$media-ipadPortrait} {
+        overflow-y: auto; 
+    }
+}
+.portal-info { 
+    margin-top: 5px;
+    .badge {
+        @include padding(5px 10px);
+    }
+    &-2 {
+        margin-top: 0px;
+        span {
+            @include text-md($color: $white, $line-height: 1.2, $font-multiplier: 1);
+            font-family:$primarysmBold;
+        }
+    }
+}
+
+.taggingStyle {
+    &__wrapper {
+        ul {
+            li {
+                width: 155px;
+                margin-bottom: 10px;
+                float: left;
+                a {
+                    display: block;
+                    width: 145px; 
+                    background: $themeActive none repeat scroll 0 0;
+                    @include border-radius(4px);
+                    @include padding(12px 8px);
+                    color: $white;
+                    cursor: default;
+                    span {
+                        @include size(20px);
+                        float: right;
+                        position: relative;
+                        cursor: pointer;
+                        background: rgba($grey, 0.5);
+                        @include border-radius(50%);
+                        &:before {
+                            content: '\f00d';
+                            position: absolute;
+                            font-size: 13px; 
+                            font-family: $iconfont;
+                            left: 50%;
+                            top: 50%;
+                            @include translate(-50%,-50%);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+.qr_wrapper { 
+   padding: 20px;
+   
+   &-centerdetail {
+       background: $themelightBlue none repeat scroll 0 0; 
+       padding: 50px 50px 120px 50px;
+       text-align: center;  
+       
+       h3 {
+           color: $white;
+           font-size: 20px;
+           margin-bottom: 15px; 
+       }
+       p {
+           color: $white;
+           font-size: 16px;
+           margin-bottom: 10px; 
+           
+           a {
+               color: $white;
+               font-size: 16px;
+           }
+       }
+   }
+   &-scanqr {
+       background: $white none repeat scroll 0 0; 
+       max-width: 1100px; 
+       width: 87%; 
+       margin: 0 auto; 
+       top: -80px; 
+       position: relative;
+       @include flexbox();
+       @include justify-content(space-around);
+       @include align-items(center);
+       padding: 30px;
+       
+       @media #{$media-ipadSmall} {
+           @include flex-direction(column,vertical);
+           flex-wrap: wrap;
+       }
+       
+       h4 {
+           font-size: 22px;
+           margin-bottom: 20px;
+       }
+       ul {
+           margin: 10px 0px 10px 18px;
+           
+           li {
+               margin-bottom: 8px;
+               list-style: disc !important;
+           }
+       }
+       .error__theme {
+           margin-top: 0;
+       }
+       .qr--code {
+           max-width: 250px;
+           max-height: 250px;
+           width: 100%;
+           height: 100%;
+           
+           @media #{$media-ipadSmall} {
+               margin-top: 30px;
+           }
+           
+           img {
+               width: 100%;
+               height: auto;
+           }
+       }
+       .qr--content {
+           padding: 20px;
+       }
+   }
+}
+.attendance__wrap {
+    background: $white none repeat scroll 0 0;
+    margin: 20px 0px;
+    padding: 20px; 
+    
+    ul {
+        @include flexbox();
+        @include justify-content(space-around); 
+        
+        li {
+            text-align: center;
+            
+            i {
+                display: block;
+                font-size: 25px;
+                margin: 15px 0px;
+            }
+            span {
+                backgroud: $white none repeat scroll 0 0;
+                border-radius: 100% !important;
+                width: 70px;
+                height: 70px;
+                display: block;
+                line-height: 5;
+                @include box-shadow(2px 2px 60px rgba($black, 0.2));
+                border: 2px solid #efefef;
+                margin: 0 auto;
+            }
+            &.total--student {
+                i {
+                    color: #65c9dc;
+                }
+            }
+            &.present--student {
+                i {
+                    color: #b0f0b2;
+                }
+            }
+            &.absent--student {
+                i {
+                    color: #ff9e97;
+                }
+            }
+            &.unfair--student {
+                i {
+                    color: #ffd494;
+                }
+            }
+        }
+    }
+}
+
+/* Global background color Classes */
+//https://mdbootstrap.com/css/colors/
+.bg__red {
+   background: rgba(244, 67, 54, 0.3) none repeat scroll 0 0 !important;
+}
+.bg__blue {
+    background: rgba(3, 169, 244, 0.3)  none repeat scroll 0 0 !important;
+}
+.bg__green {
+    background: rgba(76, 175, 80, 0.3) none repeat scroll 0 0 !important;
+}
+.bg__yellow {
+    background: rgba(255, 235, 59, 0.3) none repeat scroll 0 0 !important;
+}
+.bg__skyblue {
+   background: rgba(3, 169, 244, 0.3) none repeat scroll 0 0 !important; 
+}
+.bg__grey {
+   background: rgba(158, 158, 158, 0.3)  none repeat scroll 0 0 !important;
+}
+.bg__pink {
+    background: rgba(233, 30, 99, 0.3) none repeat scroll 0 0 !important;
+}
+.bg__orange {
+    background: rgba(255, 152, 0, 0.3) none repeat scroll 0 0 !important;
+} 
+.bg__brown {
+    background: rgba(121, 85, 72, 0.3)  none repeat scroll 0 0 !important;
+}
+
+.course-secondary {
+    border-left: 5px solid #ff4444 !important;
+}
+
+.course-senior-secondary {
+    border-left: 5px solid #1C2331 !important;
+}
+
+/* Global text color Classes */
+.text__red {
+   color: #d9534f !important;
+}
+.text__blue {
+    color: #337ab7 !important;
+}
+.text__green {
+    color: #5cb85c !important;
+}
+.text__yellow {
+    color: #f0ad4e !important;
+}
+.text__pink {
+    color: $pink !important;
+}
+.text__orange {
+    color: $orange !important;
+}
+.text__purple {
+   color: $purple !important; 
+}
+.text__brown {
+    color: $darkbrown !important;
+}
+.text__cyan {
+    color: $cyan !important;
+}
+.text__grey {
+   color: #777777 !important; 
+}
+.text__white {
+    color: $white !important;
+}
+.text__black {
+    color: $zblack !important;
+}

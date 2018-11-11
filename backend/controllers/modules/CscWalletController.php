@@ -1,0 +1,96 @@
+<?php
+
+namespace backend\controllers\modules;
+
+use Yii;
+use common\models\ExamCenter;
+use common\models\caching\ModelCache;
+
+/**
+ * Description of CscWalletController
+ *
+ * @author Amit Handa
+ */
+class CscWalletController extends \backend\controllers\AdminController
+{
+    private $examCenterCode;
+
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasCSCWalletMisRole()) {
+            throw new \components\exceptions\AppException("Forbidden Access.");
+        }
+
+        return parent::beforeAction($action);
+    }
+
+    public function actionIndex($csv = NULL, $start = NULL, $end = NULL)
+    {
+        if (!Yii::$app->user->hasCSCWalletMisRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        if(isset($csv) && !empty($csv)) {
+
+            $this->layout = false;
+            if(empty($start) || empty($end)) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'From and To date are required!'));
+            }
+            else if(strtotime($start) > strtotime($end)) {
+                
+                throw new \components\exceptions\AppException(Yii::t('app', 'From date never large to date!'));
+            }
+            else if(strtotime($end) > time()) {
+                throw new \components\exceptions\AppException(Yii::t('app', "You can't select future dates!"));
+            }
+
+            // exam-center detail
+            $params = [];
+            $params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+            $params['resultCount'] = ModelCache::RETURN_ALL;
+            if(!empty($start)) {
+                $params['fromDate'] = $start;
+            }
+            if(!empty($end)) {
+                $params['toDate'] = $end;
+            }
+            
+            $records = \common\models\Transaction::findByType('ICICI', $params);
+
+            $output = "";
+            $headerFields = ['csctrxn','merchant_txn','date','amount','merchantid','productid','cscid'];
+                
+            for ($f = 0; $f < count($headerFields); $f++):
+                $output .= '"' . $headerFields[$f] . '",';
+            endfor;
+            $output .="\r\n";
+            
+            if(!empty($records)) {
+                foreach($records as $data) {
+
+                    $response = \yii\helpers\Json::decode($data->response);
+
+                    $output .= '"'.$response['csc_txn'].'",';
+                    $output .= '"'.$response['merchant_txn'].'",';
+                    $output .= '"'.$response['merchant_txn_date_time'].'",';
+                    $output .= '"'.$response['txn_amount'].'",';
+                    $output .= '"'.$response['merchant_id'].'",';
+                    $output .= '"'.$response['product_id'].'",';
+                    $output .= '"'.$response['csc_id'].'",';
+
+                    $output .= "\r\n";
+                }
+            }
+
+            $filename = 'csc-wallet_' . time() . '.csv';
+            header('Content0-type: text/csv');
+            header('Content-Disposition: attachment; filename='.$filename);
+            echo $output;
+            Yii::$app->end();
+
+        }
+
+        return $this->render('index');
+    }
+
+}

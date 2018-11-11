@@ -38,10 +38,24 @@ mkdir -p \
 mkdir -p \
    frontend/web/uploads/paper
 
-#permissions
+#make directories for backend
+mkdir -p \
+    backend/web/uploads
+
+mkdir -p \
+    backend/web/uploads/temp
+
+mkdir -p \
+   backend/web/uploads/paper
+
+#Frontend Folder Permissions
 chown apache \
     console/runtime \
     frontend/runtime frontend/web/assets frontend/web/uploads frontend/web/uploads/temp frontend/web/uploads/paper
+
+#Backend Folder Permissions
+chown apache \
+    backend/runtime backend/web/assets backend/web/uploads backend/web/uploads/temp backend/web/uploads/paper
 
 echo "END: Create Directories & fix permissions:" `date +'%H:%M:%S'`
 

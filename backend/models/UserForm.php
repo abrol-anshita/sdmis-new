@@ -1,0 +1,167 @@
+<?php
+
+namespace backend\models;
+
+use Yii;
+use common\models\User;
+use common\models\caching\ModelCache;
+
+/**
+ * Description of UserForm
+ *
+ * @author Pawan
+ */
+class UserForm extends \yii\base\Model
+{
+    public $id;
+    public $guid;
+    public $username;
+    public $email;
+    public $password;
+    public $verifypassword;
+    public $firstname;
+    public $lastname;
+    public $status;
+    
+    public $role_id;
+    
+    public $exam_center_code;
+    public $public_exam_center_code;
+    public $regional_code;
+    public $study_center_id;
+    
+    const SCENARIO_USER_UPDATE = 'update';
+    
+    /**
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [['firstname', 'lastname', 'username', 'email', 'status'], 'required'],
+            [['password', 'verifypassword','role_id' ], 'required', 'except' => self::SCENARIO_USER_UPDATE],
+            [['id', 'exam_center_code','regional_code', 'role_id', 'study_center_id', 'public_exam_center_code'], 'integer'],
+            ['regional_code', 'required', 'when' => function ($model) {
+                    return ($model->role_id == '4' 
+                            || $model->role_id == '9' 
+                            || $model->role_id == '10') ? TRUE : FALSE;
+            },
+            'whenClient' => "function (attribute, value) {
+                return ($('#userform-regional_code').val() == '4' 
+                || $('#userform-regional_code').val() == '9'
+                || $('#userform-regional_code').val() == '10') ? true : false;
+            }"
+            , 'except' => self::SCENARIO_USER_UPDATE],
+                    
+            ['exam_center_code', 'required', 'when' => function ($model) {
+                return ($model->role_id == '3') ? TRUE : FALSE;
+            }, 
+            'whenClient' => "function (attribute, value) {
+                return ($('#userform-role_id').val() == '3');
+            }",'except' => self::SCENARIO_USER_UPDATE],
+                    
+            ['public_exam_center_code', 'required', 'when' => function ($model) {
+                return ($model->role_id == '17') ? TRUE : FALSE;
+            }, 
+            'whenClient' => "function (attribute, value) {
+                return ($('#userform-role_id').val() == '17');
+            }",'except' => self::SCENARIO_USER_UPDATE],
+                    
+            ['study_center_id', 'required', 'when' => function ($model) {
+                return ($model->role_id == '12') ? TRUE : FALSE;
+            }, 
+            'whenClient' => "function (attribute, value) {
+                return ($('#userform-role_id').val() == '12');
+            }",'except' => self::SCENARIO_USER_UPDATE],
+                    
+            [['guid'], 'string', 'max' => 39],
+            [['firstname', 'lastname'], 'string', 'max' => 255],
+            ['username', 'string', 'min' => 4, 'max' => 50],
+            ['username', 'match', 'pattern' => '/^[a-zA-Z0-9_]+$/', 'message' => 'Username can only contain alphabets and numbers.'],
+            ['email', 'email'],
+            ['password', 'string', 'min' => 6],
+            [['verifypassword'], 'compare', 'compareAttribute' => 'password', 'skipOnEmpty' => false, 'message' => 'Verify Password should exactly match Password'],
+        ];
+    }
+    
+    public function beforeValidate()
+    {
+        $roleModel = \common\models\Role::findById($this->role_id);
+        if (isset($roleModel['name']) && $roleModel['name'] == \common\models\Role::ROLE_SUPERADMIN) {
+            $this->addError('role_id', 'Oops! You have selected invalid Role.');
+        }
+        return parent::beforeValidate();
+    }
+    
+    public function attributeLabels()
+    {
+        return [
+            'regional_code' => 'Regional Center',
+            'exam_center_code' => 'Exam Center',
+            'study_center_id' => 'Study Center',
+            'public_exam_center_code' => 'Public Exam Center' 
+        ];
+    }
+
+    public function save()
+    {
+
+        $userId = (int) $this->id;
+        $userGuid = $this->guid;
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+            if ($userId > 0) {
+                $model = User::findByGuid($userGuid, ['id' => $userId, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+                if ($model === NULL) {
+                    throw new \components\exceptions\AppException("Oops! You trying to access user model doesn't exist.");
+                }
+            }
+            else {
+                $model = new User;
+                $model->loadDefaultValues(TRUE);
+            }
+
+            if (!$model->saveUser($this->attributes)) {
+                $this->addErrors($model->getErrors());
+                return FALSE;
+            }
+            
+            if ($this->role_id == \common\models\Role::ROLE_REGIONALCENTER && !empty($this->regional_code)) {
+                //Delete Attach Role Before adding new Role
+                \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
+                (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'regional_code' => $this->regional_code]);
+            }
+
+            if ($this->role_id == \common\models\Role::ROLE_EXAMCENTER && !empty($this->exam_center_code)) {
+                //Delete Attach Role Before adding new Role
+                \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
+                (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'exam_center_code' => $this->exam_center_code]);
+            }
+            
+            if ($this->role_id == \common\models\Role::ROLE_PUBLIC_EXAM_CENTER && !empty($this->public_exam_center_code)) {
+                //Delete Attach Role Before adding new Role
+                \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
+                (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'public_exam_center_code' => $this->public_exam_center_code]);
+            }
+
+            if (($this->role_id == \common\models\Role::ROLE_VERIFIER || $this->role_id == \common\models\Role::ROLE_MAKER) && !empty($this->regional_code)) {
+                //Delete Attach Role Before adding new Role
+                \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
+                (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'regional_code' => $this->regional_code]);
+            }
+            
+            if ($this->role_id == \common\models\Role::ROLE_STUDYCENTER && !empty($this->study_center_id)) {
+                //Delete Attach Role Before adding new Role
+                \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
+                (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'study_center_id' => $this->study_center_id]);
+            }
+
+            $transaction->commit();
+            return TRUE;
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw $ex;
+        }
+    }
+}

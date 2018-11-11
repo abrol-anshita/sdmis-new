@@ -1,0 +1,201 @@
+var ExamCenterController = (function ($) {
+    return {
+        summary: function () {
+            ExamCenterController.Summary.init();
+        },
+        getExamCalendar: function(){
+            function getExamCenterCalendar(options){
+                console.log(options);
+                $.ajax({
+                   url: 'get-calendar-details',
+                   method: 'post',
+                   data: options,
+                   success: function(result){
+                       if(result.status === 1){
+                           $('#getExamCenterCalendar').html(result.calendar);
+                       }
+                   }
+                });
+            }
+            
+            var publicExamCenterCode = $('#getExamCenterCalendar').data('examcentercode');
+            var options;
+            if(publicExamCenterCode){
+                options = {
+                    'publicExamCenterCode' : publicExamCenterCode
+                };
+                getExamCenterCalendar(options);
+            }
+            $('#subExamCenterCode').on('change', function(){
+                options.subExamCenterCode = $(this).val();
+                getExamCenterCalendar(options);
+            });
+            
+            $('#getExamCenterCalendar').on('click', '.next__month', function(){
+                options.month = $(this).data('id') ? $(this).data('id') : '';
+                options.subExamCenterCode = $('#subExamCenterCode').val();
+                getExamCenterCalendar(options);
+            });
+            $('#getExamCenterCalendar').on('click','.prev__month', function(){
+                options.month = $(this).data('id') ? $(this).data('id') : '';
+                options.subExamCenterCode = $('#subExamCenterCode').val();
+                getExamCenterCalendar(options);
+            });
+        },
+        markAttendance: function () {
+            $('#attendanceForm').on('submit', function (e) {
+                var attendanceForm = this;
+                var presentCount = 0;
+                var absentCount = 0;
+                var unfairCount = 0;
+                var totalCount = 0;
+                $('.present').each(function () {
+                    totalCount++;
+                    if ($(this).prop("checked")) {
+                        presentCount++;
+                    }
+                });
+
+                $('.absent').each(function () {
+                    if ($(this).prop("checked")) {
+                        absentCount++;
+                    }
+                });
+                $('.unfair').each(function () {
+                    if ($(this).prop("checked")) {
+                        unfairCount++;
+                    }
+                });
+                if (presentCount === 0 && absentCount === 0 && unfairCount === 0) {
+                    bootbox.alert({
+                        title: "Alert",
+                        className: "modal__wrapper",
+                        message: "You have not marked attendance of any student."
+                    });
+                    e.preventDefault();
+                    return;
+                }
+                
+                if ((presentCount + absentCount + unfairCount) !==  totalCount) {
+                    bootbox.alert({
+                        title: "Alert",
+                        className: "modal__wrapper",
+                        message: "You have not marked attendance of all student in this page."
+                    });
+                    e.preventDefault();
+                    return;
+                }
+                
+                message = "Do you really want save student(s) attendance & continue ?";
+                
+                message += '<div class="attendance__wrap">'+
+                            '<ul>'+
+                             '<li class="total--student">'+
+                              'Total'+
+                              '<i class="icon fa fa-user-circle"></i>'+
+                              '<span>'+ totalCount +'</span>'+
+                             '</li>'+
+                             '<li class="present--student">'+
+                              'Present'+
+                              '<i class="icon fa fa-check-circle"></i>'+
+                              '<span>' + presentCount + '</span>'+
+                             '</li>'+
+                             '<li class="absent--student">'+
+                              'Absent'+
+                              '<i class="icon fa fa-window-close"></i>'+
+                              '<span>' + absentCount + '</span>'+ 
+                             '</li>'+
+                             '<li class="unfair--student">'+
+                              'Unfair'+
+                              '<i class="icon fa fa-question-circle"></i>'+
+                              '<span>' + unfairCount + '</span>'+ 
+                             '</li>'+ 
+                            '</ul>'+
+                           '</div>';
+
+                bootbox.confirm({
+                    title: "Confirm",
+                    message: message,
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result) {
+                            attendanceForm.submit();
+                        }
+                        e.preventDefault();
+                    }
+                });
+                return false;
+            });
+        },
+        finalSaveAttendance: function(){
+            $('.finalSaveAttendance').on('click', function(){
+                var message;
+                message = "Do you really want to final save student(s) attendance ?";
+                bootbox.confirm({
+                    title: "Confirm",
+                    message: message,
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            $.ajax({
+                                type: 'POST',
+                                url: baseHttpPath + '/exam/attendance/freeze-attendance',
+                                dataType: 'json',
+                                data: {_csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                      window.location = window.location;
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    $().showScreenLoader();
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    $().hideScreenLoader();
+                                }
+                            });
+                        }
+                    }
+                });
+            });
+        }
+    };
+}(jQuery));
+
+ExamCenterController.Summary = (function ($) {
+    var attachEvents = function () {
+        ExamCenterController.markAttendance();
+        ExamCenterController.getExamCalendar();
+        ExamCenterController.finalSaveAttendance();
+    };
+    return {
+        init: function () {
+            attachEvents();
+        }
+    };
+}(jQuery));
+
+

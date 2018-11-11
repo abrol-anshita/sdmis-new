@@ -1,0 +1,39 @@
+<?php
+
+namespace backend\models;
+
+use yii\base\Model;
+
+/**
+ * Description of ImportForm
+ *
+ * @author Ravi Sikarwar
+ */
+class ImportForm extends Model
+{
+
+    public $file;
+    public $response;
+
+    public function rules()
+    {
+        return [
+            [['file'], 'file', 'skipOnEmpty' => false, 'extensions' => 'csv', 'checkExtensionByMimeType' => false, 'maxSize'=> 2048*2048*1],
+        ];
+    }
+    
+    public function upload()
+    {
+        $this->file = \yii\web\UploadedFile::getInstance($this, 'file');
+        if ($this->validate()) {
+            $time = time();
+            $uploadPath = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'] . $time . '.' . $this->file->extension;
+            if ($this->file->saveAs($uploadPath)) {
+                $this->file = $uploadPath;
+                return TRUE;
+            }
+        }
+        return FALSE;
+    }
+
+}

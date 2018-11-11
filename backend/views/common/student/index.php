@@ -1,0 +1,366 @@
+<?php
+
+use yii\helpers\Html;
+use yii\grid\GridView;
+use \yii\helpers\Url;
+use common\models\Student;
+
+Yii::$app->session->set('backUrl', Url::current([], TRUE));
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
+
+$queryString = '';
+if(!empty(\Yii::$app->request->queryParams)) {
+    $queryString = '?'.http_build_query(\Yii::$app->request->queryParams);
+}
+
+$actionDropdown = '';
+if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()
+        || Yii::$app->user->hasOnDemandMakerRole()) {
+    
+    $actionDropdown = "<div class='cog-select'>"
+            . "<select class='chzn-select selectAction'>"
+            . "<option value=''>Select Action</option>"
+            . "<option value='confirm'>Confirm Admission</option>"
+            . "<option value='provisionalConfirm'>Provisional Confirm Admission</option>"
+            . "</select>"
+            . "</div>"
+            . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+}
+
+$this->registerJs('CommonStudentController.export();');
+$this->registerJs('CommonStudentController.listing();');
+?>
+<div class="row">
+    <div class="col-md-12 col-sm-12 col-xs-12">
+        <?= $this->render('/layouts/partials/flash-message.php') ?>
+        <section class="widget__wrapper">
+            <div class="table__structure table__structure-scrollable">
+                <div class="table__structure__head">
+                    <div class="section-head">
+                        <div class="section-head--title"><?= $title ?></div>
+                        <div class="section-head__optionSets">
+                            <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
+                             <?php if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
+                                <div class="section-head__optionSets--dropdown cog-select">
+
+                                    <select class="chzn-select moreActionPerform" data-url="<?= isset($exportUrl) ? $exportUrl.''.$queryString : Url::toRoute(['student/download']) ?>">
+                                        <option value="">More Action</option>
+                                        <option value="export">Export</option>
+                                    </select>
+                                </div>
+                            <?php endif;?>
+                        </div>
+                    </div>
+                    <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
+                </div>
+                <?php
+                $gridView = GridView::begin([
+                            'tableOptions' => [
+                                'class' => 'table'
+                            ],
+                            'dataProvider' => $dataProvider,
+                            'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
+                            'layout' => "<div class='table--additionalOptions'><div class='select-section'>$actionDropdown</div><div class='badges'><span class='bg__green badge_color__element'>Verified</span><span class='bg__red badge_color__element'>Rejected</span><span class='bg__yellow badge_color__element'>Doc Required</span><span class='bg__orange badge_color__element'>Doc Reuploaded</span></div></div><div class='table__bottom-section table__bottom-section--border-bottom'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>\n<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                            'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
+                            'emptyTextOptions' => ['class' => 'empty text-center'],
+                            'pager' => [
+                                'prevPageLabel' => 'Previous',
+                                'nextPageLabel' => 'Next',
+                                'firstPageLabel' => '<<',
+                                'lastPageLabel' => '>>',
+                            ],
+                            'rowOptions' => function ($model) {
+                                if ($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED) {
+                                    return ['class' => ''];
+                                }
+                                elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_VERIFIED) {
+                                    return ['class' => 'bg__green'];
+                                }
+                                elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_REJECTED) {
+                                    return ['class' => 'bg__red'];
+                                }
+                                elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_DOC_REQUIRED) {
+                                    if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
+                                        return ['class' => 'bg__orange'];
+                                    }
+                                    return ['class' => 'bg__yellow'];
+                                }
+                                else if (common\models\StudentDocument::isRejectedDocument($model->id)) {
+                                    return ['class' => 'bg__yellow'];
+                                }
+                                else if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
+                                    return ['class' => 'bg__orange'];
+                                }
+                            },
+                            'columns' => [
+                                [
+                                    'class' => 'yii\grid\SerialColumn',
+                                    'contentOptions' => function($model) {
+                                       return [
+                                            'class' => $model->course_code == common\models\Course::SECONDARY ? 'course-secondary' : 'course-senior-secondary',
+                                        ];
+                                     }
+                                ],
+                                [
+                                    'class' => 'yii\grid\CheckboxColumn',
+                                    'name' => 'id',
+                                    'checkboxOptions' => ['class' => 'checkboxMessages', 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']],
+                                    'visible' => (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole()),
+                                    'header' => Html::checkBox('id_all', false, [
+                                        'class' => 'select-on-check-all',
+                                        'label' => '<span></span>',
+                                        'labelOptions' => ['class' => 'custom-checkbox']
+                                    ]),
+                                ],
+                                [
+                                    'attribute' => 'application_status',
+                                    'label' => 'Adm. Status',
+                                    'format' => 'raw',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                       if ($model->application_status === common\models\Student::APPLICATION_STATUS_APPROVED) {
+                                            return '<div class="check-status green__color">Approved</div>';
+                                        }
+                                        elseif ($model->application_status === common\models\Student::APPLICATION_STATUS_VERIFIED) {
+                                            return '<div class="check-status orange__color">Verified</div>';
+                                        }
+                                        elseif ($model->application_status === common\models\Student::APPLICATION_STATUS_REJECTED) {
+                                            return '<div class="check-status red__color">Rejected</div>';
+                                        }
+                                        elseif ($model->application_status === common\models\Student::APPLICATION_STATUS_PENDING) {
+                                            return '<div class="check-status red__color">Pending</div>';
+                                        }
+                                        elseif ($model->application_status === common\models\Student::APPLICATION_STATUS_DOC_REQUIRED) {
+                                            return '<div class="check-status red__color">Doc Required</div>';
+                                        }
+                                        elseif ($model->application_status === common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
+                                            return '<div class="check-status green__color">Provisional Approved</div>';
+                                        }
+
+                                        return '-';
+                                    },
+                                ],
+                                [
+                                    'attribute' => 'created_on',
+                                    'label' => 'Date',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return \components\Helper::convertNetworkTimeZone($model->created_on, 'd-m-Y', Yii::$app->timeZone, 'UTC');
+                                    }
+                                ],
+                                [
+                                    'attribute' => 'reference_no',
+                                    'label' => 'Reference No',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                ],
+                                [
+                                    'attribute' => 'name',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                ],
+                                [
+                                    'attribute' => 'stream_code',
+                                    'label' => 'Stream',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return (isset($model->streamCode->name)) ? $model->streamCode->name : '';
+                                    }
+                                ],
+                                [
+                                    'attribute' => 'course_code',
+                                    'label' => 'Course',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return isset($model->courseCode->name) ? $model->courseCode->name : '';
+                                    }
+                                ],
+                                        
+                                [
+                                    'attribute' => 'state_code',
+                                    'label' => 'State',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return  isset($model->stateCode->name) ? $model->stateCode->name : '';
+                                    }
+                                ],
+                                
+                                [
+                                    'attribute' => 'medium_code',
+                                    'label' => 'Medium',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return isset($model->mediumCode->name) ? $model->mediumCode->name: '';
+                                    }
+                                ],
+                                [
+                                    'attribute' => 'enrollment_no',
+                                    'label' => 'Enrollment',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                ],
+                                [
+                                    'attribute' => 'email',
+                                    'filter' => false,
+                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                       return $model->email;
+                                    },
+                                ],
+                                [
+                                    'attribute' => 'mobile_no',
+                                    'filter' => false,
+                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return $model->mobile_no;
+                                    },
+                                ],
+                                [
+                                    'attribute' => 'is_books_sent',
+                                    'label' => 'Book Status',
+                                    'format' => 'raw',
+                                    'filter' => false,
+                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMPDDRole()),
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        if ($model->is_books_sent) {
+                                            return '<div class="check-status"><i class="fa fa-check green__color"></i></div>';
+                                        }
+                                        return '<div class="check-status"><i class="fa fa-close red__color"></i></div>';
+                                    },
+                                ],
+                                [
+                                    'attribute' => 'admin_action',
+                                    'filter' => false,
+                                    'format' => 'raw',
+                                    'visible' => (Yii::$app->user->hasAdminRole()),
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return Html::a("<span class='badge badge-info'><span class='title'>logs</span></span>", [yii\helpers\Url::toRoute(['activity', 'guid' => $model->guid])], ['class' => 'FeeDetail', 'title' => 'View Detail', 'target' => '_blank']);
+                                    }
+                                ],
+                                [
+                                    'header' => 'Action',
+                                    'class' => 'yii\grid\ActionColumn',
+                                    'visibleButtons'=>[
+                                        'view' => !Yii::$app->user->hasAccountantRole(),
+                                        'delete' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
+                                        'hall-ticket' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()),
+                                        'id-card' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole(),
+                                        'print' => Yii::$app->user->hasSuperAdminRole() || Yii::$app->user->hasAdminRole() ||
+                                                    Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasOnDemandCheckerRole(),
+                                        'transaction' => Yii::$app->user->hasAccountantRole()
+                                    ],
+                                    'template' => '{view}{bookStatus}{delete}{hall-ticket}{id-card}{transaction}{print}',
+                                    'buttons' => [
+                                        'view' => function ($url, $model, $key) use($actionUrl) {
+                                            return Html::a('<i class="fa fa-eye"></i>', (isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ), [
+                                                        'title' => Yii::t('yii', 'view Details'),
+                                                        'class' => 'update'
+                                            ]);
+                                        },
+                                        'bookStatus' => function ($url, $model, $key) {
+                                            return (Yii::$app->user->identity->role_id == \common\models\Role::ROLE_MPDD) ? Html::a('<i class="fa fa-book"></i>', 'javascript:;', [
+                                                        'title' => Yii::t('yii', 'Update Books Status'),
+                                                        'data-pjax' => '0',
+                                                        'data-url' => Url::toRoute(['modules/mpdd/update-book-status', 'guid' => $model->guid]),
+                                                        'class' => 'icons__edit bookStatusClass',
+                                            ]) : '';
+                                        },
+                                        'hall-ticket' => function ($url, $model, $key) {
+                                            return ($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED) ? Html::a('<i class="fa fa-ticket"></i>', yii\helpers\Url::toRoute(['hall-ticket', 'guid' => $model->guid]), [
+                                                        'target' => '_blank',
+                                                        'title' => Yii::t('yii', 'Hall Ticket'),
+                                                        'class' => 'icons__mark',
+                                            ]) : '';
+                                        },
+                                        'id-card' => function ($url, $model, $key) {
+                                            return (in_array($model->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) && empty($model->existing_learner)) ? Html::a('<i class="fa fa-print"></i>', yii\helpers\Url::toRoute(['id-card', 'guid' => $model->guid]), [
+                                                        'target' => '_blank',
+                                                        'title' => Yii::t('yii', 'I Card'),
+                                                        'class' => 'icons__download',
+                                            ]) : '';
+                                        },
+                                        'delete' => function ($url, $model, $key) {
+                                            return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]), [
+                                                        'title' => Yii::t('yii', 'Delete'),
+                                                        'data-method' => 'post',
+                                                        'data-pjax' => '0',
+                                                        'class' => 'delete deleteRecord'
+                                            ]);
+                                        },
+                                        'print' => function ($url, $model, $key) {
+                                            return Html::a('<i class="fa fa-file"></i>', yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]), [
+                                                        'title' => Yii::t('yii', 'Print'),
+                                                        'target' => '_blank',
+                                                        'class' => 'icons__edit'
+                                            ]);
+                                        },
+                                        'transaction' => function ($url, $model, $key) {
+                                            return Html::a('<i class="fa fa-money"></i>', yii\helpers\Url::toRoute(['view-transaction', 'guid' => $model->guid]), [
+                                                        'title' => Yii::t('yii', 'Transaction'),
+                                                        'class' => 'icons__edit'
+                                            ]);
+                                        },
+                                    ],
+                                    'headerOptions' => [
+                                        'width' => '15%',
+                                        'class' => 'scrolling__element head'
+                                    ],
+                                    'contentOptions' => [
+                                        'class' => 'scrolling__element'
+                                    ]
+                                ],
+                            ],
+                ]);
+
+                $gridView->end();
+                ?>
+            </div>
+        </section>
+    </div> 
+</div>
+
+<div id="exportModal" class="modal modal__wrapper fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">Export Options</h4>
+            </div>
+            <div class="modal-body">
+                <table class="table">
+                    <tbody>
+                        <tr>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="reference_no"> <span>Reference Number</span></label></td>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="enrollment_no"> <span>Enrollment Number</span></label></td>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="name"> <span>Name</span></label></td>
+                        </tr>
+                        <tr>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="stream_code"> <span>Stream</span></label></td>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="course_code"> <span>Course</span></label></td>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="medium_code"> <span>Medium</span></label></td>
+                        </tr>
+                       <tr>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="application_staus"> <span>Status</span></label></td>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="state_code"> <span>State</span></label></td>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="created_on"> <span>Date</span></label></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="button grey small" data-dismiss="modal">Close</button>
+                <button type="button" class="button blue small exportForm">Export</button>
+            </div>
+        </div>
+    </div>
+</div>

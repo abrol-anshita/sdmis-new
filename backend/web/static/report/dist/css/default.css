@@ -1,0 +1,165 @@
+@charset "utf-8";
+@font-face {
+    font-family: 'NunitoLight';
+    src: url('../fonts/nunito/light/NunitoLight.eot');
+    src: url('../fonts/nunito/light/NunitoLight.eot') format('embedded-opentype'),
+         url('../fonts/nunito/light/NunitoLight.woff2') format('woff2'),
+         url('../fonts/nunito/light/NunitoLight.woff') format('woff'),
+         url('../fonts/nunito/light/NunitoLight.ttf') format('truetype'),
+         url('../fonts/nunito/light/NunitoLight.svg#NunitoLight') format('svg');
+}
+@font-face {
+    font-family: 'NunitoRegular';
+    src: url('../fonts/nunito/regular/NunitoRegular.eot');
+    src: url('../fonts/nunito/regular/NunitoRegular.eot') format('embedded-opentype'),
+         url('../fonts/nunito/regular/NunitoRegular.woff2') format('woff2'),
+         url('../fonts/nunito/regular/NunitoRegular.woff') format('woff'),
+         url('../fonts/nunito/regular/NunitoRegular.ttf') format('truetype'),
+         url('../fonts/nunito/regular/NunitoRegular.svg#NunitoRegular') format('svg');
+}
+@font-face {
+    font-family: 'NunitoSemiBold';
+    src: url('../fonts/nunito/semiBold/NunitoSemiBold.eot');
+    src: url('../fonts/nunito/semiBold/NunitoSemiBold.eot') format('embedded-opentype'),
+         url('../fonts/nunito/semiBold/NunitoSemiBold.woff2') format('woff2'),
+         url('../fonts/nunito/semiBold/NunitoSemiBold.woff') format('woff'),
+         url('../fonts/nunito/semiBold/NunitoSemiBold.ttf') format('truetype'),
+         url('../fonts/nunito/semiBold/NunitoSemiBold.svg#NunitoSemiBold') format('svg');
+}
+@font-face {
+    font-family: 'NunitoBold';
+    src: url('../fonts/nunito/bold/NunitoBold.eot');
+    src: url('../fonts/nunito/bold/NunitoBold.eot') format('embedded-opentype'),
+         url('../fonts/nunito/bold/NunitoBold.woff2') format('woff2'),
+         url('../fonts/nunito/bold/NunitoBold.woff') format('woff'),
+         url('../fonts/nunito/bold/NunitoBold.ttf') format('truetype'),
+         url('../fonts/nunito/bold/NunitoBold.svg#NunitoBold') format('svg');
+}
+@font-face {
+    font-family: 'NunitoExtraBold';
+    src: url('../fonts/nunito/extraBold/NunitoExtraBold.eot');
+    src: url('../fonts/nunito/extraBold/NunitoExtraBold.eot') format('embedded-opentype'),
+         url('../fonts/nunito/extraBold/NunitoExtraBold.woff2') format('woff2'),
+         url('../fonts/nunito/extraBold/NunitoExtraBold.woff') format('woff'),
+         url('../fonts/nunito/extraBold/NunitoExtraBold.ttf') format('truetype'),
+         url('../fonts/nunito/extraBold/NunitoExtraBold.svg#NunitoExtraBold') format('svg');
+}
+@font-face {
+    font-family: 'NunitoBlack';
+    src: url('../fonts/nunito/black/NunitoBlack.eot');
+    src: url('../fonts/nunito/black/NunitoBlack.eot') format('embedded-opentype'),
+         url('../fonts/nunito/black/NunitoBlack.woff2') format('woff2'),
+         url('../fonts/nunito/black/NunitoBlack.woff') format('woff'),
+         url('../fonts/nunito/black/NunitoBlack.ttf') format('truetype'),
+         url('../fonts/nunito/black/NunitoBlack.svg#NunitoBlack') format('svg');
+}
+.font-light {
+    font-family: 'NunitoLight', Arial, sans-serif;
+}
+.font-regular {
+    font-family: 'NunitoRegular', Arial, sans-serif;
+}
+.font-reg {
+    font-family: 'NunitoRegular', Arial, sans-serif;
+}
+.font-semiBold {
+    font-family: 'NunitoSemiBold', Arial, sans-serif;
+}
+.font-bold {
+    font-family: 'NunitoBold', Arial, sans-serif;
+}
+.font-exBold {
+    font-family: 'NunitoExtraBold', Arial, sans-serif;
+}
+body {
+    background: #eeeeee none repeat scroll 0 0;
+    font-family: 'NunitoSemiBold', Arial, sans-serif;
+    font-size: 14px;
+}
+.header {
+    background: #ffffff none repeat scroll 0 0;
+    border-bottom: 2px solid rgba(0,0,0,0.15);
+    padding: 15px;
+    text-align: center;
+}
+.header .logo {
+    max-width: 320px;
+}
+.body-content__wrapper {
+    background: #fff none repeat scroll 0 0;
+    -webkit-box-shadow: 0px 0px 47px -8px rgba(0,0,0,0.4);
+    -moz-box-shadow: 0px 0px 47px -8px rgba(0,0,0,0.4);
+    -ms-box-shadow: 0px 0px 47px -8px rgba(0,0,0,0.4);
+    box-shadow: 0px 0px 47px -8px rgba(0,0,0,0.4);
+    -webkit-border-radius: 6px;
+    -moz-border-radius: 6px;
+    -ms-border-radius: 6px;
+    border-radius: 6px;
+    margin: 2.5rem 0;
+    padding: 2.25rem
+}
+.body-content__wrapper .main-title{
+    color: #023e86;
+    font-size: 22px;
+    line-height: 2.1rem;
+}
+.body-content__wrapper .table-customized {
+    border: 1px solid #dee2e6;
+}
+.body-content__wrapper .table-customized th {
+    background: #f7f7f7 none repeat scroll 0 0;
+    font-family: 'NunitoExtraBold', Arial, sans-serif;
+}
+.body-content__wrapper .table-customized .total-highlight {
+    background: #f4e6d8 none repeat scroll 0 0;
+    font-family: 'NunitoExtraBold', Arial, sans-serif;
+}
+.body-content__wrapper .filters ul {
+    list-style: none;
+    padding: 0px;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+    margin: 0 -10px;
+}
+
+.body-content__wrapper .filters ul li {
+    flex: 1 0 auto;
+    margin: 0 10px;
+}
+.body-content__wrapper .filters ul li .form-group .form-control:focus {
+    box-shadow: none;
+}
+.body-content__wrapper .filters ul li.action-btn {
+    max-width: 150px;
+}
+.body-content__wrapper .filters ul li.action-btn .button {
+    background: #023e86 none repeat scroll 0 0;
+    width: 100%;
+    border: none;
+    color: #ffffff;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    -ms-border-radius: 4px;
+    border-radius: 4px;
+    height: 38px;
+    cursor: pointer;
+}
+@media screen and (max-width: 567px) {
+    .body-content__wrapper .filters ul {
+        -webkit-flex-direction: column;
+        -moz-flex-direction: column;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        -webkit-box-orient: vertical;
+        -moz-box-orient: vertical;
+        -ms-box-orient: vertical;
+        box-orient: vertical;
+    }
+    .body-content__wrapper .filters ul li.action-btn {
+        max-width: 100%;
+        margin-bottom: 20px; 
+    }
+}

@@ -1,0 +1,174 @@
+<?php
+namespace backend\controllers;
+
+use Yii;
+use common\models\User;
+use common\models\caching\ModelCache;
+use common\models\Permission;
+/**
+ * Description of UserController
+ *
+ * @author Pawan Kumar
+ */
+class UserController extends AdminController
+{
+    public function beforeAction($action)
+    {
+        if ($action->id !== "profile" && !Yii::$app->user->hasModulePermission(Permission::USER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        return parent::beforeAction($action);
+    }
+
+    public function actionIndex()
+    {
+        $searchModel = new \common\models\search\UserSearch;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        return $this->render('index', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionCreate()
+    {
+        if (!Yii::$app->user->hasModulePermission(Permission::USER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $model = new \backend\models\UserForm;
+        
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('User has been added successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        return $this->render('create', ['model' => $model]);
+    }
+
+    public function actionEdit($guid)
+    {
+        if (!Yii::$app->user->hasModulePermission(Permission::USER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $userModel = $this->findByModel($guid);
+       
+        $model = new \backend\models\UserForm;
+        $model->setScenario(\backend\models\UserForm::SCENARIO_USER_UPDATE);
+
+        // Bind User Role Also
+        $params = [
+            'selectCols' => ['regional_code', 'exam_center_code', 'public_exam_center_code', 'study_center_id'],
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ];
+        $userConnectionModel = \common\models\UserConnection::findByUserId($userModel->id, $params);
+        if($userConnectionModel !== NULL) {
+            $model->attributes = $userConnectionModel->attributes;
+        }
+        $model->attributes = $userModel->attributes;
+
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('User has been updated successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
+            }
+            else {
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+        }
+        return $this->render('create', ['model' => $model]);
+    }
+    
+    public function actionProfile()
+    {
+        $userModel = $this->findByModel(Yii::$app->user->identity->guid);
+
+        $model = new \backend\models\UserForm;
+        $model->attributes = $userModel->attributes;
+        $model->setScenario(\backend\models\UserForm::SCENARIO_USER_UPDATE);
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('User has been updated successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['user/profile']));
+            }
+            else {
+               $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+        }
+        return $this->render('create', ['model' => $model, 'profile' => TRUE]);
+    }
+
+    public function actionDelete($guid)
+    {
+        if (!Yii::$app->user->hasModulePermission(Permission::USER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        try {
+
+            $model = $this->findByModel($guid);
+            if ($model->id === Yii::$app->user->id) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'self.account.delete'));
+            }
+            
+            $model->is_deleted = ModelCache::IS_DELETED_YES;
+            $model->modified_by = Yii::$app->user->id;
+            $model->save(TRUE, ['is_deleted', 'modified_by']);
+            $this->setSuccessMessage(Yii::t('app', 'success.delete', ['title' => 'User']));
+            return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+
+    public function actionStatus($guid)
+    {
+        if (!Yii::$app->user->hasModulePermission(Permission::USER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $model = $this->findByModel($guid);
+
+        if ($model->id === Yii::$app->user->id) {
+            throw new \components\exceptions\AppException("Sorry, you can not deactive self account.");
+        }
+        try {
+
+            $status = ($model->status == User::STATUS_ACTIVE) ? User::STATUS_INACTIVE : User::STATUS_ACTIVE;
+            $model->status = $status;
+            $model->modified_by = Yii::$app->user->id;
+            $model->save(TRUE, ['status', 'modified_by']);
+            $returnStatus = !empty($status) ? 1 : 0;
+            return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $returnStatus]);
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+    public function actionPermission()
+    {
+        if (!Yii::$app->user->hasModulePermission(Permission::PERMISSION)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $model = new \backend\models\PermissionForm;
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage(Yii::t('app', 'success.update', ['title' => 'User permission']));
+                return $this->redirect(\yii\helpers\Url::toRoute(['user/edit', 'guid' => $model->guid, 'tab' => 'permission']));
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
+    }
+    
+    public function findByModel($guid)
+    {
+        $model = User::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException("Sorry, You are trying to access user doesn't exists or deleted.");
+        }
+        return $model;
+    }
+}

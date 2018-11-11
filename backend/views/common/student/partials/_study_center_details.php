@@ -1,0 +1,51 @@
+<?php
+
+$params = [
+    'orderBy' => 'perference',
+    'resultCount' => common\models\caching\ModelCache::RETURN_ALL,
+    'resultFormat' => common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+];
+$studentStudyCenters = \common\models\StudentStudyCenter::findByStudentId($model->id, $params);
+?>
+<div class="clearfix"></div>
+<div class="is__review-section--title has-margin-top-10"><span class="text">Study Center Details</span></div> 
+<div class="table__structure">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Al Code</th>
+                    <th>State</th>
+                    <th>District</th>
+                    <th>Center Name</th>
+                    <th>Address</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php if ($studentStudyCenters !== NULL): ?>
+                    <?php
+                    $i = 1;
+                    foreach ($studentStudyCenters as $center):
+                        ?>
+                        <tr>
+                            <td><?= $i ?></td>
+                            <td><?= $center->studyCenter->code ?></td>
+                            <td><?= $center->studyCenter->stateCode->name ?></td>
+                            <td><?= $center->studyCenter->districtCode->name ?></td>
+                            <td><?= $center->studyCenter->name ?></td>
+                            <td><?= $center->studyCenter->address1 ?></td>
+                        </tr>
+                        <?php
+                        $i++;
+                    endforeach;
+                    ?>
+                <?php else: ?>
+                    <tr>
+                        <td colspan="4">No Study Center Found.</td>
+                    </tr>
+                <?php endif;?>
+            </tbody>
+        </table>
+    </div>
+</div>

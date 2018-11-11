@@ -1,0 +1,296 @@
+<?php
+
+namespace backend\controllers;
+
+use Yii;
+use common\models\StudentEservice;
+use common\models\caching\ModelCache;
+use common\models\Permission;
+
+/**
+ * Description of StudentEserviceController
+ *
+ * @author Anshita
+ */
+class StudentEserviceController extends AdminController
+{
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasModulePermission(Permission::STUDENT_ESERVICE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return parent::beforeAction($action);
+    }
+
+    public function actionIndex()
+    {
+        $searchModel = new \common\models\search\StudentEserviceSearch();
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionStatus($guid)
+    {
+        if (!Yii::$app->user->hasModulePermission(Permission::STUDENT_ESERVICE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        try {
+            $model = $this->findByModel($guid);
+            debug($model);exit;
+            $status = ($model->status == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
+            $model->status = $status;
+            $model->save(TRUE, ['status']);
+
+            return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+    private function findByModel($guid)
+    {
+        $model = StudentEservice::findByGuid($guid, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException("Oops! You are trying to access student eservice doesn't exist or deleted.");
+        }
+        return $model;
+    }
+    
+    
+    public function actionPrintForm($guid)
+    {
+       $paymentDetails = \common\models\StudentEservice::getTransactionDetails($guid);
+       return $this->renderPartial('print-receipt', ['paymentDetails' => $paymentDetails]);
+    }
+    
+    public function actionView($guid)
+    {
+        $model = $this->findByModel($guid);
+        $data = \common\models\StudentDocument::getDocuments($model->student_id);
+        $studentDocuments = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
+        return $this->render('view', [
+                    'model' => $model,
+                    'studentDocuments' => $studentDocuments,
+        ]);
+    }
+
+    public function actionRejectEservice()
+    {
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
+            throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
+        }
+        
+        if (!isset($postParams['reason']) || empty($postParams['reason'])) {
+            throw new \components\exceptions\AppException("Eservice reject request reason can not be empty.");
+        }
+        
+        
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+           throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
+        }
+        
+        
+        $model = $this->findByModel($postParams['requestGuid']);
+        if ($model->status == StudentEservice::STATUS_REJECTED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
+        }
+        
+        if ($model->status == StudentEservice::STATUS_APPROVED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
+        }
+       
+        try {
+            $model->status = StudentEservice::STATUS_REJECTED;
+            $model->status_by = Yii::$app->user->id;
+            $model->status_on = time();
+            $model->comments = $postParams['reason'];
+            if($model->save()) {
+            }
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+    
+    public function actionApproveEservice()
+    {
+        $postParams = Yii::$app->request->post();
+        
+        if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
+            throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
+        }
+        
+        if (!isset($postParams['comments']) || empty($postParams['comments'])) {
+            throw new \components\exceptions\AppException("Eservice reject approval comments can not be empty.");
+        }
+        
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+           throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
+        }
+        
+        
+        $model = $this->findByModel($postParams['requestGuid']);
+        if ($model->status == StudentEservice::STATUS_REJECTED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
+        }
+        
+        if ($model->status == StudentEservice::STATUS_APPROVED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
+        }
+       
+        try {
+            $transaction = \Yii::$app->db->beginTransaction();
+            $model->status = StudentEservice::STATUS_APPROVED;
+            $model->status_by = Yii::$app->user->id;
+            $model->status_on = time();
+            $model->comments = $postParams['comments'];
+            if($model->save()) {
+                $this->_postApprovalAction($model);
+            }
+            $transaction->commit();
+            
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+    
+    private function _postApprovalAction($model){
+           
+        $studentId = $model->student_id;
+        $studentModel = \common\models\Student::findById($studentId, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        if(in_array($model->eservice_id , array(\common\models\Eservice::NAME_CORRECTION,
+                                               \common\models\Eservice::NAME_CHANGE,
+                                               ))){
+            $studentModel->name = strtoupper(trim($model->updated_details));
+            $studentModel->save();
+        }
+        if(in_array($model->eservice_id , array(\common\models\Eservice::FATHER_NAME_CORRECTION,
+                                               \common\models\Eservice::FATHER_NAME_CHANGE,
+                                               ))){
+            $studentModel->father_name = strtoupper(trim($model->updated_details));
+            $studentModel->save();
+        }
+        if(in_array($model->eservice_id , array(\common\models\Eservice::MOTHER_NAME_CORRECTION,
+                                               \common\models\Eservice::MOTHER_NAME_CHANGE,
+                                               ))){
+            $studentModel->mother_name = strtoupper(trim($model->updated_details));
+            $studentModel->save();
+        }
+        if(in_array($model->eservice_id , array(\common\models\Eservice::GUARDIAN_NAME_CORRECTION,
+                                               \common\models\Eservice::GUARDIAN_NAME_CHANGE,
+                                               ))){
+            $studentModel->guardian_name = strtoupper(trim($model->updated_details));
+            $studentModel->save();
+        }
+        if($model->eservice_id == \common\models\Eservice::RELIGION_CHANGE ){
+            $studentModel->religion_id = $model->updated_details;
+            $studentModel->save();
+        }
+        if($model->eservice_id == \common\models\Eservice::PREV_QUALIFICATION_CHANGE ){
+            $studentModel->previous_qualification_id = $model->updated_details;
+            $studentModel->save();
+            $this->_updateDocument($model, $studentModel);
+        }
+        if($model->eservice_id == \common\models\Eservice::PHOTOGRAPH_CHANGE ){
+            $this->_updateDocument($model, $studentModel);
+        }
+        if($model->eservice_id == \common\models\Eservice::STUDY_MEDIUM_CHANGE ){
+            $studentModel->medium_code = $model->updated_details;
+            $studentModel->save();
+        }
+        
+        if($model->eservice_id == \common\models\Eservice::SOCIAL_CATEGORY_CHANGE ){
+            $studentModel->social_class_id = $model->updated_details;
+            $studentModel->save();
+            $this->_updateDocument($model, $studentModel);
+        }
+        
+        if(in_array($model->eservice_id , array(\common\models\Eservice::DOB_CORRECTION,
+                                               \common\models\Eservice::DOB_CHANGE,
+                                               ))){
+            $studentModel->date_of_birth = date('Y-m-d', strtotime($model->updated_details));
+            $studentModel->save();
+            $this->_updateDocument($model, $studentModel);
+        }
+        
+        if($model->eservice_id == \common\models\Eservice::DISABILITY_CHANGE ){
+            $studentModel->disability_id = $model->updated_details;
+            $studentModel->save();
+            $this->_updateDocument($model, $studentModel);
+        }
+    }
+    
+    
+    private function _updateDocument($model, $studentModel){
+         if(in_array($model->eservice_id , array(\common\models\Eservice::PREV_QUALIFICATION_CHANGE,
+                                            \common\models\Eservice::PHOTOGRAPH_CHANGE, 
+                                            \common\models\Eservice::DOB_CORRECTION,
+                                            \common\models\Eservice::DOB_CHANGE,
+                                            \common\models\Eservice::SOCIAL_CATEGORY_CHANGE,
+                                            \common\models\Eservice::DISABILITY_CHANGE))){
+            if($model->eservice_id == \common\models\Eservice::PREV_QUALIFICATION_CHANGE ){
+                $type = \common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE;
+            }
+            if($model->eservice_id == \common\models\Eservice::PHOTOGRAPH_CHANGE ){
+                $type = \common\models\StudentDocument::PHOTO;
+            }
+            if($model->eservice_id == \common\models\Eservice::DOB_CORRECTION ){
+                $type = \common\models\StudentDocument::BIRTH_CERTIFICATE;
+            }
+            if($model->eservice_id == \common\models\Eservice::DOB_CHANGE ){
+                $type = \common\models\StudentDocument::BIRTH_CERTIFICATE;
+            }
+            if($model->eservice_id == \common\models\Eservice::SOCIAL_CATEGORY_CHANGE ){
+                $type = \common\models\StudentDocument::CATEGORY_CERTIFICATE;
+            }
+            if($model->eservice_id == \common\models\Eservice::DISABILITY_CHANGE ){
+                $type = \common\models\StudentDocument::DISABILITY_CERTIFICATE;
+            }
+            $queryParams = [
+                'type' => $type,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ];
+            $documentModel = \common\models\StudentDocument::findByStudentId($studentModel->id, $queryParams);
+            if ($documentModel === NULL) {
+                $documentModel = new \common\models\StudentDocument();
+                $documentModel['type'] = $type;
+                $documentModel['student_id'] = $studentModel->id;
+                $documentModel->media_id = '';
+            }
+            
+            if($model->eservice_id == \common\models\Eservice::PHOTOGRAPH_CHANGE){
+                $new_document = $model->previous_media_id;
+                $model->previous_media_id = $documentModel->media_id;
+                if($model->save()) {
+                    $documentModel->media_id = $new_document;
+                    $documentModel->save(); 
+                }
+            }else{
+                $model->previous_media_id = $documentModel->media_id;
+                if($model->save()) {
+                    $documentModel->media_id = $model->media_id;
+                    $documentModel->save(); 
+                }
+            }
+        }
+    }
+    
+    
+}

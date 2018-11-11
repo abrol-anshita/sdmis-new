@@ -1,0 +1,22 @@
+<?php
+$this->title = 'Student Manager';
+$this->registerJs('MpddController.summary();');
+?>
+<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
+<div class="page-main-content">
+    <section class="container" >
+        <div class="content-wrap">
+            <?=
+            $this->render('/common/student/index.php', [
+                'searchModel' => $searchModel,
+                'dataProvider' => $dataProvider,
+                'title' => $this->title,
+                'url' => 'modules/mpdd',
+                'actionUrl' => 'modules/mpdd/view-details',
+                'searchUrl' => 'modules/mpdd/index'
+            ]);
+            ?>
+        </div>
+    </section>
+</div>
+<div id="ShowModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="ShowModal"></div>

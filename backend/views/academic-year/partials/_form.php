@@ -1,0 +1,84 @@
+<?php
+
+use yii\helpers\Url;
+use yii\helpers\Html;
+use yii\bootstrap\ActiveForm;
+
+$this->registerJs('AcademicYearController.createUpdate();');
+?>
+<?php
+$form = ActiveForm::begin([
+            'id' => 'academicYearForm',
+            'options' => [
+                'class' => 'widget__wrapper-searchFilter',
+                'autocomplete' => 'off'
+            ],
+        ]);
+?>
+
+<div class="row">
+    <div class="col-md-12 col-sm-12 col-xs-12">
+        <?=
+        $form->field($model, 'code')->textInput([
+            'autofocus' => false,
+            'readonly' => !$model->isNewRecord,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Code'
+        ]);
+        ?>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6 col-sm-6 col-xs-6">
+        <?=
+        $form->field($model, 'name')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Name'
+        ]);
+        ?>
+    </div>
+
+    <div class="col-md-6 col-xs-6">
+        <?=
+        $form->field($model, 'from_date')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt from__date',
+            'placeholder' => 'From Date'
+        ]);
+        ?>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6 col-xs-6">
+        <?=
+        $form->field($model, 'to_date')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt to__date',
+            'placeholder' => 'To Date'
+        ]);
+        ?>
+    </div>
+
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'is_active', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
+                )->label('Status');
+        ?>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12 col-xs-12">
+        <div class="form-group">
+            <div class="grouping equal-button grouping__leftAligned">
+                <?= Html::submitButton((isset($model->guid) && !empty($model->guid)) ? 'Update' : 'Create', ['class' => 'button blue small', 'name' => 'button']) ?>
+                <a href="<?= Url::toRoute(['academic-year/index']) ?>" class="button grey small">Cancel</a>            
+            </div>
+        </div>
+    </div>
+</div>
+<?php ActiveForm::end(); ?>
