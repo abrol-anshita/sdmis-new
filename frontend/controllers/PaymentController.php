@@ -1201,7 +1201,7 @@ class PaymentController extends HomeController
         $requestedParams = [
             'csc_id' => $csc,
             'merchant_receipt_no' => $orderId,
-            'txn_amount' => 1,
+            'txn_amount' => $fees,
             'return_url' => $this->cscObj->surlFee,
             'cancel_url' => $this->cscObj->furlFee,
             'product_id' => '9920326969',
@@ -1249,9 +1249,9 @@ class PaymentController extends HomeController
         if (empty($params)) {
             throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
         }
-echo '<pre>'; print_r($params);die;
+
         $session = Yii::$app->session;
-        $payuSessionKey = $params["txnid"];
+        $payuSessionKey = $params["merchant_txn"];
         if (!$session->has($payuSessionKey)) {
             throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
         }
@@ -1271,7 +1271,7 @@ echo '<pre>'; print_r($params);die;
             ];
             
             $status = Transaction::TYPE_STATUS_FAILED;
-            if ($params['status'] == self::PAYMENT_SUCCESS) {
+            if ($params['txn_status_message'] == ucfirst(self::PAYMENT_SUCCESS)) {
                 $message = ['type' => 'success', 'message' => 'Payment has been recieved successfully.'];
                 $status = Transaction::TYPE_STATUS_PAID;
             }
@@ -1280,23 +1280,23 @@ echo '<pre>'; print_r($params);die;
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
 
-            $transactionModel->response_amount = $params['amount'];
+            $transactionModel->response_amount = $transactionModel->amount;
             $transactionModel->status = $status;
             
-            if($params['status'] == self::PAYMENT_SUCCESS){
+            if($params['txn_status_message'] == self::PAYMENT_SUCCESS){
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_YES;
-                $transactionModel->gateway_id = $params['mihpayid'];
+                //$transactionModel->gateway_id = $params['mihpayid'];
             }
             
             $transactionModel->response = \yii\helpers\Json::encode($params);
-            if ($transactionModel->save() && $params['status'] == self::PAYMENT_SUCCESS) {
+            if ($transactionModel->save() && $params['txn_status_message'] == ucfirst(self::PAYMENT_SUCCESS)) {
                 \common\models\Student::processAfterRegistrationPayment([
                     'studentId' => $this->studentId, 
                     'studentFeeId' => $transactionModel->student_fees_id
                 ]);
             }
             $transaction->commit();
-            if($params['status'] == self::PAYMENT_SUCCESS){
+            if($params['txn_status_message'] == ucfirst(self::PAYMENT_SUCCESS)){
                 Student::generateReferenceNumberAndSendEmail($this->studentId);
             }
             $session->setFlash($message['type'], $message['message']);
