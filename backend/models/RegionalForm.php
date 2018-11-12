@@ -16,6 +16,7 @@ class RegionalForm extends \yii\base\Model
     public $guid;
     public $code;
     public $name;
+    public $head_name;
     public $designation;
     public $country_code;
     public $state_code;
@@ -29,7 +30,11 @@ class RegionalForm extends \yii\base\Model
     public $is_active;
     public $modified_by;
     public $created_by;
-    
+    public $area;
+    public $address1;
+    public $states_covered;
+
+
     /**
      * @inheritdoc
      */
@@ -37,9 +42,10 @@ class RegionalForm extends \yii\base\Model
     {
         return [
             [['guid'], 'string', 'max' => 40],
-            [['code', 'name', 'address', 'country_code', 'state_code', 'district_code', 'mobile_no'], 'required'],
+            [['code', 'name', 'address', 'country_code', 'state_code', 'district_code', 'mobile_no', 'head_name',], 'required'],
             [['code', 'country_code', 'state_code', 'district_code', 'is_active', 'modified_by', 'created_by'], 'integer'],
             [['designation'], 'string', 'max' => 100],
+            [['area', 'states_covered'], 'string', 'max' => 255],
             [['address'], 'string', 'max' => 500],
             [['mobile_no', 'fax_no'], 'string', 'max' => 11],
             [['phone_no'], 'string', 'max' => 12],

@@ -142,6 +142,42 @@ $form = ActiveForm::begin([
                 )->label('Status');
         ?>
     </div>
+    <div class="col-md-6 col-xs-6">
+        <?=
+        $form->field($model, 'head_name')->textInput([
+            'autofocus' => true,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Name of the Head'
+        ])
+        ?>
+    </div>
+    <div class="col-md-6 col-xs-6">
+        <?=
+        $form->field($model, 'designation')->textInput([
+            'autofocus' => true,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Designation'
+        ])
+        ?>
+    </div>
+    <div class="col-md-6 col-xs-6">
+        <?=
+        $form->field($model, 'area')->textInput([
+            'autofocus' => true,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Area Name'
+        ])
+        ?>
+    </div>
+    <div class="col-md-6 col-xs-6">
+        <?=
+        $form->field($model, 'states_covered')->textArea([
+            'autofocus' => true,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'States Covered'
+        ])
+        ?>
+    </div>
 </div>
 <div class="row">
     <div class="col-md-12 col-xs-12">

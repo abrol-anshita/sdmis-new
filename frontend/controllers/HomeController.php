@@ -86,9 +86,14 @@ class HomeController extends AppController
         
     }
     
-    public function actionPaymentReceipt()
+    public function actionPaymentReceipt($transactionId)
     {
-        $paymentDetails = \common\models\Transaction::getStudentTransactions(Yii::$app->student->identity->id);
+        $transactionId = Yii::$app->security->validateData($transactionId, Yii::$app->params['hashKey']);
+        if(!$transactionId){
+            throw new \components\exceptions\AppException('Invalid payment details');
+        }
+        
+        $paymentDetails = \common\models\Transaction::getTransactionsById($transactionId);
         return $this->renderPartial('payment-receipt', ['paymentDetails' => $paymentDetails]);
     }
     
@@ -105,6 +110,15 @@ class HomeController extends AppController
         ]);
     }
     
+    public function actionRegionalCenter()
+    {
+        $regionalCenters = \common\models\Regional::find()->asArray()->all();
+        return $this->render('regional-center', [
+            'regionalCenters' => $regionalCenters
+        ]);
+    }
+
+
     public function actionFirst()
     {
         return $this->render('first');
@@ -201,7 +215,11 @@ class HomeController extends AppController
     }
     public function actionPaymentHistory()
     {
-        return $this->render('payment-history');  
+        $paymentDetails = \common\models\Student::getAllTransactions($this->_studentModel->id);
+        return $this->render('payment-history', [
+            'paymentDetails' => $paymentDetails,
+            'studentModel' => $this->_studentModel
+        ]);  
     }
     public function actionStudentEservices(){
         $studentId = $this->studentId;

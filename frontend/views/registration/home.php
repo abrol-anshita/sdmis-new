@@ -1253,7 +1253,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                             <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/grouping-of-subject-at-sr-sec-level.pdf" target="_blank">Grouping of Subject at Sr. Sec. level</a>
                                             <a href="/home/fees" target="_blank">Fees at a Glance</a> 
                                             <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS-Admission.pdf" target="_blank">Procedure for Online Admission</a> 
-                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional Centre</a>
+                                            <a href="<?= Url::toRoute(['/home/regional-center']) ?>" target="_blank">List of Regional Centre</a>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id="sub42C">
@@ -1339,7 +1339,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                         <div class="stream__data"> 
                                             <h4>Regional Centers</h4>
                                             <div class="otherlinks__wrapper"> 
-                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional Centre</a>
+                                                <a href="<?= Url::toRoute(['/home/regional-center']) ?>" target="_blank">List of Regional Centre</a>
                                             </div>
                                         </div>
                                     </div>

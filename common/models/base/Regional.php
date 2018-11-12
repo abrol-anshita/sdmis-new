@@ -26,8 +26,13 @@ use Yii;
  * @property int $created_by
  * @property int $modified_on
  * @property int $created_on
+ * @property string $head_name
+ * @property string $area
+ * @property string $address1
+ * @property string $states_covered
  *
  * @property ExamCenter[] $examCenters
+ * @property PublicExamCenter[] $publicExamCenters
  * @property Country $countryCode
  * @property User $createdBy
  * @property District $districtCode
@@ -53,17 +58,18 @@ class Regional extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['code'], 'required'],
+            [['code', 'name', 'country_code', 'state_code', 'district_code', 'created_by'], 'required'],
             [['code', 'country_code', 'state_code', 'district_code', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
             [['guid'], 'string', 'max' => 40],
-            [['name'], 'string', 'max' => 255],
+            [['name', 'address1', 'states_covered'], 'string', 'max' => 255],
             [['designation'], 'string', 'max' => 100],
             [['address'], 'string', 'max' => 500],
             [['mobile_no', 'fax_no'], 'string', 'max' => 11],
             [['phone_no'], 'string', 'max' => 12],
-            [['email', 'alternet_email'], 'string', 'max' => 50],
-            [['guid'], 'unique'],
+            [['email', 'alternet_email', 'area'], 'string', 'max' => 50],
+            [['head_name'], 'string', 'max' => 30],
             [['code'], 'unique'],
+            [['guid'], 'unique'],
             [['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['country_code' => 'code']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['district_code' => 'code']],
@@ -97,6 +103,10 @@ class Regional extends \yii\db\ActiveRecord
             'created_by' => Yii::t('app', 'Created By'),
             'modified_on' => Yii::t('app', 'Modified On'),
             'created_on' => Yii::t('app', 'Created On'),
+            'head_name' => Yii::t('app', 'Head Name'),
+            'area' => Yii::t('app', 'Area'),
+            'address1' => Yii::t('app', 'Address1'),
+            'states_covered' => Yii::t('app', 'States Covered'),
         ];
     }
 
@@ -106,6 +116,14 @@ class Regional extends \yii\db\ActiveRecord
     public function getExamCenters()
     {
         return $this->hasMany(ExamCenter::className(), ['regional_code' => 'code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPublicExamCenters()
+    {
+        return $this->hasMany(PublicExamCenter::className(), ['regional_code' => 'code']);
     }
 
     /**

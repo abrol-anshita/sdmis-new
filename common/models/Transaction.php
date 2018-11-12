@@ -230,6 +230,22 @@ class Transaction extends BaseTransaction
         return $data;
     }
     
+    
+    public static function getTransactionsById($transactionId)
+    {
+        $data = self::find()->where(['id' => $transactionId, 'status' => self::TYPE_STATUS_PAID])->asArray()->one();
+        if(empty($data)){
+            throw new \components\exceptions\AppException('No paid data found !!');
+        }
+        $responseMode = json_decode($data['response'], true);
+        if(!empty($responseMode['mode'])){
+            $data['payment_mode'] = self::getPaymentModeName($responseMode['mode']);
+        }else{
+            $data['payment_mode'] = $data['type'];
+        }
+        return $data;
+    }
+    
     public static function getPaymentModeName($mode)
     {
         $data = self::getPaymentMode();
