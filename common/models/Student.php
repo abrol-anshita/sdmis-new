@@ -1726,5 +1726,14 @@ class Student extends BaseStudent implements IdentityInterface
         
         return false;
     }
+    
+    public static function getAllTransactions($studentId)
+    {
+        $StudentPaidFees = Transaction::findByStudentId($studentId, [
+            'resultCount' => ModelCache::RETURN_ALL,
+            'payStatus' => Transaction::TYPE_STATUS_PAID
+        ]);
+        return $StudentPaidFees;
+    }
 
 }

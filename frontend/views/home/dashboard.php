@@ -51,7 +51,7 @@ use common\models\Student;
                                                 <li><?= \common\models\Student::getPaymentStatus(Yii::$app->student->identity->pay_status) ?></li>
                                             </ul>
                                             <?php if(Yii::$app->student->identity->pay_status === 1): ?>
-                                            <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/home/payment-receipt']); ?>" target="_blank"><span class="fa fa-download"></span>Download Recipt</a>
+                                            <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/home/payment-history']); ?>" target="_blank"><span class="fa fa-download"></span>Payment History</a>
                                             <?php endif; ?>
                                         </div>
                                     </div> 

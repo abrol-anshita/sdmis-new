@@ -17,112 +17,21 @@ $this->title = 'Payment History';
                                                 <div class="table-responsive">
                                                     <table class="table table--customize table-bordered"> 
                                                         <tbody>
-                                                            <tr>
-                                                                <td class="highlight" colspan="4">Ref. No. <strong>D0918300127</strong></td>
-                                                                <td class="bg__skyblue" colspan="1"><a href="javascript:;"><span class="fa fa-print mr-1"></span>Print</a></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Mob:<br><strong>7014298359</strong></td>
-                                                                <td>Email:<br><strong>akhilgoyal265@gmail.com</strong></td>
-                                                                <td>Date:<br><strong>04-06-2018 19:33:01</strong></td>
-                                                                <td>Amount:<br><strong>3660.00</strong></td>
-                                                                <td>Status:<br><strong>Paid</strong></td>
-                                                            </tr>   
-                                                        </tbody>
-                                                    </table>
-                                                </div>
-                                            </div>
-                                            <div class="payment__history-block">
-                                                <div class="table-responsive">
-                                                    <table class="table table--customize table-bordered"> 
-                                                        <tbody>
-                                                            <tr>
-                                                                <td class="highlight" colspan="4">Ref. No. <strong>D0918300127</strong></td>
-                                                                <td class="bg__skyblue" colspan="1"><a href="javascript:;"><span class="fa fa-print mr-1"></span>Print</a></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Mob:<br><strong>7014298359</strong></td>
-                                                                <td>Email:<br><strong>akhilgoyal265@gmail.com</strong></td>
-                                                                <td>Date:<br><strong>04-06-2018 19:33:01</strong></td>
-                                                                <td>Amount:<br><strong>3660.00</strong></td>
-                                                                <td>Status:<br><strong>Paid</strong></td>
-                                                            </tr>   
-                                                        </tbody>
-                                                    </table>
-                                                </div>
-                                            </div>
-                                            <div class="payment__history-block">
-                                                <div class="table-responsive">
-                                                    <table class="table table--customize table-bordered"> 
-                                                        <tbody>
-                                                            <tr>
-                                                                <td class="highlight" colspan="4">Ref. No. <strong>D0918300127</strong></td>
-                                                                <td class="bg__skyblue" colspan="1"><a href="javascript:;"><span class="fa fa-print mr-1"></span>Print</a></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Mob:<br><strong>7014298359</strong></td>
-                                                                <td>Email:<br><strong>akhilgoyal265@gmail.com</strong></td>
-                                                                <td>Date:<br><strong>04-06-2018 19:33:01</strong></td>
-                                                                <td>Amount:<br><strong>3660.00</strong></td>
-                                                                <td>Status:<br><strong>Paid</strong></td>
-                                                            </tr>   
-                                                        </tbody>
-                                                    </table>
-                                                </div>
-                                            </div>
-                                            <div class="payment__history-block">
-                                                <div class="table-responsive">
-                                                    <table class="table table--customize table-bordered"> 
-                                                        <tbody>
-                                                            <tr>
-                                                                <td class="highlight" colspan="4">Ref. No. <strong>D0918300127</strong></td>
-                                                                <td class="bg__skyblue" colspan="1"><a href="javascript:;"><span class="fa fa-print mr-1"></span>Print</a></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Mob:<br><strong>7014298359</strong></td>
-                                                                <td>Email:<br><strong>akhilgoyal265@gmail.com</strong></td>
-                                                                <td>Date:<br><strong>04-06-2018 19:33:01</strong></td>
-                                                                <td>Amount:<br><strong>3660.00</strong></td>
-                                                                <td>Status:<br><strong>Paid</strong></td>
-                                                            </tr>   
-                                                        </tbody>
-                                                    </table>
-                                                </div>
-                                            </div>
-                                            <div class="payment__history-block">
-                                                <div class="table-responsive">
-                                                    <table class="table table--customize table-bordered"> 
-                                                        <tbody>
-                                                            <tr>
-                                                                <td class="highlight" colspan="4">Ref. No. <strong>D0918300127</strong></td>
-                                                                <td class="bg__skyblue" colspan="1"><a href="javascript:;"><span class="fa fa-print mr-1"></span>Print</a></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Mob:<br><strong>7014298359</strong></td>
-                                                                <td>Email:<br><strong>akhilgoyal265@gmail.com</strong></td>
-                                                                <td>Date:<br><strong>04-06-2018 19:33:01</strong></td>
-                                                                <td>Amount:<br><strong>3660.00</strong></td>
-                                                                <td>Status:<br><strong>Paid</strong></td>
-                                                            </tr>   
-                                                        </tbody>
-                                                    </table>
-                                                </div>
-                                            </div>
-                                            <div class="payment__history-block">
-                                                <div class="table-responsive">
-                                                    <table class="table table--customize table-bordered"> 
-                                                        <tbody>
-                                                            <tr>
-                                                                <td class="highlight" colspan="4">Ref. No. <strong>D0918300127</strong></td>
-                                                                <td class="bg__skyblue" colspan="1"><a href="javascript:;"><span class="fa fa-print mr-1"></span>Print</a></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Mob:<br><strong>7014298359</strong></td>
-                                                                <td>Email:<br><strong>akhilgoyal265@gmail.com</strong></td>
-                                                                <td>Date:<br><strong>04-06-2018 19:33:01</strong></td>
-                                                                <td>Amount:<br><strong>3660.00</strong></td>
-                                                                <td>Status:<br><strong>Paid</strong></td>
-                                                            </tr>   
+                                                            <?php if(!empty($paymentDetails)): ?>
+                                                                <?php foreach($paymentDetails as $paymentDetail): ?>
+                                                                    <tr>
+                                                                        <td class="highlight" colspan="4">Ref. No. <strong><?= $paymentDetail['transaction_id'] ?></strong></td>
+                                                                        <td class="bg__skyblue" colspan="1"><a href="<?= \yii\helpers\Url::toRoute(['/home/payment-receipt', 'transactionId' => Yii::$app->security->hashData($paymentDetail['id'], Yii::$app->params['hashKey'])])?>" target="_blank"><span class="fa fa-print mr-1"></span>Print</a></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Mob:<br><strong><?= $studentModel->mobile_no; ?></strong></td>
+                                                                        <td>Email:<br><strong><?= $studentModel->email; ?></strong></td>
+                                                                        <td>Date:<br><strong><?= date('d-m-Y', $paymentDetail['modified_on'])?></strong></td>
+                                                                        <td>Amount:<br><strong><?= $paymentDetail['amount']?></strong></td>
+                                                                        <td>Status:<br><strong><?= $paymentDetail['status']?></strong></td>
+                                                                    </tr>
+                                                                <?php endforeach; ?>
+                                                            <?php endif; ?>
                                                         </tbody>
                                                     </table>
                                                 </div>
