@@ -21,6 +21,7 @@ return [
     'upload.deletelocalfile.afterUploadToS3' => true,
     'upload.uploadToS3' => FALSE,
     'staticHttpPath' => $httpProtocol.'://'.$domain.'/static',
+    'brand' => 'National Institute of Open Schooling',
     
     // Sending email from name and support mail
     'email.fromName' => 'NIOS TEAM',

@@ -13,12 +13,26 @@ return [
     'controllerNamespace' => 'backend\controllers',
     'bootstrap' => ['log'],
     'modules' => [],
+    'aliases' => [
+        '@bower' => '@vendor/bower-asset',
+        '@npm'   => '@vendor/npm-asset',
+    ],
     'components' => [
+         'user' => [
+            'class' => 'common\components\User',
+            'identityClass' => 'common\models\User',
+            'enableAutoLogin' => false,
+            'loginUrl' => ['auth/login'],
+            'identityCookie' => ['name' => 'NIOSUSERSID']
+        ],
         'errorHandler' => [
             'errorAction' => 'error/error',
         ],
         'defaultRoute' => 'home/index',
         'urlManager' => [
+            'enablePrettyUrl' => true,
+            'showScriptName' => false,
+            'enableStrictParsing' => false,
             'rules' => [
                 '' => 'home/index',
             ],
