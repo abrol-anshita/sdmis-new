@@ -105,6 +105,15 @@ class HomeController extends AppController
         ]);
     }
     
+    public function actionRegionalCenter()
+    {
+        $regionalCenters = \common\models\Regional::find()->asArray()->all();
+        return $this->render('regional-center', [
+            'regionalCenters' => $regionalCenters
+        ]);
+    }
+
+
     public function actionFirst()
     {
         return $this->render('first');
