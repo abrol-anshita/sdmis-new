@@ -61,6 +61,8 @@ EserviceController.CreateUpdate = (function ($) {
     function checkFeeChange()
     {
         $('#otherdetailschangeform-new_details').on('change', function(e){
+            $(".change-fee").hide();
+            $('#fee_amount').text('');
             var detail_id  = $(this).val();
             var eservice_id = $('#otherdetailschangeform-correction_type').val();
             if(detail_id === 'undefined' || detail_id === ''){
@@ -68,7 +70,7 @@ EserviceController.CreateUpdate = (function ($) {
                 return false;
             }
 
-            if((detail_id == 1 || detail_id == 4 || detail_id == 33)){
+            if((detail_id == 1 || detail_id == 4 || detail_id == 33 || detail_id == 'male')){
                 $.ajax({
                     url: 'change-fees',
                     method: 'post',

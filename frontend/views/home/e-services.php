@@ -46,7 +46,8 @@
                                                                                                        common\models\Eservice::PREV_QUALIFICATION_CHANGE,
                                                                                                        common\models\Eservice::STUDY_MEDIUM_CHANGE,
                                                                                                        common\models\Eservice::SOCIAL_CATEGORY_CHANGE,
-                                                                                                       common\models\Eservice::DISABILITY_CHANGE
+                                                                                                       common\models\Eservice::DISABILITY_CHANGE,
+                                                                                                       common\models\Eservice::GENDER_CHANGE,
                                                                                                       ])){
                                                                        $url = "/eservice/other-details-change?guid=".$eservice['guid'] ;
                                                                    }

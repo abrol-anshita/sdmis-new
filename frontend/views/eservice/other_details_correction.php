@@ -40,8 +40,10 @@ $form = ActiveForm::begin([
                                             <?php 
                                                 if($type == common\models\Eservice::STUDY_MEDIUM_CHANGE){
                                                     $list = \common\models\CourseMedium::getMediumDropdown(Yii::$app->student->identity->course_code);
+                                                }elseif($type == common\models\Eservice::GENDER_CHANGE){
+                                                    $list = \frontend\models\RegistrationForm::getGender(); 
                                                 }else{
-                                                    $list = \common\models\ListType::getListTypeDropdown($type);
+                                                    $list = \frontend\models\RegistrationForm::getListTypeDropdown($type);
                                                 }
                                             ?>
                                             <?=
@@ -72,7 +74,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'new_details', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\ListType::getListTypeDropdown($type), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Please Select'])
+                                                    ->dropDownList($list, ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Please Select'])
                                                     ->label('<span class="is__form__label--title">New Details</span>');
                                             ?>
                                         </div>

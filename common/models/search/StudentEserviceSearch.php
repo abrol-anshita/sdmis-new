@@ -16,13 +16,15 @@ class StudentEserviceSearch extends StudentEservice {
 
     public $status;
     public $delivery_mode;
+    public $from_date;
+    public $to_date;
     /**
      * * @inheritdoc
      */
     public function rules() {
         return [
             [['eservice_id', 'status', 'delivery_mode'], 'integer'],
-            [['request_id'], 'safe'],
+            [['created_on', 'request_id','from_date', 'to_date'], 'safe'],
         ];
     }
 
@@ -60,6 +62,15 @@ class StudentEserviceSearch extends StudentEservice {
         $query->andFilterWhere(['like', 'student_eservice.request_id', $this->request_id]);
         $query->andFilterWhere(['status' => $this->status]);
         $query->andFilterWhere(['delivery_mode' => $this->delivery_mode]);
+        if(!empty($this->from_date)){
+            $fromDate = strtotime($this->from_date);
+            $query->andWhere('student_eservice.created_on >= :fromDate', [':fromDate' => $fromDate]);
+        }
+        
+        if(!empty($this->to_date)){
+            $toDate = strtotime($this->to_date);
+            $query->andWhere('student_eservice.created_on <= :toDate', [':toDate' => $toDate]);
+        }
         return $dataProvider;
     }
 
