@@ -140,13 +140,13 @@ class Enrollment
         $buildStr = $this->build($studentModel, $studyCenterModel);
         $enrollment = $this->buildEnrollment($studentModel, $studyCenterModel['study_center_id'], $buildStr);
         $three = substr($enrollment, -3);
-        if ($three > 500 && $studentModel->block_code == Block::BLOCK_1CODE) {
+        if ($three > 500 && $studentModel->block_code == Block::STREAM_1BLOCK_1_CODE) {
             $number = $this->findEmptyNumber($studentModel, $studyCenterModel['study_center_id'], 1, 499);
             if (!$number) {
                 $enrollment = $buildStr . '' . $number;
             }
         }
-        elseif ($three < 500 && $studentModel->block_code == Block::BLOCK_2CODE) {
+        elseif ($three < 500 && $studentModel->block_code == Block::STREAM_1BLOCK_2_CODE) {
             $number = $this->findEmptyNumber($studentModel, $studyCenterModel['study_center_id'], 500, 999);
             if (!$number && $number > 0) {
                 $enrollment = $buildStr . '' . $number;
@@ -241,7 +241,7 @@ class Enrollment
         ];
 
         $params['selectCols'] = new \yii\db\Expression("CONCAT('$prefixStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 0)+1, 3, 0)) AS enrollment");
-        if ($studentModel->block_code == Block::BLOCK_2CODE) {
+        if ($studentModel->block_code == Block::STREAM_1BLOCK_2_CODE) {
             $params['selectCols'] = new \yii\db\Expression("CONCAT('$prefixStr', RPAD(IFNULL(SUBSTR(MAX(enrollment_no),10, 3), 4)+1, 3, 0)) AS enrollment");
         }
 

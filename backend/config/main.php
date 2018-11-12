@@ -18,7 +18,7 @@ return [
         '@npm'   => '@vendor/npm-asset',
     ],
     'components' => [
-         'user' => [
+        'user' => [
             'class' => 'common\components\User',
             'identityClass' => 'common\models\User',
             'enableAutoLogin' => false,

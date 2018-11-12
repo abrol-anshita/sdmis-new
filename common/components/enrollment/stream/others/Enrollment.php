@@ -37,14 +37,14 @@ class Enrollment
         $buildStr = $this->build($studentModel);
         $enrollment = $this->buildEnrollment($studentModel, $buildStr);
         $five = substr($enrollment, -5);
-        if ($studentModel->block_code == Block::BLOCK_1CODE && $five > 50000) {
+        if (($studentModel->block_code == Block::STREAM_3BLOCK_1_CODE || $studentModel->block_code == Block::STREAM_4BLOCK_1_CODE) && $five > 50000) {
             $number = $this->findEmptyNumber($studentModel, 1, 49999);
             if (!$number) {
                 $enrollment = $buildStr . '' . $number;
             }
         }
 
-        if ($studentModel->block_code == Block::BLOCK_2CODE && $five < 50000) {
+        if (($studentModel->block_code == Block::STREAM_3BLOCK_2_CODE || $studentModel->block_code == Block::STREAM_4BLOCK_2_CODE) && $five < 50000) {
             $number = $this->findEmptyNumber($studentModel, 50000, 99999);
             if (!$number) {
                 $enrollment = $buildStr . '' . $number;
@@ -176,7 +176,7 @@ class Enrollment
             ];
         }
 
-        if ($studentModel->block_code == Block::BLOCK_2CODE) {
+        if ($studentModel->block_code == Block::STREAM_3BLOCK_2_CODE || $studentModel->block_code == Block::STREAM_4BLOCK_2_CODE) {
             $queryParams['selectCols'] = [
                 new \yii\db\Expression("CONCAT('$buildStr', RPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),4))+1, 5, 0) ) AS newEnrollment")
             ];
