@@ -1237,6 +1237,80 @@ class PaymentController extends HomeController
         ]);
     }
     
+    /**
+     * Handles Payu Success Response
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionCscWalletSuccess()
+    {
+        
+        $params = Yii::$app->request->post();
+        if (empty($params)) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        }
+echo '<pre>'; print_r($params);die;
+        $session = Yii::$app->session;
+        $payuSessionKey = $params["txnid"];
+        if (!$session->has($payuSessionKey)) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        }
+
+        $transactionId = $session->get($payuSessionKey);
+        if (empty($transactionId)) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        }
+        
+        $transaction = \Yii::$app->db->beginTransaction();
+
+        try {
+            
+            $message = [
+                'type' => 'error',
+                'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
+            ];
+            
+            $status = Transaction::TYPE_STATUS_FAILED;
+            if ($params['status'] == self::PAYMENT_SUCCESS) {
+                $message = ['type' => 'success', 'message' => 'Payment has been recieved successfully.'];
+                $status = Transaction::TYPE_STATUS_PAID;
+            }
+
+            $transactionModel = Transaction::findById($transactionId, [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+
+            $transactionModel->response_amount = $params['amount'];
+            $transactionModel->status = $status;
+            
+            if($params['status'] == self::PAYMENT_SUCCESS){
+                $transactionModel->is_consumed = Transaction::IS_CONSUMED_YES;
+                $transactionModel->gateway_id = $params['mihpayid'];
+            }
+            
+            $transactionModel->response = \yii\helpers\Json::encode($params);
+            if ($transactionModel->save() && $params['status'] == self::PAYMENT_SUCCESS) {
+                \common\models\Student::processAfterRegistrationPayment([
+                    'studentId' => $this->studentId, 
+                    'studentFeeId' => $transactionModel->student_fees_id
+                ]);
+            }
+            $transaction->commit();
+            if($params['status'] == self::PAYMENT_SUCCESS){
+                Student::generateReferenceNumberAndSendEmail($this->studentId);
+            }
+            $session->setFlash($message['type'], $message['message']);
+            $session->remove($payuSessionKey);
+        }
+        catch (Exception $ex) {
+            $transaction->rollBack();
+            $session->remove($payuSessionKey);
+            throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
+        }
+
+        return $this->render('thank-you', ['transactionId' => $transactionId]);
+    }
+    
     
     /**
      * Handles Payu Failed Response

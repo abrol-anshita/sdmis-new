@@ -19,9 +19,9 @@ class CscWallet extends \yii\base\Component
     public $surlFee;
     public $furlFee;
        
-    public $authorizationEndpointUrl = "https://connect.csc.gov.in/account/authorize";
-    public $tokenEndpointUrl = "https://connect.csc.gov.in/account/token";
-    public $resourceUrl = "https://connect.csc.gov.in/account/resource";
+    public $authorizationEndpointUrl = "https://connectuat.csccloud.in/account/authorize";
+    public $tokenEndpointUrl = "https://connectuat.csccloud.in/account/token";
+    public $resourceUrl = "https://connectuat.csccloud.in/account/resource";
     
     public $response;
 
