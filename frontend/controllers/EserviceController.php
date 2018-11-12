@@ -261,6 +261,9 @@ class EserviceController extends AppController
                 $differenceFees = \common\models\StudentEservice::getDisabilityChangeFees(Yii::$app->student->identity->id, $postData['new_details']);
             }
             
+            if($postData['eservice_id'] == Eservice::GENDER_CHANGE){
+                $differenceFees = \common\models\StudentEservice::getGenderChangeFees(Yii::$app->student->identity->id, $postData['new_details']);
+            }
             $data = [];
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             if (!empty($differenceFees)) {
@@ -404,7 +407,7 @@ class EserviceController extends AppController
 
                     $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
                     
-                    if(in_array($eserviceId, array(Eservice::SOCIAL_CATEGORY_CHANGE, Eservice::DISABILITY_CHANGE))){
+                    if(in_array($eserviceId, array(Eservice::SOCIAL_CATEGORY_CHANGE, Eservice::DISABILITY_CHANGE, Eservice::GENDER_CHANGE))){
                        $this->_getChangeFees($eserviceId, $eserviceFees,$postParams['OtherDetailsChangeForm']['new_details'] ) ;
                     }
                     // Save Student Fee & Student Fee Detail
@@ -435,6 +438,7 @@ class EserviceController extends AppController
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
+        
         if($eserviceId == \common\models\Eservice::RELIGION_CHANGE){
            $type = \common\models\ListType::RELIGION;
         }
@@ -449,6 +453,9 @@ class EserviceController extends AppController
         }
         if($eserviceId == \common\models\Eservice::DISABILITY_CHANGE){
            $type = \common\models\ListType::DISABILITY;
+        }
+        if($eserviceId == \common\models\Eservice::GENDER_CHANGE){
+            $type = Eservice::GENDER_CHANGE;
         }
         return $this->render('other_details_correction', [
                     'model' => $model,
@@ -479,6 +486,16 @@ class EserviceController extends AppController
                 $eserviceFees['totalFees'] = $eserviceFees['totalFees'] + $differenceFees;
             }
         }
+        
+        if($eserviceId == Eservice::GENDER_CHANGE){
+            $differenceFees = \common\models\StudentEservice::getGenderChangeFees(Yii::$app->student->identity->id, $newDetails);
+            if($differenceFees > 0){
+                $eserviceFees[\common\models\FeeDetail::CHANGE_GENDER_FEE]['totalFee'] = $differenceFees;
+                $eserviceFees[\common\models\FeeDetail::CHANGE_GENDER_FEE]['unitRate'] = $differenceFees;
+                $eserviceFees[\common\models\FeeDetail::CHANGE_GENDER_FEE]['noOfUnits'] = 1;
+                $eserviceFees['totalFees'] = $eserviceFees['totalFees'] + $differenceFees;
+            }
+        }
     }
     
     private function fetchPreviousOtherDetails($eserviceId){
@@ -498,6 +515,9 @@ class EserviceController extends AppController
         }
         if($eserviceId == \common\models\Eservice::DISABILITY_CHANGE){
            $previous_detail = Yii::$app->student->identity->disability_id;
+        }
+        if($eserviceId == \common\models\Eservice::GENDER_CHANGE){
+           $previous_detail = Yii::$app->student->identity->gender;
         }
         return $previous_detail;
     }
@@ -570,7 +590,7 @@ class EserviceController extends AppController
     public function actionUpdateDob($guid){
         $payStatus = Yii::$app->student->identity->pay_status;
         if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
-           //throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+           throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         $eserviceModel = Eservice::findByGuid($guid);
         $title = $eserviceModel['title'];

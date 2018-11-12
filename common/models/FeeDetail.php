@@ -48,6 +48,7 @@ class FeeDetail extends BaseFeeDetail
     const CHANGE_EXAMC_ENTER = 24;
     const CHANGE_CATEGORY_FEE = 25;
     const CHANGE_DISABILITY_FEE = 26;
+    const CHANGE_GENDER_FEE = 27;
     
     
     /**

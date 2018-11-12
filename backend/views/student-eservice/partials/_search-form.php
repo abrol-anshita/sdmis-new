@@ -5,6 +5,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
     'action' => \yii\helpers\Url::toRoute(['student-eservice/index']),
     'method' => 'GET',
 ]);
+$this->registerJs('StudentEserviceController.fromDatePicker();');
+$this->registerJs('StudentEserviceController.toDatePicker();');
 ?>
 <div class="filters-wrapper" <?= (isset($searchParams['StudentEserviceSearch']) && !empty($searchParams['StudentEserviceSearch'])) ? "style='display:block;'": "" ?>>
     <ul>
@@ -46,6 +48,24 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     ->dropDownList(
                     $statusArr, ['class' => 'chzn-select', 'prompt' => 'Select Delivery Mode']
                     )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'from_date')->textInput([
+                'class' => 'c9n-ippt from__date',
+                'placeholder' => 'Request From Date',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'to_date')->textInput([
+                'class' => 'c9n-ippt to__date',
+                'placeholder' => 'Request To Date',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
             ?>
         </li>
         <li class="action-button">

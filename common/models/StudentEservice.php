@@ -367,7 +367,7 @@ class StudentEservice extends BaseStudentEservice
             return 0;
         }
         
-        // Return Difference in Fees as 0 if Subjects count less than 5, as part admission
+         // Return Difference in Fees as 0 if Subjects count less than 5, as part admission
         $subjects = \common\models\StudentSubject::getStudentSubject($studentModel->id);
         if(count($subjects) < 5){
             return 0;
@@ -404,6 +404,67 @@ class StudentEservice extends BaseStudentEservice
         }
         
         $differenceFees = $feeDetail['amount'] - $feeDetailExempted['amount'];
+        return $differenceFees;
+       
+    }
+    
+    public static function getGenderChangeFees($studentId, $newDetails){
+        $studentModel = Student::findById($studentId,[
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
+        }
+        
+        // Return Difference as 0 if Stream is not Stream 1
+        if($studentModel->stream_code != Stream::STREAM_1CODE){
+            return 0;
+        }
+        
+        // Return Difference in Fees as 0 if new Gender is not Male
+        if($newDetails != 'male'){
+            return 0;
+        }
+        
+         // Return Difference in Fees as 0 if Previous Gender is male
+        if($studentModel->gender == 'male'){
+            return 0;
+        }
+        
+         // Return Difference in Fees as 0 if Subjects count less than 5, as part admission
+        $subjects = \common\models\StudentSubject::getStudentSubject($studentModel->id);
+        if(count($subjects) < 5){
+            return 0;
+        }
+        
+        // Get Fees for the Student
+        $fees = \common\models\Fee::findByKeys([
+                    'academicYearCode' => $studentModel->academic_year_code,
+                    'streamCode' => $studentModel->stream_code,
+                    'courseCode' => $studentModel->course_code
+        ]);
+
+        if (empty($fees)) {
+            throw new \components\exceptions\AppException('Fees data Not found !!');
+        }
+
+        $feeDetail = \common\models\FeeDetail::findByFeeId($fees['id'], [
+                    'resultCount' => 'one',
+                    'feeTypeId' => FeeDetail::GEN_CATEGORY_MALE_FEE
+        ]);
+       
+        $feeDetailFemale = \common\models\FeeDetail::findByFeeId($fees['id'], [
+                    'resultCount' => 'one',
+                    'feeTypeId' => FeeDetail::GEN_CATEGORY_FEMALE_FEE
+        ]);
+        
+        if (empty($feeDetail) || empty($feeDetailFemale)) {
+            throw new \components\exceptions\AppException('Fees Detail data Not found !!');
+        }
+        
+        $differenceFees = $feeDetail['amount'] - $feeDetailFemale['amount'];
+        //  print_r($differenceFees);exit;
         return $differenceFees;
        
     }

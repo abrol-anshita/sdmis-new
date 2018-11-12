@@ -69,7 +69,7 @@ class CorrectionForm extends Model
     }
     
     
-     public function validateCorrection() {
+    public function validateCorrection() {
         $name = strtoupper(Yii::$app->student->identity->name);
         $fname = strtoupper(Yii::$app->student->identity->father_name);
         $mname = strtoupper(Yii::$app->student->identity->mother_name);

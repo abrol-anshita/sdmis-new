@@ -29,6 +29,7 @@ class OtherDetailsChangeForm extends Model
     {
         return [
             [['correction_type', 'previous_details', 'new_details'], 'required'],
+            ['new_details', 'validateCorrection'],
             [['supporting_document'],
                 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
 
@@ -64,6 +65,16 @@ class OtherDetailsChangeForm extends Model
             }
         }
         return 0;
+    }
+    
+    public function validateCorrection() {
+        
+        if($this->previous_details == $this->new_details){
+            $this->addError('new_details', 'Previous Details and New Details cannot be same');
+            return false;
+        }
+        
+        return true;
     }
     
 }

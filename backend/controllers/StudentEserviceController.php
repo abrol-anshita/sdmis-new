@@ -235,6 +235,12 @@ class StudentEserviceController extends AdminController
             $studentModel->save();
             $this->_updateDocument($model, $studentModel);
         }
+        
+        
+        if($model->eservice_id == \common\models\Eservice::GENDER_CHANGE ){
+            $studentModel->gender = $model->updated_details;
+            $studentModel->save();
+        }
     }
     
     
