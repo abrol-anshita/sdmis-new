@@ -590,7 +590,7 @@ class EserviceController extends AppController
     public function actionUpdateDob($guid){
         $payStatus = Yii::$app->student->identity->pay_status;
         if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
-           //throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+           throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         $eserviceModel = Eservice::findByGuid($guid);
         $title = $eserviceModel['title'];
