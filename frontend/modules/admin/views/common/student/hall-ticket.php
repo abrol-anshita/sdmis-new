@@ -201,8 +201,8 @@ size:portrait;
             }
           ?>
           <tr>
-            <td align="center" style="  font-size:11pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $studentModel->examCenterCode->name; ?></td>
-            <td align="left" style="border-top: solid 0.264583333mm #000000; font-size:11pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $studentModel->subject_code.'-'.$studentModel->subjectCode->name; ?></td>
+            <td align="center" style="  font-size:11pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $studentModel->examCenterCode->name.", ". $studentModel->examCenterCode->address; ?></td>
+            <td align="left" style="border-top: solid 0.264583333mm #000000; font-size:11pt; padding:2mm; border-left: solid 0.264583333mm #000000;text-align:center;"><?= $studentModel->subject_code.'-'.$studentModel->subjectCode->name; ?></td>
             <td align="center" style="border-top: solid 0.264583333mm #000000; font-size:11pt;  text-align:center; padding:2mm; border-left: solid 0.264583333mm #000000; "><?= $date.$rebookText; ?></td>
           </tr>
           <?php endforeach; ?>
