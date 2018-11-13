@@ -1019,6 +1019,7 @@ class RegistrationController extends AppController {
         $queryParams['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $queryParams['enrollmentIsNotNull'] = TRUE;
         $queryParams['orderBy'] = ['exam_on_demand.proposed_date' => SORT_ASC];
+        $queryParams['proposedFromDate'] = date('Y-m-d');
 
         $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($this->studentId, $queryParams);
 

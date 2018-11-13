@@ -180,10 +180,8 @@ size:portrait;
     <tr>
       <td style="padding-top:5mm; padding-bottom:4mm"><table  cellspacing="0" style="width:100%;  border: solid 0.264583333mm #000000;">
           <tr>
-
             <td align="center"  style="width:30%; font-size:11pt; font-weight:bold; padding:2mm; text-align:center;">Exam Center</td>
-            <td align="center" style="width:20%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Code</td>
-            <td align="center" style="width:20%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Name</td>
+            <td align="center" style="width:40%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Code & Name</td>
             <td align="center" style="width:30%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold; text-align:center;">Exam Dates</td>
           </tr>
           <?php 
@@ -204,8 +202,7 @@ size:portrait;
           ?>
           <tr>
             <td align="center" style="  font-size:11pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $studentModel->examCenterCode->name; ?></td>
-            <td align="left" style="border-top: solid 0.264583333mm #000000; font-size:11pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $studentModel->subject_code; ?></td>
-            <td align="left" style="border-top: solid 0.264583333mm #000000; font-size:11pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $studentModel->subjectCode->name; ?></td>
+            <td align="left" style="border-top: solid 0.264583333mm #000000; font-size:11pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $studentModel->subject_code.'-'.$studentModel->subjectCode->name; ?></td>
             <td align="center" style="border-top: solid 0.264583333mm #000000; font-size:11pt;  text-align:center; padding:2mm; border-left: solid 0.264583333mm #000000; "><?= $date.$rebookText; ?></td>
           </tr>
           <?php endforeach; ?>
