@@ -22,6 +22,10 @@ use common\models\Student;
                                         <span class="stream-for">Stream <?= Yii::$app->student->identity->stream_code ?></span>
                                         <span class="course-for"><?= common\models\Course::getNameByCode(Yii::$app->student->identity->course_code) ?></span>
                                     </div>
+                                    <div class="page__head-details d-none">
+                                        <span class="ref-no">Ref No: 85695478568568</span>
+                                        <span class="enroll-no">Enroll No: 52456</span>
+                                    </div>
                                 </div>
                                 <div class="counters__wrapper__main">
                                     <div class="counters__wrapper__main--tile clr1"> 
@@ -135,6 +139,18 @@ use common\models\Student;
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                               
+                                        </div>
+                                    </div>
+                                    <div class="counters__wrapper__main--tile clr9">  
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-leanpub"></span></div>
+                                        <div class="counters__wrapper__main--tile--title">
+                                            Tutor Mark Assignment
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                            <ul>
+                                                <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/tma/Tutor_Marked_Assignment_(TMA)_Secondary_Course_2018_19.pdf"><span class="fa fa-book"></span>TMA for Secondary Course</a></li> 
+                                                <li class="sr_secondary_course"><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/tma/Tutor_Marked_Assignment_(TMA)_SR_Secondary_2018_19.pdf"><span class="fa fa-book"></span>TMA for Sr. Secondary Course</a></li> 
+                                            </ul>
                                         </div>
                                     </div>
                                     <div class="counters__wrapper__main--tile swayam">  

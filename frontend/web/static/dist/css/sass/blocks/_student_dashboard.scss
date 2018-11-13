@@ -252,6 +252,9 @@
             @media #{$media-ipadSmall} {
                 @include margin(18 18 0 18);
             } 
+            @media #{$media-ipadPortrait} {
+                flex-wrap: wrap;
+            } 
             
             &-category {
                 @include font-size(22);
@@ -259,6 +262,10 @@
                 display: none;
                 @media #{$media-ipadPortrait} {
                     display: block;
+                    width: $viewportSize;
+                    border-bottom: 1px solid #efefef;
+                    @include margin-bottom(10);
+                    @include padding-bottom(5);
                 }
             }
             &-applied {
@@ -268,6 +275,17 @@
                     & + span {
                         border-left: 1px solid $grey2;
                         @include padding-left(12);
+                    } 
+                }
+            }
+            &-details {
+                span {
+                    color: $black2;
+                    @include padding-right(12);
+                    @include font-size(12);
+                    & + span {
+                        border-left: 1px solid $grey2;
+                        @include padding-left(12); 
                     }
                 }
             }
