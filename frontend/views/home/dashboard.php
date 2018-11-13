@@ -44,7 +44,7 @@ use common\models\Student;
                                         <div class="counters__wrapper__main--tile__action">
                                             <?php if(\common\models\StudentFee::checkShortFee(Yii::$app->student->identity->id)): ?>
                                                 <ul> 
-                                                    <a href="<?= \yii\helpers\Url::toRoute(['/registration/short-fee'])?>"><li><strong>Pay Short Fee</strong></li></a>
+                                                    <li><a href="<?= \yii\helpers\Url::toRoute(['/registration/short-fee'])?>"><strong>Pay Short Fee<span class="new--highlighterV2">New</span></strong></a></li>
                                                 </ul>
                                             <?php endif; ?>
                                             <ul> 
