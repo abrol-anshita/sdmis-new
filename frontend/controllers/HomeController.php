@@ -4,6 +4,11 @@ namespace frontend\controllers;
 
 use Yii;
 use common\models\Student;
+use common\models\StudentExamSubject;
+use common\models\caching\ModelCache;
+use common\models\StudentSubject;
+use frontend\models\ExamFeeForm;
+
 /**
  * Description of HomeController
  *
@@ -29,7 +34,7 @@ class HomeController extends AppController
                                 'roles' => ['?'],
                             ],
                             [
-                                'actions' => ['dashboard', 'print-form', 'payment-receipt', 'fees', 'notification'],
+                                'actions' => ['dashboard', 'print-form', 'payment-receipt', 'fees', 'notification', 'pay-exam-fee'],
                                 'allow' => true,
                                 'roles' => ['@'],
                             ],
@@ -226,6 +231,43 @@ class HomeController extends AppController
         $eservices = \common\models\StudentEservice::getStudentEservices($studentId);
         return $this->render('student-eservices', [
             'eservices' => $eservices
+        ]);
+    }
+    
+    public function actionViewExamFee()
+    {
+        $examSubjects = StudentExamSubject::findByStudentId($this->studentId, [
+            'resultType' => ModelCache::RETURN_TYPE_OBJECT,
+            'resultCount' => ModelCache::RETURN_ALL
+        ]);
+        
+        if(empty($examSubjects)){
+            return $this->redirect(['pay-exam-fee']);
+        }
+        
+        return $this->render('partials/exam/_view_exam_fee');
+    }
+    
+    public function actionPayExamFee()
+    {
+        $examSubjects = StudentExamSubject::findByStudentId($this->studentId, [
+            'resultType' => ModelCache::RETURN_TYPE_OBJECT,
+            'resultCount' => ModelCache::RETURN_ALL
+        ]);
+        
+        $studentSubjects = StudentSubject::findByStudentId($this->studentId, [
+            'resultType' => ModelCache::RETURN_TYPE_OBJECT,
+            'resultCount' => ModelCache::RETURN_ALL
+        ]);
+        
+        $model = new ExamFeeForm;
+        $model->aadhar_no = $this->_studentModel->aadhaar_number;
+        
+        return $this->render('partials/exam/_exam_fee_form', [
+            'model' => $model,
+            'examSubjects' => $examSubjects,
+            'studentSubjects' => $studentSubjects,
+            'studentModel' => $this->_studentModel
         ]);
     }
     
