@@ -14,7 +14,7 @@ $this->title = 'Registration for April 2019 Examination';
                                     <div class="inner__wrapper__main">
                                         <div class="login__content is__form mt-5 mb-5">
 
-                                            <h3 class="login__content-form-title">Enter Your 11 digit Reference No. or 11/12 digit Enrolment No.</h3>
+                                            <h3 class="login__content-form-title">Enter Your 11 digit Reference No. or 12 digit Enrolment No.</h3>
                                             <div class="form-group field-checkstatus-email has-success">
                                                 <label class="is__form__label is__form__label__required" for="reference-no"><label class="is__form__label">Reference No</label></label>
                                                 <div class="input-icon"><i class="fa fa-envelope"></i><input type="text" id="reference-no" class="form-control is__form__field" name="" autofocus="" placeholder="Reference No" aria-invalid="false"> </div> 
@@ -32,7 +32,7 @@ $this->title = 'Registration for April 2019 Examination';
                                                 <button type="submit" class="button blue button--small button--block button--radius" name="login-button">Submit</button>        
                                             </div> 
                                         </div>
-                                        <p class="note"><strong>Note:</strong> Many Services are provdided on the basis of Aadhaar No, so a learner should have Aadhaar No for Registration.Aadhaar No is also required for accessing the Digital document i.e Digital Marksheet and Digital Certificates. So kindly provie the correct Aadhaar No.</p>
+                                        <p class="note"><strong>Note:</strong> Many Services are provdided on the basis of Aadhaar No, so a learner should have Aadhaar No for Registration.Aadhaar No is also required for accessing the Digital document i.e Digital Marksheet and Digital Certificates. So kindly provide the correct Aadhaar No.</p>
                                           <div class="data--table">
                                             <table class="table table-bordered table-responsive"> 
                                                 <tbody>
@@ -42,7 +42,7 @@ $this->title = 'Registration for April 2019 Examination';
                                                         <td><strong>Late fee</strong></td> 
                                                     </tr> 
                                                     <tr>
-                                                        <td>21st Nov 2018 to 20th Dec. 2018</td>
+                                                        <td>20st Nov 2018 to 20th Dec. 2018</td>
                                                         <td rowspan="3">Rs. 250/- per Subject for Theory <br><br> Rs. 120/- per Subject for Practical</td>
                                                         <td>Without Late fees</td> 
                                                     </tr> 
