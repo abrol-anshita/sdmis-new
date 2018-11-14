@@ -796,7 +796,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                 <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
-                                                            <td>Class 8th marksheet (in case of secondary course) or class 10th marksheet (in case of senior secondary course)</td> 
+                                                            <td>Class 10th (fail/pass) marksheet (in case of secondary course) or class 12th (fail/pass) marksheet (in case of senior secondary course)</td> 
                                                         </tr> 
                                                         <tr>
                                                             <td>Social category/Caste certificate (in case the learner belongs to SC/ST/OBC social category).o Ex-serviceman certificate (in case he/she is an Ex-serviceman)</td> 
