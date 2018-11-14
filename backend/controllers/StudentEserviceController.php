@@ -114,6 +114,7 @@ class StudentEserviceController extends AdminController
             $model->status_on = time();
             $model->comments = $postParams['reason'];
             if($model->save()) {
+                $this->_postRejectionAction($model);
             }
         }
         catch (\Exception $ex) {
@@ -121,6 +122,12 @@ class StudentEserviceController extends AdminController
         }
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+    
+    private function _postRejectionAction($model){
+        if($model->eservice_id == \common\models\Eservice::STUDY_CENTER_CHANGE ){
+            $this->_deallocateStudyCenter($model, $studentModel);
+        }
     }
     
     public function actionApproveEservice()
@@ -170,7 +177,6 @@ class StudentEserviceController extends AdminController
     }
     
     private function _postApprovalAction($model){
-           
         $studentId = $model->student_id;
         $studentModel = \common\models\Student::findById($studentId, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -241,16 +247,29 @@ class StudentEserviceController extends AdminController
             $studentModel->gender = $model->updated_details;
             $studentModel->save();
         }
+        
+        if($model->eservice_id == \common\models\Eservice::STUDY_CENTER_CHANGE ){
+            $this->_allocateStudyCenter($model, $studentModel);
+        }
     }
     
+    private function _allocateStudyCenter($model, $studentModel){
+        StudentEservice::updateStudyCenter($model, $studentModel);
+        $studentModel->study_center_id = $model->updated_details;
+        $studentModel->save();
+    }
+    
+    private function _deallocateStudyCenter($model, $studentModel){
+        StudentEservice::updateStudyCenter($model, $studentModel, $approve = false);
+    }
     
     private function _updateDocument($model, $studentModel){
-         if(in_array($model->eservice_id , array(\common\models\Eservice::PREV_QUALIFICATION_CHANGE,
-                                            \common\models\Eservice::PHOTOGRAPH_CHANGE, 
-                                            \common\models\Eservice::DOB_CORRECTION,
-                                            \common\models\Eservice::DOB_CHANGE,
-                                            \common\models\Eservice::SOCIAL_CATEGORY_CHANGE,
-                                            \common\models\Eservice::DISABILITY_CHANGE))){
+        if(in_array($model->eservice_id , array(\common\models\Eservice::PREV_QUALIFICATION_CHANGE,
+                                           \common\models\Eservice::PHOTOGRAPH_CHANGE, 
+                                           \common\models\Eservice::DOB_CORRECTION,
+                                           \common\models\Eservice::DOB_CHANGE,
+                                           \common\models\Eservice::SOCIAL_CATEGORY_CHANGE,
+                                           \common\models\Eservice::DISABILITY_CHANGE))){
             if($model->eservice_id == \common\models\Eservice::PREV_QUALIFICATION_CHANGE ){
                 $type = \common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE;
             }
@@ -280,7 +299,7 @@ class StudentEserviceController extends AdminController
                 $documentModel['student_id'] = $studentModel->id;
                 $documentModel->media_id = '';
             }
-            
+
             if($model->eservice_id == \common\models\Eservice::PHOTOGRAPH_CHANGE){
                 $new_document = $model->previous_media_id;
                 $model->previous_media_id = $documentModel->media_id;

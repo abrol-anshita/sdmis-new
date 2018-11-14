@@ -133,6 +133,8 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                                     echo \common\models\ListType::getListTypeName($model->previous_details);
                                     elseif($model->eservice_id == common\models\Eservice::STUDY_MEDIUM_CHANGE):
                                         echo \common\models\Medium::getName($model->previous_details);
+                                    elseif($model->eservice_id == common\models\Eservice::STUDY_CENTER_CHANGE):
+                                        echo \common\models\StudyCenter::getCode($model->previous_details);
                                     else :
                                         echo  $model->previous_details; 
                                     endif;
@@ -146,6 +148,8 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                                     ,  common\models\Eservice::SOCIAL_CATEGORY_CHANGE))) : echo \common\models\ListType::getListTypeName($model->updated_details);
                                     elseif($model->eservice_id == common\models\Eservice::STUDY_MEDIUM_CHANGE):
                                         echo \common\models\Medium::getName($model->updated_details);
+                                    elseif($model->eservice_id == common\models\Eservice::STUDY_CENTER_CHANGE):
+                                       echo \common\models\StudyCenter::getCode($model->updated_details);
                                     else :
                                         echo  $model->updated_details; 
                                     endif;

@@ -21,7 +21,7 @@ class EserviceController extends AppController
     {
 
         $parentAction = parent::beforeAction($action);
-        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 0 && !in_array($action->id, ['add-subject', 'duplicate-document', 'get-address', 'eservice-payment-receipt', 'update-details','other-details-change', 'photograph-change', 'update-dob', 'change-fees'])) {
+        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 0 && !in_array($action->id, ['add-subject', 'duplicate-document', 'get-address', 'eservice-payment-receipt', 'update-details','other-details-change', 'photograph-change', 'update-dob', 'change-fees', 'change-study-center', 'get-study-center'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
 
@@ -663,6 +663,83 @@ class EserviceController extends AppController
                     'startDate' => $startDate,
                     'endDate' => $endDate
         ]);
+    }
+    
+    public function actionChangeStudyCenter($guid){
+        $enrollmentNo = Yii::$app->student->identity->enrollment_no;
+        if ($enrollmentNo == '') {
+           throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+        $eserviceModel = Eservice::findByGuid($guid);
+        $title = $eserviceModel['title'];
+        $eserviceId = $eserviceModel['id'];
+        
+        $model = new \frontend\models\eservices\ChangeStudyCenter;
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
+            $postParams = Yii::$app->request->post();
+            $model->load(Yii::$app->request->post());
+            
+            if ($model->validate()) {
+                    if(!isset($postParams['study_center_id'])){
+                        throw new \components\exceptions\AppException('Need to choose one study center', 403);
+                    }
+                    $eserviceId = $model->correction_type;
+                    $noOfUnits = 1;
+                    $params = [];
+                    $studentData = [];
+
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+                    // Save Student Fee & Student Fee Detail
+                    $feesData = array();
+                    $feesData = $eserviceFees;
+                    $feesData[\common\models\FeeDetail::CHANGE_STUDY_CENTER] = $eserviceFees['eservice_fee'];
+                    unset($feesData['eservice_fee']);
+                    $temp = array();
+                    $temp['eservice_id'] = $eserviceId;
+                    $temp['student_id'] = Yii::$app->student->identity->id;
+                    $temp['previous_details'] = (string)Yii::$app->student->identity->study_center_id;
+                    $temp['updated_details'] = $postParams['study_center_id'];
+                    $studentEservices[] = $temp;
+                    
+                    $feesData['otherDetails'] = json_encode($studentEservices);
+                    $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                    $params['student_fee_id'] = $studentFeeId;
+                    $params['no_of_units'] = $noOfUnits;
+                    $params['payment_method'] = $postParams['paymentMethod'];
+                    $params['fees'] = $eserviceFees['totalFees'];
+                    $this->setSession($params);
+                    $this->redirect('/payment/payu-eservice-payment');
+                
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        return $this->render('change_study_center', [
+                    'model' => $model,
+                    'guid' => $guid, 
+                    'title' => $title,
+        ]);
+    }
+    
+    public function actionGetStudyCenter() 
+    {
+        if (Yii::$app->request->isAjax) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $postData = Yii::$app->request->post();
+            if (empty($postData) && empty($postData['district'])) {
+                throw new \components\exceptions\AppException('Invalid Args supplied !!');
+            }
+            $studyCenters = \common\models\StudyCenter::findByDistrictCode($postData['district']);
+            if (!empty($studyCenters)) {
+                return [
+                    'status' => 1,
+                    'studyCenterlist' => $this->renderPartial('partials/_study_center_list', ['studyCenters' => $studyCenters])
+                ];
+            }
+            return [
+                'status' => 0,
+                'message' => 'No study centers found for this district'
+            ];
+        }
     }
 
 }
