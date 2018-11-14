@@ -255,14 +255,12 @@ class HomeController extends AppController
             'resultCount' => ModelCache::RETURN_ALL
         ]);
         
-        $studentSubjects = StudentSubject::findByStudentId($this->studentId, [
-            'resultType' => ModelCache::RETURN_TYPE_OBJECT,
-            'resultCount' => ModelCache::RETURN_ALL
-        ]);
+        
+        $studentSubjects = StudentSubject::getStudentSubject($this->studentId);
         
         $model = new ExamFeeForm;
         $model->aadhar_no = $this->_studentModel->aadhaar_number;
-        
+        print"<pre>";var_dump($studentSubjects, $examSubjects);die;
         return $this->render('partials/exam/_exam_fee_form', [
             'model' => $model,
             'examSubjects' => $examSubjects,
