@@ -254,13 +254,17 @@ class StudentEserviceController extends AdminController
     }
     
     private function _allocateStudyCenter($model, $studentModel){
-        StudentEservice::updateStudyCenter($model, $studentModel);
+        if($studentModel->stream_code == \common\models\Stream::STREAM_1CODE){
+            StudentEservice::updateStudyCenter($model, $studentModel);
+        }
         $studentModel->study_center_id = $model->updated_details;
         $studentModel->save();
     }
     
     private function _deallocateStudyCenter($model, $studentModel){
-        StudentEservice::updateStudyCenter($model, $studentModel, $approve = false);
+        if($studentModel->stream_code == \common\models\Stream::STREAM_1CODE){
+            StudentEservice::updateStudyCenter($model, $studentModel, $approve = false);
+        }
     }
     
     private function _updateDocument($model, $studentModel){

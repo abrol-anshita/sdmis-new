@@ -667,6 +667,12 @@ class EserviceController extends AppController
     
     public function actionChangeStudyCenter($guid){
         $enrollmentNo = Yii::$app->student->identity->enrollment_no;
+        $streamCode = Yii::$app->student->identity->stream_code;
+        
+        if(!in_array($streamCode, array( \common\models\Stream::STREAM_1CODE,  \common\models\Stream::STREAM_2CODE))){
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+        
         if ($enrollmentNo == '') {
            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }

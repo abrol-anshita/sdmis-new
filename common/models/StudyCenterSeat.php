@@ -164,20 +164,22 @@ class StudyCenterSeat extends BaseStudyCenterSeat
             }
             
             $streamCode = $studentModel['stream_code'];
-            
-            $blockCode = $studentModel['block_code'];
-            $seatModel = self::findByStudyCenterId($studyCenterId, [
-                        'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
-                        'streamCode' => $streamCode,
-                        'blockCode' => $blockCode
-            ]);
+            if($streamCode == Stream::STREAM_1CODE){
+                $blockCode = $studentModel['block_code'];
+                $seatModel = self::findByStudyCenterId($studyCenterId, [
+                            'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
+                            'streamCode' => $streamCode,
+                            'blockCode' => $blockCode
+                ]);
 
-            if (empty($seatModel)) {
-                return FALSE;
+                if (empty($seatModel)) {
+                    return FALSE;
+                }
+
+                $seatModel->preference1 += 1;
+                $seatModel->save(TRUE, ['preference1']);
             }
-
-            $seatModel->preference1 += 1;
-            $seatModel->save(TRUE, ['preference1']);
+            
         }
         catch (\Exception $ex) {
             \Yii::error('Student Model calculateSeats-' . $ex->getMessage());
