@@ -213,6 +213,18 @@ class HomeController extends AppController
     {
         return $this->render('regional-centers');  
     }
+    public function actionRegistration()
+    {
+        return $this->render('registration');  
+    }
+    public function actionExamFeeSubmittion()
+    {
+        return $this->render('exam-fee-submittion');  
+    }
+    public function actionRegistrationWelcome()
+    {
+        return $this->render('registration-welcome');  
+    }
     public function actionPaymentHistory()
     {
         $paymentDetails = \common\models\Student::getAllTransactions($this->_studentModel->id);
