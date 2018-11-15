@@ -1325,10 +1325,10 @@ class RegistrationController extends AppController {
         $examOnDemandData = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
             'subjectCode' => $subjectCode
         ]);
-        
         $existingSubject = $this->_getExistingSubject();
+        $studentSubject = \common\models\StudentSubject::getStudentSubject($this->studentId);
         
-        if(empty($examOnDemandData) && !array_key_exists($subjectCode, $existingSubject)){
+        if(empty($examOnDemandData) && !array_key_exists($subjectCode, $existingSubject) && !array_key_exists($subjectCode, $studentSubject)){
             throw new \components\exceptions\AppException('Invalid SubjectCode !!');
         }
 
