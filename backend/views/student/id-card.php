@@ -22,6 +22,7 @@ if(!empty($model->exam_center)){
 $params = serialize($params);
 $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $params);
 $params = $encrypt->getData();
+$studentAddress = common\models\StudentAddress::findByStudentId($model->id);
 ?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -177,7 +178,11 @@ size:portrait;
                               <tr>
                                 <td valign="top" align="left"><div style="width:49px; font-size: 8.5pt; color:#000000;">Address</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" colspan="4" align="left"><div style="width:200px; height:46px; overflow: hidden; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= $model->house_number . $model->street. ', ' . $model->village; ?></strong></div></td>
+                                <td valign="top" colspan="4" align="left">
+                                    <div style="width:200px; height:46px; overflow: hidden; font-size: 8.5pt; color:#000000;">
+                                        <strong style="font-size: 8.5pt; color:#000000;"><?= $studentAddress['house_number'] . $studentAddress['street']. ', ' . $studentAddress['village']. ', ' . $studentAddress['pincode']; ?></strong>
+                                    </div>
+                                </td>
                               </tr>
                             </table>
                           </div></td>
@@ -249,7 +254,7 @@ size:portrait;
                                 <table width="100%" cellspacing="0" cellpadding="0">
                                     <tr>
                                         <td valign="top" style="width:100%; height: 62px; font-size:8.5pt; color:#202070; font-weight: bold; line-height:120%; text-align:center;">
-                                          <?= $model->regionalCode->name. ', ' .$model->regionalCode->address;  ?>
+                                           <?= $model->regionalCode->name. ', ' .$model->regionalCode->address;  ?>
                                         </td>
                                     </tr>
                                   </table>
@@ -293,7 +298,7 @@ size:portrait;
                                             </td>
                                             <td style="width: 32%; font-size:10pt;  color:#000" valign="top" align="left">
                                             <div style="width:120px; padding-top:2mm; text-align:center;">
-                                              <img align="center" src="<?= yii\helpers\Url::toRoute(['/search/qrcode', 'params' => $params]);?>"  width="100" height="100" class="code"/> 
+                                              <img align="center" src="<?= yii\helpers\Url::toRoute(['/student/qrcode', 'params' => $params]);?>"  width="100" height="100" class="code"/> 
                                             </div>
                                             </td>
 
@@ -303,8 +308,13 @@ size:portrait;
                                   </table>
                         </td>
                     </tr>
-                </table> 
+                </table>
                 
+               
+              
+              
+              
+            
               <table width="100%" cellspacing="0" cellpadding="0">
                 <tr>
                   <td class="blueColor" width="100%" style="width:100%; height:30px;"><table style="width:100%;" cellspacing="0" cellpadding="0">
