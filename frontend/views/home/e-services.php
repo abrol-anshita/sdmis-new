@@ -51,6 +51,10 @@
                                                                                                       ])){
                                                                        $url = "/eservice/other-details-change?guid=".$eservice['guid'] ;
                                                                    }
+                                                                   
+                                                                   else if($eservice['id'] == common\models\Eservice::STUDY_CENTER_CHANGE )                                                                                                     {
+                                                                       $url = "/eservice/change-study-center?guid=".$eservice['guid'] ;
+                                                                   }
                                                                    else if($eservice['id'] == common\models\Eservice::PHOTOGRAPH_CHANGE )                                                                                                     {
                                                                        $url = "/eservice/photograph-change?guid=".$eservice['guid'] ;
                                                                    }

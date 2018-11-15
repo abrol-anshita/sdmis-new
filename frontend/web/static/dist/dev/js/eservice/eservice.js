@@ -11,6 +11,7 @@ EserviceController.CreateUpdate = (function ($) {
     var attachEvents = function () {
         checkEnrollmentNo();
         checkFeeChange();
+        locateStudyCenter();
         prev_dob = $(".previous_dob").val();
         start_date = $(".start_date").val();
         end_date = $(".end_date").val();
@@ -85,6 +86,81 @@ EserviceController.CreateUpdate = (function ($) {
             }
             
         });
+    }
+    
+     function locateStudyCenter()
+    {
+        $('.study_center_country').on('change', function () {
+            var country = $(this).val();
+            if (!country) {
+                $('.study_center_state').html('');
+                $('.study_center_stat').trigger('chosen:updated');
+
+                $('.study_center_district').html('');
+                $('.study_center_district').trigger('chosen:updated');
+                return false;
+            }
+            $.ajax({
+                url: '/registration/get-state',
+                method: 'post',
+                data: {country: country, showStudyCenter: 1},
+                success: function (data) {
+                    $('select.study_center_state').html(data);
+                    $('.study_center_state').trigger('chosen:updated');
+                }
+            });
+        });
+
+        $('.study_center_state').on('change', function () {
+            var state = $(this).val();
+            if (!state) {
+                $('.study_center_district').html('');
+                $('.study_center_district').trigger('chosen:updated');
+                return false;
+            }
+            $.ajax({
+                url: '/registration/get-district',
+                method: 'post',
+                data: {state: state},
+                success: function (data) {
+                    $('select.study_center_district').html(data);
+                    $('.study_center_district').trigger('chosen:updated');
+                }
+            });
+        });
+        
+        $('.study_center_district').on('change', function () {
+            var district = $(this).val();
+            if (!district) {
+                return false;
+            }
+            getStudyCenter();
+        });
+        
+         function getStudyCenter(options) {
+            var district = $('.study_center_district').val();
+            if (!district) {
+                return false;
+            }
+            var params = {
+                district: district
+            }
+            Object.assign(params, options);
+            $.ajax({
+                url: 'get-study-center',
+                method: 'post',
+                data: params,
+                success: function (data) {
+                    if (data.status == "1") {
+                        $('#studyCenterList').html(data.studyCenterlist);
+                    }
+                    if (data.status == "0") {
+                        $('#studyCenterList').html('');
+                        alert(data.message);
+                    }
+                }
+            });
+        }
     }
     
     return {

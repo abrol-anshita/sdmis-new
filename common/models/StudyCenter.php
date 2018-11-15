@@ -403,4 +403,13 @@ class StudyCenter extends BaseStudyCenter {
 
         return $list;
     }
+    
+     public static function getCode($id)
+    {
+        $data = self::findById($id);
+        if(empty($data)){
+            return 'Invalid Id';
+        }
+        return $data['code'];
+    }
 }

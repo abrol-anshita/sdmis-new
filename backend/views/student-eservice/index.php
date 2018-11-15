@@ -112,7 +112,10 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                                 return \common\models\ListType::getListTypeName($model->previous_details);
                                             }elseif($model->eservice_id == common\models\Eservice::STUDY_MEDIUM_CHANGE){
                                                 return \common\models\Medium::getName($model->previous_details);
-                                            }else {
+                                            }elseif($model->eservice_id == common\models\Eservice::STUDY_CENTER_CHANGE){
+                                                return \common\models\StudyCenter::getCode($model->previous_details);
+                                            }
+                                            else {
                                                 return $model->previous_details;
                                             }
 
@@ -127,9 +130,12 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                                  return \common\models\ListType::getListTypeName($model->updated_details);
                                             }elseif($model->eservice_id == common\models\Eservice::STUDY_MEDIUM_CHANGE){
                                                 return \common\models\Medium::getName($model->updated_details);
+                                            }elseif($model->eservice_id == common\models\Eservice::STUDY_CENTER_CHANGE){
+                                                return \common\models\StudyCenter::getCode($model->updated_details);
                                             }else {
                                                  return $model->updated_details;
                                             }
+                                            
 
 
                                              return '-';
