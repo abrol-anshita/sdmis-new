@@ -56,7 +56,7 @@ $form = ActiveForm::begin([
                 $form->field($model, 'gender', [
                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->dropDownList(\backend\models\RegistrationForm::getGender(), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Gender'])
+                ->dropDownList(\frontend\models\RegistrationForm::getGender(), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Gender'])
                 ->label('<span class="is__form__label--title">Gender</span>');
         ?>
     </div>

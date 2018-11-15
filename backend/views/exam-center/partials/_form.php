@@ -53,20 +53,7 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <div class="row">
-     <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-            $form->field($model, 'is_public_exam_center', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
-            ])
-            ->dropDownList(
-                    [
-                \common\models\ExamCenter::IS_PUBLIC_EXAM_CENTER_NO => 'No',
-                \common\models\ExamCenter::IS_PUBLIC_EXAM_CENTER_YES => 'Yes'
-                    ], ['class' => 'chzn-select']
-            )->label('Is Public Exam');
-         ?>
-    </div>
-    <div class="col-md-6 col-xs-6">
+    <div class="col-md-12 col-xs-12">
         <?=
         $form->field($model, 'address')->textInput([
             'autofocus' => false,
