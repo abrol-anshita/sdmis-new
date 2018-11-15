@@ -19,6 +19,7 @@ class StudentFee extends BaseStudentFee
     const MODULE_E_SERVICES = 'E_SERVICES';
     const MODULE_RE_APPEAR = 'RE_APPEAR';
     const MODULE_ONDEMAND_BOOK = 'ONDEMAND_BOOK';
+    const MODULE_EXAM_FEE = 'EXAM_FEE';
     
     const STATUS_PAID = 1;
     const STATUS_UNPAID = 0;
@@ -749,6 +750,32 @@ class StudentFee extends BaseStudentFee
         }
         
         return TRUE;
+    }
+    
+    public static function calculateExamFee($studentId) 
+    {
+        $list = [];
+        $data = self::findByStudentId($studentId, [
+                    'module' => self::MODULE_EXAM_FEE,
+        ]);
+        if (empty($data)) {
+            return $list;
+        }
+        $feeDetails = StudentFeeDetail::findByStudentFeesId($data['id'], [
+                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+        ]);
+        $list['totalFees'] = $data['total_fee'];
+        $total = 0;
+        foreach ($feeDetails as $key => $value) {
+            if($value['component_type'] == FeeDetail::APPLICATION_FORM_FEE){
+                $list['applicationFees'] = $value['component_amount'];
+            }else{
+                $total += $value['component_amount'];
+            }
+        }
+        $list['registrationFees'] = $total;
+        $list['id'] = $data['id'];
+        return $list;
     }
 
 }

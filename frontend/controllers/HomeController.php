@@ -8,6 +8,7 @@ use common\models\StudentExamSubject;
 use common\models\caching\ModelCache;
 use common\models\StudentSubject;
 use frontend\models\ExamFeeForm;
+use common\models\StudentFee;
 
 /**
  * Description of HomeController
@@ -259,6 +260,8 @@ class HomeController extends AppController
             return $this->redirect(['pay-exam-fee']);
         }
         
+        StudentExamSubject::calculateExamFee($this->studentId);
+        StudentFee::calculateExamFee($this->studentId);
         return $this->render('partials/exam/_view_exam_fee', [
             'examSubjects' => $examSubjects,
             'studentModel' => $this->_studentModel

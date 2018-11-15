@@ -65,4 +65,17 @@ class StudentExamSubject extends BaseStudentExamSubject
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
     }
     
+    
+    public static function calculateExamFee($studentId)
+    {
+        $examSubjects = StudentExamSubject::findByStudentId($studentId, [
+            'resultCount' => ModelCache::RETURN_ALL,
+        ]);
+        
+        if(empty($examSubjects)){
+            return false;
+        }
+        
+    }
+    
 }
