@@ -45,7 +45,7 @@ class Enrollment
         }
 
         if (($studentModel->block_code == Block::STREAM_3BLOCK_2_CODE || $studentModel->block_code == Block::STREAM_4BLOCK_2_CODE) && $five < 50000) {
-            $number = $this->findEmptyNumber($studentModel, 50000, 99999);
+            $number = $this->findEmptyNumber($studentModel, 50001, 99999);
             if (!$number) {
                 $enrollment = $buildStr . '' . $number;
             }

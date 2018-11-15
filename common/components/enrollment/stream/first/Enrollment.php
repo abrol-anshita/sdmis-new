@@ -49,12 +49,11 @@ class Enrollment
             }
 
             $output = $this->generate($studentModel, $studentStudyCenter, $first, $perview);
-            if (empty($output) || empty($output['enrollment'])) {
+            if (empty($output['enrollment'])) {
                 throw new AppException((!empty($this->error) ? $this->error : "Oops! Something went wrong while creating enrollment number."));
             }
-            else {
-                return $output;
-            }
+            
+            return $output;
         }
         
         //Retry on those study center whom sheet below 500
@@ -66,13 +65,15 @@ class Enrollment
                     if (empty($output) || empty($output['enrollment'])) {
                         throw new AppException((!empty($this->error) ? $this->error : "Oops! Something went wrong while creating enrollment number."));
                     }
+                    return $output;
                 }
             }
         }
 
-        if (empty($output) || empty($output['enrollment'])) {
+        if (empty($output['enrollment'])) {
             throw new AppException((!empty($this->error) ? $this->error : "Oops! Something went wrong while creating enrollment number."));
         }
+        
         return $output;
     }
 
