@@ -707,16 +707,22 @@ class RegistrationForm extends \yii\base\Model {
         $student->stream_code = $this->stream_code;
         $student->block_code = $this->block_code;
         $student->course_code = $this->course_code;
-        $student->name = $this->name;
-        $student->father_name = $this->father_name;
-        $student->mother_name = $this->mother_name;
-        $student->date_of_birth = date('Y-m-d', strtotime($this->date_of_birth));
-        $student->gender = $this->gender;
-        $student->aadhaar_number = $this->aadhaar_no;
         if (empty($student->guid)) {
+            $student->name = $this->name;
+            $student->father_name = $this->father_name;
+            $student->mother_name = $this->mother_name;
+            $student->date_of_birth = date('Y-m-d', strtotime($this->date_of_birth));
+            $student->gender = $this->gender;
+            $student->aadhaar_number = $this->aadhaar_no;
             $student->mobile_no = $this->mobile_no;
             $student->email = $this->email;
         } else {
+            $student->name = Yii::$app->student->identity->name;
+            $student->father_name = Yii::$app->student->identity->father_name;
+            $student->mother_name = Yii::$app->student->identity->mother_name;
+            $student->date_of_birth = date('Y-m-d', strtotime(Yii::$app->student->identity->date_of_birth));
+            $student->gender = Yii::$app->student->identity->gender;
+            $student->aadhaar_number = Yii::$app->student->identity->aadhaar_number;
             $student->mobile_no = Yii::$app->student->identity->mobile_no;
             $student->email = Yii::$app->student->identity->email;
         }
