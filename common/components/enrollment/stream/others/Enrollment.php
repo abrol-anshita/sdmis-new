@@ -21,10 +21,10 @@ class Enrollment
 
     public $error;
     
-    public function init($studentId, $perview = FALSE)
+    public function init($studentId, $status = NULL, $perview = FALSE)
     {
         $studentModel = $this->validateModel($studentId);
-        $output = $this->generate($studentModel, $perview);
+        $output = $this->generate($studentModel, $status, $perview);
         if (empty($output) || empty($output['enrollment'])) {
             throw new AppException((!empty($this->error) ? $this->error : "Oops! Something went wrong while creating enrollment number."));
         }
@@ -32,7 +32,7 @@ class Enrollment
         return $output;
     }
 
-    public function generate($studentModel, $preview = FALSE)
+    public function generate($studentModel, $status, $preview = FALSE)
     {
         $buildStr = $this->build($studentModel);
         $enrollment = $this->buildEnrollment($studentModel, $buildStr);
@@ -60,8 +60,9 @@ class Enrollment
         
         try {
 
+            $studentModel->application_status = $status;
             $studentModel->enrollment_no = $enrollment;
-            if ($studentModel->save(TRUE, ['enrollment_no'])) {
+            if ($studentModel->save(TRUE, ['application_status','enrollment_no'])) {
                 $examOnDemandModel = ExamOnDemand::findByStudentId($studentModel->id, ['resultCount' => ModelCache::RETURN_ALL]);
                 if ($examOnDemandModel !== NULL) {
                     foreach ($examOnDemandModel as $examOnDemand) {
@@ -90,6 +91,12 @@ class Enrollment
                         }
                     }
                 }
+                
+                (new \common\models\StudentActivity)->saveLog([
+                    'student_id' => $studentModel->id,
+                    'application_status' => $studentModel->application_status,
+                    'user_by' => (!\Yii::$app->user->isGuest) ? \Yii::$app->user->id : NULL
+                ]);
             }
         }
         catch (\yii\db\Exception $e) {

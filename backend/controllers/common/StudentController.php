@@ -598,17 +598,7 @@ class StudentController extends \backend\controllers\AdminController
             
             $transaction = \Yii::$app->db->beginTransaction();
             try {
-                $studentModel->application_status = $status;
-                $updateAttr = ['application_status'];
-                if ($studentModel->save(TRUE, $updateAttr)) {
-                    $studentModel->assignEnrollment();
-                    (new StudentActivity)->saveLog([
-                        'student_id' => $studentModel->id,
-                        'application_status' => $studentModel->application_status,
-                        'user_by' => \Yii::$app->user->id
-                    ]);
-                }
-
+                $studentModel->assignEnrollment($status);
                 $transaction->commit();
             }
             catch (\Exception $ex) {
@@ -648,13 +638,12 @@ class StudentController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException('Oops! Please approve student documents before verify admission.');
         }
 
-        $updateAttr = [];
+        $applicationStatus = '';
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole()|| Yii::$app->user->hasNepiaCheckerRole()) { 
             if ($model->application_status == \common\models\Student::APPLICATION_STATUS_VERIFIED) {
                 throw new \components\exceptions\AppException('Oops! Student admission has been already verified.');
             }
-            $model->application_status = \common\models\Student::APPLICATION_STATUS_VERIFIED;
-            $updateAttr = ['application_status'];
+            $applicationStatus = \common\models\Student::APPLICATION_STATUS_VERIFIED;
         }
         
         if (Yii::$app->user->hasMakerRole() 
@@ -684,25 +673,20 @@ class StudentController extends \backend\controllers\AdminController
             if ($model->application_status == $applicationStatus) {
                 throw new \components\exceptions\AppException('Oops! Student admission has been already approved.');
             }
-            
-            $model->application_status = $applicationStatus;
-            $updateAttr = ['application_status'];
         }
 
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-            if ($model->save(TRUE, $updateAttr)) {
+            
+            //Check 
+            if ($model->application_status == Student::APPLICATION_STATUS_APPROVED || $model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
                 //Generate Student Roll Number
-                if (Yii::$app->user->hasMakerRole() 
-                        || Yii::$app->user->hasOnDemandMakerRole()
-                        || Yii::$app->user->hasSubAdminRole()
-                        || Yii::$app->user->hasAdminRole()
-                        || Yii::$app->user->hasNepiaMakerRole()) {
-                    
-                    if (empty($model->enrollment_no) && ($model->application_status == Student::APPLICATION_STATUS_APPROVED || $model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED)) {
+                if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasNepiaMakerRole()) {
 
-                        $model->assignEnrollment();
-                        
+                    if (empty($model->enrollment_no)) {
+
+                        $model->assignEnrollment($applicationStatus);
+
                         $message = 'Admission confirmed';
                         $type = \common\models\Notification::TYPE_CONFIRM_ADMISSION;
                         if ($model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
@@ -717,29 +701,27 @@ class StudentController extends \backend\controllers\AdminController
                             'user_created_by' => Yii::$app->user->id
                         ];
                         (new \common\models\Notification)->saveNotification($data);
-                        
                     }
                 }
-                
-                if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasNepiaCheckerRole()) {
-                    $message = 'Admission Verified';
-                    $type = \common\models\Notification::TYPE_VERIFIED_ADMISSION;
-
-                    $data = [
-                        'student_id' => $model->id,
-                        'type' => $type,
-                        'message' => isset($postParams['message']) && !empty($postParams['message']) ? $postParams['message'] : $message,
-                        'user_created_by' => Yii::$app->user->id
-                    ];
-                    (new \common\models\Notification)->saveNotification($data);
-                }
-                
-                (new StudentActivity)->saveLog([
-                    'student_id' => $model->id,
-                    'application_status' => $model->application_status,
-                    'user_by' => Yii::$app->user->id
-                ]);
             }
+            else {
+                $model->application_status = $applicationStatus;
+                if ($model->save(TRUE, ['application_status'])) {
+                    if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasNepiaCheckerRole()) {
+                        $message = 'Admission Verified';
+                        $type = \common\models\Notification::TYPE_VERIFIED_ADMISSION;
+
+                        $data = [
+                            'student_id' => $model->id,
+                            'type' => $type,
+                            'message' => isset($postParams['message']) && !empty($postParams['message']) ? $postParams['message'] : $message,
+                            'user_created_by' => Yii::$app->user->id
+                        ];
+                        (new \common\models\Notification)->saveNotification($data);
+                    }
+                }
+            }
+
             $transaction->commit();
         }
         catch (\Exception $ex) {
@@ -783,7 +765,7 @@ class StudentController extends \backend\controllers\AdminController
         try {
             
             if (empty($model->enrollment_no)) {
-                $responseData = $model->assignEnrollment(TRUE);
+                $responseData = $model->assignEnrollment($model->application_status, TRUE);
             }
             
             $responseArr['success'] = 0;

@@ -24,7 +24,7 @@ use components\exceptions\AppException;
 class Enrollment
 {
     public $error;
-    public function init($studentId, $perview = FALSE)
+    public function init($studentId, $status = NULL, $perview = FALSE)
     {
         $studyCenters = $output = [];
         $studentModel = $this->validateModel($studentId);
@@ -44,13 +44,12 @@ class Enrollment
             }
             
             if ($available <= 0) {
-                $this->error = 'Oops! This study center seats occupied. please choose other study center.';
                 continue;
             }
 
-            $output = $this->generate($studentModel, $studentStudyCenter, $first, $perview);
+            $output = $this->generate($studentModel, $studentStudyCenter, $status, $first, $perview);
             if (empty($output['enrollment'])) {
-                throw new AppException((!empty($this->error) ? $this->error : "Oops! Something went wrong while creating enrollment number."));
+                throw new AppException("Oops! Something went wrong while creating enrollment number.");
             }
             
             return $output;
@@ -61,9 +60,9 @@ class Enrollment
             foreach ($studyCenters as $centerId) {
                 if ($this->getTotalOccupiedSheet($centerId, $studentModel) < 500) {
                     $centerModel = $this->validateStudyCenterModel($studentId, $centerId);
-                    $output = $this->generate($studentModel, $centerModel, FALSE, $perview);
-                    if (empty($output) || empty($output['enrollment'])) {
-                        throw new AppException((!empty($this->error) ? $this->error : "Oops! Something went wrong while creating enrollment number."));
+                    $output = $this->generate($studentModel, $centerModel, $status, FALSE, $perview);
+                    if (empty($output['enrollment'])) {
+                        throw new AppException("Oops! Something went wrong while creating enrollment number.");
                     }
                     return $output;
                 }
@@ -71,7 +70,7 @@ class Enrollment
         }
 
         if (empty($output['enrollment'])) {
-            throw new AppException((!empty($this->error) ? $this->error : "Oops! Something went wrong while creating enrollment number."));
+            throw new AppException("Oops! Something went wrong while creating enrollment number.");
         }
         
         return $output;
@@ -139,7 +138,7 @@ class Enrollment
         return $model['totalSheet'];
     }
     
-    public function generate($studentModel, $studyCenterModel, $first = FALSE, $preview = FALSE)
+    public function generate($studentModel, $studyCenterModel, $status, $first = FALSE, $preview = FALSE)
     {
         $buildStr = $this->build($studentModel, $studyCenterModel);
         $enrollment = $this->buildEnrollment($studentModel, $studyCenterModel['study_center_id'], $buildStr);
@@ -164,12 +163,17 @@ class Enrollment
                 'enrollment' => $enrollment
             ];
         }
+        
+        if(empty($enrollment)) {
+            throw new AppException('Oops! Server raise error while creating enrollment.');
+        }
 
         try {
 
+            $studentModel->application_status = $status;
             $studentModel->enrollment_no = $enrollment;
             $studentModel->study_center_id = $studyCenterModel['study_center_id'];
-            if ($studentModel->save(TRUE, ['enrollment_no', 'study_center_id'])) {
+            if ($studentModel->save(TRUE, ['application_status', 'enrollment_no', 'study_center_id'])) {
                 if ($first) {
                     StudyCenterSeat::updateAll([
                         'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
@@ -189,6 +193,12 @@ class Enrollment
                         ':blockCode' => $studentModel->block_code,
                     ]);
                 }
+
+                (new \common\models\StudentActivity)->saveLog([
+                    'student_id' => $studentModel->id,
+                    'application_status' => $studentModel->application_status,
+                    'user_by' => (!\Yii::$app->user->isGuest) ? \Yii::$app->user->id : NULL
+                ]);
             }
         }
         catch (\yii\db\Exception $e) {
