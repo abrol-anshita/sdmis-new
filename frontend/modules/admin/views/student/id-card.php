@@ -22,6 +22,7 @@ if(!empty($model->exam_center)){
 $params = serialize($params);
 $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $params);
 $params = $encrypt->getData();
+$studentAddress = common\models\StudentAddress::findByStudentId($model->id);
 ?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -96,7 +97,7 @@ size:portrait;
               
               <table width="100%" cellspacing="0" cellpadding="0">
                 <tr>
-                  <td valign="top" style="padding:2mm; padding-bottom:0mm;" bgcolor="#ffffff"><table width="100%" cellspacing="0" cellpadding="0">
+                  <td valign="top" style="padding:2mm; height: 185px; padding-bottom:0mm;" bgcolor="#ffffff"><table width="100%" cellspacing="0" cellpadding="0">
                       <tr>
                         <td align="left" ><div style="width:299px; height:185px;">
                             <table width="100%" cellspacing="0" cellpadding="0" style="font-size:8.5pt;">
@@ -177,7 +178,11 @@ size:portrait;
                               <tr>
                                 <td valign="top" align="left"><div style="width:49px; font-size: 8.5pt; color:#000000;">Address</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" colspan="4" align="left"><div style="width:200px; height:46px; overflow: hidden; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= $model->house_number . $model->street. ', ' . $model->village; ?></strong></div></td>
+                                <td valign="top" colspan="4" align="left">
+                                    <div style="width:200px; height:46px; overflow: hidden; font-size: 8.5pt; color:#000000;">
+                                        <strong style="font-size: 8.5pt; color:#000000;"><?= $studentAddress['house_number'] . $studentAddress['street']. ', ' . $studentAddress['village']. ', ' . $studentAddress['pincode']; ?></strong>
+                                    </div>
+                                </td>
                               </tr>
                             </table>
                           </div></td>
@@ -236,82 +241,76 @@ size:portrait;
 <table  cellspacing="0" cellpadding="0" style="width:105mm;">
           <tr>
             <td valign="top" style="height:66mm; width:100%; border:0.264583333mm #000000 dashed; background:#FFF;">
-            
-            <table width="100%" cellspacing="0" cellpadding="0">
-              
-                
-                <tr>
-                  <td height="74" align="center" valign="middle" style="height:74px; background:#f3f3f3;">
-                    <table width="100%" cellspacing="0" cellpadding="0" style="width:100%;">
+                <table width="100%" cellspacing="0" cellpadding="0"> 
                     <tr>
-                    <td valign="top" align="left" width="34" style="width:34px;">&nbsp;</td>
-                    <td valign="top" align="left" width="44"><img src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/nios-logo-left.jpg" width="44" height="64"></td>
-                    <td valign="top" align="left" width="282">
-                    <table width="100%" cellspacing="0" cellpadding="0" style="width:100%;">
-                    <tr><td valign="top"><img  src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/logo-text.jpg" width="282" height="40"></td></tr>
-                   <tr>  
-                   <td valign="top" style="width:100%; font-size:8.5pt; color:#202070; line-height:120%; text-align:center;">
-                   <?= $model->regionalCode->name. ', ' .$model->regionalCode->address;  ?>
-                   </td>
-                   </tr>
-                    </table>
-                    </td>
-                    <td valign="top" align="left" width="34">&nbsp;</td>
+                      <td align="center" valign="middle" style="height: 53px; background:#f3f3f3;">
+                        <img  src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/hallticket__final.png" width="225" height="44">
+                      </td>
+                    </tr> 
+                </table>
+                <table width="100%" cellspacing="0" cellpadding="0">
+                    <tr>
+                        <td style="padding:2mm; height: 185px; padding-bottom:0mm;">
+                                <table width="100%" cellspacing="0" cellpadding="0">
+                                    <tr>
+                                        <td valign="top" style="width:100%; height: 62px; font-size:8.5pt; color:#202070; font-weight: bold; line-height:120%; text-align:center;">
+                                           <?= $model->regionalCode->name. ', ' .$model->regionalCode->address;  ?>
+                                        </td>
+                                    </tr>
+                                  </table>
+                                  <table width="100%" cellspacing="0" cellpadding="0">
+                                    <tr>
+                                      <td valign="top" width="100%" style="width:100%; ">
+                                      <table style="width:100%; padding-bottom:1mm;" cellspacing="0" cellpadding="0">
+                                          <tr>
+                                            <td style="width: 68%;  padding-top:2mm; font-size:10pt;" valign="top"  align="left">
+
+                                             <table width="100%" cellspacing="0" cellpadding="0">
+
+
+
+                                            <tr>
+                                            <td valign="top" colspan="2" align="left"><div  style=" width:255px;  font-size:10pt; font-weight:bold;">Note</div></td>
+                                            </tr>
+
+                                            <tr>
+                                            <td valign="top" colspan="2"><div  style=" height:2mm;"></div></td>
+                                            </tr>
+
+                                             <tr>
+                                            <td valign="top" align="left"><div  style="width:25px;font-size:8pt; font-weight:bold;">1.</div></td>
+                                            <td valign="top" align="left"><div  style="width:230px;font-size:8pt; line-height:130%;">Valid for 5 years from the year of Registration</div></td>
+                                            </tr>
+
+
+                                            <tr>
+                                            <td valign="top" colspan="2"><div  style=" height:2mm;"></div></td>
+                                            </tr>
+
+                                             <tr>
+                                            <td valign="top" align="left"><div  style="width:25px;font-size:8pt; font-weight:bold;">2.</div></td>
+                                            <td valign="top" align="left"><div  style="width:230px;font-size:8pt; line-height:130%;">You will be allowed only twice to download the icard from the dashboard. After that the download of the icard will be charged @Rs.100/- each times.</div></td>
+                                            </tr>
+
+
+                                             </table>
+
+                                            </td>
+                                            <td style="width: 32%; font-size:10pt;  color:#000" valign="top" align="left">
+                                            <div style="width:120px; padding-top:2mm; text-align:center;">
+                                              <img align="center" src="<?= yii\helpers\Url::toRoute(['/search/qrcode', 'params' => $params]);?>"  width="100" height="100" class="code"/> 
+                                            </div>
+                                            </td>
+
+                                          </tr>
+                                        </table></td>
+                                    </tr>
+                                  </table>
+                        </td>
                     </tr>
-                    </table>
-                  </td>
-                </tr>
+                </table>
                 
-              </table>
-              
-              <table width="100%" cellspacing="0" cellpadding="0">
-                <tr>
-                  <td valign="top" width="100%" style="width:100%; height:171px;">
-                  <table style="width:100%; padding-bottom:4mm;" cellspacing="0" cellpadding="0">
-                      <tr>
-                        <td style="width: 68%; padding-left:2mm; padding-top:2mm; font-size:10pt;" valign="top"  align="left">
-                        
-                         <table width="100%" cellspacing="0" cellpadding="0">
-                         
-                        
-                         
-                        <tr>
-                        <td valign="top" colspan="2" align="left"><div  style=" width:255px;  font-size:10pt; font-weight:bold;">Note</div></td>
-                        </tr>
-                        
-                        <tr>
-                        <td valign="top" colspan="2"><div  style=" height:2mm;"></div></td>
-                        </tr>
-                        
-                         <tr>
-                        <td valign="top" align="left"><div  style="width:25px;font-size:8.5pt; font-weight:bold;">1.</div></td>
-                        <td valign="top" align="left"><div  style="width:230px;font-size:8.5pt; line-height:130%;">Valid for 5 years from the year of Registration</div></td>
-                        </tr>
-                        
-                        
-                        <tr>
-                        <td valign="top" colspan="2"><div  style=" height:2mm;"></div></td>
-                        </tr>
-                        
-                         <tr>
-                        <td valign="top" align="left"><div  style="width:25px;font-size:8.5pt; font-weight:bold;">2.</div></td>
-                        <td valign="top" align="left"><div  style="width:230px;font-size:8.5pt; line-height:130%;">You will be allowed only twice to download the icard from the dashboard. After that the download of the icard will be charged @Rs.100/- each times.</div></td>
-                        </tr>
-            
-                         
-                         </table>
-                        
-                        </td>
-                        <td style="width: 32%; padding-right:2mm; font-size:10pt;  color:#000" valign="top" align="left">
-                        <div style="width:120px; padding-top:8mm; text-align:center;">
-                          <img align="center" src="<?= yii\helpers\Url::toRoute(['/search/qrcode', 'params' => $params]);?>"  width="100" height="100" class="code"/> 
-                        </div>
-                        </td>
-                        
-                      </tr>
-                    </table></td>
-                </tr>
-              </table>
+               
               
               
               

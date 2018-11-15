@@ -34,6 +34,9 @@ class Enrollment
             if (empty($output) || empty($output['enrollment'])) {
                 throw new AppException((!empty($this->error) ? $this->error : "Oops! Something went wrong while creating enrollment number."));
             }
+            else {
+                return $output;
+            }
         }
 
         if (empty($output) || empty($output['enrollment'])) {

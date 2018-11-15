@@ -14,25 +14,29 @@ class AdminController extends \yii\web\Controller
     /**
      * @inheritdoc
      */
-    public function behaviors()
-    {
-        return [
-            'access' => [
-                'class' => \yii\filters\AccessControl::className(),
-                'user' => 'user',
-                'rules' => [
-                    [
-                        'allow' => true,
-                        'roles' => ['@'],
-                    ],
-                ],
-            ],
-        ];
-    }
-    
+//    public function behaviors()
+//    {
+//        return [
+//            'access' => [
+//                'class' => \yii\filters\AccessControl::className(),
+//                'user' => 'user',
+//                'rules' => [
+//                    [
+//                        'allow' => true,
+//                        'roles' => ['@'],
+//                    ],
+//                ],
+//            ],
+//        ];
+//    }
+//    
     public function beforeAction($action)
     {
-        $this->restrictEndUser();
+        //Admin module currently closed
+        $backendDomain = 'https://sdmisadmin.nios.ac.in';
+        \Yii::$app->response->redirect($backendDomain, 301)->send();exit;
+        
+        //$this->restrictEndUser();
         return parent::beforeAction($action);
     }
 

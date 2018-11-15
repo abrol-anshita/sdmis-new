@@ -13,13 +13,6 @@ return [
                 'port' => 6379,
                 'database' => 0,
         ],
-        'user' => [
-            'class' => 'common\components\User',
-            'identityClass' => 'common\models\User',
-            'enableAutoLogin' => false,
-            'loginUrl' => ['admin/auth/login'],
-            'identityCookie' => ['name' => 'NIOSUSERSID']
-        ],
         'student' => [
             'class' => 'yii\web\User',
             'identityClass' => 'common\models\Student',

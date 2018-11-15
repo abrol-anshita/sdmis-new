@@ -133,15 +133,19 @@ class StudentEservice extends BaseStudentEservice
                     $model->created_by = $studentId;
                     $model->modified_by = $studentId;
                     $model->status = $status;
-                    
                     if($model->save()){
                         $studentEserviceId = $model->id;
                         self::generateRequestId($val->eservice_id, $studentEserviceId);
                         if($eserviceId == Eservice::ADD_SUBJECT){
                             self::addSubjects($subjectCodes, $studentId);
                         }
+                        if($eserviceId == Eservice::STUDY_CENTER_CHANGE){
+                            StudyCenterSeat::calculateScSeats($val->updated_details,$studentId);
+                        }
                         self::sendReceiptEmail($studentEserviceId, $eserviceId);
-                    } 
+                    }else{
+                        print_r($model->errors);exit;
+                    }
                  }
                  catch (Exception $ex) {
                     return false;
@@ -468,4 +472,40 @@ class StudentEservice extends BaseStudentEservice
         return $differenceFees;
        
     }
+    
+    
+    public function updateStudyCenter($model, $studentModel, $approve = true){
+        
+        if($approve){
+          // Update previous Study Center
+            StudyCenterSeat::updateAll([
+                'seats_consumed' => new \yii\db\Expression('seats_consumed-1'),
+                 ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+                ':studyCenterId' => $model->previous_details,
+                ':streamCode' => $studentModel->stream_code,
+                ':blockCode' => $studentModel->block_code,
+            ]);
+
+            // Update New Study Center
+            StudyCenterSeat::updateAll([
+                'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
+                'preference1' => new \yii\db\Expression('preference1-1')
+                    ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+                ':studyCenterId' => $model->updated_details,
+                ':streamCode' => $studentModel->stream_code,
+                ':blockCode' => $studentModel->block_code,
+            ]);  
+        }else{
+            StudyCenterSeat::updateAll([
+                'preference1' => new \yii\db\Expression('preference1-1')
+                    ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+                ':studyCenterId' => $model->updated_details,
+                ':streamCode' => $studentModel->stream_code,
+                ':blockCode' => $studentModel->block_code,
+            ]); 
+        }
+        
+               
+    }
+    
 }

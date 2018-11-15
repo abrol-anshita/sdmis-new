@@ -1019,6 +1019,7 @@ class RegistrationController extends AppController {
         $queryParams['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $queryParams['enrollmentIsNotNull'] = TRUE;
         $queryParams['orderBy'] = ['exam_on_demand.proposed_date' => SORT_ASC];
+        $queryParams['proposedFromDate'] = date('Y-m-d');
 
         $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($this->studentId, $queryParams);
 
@@ -1325,10 +1326,10 @@ class RegistrationController extends AppController {
         $examOnDemandData = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
             'subjectCode' => $subjectCode
         ]);
-        
         $existingSubject = $this->_getExistingSubject();
+        $studentSubject = \common\models\StudentSubject::getStudentSubject($this->studentId);
         
-        if(empty($examOnDemandData) && !array_key_exists($subjectCode, $existingSubject)){
+        if(empty($examOnDemandData) && !array_key_exists($subjectCode, $existingSubject) && !array_key_exists($subjectCode, $studentSubject)){
             throw new \components\exceptions\AppException('Invalid SubjectCode !!');
         }
 

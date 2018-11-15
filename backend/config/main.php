@@ -22,6 +22,7 @@ return [
             'class' => 'common\components\User',
             'identityClass' => 'common\models\User',
             'enableAutoLogin' => false,
+            'enableSession' => true,
             'loginUrl' => ['auth/login'],
             'identityCookie' => ['name' => 'NIOSUSERSID']
         ],

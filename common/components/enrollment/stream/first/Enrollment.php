@@ -48,9 +48,12 @@ class Enrollment
                 continue;
             }
 
-            $output =  $this->generate($studentModel, $studentStudyCenter, $first, $perview);
+            $output = $this->generate($studentModel, $studentStudyCenter, $first, $perview);
             if (empty($output) || empty($output['enrollment'])) {
                 throw new AppException((!empty($this->error) ? $this->error : "Oops! Something went wrong while creating enrollment number."));
+            }
+            else {
+                return $output;
             }
         }
         

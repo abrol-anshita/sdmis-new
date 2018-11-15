@@ -72,6 +72,12 @@
             color: $black;
         }
     }
+    &--head {
+        @include padding-left(10);
+        color: $darkBlue2;
+        @include font-size(18);
+        @include margin-bottom(20);
+    }
     .form-group {
         position: relative;
         .help-block {

@@ -123,6 +123,34 @@ ul li, ol li {
 .tessst {
     overflow:hidden;
 }
+.new--highlighterV2 {
+    -webkit-animation-name: newHighlighterV2;  
+    -webkit-animation-duration: 2.5s;  
+    animation-name: newHighlighterV2;
+    animation-duration: 2.5s;
+    animation-iteration-count: infinite;
+    margin-right: 0px !important;
+    margin-left: 5px;
+    padding: 0 6px;
+    border-radius: 5px;
+    @include font-size(12);
+
+    @-webkit-keyframes newHighlighterV2 {
+        0%   {background-color:red;}
+        25%  {background-color:yellow;}
+        50%  {background-color:orange; }
+        75%  {background-color:pink;}
+        100% {background-color:red;}
+    }
+
+    @keyframes newHighlighterV2 {
+        0%   {background-color:red;}
+        25%  {background-color:yellow;}
+        50%  {background-color:orange;}
+        75%  {background-color:pink;}
+        100% {background-color:red;}
+    }
+}
 /* End Basic Coding
    ================================ */
 

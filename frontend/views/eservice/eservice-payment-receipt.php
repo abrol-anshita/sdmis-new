@@ -110,6 +110,8 @@ img.sign {
                                         echo \common\models\ListType::getListTypeName($paymentDetails['previous_details']);
                                     elseif($paymentDetails['eservice_id'] == common\models\Eservice::STUDY_MEDIUM_CHANGE) :
                                         echo \common\models\Medium::getName($paymentDetails['previous_details']);
+                                    elseif($paymentDetails['eservice_id'] == common\models\Eservice::STUDY_CENTER_CHANGE) :
+                                        echo \common\models\StudyCenter::getCode($paymentDetails['previous_details']);
                                     else:
                                         echo  $paymentDetails['previous_details']; 
                                     endif;
@@ -126,6 +128,8 @@ img.sign {
                                 common\models\Eservice::DISABILITY_CHANGE, common\models\Eservice::SOCIAL_CATEGORY_CHANGE))) : echo \common\models\ListType::getListTypeName($paymentDetails['updated_details']);
                                     elseif($paymentDetails['eservice_id'] == common\models\Eservice::STUDY_MEDIUM_CHANGE) :
                                         echo \common\models\Medium::getName($paymentDetails['updated_details']);
+                                    elseif($paymentDetails['eservice_id'] == common\models\Eservice::STUDY_CENTER_CHANGE) :
+                                        echo \common\models\StudyCenter::getCode($paymentDetails['updated_details']);
                                     else:
                                         echo  $paymentDetails['updated_details']; 
                                     endif;

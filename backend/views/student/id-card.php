@@ -96,7 +96,7 @@ size:portrait;
               
               <table width="100%" cellspacing="0" cellpadding="0">
                 <tr>
-                  <td valign="top" style="padding:2mm; padding-bottom:0mm;" bgcolor="#ffffff"><table width="100%" cellspacing="0" cellpadding="0">
+                  <td valign="top" style="padding:2mm; height: 185px; padding-bottom:0mm;" bgcolor="#ffffff"><table width="100%" cellspacing="0" cellpadding="0">
                       <tr>
                         <td align="left" ><div style="width:299px; height:185px;">
                             <table width="100%" cellspacing="0" cellpadding="0" style="font-size:8.5pt;">

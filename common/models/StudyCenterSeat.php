@@ -154,5 +154,37 @@ class StudyCenterSeat extends BaseStudyCenterSeat
             ],
         ];
     }
+    
+     public static function calculateScSeats($studyCenterId, $studentId)
+    {
+        try {
+            $studentModel = Student::findById($studentId);
+            if(empty($studentModel)){
+                return false;
+            }
+            
+            $streamCode = $studentModel['stream_code'];
+            if($streamCode == Stream::STREAM_1CODE){
+                $blockCode = $studentModel['block_code'];
+                $seatModel = self::findByStudyCenterId($studyCenterId, [
+                            'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
+                            'streamCode' => $streamCode,
+                            'blockCode' => $blockCode
+                ]);
+
+                if (empty($seatModel)) {
+                    return FALSE;
+                }
+
+                $seatModel->preference1 += 1;
+                $seatModel->save(TRUE, ['preference1']);
+            }
+            
+        }
+        catch (\Exception $ex) {
+            \Yii::error('Student Model calculateSeats-' . $ex->getMessage());
+        }
+        return TRUE;
+    }
 
 }
