@@ -68,21 +68,12 @@ img.sign {
                   <td valign="top" align="left" style="width:10%;"></td>
                   <td valign="top" align="left" style="width:80%;"><table  cellspacing="0" cellpadding="0" style="width: 100%; border: solid 0.264583333mm #000000;" align="center">
                       <tbody>
-                      
-                      
-                         <tr>
+                          
+                        <tr>
                           <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; ">Reference Number</td>
                           <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= Yii::$app->student->identity->reference_no ?></td>
                         </tr>
-                      
-                        <tr>
-                          <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Mobile Number</td>
-                          <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= Yii::$app->student->identity->mobile_no ?></td>
-                        </tr>
-                        <tr>
-                          <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Email ID</td>
-                          <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= Yii::$app->student->identity->email ?></td>
-                        </tr>
+                        
                         <tr>
                           <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Transaction By</td>
                           <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $paymentDetails['payment_mode']; ?></td>
