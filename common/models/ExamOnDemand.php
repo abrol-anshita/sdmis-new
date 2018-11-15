@@ -159,6 +159,10 @@ class ExamOnDemand extends BaseExamOnDemand {
         if (isset($params['confirmToDate'])) {
             $modelAQ->andWhere(['<=', $tableName . '.confirm_date', date('Y-m-d', strtotime($params['confirmToDate']))]);
         }
+        
+        if (isset($params['proposedFromDate'])) {
+            $modelAQ->andWhere(['>=', $tableName . '.proposed_date', date('Y-m-d', strtotime($params['proposedFromDate']))]);
+        }
 
         if (isset($params['confirmIsNull'])) {
             $modelAQ->andWhere([$tableName . '.confirm_date' => null]);
