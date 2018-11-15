@@ -259,7 +259,6 @@ class HomeController extends AppController
         if(empty($examSubjects)){
             return $this->redirect(['pay-exam-fee']);
         }
-        
         StudentExamSubject::calculateExamFee($this->studentId);
         StudentFee::calculateExamFee($this->studentId);
         return $this->render('partials/exam/_view_exam_fee', [

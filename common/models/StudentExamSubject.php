@@ -4,6 +4,7 @@ namespace common\models;
 
 use Yii;
 use common\models\base\StudentExamSubject as BaseStudentExamSubject;
+use common\models\caching\ModelCache;
 
 /**
  * This is the  description of StudentExamSubject model class".
