@@ -13,12 +13,9 @@ $this->title = 'Exam Fee Submission';
                                     <div class="inner__wrapper__head text-center">Exam Fee Submission - April 2019 Examination</div>
                                     <div class="inner__wrapper__main">
                                         <div class="page__head m-0 mb-4"> 
-                                            <div class="page__head-applied">
-                                                <span>Reference No:  <strong>A0716345470</strong> </span> 
-                                            </div>
                                             <div class="page__head-detail">
-                                                <span>Enrolment No: <strong>050085163120</strong></span> 
-                                            </div>
+                                               <span>Enrolment No: <strong>050085163120</strong></span> 
+                                            </div> 
                                         </div> 
                                         <div class="data--table">
                                             <table class="table table-bordered table-responsive"> 
@@ -35,11 +32,6 @@ $this->title = 'Exam Fee Submission';
                                                         <td><strong>Mother's Name</strong></td>  
                                                         <td>RITA DABAS</td>  
                                                     </tr> 
-                                                     <tr>
-                                                        <td><strong>Guardian's Name</strong></td>  
-                                                        <td>&nbsp;</td>  
-                                                    </tr> 
-                                                     
                                                 </tbody>
                                             </table>
                                         </div>
@@ -55,22 +47,7 @@ $this->title = 'Exam Fee Submission';
                                                     </div>
                                                     <div class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
                                                         <div class="card-body">
-                                                            <div class="is__form white--bg">
-                                                                <div class="row">
-                                                                    <div class="is__form--head">
-                                                                        Aadhar No. (It should be valid as it will be used for verification)
-                                                                    </div>
-                                                                </div>
-                                                                <div class="row"> 
-                                                                    <div class="col-12 col-md-4">
-                                                                        <div class="form-group field-locatestudycenter-code">
-                                                                            <label class="is__form__label" for="aadhar-no"><span class="is__form__label--title">Aadhar No</span>
-                                                                            <span class="is__form__label--info" data-toggle="tooltip" title="" data-original-title=""><i class="fa fa-question-circle-o"></i></span></label>
-                                                                            <input type="text" class="form-control is__form__field" placeholder="Aadhar No">
-                                                                            <p class="help-block help-block-error"></p>
-                                                                        </div>                                        
-                                                                    </div>
-                                                                </div>
+                                                            <div class="is__form white--bg"> 
                                                                 <div class="row mt-3">
                                                                     <div class="is__form--head">
                                                                         Choose Subjects (Please click against the checkbox for the subject you want to appear)
@@ -145,26 +122,6 @@ $this->title = 'Exam Fee Submission';
                                                                                         <label>
                                                                                             <input id="same_as_permanent_address" value="1" type="checkbox">
                                                                                             <span for="subject-English">English (302)</span>
-                                                                                        </label>
-                                                                                    </div>  
-                                                                                </div>
-                                                                            </li>
-                                                                            <li class="multi__select--item">
-                                                                                <div class="form-group section__inline">
-                                                                                    <div class="checkbox pull-left">
-                                                                                        <label>
-                                                                                            <input id="same_as_permanent_address" value="2" type="checkbox">
-                                                                                            <span for="subject-Mathematics">Mathematics (311)</span>
-                                                                                        </label>
-                                                                                    </div>  
-                                                                                </div>
-                                                                            </li>
-                                                                            <li class="multi__select--item">
-                                                                                <div class="form-group section__inline">
-                                                                                    <div class="checkbox pull-left">
-                                                                                        <label>
-                                                                                            <input id="same_as_permanent_address" value="3" type="checkbox">
-                                                                                            <span for="subject-Physics">Physics (312)</span>
                                                                                         </label>
                                                                                     </div>  
                                                                                 </div>

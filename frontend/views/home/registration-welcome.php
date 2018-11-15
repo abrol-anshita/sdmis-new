@@ -19,11 +19,7 @@ $this->title = 'Welcome';
                                         </div> 
                                         <div class="data--table">
                                             <table class="table table-bordered table-responsive"> 
-                                                <tbody>
-                                                    <tr>
-                                                        <td style="width: 30%;"><strong>Reference No</strong></td>  
-                                                        <td style="width: 70%;">A1616303229</td>  
-                                                    </tr> 
+                                                <tbody>  
                                                     <tr>
                                                         <td style="width: 30%;"><strong>Enrolment No</strong></td>  
                                                         <td style="width: 70%;">010067163041</td>  

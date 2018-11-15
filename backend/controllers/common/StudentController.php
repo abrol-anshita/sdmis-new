@@ -10,6 +10,7 @@ use common\models\Stream;
 use common\models\Permission;
 use common\models\StudentActivity;
 use common\components\enrollment\stream\first\Enrollment;
+use components\Security;
 /**
  * Description of StudentController
  *
@@ -1089,5 +1090,30 @@ class StudentController extends \backend\controllers\AdminController
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
+    
+    public function actionQrcode($params)
+    {
+        if(empty($params)){
+            return;
+        }
+        $text = "";
+        $decrypt = Security::decrypt(Yii::$app->params['hashKey'], $params);
+        $params = $decrypt->getData();
+        $getParams = unserialize($params);
+        
+        foreach ($getParams as $key => $value) {
+            $text .= "{$key}={$value}|";
+        }
+        $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $text);
+        $text = $encrypt->getData();
+        $qrcode = Yii::$app->get('qrcode');
+        Yii::$app->response->format = \yii\web\Response::FORMAT_RAW;
+        Yii::$app->response->headers->add('Content-Type', $qrcode->getContentType());
 
+        return $qrcode
+            ->setText($text)
+            ->setSize(130)
+            ->setMargin(5)
+            ->writeString();
+    }
 }
