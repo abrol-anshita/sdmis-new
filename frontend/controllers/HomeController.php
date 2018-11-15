@@ -249,30 +249,53 @@ class HomeController extends AppController
     public function actionViewExamFee()
     {
         $examSubjects = StudentExamSubject::findByStudentId($this->studentId, [
-            'resultType' => ModelCache::RETURN_TYPE_OBJECT,
-            'resultCount' => ModelCache::RETURN_ALL
+            'selectCols' => ['student_exam_subject.*', 'subject.name as subjectName'],
+            'resultCount' => ModelCache::RETURN_ALL,
+            'joinWithSubject' => 'innerJoin',
+            'orderBy' => ['subject.name' => SORT_ASC]
         ]);
         
         if(empty($examSubjects)){
             return $this->redirect(['pay-exam-fee']);
         }
         
-        return $this->render('partials/exam/_view_exam_fee');
+        return $this->render('partials/exam/_view_exam_fee', [
+            'examSubjects' => $examSubjects,
+            'studentModel' => $this->_studentModel
+        ]);
     }
     
     public function actionPayExamFee()
     {
         $examSubjects = StudentExamSubject::findByStudentId($this->studentId, [
-            'resultType' => ModelCache::RETURN_TYPE_OBJECT,
             'resultCount' => ModelCache::RETURN_ALL
         ]);
         
-        
         $studentSubjects = StudentSubject::getStudentSubject($this->studentId);
-        
+        $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
         $model = new ExamFeeForm;
-        $model->aadhar_no = $this->_studentModel->aadhaar_number;
-        print"<pre>";var_dump($studentSubjects, $examSubjects);die;
+        
+        if(Yii::$app->request->isPost){
+            $postData = Yii::$app->request->post();
+            $submittedSubjects = $postData['ExamFeeForm']['subject'];
+            $selectedSubjects = [];
+            foreach ($submittedSubjects as $key => $value) {
+                if(!empty($value)){
+                    $selectedSubjects[] = $value;
+                }
+            }
+            if(empty($selectedSubjects)){
+                throw new \components\exceptions\AppException('Please select atleast one subject.');
+            }
+            if(!$model->save([
+                'studentId' => $this->studentId,
+                'selectedSubjects' => $selectedSubjects
+            ])){
+                throw new \components\exceptions\AppException('Oops!! Some error occured while saving the exam subject.');
+            }
+            
+            return $this->redirect(['view-exam-fee']);
+        }
         return $this->render('partials/exam/_exam_fee_form', [
             'model' => $model,
             'examSubjects' => $examSubjects,

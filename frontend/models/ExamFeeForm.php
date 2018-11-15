@@ -2,6 +2,8 @@
 
 namespace frontend\models;
 
+use common\models\StudentExamSubject;
+
 /**
  * Description of HallTicketForm
  *
@@ -9,8 +11,7 @@ namespace frontend\models;
  */
 class ExamFeeForm extends \yii\base\Model 
 {
-    public $subjects;
-    public $aadhar_no;
+    public $subject;
     
     
     /**
@@ -19,8 +20,25 @@ class ExamFeeForm extends \yii\base\Model
     public function rules()
     {
         return [
-            [['subjects', 'aadhar_no'], 'required'],
+            [['subject'], 'integer'],
         ];
+    }
+    
+    public function save($params)
+    {
+        if(empty($params)){
+            return false;;
+        }
+        
+        StudentExamSubject::deleteAll('student_id =:studentId', ['studentId' => $params['studentId']]);
+        foreach ($params['selectedSubjects'] as $key => $selectedSubject) {
+            $studentExamSubjectModel = new StudentExamSubject;
+            $studentExamSubjectModel->student_id = $params['studentId'];
+            $studentExamSubjectModel->subject_code = $selectedSubject;
+            $studentExamSubjectModel->save();
+        }
+        
+        return true;
     }
 }
 
