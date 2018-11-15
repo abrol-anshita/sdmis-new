@@ -1,5 +1,6 @@
 <?php
 use common\models\Student;
+$this->title = 'Dashboard'
 ?>
 
 
