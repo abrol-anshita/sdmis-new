@@ -14,13 +14,7 @@ $this->title = 'Registration for April 2019 Examination';
                                     <div class="inner__wrapper__main">
                                         <div class="login__content is__form mt-5 mb-5">
 
-                                            <h3 class="login__content-form-title">Enter Your 11 digit Reference No. or 12 digit Enrolment No.</h3>
-                                            <div class="form-group field-checkstatus-email has-success">
-                                                <label class="is__form__label is__form__label__required" for="reference-no"><label class="is__form__label">Reference No</label></label>
-                                                <div class="input-icon"><i class="fa fa-envelope"></i><input type="text" id="reference-no" class="form-control is__form__field" name="" autofocus="" placeholder="Reference No" aria-invalid="false"> </div> 
-
-                                                <p class="help-block help-block-error"></p>
-                                            </div>        <span class="text-center d-block">OR</span>
+                                            <h3 class="login__content-form-title">Enter Your 12 digit Enrolment No.</h3> 
                                             <div class="form-group field-checkstatus-reference_no">
                                                 <label class="is__form__label is__form__label__required" for="enrolment-no"><label class="is__form__label">Enrolment No</label></label>
                                                 <div class="input-icon"><i class="fa fa-file"></i><input type="text" id="enrolment-no" class="form-control is__form__field" autofocus="" placeholder="Enrolment No"> </div> 
@@ -30,10 +24,11 @@ $this->title = 'Registration for April 2019 Examination';
                                             <div class="is__button__container">
                                                 <button type="reset" class="button button--right-res-full button--small button--radius blue" name="reset-button" href="">Reset</button>            
                                                 <button type="submit" class="button blue button--small button--block button--radius" name="login-button">Submit</button>        
-                                            </div> 
-                                        </div>
-                                        <p class="note"><strong>Note:</strong> Many Services are provdided on the basis of Aadhaar No, so a learner should have Aadhaar No for Registration.Aadhaar No is also required for accessing the Digital document i.e Digital Marksheet and Digital Certificates. So kindly provide the correct Aadhaar No.</p>
-                                          <div class="data--table">
+                                            </div>
+                                            <div class="form-group section__inline mt-4"> 
+                                                <a href="/registration/check-admission-status">Click here to check Enrolment No</a>        </div>
+                                            </div>
+                                        <div class="data--table">
                                             <table class="table table-bordered table-responsive"> 
                                                 <tbody>
                                                     <tr>
