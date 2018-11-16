@@ -20,15 +20,15 @@ class Enrollment
 {
 
     public $error;
-    
+
     public function init($studentId, $status = NULL, $perview = FALSE)
     {
         $studentModel = $this->validateModel($studentId);
         $output = $this->generate($studentModel, $status, $perview);
         if (empty($output) || empty($output['enrollment'])) {
-            throw new AppException((!empty($this->error) ? $this->error : "Oops! Something went wrong while creating enrollment number."));
+            throw new AppException("Oops! Something went wrong while creating enrollment number.");
         }
-        
+
         return $output;
     }
 
@@ -52,17 +52,27 @@ class Enrollment
         }
 
         $enrollment = $this->getUniqueEnrollment($studentModel, $enrollment);
+
+        //check enrollment length
+        if (strlen($enrollment) < 12 || strlen($enrollment) > 12) {
+            throw new AppException('Oops! Server raise error while creating enrollment.');
+        }
+
         if ($preview) {
             return [
                 'enrollment' => $enrollment
             ];
         }
-        
+
+        if (empty($enrollment) || empty($status)) {
+            throw new AppException('Oops! Server raise error while creating enrollment.');
+        }
+
         try {
 
             $studentModel->application_status = $status;
             $studentModel->enrollment_no = $enrollment;
-            if ($studentModel->save(TRUE, ['application_status','enrollment_no'])) {
+            if ($studentModel->save(TRUE, ['application_status', 'enrollment_no'])) {
                 $examOnDemandModel = ExamOnDemand::findByStudentId($studentModel->id, ['resultCount' => ModelCache::RETURN_ALL]);
                 if ($examOnDemandModel !== NULL) {
                     foreach ($examOnDemandModel as $examOnDemand) {
@@ -91,21 +101,24 @@ class Enrollment
                         }
                     }
                 }
-                
+
                 (new \common\models\StudentActivity)->saveLog([
                     'student_id' => $studentModel->id,
                     'application_status' => $studentModel->application_status,
                     'user_by' => (!\Yii::$app->user->isGuest) ? \Yii::$app->user->id : NULL
                 ]);
             }
+            else {
+                throw new AppException(\components\Helper::convertModelErrorsToString($studentModel->errors));
+            }
         }
         catch (\yii\db\Exception $e) {
-            throw new AppException('Oops! Duplicate enrollment issue :'. $e->getMessage());
+            throw new AppException('Oops! Duplicate enrollment issue :' . $e->getMessage());
         }
         catch (\Exception $ex) {
             throw new AppException($ex->getMessage());
         }
-        
+
         return [
             'enrollment' => $studentModel->enrollment_no
         ];
@@ -115,7 +128,7 @@ class Enrollment
     {
         $model = Student::findById($studentId, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
         if ($model == NULL) {
-           throw new AppException("Oops! You trying to access student doesn't exist or deleted.");
+            throw new AppException("Oops! You trying to access student doesn't exist or deleted.");
         }
         return $model;
     }

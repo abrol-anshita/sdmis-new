@@ -142,6 +142,7 @@ class Enrollment
     {
         $buildStr = $this->build($studentModel, $studyCenterModel);
         $enrollment = $this->buildEnrollment($studentModel, $studyCenterModel['study_center_id'], $buildStr);
+
         $three = substr($enrollment, -3);
         if ($three > 500 && $studentModel->block_code == Block::STREAM_1BLOCK_1_CODE) {
             $number = $this->findEmptyNumber($studentModel, $studyCenterModel['study_center_id'], 1, 499);
@@ -150,21 +151,27 @@ class Enrollment
             }
         }
         elseif ($three < 500 && $studentModel->block_code == Block::STREAM_1BLOCK_2_CODE) {
-            $number = $this->findEmptyNumber($studentModel, $studyCenterModel['study_center_id'], 500, 999);
+            $number = $this->findEmptyNumber($studentModel, $studyCenterModel['study_center_id'], 501, 999);
             if (!$number && $number > 0) {
                 $enrollment = $buildStr . '' . $number;
             }
         }
 
         $enrollment = $this->getUniqueEnrollment($studentModel, $studyCenterModel['study_center_id'], $enrollment);
+
+        //check enrollment length
+        if (strlen($enrollment) < 12 || strlen($enrollment) > 12) {
+            throw new AppException('Oops! Server raise error while creating enrollment.');
+        }
+
         if ($preview) {
             return [
                 'studyCenterId' => $studyCenterModel['study_center_id'],
                 'enrollment' => $enrollment
             ];
         }
-        
-        if(empty($enrollment)) {
+
+        if (empty($enrollment) || empty($status) || empty($studyCenterModel['study_center_id'])) {
             throw new AppException('Oops! Server raise error while creating enrollment.');
         }
 
@@ -200,12 +207,15 @@ class Enrollment
                     'user_by' => (!\Yii::$app->user->isGuest) ? \Yii::$app->user->id : NULL
                 ]);
             }
+            else {
+                throw new AppException(\components\Helper::convertModelErrorsToString($studentModel->errors));
+            }
         }
         catch (\yii\db\Exception $e) {
-            throw new AppException('Oops! Duplicate enrollment issue:'. $e->getMessage());
+            throw new AppException('Oops! Duplicate enrollment issue:' . $e->getMessage());
         }
         catch (\Exception $ex) {
-            throw new AppException($ex->getMessage());
+            throw new AppException('Oops! Enrollment issue :' . $ex->getMessage());
         }
 
         return [

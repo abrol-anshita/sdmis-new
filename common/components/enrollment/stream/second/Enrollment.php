@@ -32,13 +32,13 @@ class Enrollment
 
             $output = $this->generate($studentModel, $studentStudyCenter, $status, $perview);
             if (empty($output) || empty($output['enrollment'])) {
-                throw new AppException((!empty($this->error) ? $this->error : "Oops! Something went wrong while creating enrollment number."));
+                throw new AppException("Oops! Something went wrong while creating enrollment number.");
             }
             return $output;
         }
 
         if (empty($output) || empty($output['enrollment'])) {
-            throw new AppException((!empty($this->error) ? $this->error : "Oops! Something went wrong while creating enrollment number."));
+            throw new AppException("Oops! Something went wrong while creating enrollment number.");
         }
         
         return $output;
@@ -98,6 +98,12 @@ class Enrollment
         }
         
         $enrollment = $this->getUniqueEnrollment($studentModel, $enrollment);
+        
+        //check enrollment length
+        if (strlen($enrollment) < 12 || strlen($enrollment) > 12) {
+            throw new AppException('Oops! Server raise error while creating enrollment.');
+        }
+        
         if ($preview) {
             return [
                 'studyCenterId' => $studyCenterModel['study_center_id'],
@@ -105,7 +111,7 @@ class Enrollment
             ];
         }
         
-        if(empty($enrollment)) {
+        if(empty($enrollment) || empty($status) || empty($studyCenterModel['study_center_id'])) {
             throw new AppException('Oops! Server raise error while creating enrollment.');
         }
 
@@ -128,6 +134,9 @@ class Enrollment
                     'application_status' => $studentModel->application_status,
                     'user_by' => (!\Yii::$app->user->isGuest) ? \Yii::$app->user->id : NULL
                 ]);
+            }
+            else {
+               throw new AppException(\components\Helper::convertModelErrorsToString($studentModel->errors));
             }
         }
         catch (\yii\db\Exception $e) {
