@@ -678,8 +678,7 @@ class StudentController extends \backend\controllers\AdminController
         $transaction = \Yii::$app->db->beginTransaction();
         try {
             
-            //Check 
-            if ($model->application_status == Student::APPLICATION_STATUS_APPROVED || $model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
+            if ($applicationStatus == Student::APPLICATION_STATUS_APPROVED || $applicationStatus == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
                 //Generate Student Roll Number
                 if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasNepiaMakerRole()) {
 
