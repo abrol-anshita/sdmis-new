@@ -50,6 +50,14 @@ class FeeDetail extends BaseFeeDetail
     const CHANGE_DISABILITY_FEE = 26;
     const CHANGE_GENDER_FEE = 27;
     const CHANGE_STUDY_CENTER = 28;
+    const PUBLIC_EXAM_FEE_PER_SUBJECT = 29;
+    const PUBLIC_EXAM_PRACTICAL_FEE_PER_SUBJECT = 30;
+    const PUBLIC_EXAM_LATE_FEE = 31;
+    
+    const PUBLIC_EXAM_LATE_FEE_PER_SUBJECT = 100;
+    const PUBLIC_EXAM_LATE_FEE_CONSOLIDATED = 1500;
+    const PUBLIC_EXAM_LATE_FEE_DAYS = 7;
+    
     
     
     /**
@@ -176,7 +184,10 @@ class FeeDetail extends BaseFeeDetail
             self::EXAM_FEE_PER_SUBJECT => 'Exam fees',
             self::ADDITIONAL_FEE_PER_SUBJECT => 'Additional/Change of subject fees',
             self::PRACTICAL_FEE_PER_SUBJECT => 'Practical fees',
-            self::CHANGE_EXAMC_ENTER => 'Change of exam center'
+            self::CHANGE_EXAMC_ENTER => 'Change of exam center',
+            self::PUBLIC_EXAM_FEE_PER_SUBJECT => 'Public Exam fees',
+            self::PUBLIC_EXAM_PRACTICAL_FEE_PER_SUBJECT => 'Public Exam Practical fees',
+            self::PUBLIC_EXAM_LATE_FEE => 'Public Exam Late Fees'
         ];
     }
     

@@ -53,7 +53,7 @@ $this->title = 'Exam Fee Details';
                                                     </tr> 
                                                     <tr>
                                                         <td><strong>Total Exam Fees</strong></td>  
-                                                        <td><?= '2000'; ?></td>  
+                                                        <td><?= $fee['totalFees']; ?></td>  
                                                     </tr>
                                                 </tbody>
                                             </table>

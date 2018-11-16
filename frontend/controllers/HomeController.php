@@ -9,6 +9,7 @@ use common\models\caching\ModelCache;
 use common\models\StudentSubject;
 use frontend\models\ExamFeeForm;
 use common\models\StudentFee;
+use common\models\ExamBlockDate;
 
 /**
  * Description of HomeController
@@ -249,28 +250,46 @@ class HomeController extends AppController
     
     public function actionViewExamFee()
     {
+        $activeExamBlock = ExamBlockDate::getActiveExamBlock();
+        
+        if(empty($activeExamBlock)){
+            throw new \components\exceptions\AppException('Oops!! No active exam block found');
+        }
+        
         $examSubjects = StudentExamSubject::findByStudentId($this->studentId, [
             'selectCols' => ['student_exam_subject.*', 'subject.name as subjectName'],
             'resultCount' => ModelCache::RETURN_ALL,
             'joinWithSubject' => 'innerJoin',
-            'orderBy' => ['subject.name' => SORT_ASC]
+            'orderBy' => ['subject.name' => SORT_ASC],
+            'academicYearCode' => $activeExamBlock['academic_year_code'],
+            'blockCode' => $activeExamBlock['block_code']
         ]);
         
         if(empty($examSubjects)){
             return $this->redirect(['pay-exam-fee']);
         }
-        StudentExamSubject::calculateExamFee($this->studentId);
         StudentFee::calculateExamFee($this->studentId);
+        $fee = StudentFee::getStudentExamFee($this->studentId);
+        
         return $this->render('partials/exam/_view_exam_fee', [
             'examSubjects' => $examSubjects,
-            'studentModel' => $this->_studentModel
+            'studentModel' => $this->_studentModel,
+            'fee' => $fee
         ]);
     }
     
     public function actionPayExamFee()
     {
+        $activeExamBlock = ExamBlockDate::getActiveExamBlock();
+        
+        if(empty($activeExamBlock)){
+            throw new \components\exceptions\AppException('Oops!! No active exam block found');
+        }
+        
         $examSubjects = StudentExamSubject::findByStudentId($this->studentId, [
-            'resultCount' => ModelCache::RETURN_ALL
+            'academicYearCode' => $activeExamBlock['academic_year_code'],
+            'blockCode' => $activeExamBlock['block_code'],
+            'resultCount' => ModelCache::RETURN_ALL,
         ]);
         
         $studentSubjects = StudentSubject::getStudentSubject($this->studentId);
@@ -291,7 +310,8 @@ class HomeController extends AppController
             }
             if(!$model->save([
                 'studentId' => $this->studentId,
-                'selectedSubjects' => $selectedSubjects
+                'selectedSubjects' => $selectedSubjects,
+                'activeExamBlock' => $activeExamBlock
             ])){
                 throw new \components\exceptions\AppException('Oops!! Some error occured while saving the exam subject.');
             }
