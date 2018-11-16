@@ -200,6 +200,7 @@ class StudentFee extends BaseStudentFee
             $uniqueExamCenters = array_unique($examcenters);
             $countExamCenterChange = count($uniqueExamCenters) - 1;
         }
+        $countExamCenterChange = 0;
         if($studentModel->stream_code >= Stream::STREAM_3CODE && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES){
             $changeSubjectCount = 0;
         }
@@ -622,7 +623,7 @@ class StudentFee extends BaseStudentFee
             $uniqueExamCenters = array_unique($examcenters);
             $countExamCenterChange = \yii\helpers\ArrayHelper::isIn($postExamCenter, $uniqueExamCenters) ? 0 : 1;
         }
-        
+        $countExamCenterChange = 0;
         if (Yii::$app->student->identity->stream_code == 3 || Yii::$app->student->identity->stream_code == 4) {
             foreach ($feeDetail as $value) {
                 
