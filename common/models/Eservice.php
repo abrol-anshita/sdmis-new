@@ -129,19 +129,6 @@ class Eservice extends BaseEservice {
         return $eservices;
     }
 
-    public static function checkMaximumSubjectValidation($mainSubjectsCount, $tocSubjectsCount) {
-        $courseCode = Yii::$app->student->identity->course_code;
-        if (Yii::$app->student->identity->part_admission == ListType::PART_ADMISSION_NO) {
-            $courseMaxSubjects = Course::getCourseMaximumSubjects($courseCode);
-        } else {
-            $courseMaxSubjects = Course::getCoursePartAdmissionMaxSubjects($courseCode);
-        }
-        if ($mainSubjectsCount + $tocSubjectsCount > $courseMaxSubjects) {
-            return false;
-        }
-        return true;
-    }
-
     public static function calculateEserviceFees($eserviceId, $noOfUnits, $deliveryType = null) {
         $feeDetails = EserviceDetail::findByEserviceId($eserviceId);
         $totalFees = $noOfUnits * $feeDetails['fee'];

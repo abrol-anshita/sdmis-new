@@ -39,6 +39,9 @@ class ListType extends BaseListType
     const GENERAL_CATEGORY = 1;
     const OBC_CATEGORY = 4;
     const DISABILITY_NOT_APPLICABLE = 33;
+    const PREV_QUAL_X = 132;
+    const PREV_QUAL_XII = 134;
+    const PREV_QUAL_MORE_XII = 135;
 
     /**
      * @inheritdoc

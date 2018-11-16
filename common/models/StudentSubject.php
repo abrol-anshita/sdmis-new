@@ -169,4 +169,22 @@ class StudentSubject extends BaseStudentSubject
         }
         return $list;
     }
+    
+    public static function getStudentSubjectByCourseGroup($studentId)
+    {
+        $studentSubject =  self::find()
+                ->select(['COUNT(student_subject.subject_code) AS cnt, course_group_id'])
+                ->where('student_subject.student_id=:studentId', [':studentId' => $studentId])
+                ->groupBy(['course_group_id'])        
+                ->asArray()
+                ->all();
+        $list = [];
+        if ($studentSubject !== NULL) {
+            foreach ($studentSubject as $value) {
+                $list[$value['course_group_id']] = $value['cnt'];
+            }
+        }
+       
+        return $list;
+    }
 }

@@ -115,10 +115,10 @@ class StudentEservice extends BaseStudentEservice
             foreach($otherDetails as $key => $val){
                 try{
                     $eserviceId = $val->eservice_id;
-                    if($eserviceId == Eservice::ADD_SUBJECT){
-                        $subjectCodes[] =  $val->updated_details;
-                         $status = 1;
-                    }
+//                    if($eserviceId == Eservice::ADD_SUBJECT){
+//                        $subjectCodes[] =  $val->updated_details;
+//                         $status = 1;
+//                    }
                     $model = new StudentEservice();
                     $model->eservice_id = $val->eservice_id;
                     $model->student_id = $val->student_id;
@@ -136,9 +136,9 @@ class StudentEservice extends BaseStudentEservice
                     if($model->save()){
                         $studentEserviceId = $model->id;
                         self::generateRequestId($val->eservice_id, $studentEserviceId);
-                        if($eserviceId == Eservice::ADD_SUBJECT){
-                            self::addSubjects($subjectCodes, $studentId);
-                        }
+//                        if($eserviceId == Eservice::ADD_SUBJECT){
+//                            self::addSubjects($subjectCodes, $studentId);
+//                        }
                         if($eserviceId == Eservice::STUDY_CENTER_CHANGE){
                             StudyCenterSeat::calculateScSeats($val->updated_details,$studentId);
                         }
@@ -155,7 +155,7 @@ class StudentEservice extends BaseStudentEservice
         }
     }
     
-    private static function addSubjects($subjectCodes, $studentId){
+    public static function addSubjects($subjectCodes, $studentId){
         foreach($subjectCodes as $subjectCode){
             $data = array();
             $data['studentId'] = $studentId;
