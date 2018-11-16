@@ -1,8 +1,20 @@
 <?php
 
 use yii\helpers\Url;
+use yii\helpers\Html;
+use yii\bootstrap\ActiveForm;
 
 $this->title = 'Exam Fee Details';
+?>
+<?php
+$form = ActiveForm::begin([
+            'action' => ['/payment/payu-examfee-payment'],
+            'id' => 'PayExamFeeForm',
+            'options' => [
+                'class' => 'widget__wrapper-searchFilter',
+                'autocomplete' => 'off'
+            ],
+        ]);
 ?>
 <div class="page-bodySection">
     <div class="student-dashboard">
@@ -58,6 +70,35 @@ $this->title = 'Exam Fee Details';
                                                 </tbody>
                                             </table>
                                         </div>
+                                        <div class="is__review-section">
+                                            <div class="is__review-section--title"><span class="text">Payment Mode</span></div> 
+                                            <ul class="is__review-section__payment-mode">
+                                                <li class="is__form is__form__check-inc">
+                                                    <div class="radio pull-left">
+                                                        <label>
+                                                            <input name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio" checked>
+                                                            <span for="exampleRadios1">UBI</span>
+                                                        </label>
+                                                    </div>
+                                                </li>
+                                                <li class="is__form is__form__check-inc">
+                                                    <div class="radio pull-left">
+                                                        <label>
+                                                            <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
+                                                            <span for="exampleRadios2">IDBI</span>
+                                                        </label>
+                                                    </div>
+                                                </li>
+                                                <li class="is__form is__form__check-inc">
+                                                    <div class="radio pull-left">
+                                                        <label>
+                                                            <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
+                                                            <span for="exampleRadios2">HDFC</span>
+                                                        </label>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
                                         <div class="row">
                                             <div class="col-12"> 
                                                 <div class="is__button__container is__button__container--right">
@@ -76,3 +117,4 @@ $this->title = 'Exam Fee Details';
         </div>
     </div>
 </div>
+<?php ActiveForm::end(); ?>
