@@ -18,7 +18,7 @@ use components\exceptions\AppException;
 class Enrollment
 {
     public $error;
-    public function init($studentId, $perview = FALSE)
+    public function init($studentId, $status = NULL, $perview = FALSE)
     {
         $output = [];
         $studentModel = $this->validateModel($studentId);
@@ -30,13 +30,11 @@ class Enrollment
                 continue;
             }
 
-            $output = $this->generate($studentModel, $studentStudyCenter, $perview);
+            $output = $this->generate($studentModel, $studentStudyCenter, $status, $perview);
             if (empty($output) || empty($output['enrollment'])) {
                 throw new AppException((!empty($this->error) ? $this->error : "Oops! Something went wrong while creating enrollment number."));
             }
-            else {
-                return $output;
-            }
+            return $output;
         }
 
         if (empty($output) || empty($output['enrollment'])) {
@@ -87,7 +85,7 @@ class Enrollment
     }
 
     
-    public function generate($studentModel, $studyCenterModel, $preview = FALSE)
+    public function generate($studentModel, $studyCenterModel, $status, $preview = FALSE)
     {
         $buildStr = $this->build($studentModel);
         $enrollment = $this->buildEnrollment($studentModel, $buildStr);
@@ -106,18 +104,29 @@ class Enrollment
                 'enrollment' => $enrollment
             ];
         }
+        
+        if(empty($enrollment)) {
+            throw new AppException('Oops! Server raise error while creating enrollment.');
+        }
 
         try {
 
+            $studentModel->application_status = $status;
             $studentModel->enrollment_no = $enrollment;
             $studentModel->study_center_id = $studyCenterModel['study_center_id'];
-            if ($studentModel->save(TRUE, ['enrollment_no', 'study_center_id'])) {
+            if ($studentModel->save(TRUE, ['application_status', 'enrollment_no', 'study_center_id'])) {
                 StudyCenterSeat::updateAll([
                     'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
                         ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
                     ':studyCenterId' => $studyCenterModel['study_center_id'],
                     ':streamCode' => $studentModel->stream_code,
                     ':blockCode' => $studentModel->block_code,
+                ]);
+                
+                (new \common\models\StudentActivity)->saveLog([
+                    'student_id' => $studentModel->id,
+                    'application_status' => $studentModel->application_status,
+                    'user_by' => (!\Yii::$app->user->isGuest) ? \Yii::$app->user->id : NULL
                 ]);
             }
         }

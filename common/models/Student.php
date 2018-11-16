@@ -380,22 +380,22 @@ class Student extends BaseStudent implements IdentityInterface
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['mobileNo' => $mobileNo], $params));
     }
     
-    public function assignEnrollment($preview = FALSE)
+    public function assignEnrollment($status, $preview = FALSE)
     {
         try {
             if ($this->stream_code === Stream::STREAM_1CODE) {
                 $enrollment = new \common\components\enrollment\stream\first\Enrollment;
-                $output = $enrollment->init($this->id, $preview);
+                $output = $enrollment->init($this->id, $status, $preview);
                 return ($preview) ? $output : TRUE;
             }
             elseif ($this->stream_code === Stream::STREAM_2CODE) {
                 $enrollment = new \common\components\enrollment\stream\second\Enrollment;
-                $output = $enrollment->init($this->id, $preview);
+                $output = $enrollment->init($this->id, $status, $preview);
                 return ($preview) ? $output : TRUE;
             }
             else {
                 $enrollment = new \common\components\enrollment\stream\others\Enrollment;
-                $output = $enrollment->init($this->id, $preview);
+                $output = $enrollment->init($this->id, $status, $preview);
                 return ($preview) ? $output : TRUE;
             }
         }
