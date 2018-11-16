@@ -37,6 +37,10 @@ class EserviceController extends AppController
         if ($streamCode == \common\models\Stream::STREAM_2CODE) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
+        $payStatus = Yii::$app->student->identity->pay_status;
+        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
         $model = new \common\models\Eservice;
         $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
