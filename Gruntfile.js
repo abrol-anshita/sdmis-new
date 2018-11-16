@@ -83,7 +83,8 @@ module.exports = function (grunt) {
                         "backend/web/static/dev/js/examcenter/admin-exam-center.js",
                         "backend/web/static/dev/js/exam/attendance.js",
                         "backend/web/static/dev/js/exam/exam-center.js",
-                        "backend/web/static/dev/js/student-eservice/student-eservice.js"
+                        "backend/web/static/dev/js/student-eservice/student-eservice.js",
+                        "backend/web/static/dev/js/report/account.js"
                     ],
                     'frontend/web/static/dist/deploy/app.min.js': [
                         "frontend/web/static/dist/plugins/jquery/js/jquery.min.js",

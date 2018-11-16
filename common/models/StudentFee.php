@@ -750,5 +750,16 @@ class StudentFee extends BaseStudentFee
         
         return TRUE;
     }
+    
+    public static function getPaymentModules()
+    {
+        return [
+            self::MODULE_REGISTRATION => 'Registrations',
+            self::MODULE_SHORT_FEE => 'Short Fees',
+            self::MODULE_E_SERVICES => 'E Services',
+            self::MODULE_RE_APPEAR => 'Re Appear',
+            self::MODULE_ONDEMAND_BOOK => 'On Demand Book'
+        ];
+    }
 
 }
