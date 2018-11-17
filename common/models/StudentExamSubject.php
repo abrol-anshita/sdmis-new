@@ -88,7 +88,16 @@ class StudentExamSubject extends BaseStudentExamSubject
             'studentId' => $studentId,
             'module' => StudentFee::MODULE_EXAM_FEE
         ]);
-        if($examFeeStatusPaid){
+        
+        $activeExamBlock = ExamBlockDate::getActiveExamBlock();
+        
+        if(empty($activeExamBlock)){
+            throw new \components\exceptions\AppException('Oops!! No active exam block found');
+        }
+        $currentDateTime = date('Y-m-d H:i:s');
+        $startDateTime = date('Y-m-d 24:00:00', strtotime($activeExamBlock['start_date']));
+        
+        if($examFeeStatusPaid || $startDateTime > $currentDateTime ){
             return false;
         }
         $studentModel = Student::findById($studentId);
