@@ -92,6 +92,11 @@ class StudentExamSubject extends BaseStudentExamSubject
             return false;
         }
         $studentModel = Student::findById($studentId);
+        
+        if($studentModel['pay_status'] == Student::PAY_STATUS_UNPAID 
+                || !in_array($studentModel['application_status'], [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])){
+            return false;
+        }
         if($studentModel['stream_code'] == Stream::STREAM_1CODE){
             if($studentModel['block_code'] == Block::BLOCK_1CODE){
                 return true;
