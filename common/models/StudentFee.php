@@ -754,7 +754,6 @@ class StudentFee extends BaseStudentFee
         }
     }
     
-    
      public static function processAfterPayment($studentFeeId)
     {
         $studentFeesModel = StudentFee::findById($studentFeeId, [
@@ -792,7 +791,6 @@ class StudentFee extends BaseStudentFee
         $days = (int)$later->diff($earlier)->format("%a");
         return $days;
     }
-
 
     public static function calculateExamFee($studentId)
     {
