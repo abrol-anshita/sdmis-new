@@ -39,7 +39,7 @@ class Enrollment
             $first = ($studentStudyCenter['perference'] == 1) ? TRUE : FALSE;
             $total = $this->getTotalOccupiedSheet($studentStudyCenter['study_center_id'], $studentModel);
             $available = $studyCenterSeats['seats_available'] - $total;
-            if($studyCenterSeats['seats_available'] <  500) {
+            if($studyCenterSeats['seats_available'] <=  500) {
                 $studyCenters[] = $studentStudyCenter['study_center_id'];
             }
             
@@ -58,7 +58,7 @@ class Enrollment
         //Retry on those study center whom sheet below 500
         if (!empty($studyCenters) && empty($output)) {
             foreach ($studyCenters as $centerId) {
-                if ($this->getTotalOccupiedSheet($centerId, $studentModel) < 500) {
+                if ($this->getTotalOccupiedSheet($centerId, $studentModel) <= 500) {
                     $centerModel = $this->validateStudyCenterModel($studentId, $centerId);
                     $output = $this->generate($studentModel, $centerModel, $status, FALSE, $perview);
                     if (empty($output['enrollment'])) {
@@ -145,12 +145,12 @@ class Enrollment
 
         $three = substr($enrollment, -3);
         if ($three > 500 && $studentModel->block_code == Block::STREAM_1BLOCK_1_CODE) {
-            $number = $this->findEmptyNumber($studentModel, $studyCenterModel['study_center_id'], 1, 499);
+            $number = $this->findEmptyNumber($studentModel, $studyCenterModel['study_center_id'], 1, 500);
             if (!$number) {
                 $enrollment = $buildStr . '' . $number;
             }
         }
-        elseif ($three < 500 && $studentModel->block_code == Block::STREAM_1BLOCK_2_CODE) {
+        elseif ($three < 501 && $studentModel->block_code == Block::STREAM_1BLOCK_2_CODE) {
             $number = $this->findEmptyNumber($studentModel, $studyCenterModel['study_center_id'], 501, 999);
             if (!$number && $number > 0) {
                 $enrollment = $buildStr . '' . $number;
@@ -174,7 +174,7 @@ class Enrollment
         if (empty($enrollment) || empty($status) || empty($studyCenterModel['study_center_id'])) {
             throw new AppException('Oops! Server raise error while creating enrollment.');
         }
-
+        
         try {
 
             $studentModel->application_status = $status;
