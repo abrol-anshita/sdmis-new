@@ -100,7 +100,7 @@ class StudentSearch extends \common\models\Student
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
-                'pageSize' => Yii::$app->params['paginationLimit']
+                'pageSize' => 1000, // Yii::$app->params['paginationLimit']
             ],
             'sort' => [
                 'attributes' => [
