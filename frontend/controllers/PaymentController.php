@@ -251,7 +251,7 @@ class PaymentController extends HomeController
      * @return type
      * @throws \components\exceptions\AppException
      */
-    public function actionPayuExamfeePayment()
+    public function actionPayuExamFeePayment()
     {
         if(Yii::$app->request->isPost){
             $studentFees = StudentFee::getStudentExamFee($this->studentId);
