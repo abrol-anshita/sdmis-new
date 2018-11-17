@@ -225,7 +225,7 @@ class StudyCenter extends BaseStudyCenter {
         ];
         
         if(Yii::$app->student->identity->disability_id !== 33 || Yii::$app->student->identity->disadvantage_group_id !== 26){
-            $params['isDisabled'] = 1;
+            unset($params['isDisabled']);
         }
         
         if(Yii::$app->student->identity->gender == 'male'){

@@ -56,9 +56,10 @@
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/exam/exam-center.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/exam/attendance.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/student-eservice/student-eservice.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/report/account.js"></script>
 <?php endif; ?>
     
 <script type="text/javascript">
-    var baseHttpPath = '<?= \yii\helpers\Url::base(TRUE) ?>';
+    var baseHttpPath = '<?= \yii\helpers\Url::base(\Yii::$app->params['httpProtocol']) ?>';
     var staticPath = '<?= \Yii::$app->params['staticHttpPath'] ?>';
 </script>

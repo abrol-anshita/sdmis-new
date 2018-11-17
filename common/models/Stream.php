@@ -88,6 +88,11 @@ class Stream extends BaseStream
         
         $stream = [];
         foreach ($streams as $list) {
+            if(isset($params['excludeOnDemand']) && $params['excludeOnDemand']) {
+               if($list['code'] == self::STREAM_3CODE || $list['code'] == self::STREAM_4CODE)  {
+                   continue;
+               }
+            }
             if (isset($params['showBlock']) && $params['showBlock'] && $list['code'] == self::STREAM_1CODE) {
                 $stream[Block::STREAM_1BLOCK_1_CODE] = $list['name'] . '- Block 1';
                 $stream[Block::STREAM_1BLOCK_2_CODE] = $list['name'] . '- Block 2';

@@ -437,4 +437,12 @@ class User extends BaseUser implements IdentityInterface
         return $list;
     }
     
+    public static function isMakerOrAdminRights()
+    {
+        if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasNepiaMakerRole()) {
+            return TRUE;
+        }
+        return FALSE;
+    }
+
 }

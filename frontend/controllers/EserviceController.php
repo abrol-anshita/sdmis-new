@@ -37,15 +37,24 @@ class EserviceController extends AppController
         if ($streamCode == \common\models\Stream::STREAM_2CODE) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
+        $payStatus = Yii::$app->student->identity->pay_status;
+        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
         $model = new \common\models\Eservice;
         $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
+        $subjectsCount = \common\models\StudentSubject::getStudentSubjectByCourseGroup($this->studentId);
         $courseGroups = \common\models\CourseGroup::getCourseGroupByCourse(Yii::$app->student->identity->course_code);
+        foreach($courseGroups as $key => $val){
+            $courseGroups[$key]['max_limit'] = $courseGroups[$key]['max_limit'] - $subjectsCount[$val['id']];
+        }
         $newSubjectCount = 0;
         $tocSubjectsCount = count($previousSubjects);
         $existingSubjectsCount = count($alreadyRegisteredSubjects);
         $temp = array();
         if (Yii::$app->request->isPost) {
+            
             $postParams = Yii::$app->request->post();
             $subjects = $postParams['Subjects'];
             $eserviceId = $postParams['eserviceId'];
@@ -53,15 +62,24 @@ class EserviceController extends AppController
                 $this->setErrorMessage('Before payment please select a payment method.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
             }
-
+            
+            // Checking Maximum Limit of the Group
+            foreach($subjects as $key => $val ){
+                if(isset($val['subjects']) && count($val['subjects']) > $val['max_limit'] ){
+                    $this->setErrorMessage("Subjects Choosen in a Group can't be more than Subjects Available");
+                    return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
+                }
+                
+            }
+                
+                
             $temp = $this->_getNewSubjects($subjects);
             $newSubjectsCount = count($temp);
 
             $mainSubjectsCount = $existingSubjectsCount + $newSubjectsCount;
-
             // Check Total Subjects Validation
-            if (!\common\models\Eservice::checkMaximumSubjectValidation($mainSubjectsCount, $tocSubjectsCount)) {
-                $this->setErrorMessage('You can\'t  apply more than 7 subjects including TOC subjects');
+            if (!$this->_checkMaximumSubjectValidation($mainSubjectsCount, $tocSubjectsCount)) {
+                //$this->setErrorMessage('You can\'t  apply more than 7 subjects including TOC subjects');
                 return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
             }
             $registeredSubjectCodes = array_keys($alreadyRegisteredSubjects);
@@ -83,17 +101,29 @@ class EserviceController extends AppController
                 $this->setErrorMessage('Choose at least one subject to add');
                 return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
             }
-
-
             $noOfUnits = count($newSubjectCodes);
 
             $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
-
+            
+            // Extra fees in case of Part Admission or Stream 2
+            if((Yii::$app->student->identity->part_admission == \common\models\ListType::PART_ADMISSION_YES && Yii::$app->student->identity->stream_code == \common\models\Stream::STREAM_1CODE)
+                    || Yii::$app->student->identity->stream_code == \common\models\Stream::STREAM_2CODE){
+                $total_fees = 0;
+                foreach($eserviceFees as $key => $val){
+                    if($key == 'eservice_fee'){
+                        $eserviceFees[$key]['unitRate'] = $eserviceFees[$key]['unitRate'] + 400;
+                        $eserviceFees[$key]['totalFee'] = $eserviceFees[$key]['unitRate'] * $eserviceFees[$key]['noOfUnits'];
+                    }
+                    $total_fees = $total_fees + $eserviceFees[$key]['totalFee'];
+                    $eserviceFees['totalFees'] = $total_fees;
+                }
+            }
+            
             // Save Student Fee & Student Fee Detail
             $feesData = array();
-            $feesData['totalFees'] = $eserviceFees['totalFee'];
-            $feesData['add_subject'] = $eserviceFees;
-
+            $feesData['totalFees'] = $eserviceFees['totalFees'];
+            $feesData[\common\models\FeeDetail::ADD_SUBJECT] = $eserviceFees;
+            
             // Saving in EserviceDetails in Session
             foreach ($newSubjectCodes as $key => $val) {
                 $temp = array();
@@ -107,7 +137,7 @@ class EserviceController extends AppController
             $params['student_fee_id'] = $studentFeeId;
             $params['no_of_units'] = $noOfUnits;
             $params['payment_method'] = $postParams['paymentMethod'];
-            $params['fees'] = $eserviceFees['totalFee'];
+            $params['fees'] = $eserviceFees['totalFees'];
             if (!Yii::$app->session->getIsActive()) {
                 Yii::$app->session->open();
             }
@@ -122,7 +152,27 @@ class EserviceController extends AppController
                     'courseGroups' => $courseGroups
         ]);
     }
-
+    
+    private  function _checkMaximumSubjectValidation($mainSubjectsCount, $tocSubjectsCount) {
+        $courseCode = Yii::$app->student->identity->course_code;
+        if ((Yii::$app->student->identity->previous_qualification_id == \common\models\ListType::PREV_QUAL_X && $courseCode == \common\models\Course::SECONDARY)
+                   || (Yii::$app->student->identity->previous_qualification_id == \common\models\ListType::PREV_QUAL_XII && $courseCode == \common\models\Course::SENIOR_SECONDARY)
+                   || (Yii::$app->student->identity->previous_qualification_id == \common\models\ListType::PREV_QUAL_MORE_XII)) {
+            $courseMaxSubjects = \common\models\Course::getCoursePartAdmissionMaxSubjects($courseCode);
+            $this->setErrorMessage('You can\'t  apply more than 4 subjects including TOC subjects');
+        } else if(Yii::$app->student->identity->part_admission == \common\models\ListType::PART_ADMISSION_YES) {
+            $courseMaxSubjects = \common\models\Course::getCoursePartAdmissionMaxSubjects($courseCode);
+            $this->setErrorMessage('You can\'t  apply more than 4 subjects including TOC subjects');
+        }else {
+            $courseMaxSubjects = \common\models\Course::getCourseMaximumSubjects($courseCode);
+            $this->setErrorMessage('You can\'t  apply more than 7 subjects including TOC subjects');
+        }
+        if ($mainSubjectsCount + $tocSubjectsCount > $courseMaxSubjects) {
+            return false;
+        }
+        return true;
+    }
+    
     private function _getNewSubjects($subjects)
     {
         $temp = array();
@@ -163,7 +213,6 @@ class EserviceController extends AppController
             $paymentType = $postParams['paymentMethod'];
             $eserviceId = $model->document_type;
             $noOfUnits = 1;
-            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
             $params = [];
             $studentData = [];
 

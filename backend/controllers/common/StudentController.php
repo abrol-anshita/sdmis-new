@@ -9,8 +9,8 @@ use common\models\Student;
 use common\models\Stream;
 use common\models\Permission;
 use common\models\StudentActivity;
-use common\components\enrollment\stream\first\Enrollment;
 use components\Security;
+
 /**
  * Description of StudentController
  *
@@ -299,13 +299,7 @@ class StudentController extends \backend\controllers\AdminController
     {
 
         if (!\Yii::$app->user->hasAdminRole() 
-                && !\Yii::$app->user->hasSubAdminRole() 
-                && !\Yii::$app->user->hasVerifierRole() 
-                && !\Yii::$app->user->hasMakerRole() 
-                && !\Yii::$app->user->hasOnDemandCheckerRole() 
-                && !\Yii::$app->user->hasOnDemandMakerRole()
-                && !\Yii::$app->user->hasNepiaCheckerRole() 
-                && !\Yii::$app->user->hasNepiaMakerRole()) {
+                && !\Yii::$app->user->hasSubAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
@@ -605,8 +599,7 @@ class StudentController extends \backend\controllers\AdminController
                 $transaction->rollBack();
                 $messages[] = "Student :- $studentModel->name raised error:-" . $ex->getMessage();
                 continue;
-            }
-           
+            } 
         }
 
         return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
@@ -678,47 +671,41 @@ class StudentController extends \backend\controllers\AdminController
         $transaction = \Yii::$app->db->beginTransaction();
         try {
             
-            //Check 
-            if ($model->application_status == Student::APPLICATION_STATUS_APPROVED || $model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
+            if ($applicationStatus == Student::APPLICATION_STATUS_APPROVED || $applicationStatus == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
+
                 //Generate Student Roll Number
-                if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasNepiaMakerRole()) {
+                if (empty($model->enrollment_no) && \common\models\User::isMakerOrAdminRights()) {
+                    $model->assignEnrollment($applicationStatus);
 
-                    if (empty($model->enrollment_no)) {
-
-                        $model->assignEnrollment($applicationStatus);
-
-                        $message = 'Admission confirmed';
-                        $type = \common\models\Notification::TYPE_CONFIRM_ADMISSION;
-                        if ($model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
-                            $message = 'Admission provisionally confirmed';
-                            $type = \common\models\Notification::TYPE_PROVISIONAL_CONFIRM_ADMISSION;
-                        }
-
-                        $data = [
-                            'student_id' => $model->id,
-                            'type' => $type,
-                            'message' => isset($postParams['message']) && !empty($postParams['message']) ? $postParams['message'] : $message,
-                            'user_created_by' => Yii::$app->user->id
-                        ];
-                        (new \common\models\Notification)->saveNotification($data);
+                    $message = 'Admission confirmed';
+                    $type = \common\models\Notification::TYPE_CONFIRM_ADMISSION;
+                    if ($model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
+                        $message = 'Admission provisionally confirmed';
+                        $type = \common\models\Notification::TYPE_PROVISIONAL_CONFIRM_ADMISSION;
                     }
+
+                    $data = [
+                        'student_id' => $model->id,
+                        'type' => $type,
+                        'message' => isset($postParams['message']) && !empty($postParams['message']) ? $postParams['message'] : $message,
+                        'user_created_by' => Yii::$app->user->id
+                    ];
+                    (new \common\models\Notification)->saveNotification($data);
                 }
             }
             else {
                 $model->application_status = $applicationStatus;
                 if ($model->save(TRUE, ['application_status'])) {
-                    if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasNepiaCheckerRole()) {
-                        $message = 'Admission Verified';
-                        $type = \common\models\Notification::TYPE_VERIFIED_ADMISSION;
+                    $message = 'Admission Verified';
+                    $type = \common\models\Notification::TYPE_VERIFIED_ADMISSION;
 
-                        $data = [
-                            'student_id' => $model->id,
-                            'type' => $type,
-                            'message' => isset($postParams['message']) && !empty($postParams['message']) ? $postParams['message'] : $message,
-                            'user_created_by' => Yii::$app->user->id
-                        ];
-                        (new \common\models\Notification)->saveNotification($data);
-                    }
+                    $data = [
+                        'student_id' => $model->id,
+                        'type' => $type,
+                        'message' => isset($postParams['message']) && !empty($postParams['message']) ? $postParams['message'] : $message,
+                        'user_created_by' => Yii::$app->user->id
+                    ];
+                    (new \common\models\Notification)->saveNotification($data);
                 }
             }
 

@@ -114,9 +114,9 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                             <?php foreach ($courseGroups as $courseGroup): ?>
 
                                                 <div class="col-12 col-md-4">
-                                                    <div class="form-group">
+                                                    <div class="form-group select-row">
                                                         <label class="is__form__label " for="course_group">
-                                                            <span class="is__form__label--title"><?= $courseGroup['course_group'] ?> - Maximum Subjects <?= $courseGroup['max_limit'] ?></span></label>
+                                                            <span class="is__form__label--title"><?= $courseGroup['course_group'] ?> - Subjects Available <?= $courseGroup['max_limit'] ?></span></label>
                                                         <div class="chsn-noSearch">
                                                             <?=
                                                             yii\bootstrap\Html::hiddenInput("Subjects[$i][course_group_id]", $courseGroup['id'], [
@@ -124,17 +124,35 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                                 'class' => 'c9n-ippt',
                                                             ]);
                                                             ?>
+                                                            <?=
+                                                            yii\bootstrap\Html::hiddenInput("Subjects[$i][max_limit]", $courseGroup['max_limit'], [
+                                                                'autofocus' => false,
+                                                                'class' => 'c9n-ippt',
+                                                            ]);
+                                                            ?>
                                                             <?php
                                                             $multiple = false;
+                                                            $disabled = false;
                                                             if ($courseGroup['max_limit'] > 1) {
                                                                 $multiple = true;
                                                             }
+                                                            
+                                                            if ($courseGroup['max_limit'] == 0) {
+                                                                $disabled = true;
+                                                            }
+                                                            
                                                             ?>
+                                                            <?php   $newSubjects = \common\models\CourseGroupSubject::getCourseGroupSubjectDropdown($courseGroup['id']) ;
+                                                                    $commonSubjects = array_intersect($newSubjects, $subjects);
+                                                                    $newSubjects = array_diff($newSubjects, $commonSubjects);
+                                                            ?>
+                                                            
                                                             <?=
-                                                            yii\bootstrap\Html::dropDownList("Subjects[$i][subjects]", NULL, \common\models\CourseGroupSubject::getCourseGroupSubjectDropdown($courseGroup['id']), [
+                                                            yii\bootstrap\Html::dropDownList("Subjects[$i][subjects]", NULL, $newSubjects, [
                                                                 'class' => 'main__subject_single chznSearchSingle chzn-search',
                                                                 'multiple' => $multiple,
-                                                                'prompt' => 'Select Subject'
+                                                                'prompt' => 'Select Subject',
+                                                                'disabled' => $disabled
                                                             ]);
                                                             ?>
                                                         </div>

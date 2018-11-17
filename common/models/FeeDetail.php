@@ -203,7 +203,10 @@ class FeeDetail extends BaseFeeDetail
             self::CORRECTION_FEE => 'Correction Fee',
             self::CHANGE_FEE => 'Change Fee',
             self::CHANGE_PHOTOGRAPH => 'Change Photograph',
-            self::CHANGE_CATEGORY_FEE => 'Change Category Fee'
+            self::CHANGE_CATEGORY_FEE => 'Change Category Fee',
+            self::CHANGE_DISABILITY_FEE=>'Change Disability Fee',
+            self::CHANGE_GENDER_FEE => 'Change Gender Fee',
+            self::CHANGE_STUDY_CENTER => 'Change Study Center Fee'
         ];
     }
 }

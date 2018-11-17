@@ -197,6 +197,11 @@ class AdminSidebarWidget extends Widget
             'children' => [
                 [
                     'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/report/account']),
+                    'name' => 'Accounts',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
                     'url' => Url::toRoute(['/auth/rc-wise-report']),
                     'name' => 'Regional Center Wise',
                     'target' => '_blank',
@@ -207,8 +212,9 @@ class AdminSidebarWidget extends Widget
                     'name' => 'Study Center Wise',
                     'target' => '_blank',
                 ]
-            ]
+            ],
         ];
+        
     }
 
     public function onDemandCheckerMenu()
@@ -639,7 +645,31 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Document'
                     ]
                 ]
-            ]
+            ],
+            'report' => [
+                'icon' => 'fa fa-bar-chart',
+                'url' => 'javascript:void()',
+                'name' => 'Reports',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/account']),
+                        'name' => 'Accounts',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/rc-wise-report']),
+                        'name' => 'Regional Center Wise',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/study-center-wise-report']),
+                        'name' => 'Study Center Wise',
+                        'target' => '_blank',
+                    ]
+                ]
+            ],
         ];
     }
 
@@ -728,6 +758,18 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/modules/maker/attendance']),
                         'name' => 'View Attendance',
+                    ]
+                ]
+            ],
+             'report' => [
+                'icon' => 'fa fa-bar-chart',
+                'url' => 'javascript:void()',
+                'name' => 'Reports',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/account']),
+                        'name' => 'Accounts',
                     ]
                 ]
             ],

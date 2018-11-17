@@ -21,6 +21,7 @@ return [
     'upload.deletelocalfile.afterUploadToS3' => true,
     'upload.uploadToS3' => FALSE,
     'staticHttpPath' => $httpProtocol.'://'.$domain.'/static',
+    'httpProtocol' => 'https',
     'brand' => 'National Institute of Open Schooling',
     
     // Sending email from name and support mail
@@ -28,7 +29,7 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '15321478064156',
+    'cacheBustingTimestamp' => '15321478064157',
     'master.password' => 'ispl@nios!20!*!',
     
     'paginationLimit' => 100,
