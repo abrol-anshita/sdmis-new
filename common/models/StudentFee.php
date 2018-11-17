@@ -90,7 +90,23 @@ class StudentFee extends BaseStudentFee
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
     }
     
-    public static function calculateLateDays($studentId)
+    public static function checkStudentFeeStatus($params)
+    {
+        $studentFeeModel = self::findByStudentId($params['studentId'], [
+            'module' => $params['module']
+        ]);
+        
+        if(empty($studentFeeModel)){
+            return false;
+        }
+        if($studentFeeModel['status'] == self::STATUS_PAID){
+            return true;
+        }
+        return false;
+        
+    }
+
+        public static function calculateLateDays($studentId)
     {
         $studentModel = Student::findById($studentId,[
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT

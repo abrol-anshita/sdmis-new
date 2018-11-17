@@ -5,6 +5,10 @@ namespace common\models;
 use Yii;
 use common\models\base\StudentExamSubject as BaseStudentExamSubject;
 use common\models\caching\ModelCache;
+use common\models\StudentFee;
+use common\models\Student;
+use common\models\Stream;
+use common\models\Block;
 
 /**
  * This is the  description of StudentExamSubject model class".
@@ -78,4 +82,28 @@ class StudentExamSubject extends BaseStudentExamSubject
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
     }
     
+    public static function hasPaymentAccess($studentId)
+    {
+        $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
+            'studentId' => $studentId,
+            'module' => StudentFee::MODULE_EXAM_FEE
+        ]);
+        if($examFeeStatusPaid){
+            return false;
+        }
+        $studentModel = Student::findById($studentId);
+        if($studentModel['stream_code'] == Stream::STREAM_1CODE){
+            if($studentModel['block_code'] == Block::BLOCK_1CODE){
+                return true;
+            }
+            return false;
+        }elseif($studentModel['stream_code'] == Stream::STREAM_2CODE){
+            return false;
+        }elseif ($studentModel['stream_code'] == Stream::STREAM_3CODE || $studentModel['stream_code'] == Stream::STREAM_4CODE) {
+            if($studentModel['existing_learner'] == Student::IS_EXISTING_LEARNER_NO){
+                return true;
+            }
+            return false;
+        }
+    }
 }
