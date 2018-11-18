@@ -153,7 +153,7 @@ class Enrollment
         }
         elseif ($three < 501 && $studentModel->block_code == Block::STREAM_1BLOCK_2_CODE) {
             $number = $this->findEmptyNumber($studentModel, $studyCenterModel['study_center_id'], 501, 999);
-            if (@empty($number)) {
+            if (!empty($number)) {
                 $enrollment = $buildStr . '' . $number;
             }
         }
@@ -296,7 +296,7 @@ class Enrollment
         
         $params = [
             'selectCols' => new \yii\db\Expression('SUBSTRING(enrollment_no, -3) AS enrollment'),
-            //'courseCode' => $studentModel->course_code,
+            'courseCode' => $studentModel->course_code,
             'studyCenterId' => $studyCenterId,
             'streamCode' => $studentModel->stream_code,
             'blockCode' => $studentModel->block_code,
