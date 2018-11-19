@@ -33,7 +33,7 @@ $form = ActiveForm::begin([
                                             <h3 class="login__content-form-title">Enter Your 12 digit Enrolment No.</h3> 
                                             <?=
                                                     $form->field($model, 'enrolment_no', [
-                                                        'template' => "{label}\n {input}\n <span class='aditional-text'>Display Name: First Name: <span id='first-name'></span> , Middle Name: <span id='middle-name'></span>, Last Name: <span id='last-name'></span></span>{hint}\n{error}",
+                                                        'template' => "{label}\n {input}\n {hint}\n{error}",
                                                         'options' => ['class' => 'form-group '],
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                     ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field text-uppercase', 'placeholder' => 'Enter Enrollment No'])

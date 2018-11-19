@@ -7,7 +7,7 @@ use frontend\models\RegistrationForm;
 use common\models\Student;
 
 $this->title = 'Online Admission-NIOS';
-$this->registerJs('RegistrationController.createUpdate();');
+$this->registerJs('ExamFeeController.getSendOtp();');
 $filled_state = Yii::$app->session->get('filled_state');
 $disableClassEl = '';
 $disableClass = '';
@@ -160,7 +160,7 @@ $form = ActiveForm::begin([
                             </div>
                         </div>             
                     </div>
-                    <?php if($model->existing_learner != Student::IS_EXISTING_LEARNER_NO){ ?>
+                    <?php if($model->existing_learner != Student::IS_EXISTING_LEARNER_YES){ ?>
                     <div class="card">
                         <div class="card-header is__accordion__header" id="headingTwo">
                             <h5 class="mb-0">
