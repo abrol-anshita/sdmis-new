@@ -1,0 +1,29 @@
+<?php
+
+namespace backend\controllers\modules;
+
+use Yii;
+use backend\controllers\StudentEserviceController;
+/**
+ * Description of VerifierController
+ *
+ * @author Anshita 
+ */
+class EserviceVerifierController extends StudentEserviceController
+{
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasVerifierRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+        if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $this->regionalCode = $userConnectionModel['regional_code'];
+        return parent::beforeAction($action);
+    }
+    
+}

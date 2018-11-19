@@ -14,10 +14,11 @@ use common\models\Permission;
  */
 class StudentEserviceController extends AdminController
 {
+    protected $regionalCode = NULL;
     public function beforeAction($action)
     {
         if (!Yii::$app->user->hasModulePermission(Permission::STUDENT_ESERVICE)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            //throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
     }
@@ -26,7 +27,6 @@ class StudentEserviceController extends AdminController
     {
         $searchModel = new \common\models\search\StudentEserviceSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
