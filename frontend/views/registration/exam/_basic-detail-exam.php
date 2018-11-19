@@ -160,7 +160,7 @@ $form = ActiveForm::begin([
                             </div>
                         </div>             
                     </div>
-                    <?php if($model->existing_learner != Student::IS_EXISTING_LEARNER_YES){ ?>
+                    <?php if($model->existing_learner != Student::IS_EXISTING_LEARNER_NO){ ?>
                     <div class="card">
                         <div class="card-header is__accordion__header" id="headingTwo">
                             <h5 class="mb-0">
