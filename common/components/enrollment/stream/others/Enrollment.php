@@ -71,7 +71,7 @@ class Enrollment
         try {
 
             $studentModel->application_status = $status;
-            $studentModel->enrollment_no = $enrollment;
+            $studentModel->enrollment_no = (string)$enrollment;
             if ($studentModel->save(TRUE, ['application_status', 'enrollment_no'])) {
                 $examOnDemandModel = ExamOnDemand::findByStudentId($studentModel->id, ['resultCount' => ModelCache::RETURN_ALL]);
                 if ($examOnDemandModel !== NULL) {

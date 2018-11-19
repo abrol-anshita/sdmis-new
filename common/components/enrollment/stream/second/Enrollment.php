@@ -118,7 +118,7 @@ class Enrollment
         try {
 
             $studentModel->application_status = $status;
-            $studentModel->enrollment_no = $enrollment;
+            $studentModel->enrollment_no = (string)$enrollment;
             $studentModel->study_center_id = $studyCenterModel['study_center_id'];
             if ($studentModel->save(TRUE, ['application_status', 'enrollment_no', 'study_center_id'])) {
                 StudyCenterSeat::updateAll([

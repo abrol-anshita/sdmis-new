@@ -31,6 +31,15 @@
         color: $red !important;
     }
 }
+.grey {
+    &__bg {
+        background: #D3D3D3 !important;
+    }
+    &__color {
+        color: #D3D3D3 !important;
+    }
+}
+
 .green {
     &__bg {
         background: $green !important;

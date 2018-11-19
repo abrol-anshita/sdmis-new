@@ -39,7 +39,7 @@ class Enrollment
             $first = ($studentStudyCenter['perference'] == 1) ? TRUE : FALSE;
             $total = $this->getTotalOccupiedSheet($studentStudyCenter['study_center_id'], $studentModel);
             $available = $studyCenterSeats['seats_available'] - $total;
-            if($studyCenterSeats['seats_available'] <  500) {
+            if($studyCenterSeats['seats_available'] <  500 && $total < 500) {
                 $studyCenters[] = $studentStudyCenter['study_center_id'];
             }
             
@@ -105,7 +105,7 @@ class Enrollment
 
         $model = StudentStudyCenter::findByStudentId($studentId, $params);
         if (empty($model)) {
-            throw new AppException("Oops! You trying to access student study center doesn't exist.");
+            throw new AppException("Oops! You trying to access study center doesn't exist.");
         }
 
         return $model;
@@ -143,25 +143,40 @@ class Enrollment
         $buildStr = $this->build($studentModel, $studyCenterModel);
         $enrollment = $this->buildEnrollment($studentModel, $studyCenterModel['study_center_id'], $buildStr);
 
+       // print_r($enrollment);die; //270267183629
         $three = substr($enrollment, -3);
         if ($three > 500 && $studentModel->block_code == Block::STREAM_1BLOCK_1_CODE) {
-            $number = $this->findEmptyNumber($studentModel, $studyCenterModel['study_center_id'], 1, 499);
-            if (!$number) {
+            $number = $this->findEmptyNumber($studentModel, $studyCenterModel['study_center_id'], 1, 500);
+            if (!empty($number)) {
                 $enrollment = $buildStr . '' . $number;
             }
         }
-        elseif ($three < 500 && $studentModel->block_code == Block::STREAM_1BLOCK_2_CODE) {
+        elseif ($three < 501 && $studentModel->block_code == Block::STREAM_1BLOCK_2_CODE) {
             $number = $this->findEmptyNumber($studentModel, $studyCenterModel['study_center_id'], 501, 999);
-            if (!$number && $number > 0) {
+            if (!empty($number)) {
                 $enrollment = $buildStr . '' . $number;
             }
         }
-
+        
+        //check enrollment length
+        if (strlen($enrollment) < 12 || strlen($enrollment) > 12) {
+            throw new AppException('Enrollment : '.$enrollment.' length issue raised.');
+        }
+        
         $enrollment = $this->getUniqueEnrollment($studentModel, $studyCenterModel['study_center_id'], $enrollment);
 
         //check enrollment length
         if (strlen($enrollment) < 12 || strlen($enrollment) > 12) {
-            throw new AppException('Oops! Server raise error while creating enrollment.');
+            throw new AppException('Enrollment : '.$enrollment.' length issue raised.');
+        }
+        
+        $series = substr($enrollment, -3);
+        if ($series > 500 && $studentModel->block_code == Block::STREAM_1BLOCK_1_CODE) {
+            
+        }
+
+        if ($series < 501 && $studentModel->block_code == Block::STREAM_1BLOCK_2_CODE) {
+            throw new AppException('Oops! invalid enrollment number : ' . $enrollment);
         }
 
         if ($preview) {
@@ -171,14 +186,14 @@ class Enrollment
             ];
         }
 
-        if (empty($enrollment) || empty($status) || empty($studyCenterModel['study_center_id'])) {
-            throw new AppException('Oops! Server raise error while creating enrollment.');
+        if (empty($enrollment)) {
+            throw new AppException('Oops! Empty enrollment number generated.');
         }
-
+             
         try {
 
             $studentModel->application_status = $status;
-            $studentModel->enrollment_no = $enrollment;
+            $studentModel->enrollment_no = (string)$enrollment;
             $studentModel->study_center_id = $studyCenterModel['study_center_id'];
             if ($studentModel->save(TRUE, ['application_status', 'enrollment_no', 'study_center_id'])) {
                 if ($first) {
@@ -278,6 +293,7 @@ class Enrollment
     
     private function findEmptyNumber($studentModel, $studyCenterId, $start , $end)
     {
+        
         $params = [
             'selectCols' => new \yii\db\Expression('SUBSTRING(enrollment_no, -3) AS enrollment'),
             'courseCode' => $studentModel->course_code,
@@ -290,10 +306,13 @@ class Enrollment
         ];
 
         $enrollmentList = Student::findByKeys($params);
+       
         if (!empty($enrollmentList)) {
             $enrollmentArr = \yii\helpers\ArrayHelper::getColumn($enrollmentList, 'enrollment');
             $range = \components\Helper::range($start, $end, 3);
-            $notUsed = sort(array_diff($range, $enrollmentArr));
+            
+            $notUsed = array_diff($range, $enrollmentArr);
+            sort($notUsed);
             if (!empty($notUsed)) {
                 return $notUsed[0];
             }
@@ -306,7 +325,7 @@ class Enrollment
         // Before adding enrollment number check duplication
         while (true) {
             $params = [
-                'courseCode' => $studentModel->course_code,
+                //'courseCode' => $studentModel->course_code,
                 'studyCenterId' => $studyCenterId,
                 'streamCode' => $studentModel->stream_code,
                 'blockCode' => $studentModel->block_code,
