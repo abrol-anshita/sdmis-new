@@ -12,7 +12,7 @@ $filled_state = Yii::$app->session->get('filled_state');
 $disableClassEl = '';
 $disableClass = '';
 $disableClassAddr = '';
-$disableClassEl = $model->existing_learner == Student::IS_EXISTING_LEARNER_YES ? 'disabled' : '';
+$disableClassEl = 'disabled';
 if($model->is_nepia != Student::IS_NEPIA_YES){
     $disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? 'disabled' : '';
 }
