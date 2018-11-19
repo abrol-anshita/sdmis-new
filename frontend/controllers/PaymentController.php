@@ -135,8 +135,8 @@ class PaymentController extends HomeController
             $hash = $this->payuObj->hashSalt($requestedParams);
 
             $requestedParams['hash'] = $hash;
-            $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-success']);
-            $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-failed']);
+            $requestedParams['surl'] = Yii::$app->params['rootHttpPath'].'/payment/payu-success'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-success', Yii::$app->params['httpProtocol']]);
+            $requestedParams['furl'] = Yii::$app->params['rootHttpPath'].'/payment/payu-failed'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-failed', Yii::$app->params['httpProtocol']]);
 
             // Create Order In Table while generate transaction
             $transactionData = [
@@ -218,8 +218,8 @@ class PaymentController extends HomeController
             $hash = $this->payuObj->hashSalt($requestedParams);
 
             $requestedParams['hash'] = $hash;
-            $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-short-fee-success']);
-            $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-short-fee-failed']);
+            $requestedParams['surl'] = Yii::$app->params['rootHttpPath'].'/payment/payu-short-fee-success'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-short-fee-success']);
+            $requestedParams['furl'] = Yii::$app->params['rootHttpPath'].'/payment/payu-short-fee-failed'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-short-fee-failed']);
 
             //Create Order In Table while generate transaction
             $transactionData = [
@@ -296,8 +296,8 @@ class PaymentController extends HomeController
             $hash = $this->payuObj->hashSalt($requestedParams);
 
             $requestedParams['hash'] = $hash;
-            $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-success']);
-            $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-failed']);
+            $requestedParams['surl'] = Yii::$app->params['rootHttpPath'].'/payment/payu-reappear-fee-success'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-success']);
+            $requestedParams['furl'] = Yii::$app->params['rootHttpPath'].'/payment/payu-reappear-fee-failed'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-failed']);
             $requestedParams['onDemandData'] = $session->get(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_RE_APPEAR . '-data');
 
             //Create Order In Table while generate transaction
@@ -973,8 +973,8 @@ class PaymentController extends HomeController
         $hash = $this->payuObj->hashSalt($requestedParams);
 
         $requestedParams['hash'] = $hash;
-        $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-eservice-success']);
-        $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-failed']);
+        $requestedParams['surl'] = Yii::$app->params['rootHttpPath'].'/payment/payu-eservice-success'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-eservice-success']);
+        $requestedParams['furl'] = Yii::$app->params['rootHttpPath'].'/payment/payu-failed'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-failed']);
 
         // Create Order In Table while generate transaction
         $transactionData = [
