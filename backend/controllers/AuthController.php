@@ -133,7 +133,7 @@ class AuthController extends AdminController
         }
             
         $records = \common\models\Student::getStudentGroupByRegion($params);
-        
+        //echo '<pre>'; print_r($records);die;
         unset($params['orderBy']);
         // student count regional not allocated
         $params['isNullRegional'] = TRUE;
