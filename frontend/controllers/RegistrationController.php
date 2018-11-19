@@ -1523,4 +1523,49 @@ class RegistrationController extends AppController {
         $model = new \frontend\models\RegistrationForm;
         return $this->render('_exam-center-seats', ['model' => $model]);
     }
+    
+    public function actionExam()
+    {
+        $model = new \frontend\models\RegistrationForm;
+        $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
+        Yii::$app->session->remove('enrollmentNo');
+        if(Yii::$app->request->isPost){
+            $model->load(Yii::$app->request->post());
+            $result = \common\models\ExistingStudent::checkValidityExam([
+                'enrollmentNo' => $model->enrolment_no
+            ]);
+            
+            if($result['status'] == 1){
+                Yii::$app->session->set('enrollmentNo', $model->enrolment_no);
+                return $this->redirect(['exam-registration']);
+            }
+            $this->setErrorMessage($result['message']);
+        }
+        return $this->render('exam/_registration',[
+            'model' => $model
+        ]);
+    }
+    
+    public function actionExamRegistration()
+    {
+        $enrollmentNo = Yii::$app->session->get('enrollmentNo');
+        if(empty($enrollmentNo)){
+            throw new \components\exceptions\AppException('Enrollment number can not be empty');
+        }
+        $model = new \frontend\models\RegistrationForm;
+        $model->loadExistingExamData($enrollmentNo);
+        $model->scenario = RegistrationForm::SCENARIO_EXISTING_LEARNER;
+//        $model->existing_learner = Student::IS_EXISTING_LEARNER_YES;
+//        print"<pre>";var_dump($model);die;
+        if (Yii::$app->request->isPost) {
+            $model->load(Yii::$app->request->post());
+            if ($model->validate() && $model->validateBasicDetail()) {
+                $model->postBasicDetails();
+//                $model->postAddressDetails($this->studentId);
+                return $this->redirect(['/home/view-exam/fee']);
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        return $this->render('exam/_basic-detail-exam', ['model' => $model, 'courseCode' => Yii::$app->session->get('course_code')]);
+    }
 }

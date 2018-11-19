@@ -64,8 +64,8 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                             </button>
                             <div class="dropdown-menu">
                                 <a class="dropdown-item" href="#feeDetailDateProcess" data-toggle="modal">Fee Details/Dates/Process</a> 
-                                <a class="dropdown-item" href="javascript:;">Pay Exam Fee</a>
-                                <a class="dropdown-item" href="javascript:;">Download Recipt</a> 
+                                <a class="dropdown-item" href="<?= Url::toRoute(['/registration/exam'])?>">Pay Exam Fee</a>
+                                <a class="dropdown-item" href="<?= Url::toRoute(['/auth'])?>">Download Recipt</a> 
                             </div>
                         </div>
                         <!-- The Modal -->
@@ -89,7 +89,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     <!-- Modal footer -->
                                     <div class="modal-footer">
                                         <div class="is__button__container">
-                                            <button type="submit" class="button blue button--small button--block button--radius">Pay Exam Fee</button>       
+                                            <a href="<?= Url::toRoute(['/registration/exam']) ?>" class="button blue button--small button--block button--radius mr-5 ml-5">Pay Exam Fee</a>       
                                         </div>
                                     </div>
 

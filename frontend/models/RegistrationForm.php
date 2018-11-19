@@ -183,6 +183,7 @@ class RegistrationForm extends \yii\base\Model {
     const SCENARIO_FIFTH_STEP = 'fifthStep';
     const SCENARIO_SIXTH_STEP = 'sixthStep';
     const SCENARIO_DOCUMENT_UPLOAD = 'documentUpload';
+    const SCENARIO_EXAM_REGISTRATION = 'examRegistration';
 
     public function rules() {
         return [
@@ -440,6 +441,7 @@ class RegistrationForm extends \yii\base\Model {
             [['exam_center_country', 'exam_center_state', 'exam_center_district', 'exam_center'], 'integer'],
             [['study_center_country', 'study_center_state', 'study_center_district'], 'integer'],
             [['study_center_country', 'study_center_state', 'study_center_district'], 'required', 'on' => self::SCENARIO_SIXTH_STEP],
+            [['enrolment_no'], 'required', 'on' => self::SCENARIO_EXAM_REGISTRATION],
         ];
     }
     
@@ -479,6 +481,8 @@ class RegistrationForm extends \yii\base\Model {
             'isCategoryUpload', 'isDisabilityUpload', 'isExServicemanUpload', 'isPhotoUpload', 'isIdentityUpload', 
                 'isSignatureUpload', 'isBirthCertificateUpload', 'isPreviousQualUpload', 'isCorrespondenceCertiUpload', 
                 'isOtherCertiUpload', 'isXCertiUpload', 'isPrevMarksheetUpload'];
+        
+        $scenarios[self::SCENARIO_EXAM_REGISTRATION] = ['enrolment_no'];
 
         return $scenarios;
     }
@@ -636,6 +640,38 @@ class RegistrationForm extends \yii\base\Model {
         }
         $studentData = \common\models\ExistingStudent::findByEnrollmentNo($this->enrolment_no);
         $bdate = date('d-m-Y', strtotime($studentData['BDATE']));
+        $this->name = $studentData['NAME'];
+        $this->father_name = $studentData['FNAME'];
+        $this->mother_name = $studentData['MNAME'];
+        $this->date_of_birth = $bdate;
+        if($studentData['SEX'] == 1){
+            $this->gender = 'male';
+        }elseif ($studentData['SEX'] == 2) {
+            $this->gender = 'female';
+        }elseif ($studentData['SEX'] == 3) {
+            $this->gender = 'transgender';
+        }
+        if(strlen($studentData['ENROL']) != 11){
+            $this->reference_no = substr($this->enrolment_no, -11);
+        }else{
+            $this->reference_no = $studentData['ENROL'];
+        }
+        
+        $this->aadhaar_no = $studentData['AADHAAR'];
+        $this->regional_code = '1'.substr($studentData['REGION'], -2);
+    }
+    
+    public function loadExistingExamData($enrollmentNo)
+    {
+        $result = \common\models\ExistingStudent::checkValidityExam([
+            'enrollmentNo' => $enrollmentNo
+        ]);
+        if(empty($result['student'])){
+            throw new \components\exceptions\AppException('No existing learner recored found!!');
+        }
+        $studentData = $result['student'];
+        $bdate = date('d-m-Y', strtotime($studentData['BDATE']));
+        
         $this->name = $studentData['NAME'];
         $this->father_name = $studentData['FNAME'];
         $this->mother_name = $studentData['MNAME'];

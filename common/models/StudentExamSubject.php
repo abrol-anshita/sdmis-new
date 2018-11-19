@@ -113,11 +113,8 @@ class StudentExamSubject extends BaseStudentExamSubject
             return false;
         }elseif($studentModel['stream_code'] == Stream::STREAM_2CODE){
             return false;
-        }elseif ($studentModel['stream_code'] == Stream::STREAM_3CODE || $studentModel['stream_code'] == Stream::STREAM_4CODE) {
-            if($studentModel['existing_learner'] == Student::IS_EXISTING_LEARNER_NO){
-                return true;
-            }
-            return false;
         }
+        
+        return false;
     }
 }
