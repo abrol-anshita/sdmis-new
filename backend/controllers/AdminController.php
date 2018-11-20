@@ -33,15 +33,7 @@ class AdminController extends \yii\web\Controller
     public function beforeAction($action)
     {
         $this->restrictEndUser();
-        $parentAction = parent::beforeAction($action);
-        if (!Yii::$app->user->isGuest) {
-                \Yii::$app->user->logout();
-            }
-        $url = Yii::$app->controller->id . '/' . $action->id;
-        if ($url !== 'auth/login') {
-            return $this->redirect(\yii\helpers\Url::toRoute('auth/login'));
-        }
-        return $parentAction;
+        return parent::beforeAction($action);
     }
 
     protected function restrictEndUser()
