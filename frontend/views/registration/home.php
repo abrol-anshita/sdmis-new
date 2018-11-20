@@ -5,6 +5,7 @@ use yii\bootstrap\ActiveForm;
 use yii\helpers\Url;
 use common\models\Stream;
 use common\models\Block;
+use common\models\StudentExamSubject;
 
 $this->registerJs('RegistrationController.createUpdate();');
 $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
@@ -63,9 +64,15 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                 Exam fee - Mar./Apr. 2019
                             </button>
                             <div class="dropdown-menu">
-                                <a class="dropdown-item" href="#feeDetailDateProcess" data-toggle="modal">Fee Details/Dates/Process</a> 
-                                <a class="dropdown-item" href="javascript:;">Pay Exam Fee</a>
-                                <a class="dropdown-item" href="javascript:;">Download Recipt</a> 
+                                <a class="dropdown-item" href="#feeDetailDateProcess" data-toggle="modal">Fee Details/Dates/Process</a>
+                                <?php if(Yii::$app->student->isGuest): ?>
+                                    <a class="dropdown-item" href="<?= Url::toRoute(['/registration/exam'])?>">Pay Exam Fee</a>
+                                    <a class="dropdown-item" href="<?= Url::toRoute(['/auth'])?>">Download Recipt</a> 
+                                <?php endif; ?>
+                                <?php if(!Yii::$app->student->isGuest && StudentExamSubject::hasPaymentAccess(Yii::$app->student->identity->id)): ?>
+                                    <a class="dropdown-item" href="<?= Url::toRoute(['/home/view-exam-fee'])?>">Pay Exam Fee</a>
+                                    <a class="dropdown-item" href="<?= Url::toRoute(['/home/payment-history'])?>">Download Recipt</a>
+                                <?php endif; ?>
                             </div>
                         </div>
                         <!-- The Modal -->
@@ -88,9 +95,11 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
 
                                     <!-- Modal footer -->
                                     <div class="modal-footer">
-                                        <div class="is__button__container">
-                                            <button type="submit" class="button blue button--small button--block button--radius">Pay Exam Fee</button>       
-                                        </div>
+                                        <?php if(Yii::$app->student->isGuest): ?>
+                                            <div class="is__button__container">
+                                                <a href="<?= Url::toRoute(['/registration/exam']) ?>" class="button blue button--small button--block button--radius mr-5 ml-5">Pay Exam Fee</a>       
+                                            </div>
+                                        <?php endif; ?>
                                     </div>
 
                                 </div>

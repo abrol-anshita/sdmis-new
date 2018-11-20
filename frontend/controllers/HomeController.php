@@ -4,6 +4,13 @@ namespace frontend\controllers;
 
 use Yii;
 use common\models\Student;
+use common\models\StudentExamSubject;
+use common\models\caching\ModelCache;
+use common\models\StudentSubject;
+use frontend\models\ExamFeeForm;
+use common\models\StudentFee;
+use common\models\ExamBlockDate;
+
 /**
  * Description of HomeController
  *
@@ -29,7 +36,7 @@ class HomeController extends AppController
                                 'roles' => ['?'],
                             ],
                             [
-                                'actions' => ['dashboard', 'print-form', 'payment-receipt', 'fees', 'notification'],
+                                'actions' => ['dashboard', 'print-form', 'payment-receipt', 'fees', 'notification', 'pay-exam-fee'],
                                 'allow' => true,
                                 'roles' => ['@'],
                             ],
@@ -238,6 +245,113 @@ class HomeController extends AppController
         $eservices = \common\models\StudentEservice::getStudentEservices($studentId);
         return $this->render('student-eservices', [
             'eservices' => $eservices
+        ]);
+    }
+    
+    public function actionViewExamFee()
+    {
+        if(!StudentExamSubject::hasPaymentAccess($this->studentId)){
+            throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
+        }
+        $activeExamBlock = ExamBlockDate::getActiveExamBlock();
+        
+        if(empty($activeExamBlock)){
+            throw new \components\exceptions\AppException('Oops!! No active exam block found');
+        }
+        
+        $examSubjects = StudentExamSubject::findByStudentId($this->studentId, [
+            'selectCols' => ['student_exam_subject.*', 'subject.name as subjectName'],
+            'resultCount' => ModelCache::RETURN_ALL,
+            'joinWithSubject' => 'innerJoin',
+            'orderBy' => ['subject.name' => SORT_ASC],
+            'academicYearCode' => $activeExamBlock['academic_year_code'],
+            'blockCode' => $activeExamBlock['block_code']
+        ]);
+        
+        if(empty($examSubjects)){
+            return $this->redirect(['pay-exam-fee']);
+        }
+        StudentFee::calculateExamFee($this->studentId);
+        $fee = StudentFee::getStudentExamFee($this->studentId);
+        
+        return $this->render('partials/exam/_view_exam_fee', [
+            'examSubjects' => $examSubjects,
+            'studentModel' => $this->_studentModel,
+            'fee' => $fee
+        ]);
+    }
+    
+    public function actionPayExamFee()
+    {
+        if(!StudentExamSubject::hasPaymentAccess($this->studentId)){
+            throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
+        }
+        $activeExamBlock = ExamBlockDate::getActiveExamBlock();
+        
+        if(empty($activeExamBlock)){
+            throw new \components\exceptions\AppException('Oops!! No active exam block found');
+        }
+        
+        $examSubjects = StudentExamSubject::findByStudentId($this->studentId, [
+            'academicYearCode' => $activeExamBlock['academic_year_code'],
+            'blockCode' => $activeExamBlock['block_code'],
+            'resultCount' => ModelCache::RETURN_ALL,
+        ]);
+        $existingLearnerSubjects = [];
+        if($this->_studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES){
+            $existingLearnerSubjects = \common\models\ExistingStudent::getValidSubjects($this->_studentModel->enrollment_no);
+        }
+//        print"<pre>";var_dump($existingLearnerSubjects);die;
+        $studentSubjects = StudentSubject::getStudentSubject($this->studentId);
+        $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
+        $model = new ExamFeeForm;
+        
+        if(Yii::$app->request->isPost){
+            $postData = Yii::$app->request->post();
+            $submittedSubjects = $postData['ExamFeeForm']['subject'];
+            $selectedSubjects = [];
+            foreach ($submittedSubjects as $key => $value) {
+                if(!empty($value)){
+                    $selectedSubjects[] = $value;
+                }
+            }
+            if(empty($selectedSubjects)){
+                throw new \components\exceptions\AppException('Please select atleast one subject.');
+            }
+            $totalSelectedSubject = count($selectedSubjects);
+            if($this->_studentModel->x_passing_year == \common\models\AcademicYear::ACADEMIC_YEAR_2018 
+                    && $totalSelectedSubject > StudentSubject::MAX_EXAM_SUBJECT_2018){
+                throw new \components\exceptions\AppException('You can select '. StudentSubject::MAX_EXAM_SUBJECT_2018. ' subjects only.');
+            }
+            $studentSubjects = StudentSubject::findByStudentId($this->studentId, [
+                'resultCount' => ModelCache::RETURN_ALL
+            ]);
+            $subjectCourseGroup = \yii\helpers\ArrayHelper::map($studentSubjects, 'subject_code', 'course_group_id');
+            $selectedCourseGroups = [];
+            foreach($selectedSubjects as $selectedSubject){
+                if(!in_array($subjectCourseGroup[$selectedSubject], $selectedCourseGroups)){
+                    $selectedCourseGroups[$selectedSubject] = $subjectCourseGroup[$selectedSubject];
+                }else{
+                    $subjectCode = array_search($subjectCourseGroup[$selectedSubject], $selectedCourseGroups);
+                    throw new \components\exceptions\AppException(\common\models\Subject::getName($subjectCode).' and '.\common\models\Subject::getName($selectedSubject).' has exam on same day. Hence you can select one of then.');
+                }
+            }
+            if(!$model->save([
+                'studentId' => $this->studentId,
+                'selectedSubjects' => $selectedSubjects,
+                'activeExamBlock' => $activeExamBlock
+            ])){
+                throw new \components\exceptions\AppException('Oops!! Some error occured while saving the exam subject.');
+            }
+            
+            return $this->redirect(['view-exam-fee']);
+        }
+        return $this->render('partials/exam/_exam_fee_form', [
+            'model' => $model,
+            'examSubjects' => $examSubjects,
+            'studentSubjects' => $studentSubjects,
+            'studentModel' => $this->_studentModel,
+            'existingLearnerSubjects' => $existingLearnerSubjects
         ]);
     }
     

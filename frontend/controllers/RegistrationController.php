@@ -35,10 +35,10 @@ class RegistrationController extends AppController {
             ],
             'access' => [
                 'class' => \components\behaviors\AccessControl::className(),
-                'only' => ['home', 'basic-detail', 'study-center', 'document-upload', 'review', 'exam-dates', 'book-exam-date'],
+                'only' => ['home', 'basic-detail', 'study-center', 'document-upload', 'review', 'exam-dates', 'book-exam-date', 'exam', 'exam-registration'],
                 'rules' => [
                     [
-                        'actions' => ['home', 'basic-detail'],
+                        'actions' => ['home', 'basic-detail', 'exam', 'exam-registration'],
                         'allow' => true,
                         'roles' => ['?'],
                     ],
@@ -1522,5 +1522,61 @@ class RegistrationController extends AppController {
         
         $model = new \frontend\models\RegistrationForm;
         return $this->render('_exam-center-seats', ['model' => $model]);
+    }
+    
+    public function actionExam()
+    {
+        $model = new \frontend\models\RegistrationForm;
+        $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
+        Yii::$app->session->remove('enrollmentNo');
+        if(Yii::$app->request->isPost){
+            $model->load(Yii::$app->request->post());
+            $result = \common\models\ExistingStudent::checkValidityExam([
+                'enrollmentNo' => $model->enrolment_no
+            ]);
+            
+            if($result['status'] == 1){
+                Yii::$app->session->set('enrollmentNo', $model->enrolment_no);
+                return $this->redirect(['exam-registration']);
+            }
+            $this->setErrorMessage($result['message']);
+        }
+        return $this->render('exam/_registration',[
+            'model' => $model
+        ]);
+    }
+    
+    public function actionExamRegistration()
+    {
+        $enrollmentNo = Yii::$app->session->get('enrollmentNo');
+        if(empty($enrollmentNo)){
+            throw new \components\exceptions\AppException('Enrollment number can not be empty');
+        }
+        $model = new \frontend\models\RegistrationForm;
+        $model->loadExistingExamData($enrollmentNo);
+        $model->scenario = RegistrationForm::SCENARIO_EXISTING_LEARNER;
+        $model->existing_learner = Student::IS_EXISTING_LEARNER_YES;
+        if (Yii::$app->request->isPost) {
+            $model->load(Yii::$app->request->post());
+            $result1 = substr($model->enrolment_no, 0,2);
+            if($result1 == '92'){
+                $model->stream_code = Stream::STREAM_2CODE;
+                $model->block_code = \common\models\Block::STREAM_2_BLOCK;
+            }else{
+                $model->stream_code = Stream::STREAM_1CODE;
+                $result2 = substr($model->enrolment_no,-3);
+                if($result2 <= 500){
+                    $model->block_code = \common\models\Block::STREAM_1BLOCK_1_CODE;
+                }else{
+                    $model->block_code = \common\models\Block::STREAM_1BLOCK_2_CODE;
+                }
+            }
+            if ($model->validate() && $model->validateBasicDetail()) {
+                $model->postBasicDetailsExam();
+                return $this->redirect(['/home/view-exam-fee']);
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        return $this->render('exam/_basic-detail-exam', ['model' => $model, 'courseCode' => Yii::$app->session->get('course_code')]);
     }
 }

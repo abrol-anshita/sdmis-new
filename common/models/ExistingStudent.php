@@ -12,7 +12,8 @@ use common\models\base\ExistingStudent as BaseExistingStudent;
  */
 class ExistingStudent extends BaseExistingStudent
 {
-    
+    const EXAM_FEE_YEAR_VALIDITY = 2019;
+
     public static function primaryKey()
     {
         return ['ENROL_N'];
@@ -74,6 +75,43 @@ class ExistingStudent extends BaseExistingStudent
         }
         if (!empty($data['ADDSUB2'])) {
             $list[] = $data['ADDSUB2'];
+        }
+
+        return $list;
+    }
+    
+    public static function getValidSubjects($enrollmentNo = NULL)
+    {
+        $list = [];
+        if ($enrollmentNo == NULL) {
+            return $list;
+        }
+        $data = self::findByEnrollmentNo($enrollmentNo);
+
+        if (empty($data)) {
+            return $list;
+        }
+
+        if (!empty($data['SUBJECT1'])) {
+            $list[$data['SUBJECT1']] = $data['EXT_STAT_1'];
+        }
+        if (!empty($data['SUBJECT2'])) {
+            $list[$data['SUBJECT2']] = $data['EXT_STAT_2'];
+        }
+        if (!empty($data['SUBJECT3'])) {
+            $list[$data['SUBJECT3']] = $data['EXT_STAT_3'];
+        }
+        if (!empty($data['SUBJECT4'])) {
+            $list[$data['SUBJECT4']] = $data['EXT_STAT_4'];
+        }
+        if (!empty($data['SUBJECT5'])) {
+            $list[$data['SUBJECT5']] = $data['EXT_STAT_5'];
+        }
+        if (!empty($data['ADDSUB1'])) {
+            $list[$data['ADDSUB1']] = $data['EXT_STAT_6'];
+        }
+        if (!empty($data['ADDSUB2'])) {
+            $list[$data['ADDSUB2']] = $data['EXT_STAT_7'];
         }
 
         return $list;
@@ -166,6 +204,53 @@ class ExistingStudent extends BaseExistingStudent
                 return 0;
             }
             return 1;
+        }
+    }
+    
+    public static function checkValidityExam($params = [])
+    {
+        $data = \common\models\Student::findByKeys([
+                    'enrolmentNo' => $params['enrollmentNo'],
+                    'existOnly' => true,
+        ]);
+        if ($data) {
+            return [
+                'status' => 0,
+                'message' => 'You have already registered with NOIS. Please log in to your account and pay examination fee.'
+            ];
+        }
+
+        $student = self::findByEnrollmentNo($params['enrollmentNo']);
+
+        if (empty($student)) {
+            return [
+                'status' => 0,
+                'message' => 'No student found with the enrollment number- '.$params['enrollmentNo']
+            ];
+        }
+        $examValidUpto = substr($student['ExamValidUpto'], -4);
+        $enrollmentNo = substr($params['enrollmentNo'], 0, 2);
+
+        if(empty($student['PREX']) &&  $examValidUpto >= self::EXAM_FEE_YEAR_VALIDITY && $student['PREX'] != 'NA'){
+            return [
+                'status' => 1,
+                'student' => $student
+            ];
+        }else{
+            $message = '';
+            if($student['PREX'] == 'RW' || $student['TOT_RES'] == 'RW'){
+                $message .= 'Your result has been withhold <br/>';
+            }
+            if(!empty($student['PREX'])){
+                $message .= 'You are not eligible for public examination <br/>';
+            }
+            if($examValidUpto < self::EXAM_FEE_YEAR_VALIDITY){
+                $message .= 'You are not eligible for public examination <br/>';
+            }
+            return [
+                'status' => 0,
+                'message' => $message
+            ];
         }
     }
 }

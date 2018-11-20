@@ -12,6 +12,7 @@ use common\models\base\AcademicYear as BaseAcademicYear;
  */
 class AcademicYear extends BaseAcademicYear
 {
+    const ACADEMIC_YEAR_2018 = 2018;
 
     /**
      * @inheritdoc
