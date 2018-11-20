@@ -698,6 +698,9 @@ class RegistrationForm extends \yii\base\Model {
         }else if($studentData['COURSE'] == 2){
             $this->course_code = \common\models\Course::SENIOR_SECONDARY;
         }
+        if(!empty($studentData['YR_PASS_X'])){
+            $this->x_passing_year = $studentData['YR_PASS_X'];
+        }
     }
 
     public function validateBasicDetail() 

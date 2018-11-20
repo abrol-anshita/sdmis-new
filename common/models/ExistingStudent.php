@@ -194,7 +194,7 @@ class ExistingStudent extends BaseExistingStudent
         $examValidUpto = substr($student['ExamValidUpto'], -4);
         $enrollmentNo = substr($params['enrollmentNo'], 0, 2);
 
-        if(empty($student['PREX']) &&  $examValidUpto >= self::EXAM_FEE_YEAR_VALIDITY && $enrollmentNo != '93'){
+        if(empty($student['PREX']) &&  $examValidUpto >= self::EXAM_FEE_YEAR_VALIDITY && $student['PREX'] != 'NA'){
             return [
                 'status' => 1,
                 'student' => $student
@@ -210,15 +210,10 @@ class ExistingStudent extends BaseExistingStudent
             if($examValidUpto < self::EXAM_FEE_YEAR_VALIDITY){
                 $message .= 'You are not eligible for public examination <br/>';
             }
-            if($enrollmentNo == '93'){
-                $message .= 'You are not eligible for public examination <br/>';
-            }
             return [
                 'status' => 0,
                 'message' => $message
             ];
         }
-        
-        
     }
 }

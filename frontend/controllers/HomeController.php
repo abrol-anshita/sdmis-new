@@ -314,6 +314,24 @@ class HomeController extends AppController
             if(empty($selectedSubjects)){
                 throw new \components\exceptions\AppException('Please select atleast one subject.');
             }
+            $totalSelectedSubject = count($selectedSubjects);
+            if($this->_studentModel->x_passing_year == \common\models\AcademicYear::ACADEMIC_YEAR_2018 
+                    && $totalSelectedSubject > StudentSubject::MAX_EXAM_SUBJECT_2018){
+                throw new \components\exceptions\AppException('You can select '. StudentSubject::MAX_EXAM_SUBJECT_2018. ' subjects only.');
+            }
+            $studentSubjects = StudentSubject::findByStudentId($this->studentId, [
+                'resultCount' => ModelCache::RETURN_ALL
+            ]);
+            $subjectCourseGroup = \yii\helpers\ArrayHelper::map($studentSubjects, 'subject_code', 'course_group_id');
+            $selectedCourseGroups = [];
+            foreach($selectedSubjects as $selectedSubject){
+                if(!in_array($subjectCourseGroup[$selectedSubject], $selectedCourseGroups)){
+                    $selectedCourseGroups[$selectedSubject] = $subjectCourseGroup[$selectedSubject];
+                }else{
+                    $subjectCode = array_search($subjectCourseGroup[$selectedSubject], $selectedCourseGroups);
+                    throw new \components\exceptions\AppException(\common\models\Subject::getName($subjectCode).' and '.\common\models\Subject::getName($selectedSubject).' has exam on same day. Hence you can select one of then.');
+                }
+            }
             if(!$model->save([
                 'studentId' => $this->studentId,
                 'selectedSubjects' => $selectedSubjects,
