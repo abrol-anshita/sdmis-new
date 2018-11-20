@@ -22,10 +22,10 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
     <div class="container">
         <div class="row">
             <div class="col-12">
-                <div class="marquee__wrapper">
-<!--                    <div class="marquee__wrapper-content">
+<!--                <div class="marquee__wrapper">
+                    <div class="marquee__wrapper-content">
                         <marquee onMouseOver="this.stop()" onMouseOut="this.start()"><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/all-india-datesheet-october-2018.pdf" target="_blank">Date Sheet for Secondary (Class-X)/Sr. Secondary (Class-XII) Examinations, October-November - 2018</a></marquee>
-                                                            </div> -->
+                                                            </div> 
                     <div class="marquee__wrapper-action">
                         <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheet_oct_nov_2018_voc_28_08_18.pdf" target="_blank">Voc. Examination Date Sheet</a> 
                     </div>
@@ -37,6 +37,65 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                     </div>
                     <div class="marquee__wrapper-action">
                         <a href="/registration/locate-study-center" target="_blank">Locate AI (Study Centres)</a> 
+                    </div>
+                </div>-->
+                <div class="top__links">
+                    <div class="top__links-actions">
+                        <div class="dropdown">
+                            <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
+                                Voc. Exam - Nov. 2018
+                            </button>
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheet_oct_nov_2018_voc_28_08_18.pdf" target="_blank">Examination Date Sheet</a>
+                                <a class="dropdown-item" href="http://voc.nios.ac.in/search" target="_blank">Hall Ticket</a> 
+                            </div>
+                        </div>  
+                    </div>
+                    <div class="top__links-actions">
+                        <a href="/registration/exam-center-seats" target="_blank">Seat Availability (On-demand)</a> 
+                    </div>
+                    <div class="top__links-actions">
+                        <a href="/registration/locate-study-center" target="_blank">Locate AI (Study Centres)</a> 
+                    </div>
+                    <div class="top__links-actions">
+                        <div class="dropdown">
+                            <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
+                                Exam fee - Mar./Apr. 2019
+                            </button>
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item" href="#feeDetailDateProcess" data-toggle="modal">Fee Details/Dates/Process</a> 
+                                <a class="dropdown-item" href="javascript:;">Pay Exam Fee</a>
+                                <a class="dropdown-item" href="javascript:;">Download Recipt</a> 
+                            </div>
+                        </div>
+                        <!-- The Modal -->
+                        <div class="modal" id="feeDetailDateProcess">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+
+                                    <!-- Modal Header -->
+                                    <div class="modal-header">
+                                        <h4 class="modal-title">Exam fee Details for March/April 2019</h4>
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                    </div>
+
+                                    <!-- Modal body -->
+                                    <div class="modal-body">
+                                        <figure>
+                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/ProcessFlow_ExamFeePayment_Apr2019.png" class="img-fluid" alt="Details, Dates & Process">
+                                        </figure>
+                                    </div>
+
+                                    <!-- Modal footer -->
+                                    <div class="modal-footer">
+                                        <div class="is__button__container">
+                                            <button type="submit" class="button blue button--small button--block button--radius">Pay Exam Fee</button>       
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="streams__wrapper-banner">
