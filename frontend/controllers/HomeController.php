@@ -251,7 +251,7 @@ class HomeController extends AppController
     public function actionViewExamFee()
     {
         if(!StudentExamSubject::hasPaymentAccess($this->studentId)){
-            throw new \components\exceptions\AppException('Oops!! You have already paid exam fee or you are not authorised to perform this action');
+            throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
         }
         $activeExamBlock = ExamBlockDate::getActiveExamBlock();
         
@@ -284,7 +284,7 @@ class HomeController extends AppController
     public function actionPayExamFee()
     {
         if(!StudentExamSubject::hasPaymentAccess($this->studentId)){
-            throw new \components\exceptions\AppException('Oops!! You have already paid exam fee or you are not authorised to perform this action');
+            throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
         }
         $activeExamBlock = ExamBlockDate::getActiveExamBlock();
         

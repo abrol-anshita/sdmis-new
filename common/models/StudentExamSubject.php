@@ -95,9 +95,10 @@ class StudentExamSubject extends BaseStudentExamSubject
             throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }
         $currentDateTime = date('Y-m-d H:i:s');
-        $startDateTime = date('Y-m-d 24:00:00', strtotime($activeExamBlock['start_date']));
+        $startDateTime = date('Y-m-d 10:00:00', strtotime($activeExamBlock['start_date']));
+        $endDateTime = date('Y-m-d 24:00:00', strtotime($activeExamBlock['extension_date']));
         
-        if($examFeeStatusPaid || $startDateTime > $currentDateTime ){
+        if($examFeeStatusPaid || $startDateTime > $currentDateTime || $endDateTime < $currentDateTime){
             return false;
         }
         $studentModel = Student::findById($studentId);
@@ -106,8 +107,14 @@ class StudentExamSubject extends BaseStudentExamSubject
                 || !in_array($studentModel['application_status'], [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])){
             return false;
         }
+//        print"<pre>";var_dump($studentModel);die;
         if($studentModel['stream_code'] == Stream::STREAM_1CODE){
-            if($studentModel['block_code'] == Block::BLOCK_1CODE){
+            if($studentModel['block_code'] == Block::BLOCK_1CODE 
+                    && $studentModel['existing_learner'] = Student::IS_EXISTING_LEARNER_NO
+                    && $studentModel['academic_year_code'] == AcademicYear::ACADEMIC_YEAR_2018){
+                return true;
+            }elseif (($studentModel['block_code'] == Block::BLOCK_1CODE || $studentModel['block_code'] == Block::BLOCK_2CODE)
+                    && $studentModel['existing_learner'] = Student::IS_EXISTING_LEARNER_YES) {
                 return true;
             }
             return false;

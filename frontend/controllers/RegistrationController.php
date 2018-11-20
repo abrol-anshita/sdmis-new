@@ -35,10 +35,10 @@ class RegistrationController extends AppController {
             ],
             'access' => [
                 'class' => \components\behaviors\AccessControl::className(),
-                'only' => ['home', 'basic-detail', 'study-center', 'document-upload', 'review', 'exam-dates', 'book-exam-date'],
+                'only' => ['home', 'basic-detail', 'study-center', 'document-upload', 'review', 'exam-dates', 'book-exam-date', 'exam', 'exam-registration'],
                 'rules' => [
                     [
-                        'actions' => ['home', 'basic-detail'],
+                        'actions' => ['home', 'basic-detail', 'exam', 'exam-registration'],
                         'allow' => true,
                         'roles' => ['?'],
                     ],

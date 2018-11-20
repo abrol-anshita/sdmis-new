@@ -896,6 +896,7 @@ class RegistrationForm extends \yii\base\Model {
         $student->application_status = Student::APPLICATION_STATUS_APPROVED;
         $student->ip_address = \components\Helper::GetUserIp();
         $student->device_type = \common\models\StudentActivity::getDeviceType();
+        $student->form_step = 5;
         if(empty($student->other_docname)){
             $student->other_docname = NULL;
         }
@@ -935,11 +936,6 @@ class RegistrationForm extends \yii\base\Model {
         
         if (empty($student->guid)) {
             $student->is_ftl = 1;
-            if($student->existing_learner == 1){
-                $student->form_step = 2;
-            }else{
-                $student->form_step = 1;
-            }
             $password = Yii::$app->security->generateRandomString(8);
             $student->setPassword($password);            
         }

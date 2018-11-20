@@ -200,6 +200,13 @@ var ExamFeeController = (function ($) {
                 });
 
             });
+            
+            $('#basicSubmitButton').on('click', function (e) {
+                if ($('#registrationform-email_verified').val() != 1 && $('#registrationform-mobile_verified').val() != 1) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+            });
         }
     };
 }(jQuery));
