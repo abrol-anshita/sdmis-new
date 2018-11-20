@@ -32,9 +32,16 @@ class AdminController extends \yii\web\Controller
     
     public function beforeAction($action)
     {
-        throw new \components\exceptions\AppException("The server is currently unavailable( because its overloaded or down for maintenance.)");
         $this->restrictEndUser();
-        return parent::beforeAction($action);
+        $parentAction = parent::beforeAction($action);
+        if (!Yii::$app->user->isGuest) {
+                \Yii::$app->user->logout();
+            }
+        $url = Yii::$app->controller->id . '/' . $action->id;
+        if ($url !== 'auth/login') {
+            return $this->redirect(\yii\helpers\Url::toRoute('auth/login'));
+        }
+        return $parentAction;
     }
 
     protected function restrictEndUser()
