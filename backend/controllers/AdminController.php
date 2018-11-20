@@ -32,6 +32,7 @@ class AdminController extends \yii\web\Controller
     
     public function beforeAction($action)
     {
+        die('Oops! Server down');
         $this->restrictEndUser();
         return parent::beforeAction($action);
     }

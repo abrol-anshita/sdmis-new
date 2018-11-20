@@ -204,7 +204,7 @@ class StudyCenter extends BaseStudyCenter {
             $data[$key]['course'] = '';
             if (!empty($seats)) {
                 $data[$key]['seat']['total'] = $seats['seats_available'];
-                $data[$key]['seat']['consumed'] = ($seats['seats_consumed']+$seats['preference1']);
+                $data[$key]['seat']['consumed'] = ($seats['seats_consumed']+($seats['preference1'] >= 0 ? $seats['preference1'] : 0));
             }
 
             if (!empty($mediums)) {

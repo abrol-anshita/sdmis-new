@@ -172,7 +172,7 @@ class Enrollment
         
         $series = substr($enrollment, -3);
         if ($series > 500 && $studentModel->block_code == Block::STREAM_1BLOCK_1_CODE) {
-            
+            throw new AppException('Oops! invalid enrollment number : ' . $enrollment); 
         }
 
         if ($series < 501 && $studentModel->block_code == Block::STREAM_1BLOCK_2_CODE) {
