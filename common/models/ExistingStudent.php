@@ -79,6 +79,43 @@ class ExistingStudent extends BaseExistingStudent
 
         return $list;
     }
+    
+    public static function getValidSubjects($enrollmentNo = NULL)
+    {
+        $list = [];
+        if ($enrollmentNo == NULL) {
+            return $list;
+        }
+        $data = self::findByEnrollmentNo($enrollmentNo);
+
+        if (empty($data)) {
+            return $list;
+        }
+
+        if (!empty($data['SUBJECT1'])) {
+            $list[$data['SUBJECT1']] = $data['EXT_STAT_1'];
+        }
+        if (!empty($data['SUBJECT2'])) {
+            $list[$data['SUBJECT2']] = $data['EXT_STAT_2'];
+        }
+        if (!empty($data['SUBJECT3'])) {
+            $list[$data['SUBJECT3']] = $data['EXT_STAT_3'];
+        }
+        if (!empty($data['SUBJECT4'])) {
+            $list[$data['SUBJECT4']] = $data['EXT_STAT_4'];
+        }
+        if (!empty($data['SUBJECT5'])) {
+            $list[$data['SUBJECT5']] = $data['EXT_STAT_5'];
+        }
+        if (!empty($data['ADDSUB1'])) {
+            $list[$data['ADDSUB1']] = $data['EXT_STAT_6'];
+        }
+        if (!empty($data['ADDSUB2'])) {
+            $list[$data['ADDSUB2']] = $data['EXT_STAT_7'];
+        }
+
+        return $list;
+    }
 
     public static function checkValidity($params = [])
     {

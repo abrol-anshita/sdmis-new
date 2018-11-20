@@ -74,7 +74,13 @@ $form = ActiveForm::begin([
                                                                                     <div class="form-group section__inline">
                                                                                         <div class="checkbox pull-left">
                                                                                             <label>
-                                                                                                <input class="checkbox__subject" id="<?= 'checkBoxSubject-' . $key; ?>" value="<?= $key; ?>" type="checkbox" <?= in_array($key, $examSubjects) ? 'checked' : '' ?>>
+                                                                                                <?php if(!empty($existingLearnerSubjects)): ?>
+                                                                                                    <?php if($existingLearnerSubjects[$key] != 'S'): ?>
+                                                                                                        <input class="checkbox__subject" id="<?= 'checkBoxSubject-' . $key; ?>" value="<?= $key; ?>" type="checkbox" <?= in_array($key, $examSubjects) ? 'checked' : '' ?>>
+                                                                                                    <?php endif;?>
+                                                                                                <?php else: ?>
+                                                                                                    <input class="checkbox__subject" id="<?= 'checkBoxSubject-' . $key; ?>" value="<?= $key; ?>" type="checkbox" <?= in_array($key, $examSubjects) ? 'checked' : '' ?>>
+                                                                                                <?php endif; ?>
                                                                                                 <span for="subject"><?= $studentSubject; ?></span>
                                                                                             </label>
                                                                                         </div>  

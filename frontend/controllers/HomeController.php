@@ -297,7 +297,11 @@ class HomeController extends AppController
             'blockCode' => $activeExamBlock['block_code'],
             'resultCount' => ModelCache::RETURN_ALL,
         ]);
-        
+        $existingLearnerSubjects = [];
+        if($this->_studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES){
+            $existingLearnerSubjects = \common\models\ExistingStudent::getValidSubjects($this->_studentModel->enrollment_no);
+        }
+//        print"<pre>";var_dump($existingLearnerSubjects);die;
         $studentSubjects = StudentSubject::getStudentSubject($this->studentId);
         $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
         $model = new ExamFeeForm;
@@ -346,7 +350,8 @@ class HomeController extends AppController
             'model' => $model,
             'examSubjects' => $examSubjects,
             'studentSubjects' => $studentSubjects,
-            'studentModel' => $this->_studentModel
+            'studentModel' => $this->_studentModel,
+            'existingLearnerSubjects' => $existingLearnerSubjects
         ]);
     }
     
