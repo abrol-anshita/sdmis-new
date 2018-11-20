@@ -47,7 +47,7 @@ $form = ActiveForm::begin([
                                             <div class="form-group section__inline mt-4"> 
                                                 <a href="/registration/check-admission-status">Click here to check Enrolment No</a>        </div>
                                             </div>
-                                        <div class="data--table">
+<!--                                        <div class="data--table">
                                             <table class="table table-bordered table-responsive"> 
                                                 <tbody>
                                                     <tr>
@@ -70,7 +70,7 @@ $form = ActiveForm::begin([
                                                     </tr> 
                                                 </tbody>
                                             </table>
-                                        </div>
+                                        </div>-->
                                     </div> 
                                 </div>
                             </div>
