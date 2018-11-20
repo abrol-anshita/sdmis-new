@@ -32,6 +32,7 @@ class AdminController extends \yii\web\Controller
     
     public function beforeAction($action)
     {
+        throw new \components\exceptions\AppException("The server is currently unavailable( because its overloaded or down for maintenance.)");
         $this->restrictEndUser();
         return parent::beforeAction($action);
     }
