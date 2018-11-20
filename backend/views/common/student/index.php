@@ -17,8 +17,10 @@ $actionDropdown = '';
 if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()
         || Yii::$app->user->hasOnDemandMakerRole()) {
     
+    $role = Yii::$app->user->hasOnDemandMakerRole() ? 'maker' : '';
+    
     $actionDropdown = "<div class='cog-select'>"
-            . "<select class='chzn-select selectAction'>"
+            . "<select class='chzn-select selectAction' data-role='$role'>"
             . "<option value=''>Select Action</option>"
             . "<option value='confirm'>Confirm Admission</option>"
             . "<option value='provisionalConfirm'>Provisional Confirm Admission</option>"

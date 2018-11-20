@@ -165,7 +165,7 @@ var CommonStudentController = (function ($) {
                 });
             });
         },
-        bulkConfirmAdmission: function (students, type) {
+        bulkConfirmAdmission: function (students, type, isMakerRole) {
             bootbox.confirm({
                 title: "Confirm",
                 message: 'Do you really want to '+((type === 'provisionalConfirm') ? 'provisional confirm' : 'confirm' )+' selected students admission?',
@@ -182,6 +182,11 @@ var CommonStudentController = (function ($) {
                 },
                 callback: function (result) {
                     if (result == true) {
+                        var url = baseHttpPath + '/student/bulk-confirm-admission';
+                        if(isMakerRole) {
+                            url = baseHttpPath + '/ondemand/maker/bulk-confirm-admission'
+                        }
+                        
                         $.ajax({
                             type: 'POST',
                             url: baseHttpPath + '/student/bulk-confirm-admission',
@@ -246,12 +251,15 @@ CommonStudentController.Listing = (function ($) {
                 return;
             }
             
+            var role = $('.selectAction').data('role');
+            var isMaker = (role === 'maker') ? 1 : 0;
+            
             if ($('.selectAction :selected').val() === 'confirm') {
-                CommonStudentController.bulkConfirmAdmission(students, 'confirm');
+                CommonStudentController.bulkConfirmAdmission(students, 'confirm', isMaker);
             }
             
             if ($('.selectAction :selected').val() === 'provisionalConfirm') {
-                CommonStudentController.bulkConfirmAdmission(students, 'provisionalConfirm');
+                CommonStudentController.bulkConfirmAdmission(students, 'provisionalConfirm', isMaker);
             }
         });
     };
