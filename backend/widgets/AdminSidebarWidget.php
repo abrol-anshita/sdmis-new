@@ -836,6 +836,11 @@ class AdminSidebarWidget extends Widget
                     ],
                 ]
             ],
+            'edit-profile' => [
+                'icon' => 'fa fa-edit',
+                'url' => Url::toRoute(['/modules/study-center/edit-profile']),
+                'name' => 'Edit Profile'
+            ],
         ];
     }
 

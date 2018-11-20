@@ -137,6 +137,14 @@ class StudyCenter extends BaseStudyCenter {
             $modelAQ->andWhere(self::tableName() . '.command_id =:commandId', [':commandId' => $params['commandId']]);
         }
         
+        if (isset($params['emailId'])) {
+            $modelAQ->andWhere(self::tableName() . '.email =:emailId', [':emailId' => $params['emailId']]);
+        }
+        
+        if (isset($params['mobileNo'])) {
+            $modelAQ->andWhere(self::tableName() . '.mobile_no =:mobileNo', [':mobileNo' => $params['mobileNo']]);
+        }
+        
 //        var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -152,6 +160,17 @@ class StudyCenter extends BaseStudyCenter {
     public static function findByCode($code, $params = []) {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
     }
+    
+    public static function findByEmail($email, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['emailId' => $email], $params));
+    }
+    
+    public static function findByMobileNo($mobileNo, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['mobileNo' => $mobileNo], $params));
+    }
+    
     public static function buildStudyCenterData($params = [])
     {
         $params['forceCache'] = true;
