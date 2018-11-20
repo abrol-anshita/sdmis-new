@@ -63,13 +63,15 @@ class EserviceController extends AppController
                 return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
             }
             
+            if( Yii::$app->student->identity->stream_code == \common\models\Stream::STREAM_1CODE){
             // Checking Maximum Limit of the Group
-            foreach($subjects as $key => $val ){
-                if(isset($val['subjects']) && count($val['subjects']) > $val['max_limit'] ){
-                    $this->setErrorMessage("Subjects Choosen in a Group can't be more than Subjects Available");
-                    return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
+                foreach($subjects as $key => $val ){
+                    if(isset($val['subjects']) && count($val['subjects']) > $val['max_limit'] ){
+                        $this->setErrorMessage("Subjects Choosen in a Group can't be more than Subjects Available");
+                        return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
+                    }
+
                 }
-                
             }
                 
                 
@@ -104,7 +106,6 @@ class EserviceController extends AppController
             $noOfUnits = count($newSubjectCodes);
 
             $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
-            
             // Extra fees in case of Part Admission or Stream 2
             if((Yii::$app->student->identity->part_admission == \common\models\ListType::PART_ADMISSION_YES && Yii::$app->student->identity->stream_code == \common\models\Stream::STREAM_1CODE)
                     || Yii::$app->student->identity->stream_code == \common\models\Stream::STREAM_2CODE){
@@ -122,8 +123,8 @@ class EserviceController extends AppController
             // Save Student Fee & Student Fee Detail
             $feesData = array();
             $feesData['totalFees'] = $eserviceFees['totalFees'];
-            $feesData[\common\models\FeeDetail::ADD_SUBJECT] = $eserviceFees;
-            
+            $feesData[\common\models\FeeDetail::ADD_SUBJECT] = $eserviceFees['eservice_fee'];
+            //print_r($feesData);exit;
             // Saving in EserviceDetails in Session
             foreach ($newSubjectCodes as $key => $val) {
                 $temp = array();

@@ -145,6 +145,9 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                             <?php   $newSubjects = \common\models\CourseGroupSubject::getCourseGroupSubjectDropdown($courseGroup['id']) ;
                                                                     $commonSubjects = array_intersect($newSubjects, $subjects);
                                                                     $newSubjects = array_diff($newSubjects, $commonSubjects);
+                                                                    
+                                                                    $commonSubjects = array_intersect($newSubjects, $previousSubjects);
+                                                                    $newSubjects = array_diff($newSubjects, $commonSubjects);
                                                             ?>
                                                             
                                                             <?=
@@ -162,15 +165,20 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                         <?php } else { ?>
                                             <?php
                                             if (Yii::$app->student->identity->existing_learner == 1) {
-                                                $subjects = \common\models\Subject::getExistingLearnerSubject([
+                                                $newSubjects = \common\models\Subject::getExistingLearnerSubject([
                                                             'courseCode' => Yii::$app->student->identity->course_code,
                                                             'enrollmentNo' => Yii::$app->student->identity->enrollment_no
                                                 ]);
                                             } else {
-                                                $subjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
+                                                $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
                                                             'onDemand' => 1
                                                 ]);
                                             }
+                                            $commonSubjects = array_intersect($newSubjects, $subjects);
+                                            $newSubjects = array_diff($newSubjects, $commonSubjects);
+                                             
+                                            $commonSubjects = array_intersect($newSubjects, $previousSubjects);
+                                            $newSubjects = array_diff($newSubjects, $commonSubjects);
                                             ?>
                                             <div class="col-12 col-md-4">
                                                 <div class="form-group">
@@ -182,7 +190,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                         ]);
                                                         ?>
                                                         <?=
-                                                        yii\bootstrap\Html::dropDownList("Subjects[$i][subjects]", NULL, $subjects, [
+                                                        yii\bootstrap\Html::dropDownList("Subjects[$i][subjects]", NULL, $newSubjects, [
                                                             'class' => 'main__subject_single chznSearchSingle chzn-search',
                                                             'multiple' => 'multiple',
                                                             'prompt' => 'Select Subject'
