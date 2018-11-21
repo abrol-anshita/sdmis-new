@@ -68,7 +68,7 @@ $form = ActiveForm::begin([
                                                     <tr>
                                                         <td>For learners who have been unsuccessful in the preceding examination i.e. October 2018 Examination</td> 
                                                         <td>16th Dec. to 31st Dec. 2018</td>
-                                                        <td><strong>Late fee</strong></td>
+                                                        <td>Without Late fees</td>
                                                     </tr> 
                                                     <tr>
                                                         <td>For all learners</td> 
