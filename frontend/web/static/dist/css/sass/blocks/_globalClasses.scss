@@ -662,3 +662,41 @@
     } 
 }
 /* Center View Section End */
+
+/* Social Icons View Begin */
+.social__wrapper {
+    position: fixed;
+    right: 0;
+    top: 30%; 
+    
+    ul {
+        li { 
+            a {
+                color: $white;
+                @include font-size(16);
+                display: block;
+                width: 45px;
+                height: 45px; 
+                text-align: center;
+                line-height: 3;
+                span {
+                    color: $white;
+                    @include font-size(16);
+                }
+            }
+            &.fb {
+                background: $facebook none repeat scroll 0 0;
+            }
+            &.twi {
+                background: $twitter none repeat scroll 0 0;
+            }
+            &.y-tube {
+                background: $youtube none repeat scroll 0 0;
+            }
+            &.home {
+                background: $orange2 none repeat scroll 0 0;
+            }
+        }
+    }
+}
+/* Social Icons View End */
