@@ -47,30 +47,54 @@ $form = ActiveForm::begin([
                                             <div class="form-group section__inline mt-4"> 
                                                 <a href="/registration/check-admission-status">Click here to check Enrolment No</a>        </div>
                                             </div>
-<!--                                        <div class="data--table">
+                                        <div class="data--table">
                                             <table class="table table-bordered table-responsive"> 
                                                 <tbody>
                                                     <tr>
-                                                        <td><strong>Dates</strong></td>  
+                                                        <td><strong>Eligibility</strong></td> 
                                                         <td><strong>Fee</strong></td>  
                                                         <td><strong>Late fee</strong></td> 
                                                     </tr> 
                                                     <tr>
-                                                        <td>20st Nov 2018 to 20th Dec. 2018</td>
-                                                        <td rowspan="3">Rs. 250/- per Subject for Theory <br><br> Rs. 120/- per Subject for Practical</td>
+                                                        <td>For fresh and unsuccessful learners of previous Examination</td>
+                                                        <td>20th Nov. to 31st Dec. 2018 </td>
                                                         <td>Without Late fees</td> 
                                                     </tr> 
                                                     <tr>
-                                                        <td>21st Dec. 2018 to 31st Dec. 2018</td> 
-                                                        <td>With Late Fee of Rs. 100/- per subject</td> 
+                                                        <td>For learners who have been unsuccessful in the preceding examination i.e. October 2018 Examination</td> 
+                                                        <td>16th Dec. to 31st Dec. 2018</td>
+                                                        <td><strong>Late fee</strong></td>
                                                     </tr> 
                                                     <tr>
-                                                        <td>01st Jan. 2019 to 10th Jan. 2019</td> 
-                                                        <td>With consolidated late fee of Rs. 1500/-</td> 
+                                                        <td>For all learners</td> 
+                                                        <td>01st Jan. to 07th Jan. 2019</td> 
+                                                        <td>with late fee of Rs. 100/- per subject</td> 
+                                                    </tr> 
+                                                    <tr>
+                                                        <td>For all learners</td> 
+                                                        <td>08th Jan. to 15th Jan. 2019</td> 
+                                                        <td>with consolidated late fee of Rs. 1500/-</td> 
                                                     </tr> 
                                                 </tbody>
                                             </table>
-                                        </div>-->
+                                        </div>
+                                        <div class="data--table">
+                                            <table class="table table-bordered table-responsive"> 
+                                                <tbody>
+                                                    <tr>
+                                                        <td colspan="2">Examination Fee details</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td><strong>Fee per Subject for Theory</strong></td> 
+                                                        <td><strong>Fee per Subject for Practical</strong></td>
+                                                    </tr> 
+                                                    <tr>
+                                                        <td>Rs. 250/-</td>
+                                                        <td>Rs. 120/-</td>
+                                                    </tr> 
+                                                </tbody>
+                                            </table>
+                                        </div>
                                     </div> 
                                 </div>
                             </div>
