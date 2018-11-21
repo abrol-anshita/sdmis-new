@@ -89,7 +89,10 @@ class Regional extends BaseRegional
                 'regional.code', 'regional.name'
             ],
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
-            'resultCount' => 'all',
+            'orderBy' => [
+                'regional.code' => SORT_ASC
+            ],
+            'resultCount' => caching\ModelCache::RETURN_ALL,
         ];
         $regionalCenterModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = [];
