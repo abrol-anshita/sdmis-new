@@ -224,7 +224,8 @@ size:portrait;
                   <td align="center" valign="middle" class="blueColor" style="width:100%; height:30px;  font-size:8pt; color:#fff;">
                   <?php if(!empty($model->study_center_id)): ?>
                   Study Center : 
-                    <?= $model->studyCenter->name. ', '. 
+                    <?= $model->studyCenter->code. ', '. 
+                        $model->studyCenter->name. ', '. 
                         $model->studyCenter->address1. ' '.
                         $model->studyCenter->address2. ' '.
                         $model->studyCenter->pincode; 
