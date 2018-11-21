@@ -99,10 +99,11 @@ $form = ActiveForm::begin([
                                                 </li>
                                             </ul>
                                         </div>
+                                        <input type="hidden" id="guid" name="guid" value="<?= $studentModel->guid; ?>">
                                         <div class="row">
                                             <div class="col-12"> 
                                                 <div class="is__button__container is__button__container--right">
-                                                    <a id="edit-subject" class="button button--right-res-full button--small button--radius blue" name="button" href="<?= Url::toRoute(['/home/pay-exam-fee']) ?>"><span class="fa fa-pencil mr-1"></span>Update</a>
+                                                    <a id="edit-subject" class="button button--right-res-full button--small button--radius blue" name="button" href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid]) ?>"><span class="fa fa-pencil mr-1"></span>Update</a>
                                                     <button type="submit" class="button button--right-res-full button--small button--radius blue" name="button">Make Payment</button>                                            
                                                 </div>
                                             </div>

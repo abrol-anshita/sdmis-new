@@ -28,15 +28,16 @@ class HomeController extends AppController
         return \yii\helpers\ArrayHelper::merge(parent::behaviors(), [
                     'access' => [
                         'class' => \components\behaviors\AccessControl::className(),
-                        'only' => ['dashboard', 'print-form', 'fees', 'payment-receipt'],
+                        'only' => ['dashboard', 'print-form', 'fees', 'payment-receipt', 'view-exam-fee', 'pay-exam-fee'],
                         'rules' => [
                             [
-                                'actions' => ['fees'],
+                                'actions' => ['fees', 'view-exam-fee', 'pay-exam-fee'],
                                 'allow' => true,
                                 'roles' => ['?'],
                             ],
                             [
-                                'actions' => ['dashboard', 'print-form', 'payment-receipt', 'fees', 'notification', 'pay-exam-fee'],
+                                'actions' => ['dashboard', 'print-form', 'payment-receipt', 'fees', 'notification'
+                                    , 'view-exam-fee', 'pay-exam-fee'],
                                 'allow' => true,
                                 'roles' => ['@'],
                             ],
@@ -248,9 +249,18 @@ class HomeController extends AppController
         ]);
     }
     
-    public function actionViewExamFee()
+    public function actionViewExamFee($guid)
     {
-        if(!StudentExamSubject::hasPaymentAccess($this->studentId)){
+        $studentModel = Student::findByGuid($guid, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('No student found!!');
+        }
+        
+        $studentId = $studentModel->id;
+        if(!StudentExamSubject::hasPaymentAccess($studentId)){
             throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
         }
         $activeExamBlock = ExamBlockDate::getActiveExamBlock();
@@ -259,7 +269,7 @@ class HomeController extends AppController
             throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }
         
-        $examSubjects = StudentExamSubject::findByStudentId($this->studentId, [
+        $examSubjects = StudentExamSubject::findByStudentId($studentId, [
             'selectCols' => ['student_exam_subject.*', 'subject.name as subjectName'],
             'resultCount' => ModelCache::RETURN_ALL,
             'joinWithSubject' => 'innerJoin',
@@ -269,21 +279,31 @@ class HomeController extends AppController
         ]);
         
         if(empty($examSubjects)){
-            return $this->redirect(['pay-exam-fee']);
+            return $this->redirect(['pay-exam-fee', 'guid' => $guid]);
         }
-        StudentFee::calculateExamFee($this->studentId);
-        $fee = StudentFee::getStudentExamFee($this->studentId);
+        StudentFee::calculateExamFee($studentId);
+        $fee = StudentFee::getStudentExamFee($studentId);
         
         return $this->render('partials/exam/_view_exam_fee', [
             'examSubjects' => $examSubjects,
-            'studentModel' => $this->_studentModel,
+            'studentModel' => $studentModel,
             'fee' => $fee
         ]);
     }
     
-    public function actionPayExamFee()
+    public function actionPayExamFee($guid)
     {
-        if(!StudentExamSubject::hasPaymentAccess($this->studentId)){
+        $studentModel = Student::findByGuid($guid, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('No student found!!');
+        }
+        
+        $studentId = $studentModel->id;
+        
+        if(!StudentExamSubject::hasPaymentAccess($studentId)){
             throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
         }
         $activeExamBlock = ExamBlockDate::getActiveExamBlock();
@@ -292,16 +312,16 @@ class HomeController extends AppController
             throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }
         
-        $examSubjects = StudentExamSubject::findByStudentId($this->studentId, [
+        $examSubjects = StudentExamSubject::findByStudentId($studentId, [
             'academicYearCode' => $activeExamBlock['academic_year_code'],
             'blockCode' => $activeExamBlock['block_code'],
             'resultCount' => ModelCache::RETURN_ALL,
         ]);
         $existingLearnerSubjects = [];
-        if($this->_studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES){
-            $existingLearnerSubjects = \common\models\ExistingStudent::getValidSubjects($this->_studentModel->enrollment_no);
+        if($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES){
+            $existingLearnerSubjects = \common\models\ExistingStudent::getValidSubjects($studentModel->enrollment_no);
         }
-        $studentSubjects = StudentSubject::getStudentSubject($this->studentId);
+        $studentSubjects = StudentSubject::getStudentSubject($studentId);
         $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
         $model = new ExamFeeForm;
         
@@ -318,7 +338,7 @@ class HomeController extends AppController
                 throw new \components\exceptions\AppException('Please select atleast one subject.');
             }
             $totalSelectedSubject = count($selectedSubjects);
-            if($this->_studentModel->x_passing_year == \common\models\AcademicYear::ACADEMIC_YEAR_2018 
+            if($studentModel->x_passing_year == \common\models\AcademicYear::ACADEMIC_YEAR_2018 
                     && $totalSelectedSubject > StudentSubject::MAX_EXAM_SUBJECT_2018){
                 throw new \components\exceptions\AppException('You can select '. StudentSubject::MAX_EXAM_SUBJECT_2018. ' subjects only.');
             }
@@ -351,20 +371,20 @@ class HomeController extends AppController
             }
             
             if(!$model->save([
-                'studentId' => $this->studentId,
+                'studentId' => $studentId,
                 'selectedSubjects' => $selectedSubjects,
                 'activeExamBlock' => $activeExamBlock
             ])){
                 throw new \components\exceptions\AppException('Oops!! Some error occured while saving the exam subject.');
             }
             
-            return $this->redirect(['view-exam-fee']);
+            return $this->redirect(['view-exam-fee', 'guid' => $guid]);
         }
         return $this->render('partials/exam/_exam_fee_form', [
             'model' => $model,
             'examSubjects' => $examSubjects,
             'studentSubjects' => $studentSubjects,
-            'studentModel' => $this->_studentModel,
+            'studentModel' => $studentModel,
             'existingLearnerSubjects' => $existingLearnerSubjects
         ]);
     }

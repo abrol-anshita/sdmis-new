@@ -1535,6 +1535,9 @@ class RegistrationController extends AppController {
                 'enrollmentNo' => $model->enrolment_no
             ]);
             
+            if($result['status'] == 0 && !empty($result['studentGuid'])){
+                return $this->redirect(['/home/view-exam-fee', 'guid' => $result['studentGuid']]);
+            }
             if($result['status'] == 1){
                 Yii::$app->session->set('enrollmentNo', $model->enrolment_no);
                 return $this->redirect(['exam-registration']);
