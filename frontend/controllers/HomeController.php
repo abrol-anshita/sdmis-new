@@ -301,7 +301,6 @@ class HomeController extends AppController
         if($this->_studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES){
             $existingLearnerSubjects = \common\models\ExistingStudent::getValidSubjects($this->_studentModel->enrollment_no);
         }
-//        print"<pre>";var_dump($existingLearnerSubjects);die;
         $studentSubjects = StudentSubject::getStudentSubject($this->studentId);
         $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
         $model = new ExamFeeForm;
@@ -323,19 +322,34 @@ class HomeController extends AppController
                     && $totalSelectedSubject > StudentSubject::MAX_EXAM_SUBJECT_2018){
                 throw new \components\exceptions\AppException('You can select '. StudentSubject::MAX_EXAM_SUBJECT_2018. ' subjects only.');
             }
-            $studentSubjects = StudentSubject::findByStudentId($this->studentId, [
-                'resultCount' => ModelCache::RETURN_ALL
-            ]);
-            $subjectCourseGroup = \yii\helpers\ArrayHelper::map($studentSubjects, 'subject_code', 'course_group_id');
             $selectedCourseGroups = [];
+            $examSubjectGroups = StudentExamSubject::getExamSubjectGroups();
             foreach($selectedSubjects as $selectedSubject){
-                if(!in_array($subjectCourseGroup[$selectedSubject], $selectedCourseGroups)){
-                    $selectedCourseGroups[$selectedSubject] = $subjectCourseGroup[$selectedSubject];
-                }else{
-                    $subjectCode = array_search($subjectCourseGroup[$selectedSubject], $selectedCourseGroups);
-                    throw new \components\exceptions\AppException(\common\models\Subject::getName($subjectCode).' and '.\common\models\Subject::getName($selectedSubject).' has exam on same day. Hence you can select one of then.');
+                foreach ($examSubjectGroups as $key => $examSubjectGroup) {
+                    if(in_array($selectedSubject, $examSubjectGroup)){
+                        $selectedCourseGroups[$selectedSubject] = $key;
+                    }
                 }
             }
+            if(!empty($selectedCourseGroups)){
+                $duplicate_subjects = [];
+                foreach ($selectedCourseGroups as $key => $value) {
+                    $duplicate_subjects[$value][] = $key;
+                }
+                if(!empty($duplicate_subjects)){
+                    $message = '';
+                    foreach ($duplicate_subjects as $key => $value) {
+                        if(count($value) >= 2){
+                            foreach ($value as $val) {
+                                $message .= \common\models\Subject::getName($val).', ';
+                            }
+                            throw new \components\exceptions\AppException($message.'  has exams on same day. You can select only one of them.');
+                        } 
+                    }
+                    
+                }
+            }
+            
             if(!$model->save([
                 'studentId' => $this->studentId,
                 'selectedSubjects' => $selectedSubjects,

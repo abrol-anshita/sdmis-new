@@ -107,14 +107,14 @@ class StudentExamSubject extends BaseStudentExamSubject
                 || !in_array($studentModel['application_status'], [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])){
             return false;
         }
-//        print"<pre>";var_dump($studentModel);die;
+        
         if($studentModel['stream_code'] == Stream::STREAM_1CODE){
             if($studentModel['block_code'] == Block::BLOCK_1CODE 
-                    && $studentModel['existing_learner'] = Student::IS_EXISTING_LEARNER_NO
+                    && $studentModel['existing_learner'] == Student::IS_EXISTING_LEARNER_NO
                     && $studentModel['academic_year_code'] == AcademicYear::ACADEMIC_YEAR_2018){
                 return true;
             }elseif (($studentModel['block_code'] == Block::BLOCK_1CODE || $studentModel['block_code'] == Block::BLOCK_2CODE)
-                    && $studentModel['existing_learner'] = Student::IS_EXISTING_LEARNER_YES) {
+                    && $studentModel['existing_learner'] == Student::IS_EXISTING_LEARNER_YES) {
                 return true;
             }
             return false;
@@ -123,5 +123,21 @@ class StudentExamSubject extends BaseStudentExamSubject
         }
         
         return false;
+    }
+    
+    public static function getExamSubjectGroups()
+    {
+        return [
+            1 => [312, 315, 339, 346],
+            2 => [313, 317, 335, 348],
+            3 => [314, 320, 338, 345],
+            4 => [330, 331, 333, 347],
+            5 => [303, 304, 305, 307, 310, 341, 342],
+            6 => [225, 246],
+            7 => [222, 248],
+            8 => [214, 245],
+            9 => [215, 247],
+            10 => [204, 205, 207, 208, 210, 228, 231, 232, 233, 235, 236, 237],
+        ];
     }
 }

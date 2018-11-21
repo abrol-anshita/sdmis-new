@@ -209,11 +209,18 @@ class ExistingStudent extends BaseExistingStudent
     
     public static function checkValidityExam($params = [])
     {
-        $data = \common\models\Student::findByKeys([
-                    'enrolmentNo' => $params['enrollmentNo'],
-                    'existOnly' => true,
+        $studentModel = \common\models\Student::findByKeys([
+                    'enrolmentNo' => $params['enrollmentNo']
         ]);
-        if ($data) {
+        if (!empty($studentModel)) {
+            $result = StudentExamSubject::hasPaymentAccess($studentModel['id']);
+            
+            if(!$result){
+                return [
+                    'status' => 0,
+                    'message' => 'You are not allowed to pay public examination fee.'
+                ];
+            }
             return [
                 'status' => 0,
                 'message' => 'You have already registered with NOIS. Please log in to your account and pay examination fee.'
