@@ -107,14 +107,14 @@ class StudentExamSubject extends BaseStudentExamSubject
                 || !in_array($studentModel['application_status'], [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])){
             return false;
         }
-
+        
         if($studentModel['stream_code'] == Stream::STREAM_1CODE){
             if($studentModel['block_code'] == Block::BLOCK_1CODE 
-                    && $studentModel['existing_learner'] = Student::IS_EXISTING_LEARNER_NO
+                    && $studentModel['existing_learner'] == Student::IS_EXISTING_LEARNER_NO
                     && $studentModel['academic_year_code'] == AcademicYear::ACADEMIC_YEAR_2018){
                 return true;
             }elseif (($studentModel['block_code'] == Block::BLOCK_1CODE || $studentModel['block_code'] == Block::BLOCK_2CODE)
-                    && $studentModel['existing_learner'] = Student::IS_EXISTING_LEARNER_YES) {
+                    && $studentModel['existing_learner'] == Student::IS_EXISTING_LEARNER_YES) {
                 return true;
             }
             return false;
