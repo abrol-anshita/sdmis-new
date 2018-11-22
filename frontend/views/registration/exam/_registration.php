@@ -47,11 +47,16 @@ $form = ActiveForm::begin([
                                             <div class="form-group section__inline mt-4"> 
                                                 <a href="/registration/check-admission-status">Click here to check Enrolment No</a>        </div>
                                             </div>
+                                        <div class="page__head m-0 mb-4"> 
+                                            <div class="page__head-detail">
+                                                <span>The schedule for registration and payment of examination fee for Secondary and Senior Secondary examination to be conducted during March-April 2019 is as under:</span> 
+                                            </div> 
+                                        </div> 
                                         <div class="data--table">
                                             <table class="table table-bordered table-responsive"> 
                                                 <tbody>
                                                     <tr>
-                                                        <td><strong>Eligibility</strong></td> 
+                                                        <td align="center"><strong>Eligibility</strong></td> 
                                                         <td><strong>Fee</strong></td>  
                                                         <td><strong>Late fee</strong></td> 
                                                     </tr> 
@@ -63,7 +68,7 @@ $form = ActiveForm::begin([
                                                     <tr>
                                                         <td>For learners who have been unsuccessful in the preceding examination i.e. October 2018 Examination</td> 
                                                         <td>16th Dec. to 31st Dec. 2018</td>
-                                                        <td><strong>Late fee</strong></td>
+                                                        <td>Without Late fees</td>
                                                     </tr> 
                                                     <tr>
                                                         <td>For all learners</td> 
@@ -78,12 +83,14 @@ $form = ActiveForm::begin([
                                                 </tbody>
                                             </table>
                                         </div>
+                                         <div class="page__head m-0 mb-4"> 
+                                            <div class="page__head-detail text-center">
+                                                <span><strong>Examination Fee details</strong></span> 
+                                            </div> 
+                                        </div> 
                                         <div class="data--table">
                                             <table class="table table-bordered table-responsive"> 
-                                                <tbody>
-                                                    <tr>
-                                                        <td colspan="2">Examination Fee details</td>
-                                                    </tr>
+                                                <tbody> 
                                                     <tr>
                                                         <td><strong>Fee per Subject for Theory</strong></td> 
                                                         <td><strong>Fee per Subject for Practical</strong></td>
