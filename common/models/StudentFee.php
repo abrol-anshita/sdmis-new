@@ -641,7 +641,7 @@ class StudentFee extends BaseStudentFee
             $countExamCenterChange = \yii\helpers\ArrayHelper::isIn($postExamCenter, $uniqueExamCenters) ? 0 : 1;
         }
         $countExamCenterChange = 0;
-        if (Yii::$app->student->identity->stream_code == 3 || Yii::$app->student->identity->stream_code == 4) {
+        if (Yii::$app->student->identity->stream_code == Stream::STREAM_3CODE || Yii::$app->student->identity->stream_code == Stream::STREAM_4CODE) {
             foreach ($feeDetail as $value) {
                 
                 if ($value['fee_type'] == FeeDetail::EXAM_FEE_PER_SUBJECT) {
