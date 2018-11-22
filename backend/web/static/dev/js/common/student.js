@@ -230,6 +230,60 @@ var CommonStudentController = (function ($) {
                     }
                 }
             });
+        },
+        sendMessage: function (students) {
+            
+            var  message = '<div class="form-group has-margin-top-20">'+
+                            '<textarea class="form-conrol message" placeholder="Write a message..."></textarea>'+
+                        '</div>';
+                
+            bootbox.confirm({
+                title: "Confirm",
+                message: message,
+                className: "modal__wrapper",
+                buttons: {
+                    confirm: {
+                        label: 'Send',
+                        className: 'button blue small'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button grey small'
+                    }
+                },
+                callback: function (result) {
+                    if (result == true) {
+    
+                        var message = $('.message').val();
+                        if(typeof message === "undefined" || message === "") {
+                           $().General_ShowErrorMessage({message: "Sorry, Message cannot be empty."}); 
+                           return;
+                        }
+                        
+                        
+                        $.ajax({
+                            type: 'POST',
+                            url:  baseHttpPath + '/student/send-message',
+                            dataType: 'json',
+                            data: {students: students, message: message, _csrf: yii.getCsrfToken()},
+                            success: function (data, textStatus, jqXHR) {
+                                if (data.success == "1") {
+                                    
+                                }
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                $().General_ShowErrorMessage({message: jqXHR.responseText});
+                            },
+                            beforeSend: function (jqXHR, settings) {
+                                $().showScreenLoader();
+                            },
+                            complete: function (jqXHR, textStatus) {
+                                $().hideScreenLoader();
+                            }
+                        });
+                    }
+                }
+            });
         }
     };
 }(jQuery));
@@ -254,13 +308,17 @@ CommonStudentController.Listing = (function ($) {
             var role = $('.selectAction').data('role');
             var isMaker = (role === 'maker') ? 1 : 0;
             
-            if ($('.selectAction :selected').val() === 'confirm') {
+            var selected = $('.selectAction :selected').val();
+            if (selected === 'confirm') {
                 CommonStudentController.bulkConfirmAdmission(students, 'confirm', isMaker);
             }
-            
-            if ($('.selectAction :selected').val() === 'provisionalConfirm') {
+            else if (selected === 'provisionalConfirm') {
                 CommonStudentController.bulkConfirmAdmission(students, 'provisionalConfirm', isMaker);
             }
+            else if (selected === 'sendMessage') {
+                CommonStudentController.sendMessage(students);
+            }
+            
         });
     };
     return {

@@ -55,11 +55,6 @@ class Sms extends \yii\base\Component
         }
     }
 
-    public function justSms($mobile, $message)
-    {
-        // do it later if needed
-    }
-
     public function foxxgloveCallbackDetails($jobId, $params = [])
     {
         $response = \components\Helper::httpGet($this->deliveryApiUrl . "?APIKey=$this->apiKey&jobid={$jobId}");
