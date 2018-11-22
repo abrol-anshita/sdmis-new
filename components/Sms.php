@@ -61,18 +61,15 @@ class Sms extends \yii\base\Component
         $this->response = $response;
     }
     
-    public function smsBusiness($mobileNo = NULL, $message = NULL)
+    public function smsBusiness($mobile, $message)
     {
-        if(empty($mobileNo) || empty($message)){
-            return false;
-        }
-        $message = trim($message);
-        $message = str_replace (' ', '%20', $message);
-        
-        $url = self::SB_GATEWAY_URL.'?usr='. self::SB_PROFILE_ID.'&key='. self::SB_API_KEY.'&sndr='. self::SB_SENDER_ID.'&ph='.$mobileNo.'&text='.$message.'&rpt=1';
+        $message = str_replace(' ', '%20', trim($message));
+
+        $mobileList = is_array($mobile) ? implode(',', $mobile) : $mobile;
+        $url = self::SB_GATEWAY_URL . '?usr=' . self::SB_PROFILE_ID . '&key=' . self::SB_API_KEY . '&sndr=' . self::SB_SENDER_ID . '&ph=' . $mobileList . '&text=' . $message . '&rpt=1';
         $response = \components\Helper::httpGet($url);
         $decodeResponse = json_decode($response, TRUE);
-
+        
         $this->response['success'] = FALSE;
         $this->response['response'] = $response;
         $this->response['message'] = 'SEND';
@@ -82,7 +79,7 @@ class Sms extends \yii\base\Component
             $this->response['message'] = 'FAILED';
         }
     }
-    
+
     public function __otpTemplate($otp)
     {
         return 'Dear User, Your generated PIN(OTP) is ' . $otp . ' Please validate through this OTP code. From NIOS HQ';
