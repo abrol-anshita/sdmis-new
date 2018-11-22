@@ -223,7 +223,7 @@ class ExistingStudent extends BaseExistingStudent
             }
             return [
                 'status' => 0,
-                'message' => 'You have already registered with NOIS. Please log in to your account and pay examination fee.'
+                'studentGuid' => $studentModel['guid']
             ];
         }
 

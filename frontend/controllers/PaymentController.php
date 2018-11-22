@@ -8,6 +8,7 @@ use common\models\Stream;
 use common\models\Student;
 use common\models\Transaction;
 use components\exceptions\AppException;
+use common\models\caching\ModelCache;
 
 /**
  * Description of PaymentController
@@ -29,6 +30,15 @@ class PaymentController extends HomeController
                 'class' =>  \components\behaviors\AccessControl::className(),
                 'rules' => [
                     [
+                                'actions' => ['payu-exam-fee-payment', 'payu-exam-fee-success', 'payu-failed'],
+                                'allow' => true,
+                                'roles' => ['?'],
+                    ],
+                    [
+                        'actions' => ['payu-payment', 'payu-short-fee-payment', 'payu-re-appear-payment', 'payu-success', 
+                            'payu-short-fee-success', 'payu-reappear-fee-success', 'payu-failed', 'payu-short-fee-failed', 
+                            'payu-reappear-fee-failed', 'payu-eservice-payment', 'payu-eservice-success', 'payu-exam-fee-payment', 
+                            'payu-exam-fee-success'],
                         'allow' => true,
                         'roles' => ['@'],
                     ]
@@ -44,6 +54,7 @@ class PaymentController extends HomeController
                     'Payu-short-fee-failed' => ['POST'],
                     'payu-reappear-fee-failed' => ['POST'],
                     'icici-response' => ['POST'],
+                    'payu-exam-fee-success' => ['POST'],
                 ],
             ],
         ];
@@ -53,8 +64,10 @@ class PaymentController extends HomeController
     {
         $this->enableCsrfValidation = FALSE;
         $parentAction = parent::beforeAction($action);
-        $this->studentId = Yii::$app->student->identity->id;
-        $this->_studentModel = Yii::$app->student->identity;
+        if(!in_array($action->id, ['payu-exam-fee-payment', 'payu-exam-fee-success', 'payu-failed'])){
+            $this->studentId = Yii::$app->student->identity->id;
+            $this->_studentModel = Yii::$app->student->identity;
+        }
         return $parentAction;
     }
     
@@ -254,19 +267,32 @@ class PaymentController extends HomeController
     public function actionPayuExamFeePayment()
     {
         if(Yii::$app->request->isPost){
-            $studentFees = StudentFee::getStudentExamFee($this->studentId);
             $postParams = Yii::$app->request->post();
+            if (empty($postParams['paymentMethod'])) {
+                throw new AppException('Before payment please select a payment method.');
+            }
+            
+            $studentModel = Student::findByGuid($postParams['guid'], [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+
+            if(empty($studentModel)){
+                throw new \components\exceptions\AppException('No student found!!');
+            }
+
+            $studentId = $studentModel->id;
+        
+            $studentFees = StudentFee::getStudentExamFee($studentId);
+            
             
             if(empty($studentFees) || empty($studentFees['totalFees'])){
                 throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
             }
             
-            if (empty($postParams['paymentMethod'])) {
-                throw new AppException('Before payment please select a payment method.');
-            }
+            
             
             $this->_setPayuConfig($postParams['paymentMethod']);
-            $existingDataResponse = $this->_checkExistingExamFeePayment();
+            $existingDataResponse = $this->_checkExistingExamFeePayment($studentId);
             if($existingDataResponse == true){
                 $this->setSuccessMessage('You have already initiated Payment and your payment is under process. '
                     . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
@@ -287,10 +313,10 @@ class PaymentController extends HomeController
                 'txnid' => $orderId,
                 'amount' => $fees,
                 'productinfo' => \common\models\StudentFee::MODULE_EXAM_FEE,
-                'firstname' => $this->_studentModel->name,
-                'udf1' => $this->_studentModel->stream_code,
-                'udf2' => $this->_studentModel->course_code,
-                'udf3' => $this->_studentModel->father_name
+                'firstname' => $studentModel->name,
+                'udf1' => $studentModel->stream_code,
+                'udf2' => $studentModel->course_code,
+                'udf3' => $studentModel->father_name
             ];
 
             $hash = $this->payuObj->hashSalt($requestedParams);
@@ -304,7 +330,7 @@ class PaymentController extends HomeController
                 'transaction_id' => $orderId,
                 'type' => $postParams['paymentMethod'],
                 'student_fees_id' => $studentFeesId,
-                'student_id' => $this->_studentModel->id,
+                'student_id' => $studentId,
                 'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
                 'amount' => $fees,
                 'requested_data' => \yii\helpers\Json::encode($requestedParams)
@@ -1070,10 +1096,10 @@ class PaymentController extends HomeController
         return false;
     }
     
-    private function _checkExistingExamFeePayment()
+    private function _checkExistingExamFeePayment($studentId)
     {
         $studentTransactions = Transaction::getExistingTransaction([
-                    'studentId' => $this->studentId,
+                    'studentId' => $studentId,
                     'module' => StudentFee::MODULE_EXAM_FEE,
         ]);
 
