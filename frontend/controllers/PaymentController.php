@@ -30,9 +30,9 @@ class PaymentController extends HomeController
                 'class' =>  \components\behaviors\AccessControl::className(),
                 'rules' => [
                     [
-                                'actions' => ['payu-exam-fee-payment', 'payu-exam-fee-success', 'payu-failed'],
-                                'allow' => true,
-                                'roles' => ['?'],
+                        'actions' => ['payu-exam-fee-payment', 'payu-exam-fee-success', 'payu-failed'],
+                        'allow' => true,
+                        'roles' => ['?'],
                     ],
                     [
                         'actions' => ['payu-payment', 'payu-short-fee-payment', 'payu-re-appear-payment', 'payu-success', 
@@ -363,7 +363,7 @@ class PaymentController extends HomeController
             $postParams = Yii::$app->request->post();
             
             $feeParams['onDemand'] = \common\models\Subject::IS_ON_DEMAND_YES;
-            $feeParams['moduleType'] = $session->get(Yii::$app->student->identity->id . '-student-fee-module-type');
+            $feeParams['moduleType'] = $session->get($this->studentId . '-student-fee-module-type');
             $feeParams['examCenter'] = $postParams['RegistrationForm']['exam_center'];
             $reAppearFee = StudentFee::calculateReAppearStudentFees($subjectCode, $feeParams);
 
@@ -695,7 +695,8 @@ class PaymentController extends HomeController
                 }
 
                 // add record in examOnDemand
-                \common\models\ExamOnDemand::addReappearRecord($transactionModel->requested_data);
+                $transactionData = \yii\helpers\Json::decode($transactionModel->requested_data, TRUE);
+                \common\models\ExamOnDemand::addReappearRecord($this->studentId, $transactionData['onDemandData']);
                 
                 \Yii::$app->email->sendTransactionSuccessEmail($transactionModel->id);
             }

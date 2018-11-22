@@ -409,29 +409,28 @@ class ExamOnDemand extends BaseExamOnDemand {
      * Add record after Reappear Payment success
      * @param type $requestData
      */
-    public static function addReappearRecord($requestData)
+    public static function addReappearRecord($studentId, $params = [])
     {
-        
-        $isJsonData = \components\Helper::isJSON($requestData);
-        if(!$isJsonData) {
-            return FALSE;
-        }
-
-        $transactionData = \yii\helpers\Json::decode($requestData, TRUE);
-        $onDemand = $transactionData['onDemandData'];
-
         try {
-            $studentSubjects = StudentSubject::getStudentSubject($onDemand['studentId']);
 
+            $studentModel = Student::findById($studentId, [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+
+            if (empty($studentModel)) {
+                throw new \components\exceptions\AppException("Oops! You trying to access student doesn't exist or deleted.");
+            }
+            
+            $studentSubjects = StudentSubject::getStudentSubject($studentId);
             // if existing subject add in studentSubject model
-            if (!array_key_exists($onDemand['subjectCode'], $studentSubjects)) {
-                (new StudentSubject)->saveRecord($onDemand);
+            if (!array_key_exists($params['subjectCode'], $studentSubjects)) {
+                (new StudentSubject)->saveRecord($params);
             }
 
-            (new ExamOnDemand)->saveRecord($onDemand);
+            (new ExamOnDemand)->saveRecord($params);
 
             // update confirm date
-            \common\models\ExamOnDemand::confirmedExamDate($onDemand);
+            \common\models\ExamOnDemand::confirmedExamDate($params);
         }
         catch (\Exception $ex) {
             return FALSE;

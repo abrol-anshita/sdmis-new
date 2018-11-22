@@ -350,7 +350,8 @@ class Transaction extends BaseTransaction
                 'joinStudentFee' => 'innerJoin',
                 'inModule' => [
                     StudentFee::MODULE_REGISTRATION,
-                    StudentFee::MODULE_SHORT_FEE
+                    StudentFee::MODULE_SHORT_FEE,
+                    StudentFee::MODULE_RE_APPEAR
                 ],
                 'limit' => self::LIMIT,
                 'orderBy' => [
@@ -525,10 +526,13 @@ class Transaction extends BaseTransaction
             Student::processAfterShortFeePayment($studentFeeId);
         }
         elseif ($studentFeeModel->module == StudentFee::MODULE_RE_APPEAR) {
-//            $transactionModel = Transaction::findById($transactionId);
-//            if ($transactionModel !== NULL) {
-//                ExamOnDemand::addReappearRecord($transactionModel->requested_data);
-//            }
+            $transactionModel = Transaction::findById($transactionId);
+            if ($transactionModel !== NULL) {
+                $transactionData = \yii\helpers\Json::decode($transactionModel['requested_data'], TRUE);
+                if(!empty($transactionData['onDemandData'])) {
+                    ExamOnDemand::addReappearRecord($studentId, $transactionData['onDemandData']);
+                }
+            }
         }
 
         return TRUE;
