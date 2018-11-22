@@ -89,7 +89,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     <!-- Modal body -->
                                     <div class="modal-body">
                                         <figure>
-                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/ProcessFlow_ExamFeePayment_Apr2019.png" class="img-fluid" alt="Details, Dates & Process">
+                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/process-flow_ExamFeePayment_Apr2019.PNG" class="img-fluid" alt="Details, Dates & Process">
                                         </figure>
                                     </div>
 
