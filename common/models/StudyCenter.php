@@ -247,6 +247,10 @@ class StudyCenter extends BaseStudyCenter {
             unset($params['isDisabled']);
         }
         
+        if(Yii::$app->student->identity->is_jail == Student::IS_JAIL_YES){
+            $params['isJail'] = 'Y';
+        }
+        
         if(Yii::$app->student->identity->gender == 'male'){
             $params['genderFor'] = 'GIRL';
         }

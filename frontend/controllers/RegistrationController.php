@@ -77,6 +77,7 @@ class RegistrationController extends AppController {
         Yii::$app->session->remove('stream_code');
         Yii::$app->session->remove('block_code');
         Yii::$app->session->remove('is_nepia');
+        Yii::$app->session->remove('is_jail');
         if (Yii::$app->request->post()) {
             $data = Yii::$app->request->post();
             if (!empty($data['stream'])) {
@@ -87,6 +88,9 @@ class RegistrationController extends AppController {
             }
             if (!empty($data['is_nepia'])) {
                 Yii::$app->session->set('is_nepia', $data['is_nepia']);
+            }
+            if (!empty($data['is_jail'])) {
+                Yii::$app->session->set('is_jail', $data['is_jail']);
             }
             return $this->redirect(['index']);
         }
@@ -107,6 +111,9 @@ class RegistrationController extends AppController {
         $model->block_code = Yii::$app->session->get('block_code');
         if(Yii::$app->session->has('is_nepia') && !empty(Yii::$app->session->get('is_nepia'))){
             $model->is_nepia = Yii::$app->session->get('is_nepia');
+        }
+        if(Yii::$app->session->has('is_jail') && !empty(Yii::$app->session->get('is_jail'))){
+            $model->is_jail = Yii::$app->session->get('is_jail');
         }
         $model->block_code = Yii::$app->session->get('block_code');
         $model->scenario = RegistrationForm::SCENARIO_FIRST_STEP;
@@ -145,6 +152,7 @@ class RegistrationController extends AppController {
                 Yii::$app->session->set('existing_learner', $model->existing_learner);
                 Yii::$app->session->set('enrolment_no', $model->enrolment_no);
                 Yii::$app->session->set('filled_state', 1);
+                Yii::$app->session->set('is_jail', $model->is_jail);
                 Yii::$app->session->set('is_nepia', $model->is_nepia);
                 Yii::$app->session->set('command_id', $model->command_id);
                 Yii::$app->session->set('other_identity_name', $model->other_identity_name);
@@ -177,10 +185,16 @@ class RegistrationController extends AppController {
             $model->course_code = Yii::$app->session->get('course_code');
             $model->existing_learner = Yii::$app->session->get('existing_learner');
             $model->enrolment_no = Yii::$app->session->get('enrolment_no');
+            $model->is_jail = Yii::$app->session->get('is_jail');
             $model->is_nepia = Yii::$app->session->get('is_nepia');
             $model->command_id = Yii::$app->session->get('command_id');
             $model->other_identity_name = Yii::$app->session->get('other_identity_name');
             if($model->is_nepia == 1){
+                $model->email_verified = 1;
+                $model->mobile_verified = 1;
+            }
+            
+            if($model->is_jail == 1){
                 $model->email_verified = 1;
                 $model->mobile_verified = 1;
             }
@@ -199,7 +213,6 @@ class RegistrationController extends AppController {
             $model->load(Yii::$app->request->post());
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();
-                $model->postAddressDetails($this->studentId);
                 if($model->existing_learner == 1){
                     return $this->redirect(['subject']);
                 }

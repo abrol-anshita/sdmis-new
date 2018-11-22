@@ -1322,6 +1322,12 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                             <a href="/home/fees" target="_blank">Fees at a Glance</a> 
                                             <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS-Admission.pdf" target="_blank">Procedure for Online Admission</a> 
                                             <a href="<?= Url::toRoute(['/home/regional-center']) ?>" target="_blank">List of Regional Centre</a>
+                                            <?php $form = ActiveForm::begin(['id' => 'jail']); ?>
+                                                    <input hidden="true" name="stream"  value="1" type="text" />
+                                                    <input hidden="true" name="is_jail"  value="1" type="text" />
+                                                    <input hidden="true" name="block" value="<?= \common\models\Block::getActiveBlock(Stream::STREAM_1CODE); ?>" type="text" />
+                                                    <?= Yii::$app->student->isGuest ? Html::submitButton('Click here for Register jail learners', ['class' => 'button blue']) : '' ?>
+                                            <?php ActiveForm::end(); ?>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id="sub42C">

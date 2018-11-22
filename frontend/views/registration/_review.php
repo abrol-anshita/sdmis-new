@@ -431,7 +431,7 @@ $form = ActiveForm::begin([
                         </ul>
                     </div>
                     <?php } ?>
-                    <?php if (Yii::$app->student->identity->pay_status != 1) { ?>
+                    <?php if (Yii::$app->student->identity->pay_status != 1 && Yii::$app->student->identity->is_jail == Student::IS_JAIL_NO) { ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Payment Mode</span></div> 
                             <ul class="is__review-section__payment-mode">

@@ -28,6 +28,8 @@ class Student extends BaseStudent implements IdentityInterface
     
     const IS_NEPIA_YES = 1;
     const IS_NEPIA_NO = 0;
+    const IS_JAIL_YES = 1;
+    const IS_JAIL_NO = 0;
     const IS_EXISTING_LEARNER_YES = 1;
     const IS_EXISTING_LEARNER_NO = 0;
     
