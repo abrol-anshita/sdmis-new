@@ -188,7 +188,7 @@ class AuthController extends AdminController
     public function actionAddStudyCenterUser()
     {
         $successCount = 0;
-        $query = "SELECT *  FROM tmp_study_center limit 10";
+        $query = "SELECT *  FROM tmp_study_center_user";
         $studyCenters = Yii::$app->db->createCommand($query)->queryAll();
         
         foreach ($studyCenters as $key => $studyCenter) {
