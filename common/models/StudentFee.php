@@ -641,33 +641,33 @@ class StudentFee extends BaseStudentFee
             $countExamCenterChange = \yii\helpers\ArrayHelper::isIn($postExamCenter, $uniqueExamCenters) ? 0 : 1;
         }
         $countExamCenterChange = 0;
-        if (Yii::$app->student->identity->stream_code == 3 || Yii::$app->student->identity->stream_code == 4) {
+        if (Yii::$app->student->identity->stream_code == Stream::STREAM_3CODE || Yii::$app->student->identity->stream_code == Stream::STREAM_4CODE) {
             foreach ($feeDetail as $value) {
                 
-                if ($value['fee_type_id'] == 'exam_fee_per_subject') {
-                    $list[$value['fee_type_id']][] = $amount = $value['amount'];
-                    $list[$value['fee_type_id']][] = $value['amount'];
-                    $list[$value['fee_type_id']][] = 1;
+                if ($value['fee_type'] == FeeDetail::EXAM_FEE_PER_SUBJECT) {
+                    $list[$value['fee_type']][] = $amount = $value['amount'];
+                    $list[$value['fee_type']][] = $value['amount'];
+                    $list[$value['fee_type']][] = 1;
                     $totalFees += $amount;
                 }
 
-                if ($value['fee_type_id'] == 'practical_fee_per_subject' && $subject->is_practical == Subject::IS_PRACTICAL_YES) {
-                    $list[$value['fee_type_id']][] = $amount = $value['amount'];
-                    $list[$value['fee_type_id']][] = $value['amount'];
-                    $list[$value['fee_type_id']][] = 1;
+                if ($value['fee_type'] == FeeDetail::PRACTICAL_FEE_PER_SUBJECT && $subject->is_practical == Subject::IS_PRACTICAL_YES) {
+                    $list[$value['fee_type']][] = $amount = $value['amount'];
+                    $list[$value['fee_type']][] = $value['amount'];
+                    $list[$value['fee_type']][] = 1;
                     $totalFees += $amount;
                 }
 
-                if ($value['fee_type_id'] == 'application_form_fee') {
-                    $list[$value['fee_type_id']][] = $value['amount'];
-                    $list[$value['fee_type_id']][] = $value['amount'];
-                    $list[$value['fee_type_id']][] = 1;
+                if ($value['fee_type'] == FeeDetail::APPLICATION_FORM_FEE) {
+                    $list[$value['fee_type']][] = $value['amount'];
+                    $list[$value['fee_type']][] = $value['amount'];
+                    $list[$value['fee_type']][] = 1;
                     $totalFees += $value['amount'];
                 }
                 if ($value['fee_type'] == FeeDetail::CHANGE_EXAMC_ENTER && $countExamCenterChange > 0) {
-                    $list[$value['fee_type_id']][] = $amount = ($value['amount'] * $countExamCenterChange);
-                    $list[$value['fee_type_id']][] = $value['amount'];
-                    $list[$value['fee_type_id']][] = $countExamCenterChange;
+                    $list[$value['fee_type']][] = $amount = ($value['amount'] * $countExamCenterChange);
+                    $list[$value['fee_type']][] = $value['amount'];
+                    $list[$value['fee_type']][] = $countExamCenterChange;
                     $totalFees += $amount;
                 }
             }
