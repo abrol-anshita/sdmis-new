@@ -13,7 +13,7 @@ $disableClassEl = '';
 $disableClass = '';
 $disableClassAddr = '';
 $disableClassEl = $model->existing_learner == Student::IS_EXISTING_LEARNER_YES ? 'disabled' : '';
-if($model->is_nepia != Student::IS_NEPIA_YES){
+if($model->is_nepia != Student::IS_NEPIA_YES && $model->is_jail != Student::IS_JAIL_YES){
     $disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? 'disabled' : '';
 }
 $disableClassAddr = !empty($model->same_as_permanent_address) ? 'disabled' : '';

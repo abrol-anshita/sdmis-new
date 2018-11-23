@@ -166,6 +166,7 @@ class RegistrationForm extends \yii\base\Model {
     public $isPrevMarksheetUpload;
     public $reference_no;
     public $is_nepia;
+    public $is_jail;
     public $is_army_ward;
     public $command_id;
     public $regional_code;
@@ -448,7 +449,7 @@ class RegistrationForm extends \yii\base\Model {
     
     public function scenarios() {
         $scenarios = parent::scenarios();
-        $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'is_nepia', 'command_id', 'other_identity_name'];
+        $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'is_nepia', 'command_id', 'other_identity_name', 'is_jail'];
 
         $scenarios[self::SCENARIO_SECOND_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
@@ -576,6 +577,7 @@ class RegistrationForm extends \yii\base\Model {
         $this->previous_qualification = $studentModel['previous_qualification_id'];
         $this->reference_no = $studentModel['reference_no'];
         $this->regional_code = $studentModel['regional_code'];
+        $this->is_jail = $studentModel['is_jail'];
         $this->is_nepia = $studentModel['is_nepia'];
         $this->command_id = $studentModel['command_id'];
         $this->is_army_ward = $studentModel['is_army_ward'];
@@ -793,6 +795,7 @@ class RegistrationForm extends \yii\base\Model {
         $student->previous_qualification_id = $this->previous_qualification;
         $student->reference_no = $this->reference_no;
         $student->regional_code = $this->regional_code;
+        $student->is_jail = $this->is_jail;
         $student->is_nepia = $this->is_nepia;
         $student->command_id = $this->command_id;
         $student->is_army_ward = $this->is_army_ward;
@@ -813,6 +816,9 @@ class RegistrationForm extends \yii\base\Model {
         
         if(empty($student->is_nepia)){
             $student->is_nepia = 0;
+        }
+        if(empty($student->is_jail)){
+            $student->is_jail = 0;
         }
         
         if(empty($student->is_self_certificate)){
@@ -864,7 +870,9 @@ class RegistrationForm extends \yii\base\Model {
         }
         
         $result = $student->save();
-        
+        if($result){
+            $this->postAddressDetails($student->id);
+        }
         if ($result && Yii::$app->student->isGuest) {
             Yii::$app->email->sendRegistrationSuccessEmail($student->id, $password);
             return Yii::$app->student->login($student, 3600 * 60 * 60);
@@ -915,6 +923,9 @@ class RegistrationForm extends \yii\base\Model {
         
         if(empty($student->is_nepia)){
             $student->is_nepia = 0;
+        }
+        if(empty($student->is_jail)){
+            $student->is_jail = 0;
         }
         
         if(empty($student->is_self_certificate)){
