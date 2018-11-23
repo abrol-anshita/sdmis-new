@@ -46,8 +46,10 @@ $this->title = 'Exam Fee Receipt';
                                                         </td>   
                                                     </tr> 
                                                     <tr>
-                                                        <td><strong>Total Fee Paid</strong></td>  
-                                                        <td><?= $studentExamFee['totalFees']; ?></td>  
+                                                        <td><strong>Total Fee Paid</strong></td>
+                                                        <?php if(!empty($studentExamFee)): ?>
+                                                            <td><?= !empty($studentExamFee['totalFees']) ? $studentExamFee['totalFees'] : ''; ?></td>
+                                                        <?php endif;?>
                                                     </tr>
                                                     <tr>
                                                         <td><strong>Application Status</strong></td>  
