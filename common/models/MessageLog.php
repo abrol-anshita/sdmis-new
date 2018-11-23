@@ -7,6 +7,9 @@ use common\models\base\MessageLog as BaseMessageLog;
 
 class MessageLog extends BaseMessageLog
 {
+    const TYPE_EMAIL = 'email';
+    const TYPE_MESSAGE = 'message';
+    
     /**
      * @inheritdoc
      */
@@ -36,12 +39,16 @@ class MessageLog extends BaseMessageLog
         if (isset($params['id'])) {
             $modelAQ->andWhere(self::tableName() . '.id =:id', [':id' => $params['id']]);
         }
+        
+        if (isset($params['type'])) {
+            $modelAQ->andWhere(self::tableName() . '.type =:type', [':type' => $params['type']]);
+        }
 
         if (isset($params['createdBy'])) {
             $modelAQ->andWhere(self::tableName() . '.created_by =:createdBy', [':createdBy' => $params['createdBy']]);
         }
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
     public static function findById($id, $params = [])

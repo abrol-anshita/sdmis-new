@@ -8,6 +8,8 @@ use Yii;
  * This is the model class for table "message_log".
  *
  * @property int $id
+ * @property string $type
+ * @property string $subject
  * @property string $message
  * @property int $created_by
  * @property int $created_on
@@ -31,7 +33,9 @@ class MessageLog extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
+            [['type'], 'string'],
             [['created_by', 'created_on'], 'integer'],
+            [['subject'], 'string', 'max' => 100],
             [['message'], 'string', 'max' => 255],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
         ];
@@ -43,10 +47,12 @@ class MessageLog extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => Yii::t('app', 'ID'),
-            'message' => Yii::t('app', 'Message'),
-            'created_by' => Yii::t('app', 'Created By'),
-            'created_on' => Yii::t('app', 'Created On'),
+            'id' => 'ID',
+            'type' => 'Type',
+            'subject' => 'Subject',
+            'message' => 'Message',
+            'created_by' => 'Created By',
+            'created_on' => 'Created On',
         ];
     }
 

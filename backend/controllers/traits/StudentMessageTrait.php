@@ -3,6 +3,7 @@
 namespace backend\controllers\traits;
 
 use Yii;
+
 /**
  * Description of StudentMessageTrait
  *
@@ -20,6 +21,7 @@ trait StudentMessageTrait
 
         //Logging message on database
         $messageId = (new \common\models\MessageLog)->saveMessage([
+            'type' => \common\models\MessageLog::TYPE_MESSAGE,
             'message' => $postParams['message'],
             'created_by' => Yii::$app->user->id
         ]);
@@ -38,24 +40,60 @@ trait StudentMessageTrait
                 'student_id' => $studentId
             ]);
         }
-        
-        $mobiles = ['9868902084'];
 
         try {
-//            $smsObj = new \components\Sms();
-//            $smsObj->type = \components\Sms::API_SMSBUSINESS;
-//            $smsObj->send($mobiles, $postParams['message']);
+            $smsObj = new \components\Sms();
+            $smsObj->type = \components\Sms::API_SMSBUSINESS;
+            $smsObj->send($mobiles, $postParams['message']);
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException("Server Raise Error:" . $ex->getMessage());
         }
-        
+
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
 
     public function actionSendEmail()
     {
-        
+        $postParams = Yii::$app->request->post();
+        if (empty($postParams['students'])) {
+            throw new \components\exceptions\AppException("Sorry student(s) can not be empty.");
+        }
+
+        if (empty($postParams['subject']) || empty($postParams['message'])) {
+            throw new \components\exceptions\AppException("Sorry Email subject or message can not be empty.");
+        }
+
+        //Logging message on database
+        $messageId = (new \common\models\MessageLog)->saveMessage([
+            'type' => \common\models\MessageLog::TYPE_EMAIL,
+            'subject' => $postParams['subject'],
+            'message' => $postParams['message'],
+            'created_by' => Yii::$app->user->id
+        ]);
+
+        try {
+
+            foreach ($postParams['students'] as $studentId) {
+                $model = \common\models\Student::findById($studentId);
+                if ($model === null) {
+                    continue;
+                }
+
+                (new \common\models\StudentConnection)->saveConnection([
+                    'message_log_id' => $messageId,
+                    'student_id' => $studentId
+                ]);
+
+                //Send Email To Students
+                Yii::$app->email->sendStudentEmail($studentId, $messageId);
+            }
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException("Server Raise Error:" . $ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
     }
 
 }
