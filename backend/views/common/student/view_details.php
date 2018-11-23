@@ -128,7 +128,7 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Stream</span>
-                    <span class="is__review-section__list--detail"><?= $model->streamCode->name ?></span>
+                    <span class="is__review-section__list--detail"><?= $model->streamCode->name. ' - ' .$model->blockCode->name ?></span>
                 </li>
                 <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
                     <li>
@@ -212,14 +212,16 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
                 </div>
             <?php } ?>
             <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() 
-                    || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()): ?>
+                    || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole() || \Yii::$app->user->hasStudyCenterRole()): ?>
                 <?= $this->render('partials/_optional-details', ['model' => $model]) ?>
+                <?php if(!\Yii::$app->user->hasStudyCenterRole()): ?>
                 <?= $this->render('partials/_parmanent_address.php', ['model' => $model]) ?>
                 <?= $this->render('partials/_cross_address.php', ['model' => $model]) ?>
+                <?php endif; ?>
             <?php endif; ?>
             
             
-            <?php if(yii\helpers\ArrayHelper::isIn($model->stream_code, [common\models\Stream::STREAM_1CODE, common\models\Stream::STREAM_2CODE])):?>
+            <?php if(yii\helpers\ArrayHelper::isIn($model->stream_code, [common\models\Stream::STREAM_1CODE, common\models\Stream::STREAM_2CODE]) && !\Yii::$app->user->hasStudyCenterRole()):?>
                 <?= $this->render('partials/_study_center_details.php', ['model' => $model]) ?>
             <?php endif;?>
             <?= $this->render('partials/_previous_qualification.php', ['model' => $model]) ?>
