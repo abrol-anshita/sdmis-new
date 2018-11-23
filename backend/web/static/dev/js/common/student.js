@@ -231,6 +231,12 @@ var CommonStudentController = (function ($) {
                 }
             });
         },
+        uncheckAllStudent: function () {
+            $('.select-on-check-all').prop('checked', false);
+            $.each($('.checkboxMessages'), function (index, obj) {
+                $(obj).prop('checked', false);
+            });
+        },
         sendMessage: function (students) {
             
             var  message = '<div class="form-group has-margin-top-20">'+
@@ -260,7 +266,6 @@ var CommonStudentController = (function ($) {
                            return;
                         }
                         
-                        
                         $.ajax({
                             type: 'POST',
                             url:  baseHttpPath + '/student/send-message',
@@ -268,7 +273,13 @@ var CommonStudentController = (function ($) {
                             data: {students: students, message: message, _csrf: yii.getCsrfToken()},
                             success: function (data, textStatus, jqXHR) {
                                 if (data.success == "1") {
-                                    
+                                    CommonStudentController.uncheckAllStudent();
+                                    $(".selectAction").val('').trigger("liszt:updated");
+
+                                    $.fn.ShowFlashMessages({
+                                        type: 'success',
+                                        message: "Message(s) sent successfully."
+                                    });
                                 }
                             },
                             error: function (jqXHR, textStatus, errorThrown) {
