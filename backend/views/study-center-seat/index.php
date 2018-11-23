@@ -66,7 +66,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'attribute' => 'study_center_id',
                                                 'label'=>'Study Center',
                                                 'value'=>function($model){
-                                                return isset($model->study_center_id) ? $model->studyCenterCode->name : '';
+                                                return isset($model->study_center_id) ? $model->studyCenter->name : '';
                                                 
                                                 }
                                             ],
@@ -74,7 +74,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'attribute' => 'stream_code',
                                                 'label'=>'Stream',
                                                 'value'=>function($model){
-                                                return isset($model->stream_code) ? $model->stream->name : '';
+                                                return isset($model->stream_code) ? $model->streamCode->name : '';
                                                 
                                                 }
                                             ],
@@ -82,7 +82,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'attribute' => 'block_code',
                                                 'label'=>'Block',
                                                 'value'=>function($model){
-                                                return isset($model->block_code) ? $model->block->name : '-';
+                                                return isset($model->block_code) ? $model->blockCode->name : '-';
                                              
                                                 }
                                             ],
@@ -90,7 +90,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'attribute' => 'academic_year_code',
                                                 'label'=>'Academic Year',
                                                 'value'=>function($model){
-                                                return isset($model->academic_year_code) ? $model->academicYear->name : '-';
+                                                return isset($model->academic_year_code) ? $model->academicYearCode->name : '-';
                                              
                                                 }
                                             ],

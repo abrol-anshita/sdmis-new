@@ -11,6 +11,9 @@ use common\models\Stream;
 use common\models\OtpLogs;
 use yii\helpers\ArrayHelper;
 use common\models\BlockDate;
+use common\models\StudentFee;
+use common\models\StudentExamSubject;
+use common\models\ExamBlockDate;
 
 /**
  * Description of RegistrationController
@@ -1594,5 +1597,62 @@ class RegistrationController extends AppController {
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
         return $this->render('exam/_basic-detail-exam', ['model' => $model, 'courseCode' => Yii::$app->session->get('course_code')]);
+    }
+    
+    public function actionExamFeeReceipt()
+    {
+        $model = new \frontend\models\RegistrationForm;
+        $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
+        if(Yii::$app->request->isPost){
+            $model->load(Yii::$app->request->post());
+            $activeExamBlock = ExamBlockDate::getActiveExamBlock();
+            if(empty($activeExamBlock)){
+                throw new \components\exceptions\AppException('Oops!! No active exam block found');
+            }
+            $studentModel = \common\models\Student::findByKeys([
+                        'enrollmentNumber' => $model->enrolment_no
+            ]);
+            if(empty($studentModel)){
+                $this->setErrorMessage('No student found with the enrollment no- '.$model->enrolment_no);
+                return $this->refresh();
+            }
+            $examSubjects = StudentExamSubject::findByStudentId($studentModel['id'], [
+                'selectCols' => ['student_exam_subject.*', 'subject.name as subjectName'],
+                'resultCount' => ModelCache::RETURN_ALL,
+                'joinWithSubject' => 'innerJoin',
+                'orderBy' => ['subject.name' => SORT_ASC],
+                'academicYearCode' => $activeExamBlock['academic_year_code'],
+                'blockCode' => $activeExamBlock['block_code']
+            ]);
+            if(empty($examSubjects)){
+                $this->setErrorMessage('You have not submitted the exam subjects.');
+                return $this->refresh();
+            }
+            $isExamFeePaid = StudentFee::checkStudentFeeStatus([ 'studentId' => $studentModel['id'], 'module' => StudentFee::MODULE_EXAM_FEE]);
+            if(empty($isExamFeePaid)){
+                $this->setErrorMessage('You have not paid the exam fee.');
+                return $this->refresh();
+            }
+            $studentExamFee = StudentFee::getStudentExamFee($studentModel['id']);
+            if(empty($studentExamFee)){
+                $this->setErrorMessage('No exam fee found.');
+                return $this->refresh();
+            }
+            $transaction = \common\models\Transaction::findByStudentId($studentModel['id'], [
+                'studentFeeId' => $studentExamFee['id'],
+                'payStatus' => \common\models\Transaction::TYPE_STATUS_PAID,
+            ]);
+            
+            return $this->render('exam/_exam-fee-receipt.php', [
+                'studentModel' => $studentModel,
+                'studentExamFee' => $studentExamFee,
+                'examSubjects' => $examSubjects,
+                'transaction' => $transaction
+            ]);
+        }
+        return $this->render('exam/_registration',[
+            'model' => $model,
+            'receipt' => true
+        ]);
     }
 }

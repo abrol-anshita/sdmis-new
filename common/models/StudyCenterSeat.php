@@ -5,6 +5,8 @@ namespace common\models;
 use Yii;
 use common\models\AcademicYear;
 use common\models\base\StudyCenterSeat as BaseStudyCenterSeat;
+use common\models\Stream;
+use common\models\Block;
 
 /**
  * Description of StudyCenterSeat
@@ -132,22 +134,22 @@ class StudyCenterSeat extends BaseStudyCenterSeat
         return [
             
             [
-                'streamCode' => 1,
-                'blockCode' => 1,
+                'streamCode' => Stream::STREAM_1CODE,
+                'blockCode' => Block::STREAM_1BLOCK_1_CODE,
                 'seatsAvailable' => $seats,
                 'seatsConsumed' => 0,
                 'academicYearCode' => AcademicYear::getActiveAcademicYearCode(),
             ],
             [
-                'streamCode' => 1,
-                'blockCode' => 2,
+                'streamCode' => Stream::STREAM_1CODE,
+                'blockCode' => Block::STREAM_1BLOCK_2_CODE,
                 'seatsAvailable' => $seats,
                 'seatsConsumed' => 0,
                 'academicYearCode' => AcademicYear::getActiveAcademicYearCode(),
             ],
             [
-                'streamCode' => 2,
-                'blockCode' => 3,
+                'streamCode' => Stream::STREAM_2CODE,
+                'blockCode' => Block::STREAM_2BLOCK_1_CODE,
                 'seatsAvailable' => $seats,
                 'seatsConsumed' => 0,
                 'academicYearCode' => AcademicYear::getActiveAcademicYearCode(),

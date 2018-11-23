@@ -67,7 +67,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                 <a class="dropdown-item" href="#feeDetailDateProcess" data-toggle="modal">Fee Details/Dates/Process</a>
                                 <?php if(Yii::$app->student->isGuest): ?>
                                     <a class="dropdown-item" href="<?= Url::toRoute(['/registration/exam'])?>">Pay Exam Fee</a>
-                                    <a class="dropdown-item" href="<?= Url::toRoute(['/auth'])?>">Download Receipt</a> 
+                                    <a class="dropdown-item" href="<?= Url::toRoute(['/registration/exam-fee-receipt'])?>">Download Receipt</a> 
                                 <?php endif; ?>
                                 <?php if(!Yii::$app->student->isGuest && StudentExamSubject::hasPaymentAccess(Yii::$app->student->identity->id)): ?>
                                     <a class="dropdown-item" href="<?= Url::toRoute(['/home/view-exam-fee', 'guid' => Yii::$app->student->identity->guid])?>">Pay Exam Fee</a>
