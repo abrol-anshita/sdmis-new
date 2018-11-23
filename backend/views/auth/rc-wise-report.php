@@ -182,15 +182,12 @@ $queryParam = Yii::$app->request->queryParams;
                                             <option value="<?= 'paid' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'paid') ? 'selected' : '' ?>>PAID</option>
                                             <option value="<?= 'unpaid' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'unpaid') ? 'selected' : '' ?>>UNPAID</option>
                                             <option value="<?= 'approved' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'approved') ? 'selected' : '' ?>>APPROVED</option>
-                                            <option value="<?= 'approved_percentage' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'approved_percentage') ? 'selected' : '' ?>>APPROVED(%)</option>
-                                            <option value="<?= 'verified' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'verified') ? 'selected' : '' ?>>VERIFIED</option>                                           
-                                            <option value="<?= 'verified_percentage' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'verified_percentage') ? 'selected' : '' ?>>VERIFIED(%)</option>
+                                            <option value="<?= 'verified' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'verified') ? 'selected' : '' ?>>VERIFIED</option>                  
                                             <option value="<?= 'doc_required' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'doc_required') ? 'selected' : '' ?>>DOCUMENT REQUIRED</option>
-                                            <option value="<?= 'doc_required_percentage' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'doc_required_percentage') ? 'selected' : '' ?>>DOCUMENT REQUIRED(%)</option>
-                                            <option value="<?= 'pending' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'pending') ? 'selected' : '' ?>>PENDING</option>
-                                            <option value="<?= 'pending_percentage' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'pending_percentage') ? 'selected' : '' ?>>PENDING(%)</option>
                                             <option value="<?= 'provisional_approved' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'provisional_approved') ? 'selected' : '' ?>>PROVISIONAL APPROVED</option>
-                                            <option value="<?= 'provisional_approved_percentage' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'provisional_approved_percentage') ? 'selected' : '' ?>>PROVISIONAL APPROVED(%)</option>
+                                            <option value="<?= 'approved_percentage' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'approved_percentage') ? 'selected' : '' ?>>APPROVED(%)</option>
+                                            <option value="<?= 'verified_percentage' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'verified_percentage') ? 'selected' : '' ?>>VERIFIED(%)</option>
+                                            <option value="<?= 'pending' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'pending') ? 'selected' : '' ?>>PENDING</option>
                                             <option value="<?= 'rejected' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'rejected') ? 'selected' : '' ?>>REJECTED</option>
                                         </select>                
                                     </div>
@@ -218,15 +215,12 @@ $queryParam = Yii::$app->request->queryParams;
                                         <th>PAID</th>
                                         <th>UNPAID</th>
                                         <th>APPROVED</th>
-                                        <th>APPROVED(%)</th>
                                         <th>VERIFIED</th>
-                                        <th>VERIFIED(%)</th>
                                         <th>DOCUMENT REQUIRED</th>
-                                        <th>DOCUMENT REQUIRED(%)</th>
-                                        <th>PENDING</th>
-                                        <th>PENDING(%)</th>
                                         <th>PROVISIONAL APPROVED</th>
-                                        <th>PROVISIONAL APPROVED(%)</th>
+                                        <th>APPROVED(%)</th>                                        
+                                        <th>VERIFIED(%)</th>                                        
+                                        <th>PENDING</th>                                        
                                         <th>REJECTED</th>
                                     </tr>
                                 </thead>
@@ -254,15 +248,12 @@ $queryParam = Yii::$app->request->queryParams;
                                         <td align="right"><?= $record['paid']; ?></td>
                                         <td align="right"><?= $record['unpaid']; ?></td>
                                         <td align="right"><?= $record['approved']; ?></td>
-                                        <td align="right" bgcolor="#e6fff3"><?= $record['approved_percentage'] . '%'; ?></td>
                                         <td align="right"><?= $record['verified']; ?></td>
+                                        <td align="right"><?= $record['doc_required']; ?></td>
+                                        <td align="right"><?= $record['provisional_approved']; ?></td>
+                                        <td align="right" bgcolor="#e6fff3"><?= $record['approved_percentage'] . '%'; ?></td>
                                         <td align="right" bgcolor="#e6fff3"><?= $record['verified_percentage'] . '%'; ?></td>
-                                        <td align="right"><?= $record['doc_required']; ?></td>                                        
-                                        <td align="right"><?= $record['doc_required_percentage'] . '%'; ?></td>
-                                        <td align="right"><?= $record['pending']; ?></td>                                        
-                                        <td align="right"><?= $record['pending_percentage'] . '%'; ?></td>
-                                        <td align="right"><?= $record['provisional_approved']; ?></td>                                        
-                                        <td align="right"><?= $record['provisional_approved_percentage'] . '%'; ?></td>
+                                        <td align="right"><?= $record['pending']; ?></td>
                                         <td align="right"><?= $record['rejected']; ?></td>
                                     </tr>
                                     <?php 
@@ -275,15 +266,12 @@ $queryParam = Yii::$app->request->queryParams;
                                         <td align="right">0</td>
                                         <td align="right"><?= $nonAllocated['total'] ?></td>
                                         <td align="right">0</td>
-                                        <td align="right" bgcolor="#e6fff3">0%</td>
+                                        <td align="right">0</td>
+                                        <td align="right">0</td>
                                         <td align="right">0</td>
                                         <td align="right" bgcolor="#e6fff3">0%</td>
+                                        <td align="right" bgcolor="#e6fff3">0%</td>
                                         <td align="right">0</td>
-                                        <td align="right">0%</td>
-                                        <td align="right">0</td>
-                                        <td align="right">0%</td>
-                                        <td align="right">0</td>
-                                        <td align="right">0%</td>
                                         <td align="right">0</td>
                                     </tr>
                                     <?php 
@@ -297,15 +285,12 @@ $queryParam = Yii::$app->request->queryParams;
                                         <td align="right" class="total-highlight"><?= $grandTotal['paid'] ?></td>
                                         <td align="right" class="total-highlight"><?= $grandTotal['unpaid'] ?></td>
                                         <td align="right" class="total-highlight"><?= $grandTotal['approved'] ?></td>
-                                        <td align="right" class="total-highlight"><?= (!empty($grandTotal['paid'])) ? round(sprintf('%0.2f', (($grandTotal['approved']/$grandTotal['paid'])*100))) . '%' : 0 . '%'; ?></td>
                                         <td align="right" class="total-highlight"><?= $grandTotal['verified'] ?></td>
-                                        <td align="right" class="total-highlight"><?= (!empty($grandTotal['paid'])) ? round(sprintf('%0.2f', (($grandTotal['verified']/$grandTotal['paid'])*100))) . '%' : 0 . '%'; ?></td>
                                         <td align="right" class="total-highlight"><?= $grandTotal['doc_required'] ?></td>
-                                        <td align="right" class="total-highlight"><?= (!empty($grandTotal['doc_required'])) ? round(sprintf('%0.2f', (($grandTotal['doc_required']/$grandTotal['total'])*100))) . '%' : 0 . '%'; ?></td>
-                                        <td align="right" class="total-highlight"><?= $grandTotal['pending'] ?></td>
-                                        <td align="right" class="total-highlight"><?= (!empty($grandTotal['pending'])) ? round(sprintf('%0.2f', (($grandTotal['pending']/$grandTotal['total'])*100))) . '%' : 0 . '%'; ?></td>
                                         <td align="right" class="total-highlight"><?= $grandTotal['provisional_approved'] ?></td>
-                                        <td align="right" class="total-highlight"><?= (!empty($grandTotal['provisional_approved'])) ? round(sprintf('%0.2f', (($grandTotal['provisional_approved']/$grandTotal['total'])*100))) . '%' : 0 . '%'; ?></td>
+                                        <td align="right" class="total-highlight"><?= (!empty($grandTotal['paid'])) ? round(sprintf('%0.2f', (($grandTotal['approved']/$grandTotal['paid'])*100))) . '%' : 0 . '%'; ?></td>
+                                        <td align="right" class="total-highlight"><?= (!empty($grandTotal['paid'])) ? round(sprintf('%0.2f', (($grandTotal['verified']/$grandTotal['paid'])*100))) . '%' : 0 . '%'; ?></td>
+                                        <td align="right" class="total-highlight"><?= $grandTotal['pending'] ?></td>
                                         <td align="right" class="total-highlight"><?= $grandTotal['rejected'] ?></td>
                                     </tr>
                                     <?php else: ?>

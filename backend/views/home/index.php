@@ -25,6 +25,7 @@ $this->registerJs("HomeController.srSecondaryDashboard(".$srSecondary['graph']['
                                         </div>
                                     </div>
                                 </div>
+                                <?php if (!Yii::$app->user->hasStudyCenterRole()): ?>
                                 <div class="counters__wrapper__main--tile clr1">
                                     <div class="box">
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-television"></span></div>
@@ -37,6 +38,7 @@ $this->registerJs("HomeController.srSecondaryDashboard(".$srSecondary['graph']['
                                         </div>
                                     </div>
                                 </div>
+                                <?php endif ; ?>
                                 <div class="counters__wrapper__main--tile clr2">
                                     <div class="box">
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-street-view"></span></div>
@@ -53,6 +55,7 @@ $this->registerJs("HomeController.srSecondaryDashboard(".$srSecondary['graph']['
                         </div>
                     </div> 
                 </div>
+                <?php if (!Yii::$app->user->hasStudyCenterRole()): ?>
                 <div class="row">
                     <div class="col-md-6 col-sm-12 col-xs-12">
                         <div class="chart__wrapper-main">
@@ -69,6 +72,7 @@ $this->registerJs("HomeController.srSecondaryDashboard(".$srSecondary['graph']['
                         </div>
                     </div>
                 </div>
+                <?php endif; ?>
             </div>
         </div>
     </div>

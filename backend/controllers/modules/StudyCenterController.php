@@ -55,7 +55,7 @@ class StudyCenterController extends StudentController
 
             if ($model->load($postData) && $model->save(false)) {
                 $this->setSuccessMessage('Study center saved successfully.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['study-center/index']));
+                return $this->redirect(\yii\helpers\Url::toRoute(['modules/study-center/approved']));
             }
             
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -70,8 +70,8 @@ class StudyCenterController extends StudentController
             if (empty($postData['email']) || empty($postData['mobile'])) {
                 throw new \components\exceptions\AppException('Invalid Args !!');
             }
-            $email = \common\models\StudyCenter::findByEmail($postData['email']);
-            $mobile = \common\models\StudyCenter::findByMobileNo($postData['mobile']);
+            $email = \common\models\StudyCenter::findByEmail($postData['email'], ['isEmailVerified' => true]);
+            $mobile = \common\models\StudyCenter::findByMobileNo($postData['mobile'], ['isMobileVerified' => true]);
             
             $data = [];
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;

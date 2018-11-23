@@ -145,6 +145,14 @@ class StudyCenter extends BaseStudyCenter {
             $modelAQ->andWhere(self::tableName() . '.mobile_no =:mobileNo', [':mobileNo' => $params['mobileNo']]);
         }
         
+        if (isset($params['isEmailVerified'])) {
+            $modelAQ->andWhere(self::tableName() . '.is_email_verified =:isEmailVerified', [':isEmailVerified' => $params['isEmailVerified']]);
+        }
+        
+        if (isset($params['isMobileVerified'])) {
+            $modelAQ->andWhere(self::tableName() . '.is_mobile_verified =:isMobileVerified', [':isMobileVerified' => $params['isMobileVerified']]);
+        }
+        
 //        var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
