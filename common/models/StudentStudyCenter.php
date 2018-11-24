@@ -56,6 +56,10 @@ class StudentStudyCenter extends BaseStudentStudyCenter
             $modelAQ->andWhere($tableName . '.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
         }
         
+        if (isset($params['perference'])) {
+            $modelAQ->andWhere($tableName . '.perference =:perference', [':perference' => $params['perference']]);
+        }
+        
         if (isset($params['joinStudyCenter'])) {
             $modelAQ->innerJoin('study_center', 'study_center.id = student_study_center.study_center_id');
             $modelAQ->andWhere('study_center.is_active =:isActive', ['isActive' => caching\ModelCache::IS_ACTIVE_YES]);

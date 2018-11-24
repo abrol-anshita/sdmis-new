@@ -9,7 +9,6 @@ $studyCenters = common\models\StudyCenter::getStudyCenterDropdown();
             <h4 class="modal-title">Student AI Center(s)</h4>
         </div>
         <div class="modal-body">
-            <p>Incase Allocate AI Center want to change enrollment number  </p>
             <div class="form-group">
                 <div class='cog-select'>
                     <select class="chzn-select firstStudyCenter">
