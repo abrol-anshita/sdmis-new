@@ -230,6 +230,85 @@ var CommonStudentController = (function ($) {
                     }
                 }
             });
+        },
+        loadStudyCenter: function () {
+            $('.updateStudyCenter').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var guid = elem.data('guid');
+                if(typeof guid === "undefined" || guid === "") {
+                    return;
+                }
+                
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/student/load-study-center-modal',
+                    dataType: 'json',
+                    data: {guid: guid, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('#studyCenterModal').html(data.template);
+                            $('#studyCenterModal').modal('show');
+                            $(".chzn-select").chosen({width: '100%'});
+                            
+                            $('.updateStudyCenter').off().on('click', function (e) {
+                                e.preventDefault();
+
+                                var obj = $(this).closest('.modal-content');
+                                var first = obj.find('.firstStudyCenter option:selected').val();
+                                var second = obj.find('.secondStudyCenter option:selected').val();
+                                var third = obj.find('.thirdStudyCenter option:selected').val();
+
+                                if (first === "" && second === "" && third === "") {
+                                    $().General_ShowErrorMessage({message: "Please select atleast one AI center(s)."});
+                                    return;
+                                }
+                                
+                                var studyCenters = [];
+                                if (first !== "") {
+                                    studyCenters.push(first);
+                                }
+                                if (second !== "") {
+                                    studyCenters.push(second);
+                                }
+                                if (third !== "") {
+                                    studyCenters.push(third);
+                                }  
+                  
+                                $.ajax({
+                                    type: 'POST',
+                                    url: baseHttpPath + '/student/save-study-center',
+                                    dataType: 'json',
+                                    data: {guid: guid, studyCenters: studyCenters,  _csrf: yii.getCsrfToken()},
+                                    success: function (data, textStatus, jqXHR) {
+                                        if (data.success == "1") {
+                                            window.location = window.location ;
+                                        }
+                                    },
+                                    error: function (jqXHR, textStatus, errorThrown) {
+                                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                    },
+                                    beforeSend: function (jqXHR, settings) {
+                                        elem.prop('disabled', true).html('Please Wait...');
+                                    },
+                                    complete: function (jqXHR, textStatus) {
+                                        elem.prop('disabled', false).html('Update');
+                                    }
+                                });
+                            });
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                        $().showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $().hideScreenLoader();
+                    }
+                });
+            });
         }
     };
 }(jQuery));
@@ -274,6 +353,9 @@ CommonStudentController.CreateUpdate = (function ($) {
     var attachEvents = function () {
         AcademicYearController.fromDatePicker();
         AcademicYearController.toDatePicker();
+        
+        CommonStudentController.loadStudyCenter();
+        alert()
 
         $('.reset').on('click', function () {
             $('.chzn-select').val('').trigger('chosen:updated');

@@ -413,7 +413,10 @@ class StudyCenter extends BaseStudyCenter {
     {
         $queryParams = [
             'selectCols' => [
-                'study_center.id', 'study_center.name'
+                'study_center.id', 'study_center.name', 'study_center.code'
+            ],
+            'orderBy' => [
+                'study_center.code' => SORT_ASC
             ],
             'status' => caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
@@ -427,7 +430,7 @@ class StudyCenter extends BaseStudyCenter {
                     $list[$studyCenter['id']] = isset($studyCenter['code']) ? $studyCenter['code'] : '';
                 }
                 else {
-                    $list[$studyCenter['id']] = $studyCenter['name'];
+                    $list[$studyCenter['id']] = $studyCenter['name']."(".$studyCenter['code'] .")";
                 }
             }
         }

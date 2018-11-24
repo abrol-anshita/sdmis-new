@@ -41,6 +41,7 @@ $allowApproveDocument = FALSE;
 
 $this->registerJs('CommonStudentController.docRequiredAdmission();');
 $this->registerJs('CommonStudentController.rejectAdmission();');
+$this->registerJs('CommonStudentController.createUpdate();');
 ?>
 <section class="widget__wrapper">
     <div class="is__review-container">

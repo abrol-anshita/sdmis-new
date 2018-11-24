@@ -8,7 +8,8 @@ $params = [
 $studentStudyCenters = \common\models\StudentStudyCenter::findByStudentId($model->id, $params);
 ?>
 <div class="clearfix"></div>
-<div class="is__review-section--title has-margin-top-10"><span class="text">Study Center Details</span></div> 
+<div class="is__review-section--title has-margin-top-10"><span class="text">Study Center Details
+    <a href="javascript:;" class="link-blue updateStudyCenter pull-right" data-guid="<?= $model->guid ?>"><i class="fa fa-edit"></i></a></span></div> 
 <div class="table__structure">
     <div class="table-responsive">
         <table class="table">
