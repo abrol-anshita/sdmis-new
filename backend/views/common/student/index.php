@@ -265,9 +265,23 @@ $this->registerJs('CommonStudentController.listing();');
                                         'id-card' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole(),
                                         'print' => Yii::$app->user->hasSuperAdminRole() || Yii::$app->user->hasAdminRole() ||
                                                     Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasOnDemandCheckerRole(),
-                                        'transaction' => Yii::$app->user->hasAccountantRole()
+                                        'transaction' => Yii::$app->user->hasAccountantRole(),
+                                        'login' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                     ],
-                                    'template' => '{view}{bookStatus}{delete}{hall-ticket}{id-card}{transaction}{print}',
+                                    'template' => '{view}{bookStatus}{delete}{hall-ticket}{id-card}{transaction}{print}{login}',
+                                   // 'template' => '{all}',
+//                                    'buttons' => [
+//                                        'all' => function ($url, $model, $key) {
+//                                            return '<div class="dropdown">'
+//                                                        . '<button class="btn btn-primary dropdown-toggle btn-sm" type="button" data-toggle="dropdown">Action'
+//                                                        . '<span class="caret"></span></button>'
+//                                                        . '<div class="dropdown-menu">'
+//                                                            . '<a href="#" class="update dropdown-item" ><i class="fa fa-eye"></i> View</a>'
+//                                                            . ' <a href="#" class="delete dropdown-item"><i class="fa fa-eye"></i> Delete</a>'
+//                                                        . '</div>'
+//                                                    . '</div>';
+//                                        }
+//                                    ],
                                     'buttons' => [
                                         'view' => function ($url, $model, $key) use($actionUrl) {
                                             return Html::a('<i class="fa fa-eye"></i>', (isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ), [
@@ -316,6 +330,13 @@ $this->registerJs('CommonStudentController.listing();');
                                             return Html::a('<i class="fa fa-money"></i>', yii\helpers\Url::toRoute(['view-transaction', 'guid' => $model->guid]), [
                                                         'title' => Yii::t('yii', 'Transaction'),
                                                         'class' => 'icons__edit'
+                                            ]);
+                                        },
+                                        'login' => function ($url, $model, $key) {
+                                            return Html::a('<i class="fa fa-external-link"></i>', yii\helpers\Url::toRoute(['student/auto-login', 'guid' => $model->guid]), [
+                                                        'title' => Yii::t('yii', 'Auto Login'),
+                                                        'class' => 'icons__edit',
+                                                'target' => '_blank'
                                             ]);
                                         },
                                     ],

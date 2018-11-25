@@ -209,6 +209,10 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName . '.mobile_no =:mobileNo', [':mobileNo' => $params['mobileNo']]);
         }
         
+        if (isset($params['otpToken'])) {
+            $modelAQ->andWhere($tableName . '.otp_token =:otpToken', [':otpToken' => $params['otpToken']]);
+        }
+        
         if (isset($params['enrollmentNumber'])) {
             $modelAQ->andWhere($tableName . '.enrollment_no =:enrollmentNumber', [':enrollmentNumber' => $params['enrollmentNumber']]);
         }

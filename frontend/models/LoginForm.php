@@ -19,6 +19,7 @@ class LoginForm extends Model
     public $rememberMe = true;
     private $studentModel;
     public $captcha;
+    public $otpToken;
 
     /**
      * @inheritdoc
@@ -72,14 +73,20 @@ class LoginForm extends Model
      *
      * @return bool whether the student is logged in successfully
      */
-    public function login()
+    public function login($otpLogin = FALSE)
     {
-        if ($this->validate()) {
+        if ($otpLogin || $this->validate()) {
             return Yii::$app->student->login($this->getStudent(), $this->rememberMe ? 3600 * 24 * 30 : 0);
         }
         else {
             return false;
         }
+    }
+    
+    public function validateOtp() 
+    {
+        $explodeArr = explode('_', $this->otpToken);
+        return (isset($explodeArr[1]) && $explodeArr[1] > time()) ? TRUE : FALSE; 
     }
 
     /**
@@ -89,7 +96,27 @@ class LoginForm extends Model
      */
     protected function getStudent()
     {
-        if ($this->studentModel === null) {
+        if (isset($this->otpToken) && !empty($this->otpToken)) {
+            if (!$this->validateOtp()) {
+                throw new \components\exceptions\AppException("Oops! OTP or Username is invalid or OTP has been expired.");
+            }
+            if ($this->studentModel === null) {
+                $params = [
+                    'otpToken' => $this->otpToken,
+                    'isActive' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+                    'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                ];
+
+                $this->studentModel = Student::findByUsername($this->username, $params);
+
+                //If user is already logged in & OTP is wrong
+                if (!Yii::$app->student->isGuest && $this->studentModel === NULL) {
+                    throw new \components\exceptions\AppException("Oops! OTP or Username is invalid or OTP has been expired.");
+                }
+            }
+        }
+        else if ($this->studentModel === null) {
             $params = [
                 'isActive' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
                 'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
@@ -97,10 +124,10 @@ class LoginForm extends Model
             ];
             $this->studentModel = Student::findByUsername($this->username, $params);
         }
-        
+
         return $this->studentModel;
     }
-    
+
     private function updatePassword($attribute)
     {
         try {
@@ -110,11 +137,22 @@ class LoginForm extends Model
             $this->studentModel->is_ftl =1;
             $this->studentModel->save(TRUE, ['password_hash', 'auth_key', 'api_auth_token', 'is_ftl']);
         }
-        catch (Exception $ex) {
+        catch (\Exception $ex) {
             $this->addError($attribute, 'Oops! Your login has been blocked. Please contact with administrator.');  
             return FALSE;        
         }
         return TRUE;
+    }
+    
+    public function loginWithOtp()
+    {  
+        $user = $this->getStudent();
+        if (!$user) {
+            $this->addError('username', 'Incorrect Login details.');
+            return false;
+        }
+        
+        return $this->login(TRUE);
     }
 
 }

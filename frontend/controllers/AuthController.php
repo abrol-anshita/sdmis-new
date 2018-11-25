@@ -21,13 +21,8 @@ class AuthController extends AppController
         return \yii\helpers\ArrayHelper::merge(parent::behaviors(), [
                     'access' => [
                         'class' => \components\behaviors\AccessControl::className(),
-                        'only' => ['login', 'logout', 'change-password'],
+                        'only' => ['logout', 'change-password'],
                         'rules' => [
-                            [
-                                'actions' => ['login'],
-                                'allow' => true,
-                                'roles' => ['?'],
-                            ],
                             [
                                 'actions' => ['logout', 'change-password'],
                                 'allow' => true,
@@ -75,11 +70,22 @@ class AuthController extends AppController
      */
     public function actionLogin()
     {
-        if (!Yii::$app->student->isGuest) {
+        $getParams = Yii::$app->request->get();
+        if (!Yii::$app->student->isGuest && empty($getParams['otp'])) {
             return $this->goHome();
         }
-
+        
+        
         $model = new \frontend\models\LoginForm();
+        if (!empty($getParams['otp']) && !empty($getParams['email'])) {
+            $model->username = $getParams['email'];
+            $model->otpToken = $getParams['otp'];
+            if ((!\Yii::$app->student->isGuest && Yii::$app->student->identity->email == $model->username) || $model->loginWithOtp()) {
+                \common\models\Student::updateAll(['otp_token' => NULL], 'id=:id', [':id' => \Yii::$app->student->id]);
+                return $this->redirect(['home/dashboard']);
+            }
+        }
+
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
             return $this->redirect(['home/dashboard']);
         }

@@ -1085,4 +1085,22 @@ class StudentController extends \backend\controllers\AdminController
             ->setMargin(5)
             ->writeString();
     }
+    
+    public function actionAutoLogin($guid)
+    {
+        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $model = $this->findByModel($guid);
+
+        $valid = time() + (5 * 60); //5 min
+        $token = md5(Yii::$app->security->generateRandomString(32)) . '_' . $valid;
+
+        Student::updateAll(['otp_token' => $token], 'id=:id', [':id' => $model->id]);
+
+        $redirectUrl = Yii::$app->params['domain'] . '/auth/login?otp=' . $token.'&email='.$model->email;
+        return $this->redirect($redirectUrl);
+    }
+
 }
