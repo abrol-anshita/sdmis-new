@@ -14,6 +14,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             $form->field($model, 'from_date')->textInput([
                 'placeholder' => 'From Date',
                 'class' => 'from_date',
+                'autocomplete' => 'off'
             ])->label(FALSE)
             ?>
         </li>
@@ -22,6 +23,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             $form->field($model, 'to_date')->textInput([
                 'placeholder' => 'To Date',
                 'class' => 'to_date',
+                'autocomplete' => 'off'
             ])->label(FALSE)
             ?>
         </li>
@@ -48,52 +50,72 @@ $form = \yii\bootstrap\ActiveForm::begin([
             ?>
         </li>
         <li>
-            <?php
-            $streamParams =[];
-            if(\Yii::$app->user->hasMakerRole()) {
-                $streamParams['excludeOnDemand'] = TRUE;
-            }
-            ?>
             <?=
-                $form->field($model, 'stream_code', [
+                $form->field($model, 'account_head', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        common\models\Stream::getStreamDropdown($streamParams), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
+                common\models\report\AccountSearchForm::accountHeadArr(), ['class' => 'chzn-select', 'prompt' => 'Select Account Head']
                 )->label(FALSE);
             ?>
         </li>
         <li>
             <?=
-                    $form->field($model, 'block_code', [
+                $form->field($model, 'type', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        [
+                    common\models\Transaction::PAYMENT_TYPE_UBI => 'UBI',
+                    common\models\Transaction::PAYMENT_TYPE_IDBI => 'IDBI',
+                    common\models\Transaction::PAYMENT_TYPE_HDFC => 'HDFC'
+                        ], ['class' => 'chzn-select', 'prompt' => 'Select Payment Type']
+                )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'gender', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                            common\models\Block::getBlockDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Block']
+                            [
+                        'male' => 'Male',
+                        'female' => 'Female',
+                            ], ['class' => 'chzn-select', 'prompt' => 'Select Gender']
                     )->label(FALSE);
             ?>
         </li>
         <li>
             <?=
-                $form->field($model, 'module', [
+                $form->field($model, 'disablity', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                common\models\StudentFee::getPaymentModules(), ['class' => 'chzn-select']
+                        [
+                    '1' => 'Yes',
+                    '2' => 'No',
+                        ], ['class' => 'chzn-select', 'prompt' => 'Select Disablity']
                 )->label(FALSE);
             ?>
         </li>
         <li>
             <?=
-                    $form->field($model, 'type', [
+                    $form->field($model, 'group_by_month', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                            [
-                        common\models\Transaction::PAYMENT_TYPE_UBI => 'UBI',
-                        common\models\Transaction::PAYMENT_TYPE_IDBI => 'IDBI',
-                        common\models\Transaction::PAYMENT_TYPE_HDFC => 'HDFC'
-                            ], ['class' => 'chzn-select']
+                            ['No', 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Group By Month']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'group_by_course', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            ['No', 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Group By Course']
                     )->label(FALSE);
             ?>
         </li>

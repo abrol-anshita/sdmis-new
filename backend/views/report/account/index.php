@@ -20,7 +20,7 @@ $this->registerJs("AccountController.summary();");
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                                 <div class="section-head">
-                                    <div class="section-head--title">Account Report (<?= date('d M Y', strtotime($model->from_date)) ?> - <?= date('d M Y', strtotime($model->to_date)) ?>)</div>
+                                    <div class="section-head--title">Account Report</div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>
@@ -30,32 +30,61 @@ $this->registerJs("AccountController.summary();");
                                 <table class="table">
                                     <thead>
                                         <tr>
-                                            <th>Account Head</th>
-                                            <th>Month</th>
+                                            <th>#</th>
                                             <th>Regional Center</th>
-                                            <th>Course</th>
-                                            <th>Stream</th>
-                                            <th>Block</th>
-                                            <th>Bank(Mode)</th>
+                                            <?php if (!empty($model->group_by_course)): ?>
+                                                <th>Course</th>
+                                            <?php endif; ?>
+                                            <?php if (!empty($model->type)): ?>
+                                                <th>Bank</th>
+                                            <?php endif; ?>
+                                            <?php if (!empty($model->account_head)): ?>
+                                                <th>Account Head</th>
+                                            <?php endif; ?>
+                                            <?php if (!empty($model->social_category)): ?>
+                                                <th>Social Category</th>
+                                            <?php endif; ?>
+                                            <?php if (!empty($model->gender)): ?>
+                                                <th>Gender</th>
+                                            <?php endif; ?>
+                                            <?php if (!empty($model->group_by_month)): ?>
+                                                <th>Month</th>
+                                            <?php endif; ?>
                                             <th class="scrolling__element head">Amount</th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <?php 
+                                        <?php
+                                        $i = 1;
                                         $total = 0;
-                                        foreach($accounts as $account):?>
-                                        <tr>
-                                            <td><?= $account['account_head']?></td>
-                                            <td><?= $account['month']?></td>
-                                            <td><?= $account['regionalName']?></td>
-                                            <td><?= !empty($courses[$account['course_code']]) ? $courses[$account['course_code']] : $account['course_code'] ?></td>
-                                            <td><?= !empty($streams[$account['stream_code']]) ? $streams[$account['stream_code']] : $account['stream_code']?></td>
-                                            <td><?= !empty($blocks[$account['block_code']]) ? $blocks[$account['block_code']] : $account['block_code']?></td>
-                                            <td><?= $account['payee_bank']?></td>
-                                            <td class="scrolling__element"><?= $account['amount']?></td>
-                                        </tr>
-                                        <?php $total = floatval($total) + floatval($account['amount']) ?>
-                                        <?php endforeach;?>
+                                        foreach ($accounts as $account):
+                                            ?>
+                                            <tr>
+                                                <td><?= $i ?></td>
+                                                <td><?= $account['regionalName'] ?></td>
+                                                <?php if (!empty($model->group_by_course)): ?>
+                                                    <td><?= !empty($courses[$account['course_code']]) ? $courses[$account['course_code']] : $account['course_code'] ?></td>
+                                                <?php endif; ?>
+                                                <?php if (!empty($model->type)): ?>
+                                                    <td><?= $account['payee_bank'] ?></td>
+                                                <?php endif; ?>
+                                                <?php if (!empty($model->account_head)): ?>
+                                                    <td><?= common\models\report\AccountSearchForm::accountHeadArr($account['account_head']) ?></td>
+                                                <?php endif; ?>
+                                                <?php if (!empty($model->social_category)): ?>
+                                                    <td>OBC</td>
+                                                <?php endif; ?>
+                                                <?php if (!empty($model->gender)): ?>
+                                                    <td><?= $account['gender'] ?></td>
+                                                <?php endif; ?>
+                                                <?php if (!empty($model->group_by_month)): ?>
+                                                    <td><?= $account['month'] ?></td>
+                                                <?php endif; ?>
+                                                <td class="scrolling__element"><?= $account['amount'] ?></td>
+                                            </tr>
+                                            <?php $total = floatval($total) + floatval($account['amount']) ?>
+                                            <?php $i++; ?>
+                                        <?php endforeach; ?>
                                         <tr class="bg__grey"><td colspan="7" ><b>Grand Total</b></td><td class="scrolling__element bg__grey"><strong><?= number_format($total, 2) ?></strong></td></tr>
                                     </tbody>
                                 </table>
