@@ -651,7 +651,7 @@ class EmailComponent extends \yii\base\Component
 
         $emailParams = [
             'toName' => $studentModel->name,
-            'toEmail' => 'insphere.pawan@gmail.com' , //$studentModel->email,
+            'toEmail' => $studentModel->email,
             'template' => $this->_buildTemplate($templateParams),
             'subject' => $messageLogModel['subject'],
             'bccEmail' => $templateModel['bcc_email']
