@@ -8,6 +8,8 @@ use Yii;
  * This is the model class for table "student_activity".
  *
  * @property int $student_id
+ * @property int $student_eservice_id
+ * @property string $application_type
  * @property int $application_status
  * @property int $user_by
  * @property string $device_type
@@ -35,8 +37,8 @@ class StudentActivity extends \yii\db\ActiveRecord
     {
         return [
             [['student_id', 'application_status'], 'required'],
-            [['student_id', 'application_status', 'user_by', 'created_on'], 'integer'],
-            [['device_type'], 'string', 'max' => 20],
+            [['student_id', 'student_eservice_id', 'application_status', 'user_by', 'created_on'], 'integer'],
+            [['application_type', 'device_type'], 'string', 'max' => 20],
             [['ip_address'], 'string', 'max' => 15],
             [['useragent'], 'string', 'max' => 255],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
@@ -50,13 +52,15 @@ class StudentActivity extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'student_id' => Yii::t('app', 'Student ID'),
-            'application_status' => Yii::t('app', 'Application Status'),
-            'user_by' => Yii::t('app', 'User By'),
-            'device_type' => Yii::t('app', 'Device Type'),
-            'ip_address' => Yii::t('app', 'Ip Address'),
-            'useragent' => Yii::t('app', 'Useragent'),
-            'created_on' => Yii::t('app', 'Created On'),
+            'student_id' => 'Student ID',
+            'student_eservice_id' => 'Student Eservice ID',
+            'application_type' => 'Application Type',
+            'application_status' => 'Application Status',
+            'user_by' => 'User By',
+            'device_type' => 'Device Type',
+            'ip_address' => 'Ip Address',
+            'useragent' => 'Useragent',
+            'created_on' => 'Created On',
         ];
     }
 

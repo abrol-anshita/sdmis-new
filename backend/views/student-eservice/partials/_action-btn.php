@@ -10,6 +10,11 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
             <a href="javascript:void(0);" class="button blue small pull-right">Student E-Service Approved</a>
         <?php elseif ($model->status == StudentEservice::STATUS_REJECTED): ?>
             <a href="javascript:void(0);" class="button blue small pull-right">Student E-Service Rejected</a>
+        <?php elseif ($model->status == StudentEservice::STATUS_VERIFIED): ?>
+        <a href="javascript:void(0);" class="button blue small pull-right">Student E-Service Verified</a>
+         <?php if (Yii::$app->user->hasAdminRole() ||  Yii::$app->user->hasSubAdminRole()): ?>
+        <a href="javascript:void(0);" class="button blue small pull-right confirmEservice has-margin-right-10" data-guid='<?= $model->guid ?>'> Confirm Request</a>
+         <?php endif; ?>
         <?php else: ?>
             <?php if (Yii::$app->user->hasAdminRole() ||  Yii::$app->user->hasSubAdminRole()): ?>
             <a href="javascript:void(0);" class="button blue small pull-right confirmEservice has-margin-right-10" data-guid='<?= $model->guid ?>'> Confirm Request</a>

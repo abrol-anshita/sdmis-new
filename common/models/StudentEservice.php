@@ -247,6 +247,7 @@ class StudentEservice extends BaseStudentEservice
         return [
             self::IS_NOT_PROCESS => 'Pending',
             self::STATUS_APPROVED => 'Approved',
+            self::STATUS_VERIFIED => 'Verified',
             self::STATUS_REJECTED => 'Rejected',
         ];
     }

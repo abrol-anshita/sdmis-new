@@ -14,6 +14,9 @@ class StudentActivity extends BaseStudentActivity
     const DESKTOP_DEVICE = 'Desktop';
     const TAB_DEVICE = 'Tablet';
     
+    const APPLICATION_TYPE_ADMISSION = 'Admission';
+    const APPLICATION_TYPE_ESERVICE = 'Eservice';
+    
     public static function primaryKey()
     {
         return [
@@ -126,5 +129,15 @@ class StudentActivity extends BaseStudentActivity
             self::DESKTOP_DEVICE => 'Desktop',
         ];
     }
+    
+     public static function getApplicationTypeDropDown()
+    {
+        return [
+            self::APPLICATION_TYPE_ADMISSION => 'Admission',
+            self::APPLICATION_TYPE_ESERVICE => 'Eservice',
+        ];
+    }
+    
+    
 
 }

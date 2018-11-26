@@ -97,6 +97,9 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                             elseif ($model->status === common\models\StudentEService::STATUS_REJECTED) {
                                                 return '<div class="check-status red__color">Rejected</div>';
                                             }
+                                            elseif ($model->status === common\models\StudentEService::STATUS_VERIFIED) {
+                                                return '<div class="check-status green__color">Verified</div>';
+                                            }
                                             else {
                                                 return '<div class="check-status red__color">Pending</div>';
                                             }
