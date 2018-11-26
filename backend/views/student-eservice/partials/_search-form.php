@@ -2,7 +2,7 @@
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
     'id' => 'StudentEserviceSearchForm',
-    'action' => \yii\helpers\Url::toRoute(['student-eservice/index']),
+    'action' => (isset($url) && !empty($url)) ? yii\helpers\Url::toRoute([$url]) : '',
     'method' => 'GET',
 ]);
 $this->registerJs('StudentEserviceController.fromDatePicker();');

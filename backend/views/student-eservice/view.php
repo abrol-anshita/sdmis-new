@@ -40,7 +40,7 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                 </ul>
             <?php endif; ?>
             
-            <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
+            <?= $this->render('partials/_action-btn.php', ['model' => $model, 'actionUrl' => $actionUrl]) ?>
             <div class="clearfix"></div>
             <ul class="is__review-section__list">
                 <li>
@@ -86,7 +86,7 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                         <span class="is__review-section__list--detail">
                             <?php
                             if (!empty($model->student->email)) {
-                                $emailArr = explode('@', $model->email);
+                                $emailArr = explode('@', $model->student->email);
                                 $maskData = \components\Helper::mask($emailArr[0], 0, (strlen($emailArr[0]) - 3));
                                 echo $maskData . '@' . $emailArr[1];
                             }

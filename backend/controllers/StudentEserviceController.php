@@ -26,11 +26,15 @@ class StudentEserviceController extends AdminController
     public function actionIndex()
     {
         $searchModel = new \common\models\search\StudentEserviceSearch();
+        $searchModel->regional_code = $this->regionalCode;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
+            'actionUrl' => 'student-eservice/view',
+            'printUrl' => 'student-eservice/print-form'
         ]);
+        
     }
 
     public function actionStatus($guid)
@@ -41,7 +45,6 @@ class StudentEserviceController extends AdminController
         
         try {
             $model = $this->findByModel($guid);
-            debug($model);exit;
             $status = ($model->status == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $model->status = $status;
             $model->save(TRUE, ['status']);
@@ -76,9 +79,12 @@ class StudentEserviceController extends AdminController
         $model = $this->findByModel($guid);
         $data = \common\models\StudentDocument::getDocuments($model->student_id);
         $studentDocuments = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
+        $actionUrl = "/student/view-details"; 
         return $this->render('view', [
                     'model' => $model,
                     'studentDocuments' => $studentDocuments,
+                    'actionUrl' => $actionUrl
+                   
         ]);
     }
 
@@ -142,7 +148,10 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException("Eservice reject approval comments can not be empty.");
         }
         
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+        if (
+            !Yii::$app->user->hasSubAdminRole() 
+            && !Yii::$app->user->hasAdminRole() 
+            ) {
            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
         }
         
@@ -167,6 +176,59 @@ class StudentEserviceController extends AdminController
             }
             $transaction->commit();
             
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+    
+    
+     public function actionVerifyEservice()
+    {
+        $postParams = Yii::$app->request->post();
+        
+        if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
+            throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
+        }
+        
+        if (!isset($postParams['comments']) || empty($postParams['comments'])) {
+            throw new \components\exceptions\AppException("Eservice reject approval comments can not be empty.");
+        }
+        
+        if (!Yii::$app->user->hasMakerRole() 
+                && !Yii::$app->user->hasOnDemandMakerRole() 
+                && !Yii::$app->user->hasSubAdminRole() 
+                && !Yii::$app->user->hasAdminRole() 
+                && !Yii::$app->user->hasVerifierRole() 
+                && !Yii::$app->user->hasOnDemandCheckerRole()) {
+           throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
+        }
+        
+        
+        $model = $this->findByModel($postParams['requestGuid']);
+        if ($model->status == StudentEservice::STATUS_REJECTED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
+        }
+        
+        if ($model->status == StudentEservice::STATUS_APPROVED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not verify this request.');
+        }
+        
+        if ($model->status == StudentEservice::STATUS_VERIFIED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already verified. so you can not verify this request.');
+        }
+       
+        try {
+            $transaction = \Yii::$app->db->beginTransaction();
+            $model->status = StudentEservice::STATUS_VERIFIED;
+            $model->status_by = Yii::$app->user->id;
+            $model->status_on = time();
+            $model->comments = $postParams['comments'];
+            $model->save();
+            $transaction->commit();
         }
         catch (\Exception $ex) {
             $transaction->rollBack();

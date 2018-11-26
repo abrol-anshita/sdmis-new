@@ -5,7 +5,7 @@ namespace backend\controllers\modules;
 use Yii;
 use backend\controllers\StudentEserviceController;
 /**
- * Description of VerifierController
+ * Description of EserviceVerifierController
  *
  * @author Anshita 
  */
