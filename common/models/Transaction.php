@@ -154,6 +154,10 @@ class Transaction extends BaseTransaction
             $modelAQ->andWhere(['<=', $tableName.'.created_on', $params['lessCreatedOn']]);
         }
         
+        if (isset($params['greaterCreatedOn'])) {
+            $modelAQ->andWhere(['>=', $tableName.'.created_on', $params['lessCreatedOn']]);
+        }
+        
         if (isset($params['isProcessed'])) {
             $modelAQ->andWhere($tableName . '.is_processed =:isProcessed', [':isProcessed' => $params['isProcessed']]);
         }
@@ -344,6 +348,7 @@ class Transaction extends BaseTransaction
                 'inPayStatus' => [
                     self::TYPE_STATUS_FOR_CREATED,
                     self::TYPE_STATUS_PENDING,
+                    self::TYPE_STATUS_FAILED,
                     self::TYPE_STATUS_FOR_APPROVAL
                 ],
                 'type' => $paymentGateway,
@@ -358,6 +363,7 @@ class Transaction extends BaseTransaction
                     'id' => SORT_DESC
                 ],
                 'lessCreatedOn' => (time()- 1800),
+                'greaterCreatedOn' => 1541808000,
                 'resultCount' => caching\ModelCache::RETURN_ALL
             ];
 
