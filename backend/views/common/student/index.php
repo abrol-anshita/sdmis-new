@@ -270,76 +270,45 @@ $this->registerJs('CommonStudentController.listing();');
                                         'transaction' => Yii::$app->user->hasAccountantRole(),
                                         'login' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                     ],
-                                    'template' => '{view}{bookStatus}{delete}{hall-ticket}{id-card}{transaction}{print}{login}',
-                                   // 'template' => '{all}',
-//                                    'buttons' => [
-//                                        'all' => function ($url, $model, $key) {
-//                                            return '<div class="dropdown">'
-//                                                        . '<button class="btn btn-primary dropdown-toggle btn-sm" type="button" data-toggle="dropdown">Action'
-//                                                        . '<span class="caret"></span></button>'
-//                                                        . '<div class="dropdown-menu">'
-//                                                            . '<a href="#" class="update dropdown-item" ><i class="fa fa-eye"></i> View</a>'
-//                                                            . ' <a href="#" class="delete dropdown-item"><i class="fa fa-eye"></i> Delete</a>'
-//                                                        . '</div>'
-//                                                    . '</div>';
-//                                        }
-//                                    ],
+                                    'template' => '<div class="dropdown scrolling__element--dropdown">'
+                                    . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span></a>'
+                                    . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
+                                    . '{view}{bookStatus}{delete}{hall-ticket}{id-card}{transaction}{print}{login}'
+                                    . '</ul>'
+                                    . '</div>',
                                     'buttons' => [
                                         'view' => function ($url, $model, $key) use($actionUrl) {
-                                            return Html::a('<i class="fa fa-eye"></i>', (isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ), [
-                                                        'title' => Yii::t('yii', 'view Details'),
-                                                        'class' => 'update'
-                                            ]);
+                                            return '<li><a target="_blank" href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'" class ="update"><i class="fa fa-eye"></i> View Details</a></li>';
                                         },
                                         'bookStatus' => function ($url, $model, $key) {
-                                            return (Yii::$app->user->identity->role_id == \common\models\Role::ROLE_MPDD) ? Html::a('<i class="fa fa-book"></i>', 'javascript:;', [
-                                                        'title' => Yii::t('yii', 'Update Books Status'),
-                                                        'data-pjax' => '0',
-                                                        'data-url' => Url::toRoute(['modules/mpdd/update-book-status', 'guid' => $model->guid]),
-                                                        'class' => 'icons__edit bookStatusClass',
-                                            ]) : '';
+                                            if(Yii::$app->user->identity->role_id == \common\models\Role::ROLE_MPDD) {
+                                              return '<li><a href="javascript:;" class="bookStatusClass" data-url="'.Url::toRoute(['modules/mpdd/update-book-status', 'guid' => $model->guid]).'"><i class="fa fa-bandcamp"></i> Update Books Status</a></li>';  
+                                            }
+                                            return '';
                                         },
                                         'hall-ticket' => function ($url, $model, $key) {
-                                            return ($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED) ? Html::a('<i class="fa fa-ticket"></i>', yii\helpers\Url::toRoute(['hall-ticket', 'guid' => $model->guid]), [
-                                                        'target' => '_blank',
-                                                        'title' => Yii::t('yii', 'Hall Ticket'),
-                                                        'class' => 'icons__mark',
-                                            ]) : '';
+                                            if($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED){
+                                                return '<li><a href="' . yii\helpers\Url::toRoute(['hall-ticket', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-ticket"></i> Hall Ticket</a></li>';
+                                            }
+                                            return '';
                                         },
                                         'id-card' => function ($url, $model, $key) {
-                                            return (in_array($model->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) && empty($model->existing_learner)) ? Html::a('<i class="fa fa-print"></i>', yii\helpers\Url::toRoute(['id-card', 'guid' => $model->guid]), [
-                                                        'target' => '_blank',
-                                                        'title' => Yii::t('yii', 'I Card'),
-                                                        'class' => 'icons__download',
-                                            ]) : '';
+                                            if (in_array($model->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) && empty($model->existing_learner)) {
+                                                return '<li><a href="' . yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]) . '" ><i class="fa fa-address-card"></i> I Card</a></li>';
+                                            }
+                                            return '';
                                         },
                                         'delete' => function ($url, $model, $key) {
-                                            return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]), [
-                                                        'title' => Yii::t('yii', 'Delete'),
-                                                        'data-method' => 'post',
-                                                        'data-pjax' => '0',
-                                                        'class' => 'delete deleteRecord'
-                                            ]);
+                                            return '<li><a href="' . yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]) . '" class ="delete deleteRecord"><i class="fa fa-trash"></i> Delete</a></li>';
                                         },
                                         'print' => function ($url, $model, $key) {
-                                            return Html::a('<i class="fa fa-file"></i>', yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]), [
-                                                        'title' => Yii::t('yii', 'Print'),
-                                                        'target' => '_blank',
-                                                        'class' => 'icons__edit'
-                                            ]);
+                                            return '<li><a href="' . yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]) . '" target ="_blank"><i class="fa fa-print"></i> Print</a></li>';
                                         },
                                         'transaction' => function ($url, $model, $key) {
-                                            return Html::a('<i class="fa fa-money"></i>', yii\helpers\Url::toRoute(['view-transaction', 'guid' => $model->guid]), [
-                                                        'title' => Yii::t('yii', 'Transaction'),
-                                                        'class' => 'icons__edit'
-                                            ]);
+                                            return '<li><a href="' . yii\helpers\Url::toRoute(['view-transaction', 'guid' => $model->guid]) . '" target ="_blank"><i class="fa fa-inr"></i> Transaction</a></li>';
                                         },
                                         'login' => function ($url, $model, $key) {
-                                            return Html::a('<i class="fa fa-external-link"></i>', yii\helpers\Url::toRoute(['student/auto-login', 'guid' => $model->guid]), [
-                                                        'title' => Yii::t('yii', 'Auto Login'),
-                                                        'class' => 'icons__edit',
-                                                'target' => '_blank'
-                                            ]);
+                                            return '<li><a href="' . yii\helpers\Url::toRoute(['student/auto-login', 'guid' => $model->guid]) . '" target ="_blank"><i class="fa fa-rocket"></i> Auto Login</a></li>';
                                         },
                                     ],
                                     'headerOptions' => [
