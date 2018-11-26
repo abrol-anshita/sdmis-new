@@ -158,7 +158,7 @@
             width: 100%;
             display: inline-block;
             .table-responsive {
-                width: calc(#{$viewportSize} - 150px); 
+                width: calc(#{$viewportSize} - 120px); 
                 white-space: nowrap;
                 border: none;
                 @media #{$media-phone} {
@@ -169,19 +169,83 @@
                     right: 0px; 
                     top: auto;
                     background: $white none repeat scroll 0 0; 
-                    width: 150px;
+                    width: 120px;
                     line-height: 1;
-                    @include padding(11px 12px);
+                    @include padding(12px);
                     @media #{$media-phone} {
                         width: 115px;
                     }
                     &.head {
-                        @include padding(11px 12px);
+                        @include padding(12px);
                     }
                     @-moz-document url-prefix() {
                         &.head {
-                            @include padding(11.5px 12px);
+                            @include padding(12px);
                         }  
+                    }
+                    &.no-padding {
+                        padding: 0px !important;
+                        min-height: 38px;
+                    }
+                    &--dropdown {
+                        .dropdown-toggle {
+                            display: inline-block;
+                            @include padding(5px 8px);
+                            border-left: 3px solid #f2f4f6;
+                            position: relative;
+                            width: $viewportSize;
+                            font-size: ($baseFontSize * 1) - 1;
+                            min-height: 38px;
+                            line-height: 30px;
+                            color: $blue;
+                            letter-spacing: 1px;
+                            span {
+                                margin-right: 8px;
+                            }
+                            &:after {
+                                content: '\f107';
+                                position: absolute;
+                                right: 10px;
+                                font-family: $iconfont; 
+
+                            }
+                        }
+                        .dropdown-withArrow {
+                            &:before, &:after {
+                                content: '';
+                                position: absolute;
+                                width: 0;
+                                height: 0;
+                                top: -8px;
+                                left: 6px;
+                                border-left: 8px solid transparent;
+                                border-right: 8px solid transparent;
+                                border-bottom: 8px solid #ffffff;
+                                z-index: 10;
+                            }
+                            &:before {
+                                right: 11px;
+                                left: auto;
+                            }
+                            &:after {
+                                border-left: 9px solid transparent;
+                                border-right: 9px solid transparent;
+                                border-bottom: 10px solid #cccccc;
+                                z-index: 9;
+                                right: 10px;
+                                top: -10px;
+                                left: auto;
+                            }
+                        }
+                        .dropdown-menu {
+                            li a {
+                                padding: 8px 12px;
+                                color: #58595b;
+                                .icon {
+                                    margin-right: 5px;
+                                }
+                            }
+                        }
                     }
                 }
                 @-moz-document url-prefix() {
@@ -803,8 +867,8 @@
         }
         .chosen-container-single {
             max-width: 150px;
-            min-width: 150px;
-        }
+            min-width: 190px;
+        } 
         .button {
             margin-left: 10px;
         }

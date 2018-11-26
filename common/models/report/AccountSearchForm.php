@@ -14,21 +14,24 @@ class AccountSearchForm extends \yii\base\Model
     public $regional_code;
     public $course_code;
     public $stream_code;
-    public $block_code;
     public $from_date;
     public $to_date;
+    public $disablity;
+    public $gender;
+    public $social_category;
+    public $account_head;
     public $type;
-    public $module;
-
+    public $group_by_month;
+    public $group_by_course;
+    
     /**
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['from_date', 'to_date'], 'required'],
-            [['type', 'module', 'from_date', 'to_date'], 'string'],
-            [['stream_code', 'block_code', 'course_code', 'regional_code'], 'integer'],
+            [['from_date', 'to_date', 'gender', 'account_head', 'type'], 'string'],
+            [['stream_code', 'block_code', 'course_code', 'regional_code', 'disablity', 'social_category', 'group_by_month', 'group_by_course'], 'integer'],
         ];
     }
 
@@ -45,7 +48,7 @@ class AccountSearchForm extends \yii\base\Model
         $query = \common\models\Student::find()
                 ->select([
                     'regional.name AS regionalName',
-                    'student.stream_code', 'student.block_code', 'student.course_code',
+                    'student.stream_code', 'student.block_code', 'student.course_code','student.gender', 'student.social_class_id',
                     'transaction.type AS payee_bank',
                     'student_fee.module AS account_head',
                    // new \yii\db\Expression("MONTHNAME(FROM_UNIXTIME(transaction.modified_on)) AS month"),
@@ -61,14 +64,19 @@ class AccountSearchForm extends \yii\base\Model
 
         // grid filtering conditions
         $query->andFilterWhere([
-            'student.block_code' => $this->block_code,
             'student.course_code' => $this->course_code,
             'student.stream_code' => $this->stream_code,
             'transaction.type' => $this->type,
-            'student_fee.module' => $this->module,
-            'student.regional_code' => $this->regional_code
+            'student_fee.module' => $this->account_head,
+            'student.regional_code' => $this->regional_code,
+            'student.gender' => $this->gender,
+            'student.social_class_id' => $this->social_category
         ]);
         
+        if(!empty($this->disablity)) {
+          $query->andWhere("student.disablity_id IS NOT NULL");  
+        }
+        //is_toc
         if(Yii::$app->user->hasMakerRole()) {
            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
         }
@@ -77,26 +85,38 @@ class AccountSearchForm extends \yii\base\Model
         if ( !empty($this->from_date)) {
             $query->andWhere('transaction.modified_on >= :fromTimestamp', [':fromTimestamp' => strtotime($this->from_date)]);
         }
-        else {
-            $this->from_date = date('d-m-Y', strtotime("-1 months", time()));
-            $query->andWhere('transaction.modified_on >= :fromTimestamp', [':fromTimestamp' => strtotime("-1 months", time())]);
-        }
-
+        
         if ( !empty($this->to_date)) {
-            $query->andWhere('transaction.modified_on < :toTimestamp', [':toTimestamp' => strtotime($this->to_date)]);
+            $query->andWhere('transaction.modified_on <= :toTimestamp', [':toTimestamp' => strtotime($this->to_date)]);
         }
-        else {
-           $this->to_date = date('d-m-Y'); 
-           $query->andWhere('transaction.modified_on < :toTimestamp', [':toTimestamp' => time()]);
+        
+        $groupBy = ['regional.name'];
+        if(!empty($this->group_by_month)) {
+          $groupBy[] = new \yii\db\Expression("MONTHNAME(FROM_UNIXTIME(transaction.modified_on))");
         }
-
-        $query->groupBy(['regional.name', 'student.stream_code', 'student.block_code', 'student.course_code', 'transaction.type', 'student_fee.module', new \yii\db\Expression("MONTHNAME(FROM_UNIXTIME(transaction.modified_on))")])
-                ->orderBy("SUM(transaction.amount) DESC")
+        
+        if(!empty($this->group_by_course)) {
+          $groupBy[] = 'course_code';
+        }
+        
+        $query->groupBy($groupBy)
+                ->orderBy("student.regional_code ASC")
                 ->asArray();
         
         //echo $query->createCommand()->rawSql; die;
         
         return $query->all();
+    }
+    
+    public static function accountHeadArr($key = NULL)
+    {
+        $list = [
+            \common\models\StudentFee::MODULE_REGISTRATION => 'Registration',
+            \common\models\StudentFee::MODULE_EXAM_FEE => 'Exams',
+            \common\models\StudentFee::MODULE_E_SERVICES => 'Eservices'
+        ];
+
+        return !empty($key) ? $list[$key] : $list;
     }
 
 }

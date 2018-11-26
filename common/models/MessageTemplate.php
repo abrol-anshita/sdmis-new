@@ -26,6 +26,7 @@ class MessageTemplate extends BaseMessageTemplate
     const SERVICE_BOOK_SENT = 'SENT_BOOK';
     const SERVICE_DUPLICATE_DOCUMENT = 'DUPLICATE_DOCUMENT';
     const CORRECTION_CHANGE_PAYMENT = 'CORRECTION_CHANGE_PAYMENT';
+    const SERVICE_GENERAL_TEMPLATE = 'GENERAL_TEMPLATE';
     
 
     /**
@@ -45,7 +46,7 @@ class MessageTemplate extends BaseMessageTemplate
         ];
     }
     
-    public static function getServiceName($key)
+    public static function getServiceName($key = '')
     {
         $services = [
             self::SERVICE_OTP => 'Otp',
@@ -61,11 +62,11 @@ class MessageTemplate extends BaseMessageTemplate
             self::SERVICE_RE_APPEAR_TRANSACTION => 'Re appear Transaction',
             self::SERVICE_SHORT_FEE_TRANSACTION => 'Short Fee Transaction',
             self::SERVICE_DUPLICATE_DOCUMENT => 'Duplicate Document',
-            self::CORRECTION_CHANGE_PAYMENT => 'Correction Change Payment'
-            
+            self::CORRECTION_CHANGE_PAYMENT => 'Correction Change Payment',
+            self::SERVICE_GENERAL_TEMPLATE => 'Student Summary Send Email Template' 
         ];
 
-        return $services[$key];
+        return !empty($key) ? $services[$key] : $services;
     }
 
     private static function findByParams($params = [])

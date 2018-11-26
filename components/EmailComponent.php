@@ -621,4 +621,42 @@ class EmailComponent extends \yii\base\Component
         ];
         return $this->__sendEmail($emailParams);
     }
+    
+    public function sendStudentEmail($studentId, $messageLogId)
+    {
+        $studentModel = $this->findStudentModel($studentId);
+        if ($studentModel === FALSE) {
+            return FALSE;
+        }
+
+        $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
+                    'service' => MessageTemplate::SERVICE_GENERAL_TEMPLATE
+        ]);
+
+        if (empty($templateModel)) {
+            return false;
+        }
+        
+        $messageLogModel = \common\models\MessageLog::findById($messageLogId);
+        if (empty($messageLogModel)) {
+            return false;
+        }
+        
+        $templateParams = [
+            'name' => $studentModel->name,
+            'staticPath' => $this->staticPath,
+            'emailBody' => $messageLogModel['message'],
+            'content' => $templateModel['template']
+        ];
+
+        $emailParams = [
+            'toName' => $studentModel->name,
+            'toEmail' => $studentModel->email,
+            'template' => $this->_buildTemplate($templateParams),
+            'subject' => $messageLogModel['subject'],
+            'bccEmail' => $templateModel['bcc_email']
+        ];
+
+        return $this->__sendEmail($emailParams);
+    }
 }

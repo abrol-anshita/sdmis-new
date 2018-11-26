@@ -30,6 +30,7 @@ class StudentController extends \backend\controllers\AdminController
     use \backend\controllers\traits\StudentExportTrait;
     use \backend\controllers\traits\StudentAttendanceTrait;
     use \backend\controllers\traits\StudentActivityTrait;
+    use \backend\controllers\traits\StudentMessageTrait;
     
     public function beforeAction($action)
     {
