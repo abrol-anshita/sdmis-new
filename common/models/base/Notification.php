@@ -11,6 +11,7 @@ use Yii;
  * @property int $student_id
  * @property int $user_id
  * @property int $student_document_id
+ * @property int $student_eservice_id
  * @property string $type
  * @property string $message
  * @property int $user_created_by
@@ -39,7 +40,7 @@ class Notification extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['student_id', 'user_id', 'student_document_id', 'user_created_by', 'student_created_by', 'created_on'], 'integer'],
+            [['student_id', 'user_id', 'student_document_id', 'student_eservice_id', 'user_created_by', 'student_created_by', 'created_on'], 'integer'],
             [['message'], 'string'],
             [['type'], 'string', 'max' => 100],
             [['student_created_by'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_created_by' => 'id']],
@@ -56,15 +57,16 @@ class Notification extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => Yii::t('app', 'ID'),
-            'student_id' => Yii::t('app', 'Student ID'),
-            'user_id' => Yii::t('app', 'User ID'),
-            'student_document_id' => Yii::t('app', 'Student Document ID'),
-            'type' => Yii::t('app', 'Type'),
-            'message' => Yii::t('app', 'Message'),
-            'user_created_by' => Yii::t('app', 'User Created By'),
-            'student_created_by' => Yii::t('app', 'Student Created By'),
-            'created_on' => Yii::t('app', 'Created On'),
+            'id' => 'ID',
+            'student_id' => 'Student ID',
+            'user_id' => 'User ID',
+            'student_document_id' => 'Student Document ID',
+            'student_eservice_id' => 'Student Eservice ID',
+            'type' => 'Type',
+            'message' => 'Message',
+            'user_created_by' => 'User Created By',
+            'student_created_by' => 'Student Created By',
+            'created_on' => 'Created On',
         ];
     }
 

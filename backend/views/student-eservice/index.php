@@ -154,6 +154,16 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                         },
                                     ],
                                     [
+                                        'attribute' => 'admin_action',
+                                        'filter' => false,
+                                        'format' => 'raw',
+                                        'visible' => (Yii::$app->user->hasAdminRole()),
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return Html::a("<span class='badge badge-info'><span class='title'>logs</span></span>", [yii\helpers\Url::toRoute(['activity', 'guid' => $model->guid])], ['class' => 'FeeDetail', 'title' => 'View Detail', 'target' => '_blank']);
+                                        }
+                                    ],
+                                    [
                                         'header' => 'Action',
                                         'class' => 'yii\grid\ActionColumn',
                                         'template' => '{view}{print}',

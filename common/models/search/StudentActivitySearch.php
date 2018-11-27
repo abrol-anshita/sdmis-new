@@ -23,6 +23,8 @@ class StudentActivitySearch extends \common\models\StudentActivity
     public $user_by;
     public $reference_no;
     public $enrollment_no;
+    public $application_type;
+    public $student_eservice_id;
     
     /**
      * @inheritdoc
@@ -30,7 +32,7 @@ class StudentActivitySearch extends \common\models\StudentActivity
     public function rules()
     {
         return [
-            [['device_type', 'ip_address', 'useragent', 'created_on', 'reference_no', 'enrollment_no', 'from_date', 'to_date'], 'string'],
+            [['device_type', 'ip_address', 'useragent', 'created_on', 'reference_no', 'enrollment_no', 'from_date', 'to_date', 'application_type'], 'string'],
             [['student_id', 'application_status', 'user_by'], 'integer'],
         ];
     }    
@@ -66,6 +68,7 @@ class StudentActivitySearch extends \common\models\StudentActivity
         $query->andFilterWhere([
             'student_id' => $this->student_id,
             'application_status' => $this->application_status,
+            'application_type' => $this->application_type,
             'user_by' => $this->user_by,
             'device_type' => $this->device_type,
             'useragent' => $this->useragent
@@ -75,6 +78,10 @@ class StudentActivitySearch extends \common\models\StudentActivity
         if(!empty($this->reference_no)){
             $query->innerJoin('student', 'student_activity.student_id = student.id');
             $query->andWhere('student.reference_no = :referenceNo', [':referenceNo' => $this->reference_no]);
+        }
+        
+        if(!empty($this->student_eservice_id)){
+            $query->andWhere('student_activity.student_eservice_id = :studentEserviceId', [':studentEserviceId' => $this->student_eservice_id]);
         }
         
         if(!empty($this->enrollment_no)){

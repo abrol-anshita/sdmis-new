@@ -16,6 +16,7 @@ trait StudentActivityTrait
 
         $searchModel = new \common\models\search\StudentActivitySearch;
         $searchModel->student_id = $model->id;
+        $searchModel->application_type = \common\models\StudentActivity::APPLICATION_TYPE_ADMISSION;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('activity', [
@@ -28,6 +29,7 @@ trait StudentActivityTrait
     public function actionAllActivity()
     {
         $searchModel = new \common\models\search\StudentActivitySearch;
+        $searchModel->application_type = \common\models\StudentActivity::APPLICATION_TYPE_ADMISSION;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('activity', [

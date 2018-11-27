@@ -122,6 +122,7 @@ class StudentEserviceController extends AdminController
              if ($model->save(TRUE, ['status'])) {
                 $data = [
                 'student_id' => $model->student_id,
+                'student_eservice_id' => $model->id,
                 'message' => $postParams['reason'],
                 'type' => \common\models\Notification::TYPE_REJECT_ESERVICE,
                 'user_created_by' => Yii::$app->user->id
@@ -194,6 +195,7 @@ class StudentEserviceController extends AdminController
                 $data = [
                     'student_id' => $model->student_id,
                     'message' => $postParams['comments'],
+                    'student_eservice_id' => $model->id,
                     'type' => \common\models\Notification::TYPE_CONFIRM_ESERVICE,
                     'user_created_by' => Yii::$app->user->id
                 ];
@@ -262,6 +264,7 @@ class StudentEserviceController extends AdminController
             if ($model->save(TRUE, ['status'])) {
                 $data = [
                     'student_id' => $model->student_id,
+                    'student_eservice_id' => $model->id,
                     'message' => $postParams['comments'],
                     'type' => \common\models\Notification::TYPE_VERIFIED_ESERVICE,
                     'user_created_by' => Yii::$app->user->id
@@ -456,6 +459,31 @@ class StudentEserviceController extends AdminController
             }
         }
         
+    }
+    
+    public function actionComment($guid)
+    {
+        $model = $this->findByModel($guid);
+        $comments = \common\models\Notification::getStudentEserviceComments($model->id);
+
+        return $this->render('comment', [
+                    'comments' => $comments
+        ]);
+    }
+    
+    public function actionActivity($guid)
+    {
+        $model = $this->findByModel($guid);
+
+        $searchModel = new \common\models\search\StudentActivitySearch;
+        $searchModel->student_eservice_id = $model->id;
+        $searchModel->application_type = \common\models\StudentActivity::APPLICATION_TYPE_ESERVICE;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+
+        return $this->render('activity', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider
+        ]);
     }
     
     

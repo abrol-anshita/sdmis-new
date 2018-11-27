@@ -41,6 +41,11 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
             <?php endif; ?>
             
             <?= $this->render('partials/_action-btn.php', ['model' => $model, 'actionUrl' => $actionUrl]) ?>
+            <?php if ($model->status != common\models\StudentEservice::IS_NOT_PROCESS): ?>
+            <div class="fullwidth">
+                <a class="button blue pull-left small" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank"> <i class="fa fa-list" aria-hidden="true"></i> Admin Comments </a>
+            </div>
+            <?php endif; ?>
             <div class="clearfix"></div>
             <ul class="is__review-section__list">
                 <li>

@@ -86,7 +86,7 @@ var StudentEserviceController = (function ($) {
                 $(".chzn-select").chosen({width: '100%'});
 
                 var init = 0;
-                $('.comments').val('');
+                $('.comments').val('Student E-Service rejected');
                 $('.confirmMessage').off().on('click', function () {
                     var message = $('.comments').val();
                     if (message === "undefined" || message === "") {
@@ -135,7 +135,7 @@ var StudentEserviceController = (function ($) {
                 $(".chzn-select").chosen({width: '100%'});
 
                 var init = 0;
-                $('.comments').val('');
+                $('.comments').val('Student E-Service approved');
                 $('.confirmMessage').off().on('click', function () {
                     var message = $('.comments').val();
                     if (message === "undefined" || message === "") {
@@ -184,7 +184,7 @@ var StudentEserviceController = (function ($) {
                 $(".chzn-select").chosen({width: '100%'});
 
                 var init = 0;
-                $('.comments').val('');
+                $('.comments').val('Student E-Service verified');
                 $('.confirmMessage').off().on('click', function () {
                     var message = $('.comments').val();
                     if (message === "undefined" || message === "") {

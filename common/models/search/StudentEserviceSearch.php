@@ -20,6 +20,8 @@ class StudentEserviceSearch extends StudentEservice {
     public $from_date;
     public $to_date;
     public $regional_code;
+    public $reference_no;
+    public $enrollment_no;
     
     public $approved = FALSE;
     /**
@@ -29,6 +31,7 @@ class StudentEserviceSearch extends StudentEservice {
         return [
             [['eservice_id', 'status', 'delivery_mode'], 'integer'],
             [['created_on', 'request_id','from_date', 'to_date'], 'safe'],
+            [['reference_no', 'enrollment_no'], 'string'],
         ];
     }
 
@@ -73,6 +76,16 @@ class StudentEserviceSearch extends StudentEservice {
         if(!empty($this->to_date)){
             $toDate = strtotime($this->to_date);
             $query->andWhere('student_eservice.created_on <= :toDate', [':toDate' => $toDate]);
+        }
+        
+        if(!empty($this->reference_no)){
+            $query->innerJoin('student', 'student_eservice.student_id = student.id');
+            $query->andWhere('student.reference_no = :referenceNo', [':referenceNo' => $this->reference_no]);
+        }
+        
+        if(!empty($this->enrollment_no)){
+            $query->innerJoin('student', 'student_eservice.student_id = student.id');
+            $query->andWhere('student.enrollment_no = :enrollmentNo', [':enrollmentNo' => $this->enrollment_no]);
         }
         
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {

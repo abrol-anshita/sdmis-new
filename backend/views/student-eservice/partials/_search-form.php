@@ -68,6 +68,25 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
             ])->label(FALSE);
             ?>
         </li>
+        
+        <li>
+            <?=
+            $form->field($model, 'reference_no')->textInput([
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Reference Number',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'enrollment_no')->textInput([
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Enrollment Number',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
+            ?>
+        </li>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
