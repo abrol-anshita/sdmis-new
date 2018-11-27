@@ -299,19 +299,19 @@ $this->registerJs('CommonStudentController.listing();');
                                             return '';
                                         },
                                         'delete' => function ($url, $model, $key) {
-                                            return '<li><a href="' . yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]) . '" class ="delete deleteRecord"><i class="fa fa-trash"></i> Delete</a></li>';
+                                            return '<li class="red"><a href="' . yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]) . '" class ="deleteRecord"><i class="fa fa-trash"></i> Delete</a></li>';
                                         },
                                         'print' => function ($url, $model, $key) {
-                                            return '<li><a href="' . yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]) . '" target ="_blank"><i class="fa fa-print"></i> Print</a></li>';
+                                            return '<li class="blue"><a href="' . yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]) . '" target ="_blank"><i class="fa fa-print"></i> Print</a></li>';
                                         },
                                         'transaction' => function ($url, $model, $key) {
-                                            return '<li><a href="' . yii\helpers\Url::toRoute(['view-transaction', 'guid' => $model->guid]) . '" target ="_blank"><i class="fa fa-inr"></i> Transaction</a></li>';
+                                            return '<li class="green"><a href="' . yii\helpers\Url::toRoute(['view-transaction', 'guid' => $model->guid]) . '" target ="_blank"><i class="fa fa-inr"></i> Transaction</a></li>';
                                         },
                                         'login' => function ($url, $model, $key) {
-                                            return '<li><a href="' . yii\helpers\Url::toRoute(['student/auto-login', 'guid' => $model->guid]) . '" target ="_blank"><i class="fa fa-rocket"></i> Auto Login</a></li>';
+                                            return '<li class="red"><a href="' . yii\helpers\Url::toRoute(['student/auto-login', 'guid' => $model->guid]) . '" target ="_blank"><i class="fa fa-key"></i> Auto Login</a></li>';
                                         },
                                         'processPayment' => function ($url, $model, $key) {
-                                            return '<li><a href="javascript:;" class="queueTransaction" data-guid="'.$model->guid.'"><i class="fa fa-rocket"></i>Queue Transaction</a></li>';
+                                            return '<li class="blue"><a href="javascript:;" class="queueTransaction" data-guid="'.$model->guid.'"><i class="fa fa-rocket"></i>Update Payment</a></li>';
                                         },
                                     ],
                                     'headerOptions' => [
