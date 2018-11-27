@@ -380,6 +380,26 @@
             }
             tbody>tr:last-child td.scrolling__element {
                 @include padding(12px);
+                .dropdown-menu {
+                    top: auto;
+                    bottom: 110%;
+                    margin-bottom: 2px;
+                    @include box-shadow(0 -2px 12px rgba(0,0,0,0.175));
+                }
+                .scrolling__element--dropdown {
+                    .dropdown-withArrow {
+                        &:before, &:after {
+                            top: auto;
+                            bottom: -8px;
+                            border-bottom: none;
+                            border-top: 8px solid #ffffff;
+                        }
+                        &:after {
+                            bottom: -10px;
+                            border-top: 10px solid #cccccc;
+                        }
+                    }
+                }
             }
             tbody > tr > td {
                 &.scrolling__element {
