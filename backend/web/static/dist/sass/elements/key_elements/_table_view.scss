@@ -238,11 +238,30 @@
                             }
                         }
                         .dropdown-menu {
-                            li a {
-                                padding: 8px 12px;
-                                color: #58595b;
-                                .icon {
-                                    margin-right: 5px;
+                            li {
+                                a {
+                                    padding: 5px 12px !important; 
+                                    color: #8c8d93;
+                                    font-size: ($baseFontSize * 1) - 1;
+
+                                    .icon {
+                                        margin-right: 8px;
+                                    }
+                                }
+                                &.blue {
+                                    a {
+                                        color: $blue;
+                                    }
+                                }
+                                &.green {
+                                    a {
+                                        color: $success;
+                                    }
+                                }
+                                &.red {
+                                    a {
+                                        color: $error;
+                                    }
                                 }
                             }
                         }
