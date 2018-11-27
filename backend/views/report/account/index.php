@@ -31,7 +31,9 @@ $this->registerJs("AccountController.summary();");
                                     <thead>
                                         <tr>
                                             <th>#</th>
-                                            <th>Regional Center</th>
+                                            <?php if (!empty($model->regional_code) || !empty($model->group_by_regional)): ?>
+                                                <th>Regional Center</th>
+                                            <?php endif; ?>
                                             <?php if (!empty($model->group_by_course)): ?>
                                                 <th>Course</th>
                                             <?php endif; ?>
@@ -61,7 +63,9 @@ $this->registerJs("AccountController.summary();");
                                             ?>
                                             <tr>
                                                 <td><?= $i ?></td>
-                                                <td><?= $account['regionalName'] ?></td>
+                                                <?php if (!empty($model->regional_code) || !empty($model->group_by_regional)): ?>
+                                                    <td><?= $account['regionalName'] ?></td>
+                                                 <?php endif; ?>
                                                 <?php if (!empty($model->group_by_course)): ?>
                                                     <td><?= !empty($courses[$account['course_code']]) ? $courses[$account['course_code']] : $account['course_code'] ?></td>
                                                 <?php endif; ?>

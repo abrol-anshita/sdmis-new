@@ -119,6 +119,16 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     )->label(FALSE);
             ?>
         </li>
+        <li>
+            <?=
+                $form->field($model, 'group_by_regional', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        ['No', 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Group By Regional Center']
+                )->label(FALSE);
+            ?>
+        </li>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
