@@ -305,10 +305,10 @@ $this->registerJs('CommonStudentController.listing();');
                                             return '<li class="blue"><a href="' . yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]) . '" target ="_blank"><i class="icon fa fa-print"></i> Print</a></li>';
                                         },
                                         'transaction' => function ($url, $model, $key) {
-                                            return '<li class="green"><a href="' . yii\helpers\Url::toRoute(['view-transaction', 'guid' => $model->guid]) . '" target ="_blank"><i class="icon fa fa-inr"></i> Transaction</a></li>';
+                                            return '<li class="blue"><a href="' . yii\helpers\Url::toRoute(['view-transaction', 'guid' => $model->guid]) . '" target ="_blank"><i class="icon fa fa-inr"></i> Transaction</a></li>';
                                         },
                                         'login' => function ($url, $model, $key) {
-                                            return '<li class="red"><a href="' . yii\helpers\Url::toRoute(['student/auto-login', 'guid' => $model->guid]) . '" target ="_blank"><i class="icon fa fa-key"></i> Auto Login</a></li>';
+                                            return '<li class="green"><a href="' . yii\helpers\Url::toRoute(['student/auto-login', 'guid' => $model->guid]) . '" target ="_blank"><i class="icon fa fa-key"></i> Auto Login</a></li>';
                                         },
                                         'processPayment' => function ($url, $model, $key) {
                                             return '<li class="blue"><a href="javascript:;" class="queueTransaction" data-guid="'.$model->guid.'"><i class="icon fa fa-rocket"></i>Update Payment</a></li>';
