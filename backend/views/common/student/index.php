@@ -31,7 +31,6 @@ if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()
             . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
 }
 
-$this->registerJs('CommonStudentController.export();');
 $this->registerJs('CommonStudentController.listing();');
 ?>
 <div class="row">
@@ -269,11 +268,12 @@ $this->registerJs('CommonStudentController.listing();');
                                                     Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasOnDemandCheckerRole(),
                                         'transaction' => Yii::$app->user->hasAccountantRole(),
                                         'login' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
+                                        'processPayment' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                     ],
                                     'template' => '<div class="dropdown scrolling__element--dropdown">'
-                                    . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span></a>'
+                                    . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
                                     . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                    . '{view}{bookStatus}{delete}{hall-ticket}{id-card}{transaction}{print}{login}'
+                                    . '{view}{bookStatus}{delete}{hall-ticket}{id-card}{transaction}{print}{login}{processPayment}'
                                     . '</ul>'
                                     . '</div>',
                                     'buttons' => [
@@ -309,6 +309,9 @@ $this->registerJs('CommonStudentController.listing();');
                                         },
                                         'login' => function ($url, $model, $key) {
                                             return '<li><a href="' . yii\helpers\Url::toRoute(['student/auto-login', 'guid' => $model->guid]) . '" target ="_blank"><i class="fa fa-rocket"></i> Auto Login</a></li>';
+                                        },
+                                        'processPayment' => function ($url, $model, $key) {
+                                            return '<li><a href="javascript:;" class="queueTransaction" data-guid="'.$model->guid.'"><i class="fa fa-rocket"></i>Queue Transaction</a></li>';
                                         },
                                     ],
                                     'headerOptions' => [

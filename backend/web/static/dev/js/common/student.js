@@ -6,6 +6,66 @@ var CommonStudentController = (function ($) {
         createUpdate: function () {
             CommonStudentController.CreateUpdate.init();
         },
+        queueTransaction: function() {
+           
+          $('.queueTransaction').on('click', function(e) {
+              e.preventDefault();
+              var elem = $(this);
+              var guid = elem.data('guid');
+              if(typeof guid === "undefined" || guid === "") {
+                  return;
+              }
+              
+              bootbox.confirm({
+                title: "Confirm",
+                message: 'Do you really want to queue student transaction?',
+                className: "modal__wrapper",
+                buttons: {
+                    confirm: {
+                        label: 'Yes',
+                        className: 'button blue small'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button grey small'
+                    }
+                },
+                callback: function (result) {
+                    if (result == true) {
+                        var url = baseHttpPath + '/student/queue-transaction';
+                        $.ajax({
+                            type: 'POST',
+                            url: url,
+                            dataType: 'json',
+                            data: {guid: guid, _csrf: yii.getCsrfToken()},
+                            success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        $.fn.ShowFlashMessages({
+                                            type: 'success',
+                                            message: 'Student payment queued successfuly.'
+                                        });
+                                    } else {
+                                        $.fn.ShowFlashMessages({
+                                            type: 'error',
+                                            message: 'Student payment could not queued due to no transaction found or already queued.'
+                                        });
+                                    }
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                $().General_ShowErrorMessage({message: jqXHR.responseText});
+                            },
+                            beforeSend: function (jqXHR, settings) {
+                                $().showScreenLoader();
+                            },
+                            complete: function (jqXHR, textStatus) {
+                                $().hideScreenLoader();
+                            }
+                        });
+                    }
+                }
+            });
+          })
+        },
         export: function () {
             $('.moreActionPerform').on('change', function (e) {
                 e.preventDefault();
@@ -189,7 +249,7 @@ var CommonStudentController = (function ($) {
                         
                         $.ajax({
                             type: 'POST',
-                            url: baseHttpPath + '/student/bulk-confirm-admission',
+                            url: url,
                             dataType: 'json',
                             data: {students: students, type: type, _csrf: yii.getCsrfToken()},
                             success: function (data, textStatus, jqXHR) {
@@ -411,6 +471,9 @@ CommonStudentController.Listing = (function ($) {
             }
             
         });
+        
+        CommonStudentController.queueTransaction();
+        CommonStudentController.export();
     };
     return {
         init: function () {
