@@ -176,7 +176,7 @@
                         width: 115px;
                     }
                     &.head {
-                        @include padding(12px);
+                        @include padding(11px 12px);
                     }
                     @-moz-document url-prefix() {
                         &.head {
