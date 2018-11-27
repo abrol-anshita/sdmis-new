@@ -1137,11 +1137,9 @@ class StudentController extends \backend\controllers\AdminController
                     continue;
                 }
             }
-
-            return \components\Helper::outputJsonResponse(['success' => 1]);
         }
 
-        return \components\Helper::outputJsonResponse(['success' => 0]);
+         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
 
 }
