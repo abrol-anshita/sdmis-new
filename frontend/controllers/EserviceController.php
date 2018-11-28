@@ -44,10 +44,18 @@ class EserviceController extends AppController
         $model = new \common\models\Eservice;
         $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
+        $tocSubjects = [];
+        if ($previousSubjects !== NULL) {
+            foreach ($previousSubjects as $value) {
+                $tocSubjects[$value['subject_code']] = $value['subject_name']. '-'. $value['subject_code'];
+            }
+        }
         $subjectsCount = \common\models\StudentSubject::getStudentSubjectByCourseGroup($this->studentId);
         $courseGroups = \common\models\CourseGroup::getCourseGroupByCourse(Yii::$app->student->identity->course_code);
         foreach($courseGroups as $key => $val){
-            $courseGroups[$key]['max_limit'] = $courseGroups[$key]['max_limit'] - $subjectsCount[$val['id']];
+            if(isset($subjectsCount[$val['id']])){
+                $courseGroups[$key]['max_limit'] = $courseGroups[$key]['max_limit'] - $subjectsCount[$val['id']];
+            }
         }
         $newSubjectCount = 0;
         $tocSubjectsCount = count($previousSubjects);
@@ -150,7 +158,8 @@ class EserviceController extends AppController
         return $this->render('add-subject', [
                     'subjects' => $alreadyRegisteredSubjects,
                     'previousSubjects' => $previousSubjects,
-                    'courseGroups' => $courseGroups
+                    'courseGroups' => $courseGroups,
+                    'tocSubjects' => $tocSubjects
         ]);
     }
     
