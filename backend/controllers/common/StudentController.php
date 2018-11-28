@@ -1086,4 +1086,60 @@ class StudentController extends \backend\controllers\AdminController
             ->setMargin(5)
             ->writeString();
     }
+    
+    public function actionAutoLogin($guid)
+    {
+        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $model = $this->findByModel($guid);
+
+        $valid = time() + (5 * 60); //5 min
+        $token = md5(Yii::$app->security->generateRandomString(32)) . '_' . $valid;
+
+        Student::updateAll(['otp_token' => $token], 'id=:id', [':id' => $model->id]);
+
+        $redirectUrl = Yii::$app->params['domain'] . '/auth/login?otp=' . $token.'&email='.$model->email;
+        return $this->redirect($redirectUrl);
+    }
+    
+    public function actionQueueTransaction()
+    {
+        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $guid = Yii::$app->request->post('guid');
+        if (empty($guid)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        $model = $this->findByModel($guid);
+
+        //Find Student Transaction
+        $transParams = [
+            'selectCols' => 'id, type',
+            'notPayStatus' => \common\models\Transaction::TYPE_STATUS_PAID,
+            'isProcessed' => \common\models\Transaction::IS_NOT_PROCESS,
+            'resultCount' => ModelCache::RETURN_ALL
+        ];
+        $transactionModel = \common\models\Transaction::findByStudentId($model->id, $transParams);
+        if (!empty($transactionModel)) {
+            foreach ($transactionModel as $transaction) {
+                try {
+                    $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob(['transactionData' => [$transaction['id']], 'paymentApi' => $transaction['type']]);
+
+                    \common\models\Transaction::updateAll([
+                        'is_processed' => \common\models\Transaction::IS_READY_TO_PROCESS,
+                        'beanstalk_job_id' => $beanstalkJobId], 'id=:id', [':id' => $transaction['id']]);
+                }
+                catch (\Exception $ex) {
+                    continue;
+                }
+            }
+        }
+
+         return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+
 }

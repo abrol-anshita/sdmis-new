@@ -280,11 +280,20 @@
                                         </div>
                                     </td>
                                     <td>Birla Vidya Niketan School</td>
-                                    <td class="scrolling__element">
-                                        <a href="javascript:;" class="external"><i class="fa fa-external-link"></i></a>
+                                    <td class="scrolling__element no-padding">
+                                        <div class="dropdown scrolling__element--dropdown">
+                                            <a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>
+                                                Action</a>
+                                            <ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">
+                                                <li><a href="javascript:void(0);" class="updatePlannerBoard"><i class="icon fa fa-pencil"></i>Edit</a></li>
+                                                <li><a href="javascript:void(0);" class="copyPlannerBoard"><i class="icon fa fa-copy"></i>Duplicate</a></li>
+                                                <li><a href="javascript:void(0);" class="deletePlannerBoard"><i class="icon fa fa-trash"></i>Delete</a></li>
+                                            </ul>
+                                        </div>
+                                        <!-- <a href="javascript:;" class="external"><i class="fa fa-external-link"></i></a>
                                         <a href="javascript:;" class="view"><i class="fa fa-eye"></i></a>
                                         <a href="javascript:;" class="update"><i class="fa fa-pencil"></i></a>
-                                        <a href="javascript:;" class="delete"><i class="fa fa-trash"></i></a>
+                                        <a href="javascript:;" class="delete"><i class="fa fa-trash"></i></a> -->
                                     </td>
                                 </tr>
                                 <tr>
@@ -330,7 +339,17 @@
                                         </div>
                                     </td>
                                     <td>Admin</td>
-                                    <td class="scrolling__element">Admin</td>
+                                    <td class="scrolling__element no-padding">
+                                        <div class="dropdown scrolling__element--dropdown">
+                                            <a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>
+                                                Action</a>
+                                            <ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">
+                                                <li><a href="javascript:void(0);" class="updatePlannerBoard"><i class="icon fa fa-pencil"></i>Edit</a></li>
+                                                <li><a href="javascript:void(0);" class="copyPlannerBoard"><i class="icon fa fa-copy"></i>Duplicate</a></li>
+                                                <li><a href="javascript:void(0);" class="deletePlannerBoard"><i class="icon fa fa-trash"></i>Delete</a></li>
+                                            </ul>
+                                        </div>
+                                    </td>
                                 </tr>
 
                             </tbody>

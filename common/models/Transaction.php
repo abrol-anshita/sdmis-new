@@ -122,8 +122,12 @@ class Transaction extends BaseTransaction
             $modelAQ->andWhere(['IN', $tableName.'.id', $params['inIds']]);
         }
 
-         if (isset($params['inPayStatus'])) {
+        if (isset($params['inPayStatus'])) {
             $modelAQ->andWhere(['IN', $tableName.'.status', $params['inPayStatus']]);
+        }
+        
+        if (isset($params['notPayStatus'])) {
+            $modelAQ->andWhere($tableName.'.status != :notPayStatus', [':notPayStatus' => $params['notPayStatus']]);
         }
 
         if (isset($params['likeTransactionId'])) {
