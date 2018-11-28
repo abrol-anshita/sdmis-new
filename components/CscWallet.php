@@ -18,6 +18,7 @@ class CscWallet extends \yii\base\Component
     public $paymentMethod;
     public $surlFee;
     public $furlFee;
+    public $productId;
        
     public $authorizationEndpointUrl = "https://connect.csc.gov.in/account/authorize";
     public $tokenEndpointUrl = "https://connect.csc.gov.in/account/token";
@@ -43,6 +44,7 @@ class CscWallet extends \yii\base\Component
         $this->cscConnectRedirectUrl = Yii::$app->params['csc.wallet']['redirectUrl'];
         $this->surlFee = Yii::$app->params['csc.wallet']['surlFee'];
         $this->furlFee = Yii::$app->params['csc.wallet']['furlFee'];
+        $this->productId = Yii::$app->params['csc.wallet']['productId'];
     }
 
     public function hashSalt($params = [])

@@ -1095,7 +1095,6 @@ class PaymentController extends HomeController
             
             $authParameters = "response_type=".Yii::$app->params['csc.wallet']['responseType']."&client_id=".$this->cscObj->clientId."&redirect_uri=".$this->cscObj->cscConnectRedirectUrl."&state=".$this->_studentModel->guid;		
             $url = $this->cscObj->authorizationEndpointUrl . "?" . $authParameters;
-            //echo $url;die;
         }
 
         return $this->redirect($url);
@@ -1174,7 +1173,7 @@ class PaymentController extends HomeController
         }
 
         if($this->_studentModel->stream_code >= Stream::STREAM_3CODE){
-            //\common\models\ExamOnDemand::checkStudentExamSubjects($this->studentId);
+            \common\models\ExamOnDemand::checkStudentExamSubjects($this->studentId);
         }
 
         if(empty($this->_studentModel->regional_code)){
@@ -1204,7 +1203,7 @@ class PaymentController extends HomeController
             'txn_amount' => $fees,
             'return_url' => $this->cscObj->surlFee,
             'cancel_url' => $this->cscObj->furlFee,
-            'product_id' => '9920326969',
+            'product_id' => $this->cscObj->productId,
             'merchant_txn' => $orderId,
             'param_1' => $this->_studentModel->name
         ];
@@ -1245,9 +1244,17 @@ class PaymentController extends HomeController
     public function actionCscWalletSuccess()
     {
         
-        $params = Yii::$app->request->post();
-        if (empty($params)) {
-            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        $bconn = new BridgePGUtil ();
+        $bridge_message = $bconn->get_bridge_message();
+        $finalParams = explode('|', $bridge_message);
+        
+        //breack with pipe operators
+        $params = array();
+        foreach ($finalParams as $param) {
+            $param = explode('=', $param);
+            if (isset($param[0]) && !empty($param[0])) {
+                $params[$param[0]] = (isset($param[1])) ? $param[1] : "";
+            }
         }
 
         $session = Yii::$app->session;
@@ -1277,7 +1284,7 @@ class PaymentController extends HomeController
             }
 
             $transactionModel = Transaction::findById($transactionId, [
-                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
 
             $transactionModel->response_amount = $transactionModel->amount;
@@ -1346,7 +1353,7 @@ class PaymentController extends HomeController
             
             $status = Transaction::TYPE_STATUS_FAILED;
             $transactionModel = Transaction::findById($transactionId, [
-                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
             
             $transactionModel->response_amount = $transactionModel->amount;
