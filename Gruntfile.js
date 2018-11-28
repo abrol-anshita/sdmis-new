@@ -84,7 +84,8 @@ module.exports = function (grunt) {
                         "backend/web/static/dev/js/exam/attendance.js",
                         "backend/web/static/dev/js/exam/exam-center.js",
                         "backend/web/static/dev/js/student-eservice/student-eservice.js",
-                        "backend/web/static/dev/js/report/account.js"
+                        "backend/web/static/dev/js/report/account.js",
+                        "backend/web/static/dev/js/study-center/study-center.js"
                     ],
                     'frontend/web/static/dist/deploy/app.min.js': [
                         "frontend/web/static/dist/plugins/jquery/js/jquery.min.js",
@@ -102,6 +103,7 @@ module.exports = function (grunt) {
                         "frontend/web/static/dist/dev/js/common/uploadfile.js",
                         "frontend/web/static/dist/dev/js/registration/registration.js",
                         "frontend/web/static/dist/dev/js/eservice/eservice.js",
+                        "frontend/web/static/dist/dev/js/exam/exam.js",
                         "frontend/web/static/dist/dev/js/common/yii.js", 
                         "frontend/web/static/dist/dev/js/common/yii.gridView.js", 
                         "frontend/web/static/dist/dev/js/common/jquery.pjax.js", 

@@ -12,7 +12,9 @@ use common\models\base\ExistingStudent as BaseExistingStudent;
  */
 class ExistingStudent extends BaseExistingStudent
 {
-    
+
+    const EXAM_FEE_YEAR_VALIDITY = 2019;
+
     public static function primaryKey()
     {
         return ['ENROL_N'];
@@ -79,6 +81,43 @@ class ExistingStudent extends BaseExistingStudent
         return $list;
     }
 
+    public static function getValidSubjects($enrollmentNo = NULL)
+    {
+        $list = [];
+        if ($enrollmentNo == NULL) {
+            return $list;
+        }
+        $data = self::findByEnrollmentNo($enrollmentNo);
+
+        if (empty($data)) {
+            return $list;
+        }
+
+        if (!empty($data['SUBJECT1'])) {
+            $list[$data['SUBJECT1']] = $data['EXT_STAT_1'];
+        }
+        if (!empty($data['SUBJECT2'])) {
+            $list[$data['SUBJECT2']] = $data['EXT_STAT_2'];
+        }
+        if (!empty($data['SUBJECT3'])) {
+            $list[$data['SUBJECT3']] = $data['EXT_STAT_3'];
+        }
+        if (!empty($data['SUBJECT4'])) {
+            $list[$data['SUBJECT4']] = $data['EXT_STAT_4'];
+        }
+        if (!empty($data['SUBJECT5'])) {
+            $list[$data['SUBJECT5']] = $data['EXT_STAT_5'];
+        }
+        if (!empty($data['ADDSUB1'])) {
+            $list[$data['ADDSUB1']] = $data['EXT_STAT_6'];
+        }
+        if (!empty($data['ADDSUB2'])) {
+            $list[$data['ADDSUB2']] = $data['EXT_STAT_7'];
+        }
+
+        return $list;
+    }
+
     public static function checkValidity($params = [])
     {
         if ($params['enrollmentNo'] == NULL) {
@@ -105,12 +144,13 @@ class ExistingStudent extends BaseExistingStudent
         if ($student['TOT_RES'] == 'RW') {
             return 0;
         }
-        if($params['courseCode'] == 2){
+        if ($params['courseCode'] == 2) {
             $courseCode = 1;
-        }else if($params['courseCode'] == 3){
+        }
+        else if ($params['courseCode'] == 3) {
             $courseCode = 2;
         }
-        
+
         if ($student['COURSE'] != $courseCode) {
             return 0;
         }
@@ -129,15 +169,15 @@ class ExistingStudent extends BaseExistingStudent
             $odesDate = date("Y-m-d", mktime(0, 0, 0, $odesMonth + 1, 0, $odesYear));
 //            print"<pre>";var_dump($examDate, $odesDate, $currentDate, $examDate < $odesDate);die;
             $odes = $student['ODESValidUpto'];
-            
+
             if ($examDate > $currentDate) {
                 return 1;
             }
-            
+
             if ($odesDate > $currentDate) {
                 return 1;
             }
-            
+
             if ($examDate < $odesDate) {
                 return 0;
             }
@@ -168,4 +208,64 @@ class ExistingStudent extends BaseExistingStudent
             return 1;
         }
     }
+
+    public static function checkValidityExam($params = [])
+    {
+        $studentModel = \common\models\Student::findByKeys([
+                    'enrolmentNo' => $params['enrollmentNo']
+        ]);
+        if (!empty($studentModel)) {
+            $result = StudentExamSubject::hasPaymentAccess($studentModel['id']);
+
+            if (!$result) {
+                return [
+                    'status' => 0,
+                    'message' => 'You are not allowed to pay public examination fee.'
+                ];
+            }
+            return [
+                'status' => 0,
+                'studentGuid' => $studentModel['guid']
+            ];
+        }
+
+        return self::checkValidityExamFee($params['enrollmentNo']);
+    }
+
+    public static function checkValidityExamFee($enrollmentNo)
+    {
+        $student = self::findByEnrollmentNo($enrollmentNo);
+
+        if (empty($student)) {
+            return [
+                'status' => 0,
+                'message' => 'No student found with the enrollment number- ' . $enrollmentNo
+            ];
+        }
+        $examValidUpto = substr($student['ExamValidUpto'], -4);
+
+        if (empty($student['PREX']) && $examValidUpto >= self::EXAM_FEE_YEAR_VALIDITY && $student['PREX'] != 'NA') {
+            return [
+                'status' => 1,
+                'student' => $student
+            ];
+        }
+        else {
+            $message = '';
+            if ($student['PREX'] == 'RW' || $student['TOT_RES'] == 'RW') {
+                $message .= 'Your result has been withhold <br/>';
+            }
+            if (!empty($student['PREX'])) {
+                $message .= 'You are not eligible for public examination <br/>';
+            }
+            if ($examValidUpto < self::EXAM_FEE_YEAR_VALIDITY) {
+                $message .= 'You are not eligible for public examination <br/>';
+            }
+            return [
+                'status' => 0,
+                'message' => $message
+            ];
+        }
+    }
+
 }

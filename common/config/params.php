@@ -21,6 +21,9 @@ return [
     'upload.deletelocalfile.afterUploadToS3' => true,
     'upload.uploadToS3' => FALSE,
     'staticHttpPath' => $httpProtocol.'://'.$domain.'/static',
+    'rootHttpPath' => $httpProtocol.'://'.$domain,
+    'adminDomain' => $httpProtocol.'://sdmisadmin.nios.ac.in',
+    'domain' => $httpProtocol.'://sdmis.nios.ac.in',
     'httpProtocol' => 'https',
     'brand' => 'National Institute of Open Schooling',
     
@@ -29,7 +32,7 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '15321478064158',
+    'cacheBustingTimestamp' => '15321478064164',
     'master.password' => 'ispl@nios!20!*!',
     
     'paginationLimit' => 100,

@@ -166,6 +166,7 @@ class RegistrationForm extends \yii\base\Model {
     public $isPrevMarksheetUpload;
     public $reference_no;
     public $is_nepia;
+    public $is_jail;
     public $is_army_ward;
     public $command_id;
     public $regional_code;
@@ -174,6 +175,7 @@ class RegistrationForm extends \yii\base\Model {
     public $is_toc;
     public $is_self_certificate;
     public $not_stream_one;
+    public $academic_year;
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
@@ -183,6 +185,7 @@ class RegistrationForm extends \yii\base\Model {
     const SCENARIO_FIFTH_STEP = 'fifthStep';
     const SCENARIO_SIXTH_STEP = 'sixthStep';
     const SCENARIO_DOCUMENT_UPLOAD = 'documentUpload';
+    const SCENARIO_EXAM_REGISTRATION = 'examRegistration';
 
     public function rules() {
         return [
@@ -440,12 +443,14 @@ class RegistrationForm extends \yii\base\Model {
             [['exam_center_country', 'exam_center_state', 'exam_center_district', 'exam_center'], 'integer'],
             [['study_center_country', 'study_center_state', 'study_center_district'], 'integer'],
             [['study_center_country', 'study_center_state', 'study_center_district'], 'required', 'on' => self::SCENARIO_SIXTH_STEP],
+            [['enrolment_no'], 'required', 'on' => self::SCENARIO_EXAM_REGISTRATION],
+            [['enrolment_no'], 'string', 'min' => 12, 'max' => 12, 'on' => self::SCENARIO_EXAM_REGISTRATION],
         ];
     }
     
     public function scenarios() {
         $scenarios = parent::scenarios();
-        $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'is_nepia', 'command_id', 'other_identity_name'];
+        $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'is_nepia', 'command_id', 'other_identity_name', 'is_jail'];
 
         $scenarios[self::SCENARIO_SECOND_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
@@ -456,7 +461,7 @@ class RegistrationForm extends \yii\base\Model {
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
-            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'reference_no', 'regional_code'];
+            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'reference_no', 'regional_code', 'academic_year'];
 
         $scenarios[self::SCENARIO_THIRD_STEP] = ['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
             , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
@@ -479,6 +484,8 @@ class RegistrationForm extends \yii\base\Model {
             'isCategoryUpload', 'isDisabilityUpload', 'isExServicemanUpload', 'isPhotoUpload', 'isIdentityUpload', 
                 'isSignatureUpload', 'isBirthCertificateUpload', 'isPreviousQualUpload', 'isCorrespondenceCertiUpload', 
                 'isOtherCertiUpload', 'isXCertiUpload', 'isPrevMarksheetUpload'];
+        
+        $scenarios[self::SCENARIO_EXAM_REGISTRATION] = ['enrolment_no'];
 
         return $scenarios;
     }
@@ -571,6 +578,7 @@ class RegistrationForm extends \yii\base\Model {
         $this->previous_qualification = $studentModel['previous_qualification_id'];
         $this->reference_no = $studentModel['reference_no'];
         $this->regional_code = $studentModel['regional_code'];
+        $this->is_jail = $studentModel['is_jail'];
         $this->is_nepia = $studentModel['is_nepia'];
         $this->command_id = $studentModel['command_id'];
         $this->is_army_ward = $studentModel['is_army_ward'];
@@ -655,6 +663,47 @@ class RegistrationForm extends \yii\base\Model {
         
         $this->aadhaar_no = $studentData['AADHAAR'];
         $this->regional_code = '1'.substr($studentData['REGION'], -2);
+    }
+    
+    public function loadExistingExamData($enrollmentNo)
+    {
+        $result = \common\models\ExistingStudent::checkValidityExam([
+            'enrollmentNo' => $enrollmentNo
+        ]);
+        if(empty($result['student'])){
+            throw new \components\exceptions\AppException('No existing learner recored found!!');
+        }
+        $studentData = $result['student'];
+        $bdate = date('d-m-Y', strtotime($studentData['BDATE']));
+        
+        $this->name = $studentData['NAME'];
+        $this->father_name = $studentData['FNAME'];
+        $this->mother_name = $studentData['MNAME'];
+        $this->date_of_birth = $bdate;
+        if($studentData['SEX'] == 1){
+            $this->gender = 'male';
+        }elseif ($studentData['SEX'] == 2) {
+            $this->gender = 'female';
+        }elseif ($studentData['SEX'] == 3) {
+            $this->gender = 'transgender';
+        }
+        if(strlen($studentData['ENROL']) != 11){
+            $this->reference_no = substr($this->enrolment_no, -11);
+        }else{
+            $this->reference_no = $studentData['ENROL'];
+        }
+        $this->enrolment_no = $studentData['ENROL_N'];
+        $this->academic_year = $studentData['YEAR'];
+        $this->aadhaar_no = $studentData['AADHAAR'];
+        $this->regional_code = '1'.substr($studentData['REGION'], -2);
+        if($studentData['COURSE'] == 1){
+            $this->course_code = \common\models\Course::SECONDARY;
+        }else if($studentData['COURSE'] == 2){
+            $this->course_code = \common\models\Course::SENIOR_SECONDARY;
+        }
+        if(!empty($studentData['YR_PASS_X'])){
+            $this->x_passing_year = $studentData['YR_PASS_X'];
+        }
     }
 
     public function validateBasicDetail() 
@@ -747,6 +796,7 @@ class RegistrationForm extends \yii\base\Model {
         $student->previous_qualification_id = $this->previous_qualification;
         $student->reference_no = $this->reference_no;
         $student->regional_code = $this->regional_code;
+        $student->is_jail = $this->is_jail;
         $student->is_nepia = $this->is_nepia;
         $student->command_id = $this->command_id;
         $student->is_army_ward = $this->is_army_ward;
@@ -767,6 +817,9 @@ class RegistrationForm extends \yii\base\Model {
         
         if(empty($student->is_nepia)){
             $student->is_nepia = 0;
+        }
+        if(empty($student->is_jail)){
+            $student->is_jail = 0;
         }
         
         if(empty($student->is_self_certificate)){
@@ -818,7 +871,9 @@ class RegistrationForm extends \yii\base\Model {
         }
         
         $result = $student->save();
-        
+        if($result){
+            $this->postAddressDetails($student->id);
+        }
         if ($result && Yii::$app->student->isGuest) {
             Yii::$app->email->sendRegistrationSuccessEmail($student->id, $password);
             return Yii::$app->student->login($student, 3600 * 60 * 60);
@@ -826,6 +881,132 @@ class RegistrationForm extends \yii\base\Model {
         return true;
     }
     
+    public function postBasicDetailsExam() 
+    {
+        $student = new \common\models\Student;
+        $student->isNewRecord = TRUE;
+        $student->stream_code = $this->stream_code;
+        $student->block_code = $this->block_code;
+        $student->course_code = $this->course_code;
+        $student->name = $this->name;
+        $student->father_name = $this->father_name;
+        $student->mother_name = $this->mother_name;
+        $student->date_of_birth = date('Y-m-d', strtotime($this->date_of_birth));
+        $student->gender = $this->gender;
+        $student->aadhaar_number = $this->aadhaar_no;
+        $student->mobile_no = $this->mobile_no;
+        $student->email = $this->email;
+        $student->existing_learner = $this->existing_learner;
+        $student->enrollment_no = $this->enrolment_no;
+        $student->is_email_verified = $this->email_verified;
+        $student->is_mobile_verified = $this->mobile_verified;
+        $student->x_passing_year = $this->x_passing_year;
+        $student->reference_no = $this->reference_no;
+        $student->regional_code = $this->regional_code;
+        $student->academic_year_code = $this->academic_year;
+        $student->pay_status = Student::PAY_STATUS_PAID;
+        $student->application_status = Student::APPLICATION_STATUS_APPROVED;
+        $student->ip_address = \components\Helper::GetUserIp();
+        $student->device_type = \common\models\StudentActivity::getDeviceType();
+        $student->form_step = 5;
+        if(empty($student->other_docname)){
+            $student->other_docname = NULL;
+        }
+        if(empty($student->enrollment_no)){
+            $student->enrollment_no = NULL;
+        }
+        if(empty($student->reference_no)){
+            $student->reference_no = NULL;
+        }
+        if(empty($student->regional_code)){
+            $student->regional_code = NULL;
+        }
+        
+        if(empty($student->is_nepia)){
+            $student->is_nepia = 0;
+        }
+        if(empty($student->is_jail)){
+            $student->is_jail = 0;
+        }
+        
+        if(empty($student->is_self_certificate)){
+            $student->is_self_certificate = 0;
+        }
+        
+        if(empty($student->is_army_ward)){
+            $student->is_army_ward = 0;
+        }
+        
+        if(empty($student->same_as_permanent_address)){
+            $student->same_as_permanent_address = 0;
+        }
+        
+        if(empty($student->persuing_pilot_licence)){
+            $student->persuing_pilot_licence = 0;
+        }
+        
+        if(empty($student->aadhaar_number)){
+            $student->aadhaar_number = NULL;
+        }
+        
+        if (empty($student->guid)) {
+            $student->is_ftl = 1;
+            $password = Yii::$app->security->generateRandomString(8);
+            $student->setPassword($password);            
+        }
+        $result = $student->save();
+        if ($result && Yii::$app->student->isGuest) {
+            self::AddExamSubject($student);
+            Yii::$app->email->sendRegistrationSuccessEmail($student->id, $password);
+            return Yii::$app->student->login($student, 3600 * 60 * 60);
+        }
+        return true;
+    }
+    
+    public static function AddExamSubject($studentModel)
+    {
+        $studentData = \common\models\ExistingStudent::findByEnrollmentNo($studentModel->enrollment_no);
+        if(empty($studentData)){
+            throw new \components\exceptions\AppException('No existing learner recored found!!');
+        }
+        $subjects = [];
+        if(!empty($studentData['SUBJECT1'])){
+            $subjects[] = $studentData['SUBJECT1'];
+        }
+        if(!empty($studentData['SUBJECT2'])){
+            $subjects[] = $studentData['SUBJECT2'];
+        }
+        if(!empty($studentData['SUBJECT3'])){
+            $subjects[] = $studentData['SUBJECT3'];
+        }
+        if(!empty($studentData['SUBJECT4'])){
+            $subjects[] = $studentData['SUBJECT4'];
+        }
+        if(!empty($studentData['SUBJECT5'])){
+            $subjects[] = $studentData['SUBJECT5'];
+        }
+        if(!empty($studentData['ADDSUB1'])){
+            $subjects[] = $studentData['ADDSUB1'];
+        }
+        if(!empty($studentData['ADDSUB2'])){
+            $subjects[] = $studentData['ADDSUB2'];
+        }
+        if(!empty($subjects)){
+            foreach($subjects as $subjectCode){
+                $studentSubjectModel = new \common\models\StudentSubject;
+                $studentSubjectModel->student_id = $studentModel->id;
+                $studentSubjectModel->subject_code = $subjectCode;
+                $studentSubjectModel->course_group_id = \common\models\CourseGroupSubject::getCode($subjectCode);
+                $studentSubjectModel->created_on = time();
+                $studentSubjectModel->modified_on = time();
+                $studentSubjectModel->created_by = $studentModel->id;
+                $studentSubjectModel->modified_by = $studentModel->id;
+                $studentSubjectModel->save(true);
+            }
+        }
+    }
+
+
     public function postAddressDetails($studentId)
     {
         $permanentAddress = StudentAddress::findByStudentId($studentId, [

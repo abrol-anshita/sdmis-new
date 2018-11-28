@@ -20,6 +20,7 @@ use common\models\base\StudentSubject As BaseStudentSubject;
  */
 class StudentSubject extends BaseStudentSubject
 {
+    const MAX_EXAM_SUBJECT_2018 = 4;
     /**
      * @inheritdoc
      */

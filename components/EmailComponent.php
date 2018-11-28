@@ -334,6 +334,10 @@ class EmailComponent extends \yii\base\Component
         if ($studentFeeModel['module'] == \common\models\StudentFee::MODULE_SHORT_FEE) {
             $service = MessageTemplate::SERVICE_SHORT_FEE_TRANSACTION;
         }
+        
+        if ($studentFeeModel['module'] == \common\models\StudentFee::MODULE_EXAM_FEE) {
+            $service = MessageTemplate::SERVICE_SHORT_FEE_TRANSACTION;
+        }
 
         if ($studentFeeModel['module'] == \common\models\StudentFee::MODULE_RE_APPEAR) {
             $service = MessageTemplate::SERVICE_RE_APPEAR_TRANSACTION;
@@ -615,6 +619,44 @@ class EmailComponent extends \yii\base\Component
             'subject' => $templateModel['title'],
             'bccEmail' => $templateModel['bcc_email']
         ];
+        return $this->__sendEmail($emailParams);
+    }
+    
+    public function sendStudentEmail($studentId, $messageLogId)
+    {
+        $studentModel = $this->findStudentModel($studentId);
+        if ($studentModel === FALSE) {
+            return FALSE;
+        }
+
+        $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
+                    'service' => MessageTemplate::SERVICE_GENERAL_TEMPLATE
+        ]);
+
+        if (empty($templateModel)) {
+            return false;
+        }
+        
+        $messageLogModel = \common\models\MessageLog::findById($messageLogId);
+        if (empty($messageLogModel)) {
+            return false;
+        }
+        
+        $templateParams = [
+            'name' => $studentModel->name,
+            'staticPath' => $this->staticPath,
+            'emailBody' => $messageLogModel['message'],
+            'content' => $templateModel['template']
+        ];
+
+        $emailParams = [
+            'toName' => $studentModel->name,
+            'toEmail' => $studentModel->email,
+            'template' => $this->_buildTemplate($templateParams),
+            'subject' => $messageLogModel['subject'],
+            'bccEmail' => $templateModel['bcc_email']
+        ];
+
         return $this->__sendEmail($emailParams);
     }
 }

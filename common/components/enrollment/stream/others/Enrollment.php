@@ -78,25 +78,31 @@ class Enrollment
                     foreach ($examOnDemandModel as $examOnDemand) {
                         if ($examOnDemand['confirm_date'] <= date('Y-m-d')) {
 
+                            $updateSeats = FALSE;
                             if ($examOnDemand['confirm_date'] < date('Y-m-d')) {
                                 ExamOnDemand::updateAll(['confirm_date' => NULL], 'id =:id', [':id' => $examOnDemand['id']]);
+                                $updateSeats = TRUE;
                             }
                             else {
                                 $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', \Yii::$app->timeZone, 'UTC');
                                 if ($networkCurrentTime > \Yii::$app->params['ondemand.confirm.date.allow']) {
                                     ExamOnDemand::updateAll(['confirm_date' => NULL], 'id =:id', [':id' => $examOnDemand['id']]);
+                                    $updateSeats = TRUE;
                                 }
                             }
 
                             // Exam Center Calendar
-                            $examCalParams = [
-                                'date' => date('Y-m-d'),
-                                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-                            ];
-                            $examCenterCalendarModel = ExamCenterCalendar::findByExamCenterCode($examOnDemand['exam_center_code'], $examCalParams);
-                            if ($examCenterCalendarModel !== NULL) {
-                                $examCenterCalendarModel->seats_consume = new \yii\db\Expression('seats_consume-1');
-                                $examCenterCalendarModel->save(TRUE, ['seats_available', 'seats_consume']);
+                            if ($updateSeats) {
+                                
+                                $examCalParams = [
+                                    'date' => date('Y-m-d'),
+                                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                                ];
+                                $examCenterCalendarModel = ExamCenterCalendar::findByExamCenterCode($examOnDemand['exam_center_code'], $examCalParams);
+                                if ($examCenterCalendarModel !== NULL) {
+                                    $examCenterCalendarModel->seats_consume = ($examCenterCalendarModel->seats_consume > 0) ?  new \yii\db\Expression('seats_consume-1') : 0;
+                                    $examCenterCalendarModel->save(TRUE, ['seats_available', 'seats_consume']);
+                                }
                             }
                         }
                     }

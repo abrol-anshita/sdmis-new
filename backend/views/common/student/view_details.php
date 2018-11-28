@@ -97,13 +97,15 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
             <?php if($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED):?>
                 <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
             <?php endif;?>
+            <?php if(!\Yii::$app->user->hasStudyCenterRole()): ?>
             <div class="fullwidth">
                 <a class="button blue pull-left small" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank"> <i class="fa fa-list" aria-hidden="true"></i> Admin Comments </a>
             </div>
+            <?php endif; ?>
             <div class="clearfix"></div>
             <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span>
                 <?php if ($model->pay_status == \common\models\Student::PAY_STATUS_PAID && $model->existing_learner !== 1):?>
-                    <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+                    <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole()): ?>
                         <a class="icon" href="<?= \yii\helpers\Url::toRoute(['update', 'guid' => $model->guid]) ?>"><span class="fa fa-pencil"></span></a>
                     <?php endif;?>
                 <?php endif;?>
@@ -126,7 +128,7 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Stream</span>
-                    <span class="is__review-section__list--detail"><?= $model->streamCode->name ?></span>
+                    <span class="is__review-section__list--detail"><?= $model->streamCode->name. ' - ' .$model->blockCode->name ?></span>
                 </li>
                 <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
                     <li>
@@ -210,14 +212,16 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
                 </div>
             <?php } ?>
             <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() 
-                    || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()): ?>
+                    || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole() || \Yii::$app->user->hasStudyCenterRole()): ?>
                 <?= $this->render('partials/_optional-details', ['model' => $model]) ?>
+                <?php if(!\Yii::$app->user->hasStudyCenterRole()): ?>
                 <?= $this->render('partials/_parmanent_address.php', ['model' => $model]) ?>
                 <?= $this->render('partials/_cross_address.php', ['model' => $model]) ?>
+                <?php endif; ?>
             <?php endif; ?>
             
             
-            <?php if(yii\helpers\ArrayHelper::isIn($model->stream_code, [common\models\Stream::STREAM_1CODE, common\models\Stream::STREAM_2CODE])):?>
+            <?php if(yii\helpers\ArrayHelper::isIn($model->stream_code, [common\models\Stream::STREAM_1CODE, common\models\Stream::STREAM_2CODE]) && !\Yii::$app->user->hasStudyCenterRole()):?>
                 <?= $this->render('partials/_study_center_details.php', ['model' => $model]) ?>
             <?php endif;?>
             <?= $this->render('partials/_previous_qualification.php', ['model' => $model]) ?>
@@ -226,11 +230,13 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
             <?php if(yii\helpers\ArrayHelper::isIn($model->stream_code, [common\models\Stream::STREAM_3CODE, common\models\Stream::STREAM_4CODE])):?>
                 <?= $this->render('partials/_exam-center-details', ['model' => $model]) ?>
             <?php endif;?>
+            
+            <?php if(!\Yii::$app->user->hasStudyCenterRole()): ?>
             <?= $this->render('partials/_fee-details', ['model' => $model]) ?>
             <?= $this->render('partials/_short-fee-details', ['model' => $model]) ?>
             
             <?= $this->render('partials/_transaction-details', ['model' => $model]) ?>
-           
+           <?php endif; ?>
             <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()):?>
                 <a href="<?= yii\helpers\Url::toRoute(['add-short-fee', 'guid' => $model->guid])?>" class="button blue pull-right has-margin-top-20">Add Short Fee</a>
             <?php endif;?>

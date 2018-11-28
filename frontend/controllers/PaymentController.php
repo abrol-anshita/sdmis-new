@@ -8,6 +8,7 @@ use common\models\Stream;
 use common\models\Student;
 use common\models\Transaction;
 use components\exceptions\AppException;
+use common\models\caching\ModelCache;
 
 /**
  * Description of PaymentController
@@ -29,6 +30,15 @@ class PaymentController extends HomeController
                 'class' =>  \components\behaviors\AccessControl::className(),
                 'rules' => [
                     [
+                        'actions' => ['payu-exam-fee-payment', 'payu-exam-fee-success', 'payu-failed'],
+                        'allow' => true,
+                        'roles' => ['?'],
+                    ],
+                    [
+                        'actions' => ['payu-payment', 'payu-short-fee-payment', 'payu-re-appear-payment', 'payu-success', 
+                            'payu-short-fee-success', 'payu-reappear-fee-success', 'payu-failed', 'payu-short-fee-failed', 
+                            'payu-reappear-fee-failed', 'payu-eservice-payment', 'payu-eservice-success', 'payu-exam-fee-payment', 
+                            'payu-exam-fee-success'],
                         'allow' => true,
                         'roles' => ['@'],
                     ]
@@ -44,6 +54,7 @@ class PaymentController extends HomeController
                     'Payu-short-fee-failed' => ['POST'],
                     'payu-reappear-fee-failed' => ['POST'],
                     'icici-response' => ['POST'],
+                    'payu-exam-fee-success' => ['POST'],
                 ],
             ],
         ];
@@ -53,8 +64,10 @@ class PaymentController extends HomeController
     {
         $this->enableCsrfValidation = FALSE;
         $parentAction = parent::beforeAction($action);
-        $this->studentId = Yii::$app->student->identity->id;
-        $this->_studentModel = Yii::$app->student->identity;
+        if(!in_array($action->id, ['payu-exam-fee-payment', 'payu-exam-fee-success', 'payu-failed'])){
+            $this->studentId = Yii::$app->student->identity->id;
+            $this->_studentModel = Yii::$app->student->identity;
+        }
         return $parentAction;
     }
     
@@ -135,8 +148,8 @@ class PaymentController extends HomeController
             $hash = $this->payuObj->hashSalt($requestedParams);
 
             $requestedParams['hash'] = $hash;
-            $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-success']);
-            $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-failed']);
+            $requestedParams['surl'] = Yii::$app->params['rootHttpPath'].'/payment/payu-success'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-success', Yii::$app->params['httpProtocol']]);
+            $requestedParams['furl'] = Yii::$app->params['rootHttpPath'].'/payment/payu-failed'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-failed', Yii::$app->params['httpProtocol']]);
 
             // Create Order In Table while generate transaction
             $transactionData = [
@@ -218,8 +231,8 @@ class PaymentController extends HomeController
             $hash = $this->payuObj->hashSalt($requestedParams);
 
             $requestedParams['hash'] = $hash;
-            $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-short-fee-success']);
-            $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-short-fee-failed']);
+            $requestedParams['surl'] = Yii::$app->params['rootHttpPath'].'/payment/payu-short-fee-success'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-short-fee-success']);
+            $requestedParams['furl'] = Yii::$app->params['rootHttpPath'].'/payment/payu-short-fee-failed'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-short-fee-failed']);
 
             //Create Order In Table while generate transaction
             $transactionData = [
@@ -245,6 +258,97 @@ class PaymentController extends HomeController
                     'paramList' => $requestedParams
         ]);
     }
+    
+    /**
+     * Performs payu-exam-fee process
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionPayuExamFeePayment()
+    {
+        if(Yii::$app->request->isPost){
+            $postParams = Yii::$app->request->post();
+            if (empty($postParams['paymentMethod'])) {
+                throw new AppException('Before payment please select a payment method.');
+            }
+            
+            $studentModel = Student::findByGuid($postParams['guid'], [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+
+            if(empty($studentModel)){
+                throw new \components\exceptions\AppException('No student found!!');
+            }
+
+            $studentId = $studentModel->id;
+        
+            $studentFees = StudentFee::getStudentExamFee($studentId);
+            
+            
+            if(empty($studentFees) || empty($studentFees['totalFees'])){
+                throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
+            }
+            
+            
+            
+            $this->_setPayuConfig($postParams['paymentMethod']);
+            $existingDataResponse = $this->_checkExistingExamFeePayment($studentId);
+            if($existingDataResponse == true){
+                $this->setSuccessMessage('You have already initiated Payment and your payment is under process. '
+                    . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
+                return $this->redirect(['/home/dashboard']);
+            }
+            
+            $transactionModel = new Transaction;
+            $orderId = $this->payuObj->createTransactionId();
+
+            $fees = $studentFees['totalFees'];
+            $studentFeesId = $studentFees['id'];
+            if (empty($fees)) {
+                throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
+            }
+
+            $requestedParams = [
+                'key' => $this->payuObj->merchantKey,
+                'txnid' => $orderId,
+                'amount' => $fees,
+                'productinfo' => \common\models\StudentFee::MODULE_EXAM_FEE,
+                'firstname' => $studentModel->name,
+                'udf1' => $studentModel->stream_code,
+                'udf2' => $studentModel->course_code,
+                'udf3' => $studentModel->father_name
+            ];
+
+            $hash = $this->payuObj->hashSalt($requestedParams);
+
+            $requestedParams['hash'] = $hash;
+            $requestedParams['surl'] = Yii::$app->params['rootHttpPath'].'/payment/payu-exam-fee-success'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-exam-fee-success']);
+            $requestedParams['furl'] = Yii::$app->params['rootHttpPath'].'/payment/payu-failed'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-exam-fee-failed']);
+
+            // Create Order In Table while generate transaction
+            $transactionData = [
+                'transaction_id' => $orderId,
+                'type' => $postParams['paymentMethod'],
+                'student_fees_id' => $studentFeesId,
+                'student_id' => $studentId,
+                'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
+                'amount' => $fees,
+                'requested_data' => \yii\helpers\Json::encode($requestedParams)
+            ];
+
+            $transactionId = $transactionModel->createTransaction($transactionData);
+            if (!$transactionId) {
+                throw new \components\exceptions\AppException("Sorry, While processing payment has been raise error. Please try again.");
+            }
+            
+            Yii::$app->session->set($orderId, $transactionId);
+        }
+
+        return $this->renderPartial('payu-redirect', [
+                    'action' => Yii::$app->params['payu']['url'] . '/_payment',
+                    'paramList' => $requestedParams
+        ]);
+    }
 
     /**
      * Performs payu process
@@ -259,7 +363,7 @@ class PaymentController extends HomeController
             $postParams = Yii::$app->request->post();
             
             $feeParams['onDemand'] = \common\models\Subject::IS_ON_DEMAND_YES;
-            $feeParams['moduleType'] = $session->get(Yii::$app->student->identity->id . '-student-fee-module-type');
+            $feeParams['moduleType'] = $session->get($this->studentId . '-student-fee-module-type');
             $feeParams['examCenter'] = $postParams['RegistrationForm']['exam_center'];
             $reAppearFee = StudentFee::calculateReAppearStudentFees($subjectCode, $feeParams);
 
@@ -296,8 +400,8 @@ class PaymentController extends HomeController
             $hash = $this->payuObj->hashSalt($requestedParams);
 
             $requestedParams['hash'] = $hash;
-            $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-success']);
-            $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-failed']);
+            $requestedParams['surl'] = Yii::$app->params['rootHttpPath'].'/payment/payu-reappear-fee-success'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-success']);
+            $requestedParams['furl'] = Yii::$app->params['rootHttpPath'].'/payment/payu-reappear-fee-failed'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-failed']);
             $requestedParams['onDemandData'] = $session->get(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_RE_APPEAR . '-data');
 
             //Create Order In Table while generate transaction
@@ -467,6 +571,70 @@ class PaymentController extends HomeController
 
         return $this->render('thank-you', ['transactionId' => $transactionId]);
     }
+    
+    /**
+     * Handles Payu Success Response
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionPayuExamFeeSuccess()
+    {
+        $params = Yii::$app->request->post();
+        if (empty($params)) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        }
+        
+        $session = Yii::$app->session;
+        $payuSessionKey = $params["txnid"];
+        if (!$session->has($payuSessionKey)) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        }
+
+        $transactionId = $session->get($payuSessionKey);
+        if (empty($transactionId)) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        }
+        
+        $transaction = \Yii::$app->db->beginTransaction();
+
+        try {
+            
+            $status = Transaction::TYPE_STATUS_FAILED;
+            $message = [
+                'type' => 'error',
+                'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
+            ];
+
+            $transactionModel = Transaction::findById($transactionId, [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if ($params['status'] == self::PAYMENT_SUCCESS) {
+                $message = ['type' => 'success', 'message' => 'Payment has been recieved successfully.'];
+                $status = Transaction::TYPE_STATUS_PAID;
+                $transactionModel->gateway_id = $params['mihpayid'];
+            }
+
+            $transactionModel->response_amount = $params['amount'];
+            $transactionModel->status = $status;
+            $transactionModel->response = \yii\helpers\Json::encode($params);
+            if ($transactionModel->save() && $params['status'] == self::PAYMENT_SUCCESS) {
+                Student::processAfterShortFeePayment($transactionModel->student_fees_id);
+                Yii::$app->email->sendTransactionSuccessEmail($transactionModel->id);
+            }
+
+            $transaction->commit();
+            $session->setFlash($message['type'], $message['message']);
+            $session->remove($payuSessionKey);
+        }
+        catch (Exception $ex) {
+            $transaction->rollBack();
+            $session->remove($payuSessionKey);
+            throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
+        }
+
+        return $this->render('thank-you', ['transactionId' => $transactionId]);
+    }
 
     /**
      * Handles Payu Success Response for re-appear fees
@@ -527,7 +695,8 @@ class PaymentController extends HomeController
                 }
 
                 // add record in examOnDemand
-                \common\models\ExamOnDemand::addReappearRecord($transactionModel->requested_data);
+                $transactionData = \yii\helpers\Json::decode($transactionModel->requested_data, TRUE);
+                \common\models\ExamOnDemand::addReappearRecord($this->studentId, $transactionData['onDemandData']);
                 
                 \Yii::$app->email->sendTransactionSuccessEmail($transactionModel->id);
             }
@@ -660,7 +829,7 @@ class PaymentController extends HomeController
         }
         return $this->redirect(\yii\helpers\Url::toRoute(['home/dashboard']));
     }
-
+    
     /**
      * Handles Payu Failed Response
      * @return type
@@ -927,6 +1096,38 @@ class PaymentController extends HomeController
         }
         return false;
     }
+    
+    private function _checkExistingExamFeePayment($studentId)
+    {
+        $studentTransactions = Transaction::getExistingTransaction([
+                    'studentId' => $studentId,
+                    'module' => StudentFee::MODULE_EXAM_FEE,
+        ]);
+
+        if (empty($studentTransactions)) {
+            return false;
+        }
+
+        $transactionIds = [];
+        foreach ($studentTransactions as $studentTransaction) {
+            $transactionIds[$studentTransaction['type']][] = $studentTransaction['id'];
+        }
+
+        if (!empty($transactionIds)) {
+            foreach ($transactionIds as $type => $ids) {
+                $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob([
+                            'transactionData' => $ids,
+                            'paymentApi' => $type
+                ]);
+
+                Transaction::updateAll([
+                    'is_processed' => Transaction::IS_READY_TO_PROCESS,
+                    'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $ids) . ')');
+            }
+            return true;
+        }
+        return false;
+    }
 
     /**
      * Performs EService payu process
@@ -973,8 +1174,8 @@ class PaymentController extends HomeController
         $hash = $this->payuObj->hashSalt($requestedParams);
 
         $requestedParams['hash'] = $hash;
-        $requestedParams['surl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-eservice-success']);
-        $requestedParams['furl'] = Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-failed']);
+        $requestedParams['surl'] = Yii::$app->params['rootHttpPath'].'/payment/payu-eservice-success'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-eservice-success']);
+        $requestedParams['furl'] = Yii::$app->params['rootHttpPath'].'/payment/payu-failed'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-failed']);
 
         // Create Order In Table while generate transaction
         $transactionData = [

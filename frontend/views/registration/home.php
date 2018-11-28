@@ -5,6 +5,7 @@ use yii\bootstrap\ActiveForm;
 use yii\helpers\Url;
 use common\models\Stream;
 use common\models\Block;
+use common\models\StudentExamSubject;
 
 $this->registerJs('RegistrationController.createUpdate();');
 $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
@@ -22,10 +23,10 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
     <div class="container">
         <div class="row">
             <div class="col-12">
-                <div class="marquee__wrapper">
-<!--                    <div class="marquee__wrapper-content">
+<!--                <div class="marquee__wrapper">
+                    <div class="marquee__wrapper-content">
                         <marquee onMouseOver="this.stop()" onMouseOut="this.start()"><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/all-india-datesheet-october-2018.pdf" target="_blank">Date Sheet for Secondary (Class-X)/Sr. Secondary (Class-XII) Examinations, October-November - 2018</a></marquee>
-                                                            </div> -->
+                                                            </div> 
                     <div class="marquee__wrapper-action">
                         <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheet_oct_nov_2018_voc_28_08_18.pdf" target="_blank">Voc. Examination Date Sheet</a> 
                     </div>
@@ -37,6 +38,73 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                     </div>
                     <div class="marquee__wrapper-action">
                         <a href="/registration/locate-study-center" target="_blank">Locate AI (Study Centres)</a> 
+                    </div>
+                </div>-->
+                <div class="top__links">
+                    <div class="top__links-actions">
+                        <div class="dropdown">
+                            <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
+                                Voc. Exam - Nov. 2018
+                            </button>
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheet_oct_nov_2018_voc_28_08_18.pdf" target="_blank">Examination Date Sheet</a>
+                                <a class="dropdown-item" href="http://voc.nios.ac.in/search" target="_blank">Hall Ticket</a> 
+                            </div>
+                        </div>  
+                    </div>
+                    <div class="top__links-actions">
+                        <a href="/registration/exam-center-seats" target="_blank">Seat Availability (On-demand)</a> 
+                    </div>
+                    <div class="top__links-actions">
+                        <a href="/registration/locate-study-center" target="_blank">Locate AI (Study Centres)</a> 
+                    </div>
+                    <div class="top__links-actions">
+                        <div class="dropdown">
+                            <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
+                                Exam fee - Mar./Apr. 2019
+                            </button>
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item" href="#feeDetailDateProcess" data-toggle="modal">Fee Details/Dates/Process</a>
+                                <?php if(Yii::$app->student->isGuest): ?>
+                                    <a class="dropdown-item" href="<?= Url::toRoute(['/registration/exam'])?>">Pay Exam Fee</a>
+                                    <a class="dropdown-item" href="<?= Url::toRoute(['/registration/exam-fee-receipt'])?>">Download Receipt</a> 
+                                <?php endif; ?>
+                                <?php if(!Yii::$app->student->isGuest && StudentExamSubject::hasPaymentAccess(Yii::$app->student->identity->id)): ?>
+                                    <a class="dropdown-item" href="<?= Url::toRoute(['/home/view-exam-fee', 'guid' => Yii::$app->student->identity->guid])?>">Pay Exam Fee</a>
+                                    <a class="dropdown-item" href="<?= Url::toRoute(['/home/payment-history'])?>">Download Receipt</a>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                        <!-- The Modal -->
+                        <div class="modal" id="feeDetailDateProcess">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+
+                                    <!-- Modal Header -->
+                                    <div class="modal-header">
+                                        <h4 class="modal-title">Exam fee Details for March/April 2019</h4>
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                    </div>
+
+                                    <!-- Modal body -->
+                                    <div class="modal-body">
+                                        <figure>
+                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/process-flow_ExamFeePayment_Apr2019.PNG" class="img-fluid" alt="Details, Dates & Process">
+                                        </figure>
+                                    </div>
+
+                                    <!-- Modal footer -->
+                                    <div class="modal-footer">
+                                        <?php if(Yii::$app->student->isGuest): ?>
+                                            <div class="is__button__container">
+                                                <a href="<?= Url::toRoute(['/registration/exam']) ?>" class="button blue button--small button--block button--radius mr-5 ml-5">Pay Exam Fee</a>       
+                                            </div>
+                                        <?php endif; ?>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="streams__wrapper-banner">
@@ -1254,6 +1322,12 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                             <a href="/home/fees" target="_blank">Fees at a Glance</a> 
                                             <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS-Admission.pdf" target="_blank">Procedure for Online Admission</a> 
                                             <a href="<?= Url::toRoute(['/home/regional-center']) ?>" target="_blank">List of Regional Centre</a>
+                                            <?php $form = ActiveForm::begin(['id' => 'jail']); ?>
+                                                    <input hidden="true" name="stream"  value="1" type="text" />
+                                                    <input hidden="true" name="is_jail"  value="1" type="text" />
+                                                    <input hidden="true" name="block" value="<?= \common\models\Block::getActiveBlock(Stream::STREAM_1CODE); ?>" type="text" />
+                                                    <?= Yii::$app->student->isGuest ? Html::submitButton('Click here for Register jail learners', ['class' => 'button blue']) : '' ?>
+                                            <?php ActiveForm::end(); ?>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id="sub42C">

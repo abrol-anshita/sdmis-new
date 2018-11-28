@@ -1,0 +1,44 @@
+<?php
+
+namespace common\models;
+
+use Yii;
+use common\models\base\ExamBlockDate as BaseExamBlockDate;
+
+/**
+ * This is the description of ExamBlockDate.
+ *
+ * @author Nitish Mallick
+ */
+class ExamBlockDate extends BaseExamBlockDate
+{
+    private static function findByParams($params = []) 
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        } else {
+            $modelAQ->select($tableName . '.*');
+        }
+
+        if (isset($params['blockCode'])) {
+            $modelAQ->andWhere($tableName . '.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
+        }
+        
+        if (isset($params['subjectCode'])) {
+            $modelAQ->andWhere($tableName . '.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
+        }
+
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+    
+    public static function getActiveExamBlock()
+    {
+        return self::findByParams([
+            'status' => caching\ModelCache::IS_ACTIVE_YES
+        ]);
+    }
+    
+}

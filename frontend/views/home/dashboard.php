@@ -1,5 +1,9 @@
 <?php
 use common\models\Student;
+use common\models\StudentFee;
+use common\models\StudentExamSubject;
+use yii\helpers\Url;
+
 $this->title = 'Dashboard'
 ?>
 
@@ -47,16 +51,17 @@ $this->title = 'Dashboard'
                                             Payment Status
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
-                                            <?php if(\common\models\StudentFee::checkShortFee(Yii::$app->student->identity->id)): ?>
-                                                <ul> 
-                                                    <li><a href="<?= \yii\helpers\Url::toRoute(['/registration/short-fee'])?>"><strong>Pay Short Fee<span class="new--highlighterV2">New</span></strong></a></li>
-                                                </ul>
-                                            <?php endif; ?>
-                                            <ul> 
-                                                <li><?= \common\models\Student::getPaymentStatus(Yii::$app->student->identity->pay_status) ?></li>
+                                            <ul>
+                                                <?php if(StudentFee::checkShortFee(Yii::$app->student->identity->id)): ?>
+                                                    <li><a href="<?= Url::toRoute(['/registration/short-fee'])?>"><strong>Pay Short Fee<span class="new--highlighterV2">New</span></strong></a></li>
+                                                <?php endif; ?>
+                                                <?php if(StudentExamSubject::hasPaymentAccess(Yii::$app->student->identity->id)): ?>
+                                                    <li><a href="<?= Url::toRoute(['/home/view-exam-fee', 'guid' => Yii::$app->student->identity->guid])?>"><strong>Pay Exam Fee<span class="new--highlighterV2">New</span></strong></a></li>
+                                                <?php endif; ?>
+                                                <li><?= Student::getPaymentStatus(Yii::$app->student->identity->pay_status) ?></li>
                                             </ul>
                                             <?php if(Yii::$app->student->identity->pay_status === 1): ?>
-                                            <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/home/payment-history']); ?>" target="_blank"><span class="fa fa-download"></span>Payment History</a>
+                                                <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/home/payment-history']); ?>" target="_blank"><span class="fa fa-download"></span>Payment History</a>
                                             <?php endif; ?>
                                         </div>
                                     </div> 

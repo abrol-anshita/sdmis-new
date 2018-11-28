@@ -122,8 +122,12 @@ class Transaction extends BaseTransaction
             $modelAQ->andWhere(['IN', $tableName.'.id', $params['inIds']]);
         }
 
-         if (isset($params['inPayStatus'])) {
+        if (isset($params['inPayStatus'])) {
             $modelAQ->andWhere(['IN', $tableName.'.status', $params['inPayStatus']]);
+        }
+        
+        if (isset($params['notPayStatus'])) {
+            $modelAQ->andWhere($tableName.'.status != :notPayStatus', [':notPayStatus' => $params['notPayStatus']]);
         }
 
         if (isset($params['likeTransactionId'])) {
@@ -152,6 +156,10 @@ class Transaction extends BaseTransaction
         
         if (isset($params['lessCreatedOn'])) {
             $modelAQ->andWhere(['<=', $tableName.'.created_on', $params['lessCreatedOn']]);
+        }
+        
+        if (isset($params['greaterCreatedOn'])) {
+            $modelAQ->andWhere(['>=', $tableName.'.created_on', $params['lessCreatedOn']]);
         }
         
         if (isset($params['isProcessed'])) {
@@ -344,19 +352,22 @@ class Transaction extends BaseTransaction
                 'inPayStatus' => [
                     self::TYPE_STATUS_FOR_CREATED,
                     self::TYPE_STATUS_PENDING,
+                    self::TYPE_STATUS_FAILED,
                     self::TYPE_STATUS_FOR_APPROVAL
                 ],
                 'type' => $paymentGateway,
                 'joinStudentFee' => 'innerJoin',
                 'inModule' => [
                     StudentFee::MODULE_REGISTRATION,
-                    StudentFee::MODULE_SHORT_FEE
+                    StudentFee::MODULE_SHORT_FEE,
+                    StudentFee::MODULE_RE_APPEAR
                 ],
                 'limit' => self::LIMIT,
                 'orderBy' => [
                     'id' => SORT_DESC
                 ],
                 'lessCreatedOn' => (time()- 1800),
+                'greaterCreatedOn' => 1541808000,
                 'resultCount' => caching\ModelCache::RETURN_ALL
             ];
 
@@ -525,10 +536,13 @@ class Transaction extends BaseTransaction
             Student::processAfterShortFeePayment($studentFeeId);
         }
         elseif ($studentFeeModel->module == StudentFee::MODULE_RE_APPEAR) {
-//            $transactionModel = Transaction::findById($transactionId);
-//            if ($transactionModel !== NULL) {
-//                ExamOnDemand::addReappearRecord($transactionModel->requested_data);
-//            }
+            $transactionModel = Transaction::findById($transactionId);
+            if ($transactionModel !== NULL) {
+                $transactionData = \yii\helpers\Json::decode($transactionModel['requested_data'], TRUE);
+                if(!empty($transactionData['onDemandData'])) {
+                    ExamOnDemand::addReappearRecord($studentId, $transactionData['onDemandData']);
+                }
+            }
         }
 
         return TRUE;

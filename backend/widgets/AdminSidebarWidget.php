@@ -703,6 +703,18 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/transaction/index']),
                 'name' => 'Transaction Status'
             ],
+             'report' => [
+                'icon' => 'fa fa-bar-chart',
+                'url' => 'javascript:void()',
+                'name' => 'Reports',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/account']),
+                        'name' => 'Accounts',
+                    ]
+                ]
+            ],
             
         ];
     }
@@ -835,6 +847,11 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Approved',
                     ],
                 ]
+            ],
+            'edit-profile' => [
+                'icon' => 'fa fa-edit',
+                'url' => Url::toRoute(['/modules/study-center/edit-profile']),
+                'name' => 'Edit Profile'
             ],
         ];
     }

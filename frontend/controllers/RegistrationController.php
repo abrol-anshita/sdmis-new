@@ -11,6 +11,9 @@ use common\models\Stream;
 use common\models\OtpLogs;
 use yii\helpers\ArrayHelper;
 use common\models\BlockDate;
+use common\models\StudentFee;
+use common\models\StudentExamSubject;
+use common\models\ExamBlockDate;
 
 /**
  * Description of RegistrationController
@@ -35,10 +38,10 @@ class RegistrationController extends AppController {
             ],
             'access' => [
                 'class' => \components\behaviors\AccessControl::className(),
-                'only' => ['home', 'basic-detail', 'study-center', 'document-upload', 'review', 'exam-dates', 'book-exam-date'],
+                'only' => ['home', 'basic-detail', 'study-center', 'document-upload', 'review', 'exam-dates', 'book-exam-date', 'exam', 'exam-registration'],
                 'rules' => [
                     [
-                        'actions' => ['home', 'basic-detail'],
+                        'actions' => ['home', 'basic-detail', 'exam', 'exam-registration'],
                         'allow' => true,
                         'roles' => ['?'],
                     ],
@@ -77,6 +80,7 @@ class RegistrationController extends AppController {
         Yii::$app->session->remove('stream_code');
         Yii::$app->session->remove('block_code');
         Yii::$app->session->remove('is_nepia');
+        Yii::$app->session->remove('is_jail');
         if (Yii::$app->request->post()) {
             $data = Yii::$app->request->post();
             if (!empty($data['stream'])) {
@@ -87,6 +91,9 @@ class RegistrationController extends AppController {
             }
             if (!empty($data['is_nepia'])) {
                 Yii::$app->session->set('is_nepia', $data['is_nepia']);
+            }
+            if (!empty($data['is_jail'])) {
+                Yii::$app->session->set('is_jail', $data['is_jail']);
             }
             return $this->redirect(['index']);
         }
@@ -107,6 +114,9 @@ class RegistrationController extends AppController {
         $model->block_code = Yii::$app->session->get('block_code');
         if(Yii::$app->session->has('is_nepia') && !empty(Yii::$app->session->get('is_nepia'))){
             $model->is_nepia = Yii::$app->session->get('is_nepia');
+        }
+        if(Yii::$app->session->has('is_jail') && !empty(Yii::$app->session->get('is_jail'))){
+            $model->is_jail = Yii::$app->session->get('is_jail');
         }
         $model->block_code = Yii::$app->session->get('block_code');
         $model->scenario = RegistrationForm::SCENARIO_FIRST_STEP;
@@ -145,6 +155,7 @@ class RegistrationController extends AppController {
                 Yii::$app->session->set('existing_learner', $model->existing_learner);
                 Yii::$app->session->set('enrolment_no', $model->enrolment_no);
                 Yii::$app->session->set('filled_state', 1);
+                Yii::$app->session->set('is_jail', $model->is_jail);
                 Yii::$app->session->set('is_nepia', $model->is_nepia);
                 Yii::$app->session->set('command_id', $model->command_id);
                 Yii::$app->session->set('other_identity_name', $model->other_identity_name);
@@ -177,10 +188,16 @@ class RegistrationController extends AppController {
             $model->course_code = Yii::$app->session->get('course_code');
             $model->existing_learner = Yii::$app->session->get('existing_learner');
             $model->enrolment_no = Yii::$app->session->get('enrolment_no');
+            $model->is_jail = Yii::$app->session->get('is_jail');
             $model->is_nepia = Yii::$app->session->get('is_nepia');
             $model->command_id = Yii::$app->session->get('command_id');
             $model->other_identity_name = Yii::$app->session->get('other_identity_name');
             if($model->is_nepia == 1){
+                $model->email_verified = 1;
+                $model->mobile_verified = 1;
+            }
+            
+            if($model->is_jail == 1){
                 $model->email_verified = 1;
                 $model->mobile_verified = 1;
             }
@@ -199,7 +216,6 @@ class RegistrationController extends AppController {
             $model->load(Yii::$app->request->post());
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();
-                $model->postAddressDetails($this->studentId);
                 if($model->existing_learner == 1){
                     return $this->redirect(['subject']);
                 }
@@ -1522,5 +1538,121 @@ class RegistrationController extends AppController {
         
         $model = new \frontend\models\RegistrationForm;
         return $this->render('_exam-center-seats', ['model' => $model]);
+    }
+    
+    public function actionExam()
+    {
+        $model = new \frontend\models\RegistrationForm;
+        $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
+        Yii::$app->session->remove('enrollmentNo');
+        if(Yii::$app->request->isPost){
+            $model->load(Yii::$app->request->post());
+            $result = \common\models\ExistingStudent::checkValidityExam([
+                'enrollmentNo' => $model->enrolment_no
+            ]);
+            
+            if($result['status'] == 0 && !empty($result['studentGuid'])){
+                return $this->redirect(['/home/view-exam-fee', 'guid' => $result['studentGuid']]);
+            }
+            if($result['status'] == 1){
+                Yii::$app->session->set('enrollmentNo', $model->enrolment_no);
+                return $this->redirect(['exam-registration']);
+            }
+            $this->setErrorMessage($result['message']);
+        }
+        return $this->render('exam/_registration',[
+            'model' => $model
+        ]);
+    }
+    
+    public function actionExamRegistration()
+    {
+        $enrollmentNo = Yii::$app->session->get('enrollmentNo');
+        if(empty($enrollmentNo)){
+            throw new \components\exceptions\AppException('Enrollment number can not be empty');
+        }
+        $model = new \frontend\models\RegistrationForm;
+        $model->loadExistingExamData($enrollmentNo);
+        $model->scenario = RegistrationForm::SCENARIO_EXISTING_LEARNER;
+        $model->existing_learner = Student::IS_EXISTING_LEARNER_YES;
+        if (Yii::$app->request->isPost) {
+            $model->load(Yii::$app->request->post());
+            $result1 = substr($model->enrolment_no, 0,2);
+            if($result1 == '92'){
+                $model->stream_code = Stream::STREAM_2CODE;
+                $model->block_code = \common\models\Block::STREAM_2_BLOCK;
+            }else{
+                $model->stream_code = Stream::STREAM_1CODE;
+                $result2 = substr($model->enrolment_no,-3);
+                if($result2 <= 500){
+                    $model->block_code = \common\models\Block::STREAM_1BLOCK_1_CODE;
+                }else{
+                    $model->block_code = \common\models\Block::STREAM_1BLOCK_2_CODE;
+                }
+            }
+            if ($model->validate() && $model->validateBasicDetail()) {
+                $model->postBasicDetailsExam();
+                return $this->redirect(['/home/view-exam-fee']);
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        return $this->render('exam/_basic-detail-exam', ['model' => $model, 'courseCode' => Yii::$app->session->get('course_code')]);
+    }
+    
+    public function actionExamFeeReceipt()
+    {
+        $model = new \frontend\models\RegistrationForm;
+        $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
+        if(Yii::$app->request->isPost){
+            $model->load(Yii::$app->request->post());
+            $activeExamBlock = ExamBlockDate::getActiveExamBlock();
+            if(empty($activeExamBlock)){
+                throw new \components\exceptions\AppException('Oops!! No active exam block found');
+            }
+            $studentModel = \common\models\Student::findByKeys([
+                        'enrollmentNumber' => $model->enrolment_no
+            ]);
+            if(empty($studentModel)){
+                $this->setErrorMessage('No student found with the enrollment no- '.$model->enrolment_no);
+                return $this->refresh();
+            }
+            $examSubjects = StudentExamSubject::findByStudentId($studentModel['id'], [
+                'selectCols' => ['student_exam_subject.*', 'subject.name as subjectName'],
+                'resultCount' => ModelCache::RETURN_ALL,
+                'joinWithSubject' => 'innerJoin',
+                'orderBy' => ['subject.name' => SORT_ASC],
+                'academicYearCode' => $activeExamBlock['academic_year_code'],
+                'blockCode' => $activeExamBlock['block_code']
+            ]);
+            if(empty($examSubjects)){
+                $this->setErrorMessage('You have not submitted the exam subjects.');
+                return $this->refresh();
+            }
+            $isExamFeePaid = StudentFee::checkStudentFeeStatus([ 'studentId' => $studentModel['id'], 'module' => StudentFee::MODULE_EXAM_FEE]);
+            if(empty($isExamFeePaid)){
+                $this->setErrorMessage('You have not paid the exam fee.');
+                return $this->refresh();
+            }
+            $studentExamFee = StudentFee::getStudentExamFee($studentModel['id']);
+            if(empty($studentExamFee)){
+                $this->setErrorMessage('No exam fee found.');
+                return $this->refresh();
+            }
+            $transaction = \common\models\Transaction::findByStudentId($studentModel['id'], [
+                'studentFeeId' => $studentExamFee['id'],
+                'payStatus' => \common\models\Transaction::TYPE_STATUS_PAID,
+            ]);
+            
+            return $this->render('exam/_exam-fee-receipt.php', [
+                'studentModel' => $studentModel,
+                'studentExamFee' => $studentExamFee,
+                'examSubjects' => $examSubjects,
+                'transaction' => $transaction
+            ]);
+        }
+        return $this->render('exam/_registration',[
+            'model' => $model,
+            'receipt' => true
+        ]);
     }
 }

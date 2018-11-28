@@ -24,7 +24,7 @@ $form = ActiveForm::begin([
                         <span class="is__review-section__list--field">Study Center Name</span>
                         <span class="is__review-section__list--detail">
                             <?=
-                                isset($model->study_center_id) ? $model->studyCenterCode->name : '';
+                                isset($model->study_center_id) ? $model->studyCenter->name : '';
                             ?>
                         </span>
                     </li>
@@ -32,7 +32,7 @@ $form = ActiveForm::begin([
                         <span class="is__review-section__list--field">Stream</span>
                         <span class="is__review-section__list--detail">
                             <?=
-                                isset($model->stream_code) ? $model->stream->name : '';
+                                isset($model->stream_code) ? $model->streamCode->name : '';
                             ?>
                         </span>
                     </li>
@@ -40,7 +40,7 @@ $form = ActiveForm::begin([
                         <span class="is__review-section__list--field">Block</span>
                         <span class="is__review-section__list--detail">
                             <?=
-                                isset($model->block_code) ? $model->block->name : '-';
+                                isset($model->block_code) ? $model->blockCode->name : '-';
                             ?>
                         </span>
                     </li>
@@ -48,7 +48,7 @@ $form = ActiveForm::begin([
                         <span class="is__review-section__list--field">Academic Year</span>
                         <span class="is__review-section__list--detail">
                             <?=
-                                isset($model->academic_year_code) ? $model->academicYear->name : '-';
+                                isset($model->academic_year_code) ? $model->academicYearCode->name : '-';
                             ?>
                         </span>
                     </li>

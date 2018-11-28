@@ -28,6 +28,8 @@ class Student extends BaseStudent implements IdentityInterface
     
     const IS_NEPIA_YES = 1;
     const IS_NEPIA_NO = 0;
+    const IS_JAIL_YES = 1;
+    const IS_JAIL_NO = 0;
     const IS_EXISTING_LEARNER_YES = 1;
     const IS_EXISTING_LEARNER_NO = 0;
     
@@ -205,6 +207,10 @@ class Student extends BaseStudent implements IdentityInterface
         }
         if (isset($params['mobileNo'])) {
             $modelAQ->andWhere($tableName . '.mobile_no =:mobileNo', [':mobileNo' => $params['mobileNo']]);
+        }
+        
+        if (isset($params['otpToken'])) {
+            $modelAQ->andWhere($tableName . '.otp_token =:otpToken', [':otpToken' => $params['otpToken']]);
         }
         
         if (isset($params['enrollmentNumber'])) {
@@ -1102,7 +1108,12 @@ class Student extends BaseStudent implements IdentityInterface
     public static function getStudentGroupByRegion($params = [])
     {
         $queryParams = [
-            'selectCols' => [new \yii\db\Expression("concat(regional.code,'-',regional.name) as regional, count(id) as total, SUM(CASE WHEN pay_status = ".self::PAY_STATUS_PAID." THEN 1 ELSE 0 END) as paid, SUM(CASE WHEN application_status = ".self::APPLICATION_STATUS_APPROVED." THEN 1 ELSE 0 END) as approved, SUM(CASE WHEN pay_status = ".self::PAY_STATUS_UNPAID."  THEN 1 ELSE 0 END) as unpaid, SUM(CASE WHEN pay_status = ".self::PAY_STATUS_PAID." and application_status = ".self::APPLICATION_STATUS_REJECTED." THEN 1 ELSE 0 END) as rejected, SUM(CASE WHEN application_status = ".self::APPLICATION_STATUS_VERIFIED." THEN 1 ELSE 0 END) as verified, round(( SUM(CASE WHEN application_status = ".self::APPLICATION_STATUS_APPROVED." THEN 1 ELSE 0 END)/SUM(CASE WHEN pay_status = ".self::PAY_STATUS_PAID." THEN 1 ELSE 0 END) * 100 ),0) AS approved_percentage, round(( SUM(CASE WHEN application_status = ".self::APPLICATION_STATUS_VERIFIED." THEN 1 ELSE 0 END)/SUM(CASE WHEN pay_status = ".self::PAY_STATUS_PAID." THEN 1 ELSE 0 END) * 100 ),0) AS verified_percentage")],
+            'selectCols' => [new \yii\db\Expression("concat(regional.code,'-',regional.name) as regional, count(id) as total, SUM(CASE WHEN pay_status = ".self::PAY_STATUS_PAID." THEN 1 ELSE 0 END) as paid, SUM(CASE WHEN application_status = ".self::APPLICATION_STATUS_APPROVED." THEN 1 ELSE 0 END) as approved, SUM(CASE WHEN pay_status = ".self::PAY_STATUS_UNPAID."  THEN 1 ELSE 0 END) as unpaid"
+                    . ", SUM(CASE WHEN pay_status = ".self::PAY_STATUS_PAID." and application_status = ".self::APPLICATION_STATUS_REJECTED." THEN 1 ELSE 0 END) as rejected, SUM(CASE WHEN application_status = ".self::APPLICATION_STATUS_VERIFIED." THEN 1 ELSE 0 END) as verified"
+                    . ", round(( SUM(CASE WHEN application_status = ".self::APPLICATION_STATUS_APPROVED." THEN 1 ELSE 0 END)/SUM(CASE WHEN pay_status = ".self::PAY_STATUS_PAID." THEN 1 ELSE 0 END) * 100 ),0) AS approved_percentage, round(( SUM(CASE WHEN application_status = ".self::APPLICATION_STATUS_VERIFIED." THEN 1 ELSE 0 END)/SUM(CASE WHEN pay_status = ".self::PAY_STATUS_PAID." THEN 1 ELSE 0 END) * 100 ),0) AS verified_percentage"
+                    . ", SUM(CASE WHEN pay_status = ".self::PAY_STATUS_PAID." and application_status = ".self::APPLICATION_STATUS_DOC_REQUIRED." THEN 1 ELSE 0 END) as doc_required"
+                    . ", SUM(CASE WHEN pay_status = ".self::PAY_STATUS_PAID." and application_status = ".self::APPLICATION_STATUS_PENDING." THEN 1 ELSE 0 END) as pending"
+                    . ", SUM(CASE WHEN pay_status = ".self::PAY_STATUS_PAID." and application_status = ".self::APPLICATION_STATUS_PROVISIONAL_APPROVED." THEN 1 ELSE 0 END) as provisional_approved")],
             'joinRegional' => 'innerJoin',
             'groupBy' => 'regional_code',
             'resultCount' => caching\ModelCache::RETURN_ALL

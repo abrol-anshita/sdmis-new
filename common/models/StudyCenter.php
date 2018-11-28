@@ -137,6 +137,22 @@ class StudyCenter extends BaseStudyCenter {
             $modelAQ->andWhere(self::tableName() . '.command_id =:commandId', [':commandId' => $params['commandId']]);
         }
         
+        if (isset($params['emailId'])) {
+            $modelAQ->andWhere(self::tableName() . '.email =:emailId', [':emailId' => $params['emailId']]);
+        }
+        
+        if (isset($params['mobileNo'])) {
+            $modelAQ->andWhere(self::tableName() . '.mobile_no =:mobileNo', [':mobileNo' => $params['mobileNo']]);
+        }
+        
+        if (isset($params['isEmailVerified'])) {
+            $modelAQ->andWhere(self::tableName() . '.is_email_verified =:isEmailVerified', [':isEmailVerified' => $params['isEmailVerified']]);
+        }
+        
+        if (isset($params['isMobileVerified'])) {
+            $modelAQ->andWhere(self::tableName() . '.is_mobile_verified =:isMobileVerified', [':isMobileVerified' => $params['isMobileVerified']]);
+        }
+        
 //        var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -152,6 +168,17 @@ class StudyCenter extends BaseStudyCenter {
     public static function findByCode($code, $params = []) {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
     }
+    
+    public static function findByEmail($email, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['emailId' => $email], $params));
+    }
+    
+    public static function findByMobileNo($mobileNo, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['mobileNo' => $mobileNo], $params));
+    }
+    
     public static function buildStudyCenterData($params = [])
     {
         $params['forceCache'] = true;
@@ -185,7 +212,7 @@ class StudyCenter extends BaseStudyCenter {
             $data[$key]['course'] = '';
             if (!empty($seats)) {
                 $data[$key]['seat']['total'] = $seats['seats_available'];
-                $data[$key]['seat']['consumed'] = ($seats['seats_consumed']+$seats['preference1']);
+                $data[$key]['seat']['consumed'] = ($seats['seats_consumed']+($seats['preference1'] >= 0 ? $seats['preference1'] : 0));
             }
 
             if (!empty($mediums)) {
@@ -226,6 +253,10 @@ class StudyCenter extends BaseStudyCenter {
         
         if(Yii::$app->student->identity->disability_id !== 33 || Yii::$app->student->identity->disadvantage_group_id !== 26){
             unset($params['isDisabled']);
+        }
+        
+        if(Yii::$app->student->identity->is_jail == Student::IS_JAIL_YES){
+            $params['isJail'] = 'Y';
         }
         
         if(Yii::$app->student->identity->gender == 'male'){

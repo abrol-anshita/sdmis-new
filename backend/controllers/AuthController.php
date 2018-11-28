@@ -133,7 +133,7 @@ class AuthController extends AdminController
         }
             
         $records = \common\models\Student::getStudentGroupByRegion($params);
-        
+        //echo '<pre>'; print_r($records);die;
         unset($params['orderBy']);
         // student count regional not allocated
         $params['isNullRegional'] = TRUE;
@@ -183,6 +183,44 @@ class AuthController extends AdminController
             'queryParams' => $queryParams,
             'nonAllocated' => $nonAllocated
         ]);
+    }
+    
+    public function actionAddStudyCenterUser()
+    {
+        $successCount = 0;
+        $query = "SELECT *  FROM tmp_study_center_user";
+        $studyCenters = Yii::$app->db->createCommand($query)->queryAll();
+        
+        foreach ($studyCenters as $key => $studyCenter) {
+            $userConnectionExist = \common\models\UserConnection::find()
+                    ->where(['study_center_id' => $studyCenter['id']])
+                    ->asArray()
+                    ->one();
+            
+            if (!empty($userConnectionExist)) {
+                continue;
+            }
+
+            $model = new \frontend\modules\admin\models\UserForm;
+            $model->username = 'ai'.$studyCenter['code'];
+            $model->firstname = $studyCenter['name'];
+            $model->lastname = 'N/A';
+            $model->email = 'ai'.$studyCenter['code'].'@nios.ac.in';
+            $model->status = \common\models\caching\ModelCache::IS_ACTIVE_YES;
+            $model->password = $studyCenter['code'].$studyCenter['id'].'@2018';
+            $model->verifypassword = $model->password;
+            $model->role_id = \common\models\Role::ROLE_STUDYCENTER;
+            $model->study_center_id = $studyCenter['id'];
+            
+            if ($model->validate() && $model->save()) {
+                $successCount++;
+            }
+            else {
+                echo '<pre>'; print_r($model->errors);die;
+            }
+        }
+        echo "{$successCount} public exam center users added";
+        exit();
     }
 
 }
