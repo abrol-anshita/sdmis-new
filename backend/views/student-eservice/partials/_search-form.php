@@ -2,7 +2,7 @@
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
     'id' => 'StudentEserviceSearchForm',
-    'action' => \yii\helpers\Url::toRoute(['student-eservice/index']),
+    'action' => (isset($url) && !empty($url)) ? yii\helpers\Url::toRoute([$url]) : '',
     'method' => 'GET',
 ]);
 $this->registerJs('StudentEserviceController.fromDatePicker();');
@@ -64,6 +64,25 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
             $form->field($model, 'to_date')->textInput([
                 'class' => 'c9n-ippt to__date',
                 'placeholder' => 'Request To Date',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
+            ?>
+        </li>
+        
+        <li>
+            <?=
+            $form->field($model, 'reference_no')->textInput([
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Reference Number',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'enrollment_no')->textInput([
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Enrollment Number',
                 'autocomplete' => 'off'
             ])->label(FALSE);
             ?>

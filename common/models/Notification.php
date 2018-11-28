@@ -20,6 +20,9 @@ class Notification extends BaseNotification
     const TYPE_DOC_REJECTED = 'DOC_REJECTED';
     const TYPE_PROVISIONAL_CONFIRM_ADMISSION = 'PROVISIONAL_CONFIRM';
     const TYPE_VERIFICATION_CANCELLED = 'VERIFICATION_CANCELLED';
+    const TYPE_CONFIRM_ESERVICE = 'ESERVICE_CONFIRMED';
+    const TYPE_VERIFIED_ESERVICE = 'ESERVICE_VERIFIED';
+    const TYPE_REJECT_ESERVICE = 'ESERVICE_REJECTED';
     
     
       /**
@@ -86,6 +89,14 @@ class Notification extends BaseNotification
         if (isset($params['studentDocumentId'])) {
             $modelAQ->andWhere('notification.student_document_id =:studentDocumentId', [':studentDocumentId' => $params['studentDocumentId']]);
         }
+       
+        if (isset($params['studentEserviceId'])){
+            if( $params['studentEserviceId']  == 'null') {
+                $modelAQ->andWhere('notification.student_eservice_id is null');
+            }else{
+                $modelAQ->andWhere('notification.student_eservice_id =:studentEserviceId', [':studentEserviceId' => $params['studentEserviceId']]);
+            }
+        }
         
         if (isset($params['userCreatedBy'])) {
             $modelAQ->andWhere('notification.user_created_by =:userCreatedBy', [':userCreatedBy' => $params['userCreatedBy']]);
@@ -98,7 +109,8 @@ class Notification extends BaseNotification
         if (isset($params['type'])) {
             $modelAQ->andWhere('notification.type =:type', [':type' => $params['type']]);
         }
-
+        
+       // print_r($modelAQ->createCommand()->getRawSql());exit;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
@@ -160,6 +172,26 @@ class Notification extends BaseNotification
         
         $postParams = [
             'studentId' => $studentId,
+            'orderBy' => ['id' => SORT_DESC],
+            'studentEserviceId' => 'null',
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ];
+        $modelData = self::findByParams($postParams);
+        if(empty($modelData)){
+            return $data;
+        }
+        return $modelData;
+    }
+    
+    public static function getStudentEserviceComments($studentEserviceId)
+    {
+        $data = [];
+        if(empty($studentEserviceId)){
+            return $data;
+        }
+        
+        $postParams = [
+            'studentEserviceId' => $studentEserviceId,
             'orderBy' => ['id' => SORT_DESC],
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ];

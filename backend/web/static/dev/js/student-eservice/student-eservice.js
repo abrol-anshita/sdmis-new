@@ -86,7 +86,7 @@ var StudentEserviceController = (function ($) {
                 $(".chzn-select").chosen({width: '100%'});
 
                 var init = 0;
-                $('.comments').val('');
+                $('.comments').val('Student E-Service rejected');
                 $('.confirmMessage').off().on('click', function () {
                     var message = $('.comments').val();
                     if (message === "undefined" || message === "") {
@@ -135,7 +135,7 @@ var StudentEserviceController = (function ($) {
                 $(".chzn-select").chosen({width: '100%'});
 
                 var init = 0;
-                $('.comments').val('');
+                $('.comments').val('Student E-Service approved');
                 $('.confirmMessage').off().on('click', function () {
                     var message = $('.comments').val();
                     if (message === "undefined" || message === "") {
@@ -149,6 +149,55 @@ var StudentEserviceController = (function ($) {
                     $.ajax({
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/approve-eservice',
+                        dataType: 'json',
+                        data: {requestGuid: guid, comments: message, _csrf: yii.getCsrfToken()},
+                        success: function (data, textStatus, jqXHR) {
+                            if (data.success == "1") {
+                                window.location = window.location;
+                            }
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        },
+                        beforeSend: function (jqXHR, settings) {
+                            $().showScreenLoader();
+                        },
+                        complete: function (jqXHR, textStatus) {
+                            $().hideScreenLoader();
+                        }
+                    });
+                });
+            });
+        },
+        verifyEservice: function () {
+            $('.verifyEservice').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var url = 'student-eservice';
+                var guid = $(elem).data('guid');
+                if (typeof guid === 'undefined' || guid === '') {
+                    return;
+                }
+
+                $('#eserviceModal').modal('show');
+                $('.notyMessage').html('Do you really want to verify this Eservice Request?');
+                $(".chzn-select").chosen({width: '100%'});
+
+                var init = 0;
+                $('.comments').val('Student E-Service verified');
+                $('.confirmMessage').off().on('click', function () {
+                    var message = $('.comments').val();
+                    if (message === "undefined" || message === "") {
+                        $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
+                                '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
+                                '<p>Oops! Comments can not be empty.</p>' +
+                                '</div>');
+                        return;
+                    }
+
+                    $.ajax({
+                        type: 'POST',
+                        url: baseHttpPath + '/' + url + '/verify-eservice',
                         dataType: 'json',
                         data: {requestGuid: guid, comments: message, _csrf: yii.getCsrfToken()},
                         success: function (data, textStatus, jqXHR) {

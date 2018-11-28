@@ -255,6 +255,7 @@ class StudentController extends \backend\controllers\AdminController
                 (new StudentActivity)->saveLog([
                     'student_id' => $model->id,
                     'application_status' => $model->application_status,
+                    'application_type' => StudentActivity::APPLICATION_TYPE_ADMISSION,
                     'user_by' => Yii::$app->user->id
                 ]);
             }
@@ -533,6 +534,7 @@ class StudentController extends \backend\controllers\AdminController
                 (new StudentActivity)->saveLog([
                     'student_id' => $model->id,
                     'application_status' => $model->application_status,
+                    'application_type' => StudentActivity::APPLICATION_TYPE_ADMISSION,
                     'user_by' => Yii::$app->user->id
                 ]);
             }
@@ -1047,6 +1049,7 @@ class StudentController extends \backend\controllers\AdminController
                         (new StudentActivity)->saveLog([
                             'student_id' => $model->id,
                             'application_status' => $model->application_status,
+                            'application_type' => StudentActivity::APPLICATION_TYPE_ADMISSION,
                             'user_by' => Yii::$app->user->id
                         ]);
                 }

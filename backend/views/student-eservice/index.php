@@ -97,6 +97,9 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                             elseif ($model->status === common\models\StudentEService::STATUS_REJECTED) {
                                                 return '<div class="check-status red__color">Rejected</div>';
                                             }
+                                            elseif ($model->status === common\models\StudentEService::STATUS_VERIFIED) {
+                                                return '<div class="check-status green__color">Verified</div>';
+                                            }
                                             else {
                                                 return '<div class="check-status red__color">Pending</div>';
                                             }
@@ -151,18 +154,30 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                         },
                                     ],
                                     [
+                                        'attribute' => 'admin_action',
+                                        'filter' => false,
+                                        'format' => 'raw',
+                                        'visible' => (Yii::$app->user->hasAdminRole()),
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return Html::a("<span class='badge badge-info'><span class='title'>logs</span></span>", [yii\helpers\Url::toRoute(['activity', 'guid' => $model->guid])], ['class' => 'FeeDetail', 'title' => 'View Detail', 'target' => '_blank']);
+                                        }
+                                    ],
+                                    [
                                         'header' => 'Action',
                                         'class' => 'yii\grid\ActionColumn',
                                         'template' => '{view}{print}',
                                         'buttons' => [
-                                            'view' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-eye"></i>', yii\helpers\Url::toRoute(['student-eservice/view', 'guid' => $model->guid]), [
-                                                    'title' => Yii::t('yii', 'View'),
-                                                    'class' => 'icons__edit'
+
+                                            'view' => function ($url, $model, $key) use($actionUrl) {
+                                                return Html::a('<i class="fa fa-eye"></i>', (isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ), [
+                                                            'title' => Yii::t('yii', 'view Details'),
+                                                            'class' => 'update'
                                                 ]);
                                             },
-                                            'print' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-file"></i>', yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]), [
+
+                                            'print' => function ($url, $model, $key)use($printUrl) {
+                                                return Html::a('<i class="fa fa-file"></i>', (isset($printUrl)? yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]): 'javascript:void(0);' ), [
                                                         'title' => Yii::t('yii', 'Print'),
                                                         'target' => '_blank',
                                                         'class' => 'icons__edit'

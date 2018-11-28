@@ -6,7 +6,7 @@ $docParams = [
 ];
 $requestDocuments = '';
 $deliveryTypeArr = \common\models\Eservice::getDeliveryType();
-$this->registerJs('StudentEserviceController.docRequiredAdmission();');
+$this->registerJs('StudentEserviceController.verifyEservice();');
 $this->registerJs('StudentEserviceController.rejectEservice();');
 $this->registerJs('StudentEserviceController.confirmEservice();');
 ?>
@@ -40,7 +40,12 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                 </ul>
             <?php endif; ?>
             
-            <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
+            <?= $this->render('partials/_action-btn.php', ['model' => $model, 'actionUrl' => $actionUrl]) ?>
+            <?php if ($model->status != common\models\StudentEservice::IS_NOT_PROCESS): ?>
+            <div class="fullwidth">
+                <a class="button blue pull-left small" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank"> <i class="fa fa-list" aria-hidden="true"></i> Admin Comments </a>
+            </div>
+            <?php endif; ?>
             <div class="clearfix"></div>
             <ul class="is__review-section__list">
                 <li>
@@ -86,7 +91,7 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                         <span class="is__review-section__list--detail">
                             <?php
                             if (!empty($model->student->email)) {
-                                $emailArr = explode('@', $model->email);
+                                $emailArr = explode('@', $model->student->email);
                                 $maskData = \components\Helper::mask($emailArr[0], 0, (strlen($emailArr[0]) - 3));
                                 echo $maskData . '@' . $emailArr[1];
                             }

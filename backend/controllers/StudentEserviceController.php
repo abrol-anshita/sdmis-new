@@ -6,6 +6,7 @@ use Yii;
 use common\models\StudentEservice;
 use common\models\caching\ModelCache;
 use common\models\Permission;
+use common\models\StudentActivity;
 
 /**
  * Description of StudentEserviceController
@@ -14,10 +15,11 @@ use common\models\Permission;
  */
 class StudentEserviceController extends AdminController
 {
+    protected $regionalCode = NULL;
     public function beforeAction($action)
     {
         if (!Yii::$app->user->hasModulePermission(Permission::STUDENT_ESERVICE)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            //throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
     }
@@ -25,12 +27,15 @@ class StudentEserviceController extends AdminController
     public function actionIndex()
     {
         $searchModel = new \common\models\search\StudentEserviceSearch();
+        $searchModel->regional_code = $this->regionalCode;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
+            'actionUrl' => 'student-eservice/view',
+            'printUrl' => 'student-eservice/print-form'
         ]);
+        
     }
 
     public function actionStatus($guid)
@@ -41,7 +46,6 @@ class StudentEserviceController extends AdminController
         
         try {
             $model = $this->findByModel($guid);
-            debug($model);exit;
             $status = ($model->status == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $model->status = $status;
             $model->save(TRUE, ['status']);
@@ -76,9 +80,12 @@ class StudentEserviceController extends AdminController
         $model = $this->findByModel($guid);
         $data = \common\models\StudentDocument::getDocuments($model->student_id);
         $studentDocuments = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
+        $actionUrl = "/student/view-details"; 
         return $this->render('view', [
                     'model' => $model,
                     'studentDocuments' => $studentDocuments,
+                    'actionUrl' => $actionUrl
+                   
         ]);
     }
 
@@ -100,6 +107,7 @@ class StudentEserviceController extends AdminController
         
         
         $model = $this->findByModel($postParams['requestGuid']);
+        $this->__validateAccess($model);
         if ($model->status == StudentEservice::STATUS_REJECTED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
         }
@@ -109,15 +117,32 @@ class StudentEserviceController extends AdminController
         }
        
         try {
+            $transaction = \Yii::$app->db->beginTransaction();
             $model->status = StudentEservice::STATUS_REJECTED;
-            $model->status_by = Yii::$app->user->id;
-            $model->status_on = time();
-            $model->comments = $postParams['reason'];
-            if($model->save()) {
+             if ($model->save(TRUE, ['status'])) {
+                $data = [
+                'student_id' => $model->student_id,
+                'student_eservice_id' => $model->id,
+                'message' => $postParams['reason'],
+                'type' => \common\models\Notification::TYPE_REJECT_ESERVICE,
+                'user_created_by' => Yii::$app->user->id
+               ];
+
+               (new \common\models\Notification)->saveNotification($data);
+                
+               (new StudentActivity)->saveLog([
+                    'student_id' => $model->student_id,
+                    'application_status' => $model->status,
+                    'student_eservice_id' => $model->id,
+                    'application_type' => StudentActivity::APPLICATION_TYPE_ESERVICE,
+                    'user_by' => Yii::$app->user->id
+               ]);
                 $this->_postRejectionAction($model);
             }
+            $transaction->commit();
         }
         catch (\Exception $ex) {
+            $transaction->rollBack();
             throw new \components\exceptions\AppException($ex->getMessage());
         }
 
@@ -126,6 +151,10 @@ class StudentEserviceController extends AdminController
     
     private function _postRejectionAction($model){
         if($model->eservice_id == \common\models\Eservice::STUDY_CENTER_CHANGE ){
+            $studentId = $model->student_id;
+            $studentModel = \common\models\Student::findById($studentId, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
             $this->_deallocateStudyCenter($model, $studentModel);
         }
     }
@@ -142,7 +171,10 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException("Eservice reject approval comments can not be empty.");
         }
         
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+        if (
+            !Yii::$app->user->hasSubAdminRole() 
+            && !Yii::$app->user->hasAdminRole() 
+            ) {
            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
         }
         
@@ -159,14 +191,96 @@ class StudentEserviceController extends AdminController
         try {
             $transaction = \Yii::$app->db->beginTransaction();
             $model->status = StudentEservice::STATUS_APPROVED;
-            $model->status_by = Yii::$app->user->id;
-            $model->status_on = time();
-            $model->comments = $postParams['comments'];
-            if($model->save()) {
+            if ($model->save(TRUE, ['status'])) {
+                $data = [
+                    'student_id' => $model->student_id,
+                    'message' => $postParams['comments'],
+                    'student_eservice_id' => $model->id,
+                    'type' => \common\models\Notification::TYPE_CONFIRM_ESERVICE,
+                    'user_created_by' => Yii::$app->user->id
+                ];
+
+                (new \common\models\Notification)->saveNotification($data);
+                
+                (new StudentActivity)->saveLog([
+                    'student_id' => $model->student_id,
+                    'application_status' => $model->status,
+                    'student_eservice_id' => $model->id,
+                    'application_type' => StudentActivity::APPLICATION_TYPE_ESERVICE,
+                    'user_by' => Yii::$app->user->id
+                ]);
                 $this->_postApprovalAction($model);
             }
             $transaction->commit();
             
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+    
+    
+     public function actionVerifyEservice()
+    {
+        $postParams = Yii::$app->request->post();
+        
+        if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
+            throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
+        }
+        
+        if (!isset($postParams['comments']) || empty($postParams['comments'])) {
+            throw new \components\exceptions\AppException("Eservice reject approval comments can not be empty.");
+        }
+        
+        if (!Yii::$app->user->hasMakerRole() 
+                && !Yii::$app->user->hasOnDemandMakerRole() 
+                && !Yii::$app->user->hasSubAdminRole() 
+                && !Yii::$app->user->hasAdminRole() 
+                && !Yii::$app->user->hasVerifierRole() 
+                && !Yii::$app->user->hasOnDemandCheckerRole()) {
+           throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
+        }
+        
+        $model = $this->findByModel($postParams['requestGuid']);
+        $this->__validateAccess($model);
+        if ($model->status == StudentEservice::STATUS_REJECTED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
+        }
+        
+        if ($model->status == StudentEservice::STATUS_APPROVED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not verify this request.');
+        }
+        
+        if ($model->status == StudentEservice::STATUS_VERIFIED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already verified. so you can not verify this request.');
+        }
+       
+        try {
+            $transaction = \Yii::$app->db->beginTransaction();
+            $model->status = StudentEservice::STATUS_VERIFIED;
+            if ($model->save(TRUE, ['status'])) {
+                $data = [
+                    'student_id' => $model->student_id,
+                    'student_eservice_id' => $model->id,
+                    'message' => $postParams['comments'],
+                    'type' => \common\models\Notification::TYPE_VERIFIED_ESERVICE,
+                    'user_created_by' => Yii::$app->user->id
+                ];
+                (new \common\models\Notification)->saveNotification($data);
+                
+                (new StudentActivity)->saveLog([
+                   'student_id' => $model->student_id,
+                   'application_status' => $model->status,
+                   'student_eservice_id' => $model->id,
+                   'application_type' => StudentActivity::APPLICATION_TYPE_ESERVICE,
+                   'user_by' => Yii::$app->user->id
+                ]);
+            }
+
+            $transaction->commit();
         }
         catch (\Exception $ex) {
             $transaction->rollBack();
@@ -324,6 +438,52 @@ class StudentEserviceController extends AdminController
                 }
             }
         }
+    }
+    
+    private function __validateAccess($model)
+    {
+        $studentId = $model->student_id;
+        $studentModel = \common\models\Student::findById($studentId, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        //Validation against regional verifier and maker
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            if ((int)$studentModel->regional_code !== (int)$this->regionalCode || $studentModel->pay_status !== \common\models\Student::PAY_STATUS_PAID ) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+        }
+
+        if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
+            if (!\yii\helpers\ArrayHelper::isIn($studentModel->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE,]) || $studentModel->pay_status !== \common\models\Student::PAY_STATUS_PAID) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+        }
+        
+    }
+    
+    public function actionComment($guid)
+    {
+        $model = $this->findByModel($guid);
+        $comments = \common\models\Notification::getStudentEserviceComments($model->id);
+
+        return $this->render('comment', [
+                    'comments' => $comments
+        ]);
+    }
+    
+    public function actionActivity($guid)
+    {
+        $model = $this->findByModel($guid);
+
+        $searchModel = new \common\models\search\StudentActivitySearch;
+        $searchModel->student_eservice_id = $model->id;
+        $searchModel->application_type = \common\models\StudentActivity::APPLICATION_TYPE_ESERVICE;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+
+        return $this->render('activity', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider
+        ]);
     }
     
     
