@@ -111,6 +111,7 @@ class Enrollment
                 (new \common\models\StudentActivity)->saveLog([
                     'student_id' => $studentModel->id,
                     'application_status' => $studentModel->application_status,
+                    'application_type' => \common\models\StudentActivity::APPLICATION_TYPE_ADMISSION,
                     'user_by' => (!\Yii::$app->user->isGuest) ? \Yii::$app->user->id : NULL
                 ]);
             }
