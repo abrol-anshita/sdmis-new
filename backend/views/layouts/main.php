@@ -62,6 +62,7 @@ use yii\helpers\Html;
             </div>
         </section>    
         <div id="uploadImageModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel"></div>
+        <div id="studyCenterModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel"></div>
         <div id="globalLoader" style="display:none">
             <div class="loading__spinner"> 
                 <div class="loader"> 

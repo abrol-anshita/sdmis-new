@@ -1,14 +1,21 @@
 <?php
-
 $params = [
     'orderBy' => 'perference',
     'resultCount' => common\models\caching\ModelCache::RETURN_ALL,
     'resultFormat' => common\models\caching\ModelCache::RETURN_TYPE_OBJECT
 ];
 $studentStudyCenters = \common\models\StudentStudyCenter::findByStudentId($model->id, $params);
+
+$updateOrDelete = (!empty($model->enrollment_no)) ? FALSE : TRUE;
+if(!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+  $updateOrDelete = FALSE;  
+}
 ?>
 <div class="clearfix"></div>
-<div class="is__review-section--title has-margin-top-10"><span class="text">Study Center Details</span></div> 
+<div class="is__review-section--title has-margin-top-10"><span class="text">Study Center Details
+        <?php if ($updateOrDelete): ?>
+            <a href="javascript:;" class="link-blue updateStudyCenter pull-right" data-guid="<?= $model->guid ?>"><i class="fa fa-edit"></i></a></span></div> 
+<?php endif; ?>
 <div class="table__structure">
     <div class="table-responsive">
         <table class="table">
@@ -20,6 +27,7 @@ $studentStudyCenters = \common\models\StudentStudyCenter::findByStudentId($model
                     <th>District</th>
                     <th>Center Name</th>
                     <th>Address</th>
+                    <?php if ($updateOrDelete): ?><th></th><?php endif; ?>
                 </tr>
             </thead>
             <tbody>
@@ -35,6 +43,12 @@ $studentStudyCenters = \common\models\StudentStudyCenter::findByStudentId($model
                             <td><?= $center->studyCenter->districtCode->name ?></td>
                             <td><?= $center->studyCenter->name ?></td>
                             <td><?= $center->studyCenter->address1 ?></td>
+                            <?php if ($updateOrDelete && $center->perference !== 1): ?>
+                                <td><a href="javascript:;" class="deleteStudyCenter" style="color:#e73c51" data-guid="<?= $model->guid ?>" data-id="<?= $center['study_center_id'] ?>"><i class="fa fa-trash"></i></a></td>
+                            <?php endif; ?>
+                            <?php if ($updateOrDelete && $center->perference == 1): ?>
+                                <td>&nbsp;</td>
+                            <?php endif; ?>
                         </tr>
                         <?php
                         $i++;
@@ -44,7 +58,7 @@ $studentStudyCenters = \common\models\StudentStudyCenter::findByStudentId($model
                     <tr>
                         <td colspan="4">No Study Center Found.</td>
                     </tr>
-                <?php endif;?>
+                <?php endif; ?>
             </tbody>
         </table>
     </div>

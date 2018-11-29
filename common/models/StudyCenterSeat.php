@@ -188,5 +188,25 @@ class StudyCenterSeat extends BaseStudyCenterSeat
         }
         return TRUE;
     }
+    
+    public static function findAvailableStudyCenter($stream, $block, $academicYear)
+    {
+        $studentStudyCenters = self::findByParams([
+                    'streamCode' => $stream,
+                    'blockCode' => $block,
+                    'academicYearCode' => $academicYear,
+                    'resultCount' => caching\ModelCache::RETURN_ALL
+        ]);
+   
+        $studyCenterArr = [];
+        if ($studentStudyCenters !== NULL) {
+            foreach ($studentStudyCenters as $studyCenter) {
+                if ($studyCenter['seats_available'] > ($studyCenter['seats_consumed'] + $studyCenter['preference1'])) {
+                    $studyCenterArr[] = $studyCenter['study_center_id'];
+                }
+            }
+        }
+        return $studyCenterArr;
+    }
 
 }

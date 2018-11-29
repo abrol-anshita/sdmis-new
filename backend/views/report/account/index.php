@@ -37,16 +37,16 @@ $this->registerJs("AccountController.summary();");
                                             <?php if (!empty($model->group_by_course)): ?>
                                                 <th>Course</th>
                                             <?php endif; ?>
-                                            <?php if (!empty($model->type)): ?>
+                                            <?php if (!empty($model->type) || !empty($model->group_by_payment)): ?>
                                                 <th>Bank</th>
                                             <?php endif; ?>
-                                            <?php if (!empty($model->account_head)): ?>
+                                            <?php if (!empty($model->account_head) || !empty($model->group_by_account_head)): ?>
                                                 <th>Account Head</th>
                                             <?php endif; ?>
                                             <?php if (!empty($model->social_category)): ?>
                                                 <th>Social Category</th>
                                             <?php endif; ?>
-                                            <?php if (!empty($model->gender)): ?>
+                                            <?php if (!empty($model->gender) || !empty($model->group_by_gender)): ?>
                                                 <th>Gender</th>
                                             <?php endif; ?>
                                             <?php if (!empty($model->group_by_month)): ?>
@@ -69,17 +69,17 @@ $this->registerJs("AccountController.summary();");
                                                 <?php if (!empty($model->group_by_course)): ?>
                                                     <td><?= !empty($courses[$account['course_code']]) ? $courses[$account['course_code']] : $account['course_code'] ?></td>
                                                 <?php endif; ?>
-                                                <?php if (!empty($model->type)): ?>
+                                                <?php if (!empty($model->type) || !empty($model->group_by_payment)): ?>
                                                     <td><?= $account['payee_bank'] ?></td>
                                                 <?php endif; ?>
-                                                <?php if (!empty($model->account_head)): ?>
+                                                <?php if (!empty($model->account_head) || !empty($model->group_by_account_head)): ?>
                                                     <td><?= common\models\report\AccountSearchForm::accountHeadArr($account['account_head']) ?></td>
                                                 <?php endif; ?>
                                                 <?php if (!empty($model->social_category)): ?>
                                                     <td>OBC</td>
                                                 <?php endif; ?>
-                                                <?php if (!empty($model->gender)): ?>
-                                                    <td><?= $account['gender'] ?></td>
+                                                <?php if (!empty($model->gender) || !empty($model->group_by_gender)): ?>
+                                                    <td><?= ucfirst($account['gender']) ?></td>
                                                 <?php endif; ?>
                                                 <?php if (!empty($model->group_by_month)): ?>
                                                     <td><?= $account['month'] ?></td>

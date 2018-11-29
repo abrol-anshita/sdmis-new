@@ -24,6 +24,9 @@ class AccountSearchForm extends \yii\base\Model
     public $group_by_month;
     public $group_by_course;
     public $group_by_regional;
+    public $group_by_payment;
+    public $group_by_account_head;
+    public $group_by_gender;
     
     /**
      * @inheritdoc
@@ -32,7 +35,7 @@ class AccountSearchForm extends \yii\base\Model
     {
         return [
             [['from_date', 'to_date', 'gender', 'account_head', 'type'], 'string'],
-            [['stream_code', 'block_code', 'course_code', 'regional_code', 'group_by_regional', 'disablity', 'social_category', 'group_by_month', 'group_by_course'], 'integer'],
+            [['stream_code', 'block_code', 'course_code', 'regional_code', 'group_by_regional', 'disablity', 'social_category', 'group_by_month', 'group_by_course', 'group_by_payment', 'group_by_account_head', 'group_by_gender'], 'integer'],
         ];
     }
 
@@ -108,11 +111,23 @@ class AccountSearchForm extends \yii\base\Model
             $groupBy[] = 'student.regional_code';
         }
         
+        if (!empty($this->group_by_payment)) {
+            $groupBy[] = 'transaction.type';
+        }
+        
+        if (!empty($this->group_by_account_head)) {
+          //  $groupBy[] = 'student_fee.module';
+        }
+        
+        if (!empty($this->group_by_gender)) {
+            $groupBy[] = 'student.gender';
+        }
+        
         if(!empty($orderBy)) {
             $query->orderBy($orderBy);
         }
 
-        return $query->select($selectParams)
+       return $query->select($selectParams)
                         ->groupBy($groupBy)
                         ->asArray()
                         ->all();

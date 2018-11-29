@@ -129,6 +129,36 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 )->label(FALSE);
             ?>
         </li>
+        <li>
+            <?=
+                $form->field($model, 'group_by_payment', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        ['No', 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Group By Payment Type']
+                )->label(FALSE);
+            ?>
+        </li>
+        <li class="hide">
+            <?=
+                $form->field($model, 'group_by_account_head', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        ['No', 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Group By Account Head']
+                )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'group_by_gender', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        ['No', 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Group By Gender']
+                )->label(FALSE);
+            ?>
+        </li>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>

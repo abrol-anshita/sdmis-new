@@ -432,6 +432,197 @@ var CommonStudentController = (function ($) {
                     }
                 }
             });
+        },
+        loadStudyCenter: function () {
+            $('.updateStudyCenter').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var guid = elem.data('guid');
+                if(typeof guid === "undefined" || guid === "") {
+                    return;
+                }
+                
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/student/load-study-center-modal',
+                    dataType: 'json',
+                    data: {guid: guid, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('#studyCenterModal').html(data.template);
+                            $('#studyCenterModal').modal('show');
+                            $(".chzn-select").chosen({width: '100%'});
+                            
+                            $('.updateStudyCenter').off().on('click', function (e) {
+                                e.preventDefault();
+
+                                var obj = $(this).closest('.modal-content');
+                                var first = obj.find('.firstStudyCenter option:selected').val();
+                                var second = obj.find('.secondStudyCenter option:selected').val();
+                                var third = obj.find('.thirdStudyCenter option:selected').val();
+
+                                if (first === "" && second === "" && third === "") {
+                                    $().General_ShowErrorMessage({message: "Please select atleast one AI center(s)."});
+                                    return;
+                                }
+                                
+                                var studyCenters = [];
+                                if (first !== "") {
+                                    studyCenters.push(first);
+                                }
+                                if (second !== "") {
+                                    studyCenters.push(second);
+                                }
+                                if (third !== "") {
+                                    studyCenters.push(third);
+                                }  
+                  
+                                $.ajax({
+                                    type: 'POST',
+                                    url: baseHttpPath + '/student/save-study-center',
+                                    dataType: 'json',
+                                    data: {guid: guid, studyCenters: studyCenters,  _csrf: yii.getCsrfToken()},
+                                    success: function (data, textStatus, jqXHR) {
+                                        if (data.success == "1") {
+                                            window.location = window.location ;
+                                        }
+                                    },
+                                    error: function (jqXHR, textStatus, errorThrown) {
+                                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                    },
+                                    beforeSend: function (jqXHR, settings) {
+                                        $(this).prop('disabled', true).html('Please Wait...');
+                                    },
+                                    complete: function (jqXHR, textStatus) {
+                                        $(this).prop('disabled', false).html('Update');
+                                    }
+                                });
+                            });
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                        $().showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $().hideScreenLoader();
+                    }
+                });
+            });
+        },
+        updateStudyCenterPostition: function () { 
+            $('.updatePreference').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var guid = elem.data('guid');
+                var studyCenterId = elem.data('id');
+                if (typeof studyCenterId === "undefined" || studyCenterId === "") {
+                    return;
+                }
+                if (typeof guid === "undefined" || guid === "") {
+                    return;
+                }
+
+                return;
+                bootbox.confirm({
+                    title: "Choose Preference",
+                    message: '<div class="form-group"><div class="cog-select"><select class="chzn-select preference"><option value="1">1<option><option value="2">2<option><option value="3">3<option></select></div></div><script>$(".chzn-select").chosen({width: "100%"});</script>',
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            
+                            var position  = $('.preference').val();
+                            
+                            $.ajax({
+                                type: 'POST',
+                                url: baseHttpPath + '/student/preference',
+                                dataType: 'json',
+                                data: {guid: guid, studyCenterId: studyCenterId, preference: position, _csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        window.location = window.location;
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    $().showScreenLoader();
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    $().hideScreenLoader();
+                                }
+                            });
+                        }
+                    }
+                });
+            });
+        },
+        deleteStudyCenter: function () {
+            $('.deleteStudyCenter').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var guid = elem.data('guid');
+                var studyCenterId = elem.data('id');
+                if (typeof studyCenterId === "undefined" || studyCenterId === "") {
+                    return;
+                }
+                if (typeof guid === "undefined" || guid === "") {
+                    return;
+                }
+
+                bootbox.confirm({
+                    title: "Confirm",
+                    message: 'Do you really want to delete this study center from student?',
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            $.ajax({
+                                type: 'POST',
+                                url: baseHttpPath + '/student/delete-study-center',
+                                dataType: 'json',
+                                data: {guid: guid, studyCenterId: studyCenterId,  _csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        window.location = window.location;
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    $().showScreenLoader();
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    $().hideScreenLoader();
+                                }
+                            });
+                        }
+                    }
+                });
+            });
         }
     };
 }(jQuery));
@@ -486,6 +677,10 @@ CommonStudentController.CreateUpdate = (function ($) {
     var attachEvents = function () {
         AcademicYearController.fromDatePicker();
         AcademicYearController.toDatePicker();
+        
+        CommonStudentController.loadStudyCenter();
+        CommonStudentController.updateStudyCenterPostition();
+        CommonStudentController.deleteStudyCenter();
 
         $('.reset').on('click', function () {
             $('.chzn-select').val('').trigger('chosen:updated');

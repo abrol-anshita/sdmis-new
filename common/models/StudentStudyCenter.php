@@ -12,7 +12,22 @@ use common\models\base\StudentStudyCenter As BaseStudentStudyCenter;
  */
 class StudentStudyCenter extends BaseStudentStudyCenter  
 {
-    
+    public function saveStudyCenter($data)
+    {
+        try {
+            $model = new StudentStudyCenter;
+            $model->isNewRecord = TRUE;
+            $model->setAttributes($data);
+            if ($model->save()) {
+                return TRUE;
+            }
+        }
+        catch (\Exception $ex) {
+            throw $ex;
+        }
+        return FALSE;
+    }
+
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -39,6 +54,10 @@ class StudentStudyCenter extends BaseStudentStudyCenter
 
         if (isset($params['studyCenterId'])) {
             $modelAQ->andWhere($tableName . '.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
+        }
+        
+        if (isset($params['perference'])) {
+            $modelAQ->andWhere($tableName . '.perference =:perference', [':perference' => $params['perference']]);
         }
         
         if (isset($params['joinStudyCenter'])) {
