@@ -165,6 +165,24 @@ class StudentEservice extends BaseStudentEservice
         }
     }
     
+    public static function changeSubjects($model, $studentId){
+         //Find Previous Subject and Delete
+        $params = [
+            'resultCount' => ModelCache::RETURN_ONE,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'subjectCode' => $model->previous_details
+        ];
+        $studentSubject = \common\models\StudentSubject::findByStudentId($studentId, $params);
+        if (!empty($studentSubject)) {
+            $studentSubject->delete();
+        }
+        // Save New Subject
+        $data = array();
+        $data['studentId'] = $studentId;
+        $data['subjectCode'] = $model->updated_details;
+        StudentSubject::saveRecord($data);
+    }
+    
     private static function sendReceiptEmail($studentEserviceId, $eserviceId){
         if(in_array($eserviceId, array(Eservice::PASS_CERTIFICATE, Eservice::PROVISIONAL_CERTIFICATE, Eservice::MARK_SHEET, Eservice::MIGRATION_CERTIFICATE, Eservice::IDENTITY_CARD))){
             Yii::$app->email->sendDuplicateDocumentSuccessEmail($studentEserviceId);
