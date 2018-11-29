@@ -1,12 +1,14 @@
 
 <?php
-$studyCenters = common\models\StudyCenter::getStudyCenterDropdown();
+$studyCenters = common\models\StudyCenter::getStudyCenterDropdown([
+    'districtCode' => $student->district_code
+]);
 ?>
 <div class="modal-dialog">
     <div class="modal-content">
         <div class="modal-header">
             <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-            <h4 class="modal-title">Student AI Center(s)</h4>
+            <h4 class="modal-title">Student AI Center(s)- <?= \common\models\location\District::getName($student->district_code) ?></h4>
         </div>
         <div class="modal-body">
             <div class="form-group">

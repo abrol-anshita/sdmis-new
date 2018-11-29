@@ -14,7 +14,7 @@ if(!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
 <div class="clearfix"></div>
 <div class="is__review-section--title has-margin-top-10"><span class="text">Study Center Details
     <?php if ($updateOrDelete): ?>
-        <a href="javascript:;" class="link-blue updateStudyCenter pull-right" data-guid="<?= $model->guid ?>"><i class="fa fa-edit"></i></a>
+        <a href="javascript:;" class="link-blue loadStudyCenter pull-right" data-guid="<?= $model->guid ?>"><i class="fa fa-edit"></i></a>
     <?php endif; ?>
 </span>
 </div> 

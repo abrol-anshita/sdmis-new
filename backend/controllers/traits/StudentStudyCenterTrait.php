@@ -42,7 +42,7 @@ trait StudentStudyCenterTrait
         $template = $this->renderPartial('/layouts/partials/_study-center-modal', [
             'student' => $model,
             'selectedStudyCenters' => $studentStudyCenters,
-            'availableStudyCenters' => $sheetAvailableStudyCenters
+            'availableStudyCenters' => $sheetAvailableStudyCenters,
         ]);
 
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);

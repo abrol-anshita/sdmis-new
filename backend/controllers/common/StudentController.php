@@ -303,7 +303,8 @@ class StudentController extends \backend\controllers\AdminController
     {
 
         if (!\Yii::$app->user->hasAdminRole() 
-                && !\Yii::$app->user->hasSubAdminRole() && !\Yii::$app->user->hasOnDemandMakerRole()) {
+                && !\Yii::$app->user->hasSubAdminRole() && !\Yii::$app->user->hasOnDemandMakerRole()
+                && !\Yii::$app->user->hasMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 

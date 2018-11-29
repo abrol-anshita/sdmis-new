@@ -434,7 +434,7 @@ var CommonStudentController = (function ($) {
             });
         },
         loadStudyCenter: function () {
-            $('.updateStudyCenter').on('click', function (e) {
+            $('.loadStudyCenter').on('click', function (e) {
                 e.preventDefault();
                 var elem = $(this);
                 var guid = elem.data('guid');
