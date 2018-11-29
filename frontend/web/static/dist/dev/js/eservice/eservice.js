@@ -12,6 +12,7 @@ EserviceController.CreateUpdate = (function ($) {
         checkEnrollmentNo();
         checkFeeChange();
         locateStudyCenter();
+        checkSubject();
         prev_dob = $(".previous_dob").val();
         start_date = $(".start_date").val();
         end_date = $(".end_date").val();
@@ -24,7 +25,24 @@ EserviceController.CreateUpdate = (function ($) {
         });
     };
     
-   
+   function checkSubject()
+   {
+       $('.new_subject').on('change', function () {
+            var subjectCode = $(this).val();
+            if (!subjectCode) {
+                return;
+            }
+            var id = $(this).attr('id');
+            $('.new_subject').each(function () {
+                if (id !== $(this).attr('id') && $(this).val() == subjectCode) {
+                    alert('You have already selected this subject');
+                    $('#' + id).val('');
+                    $('#' + id).trigger("chosen:updated");
+                    return false;
+                }
+            });
+        });
+   }
         
     function checkEnrollmentNo()
     {

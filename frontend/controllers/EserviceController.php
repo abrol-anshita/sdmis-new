@@ -21,7 +21,7 @@ class EserviceController extends AppController
     {
 
         $parentAction = parent::beforeAction($action);
-        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 0 && !in_array($action->id, ['add-subject', 'duplicate-document', 'get-address', 'eservice-payment-receipt', 'update-details','other-details-change', 'photograph-change', 'update-dob', 'change-fees', 'change-study-center', 'get-study-center'])) {
+        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 0 && !in_array($action->id, ['add-subject', 'duplicate-document', 'get-address', 'eservice-payment-receipt', 'update-details','other-details-change', 'photograph-change', 'update-dob', 'change-fees', 'change-study-center', 'get-study-center', 'change-subject'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
 
@@ -796,6 +796,48 @@ class EserviceController extends AppController
                 'message' => 'No study centers found for this district'
             ];
         }
+    }
+    
+    public function actionChangeSubject(){
+        $streamCode = Yii::$app->student->identity->stream_code;
+        if ($streamCode == \common\models\Stream::STREAM_2CODE) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+        $payStatus = Yii::$app->student->identity->pay_status;
+        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+        //$model = new \common\models\Eservice;
+        $model = new \frontend\models\eservices\ChangeSubject;
+        $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
+        $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
+        $tocSubjects = [];
+        if ($previousSubjects !== NULL) {
+            foreach ($previousSubjects as $value) {
+                $tocSubjects[$value['subject_code']] = $value['subject_name']. '-'. $value['subject_code'];
+            }
+        }
+        
+        if (Yii::$app->request->isPost) {
+            $postParams = Yii::$app->request->post();
+            $changedSubjects = $postParams['Subjects'];
+            foreach($changedSubjects as $key => $val){
+                if(isset($val['new_subject']) && !empty($val['new_subject'])){
+                    $new_subject =  $val['new_subject'];
+                    $prev_subject = $val['prev_subject'];
+                }
+            }
+        }
+        return $this->render('change-subject', [
+                    'subjects' => $alreadyRegisteredSubjects,
+                    'previousSubjects' => $previousSubjects,
+                    'tocSubjects' => $tocSubjects,
+                    'model' => $model
+        ]);
+    }
+    
+    private function _changeSubject($newSubject, $prevSubject, $studentId){
+        
     }
 
 }
