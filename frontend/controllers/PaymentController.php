@@ -1082,6 +1082,11 @@ class PaymentController extends HomeController
          Yii::$app->session->remove('eserviceParams');
     }
     
+    /**
+     * csc connect
+     * @return type
+     * @throws AppException
+     */
     public function actionCscConnect()
     {
         if(Yii::$app->request->isPost){
@@ -1100,6 +1105,13 @@ class PaymentController extends HomeController
         return $this->redirect($url);
     }
     
+    /**
+     * csc connect response
+     * @param type $code
+     * @param type $state
+     * @return type
+     * @throws AppException
+     */
     public function actionCscConnectResponse($code, $state)
     {
         if (empty($code) || empty($state)) {
@@ -1146,7 +1158,7 @@ class PaymentController extends HomeController
     }
     
     /**
-     * Performs payu process
+     * Performs csc payment process
      * @return type
      * @throws \components\exceptions\AppException
      */
@@ -1237,7 +1249,7 @@ class PaymentController extends HomeController
     }
     
     /**
-     * Handles Payu Success Response
+     * Handles csc Success Response
      * @return type
      * @throws \components\exceptions\AppException
      */
@@ -1320,7 +1332,7 @@ class PaymentController extends HomeController
     
     
     /**
-     * Handles Payu Failed Response
+     * Handles csc Failed Response
      * @return type
      * @throws \components\exceptions\AppException
      */
