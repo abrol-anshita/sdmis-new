@@ -9,7 +9,7 @@ $this->registerJs('RegistrationController.createUpdate();');
 ?>
 <?php
 $form = ActiveForm::begin([
-            'action' => ['/payment/csc-connect'],
+            'action' => ['/payment/payu-payment'],
             'id' => 'ReviewDetailForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
@@ -454,6 +454,7 @@ $form = ActiveForm::begin([
                                         </label>
                                     </div>
                                 </li>
+                                <?php if(Yii::$app->student->identity->id == '588408'): ?>
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
@@ -462,6 +463,7 @@ $form = ActiveForm::begin([
                                         </label>
                                     </div>
                                 </li>
+                                <?php endif; ?>
                             </ul>
 
                             <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
