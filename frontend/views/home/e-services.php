@@ -25,6 +25,11 @@ $this->title = 'Student Eservices';
                                                     </thead>
                                                     <tbody>
                                                         <?php foreach ($eservices as $eservice): ?>
+                                                            <?php if ($eservice['id'] == common\models\Eservice::CHANGE_SUBJECT 
+                                                                    && (Yii::$app->student->identity->stream_code ==  \common\models\Stream::STREAM_1CODE 
+                                                                    || Yii::$app->student->identity->stream_code ==  \common\models\Stream::STREAM_2CODE )) {
+                                                                        continue; 
+                                                                    }?>
                                                             <tr>
                                                                 <td><?= $eservice['title']; ?></td>
                                                                 <td><?= number_format($eservice['fee'], 2); ?></td>

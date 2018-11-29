@@ -370,6 +370,10 @@ class StudentEserviceController extends AdminController
             $subjectCodes[] = $model->updated_details;
             StudentEservice::addSubjects($subjectCodes, $model->student_id);
         }
+        
+         if($model->eservice_id == \common\models\Eservice::CHANGE_SUBJECT ){
+            StudentEservice::changeSubjects($model, $model->student_id);
+        }
     }
     
     private function _allocateStudyCenter($model, $studentModel){

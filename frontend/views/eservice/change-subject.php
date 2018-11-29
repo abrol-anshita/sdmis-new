@@ -18,7 +18,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
 <div class="container">
     <div class="row">
         <div class="col-12">
-            <div class="is__section-head">Add Subject Form For Stream <?= Yii::$app->student->identity->stream_code ?> | 
+            <div class="is__section-head">Change Subject Form For Stream <?= Yii::$app->student->identity->stream_code ?> | 
                 <?= \common\models\Course::getNameByCode(Yii::$app->student->identity->course_code) ?></div>
             <?= $this->render('/layouts/partials/flash-message.php') ?>
            <?php if (Yii::$app->student->identity->existing_learner == 1) {
@@ -95,6 +95,10 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                         <table class="table table-bordered table-responsive"> 
                                             <tbody>
                                                  <?php $i = 1; ?>
+                                                <tr>
+                                                    <td>Already Registered Subject</td>
+                                                    <td>Choose New Subject to change</td>
+                                                </tr>
                                                 <?php foreach ($subjects as $key => $subject): ?>
                                                     <tr>
                                                         <td><?php echo $subject; ?></td> 

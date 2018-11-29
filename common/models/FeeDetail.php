@@ -206,7 +206,8 @@ class FeeDetail extends BaseFeeDetail
             self::CHANGE_CATEGORY_FEE => 'Change Category Fee',
             self::CHANGE_DISABILITY_FEE=>'Change Disability Fee',
             self::CHANGE_GENDER_FEE => 'Change Gender Fee',
-            self::CHANGE_STUDY_CENTER => 'Change Study Center Fee'
+            self::CHANGE_STUDY_CENTER => 'Change Study Center Fee',
+            self::CHANGE_SUBJECT => 'Change Subject'
         ];
     }
 }

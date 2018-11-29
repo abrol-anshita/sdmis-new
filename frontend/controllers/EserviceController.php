@@ -800,7 +800,7 @@ class EserviceController extends AppController
     
     public function actionChangeSubject(){
         $streamCode = Yii::$app->student->identity->stream_code;
-        if ($streamCode == \common\models\Stream::STREAM_2CODE) {
+        if ($streamCode == \common\models\Stream::STREAM_2CODE || $streamCode == \common\models\Stream::STREAM_1CODE) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         $payStatus = Yii::$app->student->identity->pay_status;
@@ -817,16 +817,86 @@ class EserviceController extends AppController
                 $tocSubjects[$value['subject_code']] = $value['subject_name']. '-'. $value['subject_code'];
             }
         }
-        
+        $tocSubjectsCount = count($previousSubjects);
+        $existingSubjectsCount = count($alreadyRegisteredSubjects);
         if (Yii::$app->request->isPost) {
             $postParams = Yii::$app->request->post();
-            $changedSubjects = $postParams['Subjects'];
-            foreach($changedSubjects as $key => $val){
-                if(isset($val['new_subject']) && !empty($val['new_subject'])){
-                    $new_subject =  $val['new_subject'];
-                    $prev_subject = $val['prev_subject'];
-                }
+            $subjects = $postParams['Subjects'];
+            $eserviceId = Eservice::CHANGE_SUBJECT;
+            if (empty($postParams['paymentMethod'])) {
+                $this->setErrorMessage('Before payment please select a payment method.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
             }
+            
+//            if( Yii::$app->student->identity->stream_code == \common\models\Stream::STREAM_1CODE){
+//            // Checking Maximum Limit of the Group
+//                foreach($subjects as $key => $val ){
+//                    if(isset($val['subjects']) && count($val['subjects']) > $val['max_limit'] ){
+//                        $this->setErrorMessage("Subjects Choosen in a Group can't be more than Subjects Available");
+//                        return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
+//                    }
+//
+//                }
+//            }
+                
+            $temp = $this->_getChangeSubject($subjects);
+            $newSubjectsCount = count($temp);
+            
+            $mainSubjectsCount = $existingSubjectsCount + $newSubjectsCount - $newSubjectsCount;
+            // Check Total Subjects Validation
+            if (!$this->_checkMaximumSubjectValidation($mainSubjectsCount, $tocSubjectsCount)) {
+                //$this->setErrorMessage('You can\'t  apply more than 7 subjects including TOC subjects');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
+            }
+            $registeredSubjectCodes = array_keys($alreadyRegisteredSubjects);
+            $tocSubjectCodes = ArrayHelper::getColumn($previousSubjects, 'subject_code');
+            $newSubjectCodes = ArrayHelper::getColumn($temp, 'new_subject_id');
+            
+            $commonSubjects = array_intersect($registeredSubjectCodes, $newSubjectCodes);
+            if (count($commonSubjects) > 0) {
+                $this->setErrorMessage('You have aleady registered for these subjects');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
+            }
+
+            $commonTocSubjects = array_intersect($tocSubjectCodes, $newSubjectCodes);
+            if (count($commonTocSubjects) > 0) {
+                $this->setErrorMessage('You have aleady taken TOC of these subjects');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
+            }
+            
+            if ($newSubjectsCount == 0) {
+                $this->setErrorMessage('Choose at least one subject to change');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
+            }
+            $noOfUnits = count($newSubjectCodes);
+            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+            
+            // Save Student Fee & Student Fee Detail
+            $feesData = array();
+            $feesData['totalFees'] = $eserviceFees['totalFees'];
+            $feesData[\common\models\FeeDetail::CHANGE_SUBJECT] = $eserviceFees['eservice_fee'];
+            // Saving in EserviceDetails in Session
+            foreach ($temp as $key => $val) {
+                $arr = array();
+                $arr['eservice_id'] = $eserviceId;
+                $arr['student_id'] = $val['student_id'];
+                $arr['updated_details'] = $val['new_subject_id'];
+                $arr['previous_details'] = $val['prev_subject_id'];
+                $studentEservices[] = $arr;
+            }
+            
+            $feesData['otherDetails'] = json_encode($studentEservices);
+            $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+            $params['student_fee_id'] = $studentFeeId;
+            $params['no_of_units'] = $noOfUnits;
+            $params['payment_method'] = $postParams['paymentMethod'];
+            $params['fees'] = $eserviceFees['totalFees'];
+            if (!Yii::$app->session->getIsActive()) {
+                Yii::$app->session->open();
+            }
+            Yii::$app->session['eserviceParams'] = $params;
+            Yii::$app->session->close();
+            $this->redirect('/payment/payu-eservice-payment');
         }
         return $this->render('change-subject', [
                     'subjects' => $alreadyRegisteredSubjects,
@@ -836,8 +906,17 @@ class EserviceController extends AppController
         ]);
     }
     
-    private function _changeSubject($newSubject, $prevSubject, $studentId){
-        
+    private function _getChangeSubject($subjects){
+        $temp = array();
+        foreach ($subjects as $subject) {
+            if (isset($subject['new_subject']) && !empty($subject['new_subject'])) {
+                $temp[] = array(
+                    "student_id" => Yii::$app->student->identity->id,
+                    "new_subject_id" => $subject['new_subject'],
+                    "prev_subject_id" => $subject['prev_subject']
+                );
+            }
+        }
+        return $temp;
     }
-
 }
