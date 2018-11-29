@@ -91,7 +91,21 @@ trait StudentStudyCenterTrait
                     'perference' => count($studentStudyCenter) + $i
                 ];
 
-                (new StudentStudyCenter)->saveStudyCenter($data);
+                if ((new StudentStudyCenter)->saveStudyCenter($data) && $data['perference'] === 1) {
+
+                    $seatsParams = [
+                        'academicYearCode' => $model->academic_year_code,
+                        'streamCode' => $model->stream_code,
+                        'blockCode' => $model->block_code,
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                    ];
+
+                    $studyCenterSeatModel = StudyCenterSeat::findByStudyCenterId($studyCenterModel['id'], $seatsParams);
+                    if ($studyCenterSeatModel !== NULL) {
+                        $studyCenterSeatModel->preference1 = new \yii\db\Expression('preference1+1');
+                        $studyCenterSeatModel->save(TRUE, ['preference1']);
+                    }
+                }
                 $i++;
             }
         }
@@ -123,7 +137,11 @@ trait StudentStudyCenterTrait
         if (empty($studentStudyCenter)) {
             throw new \components\exceptions\AppException("Oops! You trying to delete student study center doesn't exist.");
         }
-
+        
+        if ($studentStudyCenter['perference'] === 1) {
+            throw new \components\exceptions\AppException("You can not delete 1st preference study center.");
+        }
+        
         $update = FALSE;
         $total = StudentStudyCenter::findByStudentId($model->id, ['countOnly' => TRUE]);
         if ($total !== $studentStudyCenter['perference']) {
@@ -131,12 +149,13 @@ trait StudentStudyCenterTrait
         }
 
         try {
-
+            
+            //Delete Student Study Center
             StudentStudyCenter::deleteAll('student_id =:studentId AND study_center_id =:studyCenterId', [
                 ':studentId' => $model->id,
                 ':studyCenterId' => $postParams['studyCenterId']
             ]);
-
+            
             if ($update) {
                 StudentStudyCenter::updateAll(['perference' => new \yii\db\Expression('perference-1')], 'student_id =:studentId AND study_center_id =:studyCenterId AND perference > :perference', [
                     ':studentId' => $model->id,
@@ -154,6 +173,7 @@ trait StudentStudyCenterTrait
 
     public function actionPreference()
     {
+        die;
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }

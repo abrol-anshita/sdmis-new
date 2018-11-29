@@ -38,13 +38,16 @@ if(!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
                         ?>
                         <tr>
                             <td><?= $i ?></td>
-                            <td><a href="javascript:;" class="link-blue updatePreference" data-guid="<?= $model->guid ?>" data-id="<?= $center['study_center_id'] ?>"><?= $center->studyCenter->code ?></a></td>
+                            <td><?= $center->studyCenter->code ?></td>
                             <td><?= $center->studyCenter->stateCode->name ?></td>
                             <td><?= $center->studyCenter->districtCode->name ?></td>
                             <td><?= $center->studyCenter->name ?></td>
                             <td><?= $center->studyCenter->address1 ?></td>
-                            <?php if ($updateOrDelete): ?>
+                            <?php if ($updateOrDelete && $center->perference !== 1): ?>
                                 <td><a href="javascript:;" class="deleteStudyCenter" style="color:#e73c51" data-guid="<?= $model->guid ?>" data-id="<?= $center['study_center_id'] ?>"><i class="fa fa-trash"></i></a></td>
+                            <?php endif; ?>
+                            <?php if ($updateOrDelete && $center->perference == 1): ?>
+                                <td>&nbsp;</td>
                             <?php endif; ?>
                         </tr>
                         <?php
