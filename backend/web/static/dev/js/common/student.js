@@ -6,6 +6,61 @@ var CommonStudentController = (function ($) {
         createUpdate: function () {
             CommonStudentController.CreateUpdate.init();
         },
+        rejectApprovedAdmission: function () {
+            $('.rejectApprovedAdmission').on('click', function () {
+                var elem = $(this);
+
+                var guid = $(elem).closest('.dropdown-menu').data('guid');
+                if (typeof guid === 'undefined' || guid === '') {
+                    return;
+                }
+                
+                var  message = '<div class="form-group has-margin-top-20">'+
+                    '<textarea class="form-conrol message" placeholder="Write a message..."></textarea>'+
+                '</div>';
+                
+                bootbox.confirm({
+                    title: "Reject Admission",
+                    message: message,
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Reject',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            var message = $('.message').val();
+                            $.ajax({
+                                type: 'POST',
+                                url: baseHttpPath + '/student/reject-admission',
+                                dataType: 'json',
+                                data: {guid: guid, message: message, _csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        window.location = window.location;
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    $().showScreenLoader();
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    $().hideScreenLoader();
+                                }
+                            });
+                        }
+                    }
+                });
+            });
+        },
         queueTransaction: function() {
            
           $('.queueTransaction').on('click', function(e) {
@@ -204,7 +259,7 @@ var CommonStudentController = (function ($) {
 
                     $.ajax({
                         type: 'POST',
-                        url: baseHttpPath + '/' + url + '/reject-admission',
+                        url: baseHttpPath + '/' + url + '/reject-application',
                         dataType: 'json',
                         data: {studentGuid: guid, reason: message, _csrf: yii.getCsrfToken()},
                         success: function (data, textStatus, jqXHR) {
@@ -748,6 +803,8 @@ CommonStudentController.CreateUpdate = (function ($) {
         CommonStudentController.loadStudyCenter();
         CommonStudentController.updateStudyCenterPostition();
         CommonStudentController.deleteStudyCenter();
+        
+        CommonStudentController.rejectApprovedAdmission();
 
         $('.reset').on('click', function () {
             $('.chzn-select').val('').trigger('chosen:updated');

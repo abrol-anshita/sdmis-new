@@ -200,19 +200,21 @@ class Enrollment
                     StudyCenterSeat::updateAll([
                         'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
                         'preference1' => new \yii\db\Expression('preference1-1')
-                            ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+                            ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode AND academic_year_code =:academicYearCode', [
                         ':studyCenterId' => $studyCenterModel['study_center_id'],
                         ':streamCode' => $studentModel->stream_code,
                         ':blockCode' => $studentModel->block_code,
+                        ':academicYearCode' => $studentModel->academic_year_code
                     ]);
                 }
                 else {
                     StudyCenterSeat::updateAll([
                         'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
-                            ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+                            ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode AND academic_year_code =:academicYearCode', [
                         ':studyCenterId' => $studyCenterModel['study_center_id'],
                         ':streamCode' => $studentModel->stream_code,
                         ':blockCode' => $studentModel->block_code,
+                        ':academicYearCode' => $studentModel->academic_year_code
                     ]);
                 }
 
