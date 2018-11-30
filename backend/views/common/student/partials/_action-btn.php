@@ -22,9 +22,7 @@ $streamCodes = [
         <?php else: ?>
             <a href="javascript:void(0);" class="button blue small pull-right verifyAdmission" data-guid='<?= $model->guid ?>'> Verify Admission</a>
             <a href="javascript:void(0);" class="button red small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</a>
-            
             <a href="javascript:void(0);" class="button grey small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</a>
-
         <?php endif; ?>
     </div>
 <?php endif; ?>
@@ -153,3 +151,4 @@ $streamCodes = [
         <?php endif; ?>
     </div>
 <?php endif; ?>
+

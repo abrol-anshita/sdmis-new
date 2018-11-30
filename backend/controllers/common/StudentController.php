@@ -488,8 +488,61 @@ class StudentController extends \backend\controllers\AdminController
         }
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
-
+    
+    /**
+     * block Admission Paramentaly due to improper activity & duplicate application
+     * 
+     */
     public function actionRejectAdmission()
+    {
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['guid']) || empty($postParams['guid'])) {
+            throw new \components\exceptions\AppException("Oops! You trying to update student doesn't exist.");
+        }
+
+        if (!Yii::$app->user->hasMakerRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $model = $this->findByModel($postParams['guid']);
+        $this->__validateAccess($model);
+        
+        if ($model->application_status != Student::APPLICATION_STATUS_APPROVED &&
+                $model->application_status != Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
+            throw new \components\exceptions\AppException("Sorry, Student admission is not confirmed.");
+        }
+
+        
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+
+        try {
+
+            Student::rejectAdmission($model->id);
+            $message = !empty($postParams['message']) ? $postParams['message'] : 'Admission rejected.';
+
+            $data = [
+                'student_id' => $model->id,
+                'type' => \common\models\Notification::TYPE_REJECT_ADMISSION,
+                'message' => $message,
+                'user_created_by' => Yii::$app->user->id
+            ];
+            (new \common\models\Notification)->saveNotification($data);
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+
+    /**
+     * Reject Application due to missing documents or fees
+     * Sending notification to student regrading this
+     * 
+     * @return string
+     * @throws \components\exceptions\AppException
+     */
+    public function actionRejectApplication()
     {
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {

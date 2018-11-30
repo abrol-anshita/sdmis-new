@@ -1,5 +1,7 @@
 <?php
 
+use common\models\Student;
+
 $docParams = [
     'selectCols' => ['student_document.*', 'media.cdn_path'],
     'joinMedia' => TRUE,
@@ -93,16 +95,29 @@ $this->registerJs('CommonStudentController.createUpdate();');
                         </li>
                     <?php endforeach; ?>
                 </ul>
+            <?php else:?>
+            <p class="text-center no-data  top-padding" style="padding: 20px;">No Document(s) found.</p>
             <?php endif; ?>
             
             <?php if($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED):?>
                 <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
             <?php endif;?>
-            <?php if(!\Yii::$app->user->hasStudyCenterRole()): ?>
-            <div class="fullwidth">
-                <a class="button blue pull-left small" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank"> <i class="fa fa-list" aria-hidden="true"></i> Admin Comments </a>
+            
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary">Action</button>
+                <button type="button" class="btn btn-primary blue dropdown-toggle" data-toggle="dropdown">
+                    <span class="caret"></span>
+                </button>
+                <ul class="dropdown-menu" role="menu" data-guid="<?= $model->guid ?>">
+                    <?php if (Yii::$app->user->hasAdminRole() && $model->application_status == Student::APPLICATION_STATUS_APPROVED || $model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED): ?>
+                        <li><a href="javascript:;"  class="rejectApprovedAdmission">Permanently  Reject Admission</a></li>
+                    <?php endif; ?>
+                    <?php if (!\Yii::$app->user->hasStudyCenterRole()): ?>
+                        <li><a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>"  target="_blank">User Activity</a></li>
+                    <?php endif; ?> 
+                </ul>
             </div>
-            <?php endif; ?>
+            
             <div class="clearfix"></div>
             <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span>
                 <?php if ($model->pay_status == \common\models\Student::PAY_STATUS_PAID && $model->existing_learner !== 1):?>

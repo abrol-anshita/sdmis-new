@@ -1746,5 +1746,81 @@ class Student extends BaseStudent implements IdentityInterface
         ]);
         return $StudentPaidFees;
     }
+    
+    
+    public static function rejectAdmission($studentId)
+    {
+        $model = self::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        $studyCenterId = $model->study_center_id;
+
+        try {
+
+            $model->enrollment_no = NULL;
+            $model->application_status = Student::APPLICATION_STATUS_REJECTED;
+            if ($model->stream_code !== Stream::STREAM_1CODE && $model->stream_code !== Stream::STREAM_2CODE) {
+                $model->study_center_id = NULL;
+            }
+            if ($model->save(TRUE, ['enrollment_no', 'application_status', ['study_center_id']])) {
+
+                if ($model->stream_code !== Stream::STREAM_1CODE && $model->stream_code !== Stream::STREAM_2CODE) {
+                    self::rejectOnDemandAdmission($model->id);
+                }
+                else {
+
+                    $updateAttr['seats_consumed'] = new \yii\db\Expression('seats_consumed-1');
+                    $studentStudyCenter = StudentStudyCenter::findByStudentId($model->id, ['studyCenterId' => $studyCenterId]);
+                    if ($studentStudyCenter !== NULL && $studentStudyCenter['perference'] == 1) {
+                        $updateAttr['preference1'] = new \yii\db\Expression('preference1+1');
+                    }
+
+                    StudyCenterSeat::updateAll($updateAttr, 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode AND academic_year_code =:academicYearCode', [
+                        ':studyCenterId' => $studyCenterId,
+                        ':streamCode' => $model->stream_code,
+                        ':blockCode' => $model->block_code,
+                        ':academicYearCode' => $model->academic_year_code
+                    ]);
+                }
+            }
+        }
+        catch (\Exception $ex) {
+            throw $ex;
+        }
+
+        return true;
+    }
+
+    public static function rejectOnDemandAdmission($studentId)
+    {
+        try {
+
+            $examOnDemandModel = ExamOnDemand::findByStudentId($studentId, [
+                        'resultCount' => ModelCache::RETURN_ALL,
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+
+            if ($examOnDemandModel !== NULL) {
+                foreach ($examOnDemandModel as $examOnDemand) {
+
+                    // Remove Allocated Seat
+                    $examCalParams = [
+                        'date' => $examOnDemand->confirm_date,
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                    ];
+                    $examCenterCalendarModel = ExamCenterCalendar::findByExamCenterCode($examOnDemand->exam_center_code, $examCalParams);
+                    if ($examCenterCalendarModel !== NULL) {
+                        $examCenterCalendarModel->seats_consume = ($examCenterCalendarModel->seats_consume > 0) ? new \yii\db\Expression('seats_consume-1') : 0;
+                        $examCenterCalendarModel->save(TRUE, ['seats_consume']);
+                    }
+
+                    $examOnDemand->confirm_date = NULL;
+                    $examOnDemand->save(TRUE, ['confirm_date']);
+                }
+            }
+        }
+        catch (\Exception $ex) {
+            throw $ex;
+        }
+        return TRUE;
+    }
 
 }
