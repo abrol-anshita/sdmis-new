@@ -50,6 +50,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 </label>
             </div>
             <?= \yii\bootstrap\Html::a('Reset Password', ['/auth/request-password-reset']); ?>
+            <?= \yii\bootstrap\Html::a('login via Reference No or Enrollment No', ['/auth/other-login']); ?>
         </div>
         
         
