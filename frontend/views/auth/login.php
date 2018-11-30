@@ -50,10 +50,11 @@ $this->params['breadcrumbs'][] = $this->title;
                 </label>
             </div>
             <?= \yii\bootstrap\Html::a('Reset Password', ['/auth/request-password-reset']); ?>
+            
+        </div>
+        <div class="form-group text-center">
             <?= \yii\bootstrap\Html::a('login via Reference No or Enrollment No', ['/auth/other-login']); ?>
         </div>
-        
-        
         <?= Html::submitButton('Login', ['class' => 'button blue button--small button--block button--radius', 'name' => 'login-button']) ?>
     </form>
 </div>
