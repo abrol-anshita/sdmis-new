@@ -133,7 +133,7 @@ var ExamCenterController = (function ($) {
                 });
             });
         },
-        getDistrict: function () {
+        getDistrict: function () { 
             $('.state').on('change', function (e) {
                 e.preventDefault();
                 var elem = $(this);

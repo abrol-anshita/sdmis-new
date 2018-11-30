@@ -47,6 +47,33 @@ trait StudentStudyCenterTrait
 
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
     }
+    
+    public function actionFindStudyCenter()
+    {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $guid = Yii::$app->request->post('guid');
+        $districtCode = Yii::$app->request->post('districtCode');
+        if (empty($guid) || empty($districtCode)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        $this->__validateModelAndAccess($guid);
+
+        $district = \common\models\location\District::findByCode($districtCode);
+        if (empty($district)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        $studyCenters = \common\models\StudyCenter::getStudyCenterDropdown([
+                    'districtCode' => $district['code']
+        ]);
+
+        $template = $this->renderPartial('/common/location/_dropdown.php', ['dropdownArr' => $studyCenters, 'prompt' => 'Select AI Center']);
+        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
+    }
 
     public function actionSaveStudyCenter()
     {

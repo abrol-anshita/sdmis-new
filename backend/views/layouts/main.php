@@ -70,7 +70,7 @@ use yii\helpers\Html;
                     <span class="text">Please wait ...</span> 
                 </div> 
             </div>
-            <div class="loading__spinner-overlay"></div>
+            <div class="loading__spinner-overlay" style="z-index:999 !important;"></div>
         </div>
         <?= $this->render('partials/_javascript.php') ?>
         <?= $this->render('partials/_notification-modal.php') ?>

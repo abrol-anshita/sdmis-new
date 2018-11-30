@@ -34,6 +34,7 @@ class Enrollment
 
     public function generate($studentModel, $status, $preview = FALSE)
     {
+
         $buildStr = $this->build($studentModel);
         $enrollment = $this->buildEnrollment($studentModel, $buildStr);
         $five = substr($enrollment, -5);
@@ -50,7 +51,6 @@ class Enrollment
                 $enrollment = $buildStr . '' . $number;
             }
         }
-
         $enrollment = $this->getUniqueEnrollment($studentModel, $enrollment);
 
         //check enrollment length
@@ -232,7 +232,8 @@ class Enrollment
         if (!empty($enrollmentList)) {
             $enrollmentArr = \yii\helpers\ArrayHelper::getColumn($enrollmentList, 'enrollment');
             $range = \components\Helper::range($start, $end, 5);
-            $notUsed = sort(array_diff($range, $enrollmentArr));
+            $notUsed = (array_diff($range, $enrollmentArr));
+            sort($notUsed);
             if (!empty($notUsed)) {
                 return $notUsed[0];
             }

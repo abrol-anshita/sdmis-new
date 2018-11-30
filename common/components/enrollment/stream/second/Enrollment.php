@@ -221,7 +221,8 @@ class Enrollment
         if (!empty($enrollmentList)) {
             $enrollmentArr = \yii\helpers\ArrayHelper::getColumn($enrollmentList, 'enrollment');
             $range = \components\Helper::range($start, $end, 5);
-            $notUsed = sort(array_diff($range, $enrollmentArr));
+            $notUsed = array_diff($range, $enrollmentArr);
+            sort($notUsed);
             if (!empty($notUsed)) {
                 return $notUsed[0];
             }

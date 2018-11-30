@@ -433,7 +433,43 @@ var CommonStudentController = (function ($) {
                 }
             });
         },
-        loadStudyCenter: function () {
+        getDistrictForStudyCenter: function () { 
+            $('.state').on('change', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var statecode = elem.val();
+                if (statecode === "") {
+                    $(".district").val('');
+                    $(".district").trigger("chosen:updated");
+                    return;
+                }
+
+                $.ajax({type: 'post',
+                    url: baseHttpPath + '/common/location/get-district',
+                    dataType: 'json',
+                    data: {statecode: statecode, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $(".district").html(data.template);
+                            $(".district").trigger("chosen:updated");
+                            
+                            $(".firstStudyCenter, .secondStudyCenter, .thirdStudyCenter").val("");
+                            $(".firstStudyCenter, .secondStudyCenter, .thirdStudyCenter").trigger("chosen:updated");
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $.fn.ShowFlashMessages({type: 'error', message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                        $.fn.showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $.fn.hideScreenLoader();
+                    }
+                });
+            });
+        },
+        loadStudyCenter: function () { 
             $('.loadStudyCenter').on('click', function (e) {
                 e.preventDefault();
                 var elem = $(this);
@@ -453,7 +489,38 @@ var CommonStudentController = (function ($) {
                             $('#studyCenterModal').modal('show');
                             $(".chzn-select").chosen({width: '100%'});
                             
-                            $('.updateStudyCenter').off().on('click', function (e) {
+                            CommonStudentController.getDistrictForStudyCenter();
+                            
+                            $('.district').off('change', '.district').on('change', function (e) {
+                                e.preventDefault();
+                                var districtCode = $(this).val();
+
+                                $.ajax({
+                                    type: 'POST',
+                                    url: baseHttpPath + '/student/find-study-center',
+                                    dataType: 'json',
+                                    data: {guid: guid, districtCode: districtCode, _csrf: yii.getCsrfToken()},
+                                    success: function (data, textStatus, jqXHR) {
+                                        if (data.success == "1") {
+                                            $('#studyCenterModal').find('.firstStudyCenter').html(data.template);
+                                            $('#studyCenterModal').find('.secondStudyCenter').html(data.template);
+                                            $('#studyCenterModal').find('.thirdStudyCenter').html(data.template);
+                                            $(".firstStudyCenter, .secondStudyCenter, .thirdStudyCenter").trigger("chosen:updated");
+                                        }
+                                    },
+                                    error: function (jqXHR, textStatus, errorThrown) {
+                                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                    },
+                                    beforeSend: function (jqXHR, settings) {
+                                        $.fn.showScreenLoader();
+                                    },
+                                    complete: function (jqXHR, textStatus) {
+                                        $.fn.hideScreenLoader();
+                                    }
+                                });
+                            });
+                            
+                            $('.updateStudyCenter').off('click', '.updateStudyCenter').on('click', function (e) {
                                 e.preventDefault();
 
                                 var obj = $(this).closest('.modal-content');
