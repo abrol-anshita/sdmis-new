@@ -242,6 +242,11 @@ class AdminSidebarWidget extends Widget
                     ],
                 ]
             ],
+            'student-eservices' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => Url::toRoute(['/ondemand/eservice-checker']),
+                'name' => 'Student E-Services',
+            ],
         ];
     }
     
@@ -303,6 +308,12 @@ class AdminSidebarWidget extends Widget
                     ],
                 ]
             ],
+            'student-eservices' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => Url::toRoute(['/ondemand/eservice-maker']),
+                'name' => 'Student E-Services',
+            ],
+           
         ];
     }
     

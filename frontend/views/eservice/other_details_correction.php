@@ -43,7 +43,7 @@ $form = ActiveForm::begin([
                                                 }elseif($type == common\models\Eservice::GENDER_CHANGE){
                                                     $list = \frontend\models\RegistrationForm::getGender(); 
                                                 }else{
-                                                    $list = \frontend\models\RegistrationForm::getListTypeDropdown($type);
+                                                    $list = \common\models\ListType::getListTypeDropdown($type);
                                                 }
                                             ?>
                                             <?=

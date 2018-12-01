@@ -807,9 +807,9 @@ class EserviceController extends AppController
         }
     }
     
-    public function actionChangeSubject(){
+    public function actionChngeSubject(){
         $streamCode = Yii::$app->student->identity->stream_code;
-        if ($streamCode == \common\models\Stream::STREAM_2CODE || $streamCode == \common\models\Stream::STREAM_1CODE) {
+        if ($streamCode == \common\models\Stream::STREAM_2CODE  || $streamCode == \common\models\Stream::STREAM_1CODE ) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         $payStatus = Yii::$app->student->identity->pay_status;
@@ -907,7 +907,7 @@ class EserviceController extends AppController
             Yii::$app->session->close();
             $this->redirect('/payment/payu-eservice-payment');
         }
-        return $this->render('change-subject', [
+        return $this->render('chnge-subject', [
                     'subjects' => $alreadyRegisteredSubjects,
                     'previousSubjects' => $previousSubjects,
                     'tocSubjects' => $tocSubjects,
@@ -927,5 +927,114 @@ class EserviceController extends AppController
             }
         }
         return $temp;
+    }
+    
+    public function actionChangeSubject(){
+        $streamCode = Yii::$app->student->identity->stream_code;
+        if ($streamCode == \common\models\Stream::STREAM_3CODE || $streamCode == \common\models\Stream::STREAM_4CODE) {
+           //throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+        $payStatus = Yii::$app->student->identity->pay_status;
+        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+        
+        $model = new \frontend\models\eservices\ChangeSubject;
+        $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
+        $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
+        $tocSubjects = [];
+        if ($previousSubjects !== NULL) {
+            foreach ($previousSubjects as $value) {
+                $tocSubjects[$value['subject_code']] = $value['subject_name']. '-'. $value['subject_code'];
+            }
+        }
+        $tocSubjectsCount = count($previousSubjects);
+        $existingSubjectsCount = count($alreadyRegisteredSubjects);
+        if (Yii::$app->request->isPost) {
+            $postParams = Yii::$app->request->post();
+            $newSubjectCode = $postParams['new_subject'];
+            $previousSubjectCode = $postParams['previous_subject'];
+            
+            if ($streamCode == \common\models\Stream::STREAM_1CODE){
+                $this->_checkCourseGroupValidation($newSubjectCode, $previousSubjectCode);
+            }
+            $eserviceId = Eservice::CHANGE_SUBJECT;
+            if (empty($postParams['paymentMethod'])) {
+                $this->setErrorMessage('Before payment please select a payment method.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
+            }
+           
+            $registeredSubjectCodes = array_keys($alreadyRegisteredSubjects);
+            $tocSubjectCodes = ArrayHelper::getColumn($previousSubjects, 'subject_code');
+            
+            if(in_array($newSubjectCode, $registeredSubjectCodes)){
+                $this->setErrorMessage('You have aleady registered for this subject');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
+            }
+            
+            if(in_array($newSubjectCode, $tocSubjectCodes)){
+                $this->setErrorMessage('You have aleady taken TOC of this subject');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
+            }
+            
+            $noOfUnits = 1;
+            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+            
+            // Save Student Fee & Student Fee Detail
+            $feesData = array();
+            $feesData['totalFees'] = $eserviceFees['totalFees'];
+            $feesData[\common\models\FeeDetail::CHANGE_SUBJECT] = $eserviceFees['eservice_fee'];
+            // Saving in EserviceDetails in Session
+            
+            $arr = array();
+            $arr['eservice_id'] = $eserviceId;
+            $arr['student_id'] = $this->studentId;
+            $arr['updated_details'] = $newSubjectCode;
+            $arr['previous_details'] = $previousSubjectCode;
+            $studentEservices[] = $arr;
+            
+            
+            $feesData['otherDetails'] = json_encode($studentEservices);
+            $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+            $params['student_fee_id'] = $studentFeeId;
+            $params['no_of_units'] = $noOfUnits;
+            $params['payment_method'] = $postParams['paymentMethod'];
+            $params['fees'] = $eserviceFees['totalFees'];
+            if (!Yii::$app->session->getIsActive()) {
+                Yii::$app->session->open();
+            }
+            Yii::$app->session['eserviceParams'] = $params;
+            Yii::$app->session->close();
+            $this->redirect('/payment/payu-eservice-payment');
+        }
+        return $this->render('change-subject', [
+                    'subjects' => $alreadyRegisteredSubjects,
+                    'previousSubjects' => $previousSubjects,
+                    'tocSubjects' => $tocSubjects,
+                    'model' => $model,
+        ]);
+    }
+    
+    private function _checkCourseGroupValidation($newSubjectCode, $previousSubjectCode){
+        $courseGroupNewSubject = \common\models\CourseGroupSubject::getCode($newSubjectCode);
+        $courseGroupPrevSubject = \common\models\CourseGroupSubject::getCode($previousSubjectCode);
+        $studentSubjectsByCourseGroup = \common\models\StudentSubject::getStudentSubjectByCourseGroup($this->studentId);
+        $courseGroup = \common\models\CourseGroup::findById($courseGroupNewSubject);
+        if(isset($studentSubjectsByCourseGroup[$courseGroupNewSubject]) && !empty($studentSubjectsByCourseGroup[$courseGroupNewSubject])){
+            $studentSubjectsByCourseGroup[$courseGroupNewSubject] = $studentSubjectsByCourseGroup[$courseGroupNewSubject] + 1;
+        }else{
+            $studentSubjectsByCourseGroup[$courseGroupNewSubject] = 1;
+        }
+
+        if(isset($studentSubjectsByCourseGroup[$courseGroupPrevSubject]) && !empty($studentSubjectsByCourseGroup[$courseGroupPrevSubject])){
+            $studentSubjectsByCourseGroup[$courseGroupPrevSubject] = $studentSubjectsByCourseGroup[$courseGroupPrevSubject] - 1;
+        }
+
+        if(isset($studentSubjectsByCourseGroup[$courseGroup['id']])){
+            if($studentSubjectsByCourseGroup[$courseGroup['id']] > $courseGroup['max_limit']){
+                $this->setErrorMessage("Already selected subjects for the same Group - {$courseGroup['name']}");
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/chnge-subject']));
+            }
+        }
     }
 }
