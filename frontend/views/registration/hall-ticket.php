@@ -161,7 +161,8 @@ size:portrait;
               </table>
             </td>
             <td style="width: 18%; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left">
-                <img align="center" src="<?= yii\helpers\Url::toRoute(['/search/qrcode', 'params' => $params]);?>" />
+                <img style="margin-bottom: 4px;" align="center" src="<?= yii\helpers\Url::toRoute(['/search/qrcode', 'params' => $params]);?>" />
+                <span style="font-size: 12px; font-weight: bold; padding-left:4px;">Do not fold or temper</span>
             </td>
             <td style="width:18%;  padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; color:#000;" align="center" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
@@ -209,60 +210,49 @@ size:portrait;
         </table></td>
     </tr>
     <tr>
-      <td align="center" style="padding-bottom:5mm; text-align:center; font-size:13pt; font-weight:bold; color:#000">Important Instructions</td>
+      <td align="center" style="padding-bottom:2mm; text-align:center; font-size:13pt; font-weight:bold; color:#000">Important Instructions</td>
     </tr>
     <tr>
       <td style="padding-bottom:4mm;"><table  cellspacing="0" style="width:100%;">
           <tr>
-            <td valign="top" align="left"  style="width:5%; font-size:11pt; padding:1mm; text-align:center;">1. </td>
-            <td valign="top" align="left" style="width:95%; font-size:11pt; padding:1mm; line-height:150%;">Kindly bring your recent passport size colored photograph along with your Identity Card issued by NIOS.</td>
+            <td valign="top" align="left"  style="width:5%; font-size:8pt; padding:0mm; font-weight:bold;  text-align:center;">1. </td>
+            <td valign="middle" align="left" style="width:95%; font-size:8pt; padding:0mm; font-weight:bold; line-height:150%;">Candidate with Hall ticket without photograph will not be allowed to appear in the exam.</td>
           </tr>
           <tr>
-            <td colspan="2" style=""></td>
+              <td colspan="2" style="height: 6px;"></td>
           </tr>
           <tr>
-            <td valign="top" align="left"  style="width:5%; font-size:11pt; padding:1mm; text-align:center;">2. </td>
-            <td valign="top" align="left" style="width:95%; font-size:11pt; padding:1mm; line-height:150%;">Bring your valid photo identity proof like Aadhaar Card, passport, pan card etc.</td>
+            <td valign="top" align="left"  style="width:5%; font-size:8pt; padding:0mm; font-weight:bold; text-align:center;">2. </td>
+            <td valign="middle" align="left" style="width:95%; font-size:8pt; padding:0mm; font-weight:bold; line-height:150%;">Bring your Identity Card issued by NIOS along with a valid photo identity proof like Aadhaar Card, passport, pan card etc.</td>
+          </tr> 
+          <tr>
+              <td colspan="2" style="height: 6px;"></td>
           </tr>
           <tr>
-            <td colspan="2" style="height:0.5mm"></td>
+            <td valign="top" align="left"  style="width:5%; font-size:8pt; padding:0mm; font-weight:bold; text-align:center;">3. </td>
+            <td valign="middle" align="left" style="width:95%; font-size:8pt; padding:0mm; font-weight:bold; line-height:150%;">Carrying Mobile Phones, Cameras, bags, calculators and any other electronic gadgets etc. are not allowed in the NIOS Examination Center.</td>
+          </tr> 
+          <tr>
+              <td colspan="2" style="height: 6px;"></td>
           </tr>
           <tr>
-            <td valign="top" align="left"  style="width:5%; font-size:11pt; padding:1mm; text-align:center;">3. </td>
-            <td valign="top" align="left" style="width:95%; font-size:11pt; padding:1mm;  line-height:150%;">Kindly Bring the NIOS I Card for entering into the Examination Hall.</td>
+            <td valign="top" align="left"  style="width:5%; font-size:8pt; padding:0mm; font-weight:bold; text-align:center;">4. </td>
+            <td valign="middle" align="left" style="width:95%; font-size:8pt; padding:0mm;  font-weight:bold; line-height:150%;">Examination shall commence at 2:00 PM. The candidates must report at 1:30 PM. Candidate will not be allowed to appear in the exam if he/she reports after 2:30 PM.</td>
+          </tr> 
+          <tr>
+              <td colspan="2" style="height: 6px;"></td>
           </tr>
           <tr>
-            <td colspan="2" style="height:0.5mm"></td>
-          </tr>
+            <td valign="top" align="left"  style="width:5%; font-size:8pt; padding:0mm; font-weight:bold; text-align:center;">5. </td>
+            <td valign="middle" align="left" style="width:95%; font-size:8pt; padding:0mm;  font-weight:bold;line-height:150%;">Date and time of the practical examination may be confirmed from the examination center on the day of theory exam.</td>
+          </tr> 
           <tr>
-            <td valign="top" align="left"  style="width:5%; font-size:11pt; padding:1mm; text-align:center;">4. </td>
-            <td valign="top" align="left" style="width:95%; font-size:11pt; padding:1mm;  line-height:150%;">Carrying Mobile Phones, Cameras, bags, calculators and any other electronic gadgets etc. are not allowed in the NIOS  Examination Center.</td>
+              <td colspan="2" style="height: 6px;"></td>
           </tr>
-          
-          <tr>
-            <td colspan="2" style="height:0.5mm"></td>
-          </tr>
-          <tr>
-            <td valign="top" align="left"  style="width:5%; font-size:11pt; padding:1mm; text-align:center;">5. </td>
-            <td valign="top" align="left" style="width:95%; font-size:11pt; padding:1mm;  line-height:150%;"> Examination shall commence at 2:00 PM. The candidates must report at 1:30 PM.</td>
-          </tr>
-      
-      <tr>
-            <td colspan="2" style="height:0.5mm"></td>
-          </tr>
-      <tr>
-            <td valign="top" align="left"  style="width:5%; font-size:11pt; padding:1mm; text-align:center;">6. </td>
-            <td valign="top" align="left" style="width:95%; font-size:11pt; padding:1mm; line-height:150%;">Date and time of the pratical examination may be confirmed from the examination center on the day of theroy  exam</td>
-          </tr>
-      
-      <tr>
-            <td colspan="2" style="height:0.5mm"></td>
-          </tr>
-      <tr>
-            <td valign="top" align="left"  style="width:5%; font-size:11pt; padding:1mm; text-align:center;">7. </td>
-            <td valign="top" align="left" style="width:95%; font-size:11pt; padding:1mm; line-height:150%;"> Candidate will not be allowed to appear in the exam if he/she reports after 2:30 PM.</td>
-          </tr>
-          
+        <tr>
+            <td valign="top" align="left"  style="width:5%; font-size:8pt; padding:0mm; font-weight:bold; text-align:center;">6. </td>
+            <td valign="middle" align="left" style="width:95%; font-size:8pt; padding:0mm; font-weight:bold; line-height:150%;">Do not fold or temper the QR Code given on the Hall ticket. The QR Code will used for marking your attendance.</td>
+          </tr> 
         </table></td>
     </tr>
   </table>
