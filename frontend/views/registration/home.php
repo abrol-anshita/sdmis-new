@@ -1326,7 +1326,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                     <input hidden="true" name="stream"  value="1" type="text" />
                                                     <input hidden="true" name="is_jail"  value="1" type="text" />
                                                     <input hidden="true" name="block" value="<?= \common\models\Block::getActiveBlock(Stream::STREAM_1CODE); ?>" type="text" />
-                                                    <?= Yii::$app->student->isGuest ? Html::submitButton('Click here for Register jail learners', ['class' => 'button blue']) : '' ?>
+                                                    <?= Yii::$app->student->isGuest ? Html::submitButton('Click here to Register jail learners', ['class' => 'button blue']) : '' ?>
                                             <?php ActiveForm::end(); ?>
                                         </div>
                                     </div>
