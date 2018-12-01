@@ -930,19 +930,15 @@ class EserviceController extends AppController
     }
     
     public function actionChangeSubject(){
-       //$params['studentFeeId'] = 718432;
-       //$params['studentId'] = 564077;
-       //\common\models\StudentEservice::processAfterEServicePayment($params);exit;
-
         $streamCode = Yii::$app->student->identity->stream_code;
         if ($streamCode == \common\models\Stream::STREAM_3CODE || $streamCode == \common\models\Stream::STREAM_4CODE) {
            //throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         $payStatus = Yii::$app->student->identity->pay_status;
         if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
-           // throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
-        //$model = new \common\models\Eservice;
+        
         $model = new \frontend\models\eservices\ChangeSubject;
         $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
