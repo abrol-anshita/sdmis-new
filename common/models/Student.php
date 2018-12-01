@@ -269,6 +269,10 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName . '.reference_no =:referenceNo', [':referenceNo' => $params['referenceNo']]);
         }
         
+        if (isset($params['dateOfBirth'])) {
+            $modelAQ->andWhere($tableName . '.date_of_birth =:dateOfBirth', [':dateOfBirth' => $params['dateOfBirth']]);
+        }
+        
         // This Parameter is depricated soon please don't use it.
         if (isset($params['enrolmentNo'])) {
             $modelAQ->andWhere($tableName . '.enrollment_no =:enrolmentNo', [':enrolmentNo' => $params['enrolmentNo']]);

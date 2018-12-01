@@ -20,7 +20,11 @@ class LoginForm extends Model
     private $studentModel;
     public $captcha;
     public $otpToken;
-
+    public $reference_no;
+    public $enrollment_no;
+    public $date_of_birth;
+    
+    const SCENARIO_OTHER_LOGIN = 'other-login';
     /**
      * @inheritdoc
      */
@@ -29,6 +33,9 @@ class LoginForm extends Model
         return [
             // username and password are both required
             [['username'], 'required', 'message' => 'Username or email cannot be blank.'],
+            [['date_of_birth', 'captcha'], 'required', 'on' => self::SCENARIO_OTHER_LOGIN, 'message' => 'Date of Birth cannot be blank.'],
+            [['enrollment_no'], 'string', 'max' => 12, 'min' => 12],
+            [['reference_no'], 'string', 'max' => 11, 'min' => 11],
             [['password'], 'required'],
             [['captcha'], 'required'],
             [['captcha'], 'captcha', 
@@ -39,6 +46,12 @@ class LoginForm extends Model
             // password is validated by validatePassword()
             ['password', 'validatePassword'],
         ];
+    }
+    
+    public function scenarios() {
+        $scenarios = parent::scenarios();
+        $scenarios[self::SCENARIO_OTHER_LOGIN] = ['date_of_birth', 'captcha', 'enrollment_no', 'reference_no'];
+        return $scenarios;
     }
 
     /**
@@ -83,6 +96,20 @@ class LoginForm extends Model
         }
     }
     
+    /**
+     * Logs in a student using the provided reference or enrollment number and date of birth.
+     *
+     * @return bool whether the student is logged in successfully
+     */
+    public function otherLogin()
+    {
+        $studentModel = $this->getStudentOther();
+        if(empty($studentModel)){
+            return false;
+        }
+        return Yii::$app->student->login($studentModel, $this->rememberMe ? 3600 * 24 * 30 : 0);
+    }
+    
     public function validateOtp() 
     {
         $explodeArr = explode('_', $this->otpToken);
@@ -125,6 +152,30 @@ class LoginForm extends Model
             $this->studentModel = Student::findByUsername($this->username, $params);
         }
 
+        return $this->studentModel;
+    }
+    
+    /**
+     * Finds student by [[username number]]
+     *
+     * @return student|null
+     */
+    protected function getStudentOther()
+    {
+        $params = [
+            'isActive' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'dateOfBirth' => date('Y-m-d', strtotime($this->date_of_birth)),
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ];
+        if(!empty($this->reference_no)){
+            $params['referenceNo'] = $this->reference_no;
+        }
+        if(!empty($this->enrollment_no)){
+            $params['enrollmentNumber'] = $this->enrollment_no;
+        }
+        
+        $this->studentModel = Student::findByKeys($params);
         return $this->studentModel;
     }
 

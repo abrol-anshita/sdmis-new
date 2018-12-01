@@ -96,6 +96,39 @@ class AuthController extends AppController
             ]);
         }
     }
+    
+    /**
+     * Logs in a user via reference No or enrollment No.
+     *
+     * @return mixed
+     */
+    public function actionOtherLogin()
+    {
+        if (!Yii::$app->student->isGuest) {
+            return $this->goHome();
+        }
+        
+        
+        $model = new \frontend\models\LoginForm();
+        $model->scenario = \frontend\models\LoginForm::SCENARIO_OTHER_LOGIN;
+        
+        
+        if ($model->load(Yii::$app->request->post()) && $model->validate()) {
+            if(empty($model->reference_no) && empty($model->enrollment_no)){
+                $this->setErrorMessage('Please select either Reference No or Enrollment No');
+                return $this->refresh();
+            }
+            $result = $model->otherLogin();
+            if(!$result){
+                $this->setErrorMessage('Unable to login. Please provide the correct information');
+                return $this->refresh();
+            }
+            return $this->redirect(['home/dashboard']);
+        }
+        return $this->render('other-login', [
+                    'model' => $model,
+        ]);
+    }
 
     /**
      * Logs out the current user.

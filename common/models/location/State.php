@@ -145,6 +145,9 @@ class State extends BaseState
 
     public static function getName($code, $params = [])
     {
+        if($code == NULL){
+            return '';
+        }
         $data = self::findByCode($code, $params);
         if(!empty($data)){
             return $data['name'];
