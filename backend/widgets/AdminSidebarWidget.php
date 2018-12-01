@@ -242,6 +242,18 @@ class AdminSidebarWidget extends Widget
                     ],
                 ]
             ],
+            'student-eservices' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Student Eservices',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/ondemand/eservice-checker']),
+                        'name' => 'Paid',
+                    ],
+                ]
+            ],
         ];
     }
     
@@ -300,6 +312,18 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/ondemand/maker/toc']),
                         'name' => 'Export',
+                    ],
+                ]
+            ],
+            'student-eservices' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Student Eservices',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/ondemand/eservice-checker']),
+                        'name' => 'Paid',
                     ],
                 ]
             ],
