@@ -107,11 +107,12 @@ $this->title = 'Dashboard'
                                                 <?php if(Yii::$app->student->identity->stream_code >= \common\models\Stream::STREAM_3CODE && Yii::$app->student->identity->application_status === \common\models\Student::APPLICATION_STATUS_APPROVED ): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/hall-ticket'])?>" target="_blank">Hall Ticket</a></li>
                                                 <?php endif;  ?>
-                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/student-eservices'])?>">My E-Service Requests</a></li>
+<!--                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/student-eservices'])?>">My E-Service Requests</a></li>-->
                                             </ul>
 <!--                                            <a class="counters__wrapper__main--tile__action--item" href="javascript:;"><span class="fa fa-eye"></span>View All</a>-->
                                         </div>
                                     </div>
+                                    <?php if(Yii::$app->student->identity->pay_status === 1 && Yii::$app->student->identity->existing_learner == 0): ?>
                                     <div class="counters__wrapper__main--tile clr6">  
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
@@ -124,6 +125,7 @@ $this->title = 'Dashboard'
                                             </ul> 
                                         </div>
                                     </div>
+                                    <?php endif; ?>
                                     <?php if(Yii::$app->student->identity->pay_status && 
                                             \yii\helpers\ArrayHelper::isIn(Yii::$app->student->identity->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE])): ?>
                                     <div class="counters__wrapper__main--tile clr7"> 
