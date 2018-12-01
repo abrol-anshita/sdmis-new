@@ -10,10 +10,8 @@ use common\models\User;
  */
 class ChangeSubject extends Model
 {
-    public $subjects;
     public $previous_subject;
     public $new_subject;
-    public $correction_type;
 
 
     /**
@@ -23,6 +21,7 @@ class ChangeSubject extends Model
     {
         return [
             [['previous_subject', 'new_subject'], 'integer'],
+            [['previous_subject', 'new_subject'], 'required'],
             
         ];
     }
