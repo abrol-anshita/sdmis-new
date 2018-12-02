@@ -13,7 +13,8 @@ use yii\helpers\Url;
             <span class="ai-code"><?= $value['code']?></span>
         </div>
         <div class="ai-address">
-            <?= $value['address1']?>, <?= $value['address2']?>,  <?= $value['address3']?>
+            <?= $value['address1']?> <?= !empty($value['address2']) ? ' '.$value['address2'] : ''?>  <?= !empty($value['address3']) ? ' '. $value['address3'] : '' ?>
+            <?= !empty($value['mobile_no']) ? ' Mobile No: '.$value['mobile_no'] : ''?> <?= !empty($value['phone_no']) ? ' Phone No: '.$value['phone_no'] : ''?> <?= !empty($value['email']) ? ' Email: '.$value['email'] : ''?>
         </div>
         <div class="ai-otherinfo">
             <span class="ai-pincode"><strong>Pincode</strong> <?= $value['pincode']?></span>
