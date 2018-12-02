@@ -6,6 +6,28 @@ var CommonStudentController = (function ($) {
         createUpdate: function () {
             CommonStudentController.CreateUpdate.init();
         },
+        changeStudyCenter: function () {
+            $('.regionalCenter').on('change', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var regionalCenterCode = elem.val();
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/api/get-study-center',
+                    dataType: 'json',
+                    data: {regionalCenterCode: regionalCenterCode, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.dropdownStudyCenter').html(data.template);
+                            $('.chzn-select').trigger("chosen:updated");
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    }
+                });
+            });
+        },
         rejectApprovedAdmission: function () {
             $('.rejectApprovedAdmission').on('click', function () {
                 var elem = $(this);
@@ -60,6 +82,66 @@ var CommonStudentController = (function ($) {
                     }
                 });
             });
+        },
+        queueReference: function() {
+            
+            $('.queueReference').on('click', function(e) {
+              e.preventDefault();
+              var elem = $(this);
+              var guid = elem.data('guid');
+              if(typeof guid === "undefined" || guid === "") {
+                  return;
+              }
+              
+              bootbox.confirm({
+                title: "Confirm",
+                message: 'Do you really want to generate student reference number?',
+                className: "modal__wrapper",
+                buttons: {
+                    confirm: {
+                        label: 'Queue',
+                        className: 'button blue small'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button grey small'
+                    }
+                },
+                callback: function (result) {
+                    if (result == true) {
+                        var url = baseHttpPath + '/student/queue-reference';
+                        $.ajax({
+                            type: 'POST',
+                            url: url,
+                            dataType: 'json',
+                            data: {guid: guid, _csrf: yii.getCsrfToken()},
+                            success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        $.fn.ShowFlashMessages({
+                                            type: 'success',
+                                            message: 'Student reference rumber generation process queued successfuly.'
+                                        });
+                                    } else {
+                                        $.fn.ShowFlashMessages({
+                                            type: 'error',
+                                            message: 'Student reference rumber could not queued due to no paid transaction found or already queued.'
+                                        });
+                                    }
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                $().General_ShowErrorMessage({message: jqXHR.responseText});
+                            },
+                            beforeSend: function (jqXHR, settings) {
+                                $().showScreenLoader();
+                            },
+                            complete: function (jqXHR, textStatus) {
+                                $().hideScreenLoader();
+                            }
+                        });
+                    }
+                }
+            });
+          });
         },
         queueTransaction: function() {
            
@@ -119,7 +201,7 @@ var CommonStudentController = (function ($) {
                     }
                 }
             });
-          })
+          });
         },
         export: function () {
             $('.moreActionPerform').on('change', function (e) {
@@ -500,7 +582,7 @@ var CommonStudentController = (function ($) {
                 }
 
                 $.ajax({type: 'post',
-                    url: baseHttpPath + '/common/location/get-district',
+                    url: baseHttpPath + '/loc/get-district',
                     dataType: 'json',
                     data: {statecode: statecode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
@@ -786,6 +868,8 @@ CommonStudentController.Listing = (function ($) {
         });
         
         CommonStudentController.queueTransaction();
+        CommonStudentController.queueReference();
+        CommonStudentController.changeStudyCenter();
         CommonStudentController.export();
     };
     return {

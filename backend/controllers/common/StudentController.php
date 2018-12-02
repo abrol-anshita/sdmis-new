@@ -1200,5 +1200,40 @@ class StudentController extends \backend\controllers\AdminController
 
          return \components\Helper::outputJsonResponse(['success' => 1]);
     }
+    
+    public function actionQueueReference()
+    {
+        if (!Yii::$app->user->hasMakerRole() 
+                && !Yii::$app->user->hasOnDemandMakerRole() 
+                && !Yii::$app->user->hasSubAdminRole() 
+                && !Yii::$app->user->hasAdminRole() 
+                && !Yii::$app->user->hasNepiaMakerRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $guid = Yii::$app->request->post('guid');
+        if (empty($guid)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        $success = 0;
+        $model = $this->findByModel($guid);
+        if($model->pay_status == Student::PAY_STATUS_PAID 
+                && $model->reference_no == "" 
+                && !$model->existing_learner 
+                && $model->is_processed !== Student::IS_READY_TO_PROCESS) {
+            
+            
+            $beanstalkJobId = \common\models\BeanstalkJob::createStudentSchedulerJob(['studentData' => [$model->id]]);
+
+            $model->is_processed = Student::IS_READY_TO_PROCESS;
+            $model->beanstalk_job_id = $beanstalkJobId;
+            $model->save(TRUE, ['is_processed', 'beanstalk_job_id']);
+            $success = 1;
+            
+        }
+     
+        return \components\Helper::outputJsonResponse(['success' => $success]);
+    }
 
 }

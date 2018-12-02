@@ -46,7 +46,7 @@ class StudentSearch extends \common\models\Student
     public $part_admission;
     public $admin_action;
     public $doc_status;
-    public $is_nepia;
+    public $admission_type;
     
     public $paid = FALSE;
     public $approved = FALSE;
@@ -59,6 +59,9 @@ class StudentSearch extends \common\models\Student
     const DOC_REUPLOADED_YES = 1;
     const NO_DOCUMENT_YES = 2;
     
+    const IS_NEPIA = 1;
+    const IS_JAIL = 2;
+    
 
     /**
      * @inheritdoc
@@ -67,7 +70,7 @@ class StudentSearch extends \common\models\Student
     {
         return [
             [['name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number', 'transaction_id', 'transaction_date'], 'string'],
-            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee','part_admission', 'doc_status', 'is_nepia'], 'integer']
+            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type'], 'integer']
         ];
     }
 
@@ -100,7 +103,7 @@ class StudentSearch extends \common\models\Student
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
-                'pageSize' => Yii::$app->params['paginationLimit']
+                'pageSize' => 2, //Yii::$app->params['paginationLimit']
             ],
             'sort' => [
                 'attributes' => [
@@ -209,8 +212,11 @@ class StudentSearch extends \common\models\Student
             if ($this->unpaid) {
                 $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_UNPAID]);
             }
-            if (!empty($this->is_nepia)) {
-                $query->andWhere('student.is_nepia = :isNepia', [':isNepia' => $this->is_nepia]);
+            if (!empty($this->admission_type) && $this->admission_type == self::IS_NEPIA) {
+                $query->andWhere('student.is_nepia = :isNepia', [':isNepia' => 1]);
+            }
+            if (!empty($this->admission_type) && $this->admission_type == self::IS_JAIL) {
+                $query->andWhere('student.is_jail = :isJail', [':isJail' => 1]);
             }
         }
 
@@ -286,7 +292,22 @@ class StudentSearch extends \common\models\Student
         }
         
         if (!empty($this->study_center_id)) {
-            $query->andFilterWhere(['student.study_center_id' => $this->study_center_id]);
+
+            $studyCenterStudentIds = [];
+            $studentStudyCenter = \common\models\StudentStudyCenter::findByStudyCenterId($this->study_center_id);
+            if ($studentStudyCenter !== NULL) {
+                $studyCenterStudentIds = \yii\helpers\ArrayHelper::getColumn($studentStudyCenter, 'student_id');
+
+                $query->andFilterWhere(['or',
+                    ['student.study_center_id' => $this->study_center_id],
+                    ['IN', 'student.id', $studyCenterStudentIds]
+                ]);
+            }
+            else {
+               $query->andFilterWhere(['or',
+                    ['student.study_center_id' => $this->study_center_id],
+                ]);  
+            }
         }
             
         if (isset($this->is_toc) && $this->is_toc != null) {
@@ -366,6 +387,14 @@ class StudentSearch extends \common\models\Student
         ]);
 
         return $dataProvider;
+    }
+    
+    public static function admissionType()
+    {
+        return [
+            self::IS_NEPIA => 'Is Nepia',
+            self::IS_JAIL => 'Is Jail',
+        ];
     }
 
 }

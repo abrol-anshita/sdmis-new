@@ -39,5 +39,9 @@ return [
             ],
         ]
     ],
+    'controllerMap' => [
+        'api' => 'backend\controllers\common\ApiController',
+        'loc' => 'backend\controllers\common\LocationController',
+    ],
     'params' => $params,
 ];

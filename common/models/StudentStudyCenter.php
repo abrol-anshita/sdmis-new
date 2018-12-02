@@ -73,6 +73,12 @@ class StudentStudyCenter extends BaseStudentStudyCenter
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
     }
     
+    public static function findByStudyCenterId($studyCenterId, $params = [])
+    {
+        $params['resultCount'] = caching\ModelCache::RETURN_ALL;
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCenterId' => $studyCenterId], $params));
+    }
+    
     public static function getSelectedCenters($studentId, $params = [])
     {
         $data =  self::find()

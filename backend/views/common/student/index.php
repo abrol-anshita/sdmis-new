@@ -273,11 +273,12 @@ $this->registerJs('CommonStudentController.listing();');
                                         'transaction' => Yii::$app->user->hasAccountantRole(),
                                         'login' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                         'processPayment' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
+                                        'processReference' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() ||  Yii::$app->user->hasOnDemandMakerRole()),
                                     ],
                                     'template' => '<div class="dropdown scrolling__element--dropdown">'
                                     . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
                                     . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                    . '{view}{bookStatus}{hall-ticket}{id-card}{transaction}{print}{login}{processPayment}{delete}'
+                                    . '{view}{bookStatus}{hall-ticket}{id-card}{transaction}{print}{login}{processPayment}{processReference}{delete}'
                                     . '</ul>'
                                     . '</div>',
                                     'buttons' => [
@@ -313,6 +314,12 @@ $this->registerJs('CommonStudentController.listing();');
                                         },
                                         'processPayment' => function ($url, $model, $key) {
                                             return '<li><a href="javascript:;" class="queueTransaction" data-guid="'.$model->guid.'"><i class="icon fa fa-rocket"></i>Update Payment</a></li>';
+                                        },
+                                        'processReference' => function ($url, $model, $key) {
+                                            if($model->pay_status == Student::PAY_STATUS_PAID && $model->reference_no == "") {
+                                                return '<li><a href="javascript:;" class="queueReference" data-guid="'.$model->guid.'"><i class="icon fa fa-exchange"></i>Generate Ref Number</a></li>';
+                                            }
+                                            return '';
                                         },
                                         'delete' => function ($url, $model, $key) {
                                             return '<li class="red"><a href="' . yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]) . '" class ="deleteRecord"><i class="icon fa fa-trash"></i> Delete</a></li>';

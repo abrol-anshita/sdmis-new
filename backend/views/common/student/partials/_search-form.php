@@ -277,17 +277,15 @@ $form = yii\bootstrap\ActiveForm::begin([
                 ?>
             </li>
             <li>
-                <div class="cog-select">
-                    <?=
-                        $form->field($model, 'regional_code', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList(common\models\Regional::getRegionalCenterDropdown([
-                            'forceCache' => TRUE,
-                            'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY]), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
-                        )->label(FALSE);
-                    ?>
-                </div>
+                 <?=
+                    $form->field($model, 'regional_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\Regional::getRegionalCenterDropdown([
+                        'forceCache' => TRUE,
+                        'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY]), ['class' => 'chzn-select regionalCenter', 'prompt' => 'Select Regional Center']
+                    )->label(FALSE);
+                ?>
             </li>
         <?php endif; ?>
         <li>
@@ -316,10 +314,10 @@ $form = yii\bootstrap\ActiveForm::begin([
             <li>
                 <div class="cog-select">
                     <?=
-                        $form->field($model, 'is_nepia', [
+                        $form->field($model, 'admission_type', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList([1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Is Nepia']
+                        ->dropDownList(\common\models\search\StudentSearch::admissionType(), ['class' => 'chzn-select', 'prompt' => 'Admission Type']
                         )->label(FALSE);
                     ?>
                 </div>
@@ -332,8 +330,18 @@ $form = yii\bootstrap\ActiveForm::begin([
                     ->dropDownList(common\models\StudyCenter::getStudyCenterDropdown([
                         'forceCache' => TRUE,
                         'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
-                    ]), ['class' => 'chzn-select', 'prompt' => 'Select Study Center']
+                    ]), ['class' => 'chzn-select dropdownStudyCenter', 'prompt' => 'Select Study Center']
                     )->label(FALSE);
+                ?>
+            </li>
+            <li>
+                <?=
+                        $form->field($model, 'is_books_sent', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                                [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Book Sent']
+                        )->label(FALSE);
                 ?>
             </li>
         <?php endif;?>
