@@ -22,7 +22,10 @@ trait StudentStudyCenterTrait
 
     public function actionLoadStudyCenterModal()
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+        if (!Yii::$app->user->hasAdminRole() 
+                && !Yii::$app->user->hasSubAdminRole()
+                && !Yii::$app->user->hasMakerRole()
+                && !Yii::$app->user->hasVerifierRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -50,7 +53,10 @@ trait StudentStudyCenterTrait
     
     public function actionFindStudyCenter()
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+          if (!Yii::$app->user->hasAdminRole() 
+                && !Yii::$app->user->hasSubAdminRole()
+                && !Yii::$app->user->hasMakerRole()
+                && !Yii::$app->user->hasVerifierRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -77,7 +83,10 @@ trait StudentStudyCenterTrait
 
     public function actionSaveStudyCenter()
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+        if (!Yii::$app->user->hasAdminRole() 
+                && !Yii::$app->user->hasSubAdminRole()
+                && !Yii::$app->user->hasMakerRole()
+                && !Yii::$app->user->hasVerifierRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -145,7 +154,10 @@ trait StudentStudyCenterTrait
 
     public function actionDeleteStudyCenter()
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+        if (!Yii::$app->user->hasAdminRole() 
+                && !Yii::$app->user->hasSubAdminRole()
+                && !Yii::$app->user->hasMakerRole()
+                && !Yii::$app->user->hasVerifierRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 

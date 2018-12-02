@@ -7,7 +7,10 @@ $params = [
 $studentStudyCenters = \common\models\StudentStudyCenter::findByStudentId($model->id, $params);
 
 $updateOrDelete = (!empty($model->enrollment_no)) ? FALSE : TRUE;
-if(!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+  if (!Yii::$app->user->hasAdminRole() 
+                && !Yii::$app->user->hasSubAdminRole()
+                && !Yii::$app->user->hasMakerRole()
+                && !Yii::$app->user->hasVerifierRole()) {
   $updateOrDelete = FALSE;  
 }
 ?>
