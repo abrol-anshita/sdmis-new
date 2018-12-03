@@ -37,6 +37,7 @@ elseif(Yii::$app->user->hasNepiaCheckerRole()){
 $allowApproveDocument = TRUE;
 if ($model->application_status == \common\models\Student::APPLICATION_STATUS_APPROVED 
         || $model->application_status == \common\models\Student::APPLICATION_STATUS_REJECTED
+        || $model->application_status == \common\models\Student::APPLICATION_PERMANENTLY_REJECTED
         || $model->application_status == \common\models\Student::APPLICATION_STATUS_VERIFIED) {
 $allowApproveDocument = FALSE;   
 }
@@ -99,7 +100,7 @@ $this->registerJs('CommonStudentController.createUpdate();');
             <p class="text-center no-data  top-padding" style="padding: 20px;">No Document(s) found.</p>
             <?php endif; ?>
             
-            <?php if($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED):?>
+            <?php if($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_PERMANENTLY_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED):?>
                 <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
             <?php endif;?>
             
@@ -109,9 +110,7 @@ $this->registerJs('CommonStudentController.createUpdate();');
                     <span class="caret"></span>
                 </button>
                 <ul class="dropdown-menu" role="menu" data-guid="<?= $model->guid ?>">
-                    <?php if (Yii::$app->user->hasAdminRole() && $model->application_status == Student::APPLICATION_STATUS_APPROVED || $model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED): ?>
-                        <li><a href="javascript:;"  class="rejectApprovedAdmission">Permanently  Reject Admission</a></li>
-                    <?php endif; ?>
+                    <li><a href="javascript:;"  class="rejectApprovedAdmission">Permanently  Reject Admission</a></li>
                     <?php if (!\Yii::$app->user->hasStudyCenterRole()): ?>
                         <li><a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>"  target="_blank">User Activity</a></li>
                     <?php endif; ?> 
