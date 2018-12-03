@@ -88,6 +88,9 @@ $this->registerJs('CommonStudentController.listing();');
                                 elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_REJECTED) {
                                     return ['class' => 'bg__red'];
                                 }
+                                elseif ($model->application_status == common\models\Student::APPLICATION_PERMANENTLY_REJECTED) {
+                                    return ['class' => 'bg__red'];
+                                }
                                 elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_DOC_REQUIRED) {
                                     if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
                                         return ['class' => 'bg__orange'];
@@ -136,6 +139,9 @@ $this->registerJs('CommonStudentController.listing();');
                                         }
                                         elseif ($model->application_status === common\models\Student::APPLICATION_STATUS_REJECTED) {
                                             return '<div class="check-status red__color">Rejected</div>';
+                                        }
+                                        elseif ($model->application_status === common\models\Student::APPLICATION_PERMANENTLY_REJECTED) {
+                                            return '<div class="check-status red__color">Permanently Rejected</div>';
                                         }
                                         elseif ($model->application_status === common\models\Student::APPLICATION_STATUS_PENDING) {
                                             return '<div class="check-status red__color">Pending</div>';

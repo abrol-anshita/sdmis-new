@@ -25,6 +25,7 @@ class Student extends BaseStudent implements IdentityInterface
     const APPLICATION_STATUS_DOC_REQUIRED = 3; //4
     const APPLICATION_STATUS_VERIFIED = 4; //5
     const APPLICATION_STATUS_PROVISIONAL_APPROVED = 5; //5
+    const APPLICATION_PERMANENTLY_REJECTED = 6;
     
     const IS_NEPIA_YES = 1;
     const IS_NEPIA_NO = 0;
@@ -1021,7 +1022,8 @@ class Student extends BaseStudent implements IdentityInterface
             self::APPLICATION_STATUS_VERIFIED => 'Verified',
             self::APPLICATION_STATUS_PENDING => 'Pending',
             self::APPLICATION_STATUS_REJECTED => 'Rejected',
-            self::APPLICATION_STATUS_DOC_REQUIRED => 'Document Required'
+            self::APPLICATION_STATUS_DOC_REQUIRED => 'Document Required',
+            self::APPLICATION_PERMANENTLY_REJECTED => 'Permanently Rejected'
         ];
     }
     
@@ -1032,7 +1034,8 @@ class Student extends BaseStudent implements IdentityInterface
             self::APPLICATION_STATUS_PENDING => 'Pending',
             self::APPLICATION_STATUS_REJECTED => 'Rejected',
             self::APPLICATION_STATUS_VERIFIED => 'Verified',
-            self::APPLICATION_STATUS_DOC_REQUIRED => 'Document Required'
+            self::APPLICATION_STATUS_DOC_REQUIRED => 'Document Required',
+            self::APPLICATION_PERMANENTLY_REJECTED => 'Permanently Rejected'
         ];
     }
     
@@ -1760,7 +1763,7 @@ class Student extends BaseStudent implements IdentityInterface
         try {
 
             $model->enrollment_no = NULL;
-            $model->application_status = Student::APPLICATION_STATUS_REJECTED;
+            $model->application_status = Student::APPLICATION_PERMANENTLY_REJECTED;
             if ($model->stream_code !== Stream::STREAM_1CODE && $model->stream_code !== Stream::STREAM_2CODE) {
                 $model->study_center_id = NULL;
             }

@@ -500,24 +500,27 @@ class StudentController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException("Oops! You trying to update student doesn't exist.");
         }
 
-        if (!Yii::$app->user->hasMakerRole()) {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
         $model = $this->findByModel($postParams['guid']);
         $this->__validateAccess($model);
         
-        if ($model->application_status != Student::APPLICATION_STATUS_APPROVED &&
-                $model->application_status != Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
-            throw new \components\exceptions\AppException("Sorry, Student admission is not confirmed.");
+        if($model->application_status == Student::APPLICATION_PERMANENTLY_REJECTED) {
+           throw new \components\exceptions\AppException("Oops! Student has been already rejected."); 
         }
-
-        
-        return \components\Helper::outputJsonResponse(['success' => 1]);
-
+         
         try {
 
-            Student::rejectAdmission($model->id);
+            if ($model->application_status == Student::APPLICATION_STATUS_APPROVED || $model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
+                Student::rejectAdmission($model->id);
+            }
+            else if ($model->application_status !== Student::APPLICATION_STATUS_APPROVED || $model->application_status !== Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
+                $model->application_status = Student::APPLICATION_PERMANENTLY_REJECTED;
+                $model->save(TRUE, ['application_status']);
+            }
+
             $message = !empty($postParams['message']) ? $postParams['message'] : 'Admission rejected.';
 
             $data = [
@@ -643,6 +646,11 @@ class StudentController extends \backend\controllers\AdminController
                 $messages[] = "Student :- $studentModel->name cannot assign enrollment due to unverified admission.";
                 continue;
             }
+            
+            if (\yii\helpers\ArrayHelper::isIn($studentModel->application_status, [Student::APPLICATION_STATUS_REJECTED, Student::APPLICATION_PERMANENTLY_REJECTED])) {
+                $messages[] = "Student :- $studentModel->name admission has been already rejected.";
+                continue;
+            } 
 
             if (\yii\helpers\ArrayHelper::isIn($studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
                 $messages[] = "Student :- $studentModel->name admission has been already approved.";
@@ -868,7 +876,7 @@ class StudentController extends \backend\controllers\AdminController
         $model = $this->findByModel($guid);
         $this->__validateAccess($model);
 
-        if ($model->application_status !== \common\models\Student::APPLICATION_STATUS_APPROVED) {
+        if (!\yii\helpers\ArrayHelper::isIn($model->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
             throw new \components\exceptions\AppException("Oops! This student application not approved yet!");
         }
         
