@@ -170,7 +170,7 @@ size:portrait;
                 </tr>
                 <?php if(empty($studentModel->existing_learner)): ?>
                 <tr>
-                  <td align="center" style="text-align:center; border-left:1mm #e3e3e3 solid; padding-top:1mm; padding-bottom:1mm; border-right:1mm #e3e3e3 solid; border-bottom:1mm #e3e3e3 solid" width="100%"><img src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/signature-blank.jpg"></td>
+                  <td align="center" style="text-align:center; border-left:1mm #e3e3e3 solid; padding-top:1mm; padding-bottom:1mm; border-right:1mm #e3e3e3 solid; border-bottom:1mm #e3e3e3 solid" width="100%"><img src="<?= \common\models\StudentDocument::getStudentPhotoForAttendance($studentModel->id, ['type' => \common\models\StudentDocument::SIGNATURE]) ?>"></td>
                 </tr>
                 <?php endif; ?>
               </table>
