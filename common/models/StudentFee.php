@@ -78,7 +78,7 @@ class StudentFee extends BaseStudentFee
             $modelAQ->andWhere($tableName . '.status =:payStatus', [':payStatus' => $params['payStatus']]);
         }
 
-        //echo $modelAQ->createCommand()->rawSql; die;
+//        echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
