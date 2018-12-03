@@ -93,10 +93,10 @@ $this->title = 'Admission Status';
                                 <span class="is__review-section__list--field">Name of Candidate</span>
                                 <span class="is__review-section__list--detail"><?= $studentModel['name']; ?></span>
                             </li>
-                            <li>
+<!--                            <li>
                                 <span class="is__review-section__list--field">Date of Birth</span>
-                                <span class="is__review-section__list--detail"><?= date('d-m-Y', strtotime($studentModel['date_of_birth'])); ?> </span>
-                            </li>
+                                <span class="is__review-section__list--detail"><?php //echo date('d-m-Y', strtotime($studentModel['date_of_birth'])); ?> </span>
+                            </li>-->
                             <li>
                                 <span class="is__review-section__list--field">Father's Name</span>
                                 <span class="is__review-section__list--detail"><?= $studentModel['father_name']; ?></span>

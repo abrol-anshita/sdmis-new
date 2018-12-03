@@ -80,6 +80,19 @@ class ExistingStudent extends BaseExistingStudent
 
         return $list;
     }
+    
+    public static function getSubjectWithName($enrollmentNo)
+    {
+        $list = [];
+        $subjectList = self::getSubjects($enrollmentNo);
+        if(empty($subjectList)){
+            return $list;
+        }
+        foreach ($subjectList as $key => $subjectCode) {
+            $list[$subjectCode] = Subject::getName($subjectCode).'-'.$subjectCode;
+        }
+        return $list;
+    }
 
     public static function getValidSubjects($enrollmentNo = NULL)
     {
@@ -215,6 +228,17 @@ class ExistingStudent extends BaseExistingStudent
                     'enrolmentNo' => $params['enrollmentNo']
         ]);
         if (!empty($studentModel)) {
+            $isExamFeePaid = StudentFee::findByStudentId($studentModel['id'], [
+                'module' => StudentFee::MODULE_EXAM_FEE,
+                'payStatus' => StudentFee::STATUS_PAID,
+                'existOnly' => true
+            ]);
+            if($isExamFeePaid){
+                return [
+                    'status' => 0,
+                    'message' => 'You have already paid public exam fee.'
+                ];
+            }
             $result = StudentExamSubject::hasPaymentAccess($studentModel['id']);
 
             if (!$result) {
@@ -253,7 +277,7 @@ class ExistingStudent extends BaseExistingStudent
         else {
             $message = '';
             if ($student['PREX'] == 'RW' || $student['TOT_RES'] == 'RW') {
-                $message .= 'Your result has been withhold <br/>';
+                $message .= 'Your result has been withhold. Please Contact your regional center. <br/>';
             }
             if (!empty($student['PREX'])) {
                 $message .= 'You are not eligible for public examination <br/>';
