@@ -177,7 +177,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                             $commonSubjects = array_intersect($newSubjects, $subjects);
                                             $newSubjects = array_diff($newSubjects, $commonSubjects);
                                              
-                                            $commonSubjects = array_intersect($newSubjects, $previousSubjects);
+                                            $commonSubjects = array_intersect($newSubjects, $tocSubjects);
                                             $newSubjects = array_diff($newSubjects, $commonSubjects);
                                             ?>
                                             <div class="col-12 col-md-4">

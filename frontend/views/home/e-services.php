@@ -25,11 +25,6 @@ $this->title = 'Student Eservices';
                                                     </thead>
                                                     <tbody>
                                                         <?php foreach ($eservices as $eservice): ?>
-                                                            <?php if ($eservice['id'] == common\models\Eservice::CHANGE_SUBJECT 
-                                                                    && (Yii::$app->student->identity->stream_code ==  \common\models\Stream::STREAM_1CODE 
-                                                                    || Yii::$app->student->identity->stream_code ==  \common\models\Stream::STREAM_2CODE )) {
-                                                                       // continue; 
-                                                                    }?>
                                                             <tr>
                                                                 <td><?= $eservice['title']; ?></td>
                                                                 <td><?= number_format($eservice['fee'], 2); ?></td>
@@ -37,10 +32,10 @@ $this->title = 'Student Eservices';
                                                                     <div class="is__button__container--right">
                                                                         <?php
                                                                         if ($eservice['id'] == common\models\Eservice::ADD_SUBJECT) {
-                                                                            $url = "/eservice/add-subject";
+                                                                            $url = "/eservice/add-subject?guid=" . $eservice['guid'];
                                                                         }
                                                                         if ($eservice['id'] == common\models\Eservice::CHANGE_SUBJECT) {
-                                                                            $url = "/eservice/change-subject";
+                                                                            $url = "/eservice/change-subject?guid=" . $eservice['guid'];
                                                                         }
                                                                         else if (in_array($eservice['id'], [common\models\Eservice::NAME_CORRECTION,
                                                                                     common\models\Eservice::NAME_CHANGE,
@@ -70,7 +65,12 @@ $this->title = 'Student Eservices';
                                                                         else if (in_array($eservice['id'], [common\models\Eservice::DOB_CORRECTION, common\models\Eservice::DOB_CHANGE])) {
                                                                             $url = "/eservice/update-dob?guid=" . $eservice['guid'];
                                                                         }
-                                                                        else {
+                                                                        else if (in_array($eservice['id'], [common\models\Eservice::IDENTITY_CARD,
+                                                                                    common\models\Eservice::PASS_CERTIFICATE,
+                                                                                    common\models\Eservice::MIGRATION_CERTIFICATE,
+                                                                                    common\models\Eservice::MARK_SHEET,
+                                                                                    common\models\Eservice::PROVISIONAL_CERTIFICATE,
+                                                                                ])) {
                                                                             $url = "/eservice/duplicate-document?guid=" . $eservice['guid'];
                                                                         }
                                                                         ?>
