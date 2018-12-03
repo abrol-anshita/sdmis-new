@@ -10,6 +10,7 @@ use common\models\StudentSubject;
 use frontend\models\ExamFeeForm;
 use common\models\StudentFee;
 use common\models\ExamBlockDate;
+use common\models\ExistingStudent;
 
 /**
  * Description of HomeController
@@ -318,10 +319,12 @@ class HomeController extends AppController
             'resultCount' => ModelCache::RETURN_ALL,
         ]);
         $existingLearnerSubjects = [];
-        if($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES){
-            $existingLearnerSubjects = \common\models\ExistingStudent::getValidSubjects($studentModel->enrollment_no);
-        }
         $studentSubjects = StudentSubject::getStudentSubject($studentId);
+        if($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES){
+            $existingLearnerSubjects = ExistingStudent::getValidSubjects($studentModel->enrollment_no);
+            $studentSubjects = ExistingStudent::getSubjectWithName($studentModel->enrollment_no);
+        }
+        
         $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
         $model = new ExamFeeForm;
         

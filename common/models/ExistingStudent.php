@@ -80,6 +80,19 @@ class ExistingStudent extends BaseExistingStudent
 
         return $list;
     }
+    
+    public static function getSubjectWithName($enrollmentNo)
+    {
+        $list = [];
+        $subjectList = self::getSubjects($enrollmentNo);
+        if(empty($subjectList)){
+            return $list;
+        }
+        foreach ($subjectList as $key => $subjectCode) {
+            $list[$subjectCode] = Subject::getName($subjectCode).'-'.$subjectCode;
+        }
+        return $list;
+    }
 
     public static function getValidSubjects($enrollmentNo = NULL)
     {
