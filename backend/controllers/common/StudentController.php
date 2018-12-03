@@ -444,7 +444,7 @@ class StudentController extends \backend\controllers\AdminController
 
         $model = $this->findByModel($postParams['studentGuid']);
         $this->__validateAccess($model);
-        if ($model->application_status == Student::APPLICATION_STATUS_APPROVED || $model->application_status == Student::APPLICATION_STATUS_REJECTED) {
+        if ($model->application_status == Student::APPLICATION_STATUS_APPROVED || $model->application_status == Student::APPLICATION_STATUS_REJECTED || $model->application_status == Student::APPLICATION_PERMANENTLY_REJECTED) {
             throw new \components\exceptions\AppException('Oops! Your admission has been already approved. so you can not approve/reject this document.');
         }
          
@@ -571,7 +571,7 @@ class StudentController extends \backend\controllers\AdminController
 
         $model = $this->findByModel($postParams['studentGuid']);
         $this->__validateAccess($model);
-        if ($model->application_status == Student::APPLICATION_STATUS_REJECTED) {
+        if ($model->application_status == Student::APPLICATION_STATUS_REJECTED || $model->application_status == Student::APPLICATION_PERMANENTLY_REJECTED) {
             throw new \components\exceptions\AppException('Oops! This admission has been already rejected.');
         }
         
@@ -697,6 +697,10 @@ class StudentController extends \backend\controllers\AdminController
         if (\common\models\StudentDocument::isRejectedDocument($model->id)) {
             throw new \components\exceptions\AppException('Oops! Please approve student documents before verify admission.');
         }
+        
+        if ($model->application_status == \common\models\Student::APPLICATION_PERMANENTLY_REJECTED) {
+            throw new \components\exceptions\AppException('Oops! Student admission has been already rejected.');
+        }
 
         $applicationStatus = '';
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole()|| Yii::$app->user->hasNepiaCheckerRole()) { 
@@ -813,6 +817,10 @@ class StudentController extends \backend\controllers\AdminController
         // Student application already approved - throw exception
         if ($model->application_status == \common\models\Student::APPLICATION_STATUS_APPROVED) {
             throw new \components\exceptions\AppException('Oops! Student admission has been already approved.');
+        }
+        
+        if ($model->application_status == \common\models\Student::APPLICATION_PERMANENTLY_REJECTED) {
+            throw new \components\exceptions\AppException('Oops! Student admission has been already rejected.');
         }
 
         $responseData = [];
