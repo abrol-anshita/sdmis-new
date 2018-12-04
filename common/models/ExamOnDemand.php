@@ -21,6 +21,22 @@ class ExamOnDemand extends BaseExamOnDemand {
     public static function primaryKey() {
         return ['exam_center_code', 'student_id', 'subject_code', 'confirm_date'];
     }
+    
+    /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ]
+        ];
+    }
 
     private static function findByParams($params = []) {
         $modelAQ = self::find();
@@ -205,6 +221,16 @@ class ExamOnDemand extends BaseExamOnDemand {
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ];
         return self::findByParams($params);
+    }
+    
+    public static function checkTodayExam($examCenterCode, $params = [])
+    {
+        $today = date('Y-m-d');
+        $queryParams = [
+            'confirmDate' => $today
+        ];
+        
+        return self::findByExamCenterCode($examCenterCode, \yii\helpers\ArrayHelper::merge($params, $queryParams));
     }
 
     public static function getStudentExamDates($centerCode) {

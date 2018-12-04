@@ -461,4 +461,31 @@ class ExamCenterController extends \backend\controllers\AdminController
            throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
+    
+    public function actionQrCode()
+    {
+        $accessToken = Yii::$app->user->identity->access_token;
+        if (empty($accessToken)) {
+            $accessToken = Yii::$app->getSecurity()->generateRandomString();
+            $userModel = \common\models\User::findById(Yii::$app->user->id, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+            if ($userModel == NULL) {
+                throw new \components\exceptions\AppException("Forbidden access.");
+            }
+            $userModel->access_token = $accessToken;
+            $userModel->save(TRUE, ['access_token']);
+        }
+
+        $qrParams = \yii\helpers\Json::encode([
+                    'token' => $accessToken,
+                    'examCenterCode' => $this->examCenterCode
+        ]);
+
+        $qrcode = Yii::$app->get('qrcode');
+        Yii::$app->response->format = \yii\web\Response::FORMAT_RAW;
+        Yii::$app->response->headers->add('Content-Type', $qrcode->getContentType());
+        return $qrcode->setText($qrParams)
+                        ->setSize(500)
+                        ->setMargin(5)
+                        ->writeString();
+    }
 }
