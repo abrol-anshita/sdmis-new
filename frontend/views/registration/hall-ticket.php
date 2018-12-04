@@ -3,8 +3,8 @@
 use common\models\Course;
 use components\Security;
 
-if(!empty($studentModel->reference_no)){
-    $params ['RollNo'] = $studentModel->reference_no;
+if(!empty($studentModel->enrollment_no)){
+    $params ['enrollmentNo'] = $studentModel->enrollment_no;
 }
 if(!empty($studentModel->course_code)){
     $params ['Course'] = Course::getNameByCode($studentModel->course_code);
@@ -17,6 +17,12 @@ if(!empty($studentModel->father_name)){
 }
 if(!empty($studentModel->exam_center)){
     $params ['ExamCenterCode'] = $studentModel->exam_center;
+}
+if(!empty($photo)){
+    $params ['Photo'] = $photo;
+}
+foreach ($examOnDemandModel as $key => $value){
+    $params['Subject'.++$key] = $value->subject_code.'-'.$value->subjectCode->name;
 }
 $params = serialize($params);
 $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $params);
