@@ -287,6 +287,7 @@ RegistrationController.CreateUpdate = (function ($) {
     {
         $('#locatestudycenter-country_code').on('change', function () {
             var country = $(this).val();
+            var state = $('#locatestudycenter-state_code').val();
             if (!country) {
                 $('#locatestudycenter-state_code').html('');
                 $('#locatestudycenter-state_code').trigger('chosen:updated');
@@ -295,19 +296,26 @@ RegistrationController.CreateUpdate = (function ($) {
                 $('#locatestudycenter-district_code').trigger('chosen:updated');
                 return false;
             }
+            
             $.ajax({
                 url: 'get-state',
                 method: 'post',
                 data: {country: country, showStudyCenter: 1},
                 success: function (data) {
                     $('select#locatestudycenter-state_code').html(data);
+                    if(state){
+                        $('#locatestudycenter-state_code').val(state);
+                    }
                     $('#locatestudycenter-state_code').trigger('chosen:updated');
                 }
             });
         });
-
+        if($('#locatestudycenter-country_code').val()){
+            $('#locatestudycenter-country_code').trigger('change');
+        }
         $('#locatestudycenter-state_code').on('change', function () {
             var state = $(this).val();
+            var district = $('#locatestudycenter-district_code').val();
             if (!state) {
                 $('#locatestudycenter-district_code').html('');
                 $('#locatestudycenter-district_code').trigger('chosen:updated');
@@ -319,10 +327,16 @@ RegistrationController.CreateUpdate = (function ($) {
                 data: {state: state},
                 success: function (data) {
                     $('select#locatestudycenter-district_code').html(data);
+                    if(district){
+                        $('#locatestudycenter-district_code').val(district);
+                    }
                     $('#locatestudycenter-district_code').trigger('chosen:updated');
                 }
             });
         });
+        if($('#locatestudycenter-state_code').val()){
+            $('#locatestudycenter-state_code').trigger('change');
+        }
     }
     function chooseExamDate() {
         
