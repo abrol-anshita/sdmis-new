@@ -266,6 +266,18 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->{$params['joinRegional']}('regional', 'regional.code = student.regional_code');
         }
         
+        if (isset($params['joinStudentFee'])) {
+            $modelAQ->{$params['joinStudentFee']}('student_fee', 'student_fee.student_id = student.id');
+            
+            if (isset($params['StudentFeeModule'])) {
+                $modelAQ->andWhere('student_fee.module =:studentFeeModule', [':studentFeeModule' => $params['StudentFeeModule']]);
+            }
+            
+            if (isset($params['StudentFeeStatus'])) {
+                $modelAQ->andWhere('student_fee.status =:studentFeeStatus', [':studentFeeStatus' => $params['StudentFeeStatus']]);
+            }
+        }
+        
         if (isset($params['referenceNo'])) {
             $modelAQ->andWhere($tableName . '.reference_no =:referenceNo', [':referenceNo' => $params['referenceNo']]);
         }
@@ -1122,6 +1134,19 @@ class Student extends BaseStudent implements IdentityInterface
                     . ", SUM(CASE WHEN pay_status = ".self::PAY_STATUS_PAID." and application_status = ".self::APPLICATION_STATUS_PENDING." THEN 1 ELSE 0 END) as pending"
                     . ", SUM(CASE WHEN pay_status = ".self::PAY_STATUS_PAID." and application_status = ".self::APPLICATION_STATUS_PROVISIONAL_APPROVED." THEN 1 ELSE 0 END) as provisional_approved")],
             'joinRegional' => 'innerJoin',
+            'groupBy' => 'regional_code',
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
+    
+    public static function getStudentFeeGroupByRegion($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [new \yii\db\Expression("concat(regional.code,'-',regional.name) as regional, count(student_fee.id) as total, SUM(student_fee.total_fee) as total_fee")],
+            'joinRegional' => 'innerJoin',
+            'joinStudentFee' => 'innerJoin',
             'groupBy' => 'regional_code',
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];

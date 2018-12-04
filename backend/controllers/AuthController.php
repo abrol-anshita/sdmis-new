@@ -185,6 +185,35 @@ class AuthController extends AdminController
         ]);
     }
     
+    public function actionRcWiseExaminationFeeReport() {
+        
+        $this->layout = false;
+        
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+        
+        if(isset($queryParams['course']) && !empty($queryParams['course'])) {
+            $params['courseCode'] = $queryParams['course'];
+        }
+        
+        if(isset($queryParams['column']) && !empty($queryParams['column'])) {
+            $params['orderBy'] = $queryParams['column'];
+            $params['orderDirection'] = ($queryParams['order'] == 'SORT_ASC') ? SORT_ASC : SORT_DESC;
+        }
+        else {
+            $params['orderBy'] = ['regional_code' => SORT_ASC];
+        }
+        
+        $params['StudentFeeModule'] = \common\models\StudentFee::MODULE_EXAM_FEE;
+        $params['StudentFeeStatus'] = \common\models\StudentFee::STATUS_PAID;
+        
+        $records = \common\models\Student::getStudentFeeGroupByRegion($params);
+        //echo '<pre>';        print_r($records);die;
+        return $this->render('rc-wise-examination-fee-report.php', [
+            'records' => $records
+        ]);
+    }
+    
     public function actionAddStudyCenterUser()
     {
         $successCount = 0;
