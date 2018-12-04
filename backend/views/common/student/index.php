@@ -322,7 +322,7 @@ $this->registerJs('CommonStudentController.listing();');
                                             return '<li><a href="javascript:;" class="queueTransaction" data-guid="'.$model->guid.'"><i class="icon fa fa-rocket"></i>Update Payment</a></li>';
                                         },
                                         'processReference' => function ($url, $model, $key) {
-                                            if($model->pay_status == Student::PAY_STATUS_PAID && $model->reference_no == "") {
+                                            if($model->pay_status == Student::PAY_STATUS_PAID && $model->reference_no == "" && $model->application_status == Student::APPLICATION_STATUS_PENDING) {
                                                 return '<li><a href="javascript:;" class="queueReference" data-guid="'.$model->guid.'"><i class="icon fa fa-exchange"></i>Generate Ref Number</a></li>';
                                             }
                                             return '';

@@ -34,7 +34,7 @@
                     </div>
                 </li>
                 <li>
-                    <a href="<?= yii\helpers\Url::toRoute(['auth/logout']) ?>" class=""><i class="fa fa-power-off"></i></a>
+                    <a href="<?= yii\helpers\Url::toRoute(['auth/logout']) ?>" class="logoutBtn"><i class="fa fa-power-off"></i></a>
                 </li>
             </ul>
         </div>

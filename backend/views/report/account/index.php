@@ -84,12 +84,12 @@ $this->registerJs("AccountController.summary();");
                                                 <?php if (!empty($model->group_by_month)): ?>
                                                     <td><?= $account['month'] ?></td>
                                                 <?php endif; ?>
-                                                <td class="scrolling__element"><?= $account['amount'] ?></td>
+                                                    <td class="scrolling__element"><?= number_format((int) $account['amount'], 2) ?></td>
                                             </tr>
                                             <?php $total = floatval($total) + floatval($account['amount']) ?>
                                             <?php $i++; ?>
                                         <?php endforeach; ?>
-                                        <tr class="bg__grey"><td colspan="7" ><b>Grand Total</b></td><td class="scrolling__element bg__grey"><strong><?= number_format($total, 2) ?></strong></td></tr>
+                                        <tr class="bg__grey"><td colspan="7" ><b>Grand Total</b></td><td class="scrolling__element bg__grey pull-right"><strong><?= number_format((int)$total, 2) ?></strong></td></tr>
                                     </tbody>
                                 </table>
                             </div>

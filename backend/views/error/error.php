@@ -20,7 +20,7 @@ $messageToDisplay = empty($exceptionMessage) ? $message : $exceptionMessage;
                     <div class="error__theme__content">
                         <h2>404</h2>
                         <p><?= nl2br($messageToDisplay) ?></p>
-                        <a class="button red" href="<?= \Yii::$app->request->getBaseUrl() ?>/<?= $this->context->module->id ?>"><i class="fa fa-home"></i> Home</a>
+                        <a class="button red" href="<?= \yii\helpers\Url::toRoute(['home/index']) ?>"><i class="fa fa-home"></i> Home</a>
                     </div>
                 </div>
                 <!-- End Error section -->

@@ -430,7 +430,7 @@ class StudyCenter extends BaseStudyCenter {
                     $list[$studyCenter['id']] = isset($studyCenter['code']) ? $studyCenter['code'] : '';
                 }
                 else {
-                    $list[$studyCenter['id']] = $studyCenter['name']."(".$studyCenter['code'] .")";
+                    $list[$studyCenter['id']] = $studyCenter['code'].'-'.$studyCenter['name'];
                 }
             }
         }

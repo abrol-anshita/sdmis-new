@@ -192,4 +192,31 @@
         format: 'dd-mm-yyyy',
         autoclose: true
     });
+    
+    
+    $('.logoutBtn').on('click', function (e) {
+        e.preventDefault();
+        var elem = $(this);
+        bootbox.confirm({
+            title: "Logout",
+            message: 'Do you want to logout your account?',
+            className: "modal__wrapper",
+            buttons: {
+                confirm: {
+                    label: 'Logout',
+                    className: 'button blue small'
+                },
+                cancel: {
+                    label: 'Cancel',
+                    className: 'button grey small'
+                }
+            },
+            callback: function (result) {
+                if (result == true) {
+                    window.location = $(elem).attr('href');
+                }
+            }
+        });
+    });
+  
 }(jQuery));
