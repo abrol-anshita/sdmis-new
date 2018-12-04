@@ -162,5 +162,6 @@ class AuthController extends \api\controllers\service\base\BaseApiController
         catch (\Exception $ex) {
             return $this->outputResponse($this->badRequest, ['message' => 'Internal Server Error.']);
         }
+        
     }
 }
