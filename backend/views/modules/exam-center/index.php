@@ -12,6 +12,9 @@ $this->registerJs('ExamCenterController.summary()');
                 <div class="col-md-12 col-sm-12 col-xs-12">
                     <?= $this->render('/layouts/partials/flash-message.php') ?>
                     <div class="clearfix"></div>
+                    <div>
+                        <?= $this->render('partials/_attendance_qrcode.php', ['examCenterModel' => $examCenterModel]) ?>
+                    </div>
                     <!-- Begin calendar view -->
                     <div class="exam_center__dashboard">
                         <?= $this->render('partials/_calendar.php', ['dates' => $dates, 'calendarDates' => $calendarDates, 'code' => $code]) ?>

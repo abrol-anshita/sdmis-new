@@ -206,6 +206,16 @@ class ExamOnDemand extends BaseExamOnDemand {
         ];
         return self::findByParams($params);
     }
+    
+    public static function checkTodayExam($examCenterCode, $params = [])
+    {
+        $today = date('Y-m-d');
+        $queryParams = [
+            'confirmDate' => $today
+        ];
+        
+        return self::findByExamCenterCode($examCenterCode, \yii\helpers\ArrayHelper::merge($params, $queryParams));
+    }
 
     public static function getStudentExamDates($centerCode) {
         $data = self::find()
