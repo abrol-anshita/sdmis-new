@@ -21,6 +21,22 @@ class ExamOnDemand extends BaseExamOnDemand {
     public static function primaryKey() {
         return ['exam_center_code', 'student_id', 'subject_code', 'confirm_date'];
     }
+    
+    /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ]
+        ];
+    }
 
     private static function findByParams($params = []) {
         $modelAQ = self::find();

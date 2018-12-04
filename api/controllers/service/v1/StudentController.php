@@ -57,5 +57,31 @@ class StudentController extends \api\controllers\service\base\BaseApiController
                     'message' => 'Sorry, Invalid enrollment number or type'
         ]);
     }
+    
+    public function actionSyncOndemandAttendance()
+    {
+        $publicExamFormat = Yii::$app->params['public.exam'];
+        $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
+        if (($networkCurrentTime < $publicExamFormat['startTime']['24Format']) || $networkCurrentTime > $publicExamFormat['endTime']['24Format']  ) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Sorry, Currently we are not allow to sync student(s) attendance. Panel allow to sync attendance between ' . $publicExamFormat['startTime']['12Format'] . " - " . $publicExamFormat['endTime']['12Format']]);
+        }
+
+        $postParams = Yii::$app->request->post('Student');
+        
+        if (empty($postParams)) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Invalid student attendance data.']);
+        }
+
+        $model = new StudentExamAttendanceForm;
+        if ($model->saveOndemand($postParams, true)) {
+            return $this->outputResponse($this->statusCode, $model->errors, [
+                        'message' => 'Student attendance synced successfully.'
+            ]);
+        }
+
+        return $this->outputResponse($this->internalServerError, !empty($model->errors) ? $model->errors : [
+                    'message' => 'Sorry, attendance  can not be updated please try again.'
+        ]);
+    }
 
 }
