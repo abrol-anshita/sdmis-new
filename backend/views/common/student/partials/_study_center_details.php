@@ -7,17 +7,24 @@ $params = [
 $studentStudyCenters = \common\models\StudentStudyCenter::findByStudentId($model->id, $params);
 
 $updateOrDelete = (!empty($model->enrollment_no)) ? FALSE : TRUE;
-  if (!Yii::$app->user->hasAdminRole() 
+$url = 'student';
+if (!Yii::$app->user->hasAdminRole() 
                 && !Yii::$app->user->hasSubAdminRole()
                 && !Yii::$app->user->hasMakerRole()
                 && !Yii::$app->user->hasVerifierRole()) {
   $updateOrDelete = FALSE;  
 }
+if (Yii::$app->user->hasMakerRole()) {
+    $url = 'modules/maker';
+}
+if (Yii::$app->user->hasVerifierRole()) {
+    $url = 'modules/verifier';
+}
 ?>
 <div class="clearfix"></div>
 <div class="is__review-section--title has-margin-top-10"><span class="text">Study Center Details
     <?php if ($updateOrDelete): ?>
-        <a href="javascript:;" class="link-blue loadStudyCenter pull-right" data-guid="<?= $model->guid ?>"><i class="fa fa-edit"></i></a>
+        <a href="javascript:;" class="link-blue loadStudyCenter pull-right" data-guid="<?= $model->guid ?>" data-url="<?= $url ?>"><i class="fa fa-edit"></i></a>
     <?php endif; ?>
 </span>
 </div> 
@@ -49,7 +56,7 @@ $updateOrDelete = (!empty($model->enrollment_no)) ? FALSE : TRUE;
                             <td><?= $center->studyCenter->name ?></td>
                             <td><?= $center->studyCenter->address1 ?></td>
                             <?php if ($updateOrDelete && $center->perference !== 1): ?>
-                                <td><a href="javascript:;" class="deleteStudyCenter" style="color:#e73c51" data-guid="<?= $model->guid ?>" data-id="<?= $center['study_center_id'] ?>"><i class="fa fa-trash"></i></a></td>
+                                <td><a href="javascript:;" class="deleteStudyCenter" style="color:#e73c51" data-url="<?= $url ?>" data-guid="<?= $model->guid ?>" data-id="<?= $center['study_center_id'] ?>"><i class="fa fa-trash"></i></a></td>
                             <?php endif; ?>
                             <?php if ($updateOrDelete && $center->perference == 1): ?>
                                 <td>&nbsp;</td>

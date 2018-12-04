@@ -36,11 +36,22 @@ class StudentController extends \backend\controllers\AdminController
     
     public function beforeAction($action)
     {
+        //This is use in ajax calls
+        $allowActions = [];
+        if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole()) {
+            $allowActions = ['load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center'];
+        }
+
+        if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() ) {
+            array_push($allowActions, 'queue-reference');
+        }
+        
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
-            if (Yii::$app->controller->id === 'student') {
+            if (Yii::$app->controller->id == "student" && !\yii\helpers\ArrayHelper::isIn($action->id, $allowActions)) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         }
+
         return parent::beforeAction($action);
     }
 
