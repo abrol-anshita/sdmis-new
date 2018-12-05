@@ -74,7 +74,8 @@ $form = ActiveForm::begin([
         $form->field($model, 'name')->textInput([
             'autofocus' => false,
             'class' => 'c9n-ippt',
-            'placeholder' => 'Study Center Name'
+            'placeholder' => 'Study Center Name',
+            'readonly' => true
         ])->label('Study Center Name');
         ?>
     </div>  
@@ -83,7 +84,8 @@ $form = ActiveForm::begin([
         $form->field($model, 'seat')->textInput([
             'autofocus' => false,
             'class' => 'c9n-ippt',
-            'placeholder' => 'Enter Seats'
+            'placeholder' => 'Enter Seats',
+            'readonly' => true
         ])->label('Seats');
         ?>
     </div>   
@@ -95,6 +97,7 @@ $form = ActiveForm::begin([
         $form->field($model, 'address1')->textInput([
             'autofocus' => false,
             'class' => 'c9n-ippt',
+            'readonly' => true
         ])->label('Address Line 1');
         ?>
     </div>
@@ -103,6 +106,7 @@ $form = ActiveForm::begin([
         $form->field($model, 'address2')->textInput([
             'autofocus' => false,
             'class' => 'c9n-ippt',
+            'readonly' => true
         ])->label('Address Line 2');
         ?>
     </div>
@@ -113,7 +117,7 @@ $form = ActiveForm::begin([
                 $form->field($model, 'country_code', [
                 'template' => "{label}\n{input}\n{hint}\n{error}",
             ])
-            ->dropDownList(common\models\location\Country::getCountryDropdown(), ['class' => 'chzn-select country', 'prompt' => 'Select Country']
+            ->dropDownList(common\models\location\Country::getCountryDropdown(), ['class' => 'chzn-select country', 'prompt' => 'Select Country', 'disabled' => true]
             )->label('Country');
         ?>
     </div>
@@ -123,7 +127,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        $stateList, ['class' => 'chzn-select state', 'prompt' => 'Select State']
+                        $stateList, ['class' => 'chzn-select state', 'prompt' => 'Select State', 'disabled' => true]
                 )->label('State');
         ?>
     </div>
@@ -133,7 +137,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        $districtList, ['class' => 'chzn-select district', 'prompt' => 'Select District']
+                        $districtList, ['class' => 'chzn-select district', 'prompt' => 'Select District', 'disabled' => true]
                 )->label('District');
         ?>
     </div>
@@ -143,7 +147,8 @@ $form = ActiveForm::begin([
             'autofocus' => false,
             'maxlength' => 6,
             'class' => 'c9n-ippt',
-            'placeholder' => 'Pin code'
+            'placeholder' => 'Pin code',
+            'readonly' => true
         ]);
         ?>
     </div> 
@@ -155,7 +160,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        ['BOTH' => 'BOTH', 'BOY' => 'BOY', 'GIRL' => 'GIRL'], ['class' => 'chzn-select',  'prompt' => 'Select Gender']
+                        ['BOTH' => 'BOTH', 'BOY' => 'BOY', 'GIRL' => 'GIRL'], ['class' => 'chzn-select',  'prompt' => 'Select Gender', 'disabled' => true]
                 )->label('Gender');
         ?>
     </div>    
@@ -165,7 +170,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        ['N' => 'No', 'Y' => 'Yes'], ['class' => 'chzn-select']
+                        ['N' => 'No', 'Y' => 'Yes'], ['class' => 'chzn-select', 'disabled' => true]
                 )->label('Is Science');
         ?>
     </div>
@@ -177,7 +182,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        [ 'N' => 'No', 'Y' => 'Yes'], ['class' => 'chzn-select']
+                        [ 'N' => 'No', 'Y' => 'Yes'], ['class' => 'chzn-select', 'disabled' => true]
                 )->label('Is Jail');
         ?>
     </div>
@@ -187,7 +192,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        [ '1' => 'Type 1', '2' => 'Type 2', '3' => 'Type 3'], ['class' => 'chzn-select']
+                        [ '1' => 'Type 1', '2' => 'Type 2', '3' => 'Type 3'], ['class' => 'chzn-select', 'disabled' => true]
                 )->label('Type');
         ?>
     </div>
@@ -199,7 +204,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        [ 0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select']
+                        [ 0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'disabled' => true]
                 )->label('Is Army');
         ?>
     </div>
@@ -209,7 +214,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        \frontend\models\RegistrationForm::getCommandCenter(), ['class' => 'chzn-select', 'prompt' => 'Select Command Center']
+                        \frontend\models\RegistrationForm::getCommandCenter(), ['class' => 'chzn-select', 'prompt' => 'Select Command Center', 'disabled' => true]
                 )->label('Command Center Name');
         ?>
     </div>
@@ -220,6 +225,7 @@ $form = ActiveForm::begin([
                 $form->field($model, 'phone_no')->textInput([
                     'autofocus' => false,
                     'class' => 'c9n-ippt',
+                    'readonly' => true
                 ])->label('Phone Number');
         ?>
     
@@ -229,6 +235,7 @@ $form = ActiveForm::begin([
                 $form->field($model, 'school')->textInput([
                     'autofocus' => false,
                     'class' => 'c9n-ippt',
+                    'readonly' => true
                 ])->label('School');
         ?>
     </div>
