@@ -185,12 +185,12 @@ return [
     'exam.center.login.time' => 28800,
     'public.exam' => [
         'qrCode' => [
-            'startTime' => '13:00',
+            'startTime' => '00:00', //13:00
             'endTime' => '19:00'
         ],
         'startTime' => [
-            '12Format' => '3:00 PM',
-            '24Format' => '15:00'
+            '12Format' => '0:00 PM', //3:00 PM
+            '24Format' => '00:00'   //15:00
         ],
         'endTime' => [
             '12Format' => '6:00 PM',
