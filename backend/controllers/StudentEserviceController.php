@@ -377,6 +377,7 @@ class StudentEserviceController extends AdminController
         
         if($model->eservice_id == \common\models\Eservice::ADD_TOC ){
             StudentEservice::addTOCSubjects($model, $model->student_id);
+            $this->_updateDocument($model, $studentModel);
         }
     }
     
@@ -400,7 +401,8 @@ class StudentEserviceController extends AdminController
                                            \common\models\Eservice::DOB_CORRECTION,
                                            \common\models\Eservice::DOB_CHANGE,
                                            \common\models\Eservice::SOCIAL_CATEGORY_CHANGE,
-                                           \common\models\Eservice::DISABILITY_CHANGE))){
+                                           \common\models\Eservice::DISABILITY_CHANGE,
+                                           \common\models\Eservice::ADD_TOC))){
             if($model->eservice_id == \common\models\Eservice::PREV_QUALIFICATION_CHANGE ){
                 $type = \common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE;
             }
@@ -418,6 +420,9 @@ class StudentEserviceController extends AdminController
             }
             if($model->eservice_id == \common\models\Eservice::DISABILITY_CHANGE ){
                 $type = \common\models\StudentDocument::DISABILITY_CERTIFICATE;
+            }
+            if($model->eservice_id == \common\models\Eservice::ADD_TOC ){
+                $type = \common\models\StudentDocument::PREV_CERTIFICATE;
             }
             $queryParams = [
                 'type' => $type,
