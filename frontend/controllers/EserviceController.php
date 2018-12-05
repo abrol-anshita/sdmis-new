@@ -21,7 +21,8 @@ class EserviceController extends AppController
     {
 
         $parentAction = parent::beforeAction($action);
-        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 0 && !in_array($action->id, ['add-subject', 'duplicate-document', 'get-address', 'eservice-payment-receipt', 'update-details','other-details-change', 'photograph-change', 'update-dob', 'change-fees', 'change-study-center', 'get-study-center', 'change-subject'])) {
+        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 0 && !in_array($action->id, ['add-subject', 'duplicate-document', 'get-address', 'eservice-payment-receipt', 'update-details','other-details-change', 'photograph-change', 'update-dob', 'change-fees', 'change-study-center', 
+            'get-study-center', 'change-subject', 'add-toc', 'duplicate-id-card'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
 
@@ -41,20 +42,9 @@ class EserviceController extends AppController
         if ($streamCode == \common\models\Stream::STREAM_2CODE) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
-        $payStatus = Yii::$app->student->identity->pay_status;
-        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
+        $this->_validateEservice($guid, [Eservice::ADD_SUBJECT]);
         $model = new \common\models\Eservice;
         
-        $eserviceModel = Eservice::findByGuid($guid);
-        $title = $eserviceModel['title'];
-        $eserviceId = $eserviceModel['id'];
-        $status = $eserviceModel['is_active'];
-        
-        if($status = false || $eserviceId != Eservice::ADD_SUBJECT){
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
         $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
         $tocSubjects = [];
@@ -182,16 +172,14 @@ class EserviceController extends AppController
                    || (Yii::$app->student->identity->previous_qualification_id == \common\models\ListType::PREV_QUAL_XII && $courseCode == \common\models\Course::SENIOR_SECONDARY)
                    || (Yii::$app->student->identity->previous_qualification_id == \common\models\ListType::PREV_QUAL_MORE_XII)) {
             $courseMaxSubjects = \common\models\Course::getCoursePartAdmissionMaxSubjects($courseCode);
-            $this->setErrorMessage('You can\'t  apply more than 4 subjects including TOC subjects');
         } else if(Yii::$app->student->identity->part_admission == \common\models\ListType::PART_ADMISSION_YES) {
             $courseMaxSubjects = \common\models\Course::getCoursePartAdmissionMaxSubjects($courseCode);
-            $this->setErrorMessage('You can\'t  apply more than 4 subjects including TOC subjects');
         }else {
             $courseMaxSubjects = \common\models\Course::getCourseMaximumSubjects($courseCode);
-            $this->setErrorMessage('You can\'t  apply more than 7 subjects including TOC subjects');
         }
         if ($mainSubjectsCount + $tocSubjectsCount > $courseMaxSubjects) {
-            return false;
+           $this->setErrorMessage('You can\'t  apply more than ' + $courseMaxSubjects.' subjects including TOC subjects');
+           return false;
         }
         return true;
     }
@@ -226,25 +214,12 @@ class EserviceController extends AppController
 
     public function actionDuplicateDocument($guid)
     {
-        $eserviceModel = Eservice::findByGuid($guid);
-        $title = $eserviceModel['title'];
-        $eserviceId = $eserviceModel['id'];
-        $status = $eserviceModel['is_active'];
-        
-        if($status == false || !in_array($eserviceId, [Eservice::IDENTITY_CARD,
+        $this->_validateEservice($guid, [Eservice::IDENTITY_CARD,
             Eservice::PASS_CERTIFICATE,
             Eservice::MIGRATION_CERTIFICATE,
             Eservice::MARK_SHEET,
             Eservice::PROVISIONAL_CERTIFICATE,
-        ])){
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
-        
-        
-        $payStatus = Yii::$app->student->identity->pay_status;
-        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
+        ]);
         $model = new \frontend\models\DuplicateDocumentForm;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
@@ -371,26 +346,17 @@ class EserviceController extends AppController
     }
     
     public function actionUpdateDetails($guid){
-        $payStatus = Yii::$app->student->identity->pay_status;
-        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
-           throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
-        $eserviceModel = Eservice::findByGuid($guid);
-        $title = $eserviceModel['title'];
-        $eserviceId = $eserviceModel['id'];
-        $status = $eserviceModel['is_active'];
-        if($status == false || !in_array($eserviceId, [Eservice::NAME_CORRECTION,
+
+        $eserviceModel = $this->_validateEservice($guid, [Eservice::NAME_CORRECTION,
                             Eservice::NAME_CHANGE,
                             Eservice::FATHER_NAME_CORRECTION,
                             Eservice::FATHER_NAME_CHANGE,
                             Eservice::MOTHER_NAME_CORRECTION,
                             Eservice::MOTHER_NAME_CHANGE,
                             Eservice::GUARDIAN_NAME_CHANGE,
-                            Eservice::GUARDIAN_NAME_CORRECTION])){
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
+                            Eservice::GUARDIAN_NAME_CORRECTION]);
         //Fetching Previous Details
-        $previous_name = $this->fetchPreviousDetails($eserviceId);
+        $previous_name = $this->fetchPreviousDetails($eserviceModel['id']);
         
         $model = new \frontend\models\eservices\CorrectionForm;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() && $model->validateCorrection()) {
@@ -413,7 +379,7 @@ class EserviceController extends AppController
                     $feesData[\common\models\FeeDetail::CORRECTION_FEE] = $eserviceFees['eservice_fee'];
                     unset($feesData['eservice_fee']);
                     $temp = array();
-                    $temp['eservice_id'] = $eserviceId;
+                    $temp['eservice_id'] = $eserviceModel['id'];
                     $temp['student_id'] = Yii::$app->student->identity->id;
                     $temp['media_id'] = $media_id;
                     $temp['previous_details'] = $postParams['CorrectionForm']['previous_details'];
@@ -438,7 +404,7 @@ class EserviceController extends AppController
         return $this->render('correction', [
                     'model' => $model,
                     'guid' => $guid, 
-                    'title' => $title,
+                    'title' => $eserviceModel['title'],
                     'previous_name' => $previous_name
         ]);
     }
@@ -477,25 +443,15 @@ class EserviceController extends AppController
     }
     
     public function actionOtherDetailsChange($guid){
-        $payStatus = Yii::$app->student->identity->pay_status;
-        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
-           throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
-        $eserviceModel = Eservice::findByGuid($guid);
-        $title = $eserviceModel['title'];
-        $eserviceId = $eserviceModel['id'];
-        $status = $eserviceModel['is_active'];
-        if($status == false || !in_array($eserviceId, [Eservice::RELIGION_CHANGE,
+        $eserviceModel = $this->_validateEservice($guid,[Eservice::RELIGION_CHANGE,
                                 Eservice::PREV_QUALIFICATION_CHANGE,
                                 Eservice::STUDY_MEDIUM_CHANGE,
                                 Eservice::SOCIAL_CATEGORY_CHANGE,
                                 Eservice::DISABILITY_CHANGE,
                                 Eservice::GENDER_CHANGE,
-                            ])){
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
+                            ] );
         //Fetching Previous Details
-        $previous_detail = $this->fetchPreviousOtherDetails($eserviceId);
+        $previous_detail = $this->fetchPreviousOtherDetails($eserviceModel['id']);
         
         $model = new \frontend\models\eservices\OtherDetailsChangeForm;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
@@ -511,9 +467,9 @@ class EserviceController extends AppController
                     $params = [];
                     $studentData = [];
 
-                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceModel['id'], $noOfUnits);
                     
-                    if(in_array($eserviceId, array(Eservice::SOCIAL_CATEGORY_CHANGE, Eservice::DISABILITY_CHANGE, Eservice::GENDER_CHANGE))){
+                    if(in_array($eserviceModel['id'], array(Eservice::SOCIAL_CATEGORY_CHANGE, Eservice::DISABILITY_CHANGE, Eservice::GENDER_CHANGE))){
                        $this->_getChangeFees($eserviceId, $eserviceFees,$postParams['OtherDetailsChangeForm']['new_details'] ) ;
                     }
                     // Save Student Fee & Student Fee Detail
@@ -523,7 +479,7 @@ class EserviceController extends AppController
                     unset($feesData['eservice_fee']);
                     
                     $temp = array();
-                    $temp['eservice_id'] = $eserviceId;
+                    $temp['eservice_id'] = $eserviceModel['id'];
                     $temp['student_id'] = Yii::$app->student->identity->id;
                     $temp['media_id'] = $media_id;
                     $temp['previous_details'] = $postParams['OtherDetailsChangeForm']['previous_details'];
@@ -545,28 +501,28 @@ class EserviceController extends AppController
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
         
-        if($eserviceId == \common\models\Eservice::RELIGION_CHANGE){
+        if($eserviceModel['id'] == \common\models\Eservice::RELIGION_CHANGE){
            $type = \common\models\ListType::RELIGION;
         }
-        if($eserviceId == \common\models\Eservice::PREV_QUALIFICATION_CHANGE){
+        if($eserviceModel['id'] == \common\models\Eservice::PREV_QUALIFICATION_CHANGE){
            $type = \common\models\ListType::PREVIOUS_QUAL;
         }
-        if($eserviceId == \common\models\Eservice::STUDY_MEDIUM_CHANGE){
+        if($eserviceModel['id'] == \common\models\Eservice::STUDY_MEDIUM_CHANGE){
             $type = Eservice::STUDY_MEDIUM_CHANGE;
         }
-        if($eserviceId == \common\models\Eservice::SOCIAL_CATEGORY_CHANGE){
+        if($eserviceModel['id'] == \common\models\Eservice::SOCIAL_CATEGORY_CHANGE){
            $type = \common\models\ListType::CATEGORY;
         }
-        if($eserviceId == \common\models\Eservice::DISABILITY_CHANGE){
+        if($eserviceModel['id'] == \common\models\Eservice::DISABILITY_CHANGE){
            $type = \common\models\ListType::DISABILITY;
         }
-        if($eserviceId == \common\models\Eservice::GENDER_CHANGE){
+        if($eserviceModel['id'] == \common\models\Eservice::GENDER_CHANGE){
             $type = Eservice::GENDER_CHANGE;
         }
         return $this->render('other_details_correction', [
                     'model' => $model,
                     'guid' => $guid, 
-                    'title' => $title,
+                    'title' => $eserviceModel['title'],
                     'previous_detail' => $previous_detail,
                     'type' => $type
         ]);
@@ -629,20 +585,9 @@ class EserviceController extends AppController
     }
     
     public function actionPhotographChange($guid){
-        $payStatus = Yii::$app->student->identity->pay_status;
-        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
+        $this->_validateEservice($guid, [Eservice::PHOTOGRAPH_CHANGE]);
         $data = \common\models\StudentDocument::getDocuments(Yii::$app->student->identity->id);
         $studentDocuments = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
-        $eserviceModel = Eservice::findByGuid($guid);
-        $title = $eserviceModel['title'];
-        $eserviceId = $eserviceModel['id'];
-        $status = $eserviceModel['is_active'];
-        
-        if($status = false || $eserviceId != Eservice::PHOTOGRAPH_CHANGE){
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
         $model = new \frontend\models\eservices\PhotographCorrectionForm;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
@@ -698,19 +643,8 @@ class EserviceController extends AppController
     }
     
     public function actionUpdateDob($guid){
-        $payStatus = Yii::$app->student->identity->pay_status;
-        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
-           throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
-        $eserviceModel = Eservice::findByGuid($guid);
-        $title = $eserviceModel['title'];
-        $eserviceId = $eserviceModel['id'];
-        $status = $eserviceModel['is_active'];
-        if($status == false || !in_array($eserviceId, [Eservice::DOB_CORRECTION,
-                                Eservice::DOB_CHANGE,
-                            ])){
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
+        $this->_validateEservice($guid,[Eservice::DOB_CORRECTION, Eservice::DOB_CHANGE,]);
+       
         //Fetching Previous Details
         $previous_dob = $this->fetchPreviousDetails($eserviceId);
         
@@ -791,14 +725,8 @@ class EserviceController extends AppController
         if ($enrollmentNo == '') {
            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
-        $eserviceModel = Eservice::findByGuid($guid);
-        $title = $eserviceModel['title'];
-        $eserviceId = $eserviceModel['id'];
-        $status = $eserviceModel['is_active'];
-        
-        if($status = false || $eserviceId != Eservice::STUDY_CENTER_CHANGE){
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
+        $this->_validateEservice($guid, [Eservice::STUDY_CENTER_CHANGE]);
+       
         $model = new \frontend\models\eservices\ChangeStudyCenter;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
@@ -897,17 +825,6 @@ class EserviceController extends AppController
                 return $this->redirect(\yii\helpers\Url::toRoute(['eservice/chnge-subject']));
             }
             
-//            if( Yii::$app->student->identity->stream_code == \common\models\Stream::STREAM_1CODE){
-//            // Checking Maximum Limit of the Group
-//                foreach($subjects as $key => $val ){
-//                    if(isset($val['subjects']) && count($val['subjects']) > $val['max_limit'] ){
-//                        $this->setErrorMessage("Subjects Choosen in a Group can't be more than Subjects Available");
-//                        return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
-//                    }
-//
-//                }
-//            }
-                
             $temp = $this->_getChangeSubject($subjects);
             $newSubjectsCount = count($temp);
             
@@ -995,17 +912,8 @@ class EserviceController extends AppController
            //throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         $payStatus = Yii::$app->student->identity->pay_status;
-        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
-        $eserviceModel = Eservice::findByGuid($guid);
-        $title = $eserviceModel['title'];
-        $eserviceId = $eserviceModel['id'];
-        $status = $eserviceModel['is_active'];
+        $this->_validateEservice($guid, [Eservice::CHANGE_SUBJECT]);
         
-        if($status = false || $eserviceId != Eservice::CHANGE_SUBJECT){
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
         $model = new \frontend\models\eservices\ChangeSubject;
         $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
@@ -1103,5 +1011,186 @@ class EserviceController extends AppController
                 return $this->redirect(\yii\helpers\Url::toRoute(['eservice/chnge-subject']));
             }
         }
+    }
+    
+    public function actionAddToc($guid){
+        $streamCode = Yii::$app->student->identity->stream_code;
+        $this->_validateEservice($guid, [Eservice::ADD_TOC]);
+        $model = new \frontend\models\eservices\AddToc;
+        $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
+        $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
+        $tocSubjects = [];
+        if ($previousSubjects !== NULL) {
+            foreach ($previousSubjects as $value) {
+                $tocSubjects[$value['subject_code']] = $value['subject_name']. '-'. $value['subject_code'];
+            }
+        }
+        $tocSubjectsCount = count($previousSubjects);
+        $existingSubjectsCount = count($alreadyRegisteredSubjects);
+        
+        $student = \common\models\Student::findById(Yii::$app->student->identity->id);
+
+        if (empty($student)) {
+            throw new \components\exceptions\AppException('No student found with the given details !!', 404);
+        }else{
+            $model->previous_board = $student['previous_board'];
+            $model->previous_passing_year = $student['previous_year_of_passing'];
+            $model->previous_roll_number = $student['previous_roll_number'];
+            $model->is_toc = $student['is_toc'];
+        }
+        
+        $board = \common\models\Board::findByCode($model->previous_board);
+        if($tocSubjectsCount >= $board['toc_subjects_limit']){
+           throw new \components\exceptions\AppException('You are not eligible for TOC');
+        }
+        if (!$this->_checkMaximumSubjectValidation($existingSubjectsCount, $tocSubjectsCount)) {
+           throw new \components\exceptions\AppException('You are not eligible for TOC');
+        }
+        if (Yii::$app->request->isPost) {
+            $model->load(Yii::$app->request->post());
+            $postParams = Yii::$app->request->post();
+            $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
+            if ($model->validate() && $model->validateTOCSubject()) {
+                $media_id = Eservice::uploadFile($model);
+                if($media_id > 0){
+                    $comments = json_encode($postParams['AddToc']);
+                    $previousSubjectCode = $postParams['AddToc']['previous_subject'];
+
+                    $eserviceId = Eservice::ADD_TOC;
+                    if (empty($postParams['paymentMethod'])) {
+                        $this->setErrorMessage('Before payment please select a payment method.');
+                        return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
+                    }
+
+                    $registeredSubjectCodes = array_keys($alreadyRegisteredSubjects);
+                    $tocSubjectCodes = ArrayHelper::getColumn($previousSubjects, 'subject_code');
+
+                    if(in_array($previousSubjectCode, $registeredSubjectCodes)){
+                        $this->setErrorMessage('You have aleady registered for this subject');
+                        return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
+                    }
+
+                    if(in_array($previousSubjectCode, $tocSubjectCodes)){
+                        $this->setErrorMessage('You have aleady taken TOC of this subject');
+                        return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
+                    }
+
+                    $noOfUnits = 1;
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+
+                    // Save Student Fee & Student Fee Detail
+                    $feesData = array();
+                    $feesData['totalFees'] = $eserviceFees['totalFees'];
+                    $feesData[\common\models\FeeDetail::CHANGE_SUBJECT] = $eserviceFees['eservice_fee'];
+                    // Saving in EserviceDetails in Session
+
+                    $arr = array();
+                    $arr['eservice_id'] = $eserviceId;
+                    $arr['student_id'] = $this->studentId;
+                    $arr['updated_details'] = $previousSubjectCode;
+                    $arr['comments'] = $comments;
+                    $studentEservices[] = $arr;
+
+
+                    $feesData['otherDetails'] = json_encode($studentEservices);
+                    $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                    $params['student_fee_id'] = $studentFeeId;
+                    $params['no_of_units'] = $noOfUnits;
+                    $params['payment_method'] = $postParams['paymentMethod'];
+                    $params['fees'] = $eserviceFees['totalFees'];
+                    if (!Yii::$app->session->getIsActive()) {
+                        Yii::$app->session->open();
+                    }
+                    Yii::$app->session['eserviceParams'] = $params;
+                    Yii::$app->session->close();
+                    $this->redirect('/payment/payu-eservice-payment');
+                }
+            }else{
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+        }
+        return $this->render('add-toc', [
+                    'subjects' => $alreadyRegisteredSubjects,
+                    'previousSubjects' => $previousSubjects,
+                    'tocSubjects' => $tocSubjects,
+                    'model' => $model,
+                    'student' => $student
+        ]);
+    }
+    
+    
+    public function actionDuplicateIdCard($guid)
+    {
+        $this->_validateEservice($guid,[Eservice::IDENTITY_CARD]);
+        $model = new \frontend\models\eservices\DuplicateIdCardForm;
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
+            $postParams = Yii::$app->request->post();
+            $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
+                $media_id = Eservice::uploadFile($model);
+                if($media_id > 0){
+                    $paymentType = $postParams['paymentMethod'];
+                    $eserviceId = $model->document_type;
+                    $noOfUnits = 1;
+                    $params = [];
+                    $studentData = [];
+
+                    if ($model->enrollment_no) {
+                        $params['enrollmentNumber'] = $model->enrollment_no;
+                    }
+
+                    $studentModel = \common\models\Student::findByKeys($params);
+
+                    if (empty($studentModel)) {
+                        throw new \components\exceptions\AppException('No student found with the given details !!', 404);
+                    }
+
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+                    // Save Student Fee & Student Fee Detail
+                    $feesData = array();
+                    $feesData = $eserviceFees;
+                    $feesData[\common\models\FeeDetail::DUPLICATE_DOCUMENT] = $eserviceFees['eservice_fee'];
+                    unset($feesData['eservice_fee']);
+
+                    $temp = array();
+                    $temp['eservice_id'] = $eserviceId;
+                    $temp['student_id'] = Yii::$app->student->identity->id;
+                    $temp['document'] = $model->document_type;
+                    $temp['media_id'] = $media_id;
+                    $studentEservices[] = $temp;
+
+                    $feesData['otherDetails'] = json_encode($studentEservices);
+                    $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                    $params['student_fee_id'] = $studentFeeId;
+                    $params['no_of_units'] = $noOfUnits;
+                    $params['payment_method'] = $postParams['paymentMethod'];
+                    $params['fees'] = $eserviceFees['totalFees'];
+                    $this->setSession($params);
+                    $this->redirect('/payment/payu-eservice-payment');
+                
+            }else{
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+        }
+        return $this->render('duplicate-id-card', [
+                    'model' => $model,
+                    'guid' => $guid
+        ]);
+    }
+    
+    private function _validateEservice($guid, $eserviceIds = []){
+        $eserviceModel = Eservice::findByGuid($guid);
+        $title = $eserviceModel['title'];
+        $eserviceId = $eserviceModel['id'];
+        $status = $eserviceModel['is_active'];
+        
+        if($status == false || !in_array($eserviceId, $eserviceIds)){
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+        
+        $payStatus = Yii::$app->student->identity->pay_status;
+        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+        return $eserviceModel;
     }
 }

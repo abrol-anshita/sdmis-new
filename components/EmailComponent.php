@@ -534,8 +534,8 @@ class EmailComponent extends \yii\base\Component
             'transactionId' => $transactionModel['transaction_id'],
             'amount' => $transactionModel['amount'],
             'date' => date('d-m-Y H:i:s', $transactionModel['created_on']),
-            'delivery_type' => $deliveryTypes[$eserviceDetail['delivery_mode']],
-            'document_type' => $documentTypes[$eserviceDetail['updated_details']],
+            'delivery_type' => isset($eserviceDetail['delivery_mode']) ? $deliveryTypes[$eserviceDetail['delivery_mode']]: '',
+            'document_type' => $documentTypes[$eserviceDetail['document']],
             'staticPath' => $this->staticPath,
             'content' => $templateModel['template']
         ];

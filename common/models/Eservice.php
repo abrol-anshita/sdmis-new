@@ -43,6 +43,7 @@ class Eservice extends BaseEservice {
     const GENDER_CHANGE = 23;
     const STUDY_CENTER_CHANGE = 24;
     const CHANGE_SUBJECT = 25;
+    const ADD_TOC = 26;
 
     /**
      * @inheritdoc
@@ -198,6 +199,29 @@ class Eservice extends BaseEservice {
         $list = [];
         $list[$results['id']] = $results['title'];
         return $list;
+    }
+    
+    public function uploadFile($model) 
+    {
+        $studentId = Yii::$app->student->identity->id;
+        $response = [];
+        if (\Yii::$app->request->isPost) {
+            $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
+            if (!empty($model->supporting_document)) {
+                $extension = $model->supporting_document->extension;
+                $fileName = time() . '_' . $model->supporting_document->baseName;
+                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
+                //saving the file to temporary folder
+                if ($model->supporting_document->saveAs($filePath)) {
+                    $result = \common\models\Media::saveOnS3($fileName . '.' . $extension, $extension);
+                    if (!empty($result['media'])) {
+                        $mediaId = $result['media']['orig'];
+                        return $mediaId;
+                    }
+                } 
+            }
+        }
+        return 0;
     }
 
 }

@@ -54,6 +54,8 @@ class FeeDetail extends BaseFeeDetail
     const PUBLIC_EXAM_PRACTICAL_FEE_PER_SUBJECT = 30;
     const PUBLIC_EXAM_LATE_FEE = 31;
     
+    const DUPLICATE_IDCARD = 32;
+    
     const PUBLIC_EXAM_LATE_FEE_PER_SUBJECT = 100;
     const PUBLIC_EXAM_LATE_FEE_CONSOLIDATED = 1500;
     const PUBLIC_EXAM_LATE_FEE_DAYS = 7;
@@ -207,7 +209,9 @@ class FeeDetail extends BaseFeeDetail
             self::CHANGE_DISABILITY_FEE=>'Change Disability Fee',
             self::CHANGE_GENDER_FEE => 'Change Gender Fee',
             self::CHANGE_STUDY_CENTER => 'Change Study Center Fee',
-            self::CHANGE_SUBJECT => 'Change Subject'
+            self::CHANGE_SUBJECT => 'Change Subject',
+            self::ADD_TOC => 'Add TOC',
+            self::DUPLICATE_IDCARD => 'Duplicate ID Card'
         ];
     }
 }
