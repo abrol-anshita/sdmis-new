@@ -68,6 +68,7 @@ class StudentEserviceSearch extends StudentEservice {
         $query->andFilterWhere(['like', 'student_eservice.request_id', $this->request_id]);
         $query->andFilterWhere(['status' => $this->status]);
         $query->andFilterWhere(['delivery_mode' => $this->delivery_mode]);
+        $query->innerJoin('student', 'student_eservice.student_id = student.id');
         if(!empty($this->from_date)){
             $fromDate = strtotime($this->from_date);
             $query->andWhere('student_eservice.created_on >= :fromDate', [':fromDate' => $fromDate]);
@@ -79,17 +80,14 @@ class StudentEserviceSearch extends StudentEservice {
         }
         
         if(!empty($this->reference_no)){
-            $query->innerJoin('student', 'student_eservice.student_id = student.id');
             $query->andWhere('student.reference_no = :referenceNo', [':referenceNo' => $this->reference_no]);
         }
         
         if(!empty($this->enrollment_no)){
-            $query->innerJoin('student', 'student_eservice.student_id = student.id');
             $query->andWhere('student.enrollment_no = :enrollmentNo', [':enrollmentNo' => $this->enrollment_no]);
         }
         
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
-            $query->innerJoin('student', 'student.id = student_eservice.student_id');
             $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
 
@@ -99,7 +97,6 @@ class StudentEserviceSearch extends StudentEservice {
         }
         
         if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
-             $query->innerJoin('student', 'student.id = student_eservice.student_id');
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE]]);
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
         }

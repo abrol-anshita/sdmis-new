@@ -127,6 +127,7 @@ class StudentEservice extends BaseStudentEservice
                     $model->previous_details = isset($val->previous_details) ? $val->previous_details : '' ;
                     $model->media_id = isset($val->media_id) ? $val->media_id : '' ;
                     $model->previous_media_id = isset($val->previous_media_id) ? $val->previous_media_id : '' ;
+                    $model->comments = isset($val->comments) ? $val->comments : '' ;
                     $model->document = isset($val->document) ? $val->document : '' ;
                     $model->delivery_mode = isset($val->delivery_mode)? $val->delivery_mode: '';
                     $model->student_fees_id = $studentFeeId;
@@ -181,6 +182,34 @@ class StudentEservice extends BaseStudentEservice
         $data['studentId'] = $studentId;
         $data['subjectCode'] = $model->updated_details;
         StudentSubject::saveRecord($data);
+    }
+    
+    public static function addTOCSubjects($model, $studentId){
+       $metaData = json_decode($model->comments);
+       if(isset($metaData->previous_board)){
+            $student = \common\models\Student::findById($studentId, [
+                        'resultFormat' => 'object'
+            ]);
+
+            $student->previous_board = $metaData->previous_board;
+            $student->previous_year_of_passing = $metaData->previous_passing_year;
+            $student->previous_roll_number = $metaData->previous_roll_number;
+            $student->is_toc = 1;
+            $student->save();
+        }
+        
+        if(!empty($metaData->previous_subject)){
+            $previousSubject = new \common\models\StudentPreviousSubject;
+            $previousSubject->student_id = $studentId;
+            $previousSubject->subject_code = $metaData->previous_subject;
+            $previousSubject->subject_name = \common\models\Subject::getName($metaData->previous_subject);
+            $previousSubject->is_transfer_of_credit = 1;
+            $previousSubject->transfer_of_credit_thory_mark = $metaData->previous_theory;
+            $previousSubject->transfer_of_credit_practical_mark = $metaData->previous_practical;
+            $previousSubject->save();
+        }
+        
+       
     }
     
     private static function sendReceiptEmail($studentEserviceId, $eserviceId){

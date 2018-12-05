@@ -371,8 +371,12 @@ class StudentEserviceController extends AdminController
             StudentEservice::addSubjects($subjectCodes, $model->student_id);
         }
         
-         if($model->eservice_id == \common\models\Eservice::CHANGE_SUBJECT ){
+        if($model->eservice_id == \common\models\Eservice::CHANGE_SUBJECT ){
             StudentEservice::changeSubjects($model, $model->student_id);
+        }
+        
+        if($model->eservice_id == \common\models\Eservice::ADD_TOC ){
+            StudentEservice::addTOCSubjects($model, $model->student_id);
         }
     }
     

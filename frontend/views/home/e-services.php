@@ -37,6 +37,12 @@ $this->title = 'Student Eservices';
                                                                         if ($eservice['id'] == common\models\Eservice::CHANGE_SUBJECT) {
                                                                             $url = "/eservice/change-subject?guid=" . $eservice['guid'];
                                                                         }
+                                                                        if ($eservice['id'] == common\models\Eservice::ADD_TOC) {
+                                                                            $url = "/eservice/add-toc?guid=" . $eservice['guid'];
+                                                                        }
+                                                                        if ($eservice['id'] == common\models\Eservice::IDENTITY_CARD) {
+                                                                            $url = "/eservice/duplicate-id-card?guid=" . $eservice['guid'];
+                                                                        }
                                                                         else if (in_array($eservice['id'], [common\models\Eservice::NAME_CORRECTION,
                                                                                     common\models\Eservice::NAME_CHANGE,
                                                                                     common\models\Eservice::FATHER_NAME_CORRECTION,
