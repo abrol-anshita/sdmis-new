@@ -83,5 +83,22 @@ class StudentController extends \api\controllers\service\base\BaseApiController
                     'message' => 'Sorry, attendance  can not be updated please try again.'
         ]);
     }
+    
+    public function actionGetDataOndemand()
+    {
+        $postParams = Yii::$app->request->post('Student');
+        if (empty($postParams) || empty($postParams['enrollmentNo'])) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Invalid enrollment number.']);
+        }
+        
+        $model = new HallTicketForm;
+        $model->roll_number = $postParams['enrollmentNo'];
+        if ($model->searchOndemand()) {
+            return $this->outputResponse($this->statusCode, $model->errors, $model->data);
+        }
 
+        return $this->outputResponse($this->internalServerError, !empty($model->errors) ? $model->errors : [
+                    'message' => 'Sorry, Invalid enrollment number or type'
+        ]);
+    }
 }

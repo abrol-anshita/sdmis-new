@@ -6,6 +6,8 @@ use Yii;
 use yii\base\Model;
 use common\models\Course;
 use components\Security;
+use common\models\Student;
+use common\models\caching\ModelCache;
 
 /**
  * Description of HallTicketForm
@@ -212,5 +214,64 @@ class HallTicketForm extends Model
         $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $this->data);
         $this->data = $encrypt->getData();
     }
+    
+    public function searchOndemand()
+    {
+        $student = Student::findByEnrollment($this->roll_number);
+        if(empty($student)){
+            return false;
+        }
+        if (!\yii\helpers\ArrayHelper::isIn($student['application_status'], [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+            return false;
+        }
+        
+        $queryParams = [];
+        $queryParams['resultCount'] = ModelCache::RETURN_ALL;
+        $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+        $queryParams['joinStudent'] = 'student';
+        $queryParams['joinSubject'] = 'subject';
+        $queryParams['joinCourse'] = 'course';
+        $queryParams['payStatus'] = Student::PAY_STATUS_PAID;
+        $queryParams['applicationStatus'] = Student::APPLICATION_STATUS_APPROVED;
+        $queryParams['enrollmentIsNotNull'] = TRUE;
+        $queryParams['orderBy'] = ['exam_on_demand.proposed_date' => SORT_ASC];
+        $queryParams['proposedFromDate'] = date('Y-m-d');
 
+        $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($student['id'], $queryParams);
+
+        $option['type'] = \common\models\StudentDocument::PHOTO;
+        $studentPhoto = \common\models\StudentDocument::getStudentPhotoForAttendance($student['id'], $option);
+        
+        $list = [];
+        
+        if(!empty($student['enrollment_no'])){
+            $list['enrollmentNo'] = $student['enrollment_no'];
+        }
+        if(!empty($student['course_code'])){
+            $list['Course'] = Course::getNameByCode($student['course_code']);
+        }
+        if(!empty($student['name'])){
+            $list['Name'] = $student['name'];
+        }
+        if(!empty($student['father_name'])){
+            $list['FatherName'] = $student['father_name'];
+        }
+        if(!empty($student['exam_center'])){
+            $list['ExamCenterCode'] = $student['exam_center'];
+        }
+        if(!empty($studentPhoto)){
+            $list['Photo'] = $studentPhoto;
+        }
+        foreach ($examOnDemandModel as $key => $value){
+            $list['Subject'.++$key] = $value->subject_code.'-'.$value->subjectCode->name;
+        }
+        
+        foreach ($list as $key => $value) {
+            $this->data .= "{$key}={$value}|";
+        }
+        
+        $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $this->data);
+        $this->data = $encrypt->getData();
+        return true;
+    }
 }
