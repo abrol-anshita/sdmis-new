@@ -84,7 +84,7 @@ class StudentController extends \api\controllers\service\base\BaseApiController
         ]);
     }
     
-    public function actionGetDataOndemand()
+    public function actionGetOndemandData()
     {
         $postParams = Yii::$app->request->post('Student');
         if (empty($postParams) || empty($postParams['enrollmentNo'])) {
