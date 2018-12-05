@@ -6,6 +6,7 @@ use yii\helpers\Html;
 use common\models\Stream;
 use common\models\Course;
 
+$actionId = $this->context->action->id;
 $queryParam = Yii::$app->request->queryParams;
 ?>
 <?php $this->beginPage() ?>
@@ -151,7 +152,7 @@ $queryParam = Yii::$app->request->queryParams;
                     <div class="body-content__wrapper">
                         <h1 class="main-title">Regional center wise examination fee status(March-April-2019)</h1>
                         <div class="filters">
-                            <form action="<?= \yii\helpers\Url::toRoute(['auth/rc-wise-examination-fee-report']) ?>" method="get" id="rc-wise-fee-report">
+                            <form action="<?= \yii\helpers\Url::toRoute(['auth/'.$actionId]) ?>" method="get" id="rc-wise-fee-report">
                             <ul>
                                 <li>
                                     <div class="form-group">
@@ -168,7 +169,9 @@ $queryParam = Yii::$app->request->queryParams;
                                             <option value="">Select Column</option>
                                             <option value="<?= 'regional' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'regional') ? 'selected' : '' ?>>REGIONAL CENTER</option>
                                             <option value="<?= 'total' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'total') ? 'selected' : '' ?>>TOTAL STUDENT</option>
-                                            <option value="<?= 'total_fee' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'total_fee') ? 'selected' : '' ?>>TOTAL FEE</option>
+                                            <?php if($actionId == 'rc-wise-examination-fee-report'): ?>
+                                                <option value="<?= 'total_fee' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'total_fee') ? 'selected' : '' ?>>TOTAL FEE</option>
+                                            <?php endif; ?>
                                         </select>                
                                     </div>
                                 </li>
@@ -180,7 +183,7 @@ $queryParam = Yii::$app->request->queryParams;
                                         </select>                
                                     </div>
                                 </li>
-                                <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute(['auth/rc-wise-examination-fee-report']) ?>" class="btn button blue">Reset</a></li>
+                                <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute(['auth/'.$actionId]) ?>" class="btn button blue">Reset</a></li>
                                 <li><p><?= date('d-M-Y H:i:s') ?></p></li>
                             </ul>
                             </form>
@@ -192,7 +195,9 @@ $queryParam = Yii::$app->request->queryParams;
                                         <th style="text-align:center">SR NO.</th>
                                         <th style="text-align:center">REGIONAL CENTER</th>
                                         <th style="text-align:center">TOTAL STUDENT</th>
-                                        <th style="text-align:center">TOTAL FEE</th>
+                                        <?php if($actionId == 'rc-wise-examination-fee-report'): ?>
+                                            <th style="text-align:center">TOTAL FEE</th>
+                                        <?php endif; ?>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -209,7 +214,9 @@ $queryParam = Yii::$app->request->queryParams;
                                         <td align="right"><?= $count++; ?></td>
                                         <td><?= $record['regional']; ?></td>
                                         <td align="right"><?= $record['total']; ?></td>
-                                        <td align="right"><?= $record['total_fee']; ?></td>
+                                        <?php if($actionId == 'rc-wise-examination-fee-report'): ?>
+                                            <td align="right"><?= $record['total_fee']; ?></td>
+                                        <?php endif; ?>
                                     </tr>
                                     <?php 
                                         endforeach; 
@@ -218,7 +225,9 @@ $queryParam = Yii::$app->request->queryParams;
                                     <tr class="total-highlight">
                                         <td align="center" colspan="2">TOTAL</td>
                                         <td align="right"><?= $grandTotal['totalStudent']; ?></td>
-                                        <td align="right"><?= $grandTotal['totalFee'].'.00'; ?></td>
+                                        <?php if($actionId == 'rc-wise-examination-fee-report'): ?>
+                                            <td align="right"><?= $grandTotal['totalFee'].'.00'; ?></td>
+                                        <?php endif; ?>
                                     </tr>
                                 </tbody>
                             </table>
