@@ -16,7 +16,6 @@ use Yii;
  * @property int $preference2
  * @property int $preference3
  * @property int $academic_year_code
- * @property string $study_center_seatcol
  *
  * @property AcademicYear $academicYearCode
  * @property StudyCenter $studyCenter
@@ -39,9 +38,8 @@ class StudyCenterSeat extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['study_center_id', 'stream_code', 'block_code', 'academic_year_code', 'study_center_seatcol'], 'required'],
+            [['study_center_id', 'stream_code', 'block_code', 'academic_year_code'], 'required'],
             [['study_center_id', 'stream_code', 'block_code', 'seats_available', 'seats_consumed', 'preference1', 'preference2', 'preference3', 'academic_year_code'], 'integer'],
-            [['study_center_seatcol'], 'string', 'max' => 45],
             [['study_center_id', 'stream_code', 'block_code', 'academic_year_code'], 'unique', 'targetAttribute' => ['study_center_id', 'stream_code', 'block_code', 'academic_year_code']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
@@ -65,7 +63,6 @@ class StudyCenterSeat extends \yii\db\ActiveRecord
             'preference2' => Yii::t('app', 'Preference2'),
             'preference3' => Yii::t('app', 'Preference3'),
             'academic_year_code' => Yii::t('app', 'Academic Year Code'),
-            'study_center_seatcol' => Yii::t('app', 'Study Center Seatcol'),
         ];
     }
 
