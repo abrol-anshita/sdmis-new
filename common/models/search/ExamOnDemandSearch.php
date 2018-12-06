@@ -7,6 +7,7 @@ use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use common\models\ExamOnDemand;
+use common\models\Student;
 
 /**
  * Description of ExamOnDemandSearch
@@ -74,6 +75,37 @@ class ExamOnDemandSearch extends ExamOnDemand
 
         $query->orderBy(['exam_on_demand.subject_code' => SORT_ASC]);
 
+        return $dataProvider;
+    }
+    
+    /**
+     * Creates data provider instance with search query applied
+     *
+     * @param array $params
+     *
+     * @return ActiveDataProvider
+     */
+    public function search($params)
+    {
+        $query = ExamOnDemand::find()
+                ->innerJoin('student', 'student.id = exam_on_demand.student_id')
+                ->andWhere(['in', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]])
+                ->orderBy(['student.enrollment_no' => SORT_ASC]);
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
+            ],
+        ]);
+
+        $this->load($params);
+
+        $query->andFilterWhere([
+            'exam_center_code' => $this->exam_center_code,
+            'confirm_date' => date('Y-m-d'),
+        ]);
+        
         return $dataProvider;
     }
 
