@@ -285,13 +285,14 @@ class StudentSearch extends \common\models\Student
         if (Yii::$app->user->hasStudyCenterRole()) {
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
+            $query->andFilterWhere(['student.study_center_id' => $this->study_center_id]);
             
             if ($this->approved) {
                 $query->andFilterWhere(['student.application_status' => Student::APPLICATION_STATUS_APPROVED]);
             }
         }
         
-        if (!empty($this->study_center_id)) {
+        if (!empty($this->study_center_id) && !Yii::$app->user->hasStudyCenterRole()) {
 
             $studyCenterStudentIds = [];
             $studentStudyCenter = \common\models\StudentStudyCenter::findByStudyCenterId($this->study_center_id);
@@ -338,7 +339,7 @@ class StudentSearch extends \common\models\Student
         if(isset($isArray) && !empty($isArray)) {
             return $query->asArray()->all();
         }
-        
+
         return $dataProvider;
     }
     
