@@ -395,6 +395,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/exam-center/practical-attendance']),
                 'name' => 'Practical Attendance'
             ],
+            'mark-attendance' => [
+                'icon' => 'fa fa-users',
+                'url' => Url::toRoute(['/modules/exam-center/mark-attendance']),
+                'name' => 'Mark Attendance'
+            ],
         ];
     }
 

@@ -63,9 +63,13 @@ class StudyCenterController extends AdminController
 
         if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
-            if ($model->load($postData) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage('Study center saved successfully.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['study-center/index']));
+            if ($model->load($postData) && $model->validate()) {
+                $model->command_id = empty($model->command_id) ? 0 : $model->command_id;
+                $model->is_disabled = empty($model->is_disabled) ? 0 : $model->is_disabled;
+                if($model->save()){
+                    $this->setSuccessMessage('Study center saved successfully.');
+                    return $this->redirect(\yii\helpers\Url::toRoute(['study-center/index']));
+                }
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }

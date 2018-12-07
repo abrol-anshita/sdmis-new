@@ -131,15 +131,13 @@ class StudentExamAttendanceForm extends Model
         try {
 
             foreach ($students as $student) {
-                $studentModel = Student::findByEnrollment($student['enrollmentNo']);
-                
-                if(empty($studentModel)){
-                    $this->errors['message'][] = "No student found with enrollment no: {$student['enrollmentNo']} on exam date : {$date} .";
-                    $this->failedRecords++;
-                    continue;
-                }
-                
                 if ($isApiRequest) {
+                    $studentModel = Student::findByEnrollment($student['enrollmentNo']);
+                    if(empty($studentModel)){
+                        $this->errors['message'][] = "No student found with enrollment no: {$student['enrollmentNo']} on exam date : {$date} .";
+                        $this->failedRecords++;
+                        continue;
+                    }
                     $attendanceModel = ExamOnDemand::findByStudentId($studentModel['id'], [
                                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                                 'confirmDate' => date('Y-m-d')
@@ -151,7 +149,7 @@ class StudentExamAttendanceForm extends Model
                                 'confirmDate' => date('Y-m-d')
                     ]);
                 }
-                
+
                 $date = date('d-m-Y');
                 if (empty($attendanceModel)) {
                     $this->errors['message'][] = "No student found with enrollment no: {$student['enrollmentNo']} on exam date : {$date} .";

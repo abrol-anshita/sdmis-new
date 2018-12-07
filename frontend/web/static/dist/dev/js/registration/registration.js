@@ -835,6 +835,8 @@ RegistrationController.CreateUpdate = (function ($) {
                 }
                 if (data.status == 3) {
                     bootbox.alert(data.message);
+                    $('#registrationform-email_verified').val(0);
+                    $('#registrationform-mobile_verified').val(0);
                 }
             }
         });

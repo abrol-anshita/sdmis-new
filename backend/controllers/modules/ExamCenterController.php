@@ -488,4 +488,54 @@ class ExamCenterController extends \backend\controllers\AdminController
                         ->setMargin(5)
                         ->writeString();
     }
+    
+    public function actionMarkAttendance()
+    {
+        $searchModel = new \common\models\search\ExamOnDemandSearch;
+        $searchModel->exam_center_code = $this->examCenterCode;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        return $this->render('_mark-attendance', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider,
+                    'examCenterCode' => $this->examCenterCode
+        ]);
+    }
+    
+    public function actionMarked()
+    {
+        if (!Yii::$app->request->isPost) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $publicExamFormat = Yii::$app->params['public.exam'];
+        $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
+        if ($networkCurrentTime < $publicExamFormat['startTime']['24Format'] || $networkCurrentTime > $publicExamFormat['endTime']['24Format']) {
+            $this->setErrorMessage("Sorry, Currently we are not allow to mark student(s) attendance. System allow to mark student(s) attendance betweem ".$publicExamFormat['startTime']['12Format']." - ".$publicExamFormat['endTime']['12Format']);
+            return $this->redirect(\yii\helpers\Url::toRoute(['/modules/exam-center/mark-attendance']));
+        }
+
+        $postParams = Yii::$app->request->post();
+        if (empty($postParams['attendance'])) {
+            $this->setErrorMessage("Student attendance data cannot be blank.");
+            return $this->redirect(\yii\helpers\Url::toRoute(['/modules/exam-center/mark-attendance']));
+        }
+
+        $studentList = [];
+        foreach ($postParams['attendance'] as $id => $status) {
+            $studentList[] = [
+                'id' => $id,
+                'attendance' => $status,
+            ];
+        }
+        
+        $model = new \common\models\StudentExamAttendanceForm;
+        if (!$model->saveOndemand($studentList)) {
+            $this->setErrorMessage("Sorry, Student attendance cannot be updated please try again.");
+        }
+        else {
+            $this->setSuccessMessage("Success! Student attendance marked successfully.");
+        }
+
+        return $this->redirect(\yii\helpers\Url::toRoute(['/modules/exam-center/mark-attendance']));
+    }
 }

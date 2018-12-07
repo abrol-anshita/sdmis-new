@@ -1644,17 +1644,17 @@ class Student extends BaseStudent implements IdentityInterface
             return 1;
         }
         
-//        $result = self::checkUniqueStudent([
-//            'name' => strtolower($studentData['name']),
-//            'fatherName' => strtolower($studentData['fname']),
-//            'motherName' => strtolower($studentData['mname']),
-//            'gender' => strtolower($studentData['gender']),
-//            'dob' => date('Y-m-d', strtotime($studentData['dob'])),
-//        ]);
-//        
-//        if($result === true){
-//            return 3;
-//        }
+        $result = self::checkUniqueStudent([
+            'name' => strtolower($studentData['name']),
+            'motherName' => strtolower($studentData['mname']),
+            'fatherName' => strtolower($studentData['fname']),
+            'dob' => date('Y-m-d', strtotime($studentData['dob'])),
+            'gender' => strtolower($studentData['gender']),
+        ]);
+        
+        if($result === true){
+            return 3;
+        }
         
         $studentModel = new Student();
         $studentModel->stream_code = $studentData['streamCode'];
@@ -1712,22 +1712,9 @@ class Student extends BaseStudent implements IdentityInterface
         }
         
         $newStudentDataString = \components\Helper::convertParamsToString($params);
-        $columns = ['name', 'father_name', 'mother_name', 'gender', 'date_of_birth'];
-        
-        foreach (self::find()->select($columns)->each(1000) as $student) {
-            $studentData = [
-                'name' => strtolower($student->name),
-                'fatherName' => strtolower($student->father_name),
-                'motherName' => strtolower($student->mother_name),
-                'gender' => strtolower($student->gender),
-                'dob' => $student->date_of_birth,
-            ];
-            $studentDataString = \components\Helper::convertParamsToString($studentData);
-            if($newStudentDataString === $studentDataString){
-                return true;
-            }
-        }
-        return false;
+        return MasterView::findByMasterName($newStudentDataString,[
+            'existOnly' => true
+        ]);
     }
     
     /**
