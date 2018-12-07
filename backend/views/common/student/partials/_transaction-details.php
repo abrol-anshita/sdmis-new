@@ -1,5 +1,8 @@
 <?php
-$studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($model->id);
+use yii\helpers\Html;
+use common\models\Transaction;
+$this->registerJs('CommonStudentController.createUpdate();');
+$studentTransaction = Transaction::getAllSuccessfulTransaction($model->id);
 ?>
 
     <div class="is__review-section">
@@ -29,7 +32,7 @@ $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($m
                                 <td><?= $value['amount'] ?></td>
                                 <td><?= $value['payment_mode'] ?></td>
                                 <td><?= $value['status'] ?></td>
-                                <td><?= $value['is_consumed'] == 1 ? 'Yes' : 'No' ?></td>
+                                <td><?= Html::dropDownList('is_consumed', $value['is_consumed'], [Transaction::IS_CONSUMED_YES => 'YES', Transaction::IS_CONSUMED_NO => 'NO'], ['id' => 'isConsumed', 'data-transaction_id' => $value['id']]);  ?></td>
                                 <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
                             </tr>
                         <?php endforeach; ?>

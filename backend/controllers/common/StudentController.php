@@ -1262,5 +1262,19 @@ class StudentController extends \backend\controllers\AdminController
      
         return \components\Helper::outputJsonResponse(['success' => $success]);
     }
+    
+    public function actionChangeIsConsumed()
+    {
+        $transactionId = Yii::$app->request->post('transactionId');
+        $isConsumedStatus = Yii::$app->request->post('isConsumedStatus');
+        if(empty($transactionId) || $isConsumedStatus == NULL){
+            return \components\Helper::outputJsonResponse(['success' => 0, 'message' => 'Invalid data.']);
+        }
+        $result = \common\models\Transaction::changeISConsumed($transactionId, $isConsumedStatus);
+        if($result){
+            return \components\Helper::outputJsonResponse(['success' => 1]);
+        }
+        return \components\Helper::outputJsonResponse(['success' => 0, 'message' => 'Something went wrong while saving data']);
+    }
 
 }
