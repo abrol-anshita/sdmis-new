@@ -379,6 +379,14 @@ class StudentEserviceController extends AdminController
             StudentEservice::addTOCSubjects($model, $model->student_id);
             $this->_updateDocument($model, $studentModel);
         }
+        
+        if($model->eservice_id == \common\models\Eservice::CHANGE_PERMANENT_ADDRESS ){
+            StudentEservice::changeAddress($model, $model->student_id, \common\models\StudentAddress::TYPE_PERMANENT);
+        }
+        
+        if($model->eservice_id == \common\models\Eservice::CHANGE_CORRESPONDENCE_ADDRESS ){
+            StudentEservice::changeAddress($model, $model->student_id, \common\models\StudentAddress::TYPE_CORRESPONDENCE);
+        }
     }
     
     private function _allocateStudyCenter($model, $studentModel){

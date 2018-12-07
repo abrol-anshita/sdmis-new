@@ -43,6 +43,9 @@ $this->title = 'Student Eservices';
                                                                         if ($eservice['id'] == common\models\Eservice::IDENTITY_CARD) {
                                                                             $url = "/eservice/duplicate-id-card?guid=" . $eservice['guid'];
                                                                         }
+                                                                        if (in_array($eservice['id'], array(common\models\Eservice::CHANGE_PERMANENT_ADDRESS, common\models\Eservice::CHANGE_CORRESPONDENCE_ADDRESS))) {
+                                                                            $url = "/eservice/change-address?guid=" . $eservice['guid'];
+                                                                        }
                                                                         else if (in_array($eservice['id'], [common\models\Eservice::NAME_CORRECTION,
                                                                                     common\models\Eservice::NAME_CHANGE,
                                                                                     common\models\Eservice::FATHER_NAME_CORRECTION,

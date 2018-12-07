@@ -44,6 +44,8 @@ class Eservice extends BaseEservice {
     const STUDY_CENTER_CHANGE = 24;
     const CHANGE_SUBJECT = 25;
     const ADD_TOC = 26;
+    const CHANGE_PERMANENT_ADDRESS = 27;
+    const CHANGE_CORRESPONDENCE_ADDRESS = 28;
 
     /**
      * @inheritdoc
