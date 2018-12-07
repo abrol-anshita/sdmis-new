@@ -32,7 +32,7 @@ $studentTransaction = Transaction::getAllSuccessfulTransaction($model->id);
                                 <td><?= $value['amount'] ?></td>
                                 <td><?= $value['payment_mode'] ?></td>
                                 <td><?= $value['status'] ?></td>
-                                <td><?= Html::dropDownList('is_consumed', $value['is_consumed'], [Transaction::IS_CONSUMED_YES => 'YES', Transaction::IS_CONSUMED_NO => 'NO'], ['id' => 'isConsumed', 'data-transaction_id' => $value['id']]);  ?></td>
+                                <td><?= Html::dropDownList('is_consumed', $value['is_consumed'], [Transaction::IS_CONSUMED_YES => 'YES', Transaction::IS_CONSUMED_NO => 'NO'], ['class' => 'isConsumed', 'data-transaction_id' => $value['id']]);  ?></td>
                                 <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
                             </tr>
                         <?php endforeach; ?>

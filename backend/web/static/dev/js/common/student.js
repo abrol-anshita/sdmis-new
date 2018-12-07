@@ -7,7 +7,7 @@ var CommonStudentController = (function ($) {
             CommonStudentController.CreateUpdate.init();
         },
         changeIsConsumed: function(){
-            $('#isConsumed').on('change', function (e) {
+            $('.isConsumed').on('change', function (e) {
                 var elem = $(this);
                 var isConsumedStatus = $(this).val();
                 var transactionId = elem.data('transaction_id');
