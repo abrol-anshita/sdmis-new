@@ -51,6 +51,7 @@ class StudentSearch extends \common\models\Student
     public $paid = FALSE;
     public $approved = FALSE;
     public $unpaid = FALSE;
+    public $examFeePaid = FALSE;
     
     
     const SHORT_FEE_PAID = 1;
@@ -217,6 +218,12 @@ class StudentSearch extends \common\models\Student
             }
             if (!empty($this->admission_type) && $this->admission_type == self::IS_JAIL) {
                 $query->andWhere('student.is_jail = :isJail', [':isJail' => 1]);
+            }
+            
+            if (!empty($this->examFeePaid)) {
+                $query->innerJoin('student_fee', 'student.id = student_fee.student_id');
+                $query->andWhere('student_fee.status =:examFeeStatus', ['examFeeStatus' => \common\models\StudentFee::STATUS_PAID]);
+                $query->andWhere('student_fee.module =:module', ['module' => \common\models\StudentFee::MODULE_EXAM_FEE]);
             }
         }
 

@@ -24,6 +24,7 @@ class StudentController extends \backend\controllers\AdminController
     protected $paid = FALSE;
     protected $approved = FALSE;
     protected $unpaid = FALSE;
+    protected $examFeePaid = FALSE;
     
     use \backend\controllers\traits\StudentTrait;
     use \backend\controllers\traits\StudentPhotoTrait;
@@ -64,6 +65,7 @@ class StudentController extends \backend\controllers\AdminController
             $model->paid = $this->paid;
             $model->approved = $this->approved;
             $model->unpaid = $this->unpaid;
+            $model->examFeePaid = $this->examFeePaid;
             $dataProvider = $model->search(\Yii::$app->request->queryParams);
            
             return $this->render((!$this->approved ? 'index' : 'approved'), [
@@ -84,6 +86,12 @@ class StudentController extends \backend\controllers\AdminController
     public function actionUnpaid()
     {
         $this->unpaid = TRUE;
+        return $this->actionIndex();
+    }
+    
+    public function actionExamFeePaid()
+    {
+        $this->examFeePaid = TRUE;
         return $this->actionIndex();
     }
 
