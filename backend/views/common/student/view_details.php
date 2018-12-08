@@ -54,51 +54,54 @@ $this->registerJs('CommonStudentController.createUpdate();');
             </div> 
         <?php endif;?>
         <div class="is__review-section has-margin-top-20">
+            <?php if(!Yii::$app->user->hasStudyCenterRole()): ?>
             <div class="is__review-section--title"><span class="text">DOCUMENTS</span></div>
-            <?php if (!empty($studentDocuments)): ?>
-                <ul class="is__review-section__img-wrap">
-                    <?php foreach ($studentDocuments as $doc): ?>
-                        <?php
-                        $update = 1;
-                        if ($doc['is_approved'] !== \common\models\StudentDocument::IS_APPROVED_YES || $doc['is_approved'] !== \common\models\StudentDocument::IS_REJECTED_YES) {
-                            $update = 0;
-                        }
-                        ?>
-                    <li class="danger">
-                            <figure  data-fancybox="gallery" href="<?= $doc['cdn_path'] ?>">
-                                <img src="<?= $doc['cdn_path'] ?>" alt="image">
-                            </figure>
-                            <div class="content-section">
-                                <div class="content-section--title"><?= \common\models\StudentDocument::getTypeName($doc['type']) ?></div>
-                                <?php if ($allowApproveDocument): ?>
-                                    <?php if ($isVerifier || $isMaker): ?>
-                                        <div class="content-section--action action--block" data-url="<?= $url ?>" <?php if (!$update): ?> data-guid="<?= $model->guid ?>" data-mid="<?= $doc['media_id'] ?>" <?php endif ?>>
-                                            <?php if ($doc['is_approved'] && $doc['is_approved'] == \common\models\StudentDocument::IS_APPROVED_YES): ?>
-                                                <a class="approve " href="javascript:;"><i class="fa fa-check"></i>Approved</a>
-                                            <?php elseif ($doc['is_approved'] == \common\models\StudentDocument::IS_REJECTED_YES): ?>
-                                                <?php if (Yii::$app->user->hasAdminRole() 
-                                                        || Yii::$app->user->hasSubAdminRole()
-                                                        || Yii::$app->user->hasMakerRole()
-                                                        || Yii::$app->user->hasOnDemandMakerRole()
-                                                        || Yii::$app->user->hasNepiaMakerRole()) :?>
-                                                    <a class="approve reApproveDoc" href="javascript:;"><i class="fa fa-check"></i>Re Approve</a>
-                                                <?php endif;?>
-                                                <a class="reject" href="javascript:;"><i class="fa fa-close"></i>Rejected</a>
-                                            <?php else: ?>
-                                                <a class="approve approveDoc" href="javascript:;"><i class="fa fa-check"></i>Approve</a>
-                                                <a class="reject rejectDoc" href="javascript:;"><i class="fa fa-close"></i>Reject</a>
-                                            <?php endif; ?>
-                                                
-                                        </div>
+                <?php if (!empty($studentDocuments)): ?>
+                    <ul class="is__review-section__img-wrap">
+                        <?php foreach ($studentDocuments as $doc): ?>
+                            <?php
+                            $update = 1;
+                            if ($doc['is_approved'] !== \common\models\StudentDocument::IS_APPROVED_YES || $doc['is_approved'] !== \common\models\StudentDocument::IS_REJECTED_YES) {
+                                $update = 0;
+                            }
+                            ?>
+                        <li class="danger">
+                                <figure  data-fancybox="gallery" href="<?= $doc['cdn_path'] ?>">
+                                    <img src="<?= $doc['cdn_path'] ?>" alt="image">
+                                </figure>
+                                <div class="content-section">
+                                    <div class="content-section--title"><?= \common\models\StudentDocument::getTypeName($doc['type']) ?></div>
+                                    <?php if ($allowApproveDocument): ?>
+                                        <?php if ($isVerifier || $isMaker): ?>
+                                            <div class="content-section--action action--block" data-url="<?= $url ?>" <?php if (!$update): ?> data-guid="<?= $model->guid ?>" data-mid="<?= $doc['media_id'] ?>" <?php endif ?>>
+                                                <?php if ($doc['is_approved'] && $doc['is_approved'] == \common\models\StudentDocument::IS_APPROVED_YES): ?>
+                                                    <a class="approve " href="javascript:;"><i class="fa fa-check"></i>Approved</a>
+                                                <?php elseif ($doc['is_approved'] == \common\models\StudentDocument::IS_REJECTED_YES): ?>
+                                                    <?php if (Yii::$app->user->hasAdminRole() 
+                                                            || Yii::$app->user->hasSubAdminRole()
+                                                            || Yii::$app->user->hasMakerRole()
+                                                            || Yii::$app->user->hasOnDemandMakerRole()
+                                                            || Yii::$app->user->hasNepiaMakerRole()) :?>
+                                                        <a class="approve reApproveDoc" href="javascript:;"><i class="fa fa-check"></i>Re Approve</a>
+                                                    <?php endif;?>
+                                                    <a class="reject" href="javascript:;"><i class="fa fa-close"></i>Rejected</a>
+                                                <?php else: ?>
+                                                    <a class="approve approveDoc" href="javascript:;"><i class="fa fa-check"></i>Approve</a>
+                                                    <a class="reject rejectDoc" href="javascript:;"><i class="fa fa-close"></i>Reject</a>
+                                                <?php endif; ?>
+
+                                            </div>
+                                        <?php endif; ?>
                                     <?php endif; ?>
-                                <?php endif; ?>
-                            </div>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-            <?php else:?>
-            <p class="text-center no-data  top-padding" style="padding: 20px;">No Document(s) found.</p>
-            <?php endif; ?>
+                                </div>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php else:?>
+                <p class="text-center no-data  top-padding" style="padding: 20px;">No Document(s) found.</p>
+                <?php endif; ?>
+            <?php endif;  ?>
+            
             
             <?php if($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_PERMANENTLY_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED):?>
                 <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
@@ -110,8 +113,8 @@ $this->registerJs('CommonStudentController.createUpdate();');
                     <span class="caret"></span>
                 </button>
                 <ul class="dropdown-menu" role="menu" data-guid="<?= $model->guid ?>">
-                    <li><a href="javascript:;"  class="rejectApprovedAdmission">Permanently  Reject Admission</a></li>
                     <?php if (!\Yii::$app->user->hasStudyCenterRole()): ?>
+                        <li><a href="javascript:;"  class="rejectApprovedAdmission">Permanently  Reject Admission</a></li>
                         <li><a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>"  target="_blank">User Activity</a></li>
                     <?php endif; ?> 
                 </ul>
@@ -189,10 +192,12 @@ $this->registerJs('CommonStudentController.createUpdate();');
                     <span class="is__review-section__list--field">Mother's Name</span>
                     <span class="is__review-section__list--detail"><?= $model->mother_name ?></span>
                 </li>
-                <li>
-                    <span class="is__review-section__list--field">Date of Birth</span>
-                    <span class="is__review-section__list--detail"><?= date('d-m-Y', strtotime($model->date_of_birth)) ?></span>
-                </li>
+                <?php if (!\Yii::$app->user->hasStudyCenterRole()): ?>
+                    <li>
+                        <span class="is__review-section__list--field">Date of Birth</span>
+                        <span class="is__review-section__list--detail"><?= date('d-m-Y', strtotime($model->date_of_birth)) ?></span>
+                    </li>
+                <?php endif; ?>
                 <li>
                     <span class="is__review-section__list--field">Gender</span>
                     <span class="is__review-section__list--detail"><?= ucfirst($model->gender) ?></span>

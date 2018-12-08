@@ -157,6 +157,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/student/attendance']),
                         'name' => 'Attendance',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/exam-fee-paid']),
+                        'name' => 'Exam Fee Paid',
                     ]
                 ]
             ];
@@ -471,6 +476,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/student/all-activity']),
                         'name' => 'Student Activity',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/exam-fee-paid']),
+                        'name' => 'Exam Fee Paid',
                     ]
                 ]
             ],

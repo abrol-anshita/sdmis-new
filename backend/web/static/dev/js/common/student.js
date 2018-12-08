@@ -6,6 +6,58 @@ var CommonStudentController = (function ($) {
         createUpdate: function () {
             CommonStudentController.CreateUpdate.init();
         },
+        changeIsConsumed: function(){
+            $('.isConsumed').on('change', function (e) {
+                var elem = $(this);
+                var isConsumedStatus = $(this).val();
+                var transactionId = elem.data('transaction_id');
+                
+                var  message = '<div class="form-group has-margin-top-20">'+
+                    '<p class="form-conrol message"> Are you sure you want to change consumed status ?</p>'+
+                '</div>';
+                
+                bootbox.confirm({
+                    title: "Change Consumed Status",
+                    message: message,
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Change',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            $.ajax({
+                                type: 'POST',
+                                url: baseHttpPath + '/student/change-is-consumed',
+                                data: {transactionId: transactionId, isConsumedStatus: isConsumedStatus, _csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        window.location = window.location;
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    $().showScreenLoader();
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    $().hideScreenLoader();
+                                }
+                            });
+                        }else{
+                            window.location = window.location;
+                        }
+                    }
+                });
+            });
+        },
         changeStudyCenter: function () {
             $('.regionalCenter').on('change', function (e) {
                 e.preventDefault();
@@ -889,6 +941,7 @@ CommonStudentController.CreateUpdate = (function ($) {
         CommonStudentController.deleteStudyCenter();
         
         CommonStudentController.rejectApprovedAdmission();
+        CommonStudentController.changeIsConsumed();
 
         $('.reset').on('click', function () {
             $('.chzn-select').val('').trigger('chosen:updated');

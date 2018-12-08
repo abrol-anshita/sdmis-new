@@ -592,5 +592,20 @@ class Transaction extends BaseTransaction
         }
         return $studentTransactions;
     }
-
+    
+    public static function changeISConsumed($transactionId, $isConsumedStatus)
+    {
+        $transactionModel = self::findById($transactionId, [
+            'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        if(empty($transactionModel)){
+            return false;
+        }
+        if($transactionModel->is_consumed == $isConsumedStatus){
+            return true;
+        }
+        $transactionModel->is_consumed = $isConsumedStatus;
+        
+        return $transactionModel->save(true, ['is_consumed']);
+    }
 }
