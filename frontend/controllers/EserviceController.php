@@ -1089,6 +1089,7 @@ class EserviceController extends AppController
                     $arr['student_id'] = $this->studentId;
                     $arr['updated_details'] = $previousSubjectCode;
                     $arr['comments'] = $comments;
+                    $arr['media_id'] = $media_id;
                     $studentEservices[] = $arr;
 
 
