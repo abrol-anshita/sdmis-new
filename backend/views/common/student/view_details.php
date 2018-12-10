@@ -252,10 +252,10 @@ $this->registerJs('CommonStudentController.createUpdate();');
             <?php endif;?>
             
             <?php if(!\Yii::$app->user->hasStudyCenterRole()): ?>
-            <?= $this->render('partials/_fee-details', ['model' => $model]) ?>
-            <?= $this->render('partials/_short-fee-details', ['model' => $model]) ?>
-            
-            <?= $this->render('partials/_transaction-details', ['model' => $model]) ?>
+                <?= $this->render('partials/_fee-details', ['model' => $model]) ?>
+                <?= $this->render('partials/_short-fee-details', ['model' => $model]) ?>
+                <?= $this->render('partials/_exam-fee-details', ['model' => $model]) ?>
+                <?= $this->render('partials/_transaction-details', ['model' => $model]) ?>
            <?php endif; ?>
             <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()):?>
                 <a href="<?= yii\helpers\Url::toRoute(['add-short-fee', 'guid' => $model->guid])?>" class="button blue pull-right has-margin-top-20">Add Short Fee</a>

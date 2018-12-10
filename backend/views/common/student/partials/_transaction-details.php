@@ -14,6 +14,7 @@ $studentTransaction = Transaction::getAllSuccessfulTransaction($model->id);
                         <tr>
                             <th>#</th>
                             <th>Transaction ID</th>
+                            <th>PayU ID</th>
                             <th>Bank</th>
                             <th>Amount</th>
                             <th>Mode</th>
@@ -28,6 +29,7 @@ $studentTransaction = Transaction::getAllSuccessfulTransaction($model->id);
                             <tr>
                                 <td><?= ++$key; ?></td>
                                 <td><?= $value['transaction_id']; ?></td>
+                                <td><?= $value['gateway_id']; ?></td>
                                 <td><?= $value['type'] ?></td>
                                 <td><?= $value['amount'] ?></td>
                                 <td><?= $value['payment_mode'] ?></td>

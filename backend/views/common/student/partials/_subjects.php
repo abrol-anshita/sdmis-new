@@ -1,11 +1,12 @@
 <?php
 $subjectParams = [
     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
-    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+    'orderBy' => ['student_subject.subject_code' => SORT_ASC],
 ];
 $studentSubjects = \common\models\StudentSubject::findByStudentId($model->id, $subjectParams);
 ?>
-<div class="is__review-section--title"><span class="text">Subjects</span></div> 
+<div class="is__review-section--title"><span class="text">Registration Subjects</span></div> 
 <ul class="is__review-section__list">
     <?php if (!empty($studentSubjects)): ?>
         <?php foreach ($studentSubjects as $subject): ?>
