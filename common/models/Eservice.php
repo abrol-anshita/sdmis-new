@@ -121,15 +121,19 @@ class Eservice extends BaseEservice {
     public static function getAllEservices($params = []) {
         $queryParams = [
             'selectCols' => [
-                'title', 'eservice.id', 'eservice_detail.fee', 'eservice.guid'
+                'title', 'eservice.id', 'eservice_detail.fee', 'eservice.guid', 'eservice.is_active',  'eservice.is_deleted'
             ],
-            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
-            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+           // 'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+           // 'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultCount' => 'all',
             'joinEserviceDetail' => TRUE,
-            'orderBy' => ['eservice_detail.id' => SORT_DESC]
+            'orderBy' => ['eservice_detail.created_on' => SORT_ASC]
         ];
-        $eservices = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $results = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $eservices = array();
+        foreach($results as $key => $val){
+            $eservices[$val['id']] = $val;
+        }
         return $eservices;
     }
 
@@ -224,6 +228,104 @@ class Eservice extends BaseEservice {
             }
         }
         return 0;
+    }
+    
+    public static function getBasicDetailChange()
+    {
+        return [ 
+            self::NAME_CHANGE,
+            self::FATHER_NAME_CHANGE , 
+            self::MOTHER_NAME_CHANGE , 
+            self::GUARDIAN_NAME_CHANGE,
+            self::DOB_CHANGE
+        ];
+    }
+    
+    public static function getBasicDetailCorrection()
+    {
+        return [ 
+            self::NAME_CORRECTION,
+            self::FATHER_NAME_CORRECTION , 
+            self::MOTHER_NAME_CORRECTION , 
+            self::GUARDIAN_NAME_CORRECTION,
+            self::DOB_CORRECTION
+        ];
+    }
+    
+    public static function getOtherDetailsChange()
+    {
+        return [ 
+            self::RELIGION_CHANGE,
+            self::PREV_QUALIFICATION_CHANGE , 
+            self::SOCIAL_CATEGORY_CHANGE,
+            self::DISABILITY_CHANGE
+        ];
+    }
+    
+    public static function getOtherDetailsChange2()
+    {
+        return [ 
+            self::CHANGE_CORRESPONDENCE_ADDRESS,
+            self::CHANGE_PERMANENT_ADDRESS , 
+            self::GENDER_CHANGE , 
+            self::STUDY_MEDIUM_CHANGE,
+        ];
+    }
+    
+    public static function getSubjectChange()
+    {
+        return [ 
+            self::CHANGE_SUBJECT,
+            self::ADD_SUBJECT , 
+            self::ADD_TOC , 
+            self::STUDY_CENTER_CHANGE,
+        ];
+    }
+    
+    public static function getDocumentChange()
+    {
+        return [ 
+            self::PHOTOGRAPH_CHANGE,
+            self::PASS_CERTIFICATE , 
+            self::MIGRATION_CERTIFICATE , 
+            self::IDENTITY_CARD,
+            self::MARK_SHEET,
+            self::PROVISIONAL_CERTIFICATE
+        ];
+    }
+    
+    public static function getURL()
+    {
+        return [ 
+            self::ADD_SUBJECT => "/eservice/add-subject?guid=",
+            self::PASS_CERTIFICATE => "/eservice/duplicate-document?guid=", 
+            self::MIGRATION_CERTIFICATE => "/eservice/duplicate-document?guid=" , 
+            self::IDENTITY_CARD => "/eservice/duplicate-id-card?guid=",
+            self::MARK_SHEET => "/eservice/duplicate-document?guid=",
+            self::PROVISIONAL_CERTIFICATE => "/eservice/duplicate-document?guid=" ,
+            self::NAME_CHANGE => "/eservice/update-details?guid=",
+            self::NAME_CORRECTION => "/eservice/update-details?guid=",
+            self:: FATHER_NAME_CHANGE => "/eservice/update-details?guid=",
+            self::FATHER_NAME_CORRECTION=>"/eservice/update-details?guid=",
+            self::MOTHER_NAME_CHANGE => "/eservice/update-details?guid=",
+            self::MOTHER_NAME_CORRECTION => "/eservice/update-details?guid=",
+            self::GUARDIAN_NAME_CHANGE => "/eservice/update-details?guid=",
+            self::GUARDIAN_NAME_CORRECTION => "/eservice/update-details?guid=",
+            self::RELIGION_CHANGE => "/eservice/other-details-change?guid=",
+            self::PREV_QUALIFICATION_CHANGE => "/eservice/other-details-change?guid=",
+            self::SOCIAL_CATEGORY_CHANGE => "/eservice/other-details-change?guid=",
+            self::DISABILITY_CHANGE => "/eservice/other-details-change?guid=",
+            self::CHANGE_CORRESPONDENCE_ADDRESS => "/eservice/change-address?guid=",
+            self::CHANGE_PERMANENT_ADDRESS => "/eservice/change-address?guid=",
+            self:: GENDER_CHANGE => "/eservice/other-details-change?guid=",
+            self:: STUDY_CENTER_CHANGE => "/eservice/change-study-center?guid=",
+            self::STUDY_MEDIUM_CHANGE=> "/eservice/other-details-change?guid=",
+            self:: CHANGE_SUBJECT => "/eservice/change-subject?guid=",
+            self:: ADD_TOC => "/eservice/add-toc?guid=",
+            self::PHOTOGRAPH_CHANGE => "/eservice/photograph-change?guid=",
+            self::DOB_CORRECTION => "/eservice/update-dob?guid=",
+            self::DOB_CHANGE => "/eservice/update-dob?guid=",
+        ];
     }
 
 }
