@@ -1,5 +1,4 @@
 <?php
-$this->title = 'Exam Fee Receipt';
 use common\models\StudentFee;
 use common\models\StudentExamSubject;
 use common\models\Transaction;

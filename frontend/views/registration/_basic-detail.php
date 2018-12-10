@@ -421,15 +421,17 @@ $form = ActiveForm::begin([
                                                     ->label('<span class="is__form__label--title">Type of Disability (If any)</span>');
                                             ?>
                                         </div>
-                                        <div class="col-12 col-md-6">
-                                            <?=
-                                                    $form->field($model, 'ex_serviceman', [
-                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle'])
-                                                    ->label('<span class="is__form__label--title">Ex-Serviceman</span>');
-                                            ?>
-                                        </div>
+                                        <?php if ($model->is_nepia == Student::IS_NEPIA_NO) { ?>
+                                            <div class="col-12 col-md-6">
+                                                <?=
+                                                        $form->field($model, 'ex_serviceman', [
+                                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                        ->dropDownList(RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle'])
+                                                        ->label('<span class="is__form__label--title">Ex-Serviceman</span>');
+                                                ?>
+                                            </div>
+                                        <?php } ?>
                                         <div class="col-12 col-md-6">
                                             <?=
                                                     $form->field($model, 'orphan', [
