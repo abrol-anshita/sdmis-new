@@ -100,7 +100,7 @@ img.sign {
                           <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $paymentDetails['amount']; ?></td>
                         </tr>
                         
-                        <?php if(!empty($paymentDetails['previous_details'])): ?>
+                        <?php if(!empty($paymentDetails['previous_details']) && !in_array($paymentDetails['eservice_id'], array(common\models\Eservice::CHANGE_PERMANENT_ADDRESS, common\models\Eservice::CHANGE_CORRESPONDENCE_ADDRESS))): ?>
                         <tr>
                           <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Previous Details</td>
                           <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;">
@@ -119,7 +119,7 @@ img.sign {
                           </td>
                         </tr>
                         <?php endif; ?>
-                        <?php if(!empty($paymentDetails['updated_details'])): ?>
+                        <?php if(!empty($paymentDetails['updated_details']) && !in_array($paymentDetails['eservice_id'], array(common\models\Eservice::CHANGE_PERMANENT_ADDRESS, common\models\Eservice::CHANGE_CORRESPONDENCE_ADDRESS))): ?>
                         <tr>
                           <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Updated Details</td>
                           <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;">

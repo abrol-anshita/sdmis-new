@@ -22,7 +22,7 @@ class EserviceController extends AppController
 
         $parentAction = parent::beforeAction($action);
         if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 0 && !in_array($action->id, ['add-subject', 'duplicate-document', 'get-address', 'eservice-payment-receipt', 'update-details','other-details-change', 'photograph-change', 'update-dob', 'change-fees', 'change-study-center', 
-            'get-study-center', 'change-subject', 'add-toc', 'duplicate-id-card'])) {
+            'get-study-center', 'change-subject', 'add-toc', 'duplicate-id-card', 'change-address'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
 
@@ -1089,6 +1089,7 @@ class EserviceController extends AppController
                     $arr['student_id'] = $this->studentId;
                     $arr['updated_details'] = $previousSubjectCode;
                     $arr['comments'] = $comments;
+                    $arr['media_id'] = $media_id;
                     $studentEservices[] = $arr;
 
 
@@ -1192,5 +1193,84 @@ class EserviceController extends AppController
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         return $eserviceModel;
+    }
+    
+    public function actionChangeAddress($guid){
+        $eserviceModel = $this->_validateEservice($guid, array(Eservice::CHANGE_PERMANENT_ADDRESS, Eservice::CHANGE_CORRESPONDENCE_ADDRESS));
+        if($eserviceModel['id'] == Eservice::CHANGE_PERMANENT_ADDRESS){
+            $type = \common\models\StudentAddress::TYPE_PERMANENT;
+            $title = 'Change Permanent Address';
+        }elseif($eserviceModel['id'] == Eservice::CHANGE_CORRESPONDENCE_ADDRESS){
+            $type = \common\models\StudentAddress::TYPE_CORRESPONDENCE;
+            $title = 'Change Correpondence Address';
+        }
+        $model = new \frontend\models\eservices\ChangeAddress;
+        $model->loadAddressDetails(Yii::$app->student->identity->id, $type);
+        $prevAddress['house_no'] = $model->house_no;
+        $prevAddress['street'] = $model->street;
+        $prevAddress['village'] = $model->village;
+        $prevAddress['state'] = $model->state;
+        $prevAddress['district'] = $model->district;
+        $prevAddress['pincode'] = $model->pincode;
+        $prevAddress['std_code'] = $model->std_code;
+        $prevAddress['telephone'] = $model->telephone;
+        $prevAddress = json_encode($prevAddress);
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
+            $postParams = Yii::$app->request->post();
+            $newAddress = json_encode($postParams['ChangeAddress']);
+            $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
+            $media_id = Eservice::uploadFile($model);
+            if($media_id > 0){
+                $paymentType = $postParams['paymentMethod'];
+                $eserviceId = $eserviceModel['id'];
+                $noOfUnits = 1;
+                $params = [];
+                $studentData = [];
+
+                $studentModel = \common\models\Student::findByKeys($params);
+
+                if (empty($studentModel)) {
+                    throw new \components\exceptions\AppException('No student found with the given details !!', 404);
+                }
+
+                $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+                // Save Student Fee & Student Fee Detail
+                $feesData = array();
+                $feesData = $eserviceFees;
+                if($eserviceId == Eservice::CHANGE_PERMANENT_ADDRESS){
+                    $feesData[\common\models\FeeDetail::CHANGE_PERMANENT_ADDRESS] = $eserviceFees['eservice_fee'];
+                }
+                
+                if($eserviceId == Eservice::CHANGE_CORRESPONDENCE_ADDRESS){
+                    $feesData[\common\models\FeeDetail::CHANGE_CORRESPONDENCE_ADDRESS] = $eserviceFees['eservice_fee'];
+                }
+                unset($feesData['eservice_fee']);
+
+                $temp = array();
+                $temp['eservice_id'] = $eserviceId;
+                $temp['student_id'] = Yii::$app->student->identity->id;
+                $temp['media_id'] = $media_id;
+                $temp['updated_details'] = $newAddress;
+                $temp['previous_details'] = $prevAddress;
+                $studentEservices[] = $temp;
+
+                $feesData['otherDetails'] = json_encode($studentEservices);
+                $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                $params['student_fee_id'] = $studentFeeId;
+                $params['no_of_units'] = $noOfUnits;
+                $params['payment_method'] = $postParams['paymentMethod'];
+                $params['fees'] = $eserviceFees['totalFees'];
+                $this->setSession($params);
+                $this->redirect('/payment/payu-eservice-payment');
+            }else{
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+            
+        }
+        return $this->render('change-address', [
+                    'model' => $model,
+                    'guid' => $guid,
+                    'title' => $title
+        ]);
     }
 }

@@ -55,6 +55,8 @@ class FeeDetail extends BaseFeeDetail
     const PUBLIC_EXAM_LATE_FEE = 31;
     
     const DUPLICATE_IDCARD = 32;
+    const CHANGE_PERMANENT_ADDRESS = 33;
+    const CHANGE_CORRESPONDENCE_ADDRESS = 34;
     
     const PUBLIC_EXAM_LATE_FEE_PER_SUBJECT = 100;
     const PUBLIC_EXAM_LATE_FEE_CONSOLIDATED = 1500;
@@ -211,7 +213,9 @@ class FeeDetail extends BaseFeeDetail
             self::CHANGE_STUDY_CENTER => 'Change Study Center Fee',
             self::CHANGE_SUBJECT => 'Change Subject',
             self::ADD_TOC => 'Add TOC',
-            self::DUPLICATE_IDCARD => 'Duplicate ID Card'
+            self::DUPLICATE_IDCARD => 'Duplicate ID Card',
+            self::CHANGE_PERMANENT_ADDRESS => 'Change Permanent Address',
+            self::CHANGE_CORRESPONDENCE_ADDRESS => 'Change Correspondence Address'
         ];
     }
 }

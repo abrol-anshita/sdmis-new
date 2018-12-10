@@ -157,7 +157,7 @@ class HomeController extends AppController
     public function actionEServices()
     {
        $eservices = \common\models\Eservice::getAllEservices();
-       return $this->render('e-services',[
+       return $this->render('e-service',[
             'eservices' => $eservices
         ]);
     }

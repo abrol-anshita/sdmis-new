@@ -117,6 +117,8 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                                 return \common\models\Medium::getName($model->previous_details);
                                             }elseif($model->eservice_id == common\models\Eservice::STUDY_CENTER_CHANGE){
                                                 return \common\models\StudyCenter::getCode($model->previous_details);
+                                            }elseif(in_array($model->eservice_id, array(common\models\Eservice::CHANGE_CORRESPONDENCE_ADDRESS, common\models\Eservice::CHANGE_PERMANENT_ADDRESS))){
+                                                return '-';
                                             }
                                             else {
                                                 return $model->previous_details;
@@ -135,7 +137,10 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                                 return \common\models\Medium::getName($model->updated_details);
                                             }elseif($model->eservice_id == common\models\Eservice::STUDY_CENTER_CHANGE){
                                                 return \common\models\StudyCenter::getCode($model->updated_details);
-                                            }else {
+                                            }elseif(in_array($model->eservice_id, array(common\models\Eservice::CHANGE_CORRESPONDENCE_ADDRESS, common\models\Eservice::CHANGE_PERMANENT_ADDRESS))){
+                                                return '-';
+                                            }
+                                            else {
                                                  return $model->updated_details;
                                             }
                                             

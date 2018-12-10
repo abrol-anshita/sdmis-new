@@ -13,6 +13,7 @@ EserviceController.CreateUpdate = (function ($) {
         checkFeeChange();
         locateStudyCenter();
         checkSubject();
+        $("#changeaddress-state").trigger("change");
         prev_dob = $(".previous_dob").val();
         start_date = $(".start_date").val();
         end_date = $(".end_date").val();
@@ -23,7 +24,54 @@ EserviceController.CreateUpdate = (function ($) {
             startDate: start_date,
             endDate : end_date,
         });
+        
+        $('#changeaddress-state').on('change', function(){
+            var state = $('#changeaddress-state').val();
+            $('#changeaddress-pincode').val('');
+            if (state) {
+                $.ajax({
+                    url: '/registration/get-district',
+                    method: 'post',
+                    data: {state: state},
+                    success: function (data) {
+                        $("select#changeaddress-district").html(data);
+                        $("#changeaddress-district").trigger("chosen:updated");
+                    }
+                });
+            } 
+        });
+        
+        $('#changeaddress-pincode').on('change', function(){
+            var  stateCode = $('#changeaddress-state').val();
+            var elem = $(this);
+            var pincode = elem.val();
+            if(!pincode){
+                return;
+            }
+            $.ajax({
+               url: '/registration/get-pincode',
+               method: 'post',
+               data: {stateCode: stateCode},
+               success: function(data){
+                   if(data){
+                        var array = data.split(",");
+                        var exist = false; //$.inArray( pincode.slice(0, 2), array);var n = str.startsWith("hello");
+                        $.each(array, function( index, value ) {
+                            exist = pincode.startsWith(value);
+                            if(exist){
+                                return false;
+                            }
+                        });  
+                        if(!exist){
+                            alert('Please enter valid Pincode!!');
+                            elem.val('');
+                        }   
+                   }
+               }
+            });
+        });
     };
+    
     
    function checkSubject()
    {

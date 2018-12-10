@@ -553,8 +553,35 @@ class StudentEservice extends BaseStudentEservice
                 ':blockCode' => $studentModel->block_code,
             ]); 
         }
-        
-               
+    }
+    
+    public function changeAddress($model, $studentId, $type){
+        $newDetails = json_decode($model->updated_details);
+        if($type == StudentAddress::TYPE_PERMANENT){
+            $address = StudentAddress::findByStudentId($studentId, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                'addressType' => StudentAddress::TYPE_PERMANENT
+            ]);
+        }else{
+            $address = StudentAddress::findByStudentId($studentId, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                'addressType' => StudentAddress::TYPE_CORRESPONDENCE
+            ]);
+            if(empty($address)){
+                $address = new StudentAddress;
+                $address->address_type = StudentAddress::TYPE_CORRESPONDENCE;
+                $address->student_id = $studentId;
+            }
+        }
+        $address->state_code = $newDetails->state;
+        $address->district_code = $newDetails->district;
+        $address->village = $newDetails->village;
+        $address->street = $newDetails->street;
+        $address->house_number = $newDetails->house_no;
+        $address->pincode = $newDetails->pincode;
+        $address->telephone = $newDetails->telephone;
+        $address->std_code = $newDetails->std_code;
+        $address->save();
     }
     
 }
