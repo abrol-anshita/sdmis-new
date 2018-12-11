@@ -1,7 +1,7 @@
 <?php
 $this->title = 'Student Export';
 
-$this->registerJs('ExamCenterController.calendar();');
+$this->registerJs('AdminExamCenterController.calendar();');
 ?>
 <div class="page-main-content">
     <div class="container">
