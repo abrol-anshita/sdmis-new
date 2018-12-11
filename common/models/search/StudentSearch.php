@@ -150,9 +150,8 @@ class StudentSearch extends \common\models\Student
         }
 
         if (Yii::$app->user->hasMPDDRole()) {
-            $query->innerJoin('student_study_center', 'student.id = student_study_center.student_id');
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
-            $query->andFilterWhere(['student_study_center.perference' => 1]);
+            $query->andWhere('student.reference_no IS NOT NULL ');
         }
         
         if (Yii::$app->user->hasAccountantRole()) {
