@@ -42,7 +42,7 @@ class EserviceController extends AppController
         if ($streamCode == \common\models\Stream::STREAM_2CODE) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
-        $this->_validateEservice($guid, [Eservice::ADD_SUBJECT]);
+        $eserviceModel = $this->_validateEservice($guid, [Eservice::ADD_SUBJECT]);
         $model = new \common\models\Eservice;
         
         $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
@@ -214,7 +214,7 @@ class EserviceController extends AppController
 
     public function actionDuplicateDocument($guid)
     {
-        $this->_validateEservice($guid, [Eservice::IDENTITY_CARD,
+        $eserviceModel = $this->_validateEservice($guid, [Eservice::IDENTITY_CARD,
             Eservice::PASS_CERTIFICATE,
             Eservice::MIGRATION_CERTIFICATE,
             Eservice::MARK_SHEET,
@@ -585,10 +585,11 @@ class EserviceController extends AppController
     }
     
     public function actionPhotographChange($guid){
-        $this->_validateEservice($guid, [Eservice::PHOTOGRAPH_CHANGE]);
+        $eserviceModel = $this->_validateEservice($guid, [Eservice::PHOTOGRAPH_CHANGE]);
         $data = \common\models\StudentDocument::getDocuments(Yii::$app->student->identity->id);
         $studentDocuments = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
         $model = new \frontend\models\eservices\PhotographCorrectionForm;
+        $title = 'Photograph Change';
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
             $model->load(Yii::$app->request->post());
@@ -643,14 +644,15 @@ class EserviceController extends AppController
     }
     
     public function actionUpdateDob($guid){
-        $this->_validateEservice($guid,[Eservice::DOB_CORRECTION, Eservice::DOB_CHANGE,]);
-       
+        $eserviceModel = $this->_validateEservice($guid,[Eservice::DOB_CORRECTION, Eservice::DOB_CHANGE,]);
+        $eserviceId = $eserviceModel['id'];
         //Fetching Previous Details
         $previous_dob = $this->fetchPreviousDetails($eserviceId);
         
         if($eserviceId == Eservice::DOB_CORRECTION){
             $startDate =  date("01-m-Y", strtotime($previous_dob));
             $endDate =  date("t-m-Y", strtotime($previous_dob));
+            $title = "DOB Correction";
         }
         
         if($eserviceId == Eservice::DOB_CHANGE){
@@ -659,6 +661,7 @@ class EserviceController extends AppController
             $courseCode = Yii::$app->student->identity->course_code;
             $endDate = \common\models\StudentEservice::getMinDOBForBlock($blockCode, $academicYearCode, $courseCode);
             $startDate = '01-01-1900';
+            $title = "DOB Change";
         }
         
         $model = new \frontend\models\eservices\DobCorrectionForm;
@@ -725,8 +728,9 @@ class EserviceController extends AppController
         if ($enrollmentNo == '') {
            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
-        $this->_validateEservice($guid, [Eservice::STUDY_CENTER_CHANGE]);
-       
+        $eserviceModel = $this->_validateEservice($guid, [Eservice::STUDY_CENTER_CHANGE]);
+        $eserviceId = $eserviceModel['id'];
+        $title = 'Change Study Center';
         $model = new \frontend\models\eservices\ChangeStudyCenter;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
@@ -912,8 +916,8 @@ class EserviceController extends AppController
            //throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         $payStatus = Yii::$app->student->identity->pay_status;
-        $this->_validateEservice($guid, [Eservice::CHANGE_SUBJECT]);
-        
+        $eserviceModel = $this->_validateEservice($guid, [Eservice::CHANGE_SUBJECT]);
+        $eserviceId = $eserviceModel['id'];
         $model = new \frontend\models\eservices\ChangeSubject;
         $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
@@ -1015,7 +1019,8 @@ class EserviceController extends AppController
     
     public function actionAddToc($guid){
         $streamCode = Yii::$app->student->identity->stream_code;
-        $this->_validateEservice($guid, [Eservice::ADD_TOC]);
+        $eserviceModel - $this->_validateEservice($guid, [Eservice::ADD_TOC]);
+        $eserviceId = $eserviceModel['id'];
         $model = new \frontend\models\eservices\AddToc;
         $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
@@ -1081,7 +1086,7 @@ class EserviceController extends AppController
                     // Save Student Fee & Student Fee Detail
                     $feesData = array();
                     $feesData['totalFees'] = $eserviceFees['totalFees'];
-                    $feesData[\common\models\FeeDetail::CHANGE_SUBJECT] = $eserviceFees['eservice_fee'];
+                    $feesData[\common\models\FeeDetail::ADD_TOC] = $eserviceFees['eservice_fee'];
                     // Saving in EserviceDetails in Session
 
                     $arr = array();
@@ -1122,7 +1127,7 @@ class EserviceController extends AppController
     
     public function actionDuplicateIdCard($guid)
     {
-        $this->_validateEservice($guid,[Eservice::IDENTITY_CARD]);
+        $serviceModel = $this->_validateEservice($guid,[Eservice::IDENTITY_CARD]);
         $model = new \frontend\models\eservices\DuplicateIdCardForm;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
