@@ -76,15 +76,21 @@ trait StudentPhotoTrait
      */
     private function createStudentPhotosZip($results)
     {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
         $zip = new \ZipArchive();
         $tempFile = tempnam('.', '');
         $zip->open($tempFile, \ZipArchive::CREATE);
         foreach ($results as $result) {
-            if (!empty($result['cdn_path'])) {
-                $name = $result['enrollment_no'] . ".png";
-                $file = file_get_contents($result['cdn_path']);
-                $zip->addFromString($name, $file);
-            }
+             if (!empty($result['cdn_path'])) {
+                $file = @file_get_contents($result['cdn_path'], true);
+                if($file === false) {
+                    continue;
+                } else {
+                    $name = $result['enrollment_no'] . ".png";
+                    $zip->addFromString($name, $file);
+                }
+             }
         }
         $zip->close();
         $filename = 'student_photos-' . date('d-M-Y');
