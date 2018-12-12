@@ -151,6 +151,30 @@ ul li, ol li {
         100% {background-color:red;}
     }
 }
+
+.new--highlighterV3 {
+    -webkit-animation-name: newHighlighterV3;  
+    -webkit-animation-duration: 2.5s;  
+    animation-name: newHighlighterV3;
+    animation-duration: 2.5s;
+    animation-iteration-count: infinite; 
+
+    @-webkit-keyframes newHighlighterV3 {
+        0%   {background-color:red;}
+        25%  {background-color:yellow;}
+        50%  {background-color:orange; }
+        75%  {background-color:pink;}
+        100% {background-color:red;}
+    }
+
+    @keyframes newHighlighterV3 { 
+        0%   {background-color:red;}
+        25%  {background-color:yellow;}
+        50%  {background-color:orange;}
+        75%  {background-color:pink;}
+        100% {background-color:red;}
+    }
+}
 /* End Basic Coding
    ================================ */
 

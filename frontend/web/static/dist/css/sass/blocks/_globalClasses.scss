@@ -468,6 +468,58 @@
         }
     }
 }
+.modal__wrapper {
+    .modal-dialog {
+        max-width: 780px;
+        @media #{$media-ipadPortrait} {   
+            max-width: 600px;
+        }
+        @media #{$media-ipadSmall} {   
+            max-width: 450px;
+        }
+        @media #{$media-tablet} { 
+            margin: 20px auto;
+        }
+        
+        .modal-content {
+            border-radius: 0;
+            border: 0;
+            
+            .close {
+                position: absolute;
+                top:0;
+                right: -40px;
+                width: 35px;
+                height: 35px;
+                background: $white none repeat scroll 0 0;
+                opacity: 0.5;
+                cursor: pointer;
+
+                &:hover, &:focus {
+                    opacity: 1;
+                }
+
+                @media #{$media-tablet} { 
+                    right: 0;
+                    z-index: 99;
+                }
+            }
+            
+            .modal-footer {
+                border-top: 0px;
+                .button {
+                    @include box-shadow (0px 0px 50px -8px rgba(0,0,0,0.30));
+                    @include margin-bottom(10);
+                    border-bottom: 5px solid #32afe5;
+                }
+            }
+
+        }
+        .modal-body {
+            @include padding(0);
+        }
+    }
+}
 .floating__wrapper {
     a {
         position: fixed;
