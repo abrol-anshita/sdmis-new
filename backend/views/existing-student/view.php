@@ -31,6 +31,14 @@ else {
                     <span class="is__review-section__list--field">Enrollment No</span>
                     <span class="is__review-section__list--detail"><?= $student['ENROL_N'] ?></span>
                 </li>
+                <li>
+                    <span class="is__review-section__list--field">AI Code</span>
+                    <span class="is__review-section__list--detail"><?= $student['AINO_N'] ?></span>
+                </li>
+                <li>
+                    <span class="is__review-section__list--field">REGION</span>
+                    <span class="is__review-section__list--detail"><?= $student['REGION'] ?></span>
+                </li>
                  <li>
                     <span class="is__review-section__list--field">Name</span>
                     <span class="is__review-section__list--detail"><?= $student['NAME'] ?></span>
@@ -64,8 +72,12 @@ else {
                     <span class="is__review-section__list--detail"><?= $student['STATE'] ?></span>
                 </li>
                 <li>
+                    <span class="is__review-section__list--field">PINCODE</span>
+                    <span class="is__review-section__list--detail"><?= $student['PIN'] ?></span>
+                </li>
+                <li>
                     <span class="is__review-section__list--field">Subjects</span>
-                    <span class="is__review-section__list--detail"><?= $student['SUBJECT1'].','.$student['SUBJECT2'].','.$student['SUBJECT3'].','.$student['SUBJECT4'].','.$student['SUBJECT5'] ?></span>
+                    <span class="is__review-section__list--detail"><?= $student['SUBJECT1'].','.$student['SUBJECT2'].','.$student['SUBJECT3'].','.$student['SUBJECT4'].','.$student['SUBJECT5'].','.$student['ADDSUB1'].','.$student['ADDSUB2'] ?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Exam Valid Upto</span>
@@ -75,7 +87,10 @@ else {
                     <span class="is__review-section__list--field">ODES Valid Upto</span>
                     <span class="is__review-section__list--detail"><?= $student['ODESValidUpto'] ?></span>
                 </li>
-               
+                <li>
+                    <span class="is__review-section__list--field">Reference No</span>
+                    <span class="is__review-section__list--detail"><?= $student['ENROL'] ?></span>
+                </li>
             </ul>
         </div>
     </div>
