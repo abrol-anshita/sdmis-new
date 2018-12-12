@@ -25,6 +25,7 @@ class RegistrationController extends AppController {
     private $studentId = 0;
     private $_studentModel = NULL;
 
+    use \frontend\controllers\traits\EserviceTrait;
     public function behaviors() {
         $controllerBehaviors = [
             'ajax' => [
