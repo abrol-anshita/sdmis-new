@@ -71,7 +71,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
 
                                     <!-- Modal footer -->
                                     <div class="modal-footer">
-                                        <a class="button blue" href="/auth">Click Here to Edit e-Services</a>
+                                        <a class="button blue" href="/auth">Click Here to use e-Services</a>
                                     </div>
 
                                 </div>
