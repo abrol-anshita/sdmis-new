@@ -1935,9 +1935,9 @@ class RegistrationForm extends \yii\base\Model {
         if(empty($existingStudentModel)){
             return;
         }
-        if(!empty($existingStudentModel['PREX'])){
-            throw new \components\exceptions\AppException('SUBJECT AND DATE SELECTION IS ACTIVATED AFTER OCT-2018 RESULT DECLARATION');
-        }
+//        if(!empty($existingStudentModel['PREX'])){
+//            throw new \components\exceptions\AppException('SUBJECT AND DATE SELECTION IS ACTIVATED AFTER OCT-2018 RESULT DECLARATION');
+//        }
     }
 
     public function postExamCenter() {
