@@ -44,13 +44,39 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                     <div class="top__links-actions">
                         <div class="dropdown">
                             <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
-                                Voc. Exam - Nov. 2018
+                                P.D.P.E.T. Exam Dec 2018
                             </button>
                             <div class="dropdown-menu">
-                                <a class="dropdown-item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheet_oct_nov_2018_voc_28_08_18.pdf" target="_blank">Examination Date Sheet</a>
+<!--                                <a class="dropdown-item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheet_oct_nov_2018_voc_28_08_18.pdf" target="_blank">Examination Date Sheet</a>-->
                                 <a class="dropdown-item" href="http://voc.nios.ac.in/search" target="_blank">Hall Ticket</a> 
                             </div>
                         </div>  
+                    </div> 
+<!--                    <div class="top__links-actions">
+                        <a href="javascript:;"  data-toggle="modal" data-target="#eServicesModal" class="new--highlighterV3">e-Services</a> 
+                    </div>-->
+                    <div class="modal__wrapper">
+                        <!-- The Modal -->
+                        <div class="modal" id="eServicesModal">
+                            <div class="modal-dialog">
+                                <div class="modal-content"> 
+                                    <button type="button" class="close" data-dismiss="modal">&times;</button> 
+
+                                    <!-- Modal body -->
+                                    <div class="modal-body">
+                                        <figure>
+                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/eServices_banner.png" alt="eServices" class="img-fluid">
+                                        </figure>
+                                    </div>
+
+                                    <!-- Modal footer -->
+                                    <div class="modal-footer">
+                                        <a class="button blue" href="/auth">Click Here to use e-Services</a>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="top__links-actions">
                         <a href="/registration/exam-center-seats" target="_blank">Seat Availability (On-demand)</a> 

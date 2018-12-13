@@ -715,12 +715,12 @@
         @media #{$media-ipadPortrait} {
             width: calc(100% / 2 - 11px);
         }
-
+ 
         @media #{$media-tablet} {
             width: calc(100% - 0px);
         }
         a {
-            @include padding(15 0);
+            @include padding(16 0);
             background: #5bbfeb none repeat scroll 0 0;
             display: block;
             color: $zblack !important;  
