@@ -47,7 +47,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                 P.D.P.E.T. Exam Dec 2018
                             </button>
                             <div class="dropdown-menu">
-<!--                                <a class="dropdown-item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheet_oct_nov_2018_voc_28_08_18.pdf" target="_blank">Examination Date Sheet</a>-->
+                                <a class="dropdown-item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/notification_122018_pdpet_himachal_pradesh.pdf" target="_blank">Examination Date Sheet</a>
                                 <a class="dropdown-item" href="http://voc.nios.ac.in/search" target="_blank">Hall Ticket</a> 
                             </div>
                         </div>  
