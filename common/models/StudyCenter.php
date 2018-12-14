@@ -446,4 +446,27 @@ class StudyCenter extends BaseStudyCenter {
         }
         return $data['code'];
     }
+    
+    
+    public static function getNodalCenterAddress($studentId)
+    {
+        $studentModel = Student::findById($studentId);
+        $studyCenterId;
+        $nodalStudyCenter = [];
+        if(!empty($studentModel['study_center_id'])){
+            $studyCenterId = $studentModel['study_center_id'];
+        }else{
+            $studentStudyCenterModel = StudentStudyCenter::findByStudentId($studentId, [
+                'orderBy' => ['student_study_center.perference' => SORT_ASC]
+            ]);
+            if(!empty($studentStudyCenterModel)){
+                $studyCenterId = $studentStudyCenterModel['study_center_id'];
+            }
+        }
+        $studyCenterModel = self::findById($studyCenterId);
+        if(!empty($studyCenterModel) && !empty($studyCenterModel['nodal_center_code'])){
+            $nodalStudyCenter = self::findByCode($studyCenterModel['nodal_center_code']);
+        }
+        return $nodalStudyCenter;
+    }
 }

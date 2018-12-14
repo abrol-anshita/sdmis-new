@@ -77,38 +77,54 @@ $this->title = 'Dashboard'
                                             <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/document-upload']) ?>"><span class="fa fa-eye"></span>View Documents</a>
                                         </div>
                                     </div>
-                                    <div class="counters__wrapper__main--tile new--highlighterV3"> 
-                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-bank"></span></div>
-                                        <div class="counters__wrapper__main--tile--title">
-                                            Nodal Centre
-                                        </div> 
-                                        <div class="counters__wrapper__main--tile__action"> 
-                                            <a class="counters__wrapper__main--tile__action--item" href="javascript:;" data-toggle="modal" data-target="#nodalCentre">Get your books from here </a>
+                                    <?php if(Yii::$app->student->identity->regional_code == common\models\Regional::REGION_CODE_107 
+                                            && Yii::$app->student->identity->stream_code == common\models\Stream::STREAM_1CODE
+                                            && Yii::$app->student->identity->pay_status == common\models\Student::PAY_STATUS_PAID): ?>
+                                        <div class="counters__wrapper__main--tile new--highlighterV3"> 
+                                            <div class="counters__wrapper__main--tile--icon"><span class="fa fa-bank"></span></div>
+                                            <div class="counters__wrapper__main--tile--title">
+                                                Nodal Centre
+                                            </div> 
+                                            <div class="counters__wrapper__main--tile__action"> 
+                                                <a class="counters__wrapper__main--tile__action--item" href="javascript:;" data-toggle="modal" data-target="#nodalCentre">Get your books from here </a>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="modal__wrapper">
-                                        <!-- The Modal -->
-                                        <div class="modal" id="nodalCentre">
-                                            <div class="modal-dialog">
-                                                <div class="modal-content"> 
-                                                    <button type="button" class="close" data-dismiss="modal">&times;</button> 
+                                        <div class="modal__wrapper">
+                                            <!-- The Modal -->
+                                            <div class="modal" id="nodalCentre">
+                                                <div class="modal-dialog">
+                                                    <div class="modal-content"> 
+                                                        <button type="button" class="close" data-dismiss="modal">&times;</button> 
 
-                                                    <!-- Modal body -->
-                                                    <div class="modal-body">
-                                                        <div class="centre__content">
-                                                            <h2 class="title">Nodal Centre Heading</h2>
-                                                            <p>Nodal Centre Address line 1 will goese here </p>
-                                                            <p>Nodal Centre Address line 2 will goese here to show additional data </p>
-                                                            <p><strong>Phone</strong>: +91 9856 2356 232</p>
-                                                            <p><strong>Fax</strong>: +91 9856 2356 232</p>
-                                                            <p><strong>Email</strong>: <a href="javascript:;">info@domain.com</a></p>
-                                                        </div>
-                                                        
-                                                    </div> 
+                                                        <!-- Modal body -->
+                                                        <div class="modal-body">
+                                                            <div class="centre__content">
+                                                                <?php 
+                                                                    $nodelStudyCenter = common\models\StudyCenter::getNodalCenterAddress(Yii::$app->student->identity->id); 
+                                                                ?>
+                                                                <?php if(!empty($nodelStudyCenter)): ?>
+                                                                <h2 class="title"><?= $nodelStudyCenter['name'];?></h2>
+                                                                
+                                                                    <p><?= $nodelStudyCenter['address1'] ?> <?= ' '.$nodelStudyCenter['address2'] ?> <?= ' '.$nodelStudyCenter['address3'] ?></p>
+                                                                    <p>
+                                                                        <?= common\models\location\State::getName($nodelStudyCenter['state_code'])?> 
+                                                                        <?= ' '.common\models\location\District::getName($nodelStudyCenter['district_code'])?>
+                                                                        <?= ' - '.$nodelStudyCenter['pincode']?>
+                                                                    </p>
+                                                                    <p><strong>Phone</strong>: <?= $nodelStudyCenter['phone_no'] ?></p>
+                                                                    <?php if(!empty($nodelStudyCenter['mobile_no'])): ?>
+                                                                        <p><strong>Mobile No</strong>: <?= $nodelStudyCenter['mobile_no'] ?></p>
+                                                                    <?php endif; ?>
+                                                                    <p><strong>Email</strong>: <a href="javascript:;"><?= $nodelStudyCenter['email'] ?></a></p>
+                                                                <?php endif; ?>
+                                                            </div>
+
+                                                        </div> 
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    <?php endif;?>
                                     <div class="counters__wrapper__main--tile clr4"> 
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-book"></span></div>
                                         <div class="counters__wrapper__main--tile--title">

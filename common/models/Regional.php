@@ -12,7 +12,8 @@ use common\models\base\Regional as BaseRegional;
  */
 class Regional extends BaseRegional
 {
-
+    
+    const REGION_CODE_107 = 107;
     /**
      * @inheritdoc
      */
