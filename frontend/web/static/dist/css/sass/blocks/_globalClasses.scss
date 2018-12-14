@@ -520,6 +520,25 @@
         }
     }
 }
+.centre__content {   
+    @include padding(40); 
+    
+    h1, h2, h3, h4, h5, h6, p {
+        display: block;
+        text-align: center;
+    }
+    .title {
+        @include font-size(30);
+        @include padding-bottom(15); 
+        border-bottom: 2px solid #d8d4d4;
+        @include margin-bottom(25);
+        background: #efefef none repeat scroll 0 0; 
+        @include padding(15);
+    }
+    p {
+        @include margin-bottom(5);
+    }
+}
 .floating__wrapper {
     a {
         position: fixed;
