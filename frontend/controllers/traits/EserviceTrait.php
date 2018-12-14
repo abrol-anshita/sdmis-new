@@ -30,9 +30,9 @@ trait EserviceTrait {
                 'enrollmentNo' => $model->enrolment_no
             ]);
             
-            if($result['status'] == 0 && !empty($result['studentGuid'])){
-                return $this->redirect(['/home/view-exam-fee', 'guid' => $result['studentGuid']]);
-            }
+//            if($result['status'] == 0 && !empty($result['studentGuid'])){
+//                return $this->redirect(['/home/view-exam-fee', 'guid' => $result['studentGuid']]);
+//            }
             if($result['status'] == 1){
                 Yii::$app->session->set('enrollmentNo', $model->enrolment_no);
                 return $this->redirect(['eservice-registration']);
@@ -51,9 +51,10 @@ trait EserviceTrait {
             throw new \components\exceptions\AppException('Enrollment number can not be empty');
         }
         $model = new \frontend\models\RegistrationForm;
-        $model->loadExistingExamData($enrollmentNo);
+        $model->loadExistingExamData($enrollmentNo, 'eservice');
         $model->scenario = RegistrationForm::SCENARIO_EXISTING_LEARNER;
         $model->existing_learner = Student::IS_EXISTING_LEARNER_YES;
+        $model->is_eservice_registration = Student::IS_ESERVICE_REGISTRATION_YES;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             $result1 = substr($model->enrolment_no, 0,2);

@@ -3,7 +3,7 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
-$this->title = 'Eservice - Add Subject';
+$this->title = 'Eservice - Change Subject';
 ?>
 <?php
 $form = \yii\bootstrap\ActiveForm::begin([
@@ -15,13 +15,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
         ]);
 
 $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code);
-
-if (Yii::$app->student->identity->existing_learner == 1) {
-    $newSubjects = \common\models\Subject::getExistingLearnerSubject([
-                'courseCode' => Yii::$app->student->identity->course_code,
-                'enrollmentNo' => Yii::$app->student->identity->enrollment_no
-    ]);
-} else if(Yii::$app->student->identity->existing_learner == 1 && Yii::$app->student->identity->stream_code >= 3) {
+ 
+if(Yii::$app->student->identity->existing_learner == 1 && Yii::$app->student->identity->stream_code >= 3) {
     $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
                 'onDemand' => 1
     ]);
@@ -35,7 +30,7 @@ $newSubjects = array_diff($newSubjects, $commonSubjects);
 <div class="container">
     <div class="row">
         <div class="col-12">
-            <div class="is__section-head">Add Subject Form For Stream <?= Yii::$app->student->identity->stream_code ?> | 
+            <div class="is__section-head">Change Subject Form For Stream <?= Yii::$app->student->identity->stream_code ?> | 
                 <?= \common\models\Course::getNameByCode(Yii::$app->student->identity->course_code) ?></div>
             <?= $this->render('/layouts/partials/flash-message.php') ?>
             <div class="is__accordion">
