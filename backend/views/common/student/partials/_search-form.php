@@ -15,6 +15,15 @@ $form = yii\bootstrap\ActiveForm::begin([
 ?>
 <div class="filters-wrapper" <?= (isset($searchParams['StudentSearch']) && !empty($searchParams['StudentSearch'])) ? "style='display:block;'": "" ?>>
     <ul>
+        <li>
+            <?=
+                    $form->field($model, 'academic_year_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                    )->label(FALSE);
+            ?>
+        </li>  
         <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()
                 || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()): ?>
             <li>

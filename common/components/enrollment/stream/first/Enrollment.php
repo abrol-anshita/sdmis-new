@@ -163,13 +163,14 @@ class Enrollment
             throw new AppException('Enrollment : '.$enrollment.' length issue raised.');
         }
         
+       
         $enrollment = $this->getUniqueEnrollment($studentModel, $studyCenterModel['study_center_id'], $enrollment);
 
         //check enrollment length
         if (strlen($enrollment) < 12 || strlen($enrollment) > 12) {
             throw new AppException('Enrollment : '.$enrollment.' length issue raised.');
         }
-        
+
         $series = substr($enrollment, -3);
         if ($series > 500 && $studentModel->block_code == Block::STREAM_1BLOCK_1_CODE) {
             throw new AppException('Oops! invalid enrollment number : ' . $enrollment); 
@@ -291,6 +292,15 @@ class Enrollment
         if (empty($model) || empty($model['enrollment'])) {
             throw new AppException("Oops! Something went wrong while generating enrollment number.");
         }
+        //Problem is raise while first time create enrollment number
+        if ($studentModel->block_code == Block::STREAM_1BLOCK_2_CODE) {
+            $lastDigit = substr($model['enrollment'], -3);
+            $firstNineDigit = substr($model['enrollment'], 0, -3);
+            if($lastDigit == 500) {
+                return $firstNineDigit.'501';
+            }
+        }
+
         return $model['enrollment'];
     }
     
@@ -336,10 +346,17 @@ class Enrollment
                 'enrollmentNumber' => $enrollment,
                 'existOnly' => TRUE
             ];
-            if (!Student::findByKeys($params)) {
+            if (!Student::findByKeys($params)) { 
                 return $enrollment;
             }
-            $enrollment = $enrollment + 1;
+            
+            //Rebuild Enrollment number
+            $lastDigit = substr($enrollment, -3);
+            $firstNineDigit = substr($enrollment, 0, -3);
+            
+            $last = (int) $lastDigit + 1;
+            $str = (strlen($last) == 1) ? '00' . $last : ((strlen($last) == 2) ? '0' . $last : $last);
+            $enrollment = $firstNineDigit . "{$str}";
         }
     }
 

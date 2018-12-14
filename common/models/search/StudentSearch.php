@@ -47,6 +47,7 @@ class StudentSearch extends \common\models\Student
     public $admin_action;
     public $doc_status;
     public $admission_type;
+    public $academic_year_code;
     
     public $paid = FALSE;
     public $approved = FALSE;
@@ -71,7 +72,7 @@ class StudentSearch extends \common\models\Student
     {
         return [
             [['name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number', 'transaction_id', 'transaction_date'], 'string'],
-            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type'], 'integer']
+            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code'], 'integer']
         ];
     }
 

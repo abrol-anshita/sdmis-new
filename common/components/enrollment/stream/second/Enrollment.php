@@ -5,7 +5,6 @@ namespace common\components\enrollment\stream\second;
 use Yii;
 use common\models\Student;
 use common\models\StudentStudyCenter;
-use common\models\Block;
 use common\models\StudyCenterSeat;
 use common\models\caching\ModelCache;
 use components\exceptions\AppException;
@@ -89,9 +88,9 @@ class Enrollment
     {
         $buildStr = $this->build($studentModel);
         $enrollment = $this->buildEnrollment($studentModel, $buildStr);
-        $three = substr($enrollment, -5);
-        if ($three < 50000) {
-            $number = $this->findEmptyNumber($studentModel, 1, 49999);
+        $five = substr($enrollment, -5);
+        if ($five < 50001) {
+            $number = $this->findEmptyNumber($studentModel, 1, 50000);
             if (!$number) {
                 $enrollment = $buildStr . '' . $number;
             }
@@ -247,7 +246,27 @@ class Enrollment
             if (!Student::findByKeys($params)) {
                 return $enrollment;
             }
-            $enrollment = $enrollment + 1;
+            
+            $lastDigit = substr($enrollment, -5);
+            $firstSevenDigit = substr($enrollment, 0, -5);
+            
+            $last = (int) $lastDigit + 1;
+            if (strlen($last) == 1) {
+                $str = '0000' . $last;
+            }
+            else if (strlen($last) == 2) {
+                $str = '000' . $last;
+            }
+            else if (strlen($last) == 3) {
+                $str = '00' . $last;
+            }
+            elseif (strlen($last) == 4) {
+                $str = '0' . $last;
+            }
+            else {
+                $str = $last;
+            }
+            $enrollment = $firstSevenDigit . "{$str}";
         }
     }
 

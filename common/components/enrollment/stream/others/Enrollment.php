@@ -38,14 +38,14 @@ class Enrollment
         $buildStr = $this->build($studentModel);
         $enrollment = $this->buildEnrollment($studentModel, $buildStr);
         $five = substr($enrollment, -5);
-        if (($studentModel->block_code == Block::STREAM_3BLOCK_1_CODE || $studentModel->block_code == Block::STREAM_4BLOCK_1_CODE) && $five > 50000) {
-            $number = $this->findEmptyNumber($studentModel, 1, 49999);
+        if (($studentModel->block_code == Block::STREAM_3BLOCK_1_CODE || $studentModel->block_code == Block::STREAM_4BLOCK_1_CODE) && $five > 50001) {
+            $number = $this->findEmptyNumber($studentModel, 1, 50000);
             if (!$number) {
                 $enrollment = $buildStr . '' . $number;
             }
         }
 
-        if (($studentModel->block_code == Block::STREAM_3BLOCK_2_CODE || $studentModel->block_code == Block::STREAM_4BLOCK_2_CODE) && $five < 50000) {
+        if (($studentModel->block_code == Block::STREAM_3BLOCK_2_CODE || $studentModel->block_code == Block::STREAM_4BLOCK_2_CODE) && $five < 50001) {
             $number = $this->findEmptyNumber($studentModel, 50001, 99999);
             if (!$number) {
                 $enrollment = $buildStr . '' . $number;
@@ -258,7 +258,27 @@ class Enrollment
             if (!Student::findByKeys($params)) {
                 return $enrollment;
             }
-            $enrollment = $enrollment + 1;
+            
+            $lastDigit = substr($enrollment, -5);
+            $firstSevenDigit = substr($enrollment, 0, -5);
+            
+            $last = (int) $lastDigit + 1;
+            $str = $last;
+            if ($studentModel->block_code == Block::STREAM_3BLOCK_1_CODE || $studentModel->block_code == Block::STREAM_4BLOCK_1_CODE) {
+                if (strlen($last) == 1) {
+                    $str = '0000' . $last;
+                }
+                else if (strlen($last) == 2) {
+                    $str = '000' . $last;
+                }
+                else if (strlen($last) == 3) {
+                    $str = '00' . $last;
+                }
+                elseif (strlen($last) == 4) {
+                    $str = '0' . $last;
+                }
+            }
+            $enrollment = $firstSevenDigit . "{$str}";
         }
     }
 
