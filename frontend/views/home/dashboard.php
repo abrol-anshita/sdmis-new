@@ -76,7 +76,39 @@ $this->title = 'Dashboard'
                                             </ul>
                                             <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/document-upload']) ?>"><span class="fa fa-eye"></span>View Documents</a>
                                         </div>
-                                    </div> 
+                                    </div>
+                                    <div class="counters__wrapper__main--tile new--highlighterV3"> 
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-bank"></span></div>
+                                        <div class="counters__wrapper__main--tile--title">
+                                            Nodal Centre
+                                        </div> 
+                                        <div class="counters__wrapper__main--tile__action"> 
+                                            <a class="counters__wrapper__main--tile__action--item" href="javascript:;" data-toggle="modal" data-target="#nodalCentre">Get your books from here </a>
+                                        </div>
+                                    </div>
+                                    <div class="modal__wrapper">
+                                        <!-- The Modal -->
+                                        <div class="modal" id="nodalCentre">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content"> 
+                                                    <button type="button" class="close" data-dismiss="modal">&times;</button> 
+
+                                                    <!-- Modal body -->
+                                                    <div class="modal-body">
+                                                        <div class="centre__content">
+                                                            <h2 class="title">Nodal Centre Heading</h2>
+                                                            <p>Nodal Centre Address line 1 will goese here </p>
+                                                            <p>Nodal Centre Address line 2 will goese here to show additional data </p>
+                                                            <p><strong>Phone</strong>: +91 9856 2356 232</p>
+                                                            <p><strong>Fax</strong>: +91 9856 2356 232</p>
+                                                            <p><strong>Email</strong>: <a href="javascript:;">info@domain.com</a></p>
+                                                        </div>
+                                                        
+                                                    </div> 
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div class="counters__wrapper__main--tile clr4"> 
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-book"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
