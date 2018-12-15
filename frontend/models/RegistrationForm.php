@@ -1928,16 +1928,18 @@ class RegistrationForm extends \yii\base\Model {
     public function validateExamCenter($studentModel)
     {
         if(empty($studentModel) || $studentModel->existing_learner == Student::IS_EX_SERVICEMAN_NO){
-            return;
+            if($studentModel->is_result == Student::IS_RESULT_BLOCKED_YES){
+                throw new \components\exceptions\AppException('SUBJECT AND DATE SELECTION IS ACTIVATED AFTER OCT-2018 RESULT DECLARATION');
+            }
         }
         $existingStudentModel = \common\models\ExistingStudent::findByEnrollmentNo($studentModel['enrollment_no']);
         
         if(empty($existingStudentModel)){
             return;
         }
-//        if(!empty($existingStudentModel['PREX'])){
-//            throw new \components\exceptions\AppException('SUBJECT AND DATE SELECTION IS ACTIVATED AFTER OCT-2018 RESULT DECLARATION');
-//        }
+        if(!empty($existingStudentModel['PREX']) && $existingStudentModel['PREX'] == \common\models\ExistingStudent::TYPE_RW){
+            throw new \components\exceptions\AppException('SUBJECT AND DATE SELECTION IS ACTIVATED AFTER OCT-2018 RESULT DECLARATION');
+        }
     }
 
     public function postExamCenter() {

@@ -47,6 +47,9 @@ class Student extends BaseStudent implements IdentityInterface
     const PART_ADMISSION_SUBJECT_COUNT = 4;
     const GENDER_MALE = 'male';
 
+    const IS_RESULT_BLOCKED_YES = 1;
+    const IS_RESULT_BLOCKED_NO = 0;
+
     public $jobError;
 
     /**
