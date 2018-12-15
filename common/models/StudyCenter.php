@@ -15,6 +15,9 @@ class StudyCenter extends BaseStudyCenter {
     public $course_code;
     public $study_medium_code;
     public $seat;
+    
+    const IS_NODAL_CENTER_YES = 1; 
+    const IS_NODAL_CENTER_NO = 0; 
 
     public function rules() {
         $baseRules = parent::rules();
@@ -151,6 +154,10 @@ class StudyCenter extends BaseStudyCenter {
         
         if (isset($params['isMobileVerified'])) {
             $modelAQ->andWhere(self::tableName() . '.is_mobile_verified =:isMobileVerified', [':isMobileVerified' => $params['isMobileVerified']]);
+        }
+        
+        if (isset($params['isNodalCenter'])) {
+            $modelAQ->andWhere(self::tableName() . '.is_nodal =:isNodalCenter', [':isNodalCenter' => $params['isNodalCenter']]);
         }
         
 //        var_dump($modelAQ->createCommand()->getRawSql());die;
@@ -468,5 +475,17 @@ class StudyCenter extends BaseStudyCenter {
             $nodalStudyCenter = self::findByCode($studyCenterModel['nodal_center_code']);
         }
         return $nodalStudyCenter;
+    }
+    
+    public static function getNodalCenters()
+    {
+        $studyCenterData = self::findByParams([
+            'isNodalCenter' => self::IS_NODAL_CENTER_YES,
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ]);
+        if(empty($studyCenterData)){
+            return [];
+        }
+        return \yii\helpers\ArrayHelper::map($studyCenterData, 'nodal_center_code', 'name');
     }
 }
