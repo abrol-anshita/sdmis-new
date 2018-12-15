@@ -38,9 +38,9 @@ class ScriptController extends \api\controllers\service\base\BaseApiController
             return $this->outputResponse($this->badRequest, ['message' => 'Enrollment No can not be empty']);
         }
         $studentPhoto = \frontend\models\HallTicketForm::findStudentPhoto($student['enrollment_no']);
-        $studentModel = \common\models\Student::findByEnrollment($student['enrollment_no']);
+        $existingStudentModel = \common\models\ExistingStudent::findByEnrollmentNo($student['enrollment_no']);
         if(!$studentPhoto) {
-            if($studentModel['course_code'] == \common\models\Course::SECONDARY) {
+            if($existingStudentModel['COURSE'] == \common\models\ExistingStudent::SECONDARY) {
                $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sec_photo'].'/'.strtolower($student['enrollment_no']).'.jpg'; 
             }
             else {

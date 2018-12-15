@@ -12,7 +12,8 @@ use common\models\base\ExistingStudent as BaseExistingStudent;
  */
 class ExistingStudent extends BaseExistingStudent
 {
-
+    const SECONDARY = 1;
+    const SENIOR_SECONDARY = 2;
     const EXAM_FEE_YEAR_VALIDITY = 2019;
 
     public static function primaryKey()
