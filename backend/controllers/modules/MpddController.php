@@ -21,23 +21,4 @@ class MpddController extends StudentController
 
         return parent::beforeAction($action);
     }
-
-    public function actionUpdateBookStatus($guid) {
-
-        $studentModel = \backend\models\StudentBooksForm::getStudent($guid);
-
-        $success = 1;
-        if (\Yii::$app->request->isPost) {
-            $studentModel->load(\Yii::$app->request->post());
-            
-            if ($studentModel->validate() && $studentModel->save()) {
-                return \components\Helper::outputJsonResponse(['success' => 1]);
-            }
-            $errors = $studentModel->errors;
-            return \components\Helper::outputJsonResponse(['success' => 0, 'errors' => $errors]);
-        }
-        $htmlTemplate = $this->renderAjax('partials/_book_modal.php', [ 'model' => $studentModel]);
-
-        return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);
-    }
 }

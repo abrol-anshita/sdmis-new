@@ -5,6 +5,7 @@ use yii\grid\GridView;
 use \yii\helpers\Url;
 use common\models\Student;
 
+$studyCenterIsNodal = (isset($isNodal)) ? true : false;
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 
@@ -291,9 +292,9 @@ $this->registerJs('CommonStudentController.listing();');
                                         'view' => function ($url, $model, $key) use($actionUrl) {
                                             return '<li><a href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'"><i class="icon fa fa-eye"></i> View Details</a></li>';
                                         },
-                                        'bookStatus' => function ($url, $model, $key) {
-                                            if(Yii::$app->user->identity->role_id == \common\models\Role::ROLE_MPDD) {
-                                              return '<li><a href="javascript:;" class="bookStatusClass" data-url="'.Url::toRoute(['modules/mpdd/update-book-status', 'guid' => $model->guid]).'"><i class="icon fa fa-bandcamp"></i> Update Books Status</a></li>';  
+                                        'bookStatus' => function ($url, $model, $key) use($studyCenterIsNodal) {
+                                            if((Yii::$app->user->identity->role_id == \common\models\Role::ROLE_MPDD) || (Yii::$app->user->identity->role_id == \common\models\Role::ROLE_STUDYCENTER && !empty($studyCenterIsNodal))) {
+                                                return '<li><a href="javascript:;" class="bookStatusClass" data-url="'.Url::toRoute(['common/student/update-book-status', 'guid' => $model->guid]).'"><i class="icon fa fa-bandcamp"></i> Update Books Status</a></li>';
                                             }
                                             return '';
                                         },

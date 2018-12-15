@@ -25,6 +25,7 @@ class StudentController extends \backend\controllers\AdminController
     protected $approved = FALSE;
     protected $unpaid = FALSE;
     protected $examFeePaid = FALSE;
+    protected $isNodal = FALSE;
     
     use \backend\controllers\traits\StudentTrait;
     use \backend\controllers\traits\StudentPhotoTrait;
@@ -66,6 +67,7 @@ class StudentController extends \backend\controllers\AdminController
             $model->approved = $this->approved;
             $model->unpaid = $this->unpaid;
             $model->examFeePaid = $this->examFeePaid;
+            $model->isNodal = $this->isNodal;
             $dataProvider = $model->search(\Yii::$app->request->queryParams);
            
             return $this->render((!$this->approved ? 'index' : 'approved'), [
@@ -1283,6 +1285,36 @@ class StudentController extends \backend\controllers\AdminController
             return \components\Helper::outputJsonResponse(['success' => 1]);
         }
         return \components\Helper::outputJsonResponse(['success' => 0, 'message' => 'Something went wrong while saving data']);
+    }
+    
+    /**
+     * update-book-status
+     * @param type $guid
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionUpdateBookStatus($guid) {
+        
+        if (!Yii::$app->user->hasStudyCenterRole() 
+                && !Yii::$app->user->hasMPDDRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        $studentModel = \backend\models\StudentBooksForm::getStudent($guid);
+
+        $success = 1;
+        if (\Yii::$app->request->isPost) {
+            $studentModel->load(\Yii::$app->request->post());
+            
+            if ($studentModel->validate() && $studentModel->save()) {
+                return \components\Helper::outputJsonResponse(['success' => 1]);
+            }
+            $errors = $studentModel->errors;
+            return \components\Helper::outputJsonResponse(['success' => 0, 'errors' => $errors]);
+        }
+        $htmlTemplate = $this->renderAjax('partials/_book_modal.php', [ 'model' => $studentModel]);
+
+        return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);
     }
 
 }

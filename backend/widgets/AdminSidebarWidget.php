@@ -874,6 +874,16 @@ class AdminSidebarWidget extends Widget
                     ],
                 ]
             ],
+            'studymaterial' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/modules/study-center/study-material-dispatch']),
+                'name' => 'Study Material Dispatch'
+            ],
+            'study-center' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/modules/study-center/study-center-list']),
+                'name' => 'Study Center List'
+            ],
             'edit-profile' => [
                 'icon' => 'fa fa-edit',
                 'url' => Url::toRoute(['/modules/study-center/edit-profile']),
