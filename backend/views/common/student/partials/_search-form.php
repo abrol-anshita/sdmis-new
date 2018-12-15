@@ -363,6 +363,15 @@ $form = yii\bootstrap\ActiveForm::begin([
                         )->label(FALSE);
                 ?>
             </li>
+            <li>
+                <?=
+                        $form->field($model, 'nodal_center', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(\common\models\StudyCenter::getNodalCenters(), ['class' => 'chzn-select', 'prompt' => 'Select Nodal Center']
+                        )->label(FALSE);
+                ?>
+            </li>
         <?php endif;?>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>

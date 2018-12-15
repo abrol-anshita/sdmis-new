@@ -48,6 +48,7 @@ class StudentSearch extends \common\models\Student
     public $doc_status;
     public $admission_type;
     public $academic_year_code;
+    public $nodal_center;
     
     public $paid = FALSE;
     public $approved = FALSE;
@@ -226,6 +227,12 @@ class StudentSearch extends \common\models\Student
                 $query->andWhere('student_fee.status =:examFeeStatus', ['examFeeStatus' => \common\models\StudentFee::STATUS_PAID]);
                 $query->andWhere('student_fee.module =:module', ['module' => \common\models\StudentFee::MODULE_EXAM_FEE]);
             }
+            
+            if (!empty($this->nodal_center)) {
+                
+            }
+            
+            
         }
 
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
