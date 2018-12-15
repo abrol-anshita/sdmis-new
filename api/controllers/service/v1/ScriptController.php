@@ -30,5 +30,26 @@ class ScriptController extends \api\controllers\service\base\BaseApiController
                         'message' => 'Student Reference No generated successfully.'
         ]);
     }
+    
+    public function actionGetStudentPhoto()
+    {
+        $student = Yii::$app->request->post();
+        if (empty($student['enrollment_no'])) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Enrollment No can not be empty']);
+        }
+        $studentPhoto = \frontend\models\HallTicketForm::findStudentPhoto($student['enrollment_no']);
+        $studentModel = \common\models\Student::findByEnrollment($student['enrollment_no']);
+        if(!$studentPhoto) {
+            if($studentModel['course_code'] == \common\models\Course::SECONDARY) {
+               $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sec_photo'].'/'.strtolower($student['enrollment_no']).'.jpg'; 
+            }
+            else {
+               $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/'.strtolower($student['enrollment_no']).'.jpg'; 
+            }
+        }
+        return $this->outputResponse($this->statusCode, [], [
+                        'photo' => $studentPhoto
+        ]);
+    }
 
 }
