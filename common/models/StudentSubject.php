@@ -145,7 +145,7 @@ class StudentSubject extends BaseStudentSubject
             $model->course_group_id = CourseGroupSubject::getCode($data['subjectCode']);
             $model->created_by = $data['studentId'];
             if(!$model->save()) {
-                throw new \components\exceptions\AppException(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+                throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($model->errors));
             }
         }
         catch (\Exception $ex) {

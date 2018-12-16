@@ -69,6 +69,7 @@ class StudentEserviceSearch extends StudentEservice {
         $query->andFilterWhere(['status' => $this->status]);
         $query->andFilterWhere(['delivery_mode' => $this->delivery_mode]);
         $query->innerJoin('student', 'student_eservice.student_id = student.id');
+        
         if(!empty($this->from_date)){
             $fromDate = strtotime($this->from_date);
             $query->andWhere('student_eservice.created_on >= :fromDate', [':fromDate' => $fromDate]);

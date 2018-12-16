@@ -7,6 +7,7 @@ use \yii\helpers\Url;
 $this->title = 'Student E-Service Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $typeArr = \common\models\Eservice::getList();
+
 $deliveryTypeArr = \common\models\Eservice::getDeliveryType();
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 ?>
@@ -53,7 +54,7 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($data) use($typeArr) {
-                                            return $typeArr[$data->eservice_id];
+                                            return isset($typeArr[$data->eservice_id]) ? $typeArr[$data->eservice_id] : $data->eservice_id;
                                         },
                                     ],
                                     ['attribute' => 'request_id'],

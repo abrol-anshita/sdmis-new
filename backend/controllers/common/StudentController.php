@@ -47,6 +47,11 @@ class StudentController extends \backend\controllers\AdminController
             array_push($allowActions, 'queue-reference');
         }
         
+        if (Yii::$app->user->hasMakerRole()) {
+            $allowActions[] = 'send-email';
+            $allowActions[] = 'send-message';
+        }
+        
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             if (Yii::$app->controller->id == "student" && !\yii\helpers\ArrayHelper::isIn($action->id, $allowActions)) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));

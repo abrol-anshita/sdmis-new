@@ -14,16 +14,27 @@ if(!empty(\Yii::$app->request->queryParams)) {
 }
 
 $actionDropdown = '';
-if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()
-        || Yii::$app->user->hasOnDemandMakerRole()) {
-    
+if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole()) {
+
     $role = Yii::$app->user->hasOnDemandMakerRole() ? 'maker' : '';
-    
+
     $actionDropdown = "<div class='cog-select'>"
             . "<select class='chzn-select selectAction' data-role='$role'>"
             . "<option value=''>Select Action</option>"
             . "<option value='confirm'>Confirm Admission</option>"
             . "<option value='provisionalConfirm'>Provisional Confirm Admission</option>"
+            . "<option value='sendMessage'>Send Message</option>"
+            . "<option value='sendEmail'>Send Email</option>"
+            . "</select>"
+            . "</div>"
+            . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+}
+
+if (Yii::$app->user->hasMakerRole()) {
+    $role = Yii::$app->user->hasOnDemandMakerRole() ? 'rcmaker' : '';
+    $actionDropdown = "<div class='cog-select'>"
+            . "<select class='chzn-select selectAction' data-role='$role'>"
+            . "<option value=''>Select Action</option>"
             . "<option value='sendMessage'>Send Message</option>"
             . "<option value='sendEmail'>Send Email</option>"
             . "</select>"
@@ -117,7 +128,7 @@ $this->registerJs('CommonStudentController.listing();');
                                     'class' => 'yii\grid\CheckboxColumn',
                                     'name' => 'id',
                                     'checkboxOptions' => ['class' => 'checkboxMessages', 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']],
-                                    'visible' => (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole()),
+                                    'visible' => (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()),
                                     'header' => Html::checkBox('id_all', false, [
                                         'class' => 'select-on-check-all',
                                         'label' => '<span></span>',

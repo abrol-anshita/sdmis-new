@@ -188,7 +188,7 @@ class Eservice extends BaseEservice {
     public static function getList($params = []){
         $results = self::findByParams([
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
-            'status' => caching\ModelCache::IS_ACTIVE_YES,
+            //'status' => caching\ModelCache::IS_ACTIVE_YES,
             'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
         

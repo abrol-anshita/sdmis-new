@@ -18,7 +18,7 @@ trait StudentMessageTrait
         if (empty($postParams['students']) || empty($postParams['message'])) {
             throw new \components\exceptions\AppException("Sorry student(s) or message can not be empty.");
         }
-
+        
         //Logging message on database
         $messageId = (new \common\models\MessageLog)->saveMessage([
             'type' => \common\models\MessageLog::TYPE_MESSAGE,

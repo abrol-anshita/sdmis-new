@@ -8,15 +8,15 @@ use common\models\caching\ModelCache;
 
 class StudentEservice extends BaseStudentEservice
 {
-    
+
     const IS_NOT_PROCESS = 0;
     const STATUS_APPROVED = 1;
     const STATUS_REJECTED = 2;
     const STATUS_VERIFIED = 3;
+
     /**
      * @inheritdoc
      */
-    
     public function behaviors()
     {
         return [
@@ -30,22 +30,21 @@ class StudentEservice extends BaseStudentEservice
             \components\behaviors\GuidBehavior::className()
         ];
     }
-    
-    
-     private static function findByParams($params = []) {
+
+    private static function findByParams($params = [])
+    {
         $modelAQ = self::find();
         $tableName = self::tableName();
 
+        $modelAQ->select($tableName . '.*');
         if (isset($params['selectCols']) && !empty($params['selectCols'])) {
             $modelAQ->select($params['selectCols']);
-        } else {
-            $modelAQ->select($tableName . '.*');
         }
 
         if (isset($params['id'])) {
             $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
         }
-        
+
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
         }
@@ -61,11 +60,11 @@ class StudentEservice extends BaseStudentEservice
         if (isset($params['studentFeeId'])) {
             $modelAQ->andWhere($tableName . '.student_fees_id =:studentFeeId', [':studentFeeId' => $params['studentFeeId']]);
         }
-        
+
         if (isset($params['status'])) {
             $modelAQ->andWhere($tableName . '.status =:status', [':status' => $params['status']]);
         }
-        
+
         if (isset($params['joinStudent'])) {
             $modelAQ->innerJoin('student', 'student.id = student_eservice.student_id');
         }
@@ -73,7 +72,7 @@ class StudentEservice extends BaseStudentEservice
         if (isset($params['joinEservice'])) {
             $modelAQ->innerJoin('eservice', 'eservice.id = student_eservice.eservice_id');
         }
-        
+
         if (isset($params['joinStudentFee'])) {
             $modelAQ->innerJoin('student_fee', 'student_fee.id = student_eservice.student_fees_id');
             $modelAQ->andWhere('student_fee.module = :module', [':module' => StudentFee::MODULE_E_SERVICES]);
@@ -84,19 +83,22 @@ class StudentEservice extends BaseStudentEservice
         //echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
-    
-    public static function findById($id, $params = []) {
+
+    public static function findById($id, $params = [])
+    {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
-    
-    public static function findByGuid($guid, $params = []) {
+
+    public static function findByGuid($guid, $params = [])
+    {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
 
-    public static function findByStudentFeeId($studentFeeId, $params = []) {
+    public static function findByStudentFeeId($studentFeeId, $params = [])
+    {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentFeeId' => $studentFeeId], $params));
     }
-    
+
     /**
      * called after successful payment of eservice
      * to perform post payment steps
@@ -105,16 +107,16 @@ class StudentEservice extends BaseStudentEservice
      */
     public static function processAfterEServicePayment($params)
     {
-       $studentFeeId = $params['studentFeeId'];
-       $studentId = $params['studentId'];
-       $status = 0;
-       $result = StudentFee::processAfterPayment($studentFeeId);
-       if($result){
+        $studentFeeId = $params['studentFeeId'];
+        $studentId = $params['studentId'];
+        $status = 0;
+        $result = StudentFee::processAfterPayment($studentFeeId);
+        if ($result) {
             $studentFeeModel = StudentFee::findById($studentFeeId);
             $otherDetails = $studentFeeModel['other_details'];
             $otherDetails = json_decode($otherDetails);
-            foreach($otherDetails as $key => $val){
-                try{
+            foreach ($otherDetails as $key => $val) {
+                try {
                     $eserviceId = $val->eservice_id;
 //                    if($eserviceId == Eservice::ADD_SUBJECT){
 //                        $subjectCodes[] =  $val->updated_details;
@@ -123,51 +125,54 @@ class StudentEservice extends BaseStudentEservice
                     $model = new StudentEservice();
                     $model->eservice_id = $val->eservice_id;
                     $model->student_id = $val->student_id;
-                    $model->updated_details = isset($val->updated_details) ? $val->updated_details : '' ;
-                    $model->previous_details = isset($val->previous_details) ? $val->previous_details : '' ;
-                    $model->media_id = isset($val->media_id) ? $val->media_id : '' ;
-                    $model->previous_media_id = isset($val->previous_media_id) ? $val->previous_media_id : '' ;
-                    $model->comments = isset($val->comments) ? $val->comments : '' ;
-                    $model->document = isset($val->document) ? $val->document : '' ;
-                    $model->delivery_mode = isset($val->delivery_mode)? $val->delivery_mode: '';
+                    $model->updated_details = isset($val->updated_details) ? $val->updated_details : '';
+                    $model->previous_details = isset($val->previous_details) ? $val->previous_details : '';
+                    $model->media_id = isset($val->media_id) ? $val->media_id : '';
+                    $model->previous_media_id = isset($val->previous_media_id) ? $val->previous_media_id : '';
+                    $model->comments = isset($val->comments) ? $val->comments : '';
+                    $model->document = isset($val->document) ? $val->document : '';
+                    $model->delivery_mode = isset($val->delivery_mode) ? $val->delivery_mode : '';
                     $model->student_fees_id = $studentFeeId;
-                    $model->document = isset($val->document) ? $val->document :'';
+                    $model->document = isset($val->document) ? $val->document : '';
                     $model->created_by = $studentId;
                     $model->modified_by = $studentId;
                     $model->status = $status;
-                    if($model->save()){
+                    if ($model->save()) {
                         $studentEserviceId = $model->id;
                         self::generateRequestId($val->eservice_id, $studentEserviceId);
 //                        if($eserviceId == Eservice::ADD_SUBJECT){
 //                            self::addSubjects($subjectCodes, $studentId);
 //                        }
-                        if($eserviceId == Eservice::STUDY_CENTER_CHANGE){
-                            StudyCenterSeat::calculateScSeats($val->updated_details,$studentId);
+                        if ($eserviceId == Eservice::STUDY_CENTER_CHANGE) {
+                            StudyCenterSeat::calculateScSeats($val->updated_details, $studentId);
                         }
                         self::sendReceiptEmail($studentEserviceId, $eserviceId);
-                    }else{
-                        print_r($model->errors);exit;
                     }
-                 }
-                 catch (Exception $ex) {
+                    else {
+                        print_r($model->errors);
+                        exit;
+                    }
+                }
+                catch (Exception $ex) {
                     return false;
                 }
             }
-            
         }
     }
-    
-    public static function addSubjects($subjectCodes, $studentId){
-        foreach($subjectCodes as $subjectCode){
+
+    public static function addSubjects($subjectCodes, $studentId)
+    {
+        foreach ($subjectCodes as $subjectCode) {
             $data = array();
             $data['studentId'] = $studentId;
             $data['subjectCode'] = $subjectCode;
             StudentSubject::saveRecord($data);
         }
     }
-    
-    public static function changeSubjects($model, $studentId){
-         //Find Previous Subject and Delete
+
+    public static function changeSubjects($model, $studentId)
+    {
+        //Find Previous Subject and Delete
         $params = [
             'resultCount' => ModelCache::RETURN_ONE,
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
@@ -183,10 +188,11 @@ class StudentEservice extends BaseStudentEservice
         $data['subjectCode'] = $model->updated_details;
         StudentSubject::saveRecord($data);
     }
-    
-    public static function addTOCSubjects($model, $studentId){
-       $metaData = json_decode($model->comments);
-       if(isset($metaData->previous_board)){
+
+    public static function addTOCSubjects($model, $studentId)
+    {
+        $metaData = json_decode($model->comments);
+        if (isset($metaData->previous_board)) {
             $student = \common\models\Student::findById($studentId, [
                         'resultFormat' => 'object'
             ]);
@@ -197,8 +203,8 @@ class StudentEservice extends BaseStudentEservice
             $student->is_toc = 1;
             $student->save();
         }
-        
-        if(!empty($metaData->previous_subject)){
+
+        if (!empty($metaData->previous_subject)) {
             $previousSubject = new \common\models\StudentPreviousSubject;
             $previousSubject->student_id = $studentId;
             $previousSubject->subject_code = $metaData->previous_subject;
@@ -208,57 +214,58 @@ class StudentEservice extends BaseStudentEservice
             $previousSubject->transfer_of_credit_practical_mark = $metaData->previous_practical;
             $previousSubject->save();
         }
-        
-       
     }
-    
-    private static function sendReceiptEmail($studentEserviceId, $eserviceId){
-        if(in_array($eserviceId, array(Eservice::PASS_CERTIFICATE, Eservice::PROVISIONAL_CERTIFICATE, Eservice::MARK_SHEET, Eservice::MIGRATION_CERTIFICATE, Eservice::IDENTITY_CARD))){
+
+    private static function sendReceiptEmail($studentEserviceId, $eserviceId)
+    {
+        if (in_array($eserviceId, array(Eservice::PASS_CERTIFICATE, Eservice::PROVISIONAL_CERTIFICATE, Eservice::MARK_SHEET, Eservice::MIGRATION_CERTIFICATE, Eservice::IDENTITY_CARD))) {
             Yii::$app->email->sendDuplicateDocumentSuccessEmail($studentEserviceId);
         }
-        if(in_array($eserviceId, array(Eservice::NAME_CORRECTION,
-                                        Eservice::NAME_CHANGE,
-                                        Eservice::FATHER_NAME_CORRECTION,
-                                        Eservice::FATHER_NAME_CHANGE,
-                                        Eservice::MOTHER_NAME_CHANGE,
-                                        Eservice::MOTHER_NAME_CORRECTION,
-                                        Eservice::RELIGION_CHANGE,
-                                        Eservice::PREV_QUALIFICATION_CHANGE,
-                                        Eservice::GUARDIAN_NAME_CHANGE,
-                                        Eservice::GUARDIAN_NAME_CORRECTION.
-                                        Eservice::STUDY_MEDIUM_CHANGE,
-                                        Eservice::PHOTOGRAPH_CHANGE,
-                                        Eservice::DOB_CORRECTION,
-                                        Eservice::DOB_CHANGE,
-                                        Eservice::SOCIAL_CATEGORY_CHANGE,
-                                        Eservice::DISABILITY_CHANGE))){
+        if (in_array($eserviceId, array(Eservice::NAME_CORRECTION,
+                    Eservice::NAME_CHANGE,
+                    Eservice::FATHER_NAME_CORRECTION,
+                    Eservice::FATHER_NAME_CHANGE,
+                    Eservice::MOTHER_NAME_CHANGE,
+                    Eservice::MOTHER_NAME_CORRECTION,
+                    Eservice::RELIGION_CHANGE,
+                    Eservice::PREV_QUALIFICATION_CHANGE,
+                    Eservice::GUARDIAN_NAME_CHANGE,
+                    Eservice::GUARDIAN_NAME_CORRECTION .
+                    Eservice::STUDY_MEDIUM_CHANGE,
+                    Eservice::PHOTOGRAPH_CHANGE,
+                    Eservice::DOB_CORRECTION,
+                    Eservice::DOB_CHANGE,
+                    Eservice::SOCIAL_CATEGORY_CHANGE,
+                    Eservice::DISABILITY_CHANGE))) {
             Yii::$app->email->sendCorrectionChangeSuccessEmail($studentEserviceId);
         }
     }
-    
-    public static function  getTransactionDetails($guid){
+
+    public static function getTransactionDetails($guid)
+    {
         $params = [
-                'selectCols' => array('student.enrollment_no','student.reference_no','student_eservice.updated_details','student_eservice.previous_details', 'student_eservice.id', 'student_eservice.request_id', 'student_eservice.delivery_mode', 'transaction.amount', 'transaction.created_on'
-                    , 'transaction.transaction_id', 'student_eservice.eservice_id'),
-                'guid' => $guid,
-                'joinStudent' => TRUE,
-                'joinStudentFee' => TRUE,
-                'joinTransaction' => TRUE,
-                'joinEservice' => TRUE,
-                'limit' => 1,
-                'resultCount' => caching\ModelCache::RETURN_ONE
-            ];
+            'selectCols' => array('student.enrollment_no', 'student.reference_no', 'student_eservice.updated_details', 'student_eservice.previous_details', 'student_eservice.id', 'student_eservice.request_id', 'student_eservice.delivery_mode', 'transaction.amount', 'transaction.created_on'
+                , 'transaction.transaction_id', 'student_eservice.eservice_id'),
+            'guid' => $guid,
+            'joinStudent' => TRUE,
+            'joinStudentFee' => TRUE,
+            'joinTransaction' => TRUE,
+            'joinEservice' => TRUE,
+            'limit' => 1,
+            'resultCount' => caching\ModelCache::RETURN_ONE
+        ];
 
         $result = self::findByParams($params);
         return $result;
     }
-    
-    public static function generateRequestId($eserviceId, $id){
+
+    public static function generateRequestId($eserviceId, $id)
+    {
         $transaction = \Yii::$app->db->beginTransaction();
         $year = date("y");
         $month = date("m");
         $day = date("d");
-        $eserviceId = str_pad($eserviceId, 2, '0', STR_PAD_LEFT); 
+        $eserviceId = str_pad($eserviceId, 2, '0', STR_PAD_LEFT);
         $buildStr = $year . $month . $day . $eserviceId;
         try {
             $query = "UPDATE student_eservice AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(request_id), 9 , 4), 0)+1, 4, 0)) AS newRequestId FROM student_eservice WHERE LEFT(request_id, 8) = '{$buildStr}') as mu
@@ -273,24 +280,26 @@ class StudentEservice extends BaseStudentEservice
 
         return true;
     }
-    
-    public static function getStudentEservices($studentId){
+
+    public static function getStudentEservices($studentId)
+    {
         $params = [
-                'selectCols' => array('student_eservice.id','eservice.title','student_eservice.guid', 'student_eservice.request_id','student_eservice.student_fees_id', 'transaction.transaction_id', 'transaction.amount',
-                                        'previous_details', 'updated_details', 'student_eservice.status'),
-                'studentId' => $studentId,
-                'joinStudentFee' => TRUE,
-                'joinTransaction' => TRUE,
-                'joinEservice' => TRUE,
-                'limit' => 1000,
-                'resultCount' => caching\ModelCache::RETURN_ALL
-            ];
+            'selectCols' => array('student_eservice.id', 'eservice.title', 'student_eservice.guid', 'student_eservice.request_id', 'student_eservice.student_fees_id', 'transaction.transaction_id', 'transaction.amount',
+                'previous_details', 'updated_details', 'student_eservice.status'),
+            'studentId' => $studentId,
+            'joinStudentFee' => TRUE,
+            'joinTransaction' => TRUE,
+            'joinEservice' => TRUE,
+            'limit' => 1000,
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
 
         $studentEserviceModel = self::findByParams($params);
         return $studentEserviceModel;
     }
-    
-    public static function getStatus() {
+
+    public static function getStatus()
+    {
         return [
             self::IS_NOT_PROCESS => 'Pending',
             self::STATUS_APPROVED => 'Approved',
@@ -298,69 +307,71 @@ class StudentEservice extends BaseStudentEservice
             self::STATUS_REJECTED => 'Rejected',
         ];
     }
-    
-    public static function getMinDOBForBlock($blockCode, $academicYearCode, $courseCode){
-        $block_1_codes =  array(\common\models\Block::STREAM_1BLOCK_1_CODE, 
-                                           \common\models\Block::STREAM_3BLOCK_1_CODE,
-                                           \common\models\Block::STREAM_4BLOCK_1_CODE,
-                                           \common\models\Block::STREAM_2_BLOCK);
 
-        $block_2_codes = array(\common\models\Block::STREAM_1BLOCK_2_CODE, 
-                                        \common\models\Block::STREAM_3BLOCK_2_CODE,
-                                        \common\models\Block::STREAM_4BLOCK_2_CODE);
-        if(in_array($blockCode, $block_1_codes) && $courseCode == \common\models\Course::SECONDARY){
+    public static function getMinDOBForBlock($blockCode, $academicYearCode, $courseCode)
+    {
+        $block_1_codes = array(\common\models\Block::STREAM_1BLOCK_1_CODE,
+            \common\models\Block::STREAM_3BLOCK_1_CODE,
+            \common\models\Block::STREAM_4BLOCK_1_CODE,
+            \common\models\Block::STREAM_2_BLOCK);
+
+        $block_2_codes = array(\common\models\Block::STREAM_1BLOCK_2_CODE,
+            \common\models\Block::STREAM_3BLOCK_2_CODE,
+            \common\models\Block::STREAM_4BLOCK_2_CODE);
+        if (in_array($blockCode, $block_1_codes) && $courseCode == \common\models\Course::SECONDARY) {
             $dayMonth = \common\models\Block::BLOCK_1_DAYMONTH;
             $year = $academicYearCode - 15;
         }
 
-        if(in_array($blockCode, $block_2_codes) && $courseCode == \common\models\Course::SECONDARY){
+        if (in_array($blockCode, $block_2_codes) && $courseCode == \common\models\Course::SECONDARY) {
             $dayMonth = \common\models\Block::BLOCK_2_DAYMONTH;
             $year = $academicYearCode - 14;
         }
 
-        if(in_array($blockCode, $block_1_codes) && $courseCode == \common\models\Course::SENIOR_SECONDARY){
+        if (in_array($blockCode, $block_1_codes) && $courseCode == \common\models\Course::SENIOR_SECONDARY) {
             $dayMonth = \common\models\Block::BLOCK_1_DAYMONTH;
             $year = $academicYearCode - 14;
         }
 
-        if(in_array($blockCode, $block_2_codes) && $courseCode == \common\models\Course::SENIOR_SECONDARY){
+        if (in_array($blockCode, $block_2_codes) && $courseCode == \common\models\Course::SENIOR_SECONDARY) {
             $dayMonth = \common\models\Block::BLOCK_2_DAYMONTH;
             $year = $academicYearCode - 13;
         }
-        $dobDate =  $dayMonth . "-" . $year;
+        $dobDate = $dayMonth . "-" . $year;
         return $dobDate;
     }
-    
-    public static function getCategoryChangeFees($studentId, $newDetails){
-        $studentModel = Student::findById($studentId,[
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+
+    public static function getCategoryChangeFees($studentId, $newDetails)
+    {
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
-        if(empty($studentModel)){
+
+        if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
         }
-        
+
         // Return Difference as 0 if Stream is not Stream 1
-        if($studentModel->stream_code != Stream::STREAM_1CODE){
+        if ($studentModel->stream_code != Stream::STREAM_1CODE) {
             return 0;
         }
-        
+
         // Return Difference in Fees as 0 if new category is not GENERAL or OBC
-        if(!in_array($newDetails, array(ListType::GENERAL_CATEGORY,ListType::OBC_CATEGORY))){
+        if (!in_array($newDetails, array(ListType::GENERAL_CATEGORY, ListType::OBC_CATEGORY))) {
             return 0;
         }
-        
+
         // Return Difference in Fees as 0 if Previous category is  GENERAL or OBC
-        if(in_array($studentModel->social_class_id, array(ListType::GENERAL_CATEGORY,ListType::OBC_CATEGORY))){
+        if (in_array($studentModel->social_class_id, array(ListType::GENERAL_CATEGORY, ListType::OBC_CATEGORY))) {
             return 0;
         }
-        
+
         // Return Difference in Fees as 0 if Subjects count less than 5, as part admission
         $subjects = \common\models\StudentSubject::getStudentSubject($studentModel->id);
-        if(count($subjects) < 5){
+        if (count($subjects) < 5) {
             return 0;
         }
-        
+
         // Get Fees for the Student
         $fees = \common\models\Fee::findByKeys([
                     'academicYearCode' => $studentModel->academic_year_code,
@@ -372,60 +383,60 @@ class StudentEservice extends BaseStudentEservice
             throw new \components\exceptions\AppException('Fees data Not found !!');
         }
 
-        $type =  FeeDetail::GEN_CATEGORY_FEMALE_FEE;
-        if($studentModel->gender == Student::GENDER_MALE){
-            $type =  FeeDetail::GEN_CATEGORY_MALE_FEE;
+        $type = FeeDetail::GEN_CATEGORY_FEMALE_FEE;
+        if ($studentModel->gender == Student::GENDER_MALE) {
+            $type = FeeDetail::GEN_CATEGORY_MALE_FEE;
         }
-        
+
         $feeDetail = \common\models\FeeDetail::findByFeeId($fees['id'], [
                     'resultCount' => 'one',
-                     'feeTypeId' => $type
+                    'feeTypeId' => $type
         ]);
-       
+
         $feeDetailExempted = \common\models\FeeDetail::findByFeeId($fees['id'], [
                     'resultCount' => 'one',
-                     'feeTypeId' => FeeDetail::EXEMPTED_CATEGORY_FEE
+                    'feeTypeId' => FeeDetail::EXEMPTED_CATEGORY_FEE
         ]);
-        
+
         if (empty($feeDetail) || empty($feeDetailExempted)) {
             throw new \components\exceptions\AppException('Fees Detail data Not found !!');
         }
-        
+
         $differenceFees = $feeDetail['amount'] - $feeDetailExempted['amount'];
         return $differenceFees;
-       
     }
-    
-    public static function getDisabilityChangeFees($studentId, $newDetails){
-        $studentModel = Student::findById($studentId,[
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+
+    public static function getDisabilityChangeFees($studentId, $newDetails)
+    {
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
-        if(empty($studentModel)){
+
+        if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
         }
-        
+
         // Return Difference as 0 if Stream is not Stream 1
-        if($studentModel->stream_code != Stream::STREAM_1CODE){
+        if ($studentModel->stream_code != Stream::STREAM_1CODE) {
             return 0;
         }
-        
+
         // Return Difference in Fees as 0 if new DISABILITY is not APPLICABLE
-        if($newDetails != ListType::DISABILITY_NOT_APPLICABLE){
+        if ($newDetails != ListType::DISABILITY_NOT_APPLICABLE) {
             return 0;
         }
-        
-         // Return Difference in Fees as 0 if Previous category is  GENERAL or OBC
-        if(in_array($studentModel->disability_id, array(ListType::DISABILITY_NOT_APPLICABLE))){
+
+        // Return Difference in Fees as 0 if Previous category is  GENERAL or OBC
+        if (in_array($studentModel->disability_id, array(ListType::DISABILITY_NOT_APPLICABLE))) {
             return 0;
         }
-        
-         // Return Difference in Fees as 0 if Subjects count less than 5, as part admission
+
+        // Return Difference in Fees as 0 if Subjects count less than 5, as part admission
         $subjects = \common\models\StudentSubject::getStudentSubject($studentModel->id);
-        if(count($subjects) < 5){
+        if (count($subjects) < 5) {
             return 0;
         }
-        
+
         // Get Fees for the Student
         $fees = \common\models\Fee::findByKeys([
                     'academicYearCode' => $studentModel->academic_year_code,
@@ -437,60 +448,60 @@ class StudentEservice extends BaseStudentEservice
             throw new \components\exceptions\AppException('Fees data Not found !!');
         }
 
-        $type =  FeeDetail::GEN_CATEGORY_FEMALE_FEE;
-        if($studentModel->gender == Student::GENDER_MALE){
-            $type =  FeeDetail::GEN_CATEGORY_MALE_FEE;
+        $type = FeeDetail::GEN_CATEGORY_FEMALE_FEE;
+        if ($studentModel->gender == Student::GENDER_MALE) {
+            $type = FeeDetail::GEN_CATEGORY_MALE_FEE;
         }
-        
+
         $feeDetail = \common\models\FeeDetail::findByFeeId($fees['id'], [
                     'resultCount' => 'one',
-                     'feeTypeId' => $type
+                    'feeTypeId' => $type
         ]);
-       
+
         $feeDetailExempted = \common\models\FeeDetail::findByFeeId($fees['id'], [
                     'resultCount' => 'one',
-                     'feeTypeId' => FeeDetail::EXEMPTED_CATEGORY_FEE
+                    'feeTypeId' => FeeDetail::EXEMPTED_CATEGORY_FEE
         ]);
-        
+
         if (empty($feeDetail) || empty($feeDetailExempted)) {
             throw new \components\exceptions\AppException('Fees Detail data Not found !!');
         }
-        
+
         $differenceFees = $feeDetail['amount'] - $feeDetailExempted['amount'];
         return $differenceFees;
-       
     }
-    
-    public static function getGenderChangeFees($studentId, $newDetails){
-        $studentModel = Student::findById($studentId,[
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+
+    public static function getGenderChangeFees($studentId, $newDetails)
+    {
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
-        if(empty($studentModel)){
+
+        if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
         }
-        
+
         // Return Difference as 0 if Stream is not Stream 1
-        if($studentModel->stream_code != Stream::STREAM_1CODE){
+        if ($studentModel->stream_code != Stream::STREAM_1CODE) {
             return 0;
         }
-        
+
         // Return Difference in Fees as 0 if new Gender is not Male
-        if($newDetails != 'male'){
+        if ($newDetails != 'male') {
             return 0;
         }
-        
-         // Return Difference in Fees as 0 if Previous Gender is male
-        if($studentModel->gender == 'male'){
+
+        // Return Difference in Fees as 0 if Previous Gender is male
+        if ($studentModel->gender == 'male') {
             return 0;
         }
-        
-         // Return Difference in Fees as 0 if Subjects count less than 5, as part admission
+
+        // Return Difference in Fees as 0 if Subjects count less than 5, as part admission
         $subjects = \common\models\StudentSubject::getStudentSubject($studentModel->id);
-        if(count($subjects) < 5){
+        if (count($subjects) < 5) {
             return 0;
         }
-        
+
         // Get Fees for the Student
         $fees = \common\models\Fee::findByKeys([
                     'academicYearCode' => $studentModel->academic_year_code,
@@ -506,30 +517,29 @@ class StudentEservice extends BaseStudentEservice
                     'resultCount' => 'one',
                     'feeTypeId' => FeeDetail::GEN_CATEGORY_MALE_FEE
         ]);
-       
+
         $feeDetailFemale = \common\models\FeeDetail::findByFeeId($fees['id'], [
                     'resultCount' => 'one',
                     'feeTypeId' => FeeDetail::GEN_CATEGORY_FEMALE_FEE
         ]);
-        
+
         if (empty($feeDetail) || empty($feeDetailFemale)) {
             throw new \components\exceptions\AppException('Fees Detail data Not found !!');
         }
-        
+
         $differenceFees = $feeDetail['amount'] - $feeDetailFemale['amount'];
         //  print_r($differenceFees);exit;
         return $differenceFees;
-       
     }
-    
-    
-    public function updateStudyCenter($model, $studentModel, $approve = true){
-        
-        if($approve){
-          // Update previous Study Center
+
+    public function updateStudyCenter($model, $studentModel, $approve = true)
+    {
+
+        if ($approve) {
+            // Update previous Study Center
             StudyCenterSeat::updateAll([
                 'seats_consumed' => new \yii\db\Expression('seats_consumed-1'),
-                 ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+                    ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
                 ':studyCenterId' => $model->previous_details,
                 ':streamCode' => $studentModel->stream_code,
                 ':blockCode' => $studentModel->block_code,
@@ -543,31 +553,34 @@ class StudentEservice extends BaseStudentEservice
                 ':studyCenterId' => $model->updated_details,
                 ':streamCode' => $studentModel->stream_code,
                 ':blockCode' => $studentModel->block_code,
-            ]);  
-        }else{
+            ]);
+        }
+        else {
             StudyCenterSeat::updateAll([
                 'preference1' => new \yii\db\Expression('preference1-1')
                     ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
                 ':studyCenterId' => $model->updated_details,
                 ':streamCode' => $studentModel->stream_code,
                 ':blockCode' => $studentModel->block_code,
-            ]); 
+            ]);
         }
     }
-    
-    public function changeAddress($model, $studentId, $type){
+
+    public function changeAddress($model, $studentId, $type)
+    {
         $newDetails = json_decode($model->updated_details);
-        if($type == StudentAddress::TYPE_PERMANENT){
+        if ($type == StudentAddress::TYPE_PERMANENT) {
             $address = StudentAddress::findByStudentId($studentId, [
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-                'addressType' => StudentAddress::TYPE_PERMANENT
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                        'addressType' => StudentAddress::TYPE_PERMANENT
             ]);
-        }else{
+        }
+        else {
             $address = StudentAddress::findByStudentId($studentId, [
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-                'addressType' => StudentAddress::TYPE_CORRESPONDENCE
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                        'addressType' => StudentAddress::TYPE_CORRESPONDENCE
             ]);
-            if(empty($address)){
+            if (empty($address)) {
                 $address = new StudentAddress;
                 $address->address_type = StudentAddress::TYPE_CORRESPONDENCE;
                 $address->student_id = $studentId;
@@ -583,5 +596,5 @@ class StudentEservice extends BaseStudentEservice
         $address->std_code = $newDetails->std_code;
         $address->save();
     }
-    
+
 }

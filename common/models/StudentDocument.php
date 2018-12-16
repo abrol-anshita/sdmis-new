@@ -83,6 +83,9 @@ class StudentDocument extends BaseStudentDocument
         if (isset($params['joinMedia'])) {
             $modelAQ->innerJoin('media', 'media.id = student_document.media_id');
         }
+        if (isset($params['leftJoinMedia'])) {
+            $modelAQ->leftJoin('media', 'media.id = student_document.media_id');
+        }
 
         if (isset($params['modifiedBy'])) {
             $modelAQ->andWhere($tableName . '.modified_by =:modifiedBy', [':modifiedBy' => $params['modifiedBy']]);
@@ -154,19 +157,21 @@ class StudentDocument extends BaseStudentDocument
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
     }
     
-    public static function getDocuments($studentId)
+    public static function getDocuments($studentId, $params = [])
     {
-        $data =  self::find()
-                ->select('student_document.*, media.cdn_path')
-                ->leftJoin('media', 'student_document.media_id = media.id')
-                ->where('student_document.student_id=:studentId', [':studentId' => $studentId])
-                ->orderBy(['student_document.type' => SORT_ASC])
-                ->asArray()
-                ->all();
-       
-        return $data;
+        $queryParams = [
+            'selectCols' => 'student_document.*, media.cdn_path',
+            'leftJoinMedia' => TRUE,
+            'studentId' => $studentId,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'orderBy' => [
+                'student_document.type' => SORT_ASC
+            ]
+        ];
+
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
     }
-    
+
     public static function getType()
     {
         return [

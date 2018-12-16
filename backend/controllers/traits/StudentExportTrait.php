@@ -24,7 +24,7 @@ trait StudentExportTrait {
             
             unset($fields['_csrf']);
             unset($fields['button']);
-            $fields['id'] = 'Id';
+            $fields['student.id'] = 'Id';
             
             $student_fields = $fields;
             if(isset($student_fields['subjects'])){
@@ -105,7 +105,7 @@ trait StudentExportTrait {
                 $temp = array();
                 for ($f = 0; $f < count($dataFields); $f++) {
                     
-                    if($dataFields[$f] != 'subjects' && $dataFields[$f] != 'id'){
+                    if($dataFields[$f] != 'subjects' && $dataFields[$f] != 'student.id'){
                         $temp[$dataFields[$f]] = $student[$dataFields[$f]];
                     }
                     
