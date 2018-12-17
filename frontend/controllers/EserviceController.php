@@ -921,6 +921,7 @@ class EserviceController extends AppController
         $model = new \frontend\models\eservices\ChangeSubject;
         $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
+        $passSubjects = \common\models\StudentSubject::getStudentPassSubject($this->studentId);
         $tocSubjects = [];
         if ($previousSubjects !== NULL) {
             foreach ($previousSubjects as $value) {
@@ -953,6 +954,10 @@ class EserviceController extends AppController
             
             if(in_array($newSubjectCode, $tocSubjectCodes)){
                 $this->setErrorMessage('You have aleady taken TOC of this subject');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
+            }
+            if(in_array($newSubjectCode, $passSubjects)){
+                $this->setErrorMessage('You have aleady passed this subject');
                 return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
             }
             
@@ -990,6 +995,7 @@ class EserviceController extends AppController
                     'subjects' => $alreadyRegisteredSubjects,
                     'previousSubjects' => $previousSubjects,
                     'tocSubjects' => $tocSubjects,
+                    'passSubjects' => $passSubjects,
                     'model' => $model,
         ]);
     }

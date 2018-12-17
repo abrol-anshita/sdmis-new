@@ -21,6 +21,9 @@ if(Yii::$app->student->identity->existing_learner == 1 && Yii::$app->student->id
                 'onDemand' => 1
     ]);
 }
+
+$changeSubjects = array_diff($subjects, $passSubjects);
+
 $commonSubjects = array_intersect($newSubjects, $subjects);
 $newSubjects = array_diff($newSubjects, $commonSubjects);
 
@@ -130,7 +133,7 @@ $newSubjects = array_diff($newSubjects, $commonSubjects);
                                                          <td> 
 
                                                         <?=
-                                                            yii\bootstrap\Html::dropDownList("previous_subject", NULL, $subjects, [
+                                                            yii\bootstrap\Html::dropDownList("previous_subject", NULL, $changeSubjects, [
                                                                 'class' => 'main__subject_single chznSearchSingle chzn-search new_subject',
                                                                 'prompt' => 'Select Subject',
                                                                 'required' => true   

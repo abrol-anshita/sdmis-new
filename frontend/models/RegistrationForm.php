@@ -176,7 +176,6 @@ class RegistrationForm extends \yii\base\Model {
     public $is_self_certificate;
     public $not_stream_one;
     public $academic_year;
-    public $is_eservice_registration;
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
@@ -462,7 +461,7 @@ class RegistrationForm extends \yii\base\Model {
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
-            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'reference_no', 'regional_code', 'academic_year', 'is_eservice_registration'];
+            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'reference_no', 'regional_code', 'academic_year'];
 
         $scenarios[self::SCENARIO_THIRD_STEP] = ['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
             , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
@@ -920,7 +919,6 @@ class RegistrationForm extends \yii\base\Model {
         $student->ip_address = \components\Helper::GetUserIp();
         $student->device_type = \common\models\StudentActivity::getDeviceType();
         $student->form_step = 5;
-        $student->is_eservice_registration = $this->is_eservice_registration;
         if(empty($student->other_docname)){
             $student->other_docname = NULL;
         }
@@ -955,10 +953,6 @@ class RegistrationForm extends \yii\base\Model {
         
         if(empty($student->persuing_pilot_licence)){
             $student->persuing_pilot_licence = 0;
-        }
-        
-        if(empty($student->is_eservice_registration)){
-            $student->is_eservice_registration = 0;
         }
         
         if(empty($student->aadhaar_number)){
