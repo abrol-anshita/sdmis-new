@@ -119,7 +119,13 @@ class StudentExamSubject extends BaseStudentExamSubject
             return false;
         }
         elseif ($studentModel['stream_code'] == Stream::STREAM_2CODE) {
-            return false;
+            if($studentModel['academic_year_code'] == AcademicYear::ACADEMIC_YEAR_2018){
+                return false;
+            }
+            $result = ExistingStudent::checkValidityExamFee($studentModel['enrollment_no']);
+            if (!empty($result) && $result['status'] == 1) {
+                return true;
+            }
         }
         elseif (($studentModel['stream_code'] == Stream::STREAM_3CODE || $studentModel['stream_code'] == Stream::STREAM_4CODE) && $studentModel['existing_learner'] == Student::IS_EXISTING_LEARNER_YES) {
             $result = ExistingStudent::checkValidityExamFee($studentModel['enrollment_no']);
