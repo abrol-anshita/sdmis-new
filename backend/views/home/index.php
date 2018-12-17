@@ -73,6 +73,45 @@ $this->registerJs("HomeController.srSecondaryDashboard(".$srSecondary['graph']['
                     </div>
                 </div>
                 <?php endif; ?>
+                <div class="row">
+                    <div class="col-12">
+                        <div class="dropdown__wrapper whiteBase mt-5 ml-5">
+                            <a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>
+                            <ul class="dropdown-menu dropdown-withArrow dropdown-menu-left">
+                                <li class="green">
+                                    <a href="/student/view-details?guid=74a648e8-f1e1-439b-9ea0-b062f01bdc39">
+                                        <i class="icon fa fa-eye"></i> View Details
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/student/hall-ticket?guid=74a648e8-f1e1-439b-9ea0-b062f01bdc39" target="_blank">
+                                        <i class="icon fa fa-ticket"></i> Hall Ticket
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/student/print-form?guid=74a648e8-f1e1-439b-9ea0-b062f01bdc39" target="_blank">
+                                        <i class="icon fa fa-print"></i> Print
+                                    </a>
+                                </li>
+                                <li class="yellow">
+                                    <a href="/student/auto-login?guid=74a648e8-f1e1-439b-9ea0-b062f01bdc39" target="_blank">
+                                        <i class="icon fa fa-key"></i> Auto Login
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="javascript:;" class="queueTransaction" data-guid="74a648e8-f1e1-439b-9ea0-b062f01bdc39">
+                                        <i class="icon fa fa-rocket"></i>Update Payment
+                                    </a>
+                                </li>
+                                <li class="red">
+                                    <a href="/student/delete?guid=74a648e8-f1e1-439b-9ea0-b062f01bdc39" class="deleteRecord">
+                                        <i class="icon fa fa-trash"></i> Delete
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
