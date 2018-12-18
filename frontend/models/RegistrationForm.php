@@ -665,13 +665,23 @@ class RegistrationForm extends \yii\base\Model {
         $this->regional_code = '1'.substr($studentData['REGION'], -2);
     }
     
-    public function loadExistingExamData($enrollmentNo)
+    public function loadExistingExamData($enrollmentNo, $type = null)
     {
-        $result = \common\models\ExistingStudent::checkValidityExam([
+        if($type == 'eservice')
+        {
+            $result = \common\models\ExistingStudent::checkValidityEservice([
             'enrollmentNo' => $enrollmentNo
-        ]);
+            ]);
+        }
+        else
+        {
+            $result = \common\models\ExistingStudent::checkValidityExam([
+            'enrollmentNo' => $enrollmentNo
+            ]);
+        }
+        
         if(empty($result['student'])){
-            throw new \components\exceptions\AppException('No existing learner recored found!!');
+            throw new \components\exceptions\AppException('No existing learner record found!!');
         }
         $studentData = $result['student'];
         $bdate = date('d-m-Y', strtotime($studentData['BDATE']));

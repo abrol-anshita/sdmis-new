@@ -3,7 +3,7 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
-$this->title = 'Eservice - Add Subject';
+$this->title = 'Eservice - Add TOC';
 ?>
 <?php
 $form = \yii\bootstrap\ActiveForm::begin([
@@ -39,7 +39,7 @@ if($model->is_toc == 1){
 <div class="container">
     <div class="row">
         <div class="col-12">
-            <div class="is__section-head">Add Subject Form For Stream <?= Yii::$app->student->identity->stream_code ?> | 
+            <div class="is__section-head">Add TOC Form For Stream <?= Yii::$app->student->identity->stream_code ?> | 
                 <?= \common\models\Course::getNameByCode(Yii::$app->student->identity->course_code) ?></div>
             <?= $this->render('/layouts/partials/flash-message.php') ?>
             <div class="is__accordion">

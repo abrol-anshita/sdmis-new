@@ -160,7 +160,7 @@ $this->title = 'Dashboard'
 <!--                                            <a class="counters__wrapper__main--tile__action--item" href="javascript:;"><span class="fa fa-eye"></span>View All</a>-->
                                         </div>
                                     </div>
-                                    <?php if(Yii::$app->student->identity->pay_status === 1 && Yii::$app->student->identity->existing_learner == 0): ?>
+                                    <?php if(Yii::$app->student->identity->pay_status === 1): ?>
                                     <div class="counters__wrapper__main--tile clr6">  
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
                                         <div class="counters__wrapper__main--tile--title">

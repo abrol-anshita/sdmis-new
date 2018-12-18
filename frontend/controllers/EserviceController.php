@@ -26,9 +26,9 @@ class EserviceController extends AppController
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
 
-        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->existing_learner == 1) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
+//        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->existing_learner == 1) {
+//            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+//        }
         
         if (!Yii::$app->student->isGuest) {
             $this->studentId = Yii::$app->student->identity->id;
@@ -71,7 +71,7 @@ class EserviceController extends AppController
             $eserviceId = $postParams['eserviceId'];
             if (empty($postParams['paymentMethod'])) {
                 $this->setErrorMessage('Before payment please select a payment method.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
             }
             
             if( Yii::$app->student->identity->stream_code == \common\models\Stream::STREAM_1CODE){
@@ -79,7 +79,7 @@ class EserviceController extends AppController
                 foreach($subjects as $key => $val ){
                     if(isset($val['subjects']) && count($val['subjects']) > $val['max_limit'] ){
                         $this->setErrorMessage("Subjects Choosen in a Group can't be more than Subjects Available");
-                        return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
+                        return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
                     }
 
                 }
@@ -93,7 +93,7 @@ class EserviceController extends AppController
             // Check Total Subjects Validation
             if (!$this->_checkMaximumSubjectValidation($mainSubjectsCount, $tocSubjectsCount)) {
                 //$this->setErrorMessage('You can\'t  apply more than 7 subjects including TOC subjects');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
             }
             $registeredSubjectCodes = array_keys($alreadyRegisteredSubjects);
             $tocSubjectCodes = ArrayHelper::getColumn($previousSubjects, 'subject_code');
@@ -101,18 +101,18 @@ class EserviceController extends AppController
             $commonSubjects = array_intersect($registeredSubjectCodes, $newSubjectCodes);
             if (count($commonSubjects) > 0) {
                 $this->setErrorMessage('You have aleady registered for these subjects');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
             }
 
             $commonTocSubjects = array_intersect($tocSubjectCodes, $newSubjectCodes);
             if (count($commonTocSubjects) > 0) {
                 $this->setErrorMessage('You have aleady taken TOC of these subjects');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
             }
 
             if ($newSubjectsCount == 0) {
                 $this->setErrorMessage('Choose at least one subject to add');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject']));
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
             }
             $noOfUnits = count($newSubjectCodes);
 
@@ -178,7 +178,7 @@ class EserviceController extends AppController
             $courseMaxSubjects = \common\models\Course::getCourseMaximumSubjects($courseCode);
         }
         if ($mainSubjectsCount + $tocSubjectsCount > $courseMaxSubjects) {
-           $this->setErrorMessage('You can\'t  apply more than ' + $courseMaxSubjects.' subjects including TOC subjects');
+           $this->setErrorMessage("You can't  apply more than " . $courseMaxSubjects.' subjects including TOC subjects');
            return false;
         }
         return true;
@@ -921,6 +921,7 @@ class EserviceController extends AppController
         $model = new \frontend\models\eservices\ChangeSubject;
         $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
+        $passSubjects = \common\models\StudentSubject::getStudentPassSubject($this->studentId);
         $tocSubjects = [];
         if ($previousSubjects !== NULL) {
             foreach ($previousSubjects as $value) {
@@ -940,7 +941,7 @@ class EserviceController extends AppController
             $eserviceId = Eservice::CHANGE_SUBJECT;
             if (empty($postParams['paymentMethod'])) {
                 $this->setErrorMessage('Before payment please select a payment method.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
             }
            
             $registeredSubjectCodes = array_keys($alreadyRegisteredSubjects);
@@ -948,12 +949,16 @@ class EserviceController extends AppController
             
             if(in_array($newSubjectCode, $registeredSubjectCodes)){
                 $this->setErrorMessage('You have aleady registered for this subject');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
             }
             
             if(in_array($newSubjectCode, $tocSubjectCodes)){
                 $this->setErrorMessage('You have aleady taken TOC of this subject');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
+            }
+            if(in_array($newSubjectCode, $passSubjects)){
+                $this->setErrorMessage('You have aleady passed this subject');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
             }
             
             $noOfUnits = 1;
@@ -990,6 +995,7 @@ class EserviceController extends AppController
                     'subjects' => $alreadyRegisteredSubjects,
                     'previousSubjects' => $previousSubjects,
                     'tocSubjects' => $tocSubjects,
+                    'passSubjects' => $passSubjects,
                     'model' => $model,
         ]);
     }
@@ -1064,7 +1070,7 @@ class EserviceController extends AppController
                     $eserviceId = Eservice::ADD_TOC;
                     if (empty($postParams['paymentMethod'])) {
                         $this->setErrorMessage('Before payment please select a payment method.');
-                        return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
+                        return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-toc?guid='.$guid]));
                     }
 
                     $registeredSubjectCodes = array_keys($alreadyRegisteredSubjects);
@@ -1072,12 +1078,12 @@ class EserviceController extends AppController
 
                     if(in_array($previousSubjectCode, $registeredSubjectCodes)){
                         $this->setErrorMessage('You have aleady registered for this subject');
-                        return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
+                        return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-toc?guid='.$guid]));
                     }
 
                     if(in_array($previousSubjectCode, $tocSubjectCodes)){
                         $this->setErrorMessage('You have aleady taken TOC of this subject');
-                        return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
+                        return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-toc?guid='.$guid]));
                     }
 
                     $noOfUnits = 1;
@@ -1196,6 +1202,11 @@ class EserviceController extends AppController
         $payStatus = Yii::$app->student->identity->pay_status;
         if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+        
+        $existingLearner = Yii::$app->student->identity->existing_learner;
+        if ($existingLearner == \common\models\Student::IS_EXISTING_LEARNER_YES && !in_array($eserviceId, array(Eservice::ADD_SUBJECT, Eservice::CHANGE_SUBJECT))) {
+            throw new \components\exceptions\AppException('You are not allowed to access this eservice ', 403);
         }
         return $eserviceModel;
     }

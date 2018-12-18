@@ -24,7 +24,7 @@ $studentData = Yii::$app->student->identity;
         <li class="<?= $resultsCls ?> hide">
             <a href="javascript:;"><span class="fa fa-bullhorn"></span> Exam &amp; Results</a>
         </li>
-        <?php if ($studentData->existing_learner == 0): ?>
+        <?php if ($studentData->pay_status == 1): ?>
             <li class="<?= $eservicesCls ?>">
                 <a href="<?= \yii\helpers\Url::toRoute(['/home/e-services']) ?>"><span class="fa fa-tasks"></span> E-Services</a>
             </li>

@@ -293,5 +293,50 @@ class ExistingStudent extends BaseExistingStudent
             ];
         }
     }
+    
+    
+    public static function checkValidityEservice($params = [])
+    {
+        $studentModel = \common\models\Student::findByKeys([
+                    'enrolmentNo' => $params['enrollmentNo']
+        ]);
+        if (!empty($studentModel)) {
+            
+            return [
+                'status' => 2,
+                'message' => 'Please login to access eservices',
+                'studentGuid' => $studentModel['guid']
+            ];
+        }
+
+        return self::checkValidityEserviceRegistration($params['enrollmentNo']);
+    }
+    
+    public static function checkValidityEserviceRegistration($enrollmentNo)
+    {
+        $student = self::findByEnrollmentNo($enrollmentNo);
+
+        if (empty($student)) {
+            return [
+                'status' => 0,
+                'message' => 'No student found with the enrollment number- ' . $enrollmentNo
+            ];
+        }
+        $year = $student['YEAR'];
+        $validYear = $year + 3;
+
+        if ($validYear >= date('Y')) {
+            return [
+                'status' => 1,
+                'student' => $student
+            ];
+        }
+        else {
+            return [
+                'status' => 0,
+                'message' => 'You are not eligible for eservices <br/>'
+            ];
+        }
+    }
 
 }
