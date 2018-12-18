@@ -54,6 +54,7 @@ class StudentSearch extends \common\models\Student
     public $approved = FALSE;
     public $unpaid = FALSE;
     public $examFeePaid = FALSE;
+    public $isNodal = FALSE;
     
     
     const SHORT_FEE_PAID = 1;
@@ -299,8 +300,31 @@ class StudentSearch extends \common\models\Student
         if (Yii::$app->user->hasStudyCenterRole()) {
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
-            $query->andFilterWhere(['student.study_center_id' => $this->study_center_id]);
             
+            // check study-center nodal
+            if($this->isNodal) {
+                $query->andWhere('student.reference_no IS NOT NULL');
+                $query->andFilterWhere(['student.existing_learner' => Student::IS_EXISTING_LEARNER_NO]);
+                
+                $studyCenterModel = \common\models\StudyCenter::findById($this->study_center_id);
+                
+                $studyCenterIds = [];
+                $studyCenter = \common\models\StudyCenter::findByNodalCenterCode($studyCenterModel['nodal_center_code']);
+                
+                if ($studyCenter !== NULL) {
+                    $studyCenterIds = \yii\helpers\ArrayHelper::getColumn($studyCenter, 'id');
+
+                    $query->andFilterWhere(['or',
+                        ['IN', 'student.study_center_id', $studyCenterIds],
+                        'student.study_center_id IS NULL and student_study_center.perference = 1'
+                    ]);
+                }
+                
+                $query->innerJoin('student_study_center', 'student_study_center.student_id = student.id');
+            }
+            else {
+                $query->andFilterWhere(['student.study_center_id' => $this->study_center_id]);
+            }
             if ($this->approved) {
                 $query->andFilterWhere(['student.application_status' => Student::APPLICATION_STATUS_APPROVED]);
             }
@@ -349,7 +373,6 @@ class StudentSearch extends \common\models\Student
         ]);
 
     
-        
         if(isset($isArray) && !empty($isArray)) {
             return $query->asArray()->all();
         }

@@ -38,6 +38,46 @@ class StudyCenterController extends StudentController
     }
     
     /**
+     * Dispatch Study Material
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionStudyMaterialDispatch()
+    {
+        $studyCenterModel = StudyCenter::findById($this->studyCenterId);
+        if ((!isset($studyCenterModel['is_nodal']) || empty($studyCenterModel['is_nodal']))) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        
+        $this->isNodal = $studyCenterModel['is_nodal'];
+        return parent::actionIndex();
+    }
+    
+    public function actionStudyCenterList()
+    {
+        try {
+            
+            $studyCenterModel = StudyCenter::findById($this->studyCenterId);
+            if ((!isset($studyCenterModel['is_nodal']) || empty($studyCenterModel['is_nodal']))) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+            }
+            
+            $model = new \common\models\search\StudyCenterSearch;
+            $model->id = $this->studyCenterId;
+            $model->nodal_center_code = $studyCenterModel['nodal_center_code'];
+            $dataProvider = $model->search(\Yii::$app->request->queryParams);
+           
+            return $this->render('study-center', [
+                        'searchModel' => $model,
+                        'dataProvider' => $dataProvider
+            ]);
+        }
+        catch (\Exception $ex) { 
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+    /**
      * Edit profile
      * @return type
      */
