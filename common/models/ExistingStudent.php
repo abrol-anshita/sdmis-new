@@ -49,11 +49,11 @@ class ExistingStudent extends BaseExistingStudent
     public static function getSubjects($enrollmentNo = NULL)
     {
         $list = [];
-        if ($enrollmentNo == NULL) {
+        if (empty($enrollmentNo)) {
             return $list;
         }
+        
         $data = self::findByEnrollmentNo($enrollmentNo);
-
         if (empty($data)) {
             return $list;
         }
@@ -99,7 +99,7 @@ class ExistingStudent extends BaseExistingStudent
     public static function getValidSubjects($enrollmentNo = NULL)
     {
         $list = [];
-        if ($enrollmentNo == NULL) {
+        if (empty($enrollmentNo)) {
             return $list;
         }
         $data = self::findByEnrollmentNo($enrollmentNo);
@@ -135,17 +135,15 @@ class ExistingStudent extends BaseExistingStudent
 
     public static function checkValidity($params = [])
     {
-        if ($params['enrollmentNo'] == NULL) {
+        if (empty($params['enrollmentNo']) || empty($params['courseCode'])) {
             return 0;
         }
 
-        if ($params['courseCode'] == NULL) {
-            return 0;
-        }
         $data = \common\models\Student::findByKeys([
                     'enrolmentNo' => $params['enrollmentNo'],
                     'existOnly' => true,
         ]);
+        
         if ($data) {
             return 2;
         }
