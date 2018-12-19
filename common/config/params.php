@@ -142,6 +142,7 @@ return [
         'telephone' => 'Telephone',
         'pincode' => 'Pincode',
         'cros_house_number' => 'Corresponding House No',
+        'cros_street' => 'Corresponding Street',
         'cros_village' => 'Corresponding Village',
         'cros_country_code' => 'Corresponding Country',
         'cros_state_code' => 'Corresponding State Code',

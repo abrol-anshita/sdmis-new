@@ -316,7 +316,7 @@ $this->registerJs('CommonStudentController.listing();');
                                             return '';
                                         },
                                         'id-card' => function ($url, $model, $key) {
-                                            if (in_array($model->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) && empty($model->existing_learner)) {
+                                            if (in_array($model->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
                                                 return '<li><a href="' . yii\helpers\Url::toRoute(['id-card', 'guid' => $model->guid]) . '" target="_blank"><i class="icon fa fa-address-card"></i> I Card</a></li>';
                                             }
                                             return '';

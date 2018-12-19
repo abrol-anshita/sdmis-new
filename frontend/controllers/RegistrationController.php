@@ -1055,8 +1055,7 @@ class RegistrationController extends AppController {
             return $this->redirect(['/auth/login']);
         }
         if($this->_studentModel->pay_status !== \common\models\Student::PAY_STATUS_PAID ||
-                !in_array($this->_studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])  || 
-                !empty($this->_studentModel->existing_learner)){
+                !in_array($this->_studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])){
             throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
         }
 
