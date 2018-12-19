@@ -1,28 +1,47 @@
 <?php
+
 use common\models\StudentEservice;
-//$actionUrl = "/student/view-details"; 
-$params['selectCols'] = array('id','guid');
+
+$params['selectCols'] = array('id', 'guid');
 $studentModel = \common\models\Student::findById($model->student_id, $params);
 ?>
-<?php //if (Yii::$app->user->hasAdminRole() ||  Yii::$app->user->hasSubAdminRole()): ?>
-    <div class="action-btn">
-        <?php if ($model->status == StudentEservice::STATUS_APPROVED): ?>
-            <a href="javascript:void(0);" class="button blue small pull-right">Student E-Service Approved</a>
-        <?php elseif ($model->status == StudentEservice::STATUS_REJECTED): ?>
-            <a href="javascript:void(0);" class="button blue small pull-right">Student E-Service Rejected</a>
-        <?php elseif ($model->status == StudentEservice::STATUS_VERIFIED): ?>
-        <a href="javascript:void(0);" class="button blue small pull-right">Student E-Service Verified</a>
-         <?php if (Yii::$app->user->hasAdminRole() ||  Yii::$app->user->hasSubAdminRole()): ?>
-        <a href="javascript:void(0);" class="button blue small pull-right confirmEservice has-margin-right-10" data-guid='<?= $model->guid ?>'> Confirm Request</a>
-         <?php endif; ?>
-        <?php else: ?>
-            <?php if (Yii::$app->user->hasAdminRole() ||  Yii::$app->user->hasSubAdminRole()): ?>
-            <a href="javascript:void(0);" class="button blue small pull-right confirmEservice has-margin-right-10" data-guid='<?= $model->guid ?>'> Confirm Request</a>
+<?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole()): ?>
+    <div class="dropdown pull-right"> 
+        <a class="button blue small dropdown-toggle" href="javascript:;" data-toggle="dropdown">Action <i class="fa fa-angle-down" aria-hidden="true"></i></a>
+        <ul class="dropdown-menu" data-guid='<?= $model->guid ?>'>
+            <?php
+            if ($model->status != StudentEservice::STATUS_VERIFIED && $model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED):
+                ?>
+                <li>
+                    <a href="javascript:;" class="verifyEservice">
+                        <i class="icon fa fa-eye"></i>&nbsp;&nbsp;Verify Request
+                    </a>
+                </li>
             <?php endif; ?>
-            <a href="javascript:void(0);" class="button blue small pull-right verifyEservice has-margin-right-10" data-guid='<?= $model->guid ?>'> Verify Request</a>
-            <a href="javascript:void(0);" class="button red small pull-right rejectEservice has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Request</a>
-<!--            <a href="javascript:void(0);" class="button grey small pull-right docRequiredEservice has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</a>-->
-        <?php endif; ?>
-        <a href="<?php echo isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $studentModel['guid']]): 'javascript:void(0);' ; ?>" class="button blue small pull-right has-margin-right-10" data-guid='<?= $model->guid ?>'> View Student</a>
+            <?php
+            if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED):
+                ?>
+                <li>
+                    <a href="javascript:;" class="confirmEservice">
+                        <i class="fa fa fa-diamond"></i>&nbsp;&nbsp;Confirm Request
+                    </a>
+                </li>
+            <?php endif; ?>
+            <?php if ($model->status != common\models\StudentEservice::IS_NOT_PROCESS): ?>
+                <li>
+                    <a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank">
+                        <i class="fa fa-comments-o"></i>&nbsp;&nbsp;Comments
+                    </a>
+                </li>
+            <?php endif; ?>
+            <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
+                <li class="red">
+                    <a href="javascript:;" class="rejectEservice">
+                        <i class="fa fa fa-rocket"></i>&nbsp;&nbsp;Reject Request
+                    </a>
+                </li>
+            <?php endif; ?>
+        </ul>
     </div>
-<?php //endif; ?>
+<?php endif; ?>
+<a href="<?php echo isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $studentModel['guid']]) : 'javascript:void(0);'; ?>" class="button blue small pull-right has-margin-right-10" data-guid='<?= $model->guid ?>'> View Student</a>

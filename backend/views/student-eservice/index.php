@@ -183,7 +183,7 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                             },
 
                                             'print' => function ($url, $model, $key)use($printUrl) {
-                                                return Html::a('<i class="fa fa-file"></i>', (isset($printUrl)? yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]): 'javascript:void(0);' ), [
+                                                return Html::a('<i class="fa fa-print"></i>', (isset($printUrl)? yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]): 'javascript:void(0);' ), [
                                                         'title' => Yii::t('yii', 'Print'),
                                                         'target' => '_blank',
                                                         'class' => 'icons__edit'

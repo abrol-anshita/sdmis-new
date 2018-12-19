@@ -49,13 +49,14 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 )->label(FALSE);
             ?>
         </li>
+        
         <li>
             <?=
-                $form->field($model, 'account_head', [
+                $form->field($model, 'sep_account_head', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                common\models\report\AccountSearchForm::accountHeadArr(), ['class' => 'chzn-select', 'prompt' => 'Select Account Head']
+                common\models\report\AccountSearchForm::accountHeadList(), ['class' => 'chzn-select', 'prompt' => 'Select Account Head']
                 )->label(FALSE);
             ?>
         </li>

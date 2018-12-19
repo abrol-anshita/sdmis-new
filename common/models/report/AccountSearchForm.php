@@ -28,13 +28,32 @@ class AccountSearchForm extends \yii\base\Model
     public $group_by_account_head;
     public $group_by_gender;
     
+    const ADMISSION_FEE_STREAM_11 = 1;
+    const ADMISSION_FEE_STREAM_12 = 2;
+    const ADMISSION_FEE_STREAM_2 = 3;
+    const ADMISSION_FEE_STREAM_3 = 4;
+    const ADMISSION_FEE_STREAM_4 = 5;
+    const EXAM_FEE_APR_MAY = 6;
+    const EXAM_FEE_OCT_NOV= 7;
+    const DUPLICAET_IDENTITY_FEE= 8;
+    const DATA_CORRECTION_FEE= 9;
+    const CHANGE_SUBJECT_FEE = 10;
+    const CHANGE_STUDY_CENTER_FEE =11;
+    const CHANGE_EXAM_CENTRE_FEE  = 12;
+    const ACCREDITATION_FEE=13;
+    const TOC_FEE =14;
+    const TMA_FEE  = 15;
+    const RE_EVALUATION_FEE =16;
+    const RE_CHECKING_FEE = 17;
+    
+    public $sep_account_head;
     /**
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['from_date', 'to_date', 'gender', 'account_head', 'type'], 'string'],
+            [['from_date', 'to_date', 'gender', 'account_head', 'sep_account_head', 'type'], 'string'],
             [['stream_code', 'block_code', 'course_code', 'regional_code', 'group_by_regional', 'disablity', 'social_category', 'group_by_month', 'group_by_course', 'group_by_payment', 'group_by_account_head', 'group_by_gender'], 'integer'],
         ];
     }
@@ -139,6 +158,31 @@ class AccountSearchForm extends \yii\base\Model
             \common\models\StudentFee::MODULE_REGISTRATION => 'Registration',
             \common\models\StudentFee::MODULE_EXAM_FEE => 'Exams',
             \common\models\StudentFee::MODULE_E_SERVICES => 'Eservices'
+        ];
+
+        return !empty($key) ? $list[$key] : $list;
+    }
+    
+    public static function accountHeadList($key = NULL)
+    {
+        $list = [
+            self::ADMISSION_FEE_STREAM_11 => 'Admission Fee Stream-1 (Block-1)',
+            self::ADMISSION_FEE_STREAM_12 => 'Admission Fee Stream-1 (Block-2)',
+            self::ADMISSION_FEE_STREAM_2 => 'Admission Fee Stream-2',
+            self::ADMISSION_FEE_STREAM_3 => 'Admission Fee Stream-3',
+            self::ADMISSION_FEE_STREAM_4 => 'Admission Fee Stream-4',
+            self::EXAM_FEE_APR_MAY => 'Examination Fee (April/May)',
+            self::EXAM_FEE_OCT_NOV=> 'Examination Fee (October/November)',
+            self::DUPLICAET_IDENTITY_FEE=> 'Duplicate Identity Card Fee',
+            self::DATA_CORRECTION_FEE=> 'Data Correction Fee',
+            self::CHANGE_SUBJECT_FEE => 'Change of Subject/Additional Fee',
+            self::CHANGE_STUDY_CENTER_FEE => 'Change of Study Centre Fee',
+            self::CHANGE_EXAM_CENTRE_FEE  => 'Change of Exam Centre Fee',
+            self::ACCREDITATION_FEE=> 'Accreditation Proccessing Fee',
+            self::TOC_FEE => 'TOC Fee',
+            self::TMA_FEE => 'TMA Fee',
+            self::RE_EVALUATION_FEE => 'Re-evaluation Fee',
+            self::RE_CHECKING_FEE => 'Re-checking',
         ];
 
         return !empty($key) ? $list[$key] : $list;
