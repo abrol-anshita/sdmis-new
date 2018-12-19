@@ -120,7 +120,10 @@ class StudentExamSubject extends BaseStudentExamSubject
         }
         elseif ($studentModel['stream_code'] == Stream::STREAM_2CODE) {
             if($studentModel['academic_year_code'] == AcademicYear::ACADEMIC_YEAR_2018){
-                return false;
+                if($studentModel['is_exam_fee'] == Student::IS_RESULT_BLOCKED_YES){
+                    return false;
+                }
+                return true;
             }
             $result = ExistingStudent::checkValidityExamFee($studentModel['enrollment_no']);
             if (!empty($result) && $result['status'] == 1) {
