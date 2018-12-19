@@ -90,7 +90,7 @@ class ExistingStudent extends BaseExistingStudent
         if(empty($subjectList)){
             return $list;
         }
-        foreach ($subjectList as $key => $subjectCode) {
+        foreach ($subjectList as $subjectCode) {
             $list[$subjectCode] = Subject::getName($subjectCode).'-'.$subjectCode;
         }
         return $list;

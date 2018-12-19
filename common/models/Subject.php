@@ -127,7 +127,7 @@ class Subject extends BaseSubject
         return $list;
     }
 
-        public static function getName($code)
+    public static function getName($code)
     {
         $data = self::findByCode($code);
         if(!empty($data)){
