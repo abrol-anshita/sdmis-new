@@ -1670,12 +1670,11 @@ class RegistrationController extends AppController {
         Yii::$app->session->remove('enrollmentNo');
         if(Yii::$app->request->isPost){
             $model->load(Yii::$app->request->post());
-            $result = \common\models\Student::findByEnrollment($model->enrolment_no, [
-                'existOnly' => true
-            ]);
+            $studentModel = \common\models\Student::findByEnrollment($model->enrolment_no);
             
-            if($result){
-                return $this->redirect(['/home/view-exam-fee', 'guid' => $result['studentGuid']]);
+            if(!empty($studentModel)){
+                return $this->redirect(['/home/view-recheck-fee']);
+                return $this->redirect(['/home/view-exam-fee', 'guid' => $studentModel['guid']]);
             }
             Yii::$app->session->set('enrollmentNo', $model->enrolment_no);
             return $this->redirect(['exam-registration', 'type' => Student::RECHECK_REGISRTATION]);
