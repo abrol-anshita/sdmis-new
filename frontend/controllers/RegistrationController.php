@@ -1594,10 +1594,10 @@ class RegistrationController extends AppController {
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetailsExam();
                 if($type == Student::EXAM_REGISRTATION){
-                    return $this->redirect(['/home/view-exam-fee']);
+                    return $this->redirect(['/home/view-exam-fee', 'guid' => Yii::$app->student->identity->guid]);
                 }
                 if($type == Student::RECHECK_REGISRTATION){
-                    return $this->redirect(['/home/view-recheck-fee']);
+                    return $this->redirect(['/home/view-recheck-fee', 'guid' => Yii::$app->student->identity->guid]);
                 }
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -1673,8 +1673,7 @@ class RegistrationController extends AppController {
             $studentModel = \common\models\Student::findByEnrollment($model->enrolment_no);
             
             if(!empty($studentModel)){
-                return $this->redirect(['/home/view-recheck-fee']);
-                return $this->redirect(['/home/view-exam-fee', 'guid' => $studentModel['guid']]);
+                return $this->redirect(['/home/view-recheck-fee', 'guid' => $studentModel['guid']]);
             }
             Yii::$app->session->set('enrollmentNo', $model->enrolment_no);
             return $this->redirect(['exam-registration', 'type' => Student::RECHECK_REGISRTATION]);

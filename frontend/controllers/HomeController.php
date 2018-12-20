@@ -392,5 +392,127 @@ class HomeController extends AppController
         ]);
     }
     
+    
+    public function actionViewRecheckFee($guid)
+    {
+        $studentModel = Student::findByGuid($guid, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('No student found!!');
+        }
+        
+        $studentId = $studentModel->id;
+        
+        
+        $recheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
+            'selectCols' => ['student_recheck_subject.*', 'subject.name as subjectName'],
+            'resultCount' => ModelCache::RETURN_ALL,
+            'joinWithSubject' => 'innerJoin',
+            'orderBy' => ['subject.name' => SORT_ASC],
+            'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(),
+            'blockCode' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
+            'type' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM
+        ]);
+        
+        if(empty($recheckSubjects)){
+            return $this->redirect(['pay-recheck-fee', 'guid' => $guid]);
+        }
+//        StudentFee::calculateExamFee($studentId);
+//        $fee = StudentFee::getStudentExamFee($studentId);
+        
+        return $this->render('recheck/_view_recheck_fee', [
+            'examSubjects' => $examSubjects,
+            'studentModel' => $studentModel,
+            'fee' => $fee
+        ]);
+    }
+    
+    public function actionPayRecheckFee($guid)
+    {
+        $studentModel = Student::findByGuid($guid, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('No student found!!');
+        }
+        
+        $studentId = $studentModel->id;
+        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no);
+        if(empty($result['data'])){
+            throw new \components\exceptions\AppException("No public exam result found with enrollment no {$studentModel->enrollment_no}!!");
+        }
+        $recheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
+            'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(),
+            'blockCode' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
+            'type' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM,
+            'resultCount' => ModelCache::RETURN_ALL,
+        ]);
+        $model = new ExamFeeForm;
+        
+        if(Yii::$app->request->isPost){
+            $postData = Yii::$app->request->post();
+            $submittedSubjects = $postData['ExamFeeForm']['subject'];
+            $selectedSubjects = [];
+            foreach ($submittedSubjects as $key => $value) {
+                if(!empty($value)){
+                    $selectedSubjects[] = $value;
+                }
+            }
+            if(empty($selectedSubjects)){
+                throw new \components\exceptions\AppException('Please select atleast one subject.');
+            }
+            $totalSelectedSubject = count($selectedSubjects);
+            if($studentModel->x_passing_year == \common\models\AcademicYear::ACADEMIC_YEAR_2018 
+                    && $totalSelectedSubject > StudentSubject::MAX_EXAM_SUBJECT_2018){
+                throw new \components\exceptions\AppException('You can select '. StudentSubject::MAX_EXAM_SUBJECT_2018. ' subjects only.');
+            }
+            $selectedCourseGroups = [];
+            $examSubjectGroups = StudentExamSubject::getExamSubjectGroups();
+            foreach($selectedSubjects as $selectedSubject){
+                foreach ($examSubjectGroups as $key => $examSubjectGroup) {
+                    if(in_array($selectedSubject, $examSubjectGroup)){
+                        $selectedCourseGroups[$selectedSubject] = $key;
+                    }
+                }
+            }
+            if(!empty($selectedCourseGroups)){
+                $duplicate_subjects = [];
+                foreach ($selectedCourseGroups as $key => $value) {
+                    $duplicate_subjects[$value][] = $key;
+                }
+                if(!empty($duplicate_subjects)){
+                    $message = '';
+                    foreach ($duplicate_subjects as $key => $value) {
+                        if(count($value) >= 2){
+                            foreach ($value as $val) {
+                                $message .= \common\models\Subject::getName($val).', ';
+                            }
+                            throw new \components\exceptions\AppException($message.'  has exams on same day. You can select only one of them.');
+                        } 
+                    }
+                    
+                }
+            }
+            
+            if(!$model->save([
+                'studentId' => $studentId,
+                'selectedSubjects' => $selectedSubjects,
+                'activeExamBlock' => $activeExamBlock
+            ])){
+                throw new \components\exceptions\AppException('Oops!! Some error occured while saving the exam subject.');
+            }
+            
+            return $this->redirect(['view-exam-fee', 'guid' => $guid]);
+        }
+        return $this->render('recheck/_recheck_fee_form', [
+            'model' => $model,
+            'recheckSubjects' => $recheckSubjects,
+            'studentModel' => $studentModel,
+            'result' => $result['data']
+        ]);
+    }
 }
 
