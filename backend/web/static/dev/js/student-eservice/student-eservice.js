@@ -4,7 +4,7 @@ var StudentEserviceController = (function ($) {
             $('.docRequiredEservice').on('click', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var guid = $(elem).data('guid');
+                var guid = $(elem).closest('ul').data('guid');
                 if (typeof guid === 'undefined' || guid === '') {
                     return;
                 }
@@ -76,7 +76,7 @@ var StudentEserviceController = (function ($) {
                 e.preventDefault();
                 var elem = $(this);
                 var url = 'student-eservice';
-                var guid = $(elem).data('guid');
+                var guid = $(elem).closest('ul').data('guid');
                 if (typeof guid === 'undefined' || guid === '') {
                     return;
                 }
@@ -125,7 +125,7 @@ var StudentEserviceController = (function ($) {
                 e.preventDefault();
                 var elem = $(this);
                 var url = 'student-eservice';
-                var guid = $(elem).data('guid');
+                var guid = $(elem).closest('ul').data('guid');
                 if (typeof guid === 'undefined' || guid === '') {
                     return;
                 }
@@ -174,7 +174,7 @@ var StudentEserviceController = (function ($) {
                 e.preventDefault();
                 var elem = $(this);
                 var url = 'student-eservice';
-                var guid = $(elem).data('guid');
+                var guid = $(elem).closest('ul').data('guid');
                 if (typeof guid === 'undefined' || guid === '') {
                     return;
                 }

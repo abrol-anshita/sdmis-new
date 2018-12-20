@@ -162,21 +162,13 @@ class StudentEserviceController extends AdminController
     public function actionApproveEservice()
     {
         $postParams = Yii::$app->request->post();
-
         if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
         }
 
-        if (!isset($postParams['comments']) || empty($postParams['comments'])) {
-            throw new \components\exceptions\AppException("Eservice reject approval comments can not be empty.");
-        }
-
-        if (
-                !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()
-        ) {
+        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasOnDemandMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
-
 
         $model = $this->findByModel($postParams['requestGuid']);
         if ($model->status == StudentEservice::STATUS_REJECTED) {
@@ -186,14 +178,15 @@ class StudentEserviceController extends AdminController
         if ($model->status == StudentEservice::STATUS_APPROVED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
         }
-
+        
+        $transaction = \Yii::$app->db->beginTransaction();
         try {
-            $transaction = \Yii::$app->db->beginTransaction();
+
             $model->status = StudentEservice::STATUS_APPROVED;
             if ($model->save(TRUE, ['status'])) {
                 $data = [
                     'student_id' => $model->student_id,
-                    'message' => $postParams['comments'],
+                    'message' => isset($postParams['comments']) ? $postParams['comments'] : 'Request Confirmed',
                     'student_eservice_id' => $model->id,
                     'type' => \common\models\Notification::TYPE_CONFIRM_ESERVICE,
                     'user_created_by' => Yii::$app->user->id
@@ -228,10 +221,6 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
         }
 
-        if (!isset($postParams['comments']) || empty($postParams['comments'])) {
-            throw new \components\exceptions\AppException("Eservice reject approval comments can not be empty.");
-        }
-
         if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
@@ -250,14 +239,14 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException('Oops! This Request has been already verified. so you can not verify this request.');
         }
 
+        $transaction = \Yii::$app->db->beginTransaction();
         try {
-            $transaction = \Yii::$app->db->beginTransaction();
             $model->status = StudentEservice::STATUS_VERIFIED;
             if ($model->save(TRUE, ['status'])) {
                 $data = [
                     'student_id' => $model->student_id,
                     'student_eservice_id' => $model->id,
-                    'message' => $postParams['comments'],
+                    'message' => isset($postParams['comments']) ? $postParams['comments'] : 'Request Verified',
                     'type' => \common\models\Notification::TYPE_VERIFIED_ESERVICE,
                     'user_created_by' => Yii::$app->user->id
                 ];

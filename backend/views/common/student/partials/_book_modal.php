@@ -33,7 +33,8 @@ use yii\bootstrap\ActiveForm;
                             $form->field($model, 'dispatch_date')->textInput([
                                 'autofocus' => false,
                                 'class' => 'form-control datepicker',
-                                'placeholder' => 'Dispatch Date'
+                                'placeholder' => 'Dispatch Date',
+                                'value' => date('d-m-Y')
                             ])->label(false)
                             ?>
                         </div>
@@ -45,7 +46,8 @@ use yii\bootstrap\ActiveForm;
                             $form->field($model, 'post_office')->textInput([
                                 'autofocus' => false,
                                 'class' => 'form-control',
-                                'placeholder' => 'Post Office'
+                                'placeholder' => 'Post Office',
+                                'value' => 'RANA PRATAP BAGH'
                             ])->label(false)
                             ?>
                         </div>
@@ -57,7 +59,8 @@ use yii\bootstrap\ActiveForm;
                             $form->field($model, 'book_status')->textInput([
                                 'autofocus' => false,
                                 'class' => 'form-control',
-                                'placeholder' => 'Status'
+                                'placeholder' => 'Status',
+                                'value' => 'BY HAND'
                             ])->label(false)
                             ?>
                         </div>
@@ -69,7 +72,8 @@ use yii\bootstrap\ActiveForm;
                             $form->field($model, 'tracking_no')->textInput([
                                 'autofocus' => false,
                                 'class' => 'form-control',
-                                'placeholder' => 'Tracking Number'
+                                'placeholder' => 'Tracking Number',
+                                'value' => 'BY HAND'
                             ])->label(false)
                             ?>
                         </div>

@@ -665,13 +665,23 @@ class RegistrationForm extends \yii\base\Model {
         $this->regional_code = '1'.substr($studentData['REGION'], -2);
     }
     
-    public function loadExistingExamData($enrollmentNo)
+    public function loadExistingExamData($enrollmentNo, $type = null)
     {
-        $result = \common\models\ExistingStudent::checkValidityExam([
+        if($type == 'eservice')
+        {
+            $result = \common\models\ExistingStudent::checkValidityEservice([
             'enrollmentNo' => $enrollmentNo
-        ]);
+            ]);
+        }
+        else
+        {
+            $result = \common\models\ExistingStudent::checkValidityExam([
+            'enrollmentNo' => $enrollmentNo
+            ]);
+        }
+        
         if(empty($result['student'])){
-            throw new \components\exceptions\AppException('No existing learner recored found!!');
+            throw new \components\exceptions\AppException('No existing learner record found!!');
         }
         $studentData = $result['student'];
         $bdate = date('d-m-Y', strtotime($studentData['BDATE']));
@@ -1931,8 +1941,12 @@ class RegistrationForm extends \yii\base\Model {
             if($studentModel->is_result == Student::IS_RESULT_BLOCKED_YES){
                 throw new \components\exceptions\AppException('SUBJECT AND DATE SELECTION IS ACTIVATED AFTER OCT-2018 RESULT DECLARATION');
             }
+            return;
         }
-        $existingStudentModel = \common\models\ExistingStudent::findByEnrollmentNo($studentModel['enrollment_no']);
+        if(empty($studentModel->enrollment_no)){
+            return;
+        }
+        $existingStudentModel = \common\models\ExistingStudent::findByEnrollmentNo($studentModel->enrollment_no);
         
         if(empty($existingStudentModel)){
             return;

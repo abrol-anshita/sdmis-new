@@ -149,7 +149,7 @@ $this->title = 'Dashboard'
                                                 <?php if(Yii::$app->student->identity->pay_status === \common\models\Student::PAY_STATUS_PAID && Yii::$app->student->identity->application_status === \common\models\Student::APPLICATION_STATUS_APPROVED && \common\models\StudentPreviousSubject::checkTocSubject()): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/print-form'])?>" target="_blank">Admission Form</a></li>
                                                 <?php endif;  ?>
-                                                <?php if(in_array(Yii::$app->student->identity->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) && Yii::$app->student->identity->existing_learner == 0 && \common\models\Student::checkUnpaidShortFee(Yii::$app->student->identity->id)): ?>
+                                                <?php if(in_array(Yii::$app->student->identity->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) && Yii::$app->student->identity->existing_learner == Student::IS_EXISTING_LEARNER_NO  && \common\models\Student::checkUnpaidShortFee(Yii::$app->student->identity->id)): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/id-card'])?>" target="_blank">I Card</a></li>
                                                 <?php endif;  ?>
                                                 <?php if(Yii::$app->student->identity->stream_code >= \common\models\Stream::STREAM_3CODE && Yii::$app->student->identity->application_status === \common\models\Student::APPLICATION_STATUS_APPROVED ): ?>
@@ -160,7 +160,7 @@ $this->title = 'Dashboard'
 <!--                                            <a class="counters__wrapper__main--tile__action--item" href="javascript:;"><span class="fa fa-eye"></span>View All</a>-->
                                         </div>
                                     </div>
-                                    <?php if(Yii::$app->student->identity->pay_status === 1 && Yii::$app->student->identity->existing_learner == 0): ?>
+                                    <?php if(Yii::$app->student->identity->pay_status === 1): ?>
                                     <div class="counters__wrapper__main--tile clr6">  
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
                                         <div class="counters__wrapper__main--tile--title">

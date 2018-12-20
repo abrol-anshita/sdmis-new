@@ -32,7 +32,7 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '15321478064174',
+    'cacheBustingTimestamp' => '15321478064176',
     'master.password' => 'ispl@nios!20!*!',
     
     'paginationLimit' => 100,
@@ -142,6 +142,7 @@ return [
         'telephone' => 'Telephone',
         'pincode' => 'Pincode',
         'cros_house_number' => 'Corresponding House No',
+        'cros_street' => 'Corresponding Street',
         'cros_village' => 'Corresponding Village',
         'cros_country_code' => 'Corresponding Country',
         'cros_state_code' => 'Corresponding State Code',

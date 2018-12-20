@@ -1,4 +1,5 @@
 <?php
+use common\models\StudentEservice;
 $docParams = [
     'selectCols' => ['student_eservice.media_id', 'media.cdn_path'],
     'joinMedia' => TRUE,
@@ -12,16 +13,23 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
 ?>
 <section class="widget__wrapper">
     <div class="is__review-container">
-        <?php if(!empty(\Yii::$app->session->has('backUrl'))): ?> 
-            <div class="fullwidth">
-                <a class="button blue pull-right small" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
-            </div> 
-        <?php endif;?>
+        <div class="fullwidth">
+            <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?> 
+                <a class="button blue pull-left small" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
+            <?php endif; ?>
+            <?= $this->render('partials/_action-btn.php', ['model' => $model, 'actionUrl' => $actionUrl]) ?>
+        </div>    
        <?php $studentFee = common\models\StudentFee::findById($model->student_fees_id); ?>
         <div class="is__review-section has-margin-top-20">
-          
             <?php if(isset($model->media->cdn_path) && !empty($model->media->cdn_path)): ?>
-            <div class="is__review-section--title"><span class="text">DOCUMENTS</span></div>
+            <div class="is__review-section--title">
+                <span class="text">DOCUMENTS
+                    <?php if ($model->status == StudentEservice::STATUS_APPROVED) {
+                       echo '<span class="green">(Approved)</span>'; 
+                    }?>
+                </span>
+            
+            </div>
                 <ul class="is__review-section__img-wrap">
                     <li class="danger">
                         <figure  data-fancybox="gallery" href="<?= $model->media->cdn_path ?>">
@@ -40,12 +48,6 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                 </ul>
             <?php endif; ?>
             
-            <?= $this->render('partials/_action-btn.php', ['model' => $model, 'actionUrl' => $actionUrl]) ?>
-            <?php if ($model->status != common\models\StudentEservice::IS_NOT_PROCESS): ?>
-            <div class="fullwidth">
-                <a class="button blue pull-left small" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank"> <i class="fa fa-list" aria-hidden="true"></i> Admin Comments </a>
-            </div>
-            <?php endif; ?>
             <div class="clearfix"></div>
             <ul class="is__review-section__list">
                 <li>
@@ -126,21 +128,6 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
             <?php if(isset($model->previous_details) || isset($model->updated_details)) : ?>
            
             <?php if(in_array($model->eservice_id ,array(common\models\Eservice::CHANGE_PERMANENT_ADDRESS, common\models\Eservice::CHANGE_CORRESPONDENCE_ADDRESS)) ): ?>
-             <table class="table">
-                <tr>
-                    <th>Previous Details</th>
-                    <th>Updated Details</th>
-                </tr>
-            
-                <tbody>
-                
-                    <tr>
-                       
-                       
-                        
-                    </tr>
-                </tbody>
-            </table>
              <?php $prev_details = json_decode($model->previous_details) ;
                    $new_details = json_decode($model->updated_details) ; ?>
             <ul class="is__review-section__list">

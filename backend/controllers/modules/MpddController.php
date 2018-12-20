@@ -27,6 +27,7 @@ class MpddController extends StudentController
         $studentModel = \backend\models\StudentBooksForm::getStudent($guid);
 
         $success = 1;
+        $studentModel->is_books_sent = 1;
         if (\Yii::$app->request->isPost) {
             $studentModel->load(\Yii::$app->request->post());
             

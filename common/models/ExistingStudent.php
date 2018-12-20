@@ -49,11 +49,11 @@ class ExistingStudent extends BaseExistingStudent
     public static function getSubjects($enrollmentNo = NULL)
     {
         $list = [];
-        if ($enrollmentNo == NULL) {
+        if (empty($enrollmentNo)) {
             return $list;
         }
+        
         $data = self::findByEnrollmentNo($enrollmentNo);
-
         if (empty($data)) {
             return $list;
         }
@@ -90,7 +90,7 @@ class ExistingStudent extends BaseExistingStudent
         if(empty($subjectList)){
             return $list;
         }
-        foreach ($subjectList as $key => $subjectCode) {
+        foreach ($subjectList as $subjectCode) {
             $list[$subjectCode] = Subject::getName($subjectCode).'-'.$subjectCode;
         }
         return $list;
@@ -99,7 +99,7 @@ class ExistingStudent extends BaseExistingStudent
     public static function getValidSubjects($enrollmentNo = NULL)
     {
         $list = [];
-        if ($enrollmentNo == NULL) {
+        if (empty($enrollmentNo)) {
             return $list;
         }
         $data = self::findByEnrollmentNo($enrollmentNo);
@@ -135,17 +135,15 @@ class ExistingStudent extends BaseExistingStudent
 
     public static function checkValidity($params = [])
     {
-        if ($params['enrollmentNo'] == NULL) {
+        if (empty($params['enrollmentNo']) || empty($params['courseCode'])) {
             return 0;
         }
 
-        if ($params['courseCode'] == NULL) {
-            return 0;
-        }
         $data = \common\models\Student::findByKeys([
                     'enrolmentNo' => $params['enrollmentNo'],
                     'existOnly' => true,
         ]);
+        
         if ($data) {
             return 2;
         }
@@ -290,6 +288,51 @@ class ExistingStudent extends BaseExistingStudent
             return [
                 'status' => 0,
                 'message' => $message
+            ];
+        }
+    }
+    
+    
+    public static function checkValidityEservice($params = [])
+    {
+        $studentModel = \common\models\Student::findByKeys([
+                    'enrolmentNo' => $params['enrollmentNo']
+        ]);
+        if (!empty($studentModel)) {
+            
+            return [
+                'status' => 2,
+                'message' => 'Please login to access eservices',
+                'studentGuid' => $studentModel['guid']
+            ];
+        }
+
+        return self::checkValidityEserviceRegistration($params['enrollmentNo']);
+    }
+    
+    public static function checkValidityEserviceRegistration($enrollmentNo)
+    {
+        $student = self::findByEnrollmentNo($enrollmentNo);
+
+        if (empty($student)) {
+            return [
+                'status' => 0,
+                'message' => 'No student found with the enrollment number- ' . $enrollmentNo
+            ];
+        }
+        $year = $student['YEAR'];
+        $validYear = $year + 3;
+
+        if ($validYear >= date('Y')) {
+            return [
+                'status' => 1,
+                'student' => $student
+            ];
+        }
+        else {
+            return [
+                'status' => 0,
+                'message' => 'You are not eligible for eservices <br/>'
             ];
         }
     }
