@@ -1941,8 +1941,12 @@ class RegistrationForm extends \yii\base\Model {
             if($studentModel->is_result == Student::IS_RESULT_BLOCKED_YES){
                 throw new \components\exceptions\AppException('SUBJECT AND DATE SELECTION IS ACTIVATED AFTER OCT-2018 RESULT DECLARATION');
             }
+            return;
         }
-        $existingStudentModel = \common\models\ExistingStudent::findByEnrollmentNo($studentModel['enrollment_no']);
+        if(empty($studentModel->enrollment_no)){
+            return;
+        }
+        $existingStudentModel = \common\models\ExistingStudent::findByEnrollmentNo($studentModel->enrollment_no);
         
         if(empty($existingStudentModel)){
             return;
