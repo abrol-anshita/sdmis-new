@@ -171,7 +171,7 @@ size:portrait;
               </table>
             </td>
             <td style="width: 18%; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left">
-                <img style="margin-bottom: 4px;" align="center" src="<?= yii\helpers\Url::toRoute(['/search/qrcode', 'params' => $params]);?>" />
+                <img style="margin-bottom: 4px;" align="center" src="<?= yii\helpers\Url::toRoute([$qrAction, 'params' => $params]);?>" />
                 <span style="font-size: 12px; font-weight: bold; padding-left:4px;">Do not fold or temper</span>
             </td>
             <td style="width:18%;  padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; color:#000;" align="center" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0">

@@ -1046,7 +1046,8 @@ class RegistrationController extends AppController {
         return $this->render('hall-ticket', [
                 'examOnDemandModel' => $examOnDemandModel,
                 'photo' => $photo,
-                'studentModel' => $this->_studentModel
+                'studentModel' => $this->_studentModel,
+                'qrAction' => '/search/qrcode'
             ]);
     }
 
@@ -1073,7 +1074,8 @@ class RegistrationController extends AppController {
         return $this->render('id-card', [
                     'document' => $document,
                     'subjects' => $subjects,
-                    'model' => $this->_studentModel
+                    'model' => $this->_studentModel,
+                    'qrAction' => '/search/qrcode'
         ]);
     }
 
