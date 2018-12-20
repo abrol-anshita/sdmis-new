@@ -1025,7 +1025,7 @@ class EserviceController extends AppController
     
     public function actionAddToc($guid){
         $streamCode = Yii::$app->student->identity->stream_code;
-        $eserviceModel - $this->_validateEservice($guid, [Eservice::ADD_TOC]);
+        $eserviceModel = $this->_validateEservice($guid, [Eservice::ADD_TOC]);
         $eserviceId = $eserviceModel['id'];
         $model = new \frontend\models\eservices\AddToc;
         $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
