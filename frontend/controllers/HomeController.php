@@ -392,5 +392,87 @@ class HomeController extends AppController
         ]);
     }
     
+    
+    public function actionViewRecheckFee($guid)
+    {
+        $studentModel = Student::findByGuid($guid, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('No student found!!');
+        }
+        
+        $studentId = $studentModel->id;
+        
+        
+        $recheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
+            'selectCols' => ['student_recheck_subject.*', 'subject.name as subjectName'],
+            'resultCount' => ModelCache::RETURN_ALL,
+            'joinWithSubject' => 'innerJoin',
+            'orderBy' => ['subject.name' => SORT_ASC],
+            'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(),
+            'blockCode' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
+            'examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM
+        ]);
+
+        if(empty($recheckSubjects)){
+            return $this->redirect(['pay-recheck-fee', 'guid' => $guid]);
+        }
+        $subjectList = [];
+        foreach($recheckSubjects as $key => $subject){
+            $subjectList[$subject['type']][] = $subject['subjectName'].'('. $subject['subject_code'].')';
+        }
+        StudentFee::calculateRecheckFee($studentId);
+        $fee = StudentFee::getStudentRecheckFee($studentId);
+        
+        return $this->render('recheck/_view_recheck_fee', [
+            'subjectList' => $subjectList,
+            'studentModel' => $studentModel,
+            'fee' => $fee
+        ]);
+    }
+    
+    public function actionPayRecheckFee($guid)
+    {
+        $studentModel = Student::findByGuid($guid, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('No student found!!');
+        }
+        
+        $studentId = $studentModel->id;
+        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no);
+        if(empty($result['data'])){
+            throw new \components\exceptions\AppException("No public exam result found with enrollment no {$studentModel->enrollment_no}!!");
+        }
+        $recheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
+            'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(),
+            'blockCode' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
+            'examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM,
+            'resultCount' => ModelCache::RETURN_ALL
+        ]);
+        $recheckSubjects = \yii\helpers\ArrayHelper::map($recheckSubjects, 'subject_code', 'type');
+        if(Yii::$app->request->isPost){
+            $postData = Yii::$app->request->post();
+            $submittedSubjects = $postData['type'];
+            if(empty($submittedSubjects)){
+                throw new \components\exceptions\AppException('Please select atleast one subject.');
+            }
+            
+            if(!\common\models\StudentRecheckSubject::saveData($submittedSubjects, $studentId)){
+                throw new \components\exceptions\AppException('Oops!! Some error occured while saving the subject.');
+            }
+            
+            return $this->redirect(['view-recheck-fee', 'guid' => $guid]);
+        }
+        return $this->render('recheck/_recheck_fee_form', [
+            'recheckSubjects' => $recheckSubjects,
+            'studentModel' => $studentModel,
+            'result' => $result['data']
+        ]);
+    }
 }
 

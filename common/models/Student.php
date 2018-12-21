@@ -50,6 +50,9 @@ class Student extends BaseStudent implements IdentityInterface
 
     const IS_RESULT_BLOCKED_YES = 1;
     const IS_RESULT_BLOCKED_NO = 0;
+    
+    const EXAM_REGISRTATION = 1;
+    const RECHECK_REGISRTATION = 2;
 
 
     public $jobError;
