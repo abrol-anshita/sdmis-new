@@ -38,7 +38,7 @@ class PaymentController extends HomeController
                         'actions' => ['payu-payment', 'payu-short-fee-payment', 'payu-re-appear-payment', 'payu-success', 
                             'payu-short-fee-success', 'payu-reappear-fee-success', 'payu-failed', 'payu-short-fee-failed', 
                             'payu-reappear-fee-failed', 'payu-eservice-payment', 'payu-eservice-success', 'payu-exam-fee-payment', 
-                            'payu-exam-fee-success'],
+                            'payu-exam-fee-success', 'payu-recheck-fee-payment', 'payu-recheck-fee-success'],
                         'allow' => true,
                         'roles' => ['@'],
                     ]

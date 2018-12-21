@@ -159,5 +159,14 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
         }
         return true;
     }
+    
+    public static function checkResult($enrollmentNo)
+    {
+        $data = self::getResult($enrollmentNo);
+        if(!empty($data)){
+            return true;
+        }
+        return false;
+    }
 
 }
