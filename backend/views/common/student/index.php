@@ -136,6 +136,20 @@ $this->registerJs('CommonStudentController.listing();');
                                         'labelOptions' => ['class' => 'custom-checkbox']
                                     ]),
                                 ],
+                                        [
+                                    'attribute' => 'is_books_sent',
+                                    'label' => 'Book Status',
+                                    'format' => 'raw',
+                                    'filter' => false,
+                                    'visible' => (Yii::$app->user->identity->role_id == \common\models\Role::ROLE_STUDYCENTER && !empty($studyCenterIsNodal)),
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        if ($model->is_books_sent) {
+                                            return '<div class="check-status"><i class="fa fa-check green__color"></i></div>';
+                                        }
+                                        return '<div class="check-status"><i class="fa fa-close red__color"></i></div>';
+                                    },
+                                ],
                                 [
                                     'attribute' => 'application_status',
                                     'label' => 'Adm. Status',

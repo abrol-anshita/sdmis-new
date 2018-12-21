@@ -298,7 +298,6 @@ class StudentSearch extends \common\models\Student
         }
         
         if (Yii::$app->user->hasStudyCenterRole()) {
-            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
             
             // check study-center nodal
@@ -312,17 +311,15 @@ class StudentSearch extends \common\models\Student
                 $studyCenter = \common\models\StudyCenter::findByNodalCenterCode($studyCenterModel['nodal_center_code']);
                 
                 if ($studyCenter !== NULL) {
-                    $studyCenterIds = \yii\helpers\ArrayHelper::getColumn($studyCenter, 'id');
-
-                    $query->andFilterWhere(['or',
-                        ['IN', 'student.study_center_id', $studyCenterIds],
-                        'student.study_center_id IS NULL and student_study_center.perference = 1'
-                    ]);
+                    $query->andFilterWhere(['IFNULL(`student`.`study_center_id`, CASE WHEN student_study_center.perference = 1 THEN student_study_center.`study_center_id` END)' => $this->study_center_id]);
+                    $query->groupBy('student.id');
                 }
                 
+                $query->andFilterWhere(['student.stream_code' => \common\models\Stream::STREAM_1CODE]);
                 $query->innerJoin('student_study_center', 'student_study_center.student_id = student.id');
             }
             else {
+                $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
                 $query->andFilterWhere(['student.study_center_id' => $this->study_center_id]);
             }
             if ($this->approved) {
