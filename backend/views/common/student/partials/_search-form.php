@@ -319,6 +319,19 @@ $form = yii\bootstrap\ActiveForm::begin([
                 ?>
             </div>
         </li>
+        <?php if(\Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()):?> 
+            <li>
+                <div class="cog-select">
+                    <?=
+                        $form->field($model, 'admission_type', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(\common\models\search\StudentSearch::admissionType(), ['class' => 'chzn-select', 'prompt' => 'Admission Type']
+                        )->label(FALSE);
+                    ?>
+                </div>
+            </li>
+        <?php endif;?>
         <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
             <li>
                 <div class="cog-select">

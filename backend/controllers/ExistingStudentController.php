@@ -22,7 +22,6 @@ class ExistingStudentController extends AdminController
 
     public function actionIndex()
     {
-         throw new \components\exceptions\AppException("Sorry, Currently this Existing student manager is maintainance mode. please try again later.");
         $searchModel = new \common\models\search\ExistingStudentSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [

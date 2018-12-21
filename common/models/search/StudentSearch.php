@@ -215,24 +215,21 @@ class StudentSearch extends \common\models\Student
             if ($this->unpaid) {
                 $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_UNPAID]);
             }
+           
+            if (!empty($this->examFeePaid)) {
+                $query->innerJoin('student_fee', 'student.id = student_fee.student_id');
+                $query->andWhere('student_fee.status =:examFeeStatus', ['examFeeStatus' => \common\models\StudentFee::STATUS_PAID]);
+                $query->andWhere('student_fee.module =:module', ['module' => \common\models\StudentFee::MODULE_EXAM_FEE]);
+            }  
+        }
+        
+        if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             if (!empty($this->admission_type) && $this->admission_type == self::IS_NEPIA) {
                 $query->andWhere('student.is_nepia = :isNepia', [':isNepia' => 1]);
             }
             if (!empty($this->admission_type) && $this->admission_type == self::IS_JAIL) {
                 $query->andWhere('student.is_jail = :isJail', [':isJail' => 1]);
             }
-            
-            if (!empty($this->examFeePaid)) {
-                $query->innerJoin('student_fee', 'student.id = student_fee.student_id');
-                $query->andWhere('student_fee.status =:examFeeStatus', ['examFeeStatus' => \common\models\StudentFee::STATUS_PAID]);
-                $query->andWhere('student_fee.module =:module', ['module' => \common\models\StudentFee::MODULE_EXAM_FEE]);
-            }
-            
-            if (!empty($this->nodal_center)) {
-                
-            }
-            
-            
         }
 
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
@@ -241,8 +238,11 @@ class StudentSearch extends \common\models\Student
 
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
             $query->andFilterWhere(['student.existing_learner' => Student::IS_EXISTING_LEARNER_NO]);
-            $query->andWhere('student.is_nepia IS NULL OR student.is_nepia = :isNepia', [':isNepia' => Student::IS_NEPIA_NO]);
-
+            
+            if(empty($this->admission_type) || ($this->admission_type != self::IS_NEPIA && $this->admission_type != self::IS_JAIL)) {
+                $query->andWhere('student.is_nepia IS NULL OR student.is_nepia = :isNepia', [':isNepia' => Student::IS_NEPIA_NO]);
+            }
+            
             if ($this->approved) {
                 $query->andWhere(['IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
             }
