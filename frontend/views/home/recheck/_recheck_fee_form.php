@@ -3,12 +3,12 @@
 use yii\bootstrap\ActiveForm;
 use yii\helpers\Html;
 
-$this->title = 'Exam Fee Submission';
+$this->title = 'Recheck/Revaluation Submission';
 $this->registerJs('ExamFeeController.selectSubject();');
 ?>
 <?php
 $form = ActiveForm::begin([
-            'id' => 'ExamSubjectForm',
+            'id' => 'recheckSubjectForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'
@@ -64,7 +64,7 @@ $form = ActiveForm::begin([
                                                             <div class="is__form white--bg">
                                                                 <div class="row mt-3">
                                                                     <div class="is__form--head">
-                                                                        Choose Subjects (Please click against the checkbox for the subject you want to appear)
+                                                                        Choose Subjects (Please click against the radio button for the subject you want to apply for recheck or revaluation)
                                                                     </div>
                                                                 </div>
                                                                 <div class="row"> 
@@ -81,10 +81,15 @@ $form = ActiveForm::begin([
                                                                                             <th>TMA</th>
                                                                                             <th>Total</th>
                                                                                             <th>Result</th>
+                                                                                            <th>Recheck</th>
+                                                                                            <?php if ($studentModel->course_code == common\models\Course::SENIOR_SECONDARY): ?>
+                                                                                                <th>Revaluation</th>
+                                                                                            <?php endif; ?>
+                                                                                            
                                                                                         </tr>
                                                                                     </thead>
                                                                                     <tbody>
-                                                                                        <?php if ($result['OLSUB1'] > 0): ?>
+                                                                                        <?php if ($result['OLSUB1'] > 0 && $result['stat_sub1'] == 1): ?>
                                                                                             <tr>
                                                                                                 <td><?= Html::encode($result['OLSUB1']) ?></td>
                                                                                                 <td><?= Html::encode($result['SUBNAME1']) ?></td>
@@ -93,9 +98,26 @@ $form = ActiveForm::begin([
                                                                                                 <td align="right" style="text-align: right;"><?= Html::encode($result['TMA1']) ?></td>
                                                                                                 <td align="right" style="text-align: right;"><?= Html::encode($result['OLTOT1']) ?></td>
                                                                                                 <td><?= Html::encode($result['OLRES1']) ?></td>
+                                                                                                <td>
+                                                                                                    <label class="custom-radio pull-left">
+                                                                                                        <input class="recheck" id="<?= "recheck{$result['OLSUB1']}" ?>" name="<?= "type[{$result['OLSUB1']}]" ?>" value="<?= common\models\StudentRecheckSubject::TYPE_RECHECK ?>" type="radio" 
+                                                                                                               <?= !empty($recheckSubjects[$result['OLSUB1']]) && $recheckSubjects[$result['OLSUB1']] == common\models\StudentRecheckSubject::TYPE_RECHECK ? 'checked ="checked"' : '' ?>>
+                                                                                                        <span for="<?= "recheck{$result['OLSUB1']}" ?>"></span>
+                                                                                                    </label>
+                                                                                                </td>
+                                                                                                <?php if ($studentModel->course_code == common\models\Course::SENIOR_SECONDARY): ?>
+                                                                                                    <td>
+                                                                                                        <label class="custom-radio pull-left">
+                                                                                                            <input class="reval" id="<?= "reval{$result['OLSUB1']}" ?>" name="<?= "type[{$result['OLSUB1']}]" ?>" value="<?= common\models\StudentRecheckSubject::TYPE_REVALUATE ?>" type="radio" 
+                                                                                                                   <?= !empty($recheckSubjects[$result['OLSUB1']]) && $recheckSubjects[$result['OLSUB1']] == common\models\StudentRecheckSubject::TYPE_REVALUATE ? 'checked ="checked"' : '' ?>>
+                                                                                                            <span for="<?= "reval{$result['OLSUB1']}" ?>"></span>
+                                                                                                        </label>
+                                                                                                    </td>
+                                                                                                <?php endif; ?>
+
                                                                                             </tr>
                                                                                         <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB2'] > 0): ?>
+                                                                                        <?php if ($result['OLSUB2'] > 0 && $result['stat_sub2'] == 1): ?>
                                                                                             <tr>
                                                                                                 <td><?= Html::encode($result['OLSUB2']) ?></td>
                                                                                                 <td><?= Html::encode($result['SUBNAME2']) ?></td>
@@ -104,9 +126,26 @@ $form = ActiveForm::begin([
                                                                                                 <td align="right" style="text-align: right;"><?= Html::encode($result['TMA2']) ?></td>
                                                                                                 <td align="right" style="text-align: right;"><?= Html::encode($result['OLTOT2']) ?></td>
                                                                                                 <td><?= Html::encode($result['OLRES2']) ?></td>
+                                                                                                <td>
+                                                                                                    <label class="custom-radio pull-left">
+                                                                                                        <input class="recheck" id="<?= "recheck{$result['OLSUB2']}" ?>" name="<?= "type[{$result['OLSUB2']}]" ?>" value="<?= common\models\StudentRecheckSubject::TYPE_RECHECK ?>" type="radio" 
+                                                                                                               <?= !empty($recheckSubjects[$result['OLSUB2']]) && $recheckSubjects[$result['OLSUB2']] == common\models\StudentRecheckSubject::TYPE_RECHECK ? 'checked ="checked"' : '' ?>>
+                                                                                                        <span for="<?= "recheck{$result['OLSUB2']}" ?>"></span>
+                                                                                                    </label>
+                                                                                                </td>
+                                                                                                <?php if ($studentModel->course_code == common\models\Course::SENIOR_SECONDARY): ?>
+                                                                                                    <td>
+                                                                                                        <label class="custom-radio pull-left">
+                                                                                                            <input class="reval" id="<?= "reval{$result['OLSUB2']}" ?>" name="<?= "type[{$result['OLSUB2']}]" ?>" value="<?= common\models\StudentRecheckSubject::TYPE_REVALUATE ?>" type="radio" 
+                                                                                                                   <?= !empty($recheckSubjects[$result['OLSUB2']]) && $recheckSubjects[$result['OLSUB2']] == common\models\StudentRecheckSubject::TYPE_REVALUATE ? 'checked ="checked"' : '' ?>>
+                                                                                                            <span for="<?= "reval{$result['OLSUB2']}" ?>"></span>
+                                                                                                        </label>
+                                                                                                    </td>
+                                                                                                <?php endif; ?>
+
                                                                                             </tr>
                                                                                         <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB3'] > 2): ?>
+                                                                                        <?php if ($result['OLSUB3'] > 0 && $result['stat_sub3'] == 1): ?>
                                                                                             <tr>
                                                                                                 <td><?= Html::encode($result['OLSUB3']) ?></td>
                                                                                                 <td><?= Html::encode($result['SUBNAME3']) ?></td>
@@ -115,9 +154,26 @@ $form = ActiveForm::begin([
                                                                                                 <td align="right" style="text-align: right;"><?= Html::encode($result['TMA3']) ?></td>
                                                                                                 <td align="right" style="text-align: right;"><?= Html::encode($result['OLTOT3']) ?></td>
                                                                                                 <td><?= Html::encode($result['OLRES3']) ?></td>
+                                                                                                <td>
+                                                                                                    <label class="custom-radio pull-left">
+                                                                                                        <input class="recheck" id="<?= "recheck{$result['OLSUB3']}" ?>" name="<?= "type[{$result['OLSUB3']}]" ?>" value="<?= common\models\StudentRecheckSubject::TYPE_RECHECK ?>" type="radio" 
+                                                                                                               <?= !empty($recheckSubjects[$result['OLSUB3']]) && $recheckSubjects[$result['OLSUB3']] == common\models\StudentRecheckSubject::TYPE_RECHECK ? 'checked ="checked"' : '' ?>>
+                                                                                                        <span for="<?= "recheck{$result['OLSUB3']}" ?>"></span>
+                                                                                                    </label>
+                                                                                                </td>
+                                                                                                <?php if ($studentModel->course_code == common\models\Course::SENIOR_SECONDARY): ?>
+                                                                                                    <td>
+                                                                                                        <label class="custom-radio pull-left">
+                                                                                                            <input class="reval" id="<?= "reval{$result['OLSUB3']}" ?>" name="<?= "type[{$result['OLSUB3']}]" ?>" value="<?= common\models\StudentRecheckSubject::TYPE_REVALUATE ?>" type="radio" 
+                                                                                                                   <?= !empty($recheckSubjects[$result['OLSUB3']]) && $recheckSubjects[$result['OLSUB3']] == common\models\StudentRecheckSubject::TYPE_REVALUATE ? 'checked ="checked"' : '' ?>>
+                                                                                                            <span for="<?= "reval{$result['OLSUB3']}" ?>"></span>
+                                                                                                        </label>
+                                                                                                    </td>
+                                                                                                <?php endif; ?>
+
                                                                                             </tr>
                                                                                         <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB4'] > 0): ?>
+                                                                                        <?php if ($result['OLSUB4'] > 0 && $result['stat_sub4'] == 1): ?>
                                                                                             <tr>
                                                                                                 <td><?= Html::encode($result['OLSUB4']) ?></td>
                                                                                                 <td><?= Html::encode($result['SUBNAME4']) ?></td>
@@ -126,9 +182,26 @@ $form = ActiveForm::begin([
                                                                                                 <td align="right" style="text-align: right;"><?= Html::encode($result['TMA4']) ?></td>
                                                                                                 <td align="right" style="text-align: right;"><?= Html::encode($result['OLTOT4']) ?></td>
                                                                                                 <td><?= Html::encode($result['OLRES4']) ?></td>
+                                                                                                <td>
+                                                                                                    <label class="custom-radio pull-left">
+                                                                                                        <input class="recheck" id="<?= "recheck{$result['OLSUB4']}" ?>" name="<?= "type[{$result['OLSUB4']}]" ?>" value="<?= common\models\StudentRecheckSubject::TYPE_RECHECK ?>" type="radio" 
+                                                                                                               <?= !empty($recheckSubjects[$result['OLSUB4']]) && $recheckSubjects[$result['OLSUB4']] == common\models\StudentRecheckSubject::TYPE_RECHECK ? 'checked ="checked"' : '' ?>>
+                                                                                                        <span for="<?= "recheck{$result['OLSUB4']}" ?>"></span>
+                                                                                                    </label>
+                                                                                                </td>
+                                                                                                <?php if ($studentModel->course_code == common\models\Course::SENIOR_SECONDARY): ?>
+                                                                                                    <td>
+                                                                                                        <label class="custom-radio pull-left">
+                                                                                                            <input class="reval" id="<?= "reval{$result['OLSUB4']}" ?>" name="<?= "type[{$result['OLSUB4']}]" ?>" value="<?= common\models\StudentRecheckSubject::TYPE_REVALUATE ?>" type="radio" 
+                                                                                                                   <?= !empty($recheckSubjects[$result['OLSUB4']]) && $recheckSubjects[$result['OLSUB4']] == common\models\StudentRecheckSubject::TYPE_REVALUATE ? 'checked ="checked"' : '' ?>>
+                                                                                                            <span for="<?= "reval{$result['OLSUB4']}" ?>"></span>
+                                                                                                        </label>
+                                                                                                    </td>
+                                                                                                <?php endif; ?>
+
                                                                                             </tr>
                                                                                         <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB5'] > 0): ?>
+                                                                                        <?php if ($result['OLSUB5'] > 0 && $result['stat_sub5'] == 1): ?>
                                                                                             <tr>
                                                                                                 <td><?= Html::encode($result['OLSUB5']) ?></td>
                                                                                                 <td><?= Html::encode($result['SUBNAME5']) ?></td>
@@ -137,9 +210,26 @@ $form = ActiveForm::begin([
                                                                                                 <td align="right" style="text-align: right;"><?= Html::encode($result['TMA5']) ?></td>
                                                                                                 <td align="right" style="text-align: right;"><?= Html::encode($result['OLTOT5']) ?></td>
                                                                                                 <td><?= Html::encode($result['OLRES5']) ?></td>
+                                                                                                <td>
+                                                                                                    <label class="custom-radio pull-left">
+                                                                                                        <input class="recheck" id="<?= "recheck{$result['OLSUB5']}" ?>" name="<?= "type[{$result['OLSUB5']}]" ?>" value="<?= common\models\StudentRecheckSubject::TYPE_RECHECK ?>" type="radio" 
+                                                                                                               <?= !empty($recheckSubjects[$result['OLSUB5']]) && $recheckSubjects[$result['OLSUB5']] == common\models\StudentRecheckSubject::TYPE_RECHECK ? 'checked ="checked"' : '' ?>>
+                                                                                                        <span for="<?= "recheck{$result['OLSUB5']}" ?>"></span>
+                                                                                                    </label>
+                                                                                                </td>
+                                                                                                <?php if ($studentModel->course_code == common\models\Course::SENIOR_SECONDARY): ?>
+                                                                                                    <td>
+                                                                                                        <label class="custom-radio pull-left">
+                                                                                                            <input class="reval" id="<?= "reval{$result['OLSUB5']}" ?>" name="<?= "type[{$result['OLSUB5']}]" ?>" value="<?= common\models\StudentRecheckSubject::TYPE_REVALUATE ?>" type="radio" 
+                                                                                                                   <?= !empty($recheckSubjects[$result['OLSUB5']]) && $recheckSubjects[$result['OLSUB5']] == common\models\StudentRecheckSubject::TYPE_REVALUATE ? 'checked ="checked"' : '' ?>>
+                                                                                                            <span for="<?= "reval{$result['OLSUB5']}" ?>"></span>
+                                                                                                        </label>
+                                                                                                    </td>
+                                                                                                <?php endif; ?>
+
                                                                                             </tr>
                                                                                         <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB6'] > 0): ?>
+                                                                                        <?php if ($result['OLSUB6'] > 0 && $result['stat_sub6'] == 1): ?>
                                                                                             <tr>
                                                                                                 <td><?= Html::encode($result['OLSUB6']) ?></td>
                                                                                                 <td><?= Html::encode($result['SUBNAME6']) ?></td>
@@ -148,9 +238,26 @@ $form = ActiveForm::begin([
                                                                                                 <td align="right" style="text-align: right;"><?= Html::encode($result['TMA6']) ?></td>
                                                                                                 <td align="right" style="text-align: right;"><?= Html::encode($result['OLTOT6']) ?></td>
                                                                                                 <td><?= Html::encode($result['OLRES6']) ?></td>
+                                                                                                <td>
+                                                                                                    <label class="custom-radio pull-left">
+                                                                                                        <input class="recheck" id="<?= "recheck{$result['OLSUB6']}" ?>" name="<?= "type[{$result['OLSUB6']}]" ?>" value="<?= common\models\StudentRecheckSubject::TYPE_RECHECK ?>" type="radio" 
+                                                                                                               <?= !empty($recheckSubjects[$result['OLSUB6']]) && $recheckSubjects[$result['OLSUB6']] == common\models\StudentRecheckSubject::TYPE_RECHECK ? 'checked ="checked"' : '' ?>>
+                                                                                                        <span for="<?= "recheck{$result['OLSUB6']}" ?>"></span>
+                                                                                                    </label>
+                                                                                                </td>
+                                                                                                <?php if ($studentModel->course_code == common\models\Course::SENIOR_SECONDARY): ?>
+                                                                                                    <td>
+                                                                                                        <label class="custom-radio pull-left">
+                                                                                                            <input class="reval" id="<?= "reval{$result['OLSUB6']}" ?>" name="<?= "type[{$result['OLSUB6']}]" ?>" value="<?= common\models\StudentRecheckSubject::TYPE_REVALUATE ?>" type="radio" 
+                                                                                                                   <?= !empty($recheckSubjects[$result['OLSUB6']]) && $recheckSubjects[$result['OLSUB6']] == common\models\StudentRecheckSubject::TYPE_REVALUATE ? 'checked ="checked"' : '' ?>>
+                                                                                                            <span for="<?= "reval{$result['OLSUB6']}" ?>"></span>
+                                                                                                        </label>
+                                                                                                    </td>
+                                                                                                <?php endif; ?>
+
                                                                                             </tr>
                                                                                         <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB7'] > 0): ?>
+                                                                                        <?php if ($result['OLSUB7'] > 0 && $result['stat_sub7'] == 1): ?>
                                                                                             <tr>
                                                                                                 <td><?= Html::encode($result['OLSUB7']) ?></td>
                                                                                                 <td><?= Html::encode($result['SUBNAME7']) ?></td>
@@ -159,6 +266,23 @@ $form = ActiveForm::begin([
                                                                                                 <td align="right" style="text-align: right;"><?= Html::encode($result['TMA7']) ?></td>
                                                                                                 <td align="right" style="text-align: right;"><?= Html::encode($result['OLTOT7']) ?></td>
                                                                                                 <td><?= Html::encode($result['OLRES7']) ?></td>
+                                                                                                <td>
+                                                                                                    <label class="custom-radio pull-left">
+                                                                                                        <input class="recheck" id="<?= "recheck{$result['OLSUB7']}" ?>" name="<?= "type[{$result['OLSUB7']}]" ?>" value="<?= common\models\StudentRecheckSubject::TYPE_RECHECK ?>" type="radio" 
+                                                                                                               <?= !empty($recheckSubjects[$result['OLSUB7']]) && $recheckSubjects[$result['OLSUB7']] == common\models\StudentRecheckSubject::TYPE_RECHECK ? 'checked ="checked"' : '' ?>>
+                                                                                                        <span for="<?= "recheck{$result['OLSUB7']}" ?>"></span>
+                                                                                                    </label>
+                                                                                                </td>
+                                                                                                <?php if ($studentModel->course_code == common\models\Course::SENIOR_SECONDARY): ?>
+                                                                                                    <td>
+                                                                                                        <label class="custom-radio pull-left">
+                                                                                                            <input class="reval" id="<?= "reval{$result['OLSUB7']}" ?>" name="<?= "type[{$result['OLSUB7']}]" ?>" value="<?= common\models\StudentRecheckSubject::TYPE_REVALUATE ?>" type="radio" 
+                                                                                                                   <?= !empty($recheckSubjects[$result['OLSUB7']]) && $recheckSubjects[$result['OLSUB7']] == common\models\StudentRecheckSubject::TYPE_REVALUATE ? 'checked ="checked"' : '' ?>>
+                                                                                                            <span for="<?= "reval{$result['OLSUB7']}" ?>"></span>
+                                                                                                        </label>
+                                                                                                    </td>
+                                                                                                <?php endif; ?>
+
                                                                                             </tr>
                                                                                         <?php endif; ?>
                                                                                     </tbody>

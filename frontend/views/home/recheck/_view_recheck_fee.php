@@ -4,12 +4,12 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
-$this->title = 'Exam Fee Details';
+$this->title = 'Recheck/Revaluation subject Details';
 ?>
 <?php
 $form = ActiveForm::begin([
-            'action' => ['/payment/payu-exam-fee-payment'],
-            'id' => 'PayExamFeeForm',
+            'action' => ['/payment/payu-recheck-fee-payment'],
+            'id' => 'PayRecheckFeeForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'
@@ -25,11 +25,11 @@ $form = ActiveForm::begin([
                         <div class="inner__wrapper static__inner">
                             <div class="row">
                                 <div class="col-12">
-                                    <div class="inner__wrapper__head text-center">Exam Fees Details for April-2019</div>
+                                    <div class="inner__wrapper__head text-center">Recheck/Revaluation subject Details</div>
                                     <div class="inner__wrapper__main">
                                         <div class="page__head m-0 mb-4"> 
                                             <div class="page__head-applied">
-                                                <span>Following are the Exam Fees details.</span> 
+                                                <span>Following are the details.</span> 
                                             </div> 
                                         </div> 
                                         <div class="data--table">
@@ -53,18 +53,43 @@ $form = ActiveForm::begin([
                                                     </tr> 
                                                     <tr>
                                                         <td colspan="2"><strong>The Subjects for which you have applied for Examination are. </strong></td>   
-                                                    </tr> 
+                                                    </tr>
+                                                    <?php if (!empty($subjectList)): ?>
+
+                                                        <?php if (!empty($subjectList[\common\models\StudentRecheckSubject::TYPE_RECHECK])): ?>
+                                                            <tr>
+                                                                <td><strong>Recheck Subjects</strong></td>  
+                                                                <td>
+
+                                                                    <?php
+                                                                    foreach ($subjectList[\common\models\StudentRecheckSubject::TYPE_RECHECK] as $subject) {
+                                                                        echo $subject . ", ";
+                                                                    }
+                                                                    ?>
+
+                                                                </td>
+                                                            </tr>
+
+                                                        <?php endif; ?>
+                                                        <?php if (!empty($subjectList[\common\models\StudentRecheckSubject::TYPE_REVALUATE])): ?>
+                                                            <tr>
+                                                                <td><strong>Revaluation Subjects</strong></td>  
+                                                                <td>
+
+                                                                    <?php
+                                                                    foreach ($subjectList[\common\models\StudentRecheckSubject::TYPE_REVALUATE] as $subject) {
+                                                                        echo $subject . ", ";
+                                                                    }
+                                                                    ?>
+
+                                                                </td>
+                                                            </tr>                
+
+                                                        <?php endif; ?>
+
+                                                    <?php endif; ?> 
                                                     <tr>
-                                                        <td colspan="2">
-                                                            <?php if (!empty($examSubjects)): ?>
-                                                                <?php foreach ($examSubjects as $subject): ?>
-                                                                    <?= $subject['subjectName'].' (' .$subject['subject_code'] . ')' . "<br>" ?>
-                                                                <?php endforeach; ?>
-                                                            <?php endif; ?>
-                                                        </td>   
-                                                    </tr> 
-                                                    <tr>
-                                                        <td><strong>Total Exam Fees</strong></td>  
+                                                        <td><strong>Total Fees</strong></td>  
                                                         <td><?= $fee['totalFees']; ?></td>  
                                                     </tr>
                                                 </tbody>
@@ -103,7 +128,7 @@ $form = ActiveForm::begin([
                                         <div class="row">
                                             <div class="col-12"> 
                                                 <div class="is__button__container is__button__container--right">
-                                                    <a id="edit-subject" class="button button--right-res-full button--small button--radius blue" name="button" href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid]) ?>"><span class="fa fa-pencil mr-1"></span>Update</a>
+                                                    <a id="edit-subject" class="button button--right-res-full button--small button--radius blue" name="button" href="<?= Url::toRoute(['/home/pay-recheck-fee', 'guid' => $studentModel->guid]) ?>"><span class="fa fa-pencil mr-1"></span>Update</a>
                                                     <button type="submit" class="button button--right-res-full button--small button--radius blue" name="button">Make Payment</button>                                            
                                                 </div>
                                             </div>

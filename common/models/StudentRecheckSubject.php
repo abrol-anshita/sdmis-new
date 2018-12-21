@@ -3,6 +3,7 @@
 namespace common\models;
 
 use Yii;
+use common\models\caching\ModelCache;
 use common\models\base\StudentRecheckSubject as BaseStudentRecheckSubject;
 
 /**
@@ -15,7 +16,26 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
 
     const TYPE_ONDEMAND_EXAM = 1;
     const TYPE_PUBLIC_EXAM = 2;
-
+    
+    const TYPE_RECHECK = 3;
+    const TYPE_REVALUATE = 4;
+    
+    /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ]
+        ];
+    }
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -58,6 +78,10 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
 
         if (isset($params['type'])) {
             $modelAQ->andWhere($tableName . '.type =:type', [':type' => $params['type']]);
+        }
+        
+        if (isset($params['examType'])) {
+            $modelAQ->andWhere($tableName . '.exam_type =:examType', [':examType' => $params['examType']]);
         }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
@@ -102,6 +126,38 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
         else {
             return \yii\helpers\Json::decode($response);
         }
+    }
+    
+    public static function saveData($submittedSubjects, $studentId)
+    {
+        if(empty($submittedSubjects) || empty($studentId)){
+            return false;
+        }
+        
+        $studentRecheckSubjects = self::findByStudentId($studentId, [
+            'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(),
+            'blockCode' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
+            'examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM,
+            'resultCount' => ModelCache::RETURN_ALL,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+        ]);
+        if(!empty($studentRecheckSubjects)){
+            foreach ($studentRecheckSubjects as $key => $value) {
+                $value->delete();
+            }
+        }
+        
+        foreach ($submittedSubjects as $subjectCode => $type) {
+            $model = new StudentRecheckSubject;
+            $model->student_id = $studentId;
+            $model->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode();
+            $model->block_code = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
+            $model->subject_code = $subjectCode;
+            $model->exam_type = self::TYPE_PUBLIC_EXAM;
+            $model->type = $type;
+            $model->save();
+        }
+        return true;
     }
 
 }
