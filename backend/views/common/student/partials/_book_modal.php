@@ -47,7 +47,7 @@ use yii\bootstrap\ActiveForm;
                                 'autofocus' => false,
                                 'class' => 'form-control',
                                 'placeholder' => 'Post Office',
-                                'value' => 'RANA PRATAP BAGH'
+                                'value' => ucfirst(\Yii::$app->user->identity->firstname)
                             ])->label(false)
                             ?>
                         </div>
