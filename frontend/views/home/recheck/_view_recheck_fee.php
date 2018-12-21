@@ -50,9 +50,6 @@ $form = ActiveForm::begin([
                                                     <tr>
                                                         <td><strong>Mother's Name</strong></td>  
                                                         <td><?= $studentModel->mother_name; ?></td>  
-                                                    </tr> 
-                                                    <tr>
-                                                        <td colspan="2"><strong>The Subjects for which you have applied for Examination are. </strong></td>   
                                                     </tr>
                                                     <?php if (!empty($subjectList)): ?>
 
