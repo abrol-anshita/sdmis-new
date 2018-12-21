@@ -995,6 +995,10 @@ class StudentFee extends BaseStudentFee
             'resultCount' => ModelCache::RETURN_ALL
         ]);
         
+        if(empty($recheckSubjects) && empty($revaluationSubjects)){
+            throw new \components\exceptions\AppException('Please select subjects for Rechecking or revaluation');
+        }
+        
         $totalRecheckSubject = !empty($recheckSubjects) ? count($recheckSubjects) : 0;
         $totalRevaluationSubject = !empty($revaluationSubjects) ? count($revaluationSubjects) : 0;
         $studentFeeDetail = [];
@@ -1013,6 +1017,12 @@ class StudentFee extends BaseStudentFee
             $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_REVALUATE]['unit_fee'] = FeeDetail::PUBLIC_EXAM_RECHECK_FEE_PER_SUBJECT;
             $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_REVALUATE]['total_unit_fee'] = $totalRevaluationSubjectfee;
             $total_fee += $totalRevaluationSubjectfee;
+        }
+        if(!empty($total_fee)){
+            $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['unit'] = 1;
+            $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['unit_fee'] = 50;
+            $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['total_unit_fee'] = 50;
+            $total_fee += $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['unit_fee'];
         }
         $model = self::find()->where(['student_id' => $studentModel->id,
                     'module' => self::MODULE_RECHECK_FEE,
