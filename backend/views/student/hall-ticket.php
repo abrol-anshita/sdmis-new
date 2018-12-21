@@ -1,7 +1,8 @@
 <?=
-$this->render('/common/student/hall-ticket.php', [
-    'studentModel' => $studentModel,
+$this->render('@frontend/views/registration/hall-ticket', [
+    'studentModel' => $model,
     'examOnDemandModel' => $examOnDemandModel,
-    'photo' => $photo
+    'photo' => $photo,
+    'qrAction' => '/student/qrcode'
 ]);
 ?>

@@ -298,7 +298,7 @@ size:portrait;
                                         </td>
                                         <td style="width: 32%;  font-size:10pt;  color:#000" valign="top" align="left">
                                         <div style="width:120px; padding-top:2mm; text-align:center;">
-                                          <img align="center" src="<?= yii\helpers\Url::toRoute(['/search/qrcode', 'params' => $params]);?>"  width="100" height="100" class="code"/> 
+                                          <img align="center" src="<?= yii\helpers\Url::toRoute([$qrAction, 'params' => $params]);?>"  width="100" height="100" class="code"/> 
                                         </div>
                                         </td>
 
