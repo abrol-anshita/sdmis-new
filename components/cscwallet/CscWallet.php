@@ -1,6 +1,6 @@
 <?php
 
-namespace components\bridge\cscwallet;
+namespace components\cscwallet;
 
 use Yii;
 use yii\base\Component;
@@ -10,21 +10,48 @@ class CscWallet extends Component
 
     private $cscObj;
     private $defaultParameters;
-    private $merchantKey = '';
-    private $publicKey = '';
-    private $privateKey = '';
+    private $merchantKey = '56486';
+    private $publicKey = 'LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0NCk1JR2ZNQTBHQ1NxR1NJYjNEUUVCQVFVQUE0R05BRENCaVFLQmdRRE1VV0x1RzZCUnJUQTNqYjI3QnNSMnFQNzQNCkFpRzRibEdQbXZzTVV1d011R1BPd3FXVW10YXFzcENkdE15S05wcVVETGtQbjNvWndqc3JncTVtK1BYS2tqODMNClphTld1YzFnVlFXUGhBRExqZkwwQms5dWhTa2pmYUpRUEk3MkJTbWxTa3NCeTNNZStFcmtSb2lpYlF0cmViUFUNCnhtSmR5a2xGMVhXYmNtaE5Nd0lEQVFBQg0KLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0t';
+    private $privateKey = 'LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tDQpNSUlDZUFJQkFEQU5CZ2txaGtpRzl3MEJBUUVGQUFTQ0FtSXdnZ0plQWdFQUFvR0JBS3p2ejJjNlh5NHdlRWk0DQpnSVZnSkd4VVNJZmcxWURCTTh1R29vbFNLaXVpWkJNN3ZrWUU3VlR2R0U1b1pDcnZJRFVtWXdqdGRXazRZbytvDQpPQWttb1VXUlBWbWUyaXpuMkZLNzhlSklhWlZ0TUsvclJIeU5kZVpES1N0TlhCVVpxVVk0ZUdEVzY2bzZzdWJjDQpNcjFXS00wM2hSNXFQMXVjbHpMeWJqM3h2M1pGQWdNQkFBRUNnWUJBUm1sSnJySk5rb3BDVFFESGtiSTM2U09FDQpEUmFOWWtHRDlhaFhiWWhxNjFKU3E3UE9obXBIVlE0dHBqTUVtaGZZYVVvSnVXZ1lFWExnZmQ5RjEydTh1THJ5DQpBUkJXOHNKS2pHaGtJWEErQkdLNEFlc3JLTS9XcVBTSE51UTBLSDFhNjVncEV2S3JGOWhFZUJSWnd1L3ByV2VoDQp6TTFWbHhFZ1FsT3lQY21WU1FKQkFPRDFnVXlYZEFOaEJEdnZ4bThzTHNRbXU4WU5JRWltd3pZbXFtdFNNU1pHDQp5Qyt2Z0xVUzN4bnRPcDJrbWMvRS9WbjJvdmxXYVlrcCtCZFkzTkFEd2dzQ1FRREV6S2xNeXJoYSs4MDRrcmdoDQo3QitMTkQzS3dYaFo5eTltOE9NWDhJSXVMcVNJVjZmcDVSYnc1Vk5JODQrWVhYL2tiL0xrVnJUeU5UZ2hCRTR0DQpacXJ2QWtFQXkxckM3bVMrbDh0Y2szM1Z5R3VOUHYyd29vRDlIUSs2eWJtOE5sWFBYa1YvOHpOWVN0ZHJYRG1KDQowaldZWVN3MnhkdGhTYm5tbnZxVWJTNkVOWG9nTHdKQkFMSE0zaUJjL3BaazdKSnlMQjJwd1EzNVV1SitUUWVyDQpCWTZSai9xdTlrNVhJWnQwNW1Xdzdqc1NWVjZSZm1pQUFPNFlIbkFoempVTjAvb3djNWtkS3MwQ1FRRFhuY2ViDQpQcTZnSmtDVXkrNHVhRFRYY3I1UXI3SW4wQ3Q3bW0wVm8zeDh0RjRyazNJNjE0ZXo5dnUrZEFQNDh4WitqYzhPDQpra0hhdWNFbWlHTk1XVjJYDQotLS0tLUVORCBQUklWQVRFIEtFWS0tLS0t';
+    
+    public $clientId;
+    public $clientSecret;
+    public $clientToken;
+    public $cscConnectRedirectUrl;
+    public $redirectUrl;
+    public $paymentMethod;
+    public $surlFee;
+    public $furlFee;
+    public $productId;
+       
+    public $authorizationEndpointUrl = "https://connect.csc.gov.in/account/authorize";
+    public $tokenEndpointUrl = "https://connect.csc.gov.in/account/token";
+    public $resourceUrl = "https://connect.csc.gov.in/account/resource";
 
-    public function __construct()
+    public function __construct($config = [])
     {
+        if(!isset($config['paymentMethod']) || empty($config['paymentMethod'])) {
+            throw new exceptions\AppException("Invalid Payu Payment Method.");
+        }
+        
         $this->cscObj = new CscBridge([
             'publicKey' => $this->publicKey,
             'privateKey' => $this->privateKey
         ]);
+        
+        $this->paymentMethod = $config['paymentMethod'];
+        $this->clientId = Yii::$app->params['csc.wallet']['clientId'];
+        $this->clientSecret = Yii::$app->params['csc.wallet']['clientSecret'];
+        $this->clientToken = Yii::$app->params['csc.wallet']['clientToken'];
+        $this->cscConnectRedirectUrl = Yii::$app->params['csc.wallet']['redirectUrl'];
+        $this->surlFee = Yii::$app->params['csc.wallet']['surlFee'];
+        $this->furlFee = Yii::$app->params['csc.wallet']['furlFee'];
+        $this->productId = Yii::$app->params['csc.wallet']['productId'];
 
-        $this->defaultParameters = self::initParams();
+        $this->defaultParameters = $this->initParams();
     }
 
-    private static function initParams()
+    public function initParams()
     {
         return [
             'merchant_id' => $this->merchantKey,
@@ -336,6 +363,55 @@ class CscWallet extends Component
     public function encrypt($message_text)
     {
         return $this->cscObj->encrypt_message_for_wallet($message_text, FALSE);
+    }
+    
+    /**
+     * 
+     * @param type $url
+     * @param type $post
+     * @param type $heads
+     * @return type
+     */
+    public function fetch_data($url, $post, $heads)
+    {
+        $curl = curl_init();
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
+        curl_setopt($curl, CURLOPT_URL, $url);
+        curl_setopt($curl, CURLOPT_HEADER, false);
+        curl_setopt($curl, CURLINFO_HEADER_OUT, false);
+        curl_setopt($curl, CURLOPT_USERAGENT, 'Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.0)');
+        curl_setopt($curl, CURLOPT_POST, 1);
+        
+        if ($post && is_array($post) && count($post) > 0){
+            curl_setopt($curl, CURLOPT_POSTFIELDS, $post);
+        }
+
+        if ($heads && is_array($heads) && count($heads) > 0) {
+            curl_setopt($curl, CURLOPT_HTTPHEADER, $heads);
+        }
+        
+        $result = curl_exec($curl);
+        if (curl_errno($curl)) {
+            throw new exceptions\AppException(curl_error($curl));
+        }
+        curl_close($curl);
+
+
+        return $result;
+    }
+    
+    
+    public function connectEncrypt($in_t) 
+    {
+        $key = $this->clientToken;
+        $pre = ":";
+        $post = "@";
+        $plaintext = rand(10, 99) . $pre . $in_t . $post . rand(10, 99);
+        $iv = "0000000000000000";
+        $pval = 16 - (strlen($plaintext) % 16);
+        $ptext = $plaintext . str_repeat(chr($pval), $pval);
+        $dec = @mcrypt_encrypt(MCRYPT_RIJNDAEL_128, $key, $ptext, MCRYPT_MODE_CBC, $iv);
+        return bin2hex($dec);
     }
 
 }

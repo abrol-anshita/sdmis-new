@@ -865,7 +865,7 @@ class PaymentController extends HomeController
      */
     private function _setCscConfig($paymentMethod)
     {
-        $this->cscObj = new \components\CscWallet(['paymentMethod' => $paymentMethod]);
+        $this->cscObj = new \components\cscwallet\CscWallet(['paymentMethod' => $paymentMethod]);
     }
     
     private function _checkExistingRegistrationPayment()
@@ -1098,7 +1098,7 @@ class PaymentController extends HomeController
             
             $this->_setCscConfig($postParams['paymentMethod']);
             
-            $authParameters = "response_type=".Yii::$app->params['csc.wallet']['responseType']."&client_id=".$this->cscObj->clientId."&redirect_uri=".$this->cscObj->cscConnectRedirectUrl."&state=".$this->_studentModel->guid;		
+            $authParameters = "response_type=".Yii::$app->params['csc.wallet']['responseType']."&client_id=".$this->cscObj->clientId."&redirect_uri=".$this->cscObj->cscConnectRedirectUrl."&state=".$this->_studentModel->guid;
             $url = $this->cscObj->authorizationEndpointUrl . "?" . $authParameters;
         }
 
@@ -1130,10 +1130,11 @@ class PaymentController extends HomeController
             'redirect_uri' => $this->cscObj->cscConnectRedirectUrl,
             'grant_type' => 'authorization_code',
             'client_id' => $this->cscObj->clientId,
-            'client_secret' => $this->cscObj->encrypt($this->cscObj->clientSecret)
+            'client_secret' => $this->cscObj->connectEncrypt($this->cscObj->clientSecret)
         ];        
-
+echo '<pre>'; print_r($postData);die;
         $token_resp = $this->cscObj->fetch_data($this->cscObj->tokenEndpointUrl, $postData, false);
+        echo '<pre>'; print_r($token_resp);die;
         $token_resp_data = (array) \yii\helpers\Json::decode($token_resp);
 
         $access_token = $token_resp_data && isset($token_resp_data['access_token']) ? $token_resp_data['access_token'] : false;
