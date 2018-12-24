@@ -1,0 +1,270 @@
+<?php
+/* @var $this \yii\web\View */
+/* @var $content string */
+
+use yii\helpers\Html;
+$rcList = \common\models\Regional::getRegionalCenterDropdown();
+?>
+<?php $this->beginPage() ?>
+<!doctype html>
+<html lang="<?= Yii::$app->language ?>">
+    <head>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <?= Html::csrfMetaTags() ?>
+        
+        <title><?= Html::encode($this->title) ?></title>
+        <link rel="apple-touch-icon" sizes="57x57" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/favicon/apple-icon-57x57.png">
+        <link rel="apple-touch-icon" sizes="60x60" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/favicon/apple-icon-60x60.png">
+        <link rel="apple-touch-icon" sizes="72x72" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/favicon/apple-icon-72x72.png">
+        <link rel="apple-touch-icon" sizes="76x76" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/favicon/apple-icon-76x76.png">
+        <link rel="apple-touch-icon" sizes="114x114" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/favicon/apple-icon-114x114.png">
+        <link rel="apple-touch-icon" sizes="120x120" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/favicon/apple-icon-120x120.png">
+        <link rel="apple-touch-icon" sizes="144x144" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/favicon/apple-icon-144x144.png">
+        <link rel="apple-touch-icon" sizes="152x152" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/favicon/apple-icon-152x152.png">
+        <link rel="apple-touch-icon" sizes="180x180" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/favicon/apple-icon-180x180.png">
+        <link rel="icon" type="image/png" sizes="192x192"  href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/favicon/android-icon-192x192.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/favicon/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="96x96" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/favicon/favicon-96x96.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/favicon/favicon-16x16.png">
+        <meta name="msapplication-TileColor" content="#ffffff">
+        <meta name="msapplication-TileImage" content="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/favicon/ms-icon-144x144.png">
+        <meta name="theme-color" content="#ffffff">
+        <!-- Bootstrap CSS -->
+        <?php if (isset(\Yii::$app->params['applicationEnv']) && \Yii::$app->params['applicationEnv'] === 'PROD'): ?>
+            <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/deploy/app.min.css?rel=<?= Yii::$app->params['cacheBustingTimestamp']?>" />
+        <?php endif; ?>
+        
+        <style type="text/css">
+            body {
+                background: #eeeeee none repeat scroll 0 0;
+                font-family: 'NunitoSemiBold', Arial, sans-serif;
+                font-size: 14px;
+            }
+            .header {
+                background: #ffffff none repeat scroll 0 0;
+                border-bottom: 2px solid rgba(0,0,0,0.15);
+                padding: 15px;
+                text-align: center;
+            }
+            .header .logo {
+                max-width: 320px;
+            }
+            .body-content__wrapper {
+                background: #fff none repeat scroll 0 0;
+                -webkit-box-shadow: 0px 0px 47px -8px rgba(0,0,0,0.4);
+                -moz-box-shadow: 0px 0px 47px -8px rgba(0,0,0,0.4);
+                -ms-box-shadow: 0px 0px 47px -8px rgba(0,0,0,0.4);
+                box-shadow: 0px 0px 47px -8px rgba(0,0,0,0.4);
+                -webkit-border-radius: 6px;
+                -moz-border-radius: 6px;
+                -ms-border-radius: 6px;
+                border-radius: 6px;
+                margin: 2.5rem 0;
+                padding: 2.25rem
+            }
+            .body-content__wrapper .main-title{
+                color: #023e86;
+                font-size: 22px;
+                line-height: 2.1rem;
+            }
+            .body-content__wrapper .table-customized {
+                border: 1px solid #dee2e6;
+            }
+            .body-content__wrapper .table-customized th {
+                background: #f7f7f7 none repeat scroll 0 0;
+                font-family: 'NunitoExtraBold', Arial, sans-serif;
+            }
+            .body-content__wrapper .table-customized .total-highlight {
+                background: #f4e6d8 none repeat scroll 0 0;
+                font-family: 'NunitoExtraBold', Arial, sans-serif;
+            }
+            .body-content__wrapper .filters ul {
+                list-style: none;
+                padding: 0px;
+                display: -webkit-box;
+                display: -moz-box;
+                display: -ms-flexbox;
+                display: -webkit-flex;
+                display: flex;
+                margin: 0 -10px;
+            }
+
+            .body-content__wrapper .filters ul li {
+                flex: 1 0 auto;
+                margin: 0 10px;
+            }
+            .body-content__wrapper .filters ul li .form-group .form-control:focus {
+                box-shadow: none;
+            }
+            .body-content__wrapper .filters ul li.action-btn {
+                max-width: 150px;
+            }
+            .body-content__wrapper .filters ul li.action-btn .button {
+                background: #023e86 none repeat scroll 0 0;
+                width: 100%;
+                border: none;
+                color: #ffffff;
+                -webkit-border-radius: 4px;
+                -moz-border-radius: 4px;
+                -ms-border-radius: 4px;
+                border-radius: 4px;
+                height: 38px;
+                cursor: pointer;
+            }
+            @media screen and (max-width: 567px) {
+                .body-content__wrapper .filters ul {
+                    -webkit-flex-direction: column;
+                    -moz-flex-direction: column;
+                    -ms-flex-direction: column;
+                    flex-direction: column;
+                    -webkit-box-orient: vertical;
+                    -moz-box-orient: vertical;
+                    -ms-box-orient: vertical;
+                    box-orient: vertical;
+                }
+                .body-content__wrapper .filters ul li.action-btn {
+                    max-width: 100%;
+                    margin-bottom: 20px; 
+                }
+            }
+        </style>
+        <?php $this->head() ?>
+    </head>
+    <body>
+        <?php $this->beginBody() ?>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12 p-0">
+                    <div class="header">
+                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main.png" alt="NIOS-logo" class="img-fluid logo" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="body-content__wrapper">
+                        <h1 class="main-title">Study Center wise admission data status</h1>
+                        <div class="filters">
+                            <form action="<?= \yii\helpers\Url::toRoute(['auth/study-center-wise-report']) ?>" method="get" id="study-center-wise-report">
+                            <ul>
+                                <li>
+                                    <div class="form-group">
+                                        <select name="regional" class="form-control">
+                                            <option value="">All Regional</option>
+                                            <?php foreach ($rcList as $code => $rcName): ?>
+                                                <option value="<?= $code ?>" <?= (isset($queryParams['regional']) && $queryParams['regional'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
+                                            <?php endforeach; ?>
+                                        </select>                
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="form-group">
+                                        <select name="stream" class="form-control">
+                                            <option value="">All Stream</option>
+                                            <option value="<?= \common\models\Stream::STREAM_1CODE ?>" <?= (isset($queryParams['stream']) && $queryParams['stream'] == \common\models\Stream::STREAM_1CODE) ? 'selected' : '' ?>>Stream 1</option>
+                                            <option value="<?= \common\models\Stream::STREAM_2CODE ?>" <?= (isset($queryParams['stream']) && $queryParams['stream'] == \common\models\Stream::STREAM_2CODE) ? 'selected' : '' ?>>Stream 2</option>
+                                        </select>                
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="form-group">
+                                        <select name="course" class="form-control">
+                                            <option value="">Select Course</option>
+                                            <option value="<?= \common\models\Course::SECONDARY ?>" <?= (isset($queryParams['course']) && $queryParams['course'] == \common\models\Course::SECONDARY) ? 'selected' : '' ?>>Secondary</option>
+                                            <option value="<?= \common\models\Course::SENIOR_SECONDARY ?>" <?= (isset($queryParams['course']) && $queryParams['course'] == \common\models\Course::SENIOR_SECONDARY) ? 'selected' : '' ?>>Senior Secondary</option>
+                                        </select>                
+                                    </div>
+                                </li>
+                                <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute(['auth/study-center-wise-report']) ?>" class="btn button blue">Reset</a></li>
+                                <li><p><?= date('d-M-Y H:i:s') ?></p></li>
+                            </ul>
+                            </form>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table-customized table-bordered table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>SR NO.</th>
+                                        <th>STUDY CENTER</th>
+                                        <th>REGIONAL CENTER</th>
+                                        <th>APPROVED</th>
+                                        <th>PROVISIONAL APPROVED</th>
+                                        <th>TOTAL</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <?php 
+                                    if(!empty($records)):
+                                    $count = 1;
+                                    $grandTotal = [];
+                                    foreach ($records as $key => $record): 
+                                        $grandTotal['total'] = (isset($grandTotal['total'])) ? $grandTotal['total'] +  $record['total'] : $record['total'];
+                                        $grandTotal['approved'] = (isset($grandTotal['approved'])) ? $grandTotal['approved'] +  $record['approved'] : $record['approved'];
+                                        $grandTotal['provisionalApproved'] = (isset($grandTotal['provisionalApproved'])) ? $grandTotal['provisionalApproved'] +  $record['provisionalApproved'] : $record['provisionalApproved'];
+                                    ?>
+                                    <tr>
+                                        <td align="right"><?= $count++; ?></td>
+                                        <td><?= $record['study_center']; ?></td>
+                                        <td align="right"><?= $record['regional'].'-'.$rcList[$record['regional']]; ?></td>
+                                        <td align="right"><?= $record['approved']; ?></td>
+                                        <td align="right"><?= $record['provisionalApproved']; ?></td>
+                                        <td align="right"><?= $record['total']; ?></td>
+                                    </tr>
+                                    <?php 
+                                        endforeach; 
+                                    ?>
+                                    <?php if(isset($nonAllocated['total'])&& !empty($nonAllocated['total'])): ?>
+                                    <tr>
+                                        <td colspan="3" align="center"><strong>Non-Allocated Study Center</strong></td>
+                                        <td align="right">0</td>
+                                        <td align="right">0</td>
+                                        <td align="right"><?= $nonAllocated['total'] ?></td>
+                                    </tr>
+                                    <?php 
+                                        $grandTotal['total'] =  ($grandTotal['total'] + $nonAllocated['total']);
+                                        endif; 
+                                    ?>
+                                    <tr>
+                                        <td colspan="3" align="center" class="total-highlight"><strong>TOTAL</strong></td>
+                                        <td align="right" class="total-highlight"><?= $grandTotal['approved'] ?></td>
+                                        <td align="right" class="total-highlight"><?= $grandTotal['provisionalApproved'] ?></td>
+                                        <td align="right" class="total-highlight"><?= $grandTotal['total'] ?></td>
+                                    </tr>
+                                    <?php else: ?>
+                                    <tr>
+                                        <td colspan="7" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
+                                    </tr>
+                                    <?php endif; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Optional JavaScript -->
+        <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+        <?php if (isset(\Yii::$app->params['applicationEnv']) && \Yii::$app->params['applicationEnv'] === 'PROD'): ?>
+            <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/deploy/app.min.js?rel=<?= Yii::$app->params['cacheBustingTimestamp']?>"></script>
+        <?php endif; ?>
+        <script type="text/javascript">
+            var baseHttpPath = '<?= \yii\helpers\Url::base(TRUE) ?>';
+            var staticPath = '<?= \Yii::$app->params['staticHttpPath'] ?>';
+        </script>
+        
+        <script>
+            $(document).ready(function(){
+                $('select').on('change', '', function(e){
+                    $('#study-center-wise-report').submit();
+                });
+            })
+        </script>
+        <?php $this->endBody() ?>
+    </body>
+</html>
+<?php $this->endPage() ?>
