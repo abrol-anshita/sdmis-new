@@ -1,9 +1,9 @@
 <?php
 
-namespace backend\controllers;
+namespace result\controllers;
 
 use Yii;
-use backend\models\LoginForm;
+use result\models\LoginForm;
 
 /**
  * Description of AuthController
@@ -12,7 +12,7 @@ use backend\models\LoginForm;
  */
 class AuthController extends AdminController
 {
-    
+
     /**
      * @inheritdoc
      */
@@ -32,7 +32,7 @@ class AuthController extends AdminController
             ],
         ];
     }
-    
+
     /**
      * {@inheritdoc}
      */
@@ -44,7 +44,7 @@ class AuthController extends AdminController
                 'width' => 150,
                 'height' => 70,
                 //'padding' => 20,
-                'fontFile' => Yii::getAlias('@webroot'). '/static/dist/deploy/times-new-roman.ttf',
+                'fontFile' => Yii::getAlias('@webroot') . '/static/dist/deploy/times-new-roman.ttf',
                 'fixedVerifyCode' => YII_ENV_TEST ? 'testme' : null,
             ],
         ];
@@ -56,24 +56,18 @@ class AuthController extends AdminController
      * @return string
      */
     public function actionLogin()
-    { 
+    {
         if (!Yii::$app->user->isGuest) {
             return $this->redirect(\yii\helpers\Url::toRoute('home/index'));
         }
 
         $model = new LoginForm;
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
-            if (Yii::$app->user->hasExaminerRole()) {
-                return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/index']));
-            }
-            if (Yii::$app->user->hasExamCenterRole()) {
-                return $this->redirect(\yii\helpers\Url::toRoute(['modules/exam-center/index']));
-            }
             return $this->redirect(\Yii::$app->homeUrl);
         }
 
         \Yii::$app->view->params['bodyClass'] = 'login__Class';
-      
+
         return $this->render('login', [
                     'model' => $model,
         ]);
@@ -86,143 +80,7 @@ class AuthController extends AdminController
      */
     public function actionLogout()
     {
-        \Yii::$app->session->remove('niosAdmin');
         \Yii::$app->user->logout();
-
         return $this->goHome();
     }
-    
-    public function actionRcWiseReport() {
-        
-        $this->layout = false;
-        
-        $queryParams = Yii::$app->request->queryParams;
-        $params = [];
-        
-        if(isset($queryParams['stream']) && !empty($queryParams['stream'])) {
-            if($queryParams['stream'] == \common\models\Stream::STREAM_3CODE) {
-                $params['inStreamCode'] = [
-                    \common\models\Stream::STREAM_3CODE,
-                    \common\models\Stream::STREAM_4CODE
-                ];
-            }
-            else {
-                $params['streamCode'] = $queryParams['stream'];
-                if ($params['streamCode'] == 11) {
-                    $params['streamCode'] = \common\models\Stream::STREAM_1CODE;
-                    $params['blockCode'] = \common\models\Block::BLOCK_1CODE;
-                }
-                // Stream 1 Block 2
-                if ($params['streamCode'] == 12) {
-                    $params['streamCode'] = \common\models\Stream::STREAM_1CODE;
-                    $params['blockCode'] = \common\models\Block::BLOCK_2CODE;
-                }
-            }
-        }
-        
-        if(isset($queryParams['course']) && !empty($queryParams['course'])) {
-            $params['courseCode'] = $queryParams['course'];
-        }
-        
-        if(isset($queryParams['column']) && !empty($queryParams['column'])) {
-            $params['orderBy'] = $queryParams['column'];
-            $params['orderDirection'] = ($queryParams['order'] == 'SORT_ASC') ? SORT_ASC : SORT_DESC;
-        }
-        else {
-            $params['orderBy'] = ['approved_percentage' => SORT_ASC];
-        }
-            
-        $records = \common\models\Student::getStudentGroupByRegion($params);
-        //echo '<pre>'; print_r($records);die;
-        unset($params['orderBy']);
-        // student count regional not allocated
-        $params['isNullRegional'] = TRUE;
-        $nonAllocated = \common\models\Student::getTotalStudents($params);
-        
-        return $this->render('rc-wise-report.php', [
-            'records' => $records,
-            'nonAllocated' => $nonAllocated
-        ]);
-    }
-    
-    /**
-     * Study Center wise counter reports
-     * @return type
-     */
-    public function actionStudyCenterWiseReport() {
-        
-        $this->layout = false;
-        
-        $queryParams = Yii::$app->request->queryParams;
-        $params = [];
-        
-        if(isset($queryParams['stream']) && !empty($queryParams['stream'])) {
-            $params['streamCode'] = $queryParams['stream'];  
-        }
-        else {
-            $params['inStreamCode'] = [
-                \common\models\Stream::STREAM_1CODE,
-                \common\models\Stream::STREAM_2CODE
-            ];
-        }
-        if(isset($queryParams['course']) && !empty($queryParams['course'])) {
-            $params['courseCode'] = $queryParams['course'];
-        }
-        if(isset($queryParams['regional']) && !empty($queryParams['regional'])) {
-            $params['regionalCodeStudent'] = $queryParams['regional'];
-        }
-            
-        $records = \common\models\Student::getStudentGroupByStudyCenter($params);
-        
-        // student count regional not allocated
-        $params['isNullStudyCenter'] = TRUE;
-        
-        $nonAllocated = \common\models\Student::getTotalStudents($params);
-        return $this->render('sc-wise-report.php', [
-            'records' => $records,
-            'queryParams' => $queryParams,
-            'nonAllocated' => $nonAllocated
-        ]);
-    }
-    
-    public function actionRcWiseExaminationFeeReport() {
-        $records = $this->__commonRcWiseReport();
-        
-        return $this->render('rc-wise-examination-fee-report.php', [
-            'records' => $records
-        ]);
-    }
-    
-    public function actionRcWiseExaminationReport() {
-        $records = $this->__commonRcWiseReport();
-        
-        return $this->render('rc-wise-examination-fee-report.php', [
-            'records' => $records
-        ]);
-    }
-    
-    private function __commonRcWiseReport() {
-        $this->layout = false;
-        
-        $queryParams = Yii::$app->request->queryParams;
-        $params = [];
-        
-        if(isset($queryParams['course']) && !empty($queryParams['course'])) {
-            $params['courseCode'] = $queryParams['course'];
-        }
-        
-        if(isset($queryParams['column']) && !empty($queryParams['column'])) {
-            $params['orderBy'] = $queryParams['column'];
-            $params['orderDirection'] = ($queryParams['order'] == 'SORT_ASC') ? SORT_ASC : SORT_DESC;
-        }
-        else {
-            $params['orderBy'] = ['regional_code' => SORT_ASC];
-        }
-        
-        $params['StudentFeeModule'] = \common\models\StudentFee::MODULE_EXAM_FEE;
-        $params['StudentFeeStatus'] = \common\models\StudentFee::STATUS_PAID;
-        
-        return \common\models\Student::getStudentFeeGroupByRegion($params);        
-    }
-
 }

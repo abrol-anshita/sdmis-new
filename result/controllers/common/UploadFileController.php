@@ -1,13 +1,13 @@
 <?php
 
-namespace backend\controllers\common;
+namespace result\controllers\common;
 
 /**
  * Description of UploadFileController
  *
  * @author Pawan kumar
  */
-class UploadFileController extends \backend\controllers\AdminController
+class UploadFileController extends \result\controllers\AdminController
 {
 
     /**
