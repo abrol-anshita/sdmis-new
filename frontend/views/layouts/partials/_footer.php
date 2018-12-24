@@ -12,7 +12,7 @@ use yii\helpers\Url;
 <!-- End Floating section --> 
 <div id="container-floating"> 
     <div class="nd4 nds" data-toggle="tooltip" data-placement="top" data-original-title="e-Services">
-        <a href="/auth" class="letter">e-Services</a>
+        <a href="/registration/existing-eservice-registration" class="letter">e-Services</a>
     </div>
     <div class="nd3 nds" data-toggle="tooltip" data-placement="top" data-original-title="Results">
         <a href="https://results.nios.ac.in/" target="_blank" class="letter">Results</a>
