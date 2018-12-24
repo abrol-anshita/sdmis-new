@@ -1132,9 +1132,8 @@ class PaymentController extends HomeController
             'client_id' => $this->cscObj->clientId,
             'client_secret' => $this->cscObj->connectEncrypt($this->cscObj->clientSecret)
         ];        
-echo '<pre>'; print_r($postData);die;
+
         $token_resp = $this->cscObj->fetch_data($this->cscObj->tokenEndpointUrl, $postData, false);
-        echo '<pre>'; print_r($token_resp);die;
         $token_resp_data = (array) \yii\helpers\Json::decode($token_resp);
 
         $access_token = $token_resp_data && isset($token_resp_data['access_token']) ? $token_resp_data['access_token'] : false;
@@ -1221,10 +1220,8 @@ echo '<pre>'; print_r($postData);die;
             'param_1' => $this->_studentModel->name
         ];
 
-        $bconn = new BridgePGUtil();
-        $bconn->set_params($requestedParams);
-        $encText = $bconn->get_parameter_string();
-        $frac = $bconn->get_fraction();
+        $encText = $this->cscObj->get_parameter_string();
+        $frac = $this->cscObj->get_fraction();
 
         // Create Order In Table while generate transaction
         $transactionData = [
@@ -1256,9 +1253,8 @@ echo '<pre>'; print_r($postData);die;
      */
     public function actionCscWalletSuccess()
     {
-        
-        $bconn = new BridgePGUtil ();
-        $bridge_message = $bconn->get_bridge_message();
+        $this->_setCscConfig(\common\models\StudentFee::PAYMENT_MODE_CSC_WALLET);
+        $bridge_message = $this->cscObj->get_bridge_message();
         $finalParams = explode('|', $bridge_message);
         
         //breack with pipe operators

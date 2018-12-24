@@ -413,5 +413,11 @@ class CscWallet extends Component
         $dec = @mcrypt_encrypt(MCRYPT_RIJNDAEL_128, $key, $ptext, MCRYPT_MODE_CBC, $iv);
         return bin2hex($dec);
     }
+    
+    public function createTransactionId()
+    {
+        // Generate random transaction id
+        return substr(hash('sha256', mt_rand() . microtime()), 0, 20);
+    }
 
 }

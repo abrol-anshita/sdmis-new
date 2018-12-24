@@ -454,7 +454,7 @@ $form = ActiveForm::begin([
                                         </label>
                                     </div>
                                 </li>
-                                <?php //if(Yii::$app->student->identity->id == '588408'): ?>
+                                <?php if(Yii::$app->student->identity->id == '588408'): ?>
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
@@ -463,7 +463,7 @@ $form = ActiveForm::begin([
                                         </label>
                                     </div>
                                 </li>
-                                <?php //endif; ?>
+                                <?php endif; ?>
                             </ul>
 
                             <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>

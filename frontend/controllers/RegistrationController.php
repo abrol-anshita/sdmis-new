@@ -386,7 +386,7 @@ class RegistrationController extends AppController {
         $studentDocuments = \common\models\StudentDocument::getDocuments($this->studentId);
         $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($this->studentId);
         if ($this->_studentModel->pay_status != 1) {
-            //$fees = \common\models\StudentFee::calculateStudentFees();
+            $fees = \common\models\StudentFee::calculateStudentFees();
         }
         $studentFees = \common\models\StudentFee::getStudentFees();
         return $this->render('_review', [
