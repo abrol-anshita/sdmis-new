@@ -1,0 +1,149 @@
+/* Counter section
+================================ */
+.counters__wrapper {
+    &__main {
+        @include flexbox();
+        margin: 0 -10px;
+        flex-wrap:wrap;
+        &--tile {
+            flex: 1 0 calc(#{$viewportSize} / 4 - 20px);
+            background: $white none repeat scroll 0 0;
+            @include border-radius(2px);
+            @include box-shadow(0 1px 2px rgba($zblack, 0.1));
+            margin: 10px;
+            @media #{$media-desktop} {
+                flex: 1 0 calc(#{$viewportSize} / 2 - 20px);
+            }
+            @media #{$media-tablet} {
+                flex: 1 0 calc(#{$viewportSize} - 20px);
+                max-width: calc(#{$viewportSize} - 20px);
+            }
+            > a, .box { 
+                @include flexbox();
+                @include align-items(center);
+                height: $viewportSize;
+            }
+            &--icon {
+                @include flexbox();
+                @include align-items(center);
+                @include justify-content(center);
+                height: $viewportSize;
+                @include border-radius(2px 0 0 2px);
+                width: 80px;
+                span {
+                    color: $white;
+                    font-size: ($baseFontSize * 2) - 2;
+                }
+                @media screen and (min-width : 1200px) and (max-width : 1282px) {
+                    width: 60px;
+                }
+            }
+            &--content {
+                @include flexbox();
+                @include flex-direction(column,vertical);
+                width: calc(#{$viewportSize} - 80px);
+                @media screen and (min-width : 1200px) and (max-width : 1282px) {
+                    width: calc(#{$viewportSize} - 60px); 
+                }
+                .title {
+                    color: $zblack;
+                    font-family: $primarybold;
+                    font-size: ($baseFontSize * 1) + 1;
+                    letter-spacing: 1px;
+                    @media screen and (min-width : 1200px) and (max-width : 1282px) {
+                        font-family: $baseFontSize;
+                    }
+                    &__wrap {
+                        position: relative;
+                        @include flexbox();
+                        @include align-items(center);
+                        @include justify-content(space-between);
+                        @include padding(10px);
+                        &:after {
+                            content: '';
+                            height: 2px;
+                            left: 0;
+                            display: block;
+                            width: 50px;
+                            top: 0;
+                            position: absolute;
+                            @include border-radius(0px 2px 2px 0px);
+                        }
+                    }
+                }
+                .counter {
+                    font-size: ($baseFontSize * 1) + 6;
+                    @include padding(10px);
+                }
+            }
+            &.clr1 {
+                a, .box {
+                    .counters__wrapper__main--tile {
+                        &--icon {
+                            background: #fd9309 none repeat scroll 0 0;
+                        }
+                        &--content {
+                            .title__wrap:after {
+                                background: #fd9309 none repeat scroll 0 0;
+                            }
+                            .title__wrap .link {
+                                color: #fd9309;
+                            }
+                        }
+                    }
+                }
+            }
+            &.clr2 {
+                a, .box {
+                    .counters__wrapper__main--tile {
+                        &--icon {
+                            background: #4ba750 none repeat scroll 0 0;
+                        }
+                        &--content {
+                            .title__wrap:after {
+                                background: #4ba750 none repeat scroll 0 0;
+                            }
+                            .title__wrap .link {
+                                color: #4ba750;
+                            }
+                        }
+                    }
+                }
+            }
+            &.clr3 {
+                a, .box {
+                    .counters__wrapper__main--tile {
+                        &--icon {
+                            background: #e73c3a none repeat scroll 0 0;
+                        }
+                        &--content {
+                            .title__wrap:after {
+                                background: #e73c3a none repeat scroll 0 0;
+                            }
+                            .title__wrap .link {
+                                color: #e73c3a;
+                            }
+                        }
+                    }
+                }
+            }
+            &.clr4 {
+                a, .box {
+                    .counters__wrapper__main--tile {
+                        &--icon {
+                            background: #09b3ca none repeat scroll 0 0;
+                        }
+                        &--content {
+                            .title__wrap:after {
+                                background: #09b3ca none repeat scroll 0 0;
+                            }
+                            .title__wrap .link {
+                                color: #09b3ca;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }  
+} 

@@ -1,0 +1,163 @@
+/* Calendar section
+================================ */
+/* Calendar section
+================================ */
+.is__calendar {
+    background: $white none repeat scroll 0 0;
+    @include padding(20px);
+    &-view {
+        &__header {
+            @include flexbox();
+            @include justify-content(space-between);
+            @include align-items(center);
+            &--ls {
+                font-size: ($baseFontSize * 1) + 4;
+                font-family: $primarybold;
+            }
+            &--rs {
+                @include flexbox();
+                @include align-items(center);
+                &--arrows {
+                    span {
+                        background: darken($white,5%) none repeat scroll 0 0;
+                        @include padding(5px 10px);
+                        display: inline-block;
+                        cursor: pointer;
+                        margin: 0 2px;
+                    }
+                }
+            }
+        }
+        &__scrollable {
+            overflow-x: auto;
+        }
+        &__list {
+            margin-top: 5px;
+            margin-bottom: 30px;
+            @media #{$media-ipadSmall} { 
+                min-width: 700px;
+            }
+            &--days, &--days-count {
+                ul {
+                    @include flexbox();
+                    flex-wrap: wrap;
+                    li {
+                        flex: 0 0 #{$viewportSize / 7};
+                        text-align: center;
+                        border: 1px solid darken($white,5%);
+                        position: relative;
+                        @include flexbox();
+                        @include align-items(center);
+                        @include justify-content(center);
+                        height: 90px;
+                        a {
+                            @include flexbox();
+                            @include align-items(center);
+                            @include justify-content(center);
+                            /*                            height: 90px;
+                                                        @include padding(15px 10px);*/
+                            background: $white none repeat scroll 0 0;
+                            font-size: ($baseFontSize * 1) + 4;
+                            position: relative;
+                            .badge-area {
+                                position: absolute;
+                                bottom: 8px;
+                                text-align: center;
+                                max-width: 70%;
+                                width: $viewportSize;
+                                left: 50%;
+                                @include translate(-50%,0);
+                                @include border-radius(4px);
+                                @include padding(3px 8px);
+                                font-size: ($baseFontSize * 1) - 2;
+                                line-height: 1;
+                                background: $blue none repeat scroll 0 0; 
+                                display: block;
+                                white-space: nowrap;
+                                color: $white;
+                                overflow: hidden;
+                                text-overflow: ellipsis;
+                            }
+                        }
+                        &.disabled, &.disabled a {
+                            background: darken($white,8%) none repeat scroll 0 0;
+                            cursor: not-allowed;
+                        }
+                        &.active, &.active a {
+                            /*                            background: lighten($green,8%) none repeat scroll 0 0;
+                                                        color: $white;*/ 
+                        }
+                        &.active {
+                            a {
+                                background: lighten($green,5%) none repeat scroll 0 0;
+                                border: 2px solid darken($green,8%);
+                                border-radius: 100%; 
+                                width: 40px; 
+                                height: 40px;
+
+                                &:hover, &:focus {
+                                    border-color: lighten($green,8%);
+                                }
+                            }
+                            /*                            &:after {
+                                                            content:'';
+                                                            display: block;
+                                                            width: 40px;
+                                                            height: 4px;
+                                                            background: lighten($green,8%) none repeat scroll 0 0;
+                                                            position: absolute;
+                                                            bottom: 10px;
+                                                            left: 0;
+                                                        }*/
+                            &.date--selected {
+                                background: darken($green,5%) none repeat scroll 0 0; 
+                                color: $white;
+                                /*                                a {
+                                                                    
+                                                                    color: white; 
+                                                                    &:after { 
+                                                                        display: none; 
+                                                                    }
+                                                                }*/
+                            } 
+                        } 
+
+                        &:hover {
+                            cursor: pointer;
+                            a {
+                                border-color: darken($green,8%);
+                            }
+                        }
+                    }
+                }
+            }
+            &--days {
+                ul li {
+                    background: $blue2 none repeat scroll 0 0;
+                    border-color: $blue2;
+                    color: $white;
+                    @include padding(12px 10px);
+                }
+            }
+            &--days-count {
+                &.withCircle {
+                    ul {
+                        li { 
+                            &.bg-success {
+                                background: #8ec577 none repeat scroll 0 0;
+                                a {
+                                    width: 40px;
+                                    height: 40px;
+                                    background: #8ec577 none repeat scroll 0 0; 
+                                    border-radius: 100%;
+                                    line-height: 3.6; 
+                                    color: $white;  
+                                }
+                            }
+                        }
+                    }
+                } 
+            }
+        }
+    }
+}
