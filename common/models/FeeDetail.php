@@ -63,8 +63,9 @@ class FeeDetail extends BaseFeeDetail
     const PUBLIC_EXAM_LATE_FEE_DAYS = 7;
     
     const PUBLIC_EXAM_RECHECK_FEE_PER_SUBJECT = 300;
-    const PUBLIC_EXAM_REVAL_FEE_PER_SUBJECT = 300;
+    const PUBLIC_EXAM_REVAL_FEE_PER_SUBJECT = 800;
     
+    //recheck : 300 : reval - 800
     
     /**
      * @inheritdoc
