@@ -1937,7 +1937,7 @@ class RegistrationForm extends \yii\base\Model {
     
     public function validateExamCenter($studentModel)
     {
-        if(empty($studentModel) || $studentModel->existing_learner == Student::IS_EX_SERVICEMAN_NO){
+        if(empty($studentModel) || $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES){
             if($studentModel->is_result == Student::IS_RESULT_BLOCKED_YES){
                 throw new \components\exceptions\AppException('SUBJECT AND DATE SELECTION IS ACTIVATED AFTER OCT-2018 RESULT DECLARATION');
             }

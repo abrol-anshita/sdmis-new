@@ -4,6 +4,7 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\helpers\ArrayHelper;
 use yii\bootstrap\ActiveForm;
+use common\models\Student;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
@@ -25,7 +26,7 @@ $form = ActiveForm::begin([
                 <div class="is__review-container">
 
                     <?php 
-                    if (\yii\helpers\ArrayHelper::isIn(Yii::$app->student->identity->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE])) { ?>
+                    if (Student::isOndemandEligible(Yii::$app->student->identity->id)) { ?>
                         <div class="is__review-section highlighted--link">
                             <?php 
                             if(!empty($studentExamCentes)):

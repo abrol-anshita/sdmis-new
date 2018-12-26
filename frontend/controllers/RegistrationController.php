@@ -1297,7 +1297,7 @@ class RegistrationController extends AppController {
             return $this->redirect(['home']);
         }
         
-        if (!\yii\helpers\ArrayHelper::isIn($this->_studentModel->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE])) {
+        if (!Student::isOndemandEligible(Yii::$app->student->identity->id)) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
         
@@ -1337,7 +1337,7 @@ class RegistrationController extends AppController {
     }
     
     public function actionBookExamDate($subjectCode) {
-        if (!\yii\helpers\ArrayHelper::isIn($this->_studentModel->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE])) {
+        if (!Student::isOndemandEligible(Yii::$app->student->identity->id)) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
         
