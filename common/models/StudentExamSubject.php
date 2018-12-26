@@ -106,8 +106,7 @@ class StudentExamSubject extends BaseStudentExamSubject
         $studentModel = Student::findById($studentId);
         
         if ($studentModel['stream_code'] == Stream::STREAM_1CODE) {
-            if ($studentModel['pay_status'] == Student::PAY_STATUS_UNPAID 
-                    || !in_array($studentModel['application_status'], 
+            if (!in_array($studentModel['application_status'], 
                             [Student::APPLICATION_STATUS_APPROVED, 
                                 Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
                 return false;
@@ -121,8 +120,7 @@ class StudentExamSubject extends BaseStudentExamSubject
             return false;
         }
         elseif ($studentModel['stream_code'] == Stream::STREAM_2CODE) {
-            if ($studentModel['pay_status'] == Student::PAY_STATUS_UNPAID 
-                    || !in_array($studentModel['application_status'], 
+            if (!in_array($studentModel['application_status'], 
                             [Student::APPLICATION_STATUS_APPROVED, 
                                 Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
                 return false;
