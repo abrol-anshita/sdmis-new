@@ -14,15 +14,12 @@ $deliveryTypeArr = \common\models\Eservice::getDeliveryType();
     <div class="page-main-content">
        
     <section class="container" >
-        <section class="widget__wrapper">
-            <div class="is__review-container">
-                <div class="fullwidth">
-                    <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?> 
-                        <a class="button blue pull-left small" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
-                    <?php endif; ?>
-                </div>
-            </div>
-        </section>
+         <?php if (!empty(\Yii::$app->session->has('viewUrl'))): ?> 
+         <div class="fullwidth">
+                <a class="button blue pull-right small" href="<?= \Yii::$app->session->get('viewUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
+         </div> 
+        <?php endif; ?>
+       
         <div class="content-wrap">
         
             <div class ="row">
