@@ -44,13 +44,43 @@ $this->title = 'Exam Fee Receipt';
                                                                 <?php endforeach; ?>
                                                             <?php endif; ?>
                                                         </td>   
-                                                    </tr> 
-                                                    <tr>
-                                                        <td><strong>Total Fee Paid</strong></td>
-                                                        <?php if(!empty($studentExamFee)): ?>
-                                                            <td><?= !empty($studentExamFee['totalFees']) ? $studentExamFee['totalFees'] : ''; ?></td>
-                                                        <?php endif;?>
                                                     </tr>
+                                                    <?php if(!empty($studentExamFee)): ?>
+                                                        <tr>
+                                                            <td><strong>Exam Fee Details</strong></td>
+                                                            <td>
+                                                                <table class="table table-bordered table-responsive">
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td>
+                                                                                Total Exam Fee
+                                                                            </td>
+                                                                            <td align="right">
+                                                                                <?= !empty($studentExamFee['examFees']) ? $studentExamFee['examFees'] : ''; ?>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td>
+                                                                                Online Processing Fee
+                                                                            </td>
+                                                                            <td align="right">
+                                                                                <?= !empty($studentExamFee['applicationFees']) ? (int)$studentExamFee['applicationFees'] : ''; ?>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td>
+                                                                                Total Fees
+                                                                            </td>
+                                                                            <td align="right">
+                                                                                <?= !empty($studentExamFee['totalFees']) ? (int)$studentExamFee['totalFees'] : ''; ?>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                    
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                    <?php endif;?>
                                                     <tr>
                                                         <td><strong>Application Status</strong></td>  
                                                         <td>Examination Fee Confirmed</td>  
