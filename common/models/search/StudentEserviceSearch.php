@@ -28,6 +28,7 @@ class StudentEserviceSearch extends StudentEservice {
     public $block_code;
     public $stream_code;
     public $student_id;
+    public $request_year;
     
     
     public $approved = FALSE;
@@ -36,7 +37,7 @@ class StudentEserviceSearch extends StudentEservice {
      */
     public function rules() {
         return [
-            [['eservice_id', 'status', 'delivery_mode', 'academic_year_code', 'stream_code', 'block_code', 'course_code'], 'integer'],
+            [['eservice_id', 'status', 'delivery_mode', 'academic_year_code', 'stream_code', 'block_code', 'course_code', 'request_year'], 'integer'],
             [['created_on', 'request_id','from_date', 'to_date'], 'safe'],
             [['reference_no', 'enrollment_no', 'student_name'], 'string'],
         ];
@@ -81,6 +82,10 @@ class StudentEserviceSearch extends StudentEservice {
             $query->andWhere('student_eservice.created_on <= :toDate', [':toDate' => $toDate]);
         }
         
+        if(!empty($this->request_year)){
+            $query->andWhere(new \yii\db\Expression('FROM_UNIXTIME(student_eservice.created_on,"%Y")').'= :createdAt', [':createdAt' =>$this->request_year]);
+        }
+        
         $query->andFilterWhere([
             'student.academic_year_code' => $this->academic_year_code,
             'student.course_code' => $this->course_code,
@@ -91,7 +96,7 @@ class StudentEserviceSearch extends StudentEservice {
             'student.reference_no' => $this->reference_no,
             'student.stream_code' => $this->stream_code,
             'eservice_id' => $this->eservice_id,
-            'student_id' => $this->student_id
+            'student_id' => $this->student_id,
             
         ]);
         

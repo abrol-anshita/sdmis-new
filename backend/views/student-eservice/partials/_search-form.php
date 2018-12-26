@@ -36,23 +36,23 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                    $statusArr, ['class' => 'chzn-select', 'prompt' => 'Select Status']
+                    $statusArr, ['class' => 'chzn-select', 'prompt' => 'Select Request Status']
                     )->label(FALSE);
             ?>
         </li>
-<!--        <li>
+       <li>
             <?php
-            $statusArr = common\models\Eservice::getDeliveryType()
+            $requestYears = common\models\StudentEservice::getRequestYears()
             ?>
             <?=
-                    $form->field($model, 'delivery_mode', [
+                    $form->field($model, 'request_year', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                    $statusArr, ['class' => 'chzn-select', 'prompt' => 'Select Delivery Mode']
+                    $requestYears, ['class' => 'chzn-select', 'prompt' => 'Select Request Year']
                     )->label(FALSE);
             ?>
-        </li>-->
+        </li>
         <li>
             <?=
             $form->field($model, 'from_date')->textInput([

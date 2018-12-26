@@ -591,5 +591,12 @@ class StudentEservice extends BaseStudentEservice
         $address->std_code = $newDetails->std_code;
         $address->save();
     }
+    
+    public static function getRequestYears(){
+        $temp = array();
+        $temp['2018'] = '2018';
+        $temp['2019'] = '2019';
+        return $temp;
+    }
 
 }
