@@ -193,21 +193,17 @@ class RegistrationController extends AppController {
             $model->is_nepia = Yii::$app->session->get('is_nepia');
             $model->command_id = Yii::$app->session->get('command_id');
             $model->other_identity_name = Yii::$app->session->get('other_identity_name');
-            if($model->is_nepia == 1){
+            $model->academic_year = \common\models\AcademicYear::getActiveAcademicYearCode();;
+            if($model->is_nepia == Student::IS_NEPIA_YES || $model->is_jail == Student::IS_JAIL_YES){
                 $model->email_verified = 1;
                 $model->mobile_verified = 1;
             }
             
-            if($model->is_jail == 1){
-                $model->email_verified = 1;
-                $model->mobile_verified = 1;
-            }
-            
-            if($model->existing_learner == 1){
+            if($model->existing_learner == Student::IS_EXISTING_LEARNER_YES){
                 $model->loadExistingData();
             }
         }
-        if($model->existing_learner == 1){
+        if($model->existing_learner == Student::IS_EXISTING_LEARNER_YES){
             $model->scenario = RegistrationForm::SCENARIO_EXISTING_LEARNER;
         } else {
             $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP;
@@ -217,7 +213,7 @@ class RegistrationController extends AppController {
             $model->load(Yii::$app->request->post());
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();
-                if($model->existing_learner == 1){
+                if($model->existing_learner == Student::IS_EXISTING_LEARNER_YES){
                     return $this->redirect(['subject']);
                 }
                 return $this->redirect(['optional-detail']);

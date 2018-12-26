@@ -584,6 +584,7 @@ class RegistrationForm extends \yii\base\Model {
         $this->is_army_ward = $studentModel['is_army_ward'];
         $this->other_identity_name = $studentModel['other_docname'];
         $this->is_self_certificate = $studentModel['is_self_certificate'];
+        $this->academic_year = $studentModel['academic_year_code'];
     }
     
     public function loadAddressDetails($studentId)
@@ -663,6 +664,29 @@ class RegistrationForm extends \yii\base\Model {
         
         $this->aadhaar_no = $studentData['AADHAAR'];
         $this->regional_code = '1'.substr($studentData['REGION'], -2);
+        $result1 = substr($this->enrolment_no, 0,2);
+        if($result1 == '92'){
+            $this->stream_code = Stream::STREAM_2CODE;
+            $this->block_code = \common\models\Block::STREAM_2_BLOCK;
+        }elseif ($result1 == '93') {
+            $this->stream_code = Stream::STREAM_2CODE;
+            $result2 = substr($this->enrolment_no,-3);
+            $this->block_code = \common\models\Block::STREAM_2_BLOCK;
+            if($result2 <= 500){
+                $this->block_code = \common\models\Block::STREAM_1BLOCK_1_CODE;
+            }else{
+                $this->block_code = \common\models\Block::STREAM_1BLOCK_2_CODE;
+            }
+        }else{
+            $this->stream_code = Stream::STREAM_1CODE;
+            $result2 = substr($this->enrolment_no,-3);
+            if($result2 <= 500){
+                $this->block_code = \common\models\Block::STREAM_1BLOCK_1_CODE;
+            }else{
+                $this->block_code = \common\models\Block::STREAM_1BLOCK_2_CODE;
+            }
+        }
+        $this->academic_year = $studentData['YEAR'];
     }
     
     public function loadExistingExamData($enrollmentNo, $type = null)
@@ -812,6 +836,7 @@ class RegistrationForm extends \yii\base\Model {
         $student->is_army_ward = $this->is_army_ward;
         $student->other_docname = $this->other_identity_name;
         $student->is_self_certificate = $this->is_self_certificate;
+        $student->academic_year_code = $this->academic_year;
         if(empty($student->other_docname)){
             $student->other_docname = NULL;
         }
@@ -854,18 +879,19 @@ class RegistrationForm extends \yii\base\Model {
         
         if (empty($student->guid)) {
             $student->is_ftl = 1;
-            if($student->existing_learner == 1){
+            if($student->existing_learner == Student::IS_EXISTING_LEARNER_YES){
                 $student->form_step = 2;
             }else{
                 $student->form_step = 1;
             }
             $password = Yii::$app->security->generateRandomString(8);
             $student->setPassword($password);
-            $student->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(); //Yii::$app->security->generateRandomString(6)
-            
+            if($this->existing_learner != Student::IS_EXISTING_LEARNER_YES){
+                $student->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(); //Yii::$app->security->generateRandomString(6)
+            }
         }
         if($student->form_step < 1){
-            if($student->existing_learner == 1){
+            if($student->existing_learner == Student::IS_EXISTING_LEARNER_YES){
                 $student->form_step = 2;
             }else{
                 $student->form_step = 1;

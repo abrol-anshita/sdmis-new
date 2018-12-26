@@ -12,11 +12,11 @@ $filled_state = Yii::$app->session->get('filled_state');
 $disableClassEl = '';
 $disableClass = '';
 $disableClassAddr = '';
-$disableClassEl = $model->existing_learner == Student::IS_EXISTING_LEARNER_YES ? 'disabled' : '';
+$disableClassEl = $model->existing_learner == Student::IS_EXISTING_LEARNER_YES ? ' disabled' : '';
 if($model->is_nepia != Student::IS_NEPIA_YES && $model->is_jail != Student::IS_JAIL_YES){
-    $disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? 'disabled' : '';
+    $disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? ' disabled' : '';
 }
-$disableClassAddr = !empty($model->same_as_permanent_address) ? 'disabled' : '';
+$disableClassAddr = !empty($model->same_as_permanent_address) ? ' disabled' : '';
 $courseCode = Yii::$app->student->isGuest ? Yii::$app->session->get('course_code') : Yii::$app->student->identity->course_code;
 $streamCode = Yii::$app->student->isGuest ? Yii::$app->session->get('stream_code') : Yii::$app->student->identity->stream_code;
 $blockCode = Yii::$app->student->isGuest ? Yii::$app->session->get('block_code') : Yii::$app->student->identity->block_code;
@@ -146,9 +146,12 @@ $form = ActiveForm::begin([
                                         <?= $form->field($model, 'mobile_verified')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'stream_code')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'block_code')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'academic_year')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'state_code')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'course_code')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'existing_learner')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'enrolment_no')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'reference_no')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'identity_type')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'identity_no')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'is_nepia')->hiddenInput()->label(false); ?>
