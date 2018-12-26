@@ -29,7 +29,7 @@ use yii\helpers\Url;
                             <?php if (Yii::$app->student->isGuest) { ?>
                             <a href="https://sdmisadmin.nios.ac.in/auth/login" target="_blank" class="user-info">
                                 <span class="icon fa fa-user"></span>
-                                <div class="title">Official Login</div>
+                                <div class="title">AI / Official Login</div>
                             </a>
                             <a href="<?= Url::toRoute(['/auth/login']) ?>" class="user-info">
                                 <span class="icon fa fa-user-circle"></span>

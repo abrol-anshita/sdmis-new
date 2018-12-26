@@ -62,11 +62,43 @@ $form = ActiveForm::begin([
                                                                 <?php endforeach; ?>
                                                             <?php endif; ?>
                                                         </td>   
-                                                    </tr> 
-                                                    <tr>
-                                                        <td><strong>Total Exam Fees</strong></td>  
-                                                        <td><?= $fee['totalFees']; ?></td>  
                                                     </tr>
+                                                    <?php if(!empty($fee)): ?>
+                                                        <tr>
+                                                            <td><strong>Exam Fee Details</strong></td>  
+                                                            <td>
+                                                                <table class="table table-bordered table-responsive">
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td>
+                                                                                Total Exam Fee
+                                                                            </td>
+                                                                            <td align="right">
+                                                                                <?= !empty($fee['examFees']) ? $fee['examFees'] : ''; ?>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td>
+                                                                                Online Processing Fee
+                                                                            </td>
+                                                                            <td align="right">
+                                                                                <?= !empty($fee['applicationFees']) ? (int)$fee['applicationFees'] : ''; ?>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td>
+                                                                                Total Fees
+                                                                            </td>
+                                                                            <td align="right">
+                                                                                <?= !empty($fee['totalFees']) ? (int)$fee['totalFees'] : ''; ?>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                    
+                                                                </table>
+                                                            </td>  
+                                                        </tr>
+                                                    <?php endif;?>
                                                 </tbody>
                                             </table>
                                         </div>
