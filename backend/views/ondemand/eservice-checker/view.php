@@ -6,6 +6,7 @@ $this->render('/student-eservice/view.php', [
             'url' => 'modules/eservice-verifier',
             'actionUrl' => 'ondemand/checker/view-details',
             'searchUrl' => 'ondemand/eservice-checker/index',
+            'historyUrl' => 'ondemand/eservice-checker/history',
         ]);
 ?>
 

@@ -1,0 +1,127 @@
+<div class="clearfix"></div>
+<div class="is__review-section--title has-margin-top-10"><span class="text">Eservice Additional Details </span></div> 
+ <?php if(isset($model->previous_details) || isset($model->updated_details)) : ?>
+<?php if(in_array($model->eservice_id ,array(common\models\Eservice::CHANGE_PERMANENT_ADDRESS, common\models\Eservice::CHANGE_CORRESPONDENCE_ADDRESS)) ): ?>
+           <?php $prev_details = json_decode($model->previous_details) ;
+                 $new_details = json_decode($model->updated_details) ; ?>
+                
+          <ul class="is__review-section__list">
+              <li><span class="is__review-section__list--field">Previous Details </span>
+                  <span class="is__review-section__list--detail"></span>
+              </li>
+              <li><span class="is__review-section__list--field">Updated Details</span>
+                  <span class="is__review-section__list--detail"></span>
+              </li>
+              <li><span class="is__review-section__list--field">House No </span>
+                  <span class="is__review-section__list--detail"><?= isset($prev_details->house_no) ? $prev_details->house_no : ''; ?></span>
+              </li>
+              <li><span class="is__review-section__list--field">House No </span>
+                  <span class="is__review-section__list--detail"><?= isset($new_details->house_no) ? $new_details->house_no : ''; ?></span>
+              </li>
+              <li>
+                  <span class="is__review-section__list--field">Street</span>
+                  <span class="is__review-section__list--detail"><?= isset($prev_details->street)? $prev_details->street: ''; ?></span>
+              </li>
+              <li>
+                  <span class="is__review-section__list--field">Street</span>
+                  <span class="is__review-section__list--detail"><?= isset($new_details->street)? $new_details->street: ''; ?></span>
+              </li>
+              <li>
+                  <span class="is__review-section__list--field">Village</span>
+                  <span class="is__review-section__list--detail"> <?= isset($prev_details->village)? $prev_details->village: ''; ?></span>
+              </li>
+              <li>
+                  <span class="is__review-section__list--field">Village</span>
+                  <span class="is__review-section__list--detail"> <?= isset($new_details->village)? $new_details->village: ''; ?></span>
+              </li>
+              <li>
+                  <span class="is__review-section__list--field">State</span>
+                  <span class="is__review-section__list--detail"> <?= isset($prev_details->state)? common\models\location\State::getName($prev_details->state) : ''?></span>
+              </li>
+              <li>
+                  <span class="is__review-section__list--field">State</span>
+                  <span class="is__review-section__list--detail"> <?= isset($new_details->state)? common\models\location\State::getName($new_details->state) : ''?></span>
+              </li>
+              <li>
+                  <span class="is__review-section__list--field">District </span>
+                  <span class="is__review-section__list--detail"><?= isset($prev_details->district) ? common\models\location\District::getName($prev_details->district):''; ?></span>
+              </li>
+              <li>
+                  <span class="is__review-section__list--field">District </span>
+                  <span class="is__review-section__list--detail"><?= isset($new_details->district) ? common\models\location\District::getName($new_details->district):''; ?></span>
+              </li>
+              <li>
+                  <span class="is__review-section__list--field">Pincode</span>
+                  <span class="is__review-section__list--detail"> <?= isset($prev_details->pincode) ? $prev_details->pincode : ''; ?></span>
+              </li>
+              <li>
+                  <span class="is__review-section__list--field">Pincode</span>
+                  <span class="is__review-section__list--detail"> <?= isset($new_details->pincode) ? $new_details->pincode : ''; ?></span>
+              </li>
+              <li>
+                  <span class="is__review-section__list--field">Stdcode</span>
+                  <span class="is__review-section__list--detail">   <?= isset($prev_details->std_code) ? $prev_details->std_code: ''; ?></span>
+              </li>
+              <li>
+                  <span class="is__review-section__list--field">Stdcode</span>
+                  <span class="is__review-section__list--detail">   <?= isset($new_details->std_code) ? $new_details->std_code : ''; ?></span>
+              </li>
+              <li> 
+                  <span class="is__review-section__list--field">Telephone</span>
+                  <span class="is__review-section__list--detail"> <?= isset($prev_details->telephone) ? $prev_details->telephone : ''; ?></span>
+              </li>
+              <li> 
+                  <span class="is__review-section__list--field">Telephone</span>
+                  <span class="is__review-section__list--detail"> <?= isset($new_details->telephone) ? $new_details->telephone : ''; ?></span>
+              </li>
+          </ul>
+          <?php else: ?>
+            <table class="table">
+              <tr>
+                  <th>Previous Details</th>
+                  <th>Updated Details</th>
+              </tr>
+              <tbody>
+                  <tr>
+
+                      <td>
+                          <?php   if(in_array($model->eservice_id, array(
+                                  \common\models\Eservice::RELIGION_CHANGE
+                                      , common\models\Eservice::PREV_QUALIFICATION_CHANGE, common\models\Eservice::SOCIAL_CATEGORY_CHANGE, common\models\Eservice::DISABILITY_CHANGE))) : 
+                                  echo \common\models\ListType::getListTypeName($model->previous_details);
+                                  elseif($model->eservice_id == common\models\Eservice::STUDY_MEDIUM_CHANGE):
+                                      echo \common\models\Medium::getName($model->previous_details);
+                                  elseif($model->eservice_id == common\models\Eservice::STUDY_CENTER_CHANGE):
+                                      echo \common\models\StudyCenter::getCode($model->previous_details);
+                                  elseif($model->eservice_id == common\models\Eservice::CHANGE_PERMANENT_ADDRESS): ?>
+                          <?php $prev_details = json_decode($model->previous_details) ; ?>
+
+                                  <?php
+                                  else :
+                                      echo  $model->previous_details; 
+                                  endif;
+                          ?>     
+                      </td>
+                      <td>
+                          <?php   if( in_array($model->eservice_id, array(
+                                  \common\models\Eservice::RELIGION_CHANGE
+                                  , common\models\Eservice::PREV_QUALIFICATION_CHANGE
+                                  ,  common\models\Eservice::DISABILITY_CHANGE
+                                  ,  common\models\Eservice::SOCIAL_CATEGORY_CHANGE))) : echo \common\models\ListType::getListTypeName($model->updated_details);
+                                  elseif($model->eservice_id == common\models\Eservice::STUDY_MEDIUM_CHANGE):
+                                      echo \common\models\Medium::getName($model->updated_details);
+                                  elseif($model->eservice_id == common\models\Eservice::STUDY_CENTER_CHANGE):
+                                     echo \common\models\StudyCenter::getCode($model->updated_details);
+                                  elseif($model->eservice_id == common\models\Eservice::CHANGE_PERMANENT_ADDRESS): ?>
+
+                                  <?php
+                                  else :
+                                      echo  $model->updated_details; 
+                                  endif;
+                          ?>
+                      </td>
+                  </tr>
+              </tbody>
+          </table>
+          <?php endif; ?>
+ <?php endif; ?>

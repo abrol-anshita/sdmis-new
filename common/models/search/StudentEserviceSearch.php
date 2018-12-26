@@ -22,6 +22,13 @@ class StudentEserviceSearch extends StudentEservice {
     public $regional_code;
     public $reference_no;
     public $enrollment_no;
+    public $student_name;
+    public $academic_year_code;
+    public $course_code;
+    public $block_code;
+    public $stream_code;
+    public $student_id;
+    
     
     public $approved = FALSE;
     /**
@@ -29,9 +36,9 @@ class StudentEserviceSearch extends StudentEservice {
      */
     public function rules() {
         return [
-            [['eservice_id', 'status', 'delivery_mode'], 'integer'],
+            [['eservice_id', 'status', 'delivery_mode', 'academic_year_code', 'stream_code', 'block_code', 'course_code'], 'integer'],
             [['created_on', 'request_id','from_date', 'to_date'], 'safe'],
-            [['reference_no', 'enrollment_no'], 'string'],
+            [['reference_no', 'enrollment_no', 'student_name'], 'string'],
         ];
     }
 
@@ -61,13 +68,7 @@ class StudentEserviceSearch extends StudentEservice {
         ]);
 
         $this->load($params);
-
-        $query->andFilterWhere([
-            'eservice_id' => $this->eservice_id
-        ]);
-        $query->andFilterWhere(['like', 'student_eservice.request_id', $this->request_id]);
-        $query->andFilterWhere(['status' => $this->status]);
-        $query->andFilterWhere(['delivery_mode' => $this->delivery_mode]);
+       
         $query->innerJoin('student', 'student_eservice.student_id = student.id');
         
         if(!empty($this->from_date)){
@@ -80,28 +81,36 @@ class StudentEserviceSearch extends StudentEservice {
             $query->andWhere('student_eservice.created_on <= :toDate', [':toDate' => $toDate]);
         }
         
-        if(!empty($this->reference_no)){
-            $query->andWhere('student.reference_no = :referenceNo', [':referenceNo' => $this->reference_no]);
-        }
+        $query->andFilterWhere([
+            'student.academic_year_code' => $this->academic_year_code,
+            'student.course_code' => $this->course_code,
+            'student.block_code' => $this->block_code,
+            'status' => $this->status,
+            'delivery_mode' => $this->delivery_mode,
+            'student.enrollment_no' => $this->enrollment_no,
+            'student.reference_no' => $this->reference_no,
+            'student.stream_code' => $this->stream_code,
+            'eservice_id' => $this->eservice_id,
+            'student_id' => $this->student_id
+            
+        ]);
         
-        if(!empty($this->enrollment_no)){
-            $query->andWhere('student.enrollment_no = :enrollmentNo', [':enrollmentNo' => $this->enrollment_no]);
-        }
+        $query->andFilterWhere(['like', 'student_eservice.request_id', $this->request_id]);
+        $query->andFilterWhere(['like', 'student.name', $this->student_name]);
         
+        // Verifier Data Restrictions
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
-
-            $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
-            $query->andWhere('student.is_nepia IS NULL OR student.is_nepia = :isNepia', [':isNepia' => Student::IS_NEPIA_NO]);
-            
+            $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
         }
         
+        //On Demand Data Restrictions
         if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE]]);
-            $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
+            $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
         }
-        //print_r($query->createCommand()->getRawSql());exit;
+    // print_r($query->createCommand()->getRawSql());exit;
         return $dataProvider;
     }
 

@@ -10,18 +10,21 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
 ?>
 <div class="filters-wrapper" <?= (isset($searchParams['StudentEserviceSearch']) && !empty($searchParams['StudentEserviceSearch'])) ? "style='display:block;'": "" ?>>
     <ul>
+       <li>
+            <?=
+                $form->field($model, 'eservice_id')
+                ->dropDownList(\common\models\Eservice::getList([
+                    'forceCache' => TRUE,
+                    'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                ]), ['class' => 'chzn-select', 'prompt' => 'Select EService'])->label(FALSE)
+            ?>
+        </li>
         <li>
             <?=
                 $form->field($model, 'request_id')->textInput([
                     'class' => 'c9n-ippt',
                     'placeholder' => 'Request Id'
                 ])->label(FALSE);;
-            ?>
-        </li>
-       <li>
-            <?=
-                $form->field($model, 'eservice_id')
-                ->dropDownList(\common\models\Eservice::getList(), ['class' => 'chzn-select', 'prompt' => 'Select EService'])->label(FALSE)
             ?>
         </li>
         <li>
@@ -37,7 +40,7 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
                     )->label(FALSE);
             ?>
         </li>
-        <li>
+<!--        <li>
             <?php
             $statusArr = common\models\Eservice::getDeliveryType()
             ?>
@@ -49,7 +52,7 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
                     $statusArr, ['class' => 'chzn-select', 'prompt' => 'Select Delivery Mode']
                     )->label(FALSE);
             ?>
-        </li>
+        </li>-->
         <li>
             <?=
             $form->field($model, 'from_date')->textInput([
@@ -68,7 +71,54 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
             ])->label(FALSE);
             ?>
         </li>
-        
+        <li>
+            <?=
+                    $form->field($model, 'academic_year_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown([
+                        'forceCache' => TRUE,
+                        'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                    ]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                    )->label(FALSE);
+            ?>
+        </li>  
+        <li>
+            <?=
+                $form->field($model, 'stream_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                common\models\Stream::getStreamDropdown([
+                    'showBlock' => TRUE,
+                    'forceCache' => TRUE,
+                    'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                ]), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
+                )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'course_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                    common\models\Course::getCourseDropdown([
+                    'forceCache' => TRUE,
+                    'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                ]), ['class' => 'chzn-select', 'prompt' => 'Select Course']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'student_name')->textInput([
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Student Name',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
+            ?>
+        </li>
         <li>
             <?=
             $form->field($model, 'reference_no')->textInput([
