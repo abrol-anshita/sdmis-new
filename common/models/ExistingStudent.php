@@ -240,7 +240,7 @@ class ExistingStudent extends BaseExistingStudent
                 ];
             }
             $result = StudentExamSubject::hasPaymentAccess($studentModel['id']);
-
+            
             if (!$result) {
                 return [
                     'status' => 0,
@@ -259,7 +259,7 @@ class ExistingStudent extends BaseExistingStudent
     public static function checkValidityExamFee($enrollmentNo)
     {
         $student = self::findByEnrollmentNo($enrollmentNo);
-
+        
         if (empty($student)) {
             return [
                 'status' => 0,

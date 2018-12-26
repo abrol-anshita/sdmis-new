@@ -90,7 +90,7 @@ class StudentExamSubject extends BaseStudentExamSubject
                     'studentId' => $studentId,
                     'module' => StudentFee::MODULE_EXAM_FEE
         ]);
-
+        
         $activeExamBlock = ExamBlockDate::getActiveExamBlock();
 
         if (empty($activeExamBlock)) {
@@ -104,12 +104,13 @@ class StudentExamSubject extends BaseStudentExamSubject
             return false;
         }
         $studentModel = Student::findById($studentId);
-
-        if ($studentModel['pay_status'] == Student::PAY_STATUS_UNPAID || !in_array($studentModel['application_status'], [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
-            return false;
-        }
-
+        
         if ($studentModel['stream_code'] == Stream::STREAM_1CODE) {
+            if (!in_array($studentModel['application_status'], 
+                            [Student::APPLICATION_STATUS_APPROVED, 
+                                Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+                return false;
+            }
             if ($studentModel['block_code'] == Block::BLOCK_1CODE && $studentModel['existing_learner'] == Student::IS_EXISTING_LEARNER_NO && $studentModel['academic_year_code'] == AcademicYear::ACADEMIC_YEAR_2018) {
                 return true;
             }
@@ -119,6 +120,11 @@ class StudentExamSubject extends BaseStudentExamSubject
             return false;
         }
         elseif ($studentModel['stream_code'] == Stream::STREAM_2CODE) {
+            if (!in_array($studentModel['application_status'], 
+                            [Student::APPLICATION_STATUS_APPROVED, 
+                                Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+                return false;
+            }
             if($studentModel['academic_year_code'] == AcademicYear::ACADEMIC_YEAR_2018){
                 if($studentModel['is_exam_fee'] == Student::IS_RESULT_BLOCKED_YES){
                     return false;
@@ -137,7 +143,7 @@ class StudentExamSubject extends BaseStudentExamSubject
             }
             return false;
         }
-
+        
         return false;
     }
 
