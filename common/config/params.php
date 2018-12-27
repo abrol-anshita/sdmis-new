@@ -92,6 +92,16 @@ return [
             'aesKey' => '1615802168501001'
         ]
     ],
+    'csc.wallet' => [
+        'clientId' => 'e3aa5a67-ba10-4e6e-a821-501b3f4826d1',
+        'clientSecret' => 'b5Xg7Wv0FRry',
+        'clientToken' => 'TZydhH1rS8gmjZkB',
+        'responseType' => 'code',
+        'productId' => '9920326969',
+        'redirectUrl' => $httpProtocol.'://' .$domain.'/payment/csc-connect-response',
+        'surlFee' => $httpProtocol.'://' .$domain.'/payment/csc-wallet-success',
+        'furlFee' => $httpProtocol.'://' .$domain.'/payment/csc-wallet-failed'
+    ],
     
     'payment.gateway.env' => 'dev',
     'icici.enabled.payment.gateway' => 'dev',

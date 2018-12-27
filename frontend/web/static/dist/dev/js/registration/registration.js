@@ -95,6 +95,8 @@ RegistrationController.CreateUpdate = (function ($) {
         chooseExamDate();
         checkAdmissionStatus();
         locateStudyCenter();
+        updateReviewFormUrl();
+
         var studentData;
         $('#registrationform-previous_qualification').on('change', function(){
             var val = $(this).val();
@@ -130,7 +132,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 $('#registrationform-aadhaar_no').val('');
             }
         });
-        
+
         $('#state-reset').on('click', function(){
            location.reload(); 
         });
@@ -1866,6 +1868,16 @@ RegistrationController.CreateUpdate = (function ($) {
                 return false;
         });
     };  
+    function updateReviewFormUrl() {
+        $(".is__review-section__payment-mode input[name='paymentMethod']").click(function(){
+            if($('input:radio[name=paymentMethod]:checked').val() == "CSC"){
+                $('#ReviewDetailForm').attr('action', '/payment/csc-connect');
+            }
+            else {
+                $('#ReviewDetailForm').attr('action', '/payment/payu-payment');
+            }
+        });
+    };
     return {
         init: function () {
             attachEvents();

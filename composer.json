@@ -12,7 +12,8 @@
         "irc": "irc://irc.freenode.net/yii",
         "source": "https://github.com/yiisoft/yii2"
     },
-    "minimum-stability": "stable",
+    "minimum-stability":"dev", 
+    "prefer-stable": true,
     "require": {
         "php": ">=5.4.0",
         "yiisoft/yii2": ">=2.0.6",
@@ -23,7 +24,8 @@
         "aws/aws-sdk-php": "*",
         "spipu/html2pdf": "*",
         "2amigos/qrcode-library": "~1.1",
-        "ezze/yii2-mobile-detect": "^0.1.0"
+        "ezze/yii2-mobile-detect": "^0.1.0",
+        "phpseclib/phpseclib": "~2.0"
     },
     "require-dev": {
          "yiisoft/yii2-codeception": "*",
