@@ -596,10 +596,23 @@ class StudentFee extends BaseStudentFee
     }
     
     public static function calculateReAppearStudentFees($subjectCode, $params = []) {
+        if(!Student::isOndemandEligible(Yii::$app->student->identity->id)){
+            throw new \components\exceptions\AppException('You are not eligible for on-demand examination');
+        }
+        $streamCode = Yii::$app->student->identity->stream_code;
+        $courseCode = Yii::$app->student->identity->course_code;
+        if(Yii::$app->student->identity->stream_code < Stream::STREAM_3CODE){
+            if($courseCode == Course::SECONDARY){
+                $streamCode = Stream::STREAM_3CODE;
+            }
+            if($courseCode == Course::SENIOR_SECONDARY){
+                $streamCode = Stream::STREAM_4CODE;
+            }
+        }
         $fees = \common\models\Fee::findByKeys([
-                    'academicYearCode' => Yii::$app->student->identity->academic_year_code,
-                    'streamCode' => Yii::$app->student->identity->stream_code,
-                    'courseCode' => Yii::$app->student->identity->course_code
+//                    'academicYearCode' => Yii::$app->student->identity->academic_year_code,
+                    'streamCode' => $streamCode,
+                    'courseCode' => $courseCode
         ]);
         
         $moduleType = (isset($params['moduleType'])) ? $params['moduleType'] : '';
@@ -642,71 +655,68 @@ class StudentFee extends BaseStudentFee
             $countExamCenterChange = \yii\helpers\ArrayHelper::isIn($postExamCenter, $uniqueExamCenters) ? 0 : 1;
         }
         $countExamCenterChange = 0;
-        if (Yii::$app->student->identity->stream_code == Stream::STREAM_3CODE || Yii::$app->student->identity->stream_code == Stream::STREAM_4CODE) {
-            foreach ($feeDetail as $value) {
-                
-                if ($value['fee_type'] == FeeDetail::EXAM_FEE_PER_SUBJECT) {
-                    $list[$value['fee_type']][] = $amount = $value['amount'];
-                    $list[$value['fee_type']][] = $value['amount'];
-                    $list[$value['fee_type']][] = 1;
-                    $totalFees += $amount;
-                }
+        foreach ($feeDetail as $value) {
+            if ($value['fee_type'] == FeeDetail::EXAM_FEE_PER_SUBJECT) {
+                $list[$value['fee_type']][] = $amount = $value['amount'];
+                $list[$value['fee_type']][] = $value['amount'];
+                $list[$value['fee_type']][] = 1;
+                $totalFees += $amount;
+            }
 
-                if ($value['fee_type'] == FeeDetail::PRACTICAL_FEE_PER_SUBJECT && $subject->is_practical == Subject::IS_PRACTICAL_YES) {
-                    $list[$value['fee_type']][] = $amount = $value['amount'];
-                    $list[$value['fee_type']][] = $value['amount'];
-                    $list[$value['fee_type']][] = 1;
-                    $totalFees += $amount;
-                }
+            if ($value['fee_type'] == FeeDetail::PRACTICAL_FEE_PER_SUBJECT && $subject->is_practical == Subject::IS_PRACTICAL_YES) {
+                $list[$value['fee_type']][] = $amount = $value['amount'];
+                $list[$value['fee_type']][] = $value['amount'];
+                $list[$value['fee_type']][] = 1;
+                $totalFees += $amount;
+            }
 
-                if ($value['fee_type'] == FeeDetail::APPLICATION_FORM_FEE) {
-                    $list[$value['fee_type']][] = $value['amount'];
-                    $list[$value['fee_type']][] = $value['amount'];
-                    $list[$value['fee_type']][] = 1;
-                    $totalFees += $value['amount'];
-                }
-                if ($value['fee_type'] == FeeDetail::CHANGE_EXAMC_ENTER && $countExamCenterChange > 0) {
-                    $list[$value['fee_type']][] = $amount = ($value['amount'] * $countExamCenterChange);
-                    $list[$value['fee_type']][] = $value['amount'];
-                    $list[$value['fee_type']][] = $countExamCenterChange;
-                    $totalFees += $amount;
+            if ($value['fee_type'] == FeeDetail::APPLICATION_FORM_FEE) {
+                $list[$value['fee_type']][] = $value['amount'];
+                $list[$value['fee_type']][] = $value['amount'];
+                $list[$value['fee_type']][] = 1;
+                $totalFees += $value['amount'];
+            }
+            if ($value['fee_type'] == FeeDetail::CHANGE_EXAMC_ENTER && $countExamCenterChange > 0) {
+                $list[$value['fee_type']][] = $amount = ($value['amount'] * $countExamCenterChange);
+                $list[$value['fee_type']][] = $value['amount'];
+                $list[$value['fee_type']][] = $countExamCenterChange;
+                $totalFees += $amount;
+            }
+        }
+        $list['totalFees'] = $totalFees;
+
+        if (empty($list)) {
+            throw new \components\exceptions\AppException('No fee data found !!');
+        }
+        
+        $model = new StudentFee();
+        $model->student_id = Yii::$app->student->identity->id;
+        $model->stream_code = Yii::$app->student->identity->stream_code;
+        $model->module = (!empty($moduleType)) ? $moduleType : self::MODULE_RE_APPEAR;
+        $model->total_fee = $list['totalFees'];
+        
+        if ($model->save()) {
+            $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                        'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            ]);
+            if (!empty($feeDetails)) {
+                foreach ($feeDetails as $key => $value) {
+                    $value->delete();
                 }
             }
-            $list['totalFees'] = $totalFees;
-
-            if (empty($list)) {
-                throw new \components\exceptions\AppException('No fee data found !!');
-            }
-            
-            $model = new StudentFee();
-            $model->student_id = Yii::$app->student->identity->id;
-            $model->stream_code = Yii::$app->student->identity->stream_code;
-            $model->module = (!empty($moduleType)) ? $moduleType : self::MODULE_RE_APPEAR;
-            $model->total_fee = $list['totalFees'];
-
-            if ($model->save()) {
-                $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
-                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
-                            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
-                ]);
-                if (!empty($feeDetails)) {
-                    foreach ($feeDetails as $key => $value) {
-                        $value->delete();
-                    }
+            foreach ($list as $key => $value) {
+                if (array_key_exists($key, \common\models\FeeDetail::getFeeType())) {
+                    $feeDetailsModel = new StudentFeeDetail();
+                    $feeDetailsModel->student_fees_id = $model->id;
+                    $feeDetailsModel->component_type = (string)$key;
+                    $feeDetailsModel->component_amount = $value[0];
+                    $feeDetailsModel->unit_rate = $value[1];
+                    $feeDetailsModel->no_of_unit = $value[2];
+                    $feeDetailsModel->save();
                 }
-                foreach ($list as $key => $value) {
-                    if (array_key_exists($key, \common\models\FeeDetail::getFeeType())) {
-                        $feeDetailsModel = new StudentFeeDetail();
-                        $feeDetailsModel->student_fees_id = $model->id;
-                        $feeDetailsModel->component_type = $key;
-                        $feeDetailsModel->component_amount = $value[0];
-                        $feeDetailsModel->unit_rate = $value[1];
-                        $feeDetailsModel->no_of_unit = $value[2];
-                        $feeDetailsModel->save();
-                    }
-                }
-                return $model;
             }
+            return $model;
         }
     }
     
