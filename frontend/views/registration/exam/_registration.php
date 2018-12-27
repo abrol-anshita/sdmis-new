@@ -120,6 +120,59 @@ $form = ActiveForm::begin([
                                                 </table>
                                             </div>
                                         <?php endif; ?>
+                                        <?php if ($type == Student::RECHECK_REGISRTATION): ?>
+                                            <div class="page__head m-0 mb-4"> 
+                                                <div class="page__head-detail">
+                                                    <span><strong>Rechecking/Revaluation charges (per subject) for Public Examination</strong>*</span> 
+                                                </div> 
+                                            </div> 
+                                            <div class="data--table mb-5">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>Course</strong></td> 
+                                                            <td><strong>Rechecking</strong></td>  
+                                                            <td><strong>Revaluation</strong></td> 
+                                                        </tr> 
+                                                        <tr>
+                                                            <td>Secondary</td>
+                                                            <td>300</td>
+                                                            <td>Not Applicable</td> 
+                                                        </tr> 
+                                                        <tr>
+                                                            <td>Sr. Secondary</td> 
+                                                            <td>300</td>
+                                                            <td>800</td>
+                                                        </tr>   
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="page__head m-0 mb-4"> 
+                                                <div class="page__head-detail text-center">
+                                                    <span><strong>Rechecking/Revaluation charges (per subject) for On Demand Examination</strong>*</span> 
+                                                </div> 
+                                            </div> 
+                                            <table class="table table-bordered table-responsive"> 
+                                                <tbody>
+                                                    <tr>
+                                                        <td><strong>Course</strong></td> 
+                                                        <td><strong>Rechecking</strong></td>  
+                                                        <td><strong>Revaluation</strong></td> 
+                                                    </tr> 
+                                                    <tr>
+                                                        <td>Secondary</td>
+                                                        <td>300</td>
+                                                        <td>Not Applicable</td> 
+                                                    </tr> 
+                                                    <tr>
+                                                        <td>Sr. Secondary</td> 
+                                                        <td>300</td>
+                                                        <td>1000</td>
+                                                    </tr>   
+                                                </tbody>
+                                            </table>
+                                            <p style="font-size: 12px; color: #bababa;">*Rs. 50/- will be charged as online processing fee</p>
+                                        <?php endif; ?>
                                     </div> 
                                 </div>
                             </div>
