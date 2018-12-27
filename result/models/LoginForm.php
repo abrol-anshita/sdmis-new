@@ -1,5 +1,5 @@
 <?php
-namespace backend\models;
+namespace result\models;
 
 use Yii;
 use yii\base\Model;
@@ -67,11 +67,9 @@ class LoginForm extends Model
     public function login()
     {
         if ($this->validate()) {
-            \Yii::$app->session->set('niosAdmin', 1);
             return Yii::$app->user->login($this->getUser(), $this->rememberMe ? 3600 * 24 * 30 : 0);
-        } else {
-            return false;
-        }
+        } 
+        return false;
     }
 
     /**
@@ -82,9 +80,16 @@ class LoginForm extends Model
     protected function getUser()
     {
         if ($this->_user == null) {
+            $params = [
+                'roleId' => [
+                    \common\models\Role::ROLE_SUPERADMIN,
+                    \common\models\Role::ROLE_SUBADMIN
+                ]
+            ];
             $searchColumn = (!filter_var($this->username, FILTER_VALIDATE_EMAIL) === false) ? User::SEARCH_BY_EMAIL : User::SEARCH_BY_USERNAME;
-            $this->_user = User::getUserByEmailOrUsername($this->username, $searchColumn);
+            $this->_user = User::getUserByEmailOrUsername($this->username, $searchColumn, $params);
         }
         return $this->_user;
     }
+
 }

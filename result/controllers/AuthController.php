@@ -13,6 +13,8 @@ use result\models\LoginForm;
 class AuthController extends AdminController
 {
 
+    protected $adminLayout = TRUE;
+    
     /**
      * @inheritdoc
      */

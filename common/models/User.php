@@ -298,7 +298,7 @@ class User extends BaseUser implements IdentityInterface
         return parent::beforeSave($insert);
     }
 
-    public static function getUserByEmailOrUsername($usernameOrEmail, $field = self::SEARCH_BY_USERNAME)
+    public static function getUserByEmailOrUsername($usernameOrEmail, $field = self::SEARCH_BY_USERNAME, $params =[])
     {
         $params['resultFormat'] = caching\ModelCache::RETURN_TYPE_OBJECT;
         if ($field == self::SEARCH_BY_USERNAME) {

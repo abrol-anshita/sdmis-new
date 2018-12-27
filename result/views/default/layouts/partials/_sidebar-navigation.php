@@ -7,7 +7,7 @@
                 </div>-->
         <div class="page__sidebar-profile text-center image-covered" style="background-image: url('<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/profile_Bg.png');">
             <div class="caption">
-                <a href="<?= \yii\helpers\Url::toRoute(['user/profile']) ?>">
+                <a href="javascript:;">
                     <div class="caption__avatar">
                         <img class="caption__avatar-picture image-covered profileIcon" data-name="<?= ucfirst(\Yii::$app->user->identity->firstname) . ' ' . ucfirst(\Yii::$app->user->identity->lastname) ?>"/>
                     </div>
@@ -17,7 +17,9 @@
                 </a>
             </div>
         </div>
-        <?= \backend\widgets\AdminSidebarWidget::widget(); ?>
+        
+        <!-- load sidebar -->
+      
     </div>
 </aside>
 
