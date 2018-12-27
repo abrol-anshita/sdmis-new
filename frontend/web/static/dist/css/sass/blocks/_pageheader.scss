@@ -86,8 +86,8 @@
             &__login {
                 background: $blue none repeat scroll 0 0;
                 @include margin-top(15);
-                width: $viewportSize;
-                max-width: 305px; 
+                width: $viewportSize; 
+                max-width: 306px; 
                 @include flexbox();
                 
                 @media #{$media-tablet} {
