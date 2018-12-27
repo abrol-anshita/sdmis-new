@@ -786,6 +786,11 @@ class AdminSidebarWidget extends Widget
                    
                 ]
             ],
+            'student-eservices' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => Url::toRoute(['/modules/eservice-maker']),
+                'name' => 'Student E-Services',
+            ],
             'public-exam' => [
                 'icon' => 'fa fa-list',
                 'url' => 'javascript:void()',
@@ -838,6 +843,11 @@ class AdminSidebarWidget extends Widget
                     ],
                    
                 ]
+            ],
+            'student-eservices' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => Url::toRoute(['/modules/eservice-verifier']),
+                'name' => 'Student E-Services',
             ],
         ];
     }

@@ -19,6 +19,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                 </li>
             <?php endif; ?>
             <?php
+            if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()  || Yii::$app->user->hasOnDemandMakerRole() ): 
             if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED):
                 ?>
                 <li>
@@ -26,7 +27,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                         <i class="fa fa fa-diamond"></i>&nbsp;&nbsp;Confirm Request
                     </a>
                 </li>
-            <?php endif; ?>
+            <?php endif; endif; ?>
             <?php if ($model->status != common\models\StudentEservice::IS_NOT_PROCESS): ?>
                 <li>
                     <a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank">
@@ -34,14 +35,17 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                     </a>
                 </li>
             <?php endif; ?>
-            <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
+            <?php //if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): 
+            if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_VERIFIED && $model->status != StudentEservice::STATUS_REJECTED):?>
                 <li class="red">
                     <a href="javascript:;" class="rejectEservice">
                         <i class="fa fa fa-rocket"></i>&nbsp;&nbsp;Reject Request
                     </a>
                 </li>
             <?php endif; ?>
+            <?php //endif; ?>
         </ul>
     </div>
 <?php endif; ?>
-<a href="<?php echo isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $studentModel['guid']]) : 'javascript:void(0);'; ?>" class="button blue small pull-right has-margin-right-10" data-guid='<?= $model->guid ?>'> View Student</a>
+<a href="<?php echo isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $studentModel['guid']]) : 'javascript:void(0);'; ?>" class="button blue small pull-right has-margin-right-10" data-guid='<?= $studentModel['guid']?>'> View Student</a>
+<a href="<?php echo isset($historyUrl) ? yii\helpers\Url::toRoute([$historyUrl, 'guid' => $studentModel['guid']]) : 'javascript:void(0);'; ?>" class="button yellow small pull-right has-margin-right-10" data-guid='<?= $studentModel['guid']?>'> View Student Eservices</a>
