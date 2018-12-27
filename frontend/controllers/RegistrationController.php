@@ -1297,7 +1297,7 @@ class RegistrationController extends AppController {
             return $this->redirect(['home']);
         }
         
-        if (!\yii\helpers\ArrayHelper::isIn($this->_studentModel->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE])) {
+        if (!Student::isOndemandEligible(Yii::$app->student->identity->id)) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
         
@@ -1337,7 +1337,7 @@ class RegistrationController extends AppController {
     }
     
     public function actionBookExamDate($subjectCode) {
-        if (!\yii\helpers\ArrayHelper::isIn($this->_studentModel->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE])) {
+        if (!Student::isOndemandEligible(Yii::$app->student->identity->id)) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
         
@@ -1488,13 +1488,18 @@ class RegistrationController extends AppController {
     }
     
     /**
-     * private function get exisiting subjects
+     * private function get existing subjects
      * @return type
      */
     private function _getExistingSubject() {
+        if($this->_studentModel->existing_learner == Student::IS_EXISTING_LEARNER_NO){
+            return [];
+        }
+        
         $params = [];
         $params['courseCode'] = $this->_studentModel->course_code;
         $params['enrollmentNo'] = $this->_studentModel->enrollment_no;
+        $params['studentId'] = $this->_studentModel->id;
         return \common\models\Subject::getExistingLearnerSubject($params);
     }
     
