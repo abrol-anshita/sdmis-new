@@ -1488,13 +1488,18 @@ class RegistrationController extends AppController {
     }
     
     /**
-     * private function get exisiting subjects
+     * private function get existing subjects
      * @return type
      */
     private function _getExistingSubject() {
+        if($this->_studentModel->existing_learner == Student::IS_EXISTING_LEARNER_NO){
+            return [];
+        }
+        
         $params = [];
         $params['courseCode'] = $this->_studentModel->course_code;
         $params['enrollmentNo'] = $this->_studentModel->enrollment_no;
+        $params['studentId'] = $this->_studentModel->id;
         return \common\models\Subject::getExistingLearnerSubject($params);
     }
     
