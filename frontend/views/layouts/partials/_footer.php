@@ -6,10 +6,11 @@ use yii\helpers\Url;
 ?>
 
 <!-- Begin Floating section -->
-<div class="floating__wrapper"> 
-    <a href="/registration/check-admission-status" data-toggle="tooltip" title="Check Admission Status" class="pulse2"><span>Check Status</span></a>
-</div>
-<!-- End Floating section -->
+<!--<div class="floating__wrapper"> 
+    <a href="/registration/check-admission-status" data-toggle="tooltip" title="Check Admission Status" class="pulse2"><span>Check Status</span></a> 
+</div>-->
+
+
 <!-- Social Wrapper Begin -->
 <div class="social__wrapper">
     <ul>

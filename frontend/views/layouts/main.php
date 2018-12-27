@@ -36,6 +36,28 @@ use yii\helpers\Html;
             <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/css/vendors.css" />
             <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/css/default.css" media="screen" />
         <?php endif;?>
+        <script type="application/ld+json">
+        {
+          "@context" : "http://schema.org",
+          "@type" : "LocalBusiness",
+          "name" : "National Institute of Open Schooling",
+          "image" : "https://d39vpsp5tn2021.cloudfront.net/static/dist/images/banner/banner-1V2.jpg",
+          "telephone" : "1800-180-9393",
+          "email" : "sap.nios@gmail.com",
+          "address" : {
+            "@type" : "PostalAddress",
+            "streetAddress" : "National Institute of Open Schooling, A-24/25, Institutional Area, Sector - 62, NOIDA, District Gautam Budh Nagar",
+            "addressRegion" : "Uttar Pradesh",
+            "addressCountry" : "India",
+            "postalCode" : "201309"
+          },
+          "url" : "https://sdmis.nios.ac.in/",
+          "aggregateRating" : {
+            "@type" : "AggregateRating",
+            "ratingValue" : "4.5"
+          }
+        }
+        </script>
         <?php $this->head() ?>
     </head>
     <body class="body <?= isset(Yii::$app->params['bodyClass']) ? Yii::$app->params['bodyClass'] : '' ?>"> 

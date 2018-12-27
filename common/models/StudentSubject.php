@@ -206,4 +206,20 @@ class StudentSubject extends BaseStudentSubject
         }
         return $list;
     }
+    
+    public static function AddExistingSubjects($studentId, $subjectCode)
+    {
+        $studentSubjectModel = self::findByStudentId($studentId, [
+            'subjectCode' => $subjectCode
+        ]);
+        if(empty($studentSubjectModel)){
+            $studentSubjectModel = new StudentSubject;
+            $studentSubjectModel->student_id = $studentId;
+            $studentSubjectModel->subject_code = $subjectCode;
+            $studentSubjectModel->course_group_id = 0;
+            $studentSubjectModel->created_by = $studentId;
+            $studentSubjectModel->modified_by = $studentId;
+            $studentSubjectModel->save();
+        }
+    }
 }

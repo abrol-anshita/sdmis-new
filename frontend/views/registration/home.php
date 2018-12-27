@@ -42,15 +42,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                 </div>-->
                 <div class="top__links">
                     <div class="top__links-actions">
-                        <div class="dropdown">
-                            <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
-                                P.D.P.E.T. Exam Dec 2018
-                            </button>
-                            <div class="dropdown-menu">
-<!--                                <a class="dropdown-item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheet_oct_nov_2018_voc_28_08_18.pdf" target="_blank">Examination Date Sheet</a>-->
-                                <a class="dropdown-item" href="http://voc.nios.ac.in/search" target="_blank">Hall Ticket</a> 
-                            </div>
-                        </div>  
+                        <a href="https://results.nios.ac.in/" target="_blank">Result</a> 
                     </div> 
 <!--                    <div class="top__links-actions">
                         <a href="javascript:;"  data-toggle="modal" data-target="#eServicesModal" class="new--highlighterV3">e-Services</a> 
@@ -93,6 +85,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                 <a class="dropdown-item" href="#feeDetailDateProcess" data-toggle="modal">Fee Details/Dates/Process</a>
                                 <?php if(Yii::$app->student->isGuest): ?>
                                     <a class="dropdown-item" href="<?= Url::toRoute(['/registration/exam'])?>">Pay Exam Fee</a>
+                                    <a class="dropdown-item" href="<?= Url::toRoute(['/registration/recheck-reval'])?>">Apply for Recheck/Revaluation</a>
                                     <a class="dropdown-item" href="<?= Url::toRoute(['/registration/exam-fee-receipt'])?>">Download Receipt</a> 
                                 <?php endif; ?>
                                 <?php if(!Yii::$app->student->isGuest && StudentExamSubject::hasPaymentAccess(Yii::$app->student->identity->id)): ?>
@@ -1540,5 +1533,22 @@ Country.</td>
             </div>
         </div>
     </div> 
+</div>
+<!-- End Floating section --> 
+<div id="container-floating"> 
+    <div class="nd4 nds" data-toggle="tooltip" data-placement="top" data-original-title="e-Services">
+        <a href="/auth" class="letter">e-Services</a>
+    </div>
+    <div class="nd3 nds" data-toggle="tooltip" data-placement="top" data-original-title="Results">
+        <a href="https://results.nios.ac.in/" target="_blank" class="letter">Results</a>
+    </div>
+    <div class="nd1 nds" data-toggle="tooltip" data-placement="top" data-original-title="Admission Status">
+        <a href="/registration/check-admission-status" class="letter">Status</a>
+    </div> 
+    <div id="floating-button">
+        <p class="plus">Menu</p>
+        <span class="edit">Close</span>
+    </div>
+
 </div>
 

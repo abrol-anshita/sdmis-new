@@ -52,6 +52,9 @@ $this->title = 'Dashboard'
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
+                                                <?php if(common\models\StudentRecheckSubject::checkResult(Yii::$app->student->identity->enrollment_no)): ?>
+                                                    <li><a href="<?= Url::toRoute(['/home/view-recheck-fee', 'guid' => Yii::$app->student->identity->guid])?>"><strong>Recheck/Revaluation<span class="new--highlighterV2">New</span></strong></a></li>
+                                                <?php endif; ?>
                                                 <?php if(StudentFee::checkShortFee(Yii::$app->student->identity->id)): ?>
                                                     <li><a href="<?= Url::toRoute(['/registration/short-fee'])?>"><strong>Pay Short Fee<span class="new--highlighterV2">New</span></strong></a></li>
                                                 <?php endif; ?>
@@ -174,8 +177,7 @@ $this->title = 'Dashboard'
                                         </div>
                                     </div>
                                     <?php endif; ?>
-                                    <?php if(Yii::$app->student->identity->pay_status && 
-                                            \yii\helpers\ArrayHelper::isIn(Yii::$app->student->identity->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE])): ?>
+                                    <?php if(Student::isOndemandEligible(Yii::$app->student->identity->id)): ?>
                                     <div class="counters__wrapper__main--tile clr7"> 
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-book"></span></div>
                                         <div class="counters__wrapper__main--tile--title">

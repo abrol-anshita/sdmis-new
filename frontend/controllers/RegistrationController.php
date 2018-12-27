@@ -1297,7 +1297,7 @@ class RegistrationController extends AppController {
             return $this->redirect(['home']);
         }
         
-        if (!\yii\helpers\ArrayHelper::isIn($this->_studentModel->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE])) {
+        if (!Student::isOndemandEligible(Yii::$app->student->identity->id)) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
         
@@ -1337,7 +1337,7 @@ class RegistrationController extends AppController {
     }
     
     public function actionBookExamDate($subjectCode) {
-        if (!\yii\helpers\ArrayHelper::isIn($this->_studentModel->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE])) {
+        if (!Student::isOndemandEligible(Yii::$app->student->identity->id)) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
         
@@ -1488,13 +1488,18 @@ class RegistrationController extends AppController {
     }
     
     /**
-     * private function get exisiting subjects
+     * private function get existing subjects
      * @return type
      */
     private function _getExistingSubject() {
+        if($this->_studentModel->existing_learner == Student::IS_EXISTING_LEARNER_NO){
+            return [];
+        }
+        
         $params = [];
         $params['courseCode'] = $this->_studentModel->course_code;
         $params['enrollmentNo'] = $this->_studentModel->enrollment_no;
+        $params['studentId'] = $this->_studentModel->id;
         return \common\models\Subject::getExistingLearnerSubject($params);
     }
     
@@ -1558,16 +1563,17 @@ class RegistrationController extends AppController {
             }
             if($result['status'] == 1){
                 Yii::$app->session->set('enrollmentNo', $model->enrolment_no);
-                return $this->redirect(['exam-registration']);
+                return $this->redirect(['exam-registration', 'type' => Student::EXAM_REGISRTATION]);
             }
             $this->setErrorMessage($result['message']);
         }
         return $this->render('exam/_registration',[
-            'model' => $model
+            'model' => $model,
+            'type' => Student::EXAM_REGISRTATION
         ]);
     }
     
-    public function actionExamRegistration()
+    public function actionExamRegistration($type)
     {
         $enrollmentNo = Yii::$app->session->get('enrollmentNo');
         if(empty($enrollmentNo)){
@@ -1594,7 +1600,12 @@ class RegistrationController extends AppController {
             }
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetailsExam();
-                return $this->redirect(['/home/view-exam-fee']);
+                if($type == Student::EXAM_REGISRTATION){
+                    return $this->redirect(['/home/view-exam-fee', 'guid' => Yii::$app->student->identity->guid]);
+                }
+                if($type == Student::RECHECK_REGISRTATION){
+                    return $this->redirect(['/home/view-recheck-fee', 'guid' => Yii::$app->student->identity->guid]);
+                }
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
@@ -1654,7 +1665,29 @@ class RegistrationController extends AppController {
         }
         return $this->render('exam/_registration',[
             'model' => $model,
-            'receipt' => true
+            'receipt' => true,
+            'type' => Student::EXAM_REGISRTATION
+        ]);
+    }
+    
+    public function actionRecheckReval()
+    {
+        $model = new \frontend\models\RegistrationForm;
+        $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
+        Yii::$app->session->remove('enrollmentNo');
+        if(Yii::$app->request->isPost){
+            $model->load(Yii::$app->request->post());
+            $studentModel = \common\models\Student::findByEnrollment($model->enrolment_no);
+            
+            if(!empty($studentModel)){
+                return $this->redirect(['/home/view-recheck-fee', 'guid' => $studentModel['guid']]);
+            }
+            Yii::$app->session->set('enrollmentNo', $model->enrolment_no);
+            return $this->redirect(['exam-registration', 'type' => Student::RECHECK_REGISRTATION]);
+        }
+        return $this->render('exam/_registration',[
+            'model' => $model,
+            'type' => Student::RECHECK_REGISRTATION
         ]);
     }
 }

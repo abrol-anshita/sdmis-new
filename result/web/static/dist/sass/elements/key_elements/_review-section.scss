@@ -1,0 +1,221 @@
+/* List section
+================================ */
+
+.is__review {
+    &-container {
+        @include padding(20px);
+        @include flexbox();
+        flex-wrap: wrap;
+        background: $white none repeat scroll 0 0;
+    }
+    &-section {
+        flex: 1 0 $viewportSize;
+        &.multi {
+            flex: 1 0 #{$viewportSize / 2};
+            @media #{$media-ipadLandscape},#{$media-ipadPortrait} {
+                flex: 1 0 $viewportSize;
+            }
+        }
+        &--title {
+            background: darken($white,5%) none repeat scroll 0 0;
+            @include padding(12px 20px);
+            font-family: $primarybold;
+            position: relative;
+            width: $viewportSize;
+            .text {
+                width: calc(#{$viewportSize} - 20px);
+                display: block;
+            }
+            .icon {
+                position: absolute;
+                right: 10px;
+                color: $blue;
+                cursor: pointer;
+                top: 50%;
+                @include translate(0,-50%);
+            }
+        }
+        &__list {
+            @include flexbox();
+            width: $viewportSize;
+            flex-wrap: wrap; 
+            li {
+                flex: 1 0 #{$viewportSize / 2};
+                @include padding(12px);
+                border: 1px solid darken($white,5%);
+                border-top: none;
+                @include flexbox();
+                @include align-items(center);
+                &.single {
+                    flex: 1 0 $viewportSize;
+                }
+                &.third {
+                    flex: 1 0 #{$viewportSize / 3};
+                    @media #{$media-ipadLandscape}, #{$media-ipadPortrait} {
+                        flex: 1 0 #{$viewportSize / 2};
+                    }
+                    @media #{$media-ipadSmall} {
+                        flex: 1 0 $viewportSize;
+                    }
+                }
+                &.fourth {
+                    flex: 1 0 #{$viewportSize / 4};
+                    @media #{$media-ipadLandscape}, #{$media-ipadPortrait} {
+                        flex: 1 0 #{$viewportSize / 2};
+                    }
+                    @media #{$media-ipadSmall} {
+                        flex: 1 0 $viewportSize;
+                    }
+                }
+                &.vertical {
+                    @include flex-direction(column,vertical);
+                    @include align-items(flex-start);
+                    .is__review-section__list--field {
+                        width: $viewportSize;
+                        max-width: $viewportSize;  
+                    }
+                    .is__review-section__list--detail {
+                        margin-top: 3px;
+                        width: $viewportSize;
+                        &:before {
+                            display: none;
+                        }
+                    }
+                }
+                @media #{$media-ipadSmall} {
+                    flex: 1 0 $viewportSize;
+                }
+            }
+            &--field {
+                width: $viewportSize;
+                max-width: 180px;
+                @include padding(0 20px);
+                text-align: left;
+                @media #{$media-tablet} {
+                    max-width: 150px;
+                }
+            }
+            &--detail {
+                position: relative;
+                @include padding(0 20px);
+                color: $blue2; 
+                &:before {
+                    content: '';
+                    background: url('../images/icons/dots-icon.svg') no-repeat;
+                    display: block;
+                    position: absolute;
+                    left: 0;
+                    top: 50%;
+                    @include translate(0,-50%);
+                    @include size(10px);
+                }
+            }
+            &--d2 {
+                li {
+                    @include flexbox();
+                    @include justify-content(space-between);
+                    @include align-items(center);
+                    width: $viewportSize;
+                    flex-wrap: wrap;
+                    @include padding(12px);
+                    border: 1px solid darken($white,5%);
+                    span {
+                        color: $blue;
+                        font-size: ($baseFontSize * 1) - 2;
+                        &:first-child {
+                            color: $grey;
+                            font-size: ($baseFontSize * 1) + 2;
+                        }
+                    }
+                }
+            }
+        }
+        &__img-wrap {
+            @include flexbox();
+            margin: 15px 0;
+            flex-wrap: wrap;
+            @media #{$media-ipadPortrait} {
+                margin: 0;
+            }
+            li { 
+                flex: 0 0 calc(#{$viewportSize} / 4 - 30px);
+                margin: 0 15px 15px;
+                background: darken($white,5%) none repeat scroll 0 0;
+                @include flexbox();
+                @include flex-direction(column,vertical); 
+                @include justify-content(space-between);
+                 
+                @media #{$media-desktop} {
+                    flex: 0 0 calc(#{$viewportSize} / 3 - 30px);
+                }
+                @media #{$media-ipadPortrait} {
+                    flex: 0 0 calc(#{$viewportSize} / 2 - 30px);
+                }
+                @media #{$media-tablet} {
+                    flex: 1 0 $viewportSize;
+                    margin-bottom: 15px;
+                }
+                figure {
+                    position: relative;
+                    img {
+                        @include size($viewportSize);
+                        height: 170px;
+                        object-fit: cover;
+                        display: block;
+                    }
+                }
+                .content-section {
+                    &--title {
+                        @include padding(12px 20px);
+                        font-family: $primarybold;
+                    }
+                    &--action {
+                        @include flexbox();
+                        border-top: 2px solid $white;
+                        @include justify-content(space-between);
+                        a {
+                            @include padding(10px);
+                            text-align: center;
+                            flex: 1;
+                            &.reject {
+                                background: $red none repeat scroll 0 0;
+                                color: $white;
+                            }
+                            &.approve {
+                                background: $green none repeat scroll 0 0;
+                                color: $white;
+                            }
+                            i {
+                                margin-right: 5px;
+                            }
+                        }
+                    }
+                }
+                &.approved {
+                    border: 2px solid $green;
+                }
+                &.rejected {
+                    border: 2px solid $red;
+                }
+                &.re-approved {
+                    border: 2px solid $themeActive; 
+                }
+            }
+        }
+        &__payment-mode {
+            @include flexbox();
+            margin: 15px 0;
+            flex-wrap: wrap;
+            li {
+                flex: 1 0 calc(#{$viewportSize} / 4 - 40px);
+                margin: 0 20px 20px;
+                @media #{$media-ipadPortrait} {
+                    flex: 1 0 calc(#{$viewportSize} / 2 - 40px);
+                }
+                @media #{$media-tablet} {
+                    flex: 1 0 $viewportSize;
+                }
+            }
+        }
+    }
+}

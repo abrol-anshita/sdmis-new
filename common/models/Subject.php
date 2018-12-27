@@ -122,6 +122,7 @@ class Subject extends BaseSubject
         foreach ($studentSubjects as $value) {
             if(array_key_exists($value, $subjects)){
                 $list[$value] = $subjects[$value];
+                StudentSubject::AddExistingSubjects($params['studentId'],$value);
             }
         }
         return $list;

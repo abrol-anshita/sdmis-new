@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+        <!-- Bootstrap CSS -->
+        <link rel="stylesheet" href="dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="dist/css/default.css" />
+
+        <title>NIOS</title>
+    </head>
+    <body>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12 p-0">
+                    <div class="header">
+                        <img src="dist/images/nios-logo-main.png" alt="NIOS-logo" class="img-fluid logo" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="body-content__wrapper">
+                        <h1 class="main-title">Regional center wise admission data status</h1>
+                        <div class="filters">
+                            <ul>
+                                <li>
+                                    <div class="form-group">
+                                        <select name="stream_id" class="form-control">
+                                            <option value="">All Stream</option>
+                                            <option value="1">Stream 1</option>
+                                            <option value="2">Stream 2</option>
+                                            <option value="3">On-Demand</option>
+                                        </select>                
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="form-group">
+                                        <select name="course_id" class="form-control" id="RegistrationSearchCourseId">
+                                            <option value="">Select Course</option>
+                                            <option value="1">Secondary</option>
+                                            <option value="2">Senior Secondary</option>
+                                        </select>                
+                                    </div>
+                                </li>
+                                <li class="action-btn"><button class="button blue">Reset</button></li>
+                            </ul>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table-customized table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>SR NO.</th>
+                                        <th>REGIONAL CENTER</th>
+                                        <th>TOTAL</th>
+                                        <th>CONFIRMED</th>
+                                        <th>PAID</th>
+                                        <th>UNPAID</th>
+                                        <th>REJECTED</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>00-NOIDA</td>
+                                        <td>2573</td>
+                                        <td>1541</td>
+                                        <td>2110</td>
+                                        <td>463</td>
+                                        <td>32</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>REG01-HYDERABAD</td>
+                                        <td>1093</td>
+                                        <td>243</td>
+                                        <td>846</td>
+                                        <td>247</td>
+                                        <td>1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>REG02-PUNE</td>
+                                        <td>8717</td>
+                                        <td>809</td>
+                                        <td>7683</td>
+                                        <td>1034</td>
+                                        <td>15</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>REG03-KOLKATA</td>
+                                        <td>13323</td>
+                                        <td>834</td>
+                                        <td>11509</td>
+                                        <td>1814</td>
+                                        <td>15</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>REG04-GUWAHATI</td>
+                                        <td>23260</td>
+                                        <td>3270</td>
+                                        <td>21020</td>
+                                        <td>2240</td>
+                                        <td>100</td>
+                                    </tr>
+                                    <tr>
+                                        <td>6</td>
+                                        <td>REG05-CHANDIGARH</td>
+                                        <td>30047</td>
+                                        <td>3426</td>
+                                        <td>26644</td>
+                                        <td>3403</td>
+                                        <td>38</td>
+                                    </tr>
+                                    <tr>
+                                        <td>7</td>
+                                        <td>REG06-KOCHI</td>
+                                        <td>16796</td>
+                                        <td>1836</td>
+                                        <td>15269</td>
+                                        <td>1527</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>8</td>
+                                        <td>REG07-NEW DELHI</td>
+                                        <td>54116</td>
+                                        <td>4891</td>
+                                        <td>48063</td>
+                                        <td>6053</td>
+                                        <td>46</td>
+                                    </tr>
+                                    <tr>
+                                        <td>9</td>
+                                        <td>REG08-NIOS HQ</td>
+                                        <td>965</td>
+                                        <td>732</td>
+                                        <td>762</td>
+                                        <td>203</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>10</td>
+                                        <td>REG09-JAIPUR</td>
+                                        <td>18021</td>
+                                        <td>2320</td>
+                                        <td>15848</td>
+                                        <td>2173</td>
+                                        <td>50</td>
+                                    </tr>
+                                    <tr>
+                                        <td>11</td>
+                                        <td>REG10-PATNA</td>
+                                        <td>6691</td>
+                                        <td>987</td>
+                                        <td>5105</td>
+                                        <td>1586</td>
+                                        <td>7</td>
+                                    </tr>
+                                    <tr>
+                                        <td>12</td>
+                                        <td>REG11-ALLAHABAD</td>
+                                        <td>13894</td>
+                                        <td>1212</td>
+                                        <td>11638</td>
+                                        <td>2256</td>
+                                        <td>16</td>
+                                    </tr>
+                                    <tr>
+                                        <td>13</td>
+                                        <td>REG12-Kota</td>
+                                        <td>91</td>
+                                        <td>37</td>
+                                        <td>37</td>
+                                        <td>54</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>14</td>
+                                        <td>REG13-BHOPAL</td>
+                                        <td>7999</td>
+                                        <td>750</td>
+                                        <td>6951</td>
+                                        <td>1048</td>
+                                        <td>10</td>
+                                    </tr>
+                                    <tr>
+                                        <td>15</td>
+                                        <td>REG14-DEHRADUN</td>
+                                        <td>21747</td>
+                                        <td>2414</td>
+                                        <td>19240</td>
+                                        <td>2507</td>
+                                        <td>47</td>
+                                    </tr>
+                                    <tr>
+                                        <td>16</td>
+                                        <td>REG15-BHUBANESWAR</td>
+                                        <td>5704</td>
+                                        <td>292</td>
+                                        <td>4939</td>
+                                        <td>765</td>
+                                        <td>4</td>
+                                    </tr>
+                                    <tr>
+                                        <td>17</td>
+                                        <td>REG16-VISAKHAPATNAM</td>
+                                        <td>1597</td>
+                                        <td>198</td>
+                                        <td>1457</td>
+                                        <td>140</td>
+                                        <td>6</td>
+                                    </tr>
+                                    <tr>
+                                        <td>18</td>
+                                        <td>REG17-BENGALURU</td>
+                                        <td>2654</td>
+                                        <td>422</td>
+                                        <td>2264</td>
+                                        <td>390</td>
+                                        <td>1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>19</td>
+                                        <td>REG18-GANDHINAGAR</td>
+                                        <td>8787</td>
+                                        <td>546</td>
+                                        <td>7383</td>
+                                        <td>1404</td>
+                                        <td>3</td>
+                                    </tr>
+                                    <tr>
+                                        <td>20</td>
+                                        <td>REG19-RAIPUR</td>
+                                        <td>1532</td>
+                                        <td>280</td>
+                                        <td>1195</td>
+                                        <td>337</td>
+                                        <td>2</td>
+                                    </tr>
+                                    <tr>
+                                        <td>21</td>
+                                        <td>REG20-RANCHI</td>
+                                        <td>5862</td>
+                                        <td>531</td>
+                                        <td>5120</td>
+                                        <td>742</td>
+                                        <td>10</td>
+                                    </tr>
+                                    <tr>
+                                        <td>22</td>
+                                        <td>REG21-CHENNAI</td>
+                                        <td>2380</td>
+                                        <td>334</td>
+                                        <td>2069</td>
+                                        <td>311</td>
+                                        <td>10</td>
+                                    </tr>
+                                    <tr>
+                                        <td>23</td>
+                                        <td>REG22-DHARAMSALA</td>
+                                        <td>2213</td>
+                                        <td>622</td>
+                                        <td>1944</td>
+                                        <td>269</td>
+                                        <td>2</td>
+                                    </tr>
+                                    <tr>
+                                        <td>24</td>
+                                        <td>REG23-GANGTOK</td>
+                                        <td>6942</td>
+                                        <td>1</td>
+                                        <td>6183</td>
+                                        <td>759</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>25</td>
+                                        <td>REG24-AMETHI</td>
+                                        <td>4</td>
+                                        <td>1</td>
+                                        <td>1</td>
+                                        <td>3</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>25</td>
+                                        <td>Non-Allocated Region</td>
+                                        <td>11550</td>
+                                        <td>0</td>
+                                        <td>0</td>
+                                        <td>11550</td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" align="center" class="total-highlight"><strong>TOTAL</strong></td>
+                                        <td class="total-highlight">268558</td>
+                                        <td class="total-highlight">28529</td>
+                                        <td class="total-highlight">225280</td>
+                                        <td class="total-highlight">43278</td>
+                                        <td class="total-highlight">415</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Optional JavaScript -->
+        <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+        <script src="dist/js/jquery-3.3.1.slim.min.js"></script>
+        <script src="dist/js/popper.min.js"></script>
+        <script src="dist/js/bootstrap.min.js"></script>
+    </body>
+</html>
