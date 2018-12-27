@@ -78,6 +78,31 @@ class StudyCenterController extends StudentController
     }
     
     /**
+     * student count for pcp screen
+     * @return type
+     */
+    public function actionPcpScheduleStudentCount()
+    {
+        $studyCenterModel = StudyCenter::findById($this->studyCenterId);
+        
+        $params = [
+            'payStatus' => \common\models\Student::PAY_STATUS_PAID,
+            'isNotNullRefNumber' => TRUE,
+            'notExistingLearner' => TRUE,
+            'academicYearCode' => \common\models\AcademicYear::ACADEMIC_YEAR_2018,
+            'regionalCode' => $studyCenterModel['regional_center_code'],
+            'streamCode' => \common\models\Stream::STREAM_1CODE,
+            'blockCode' => [\common\models\Block::BLOCK_1CODE,\common\models\Block::BLOCK_2CODE],
+            'studyCenterCode' => $studyCenterModel['code'],
+        ];
+        $totalStudents = \common\models\Student::getStudentsCountForPcp($params);
+        
+        return $this->render('pcp-student-count', [
+            'totalStudents' => $totalStudents
+        ]);
+    }
+    
+    /**
      * Edit profile
      * @return type
      */

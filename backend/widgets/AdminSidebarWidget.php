@@ -893,6 +893,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/study-center/study-center-list']),
                 'name' => 'Study Center List'
             ],
+            'pcp-schedule-counter' => [
+                'icon' => 'fa fa-star',
+                'url' => Url::toRoute(['/modules/study-center/pcp-schedule-student-count']),
+                'name' => 'PCP Student Counter'
+            ],
             'edit-profile' => [
                 'icon' => 'fa fa-edit',
                 'url' => Url::toRoute(['/modules/study-center/edit-profile']),

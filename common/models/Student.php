@@ -252,6 +252,10 @@ class Student extends BaseStudent implements IdentityInterface
         
         if (isset($params['joinStudyCenter'])) {
             $modelAQ->{$params['joinStudyCenter']}('study_center', 'study_center.id = student.study_center_id');
+            
+            if (isset($params['studyCenterCode'])) {
+                $modelAQ->andWhere('study_center.code =:studyCenterCode', [':studyCenterCode' => $params['studyCenterCode']]);
+            }
         }
         
         if (isset($params['regionalCode'])) {
@@ -327,6 +331,10 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName.".reference_no IS NULL OR reference_no = ''");
         }
         
+        if (isset($params['isNotNullRefNumber'])) {
+            $modelAQ->andWhere($tableName.'.reference_no IS NOT NULL');
+        }
+        
         if (isset($params['isNepia'])) {
             $modelAQ->andWhere($tableName.'.is_nepia = :isNepia', [':isNepia' => $params['isNepia']]);
         }
@@ -364,6 +372,10 @@ class Student extends BaseStudent implements IdentityInterface
         
         if (isset($params['joinStudentSubject'])) {
             $modelAQ->{$params['joinStudentSubject']}('student_subject', 'student_subject.student_id = student.id');
+            
+            if (isset($params['joinSubject'])) {
+                $modelAQ->{$params['joinStudentSubject']}('subject', 'student_subject.subject_code = subject.code');
+            }
         }
         if (isset($params['joinMedium'])) {
             $modelAQ->{$params['joinMedium']}('medium', 'medium.code = student.medium_code');
@@ -1861,6 +1873,7 @@ class Student extends BaseStudent implements IdentityInterface
         return TRUE;
     }
     
+
     public static function isOndemandEligible($studentId)
     {
         $studentModel = self::findById($studentId);
@@ -1886,4 +1899,29 @@ class Student extends BaseStudent implements IdentityInterface
         }
         return false;
     }
+
+    /**
+     * student count for PCP in ai login
+     * @param type $params
+     * @return type
+     */
+    public static function getStudentsCountForPcp($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [new \yii\db\Expression("study_center.code study_center_code, (CASE WHEN student.course_code = ".Course::SECONDARY." THEN 'Secondary' WHEN student.course_code = ".Course::SENIOR_SECONDARY." THEN 'Sr Secondary' END) course, subject.code subject_code, subject.name, COUNT(student_subject.student_id) Totalstudents ")],
+            'joinMedium' => 'innerJoin',
+            'joinStudyCenter' => 'innerJoin',
+            'joinStudentSubject' => 'innerJoin',
+            'joinSubject' => 'innerJoin',
+            'groupBy' => "study_center.code, (CASE WHEN student.course_code = ".Course::SECONDARY." THEN 'Secondary' WHEN student.course_code = ".Course::SENIOR_SECONDARY." THEN 'Sr Secondary' END), subject.code, subject.name ",
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'orderBy' => [
+                'student.course_code' => SORT_ASC,
+                'subject.code' => SORT_ASC
+            ],
+        ];
+
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
+
 }
