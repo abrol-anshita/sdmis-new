@@ -21,7 +21,7 @@ class HomeController extends AdminController
     
     public function actionUploadResult()
     {
-        
+        return $this->render('upload-result');
     }
     
     

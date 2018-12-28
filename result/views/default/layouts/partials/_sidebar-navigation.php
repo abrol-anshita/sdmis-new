@@ -19,6 +19,7 @@
         </div>
         
         <!-- load sidebar -->
+        <?= result\widgets\AdminSidebarWidget::widget();?>
       
     </div>
 </aside>

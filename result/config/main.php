@@ -37,7 +37,14 @@ return [
             'rules' => [
                 '' => 'home/index',
             ],
-        ]
+        ],
+        'amazons3' => [
+            'class' => 'components\AmazonS3',
+            'key' => 'AKIAIOH3WGARUAXXFU6A',
+            'secret' => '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',
+            'bucket' => 'nios-result',
+            'region' => 'ap-south-1'
+        ],
     ],
     'params' => $params,
 ];
