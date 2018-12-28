@@ -25,7 +25,7 @@ use yii\helpers\Url;
                                 </li>
                             </ul>
                         </div>
-                        <div class="header__main__rs__login <?= !Yii::$app->student->isGuest ? 'loggedIn' : '' ?>">
+                        <div class="header__main__rs__login <?= !Yii::$app->student->isGuest ? 'loggedIn' : '' ?>"> 
                             <?php if (Yii::$app->student->isGuest) { ?>
                             <a href="https://sdmisadmin.nios.ac.in/auth/login" target="_blank" class="user-info">
                                 <span class="icon fa fa-user"></span>
