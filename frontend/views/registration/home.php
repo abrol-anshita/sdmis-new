@@ -43,15 +43,6 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                 <div class="top__links">
                     <div class="top__links-actions">
                         <a href="https://results.nios.ac.in/" target="_blank">Result</a>
-                        <div class="dropdown">
-                            <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
-                                P.D.P.E.T. Exam Dec 2018
-                            </button>
-                            <div class="dropdown-menu">
-                                <a class="dropdown-item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/notification_122018_pdpet_himachal_pradesh.pdf" target="_blank">Examination Date Sheet</a>
-                                <a class="dropdown-item" href="http://voc.nios.ac.in/search" target="_blank">Hall Ticket</a> 
-                            </div>
-                        </div>
                     </div> 
 <!--                    <div class="top__links-actions">
                         <a href="javascript:;"  data-toggle="modal" data-target="#eServicesModal" class="new--highlighterV3">e-Services</a> 
