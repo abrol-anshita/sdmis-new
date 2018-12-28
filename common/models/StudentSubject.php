@@ -68,14 +68,17 @@ class StudentSubject extends BaseStudentSubject
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
     }
     
-    public static function getStudentSubject($studentId)
+    public static function getStudentSubject($studentId, $params = [])
     {
-        $studentSubject =  self::find()
+        $query =  self::find()
                 ->select('student_subject.*, subject.name')
                 ->leftJoin('subject', 'subject.code = student_subject.subject_code')
                 ->where('student_subject.student_id=:studentId', [':studentId' => $studentId])
-                ->orderBy(['subject.name' => SORT_ASC])
-                ->asArray()
+                ->orderBy(['subject.name' => SORT_ASC]);
+        if(!empty($params) && !empty($params['onDemand'])){
+            $query->andWhere('subject.on_demand=:onDemand', [':onDemand' => $params['onDemand']]);
+        }        
+        $studentSubject =  $query->asArray()
                 ->all();
         $list = [];
         if ($studentSubject !== NULL) {

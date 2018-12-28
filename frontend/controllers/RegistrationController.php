@@ -1303,8 +1303,9 @@ class RegistrationController extends AppController {
         
         $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
         $existingSubject = $this->_getExistingSubject();
-        $studentSubject = \common\models\StudentSubject::getStudentSubject($this->studentId);
-        
+        $studentSubject = \common\models\StudentSubject::getStudentSubject($this->studentId, [
+            'onDemand' => 1
+        ]);
         // update existingSubject
         foreach ($existingSubject as $code => $text) {
             
@@ -1345,10 +1346,18 @@ class RegistrationController extends AppController {
             'subjectCode' => $subjectCode
         ]);
         $existingSubject = $this->_getExistingSubject();
-        $studentSubject = \common\models\StudentSubject::getStudentSubject($this->studentId);
+        $studentSubject = \common\models\StudentSubject::getStudentSubject($this->studentId, [
+            'onDemand' => 1
+        ]);
         
         if(empty($examOnDemandData) && !array_key_exists($subjectCode, $existingSubject) && !array_key_exists($subjectCode, $studentSubject)){
             throw new \components\exceptions\AppException('Invalid SubjectCode !!');
+        }
+        
+        $subjectModel = \common\models\Subject::findByCode($subjectCode);
+        
+        if($subjectModel['on_demand'] != \common\models\Subject::IS_ON_DEMAND_YES){
+            throw new \components\exceptions\AppException('This subject is not eligible for on demand examination');
         }
 
         $model = new \frontend\models\RegistrationForm;
