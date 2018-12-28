@@ -24,7 +24,7 @@ use yii\helpers\Url;
         <p class="plus">Menu</p>
         <span class="edit">Close</span>
     </div>
-
+</div>
 
 
 <!-- Social Wrapper Begin -->
