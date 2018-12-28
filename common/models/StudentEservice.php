@@ -201,6 +201,14 @@ class StudentEservice extends BaseStudentEservice
         }
 
         if (!empty($metaData->previous_subject)) {
+            $params = [
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                    'subjectCode' => $metaData->previous_subject
+            ];
+            $oldSubject = \common\models\StudentPreviousSubject::findByStudentId($student->id, $params);
+            if(isset($oldSubject) && !empty($oldSubject)){
+                $oldSubject->delete();
+            }
             $previousSubject = new \common\models\StudentPreviousSubject;
             $previousSubject->student_id = $studentId;
             $previousSubject->subject_code = $metaData->previous_subject;
