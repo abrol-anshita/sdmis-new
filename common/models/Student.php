@@ -1899,6 +1899,32 @@ class Student extends BaseStudent implements IdentityInterface
         }
         return false;
     }
+    
+    public static function isHallTicketEligible($studentId)
+    {
+        $studentModel = self::findById($studentId);
+        
+        if($studentModel['existing_learner'] == self::IS_EXISTING_LEARNER_YES){
+            if($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES){
+                return false;
+            }
+            return true;
+        }
+        if($studentModel['stream_code'] == Stream::STREAM_1CODE){
+            return false;
+        }elseif($studentModel['stream_code'] == Stream::STREAM_2CODE){
+            if($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES){
+                return false;
+            }
+            return true;
+        }elseif(\yii\helpers\ArrayHelper::isIn($studentModel['stream_code'], [Stream::STREAM_3CODE, Stream::STREAM_4CODE])){
+            if($studentModel['application_status'] == self::APPLICATION_STATUS_APPROVED){
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
 
     /**
      * student count for PCP in ai login
