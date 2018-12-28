@@ -4,6 +4,7 @@ namespace common\models;
 
 use Yii;
 use common\models\base\StudyCenter as BaseStudyCenter;
+use common\models\caching\ModelCache;
 
 /**
  * Description of StudyCenter
@@ -496,5 +497,27 @@ class StudyCenter extends BaseStudyCenter {
             return [];
         }
         return \yii\helpers\ArrayHelper::map($studyCenterData, 'nodal_center_code', 'name');
+    }
+    
+    public static function checkStudentStudyCenterExists($id){
+        $studentStudyCenter = \common\models\StudentStudyCenter::findByStudyCenterId($id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        if(!empty($studentStudyCenter)){
+            return true;
+        }
+        return false;
+    }
+    
+    public static function checkStudentExists($id){
+        $student = \common\models\Student::findByStudyCenter($id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        if(!empty($student)){
+            return true;
+        }
+        return false;
     }
 }

@@ -51,6 +51,7 @@ class StudyCenterSearch extends StudyCenter
      */
     public function search($params =[])
     {
+       
         $query = StudyCenter::find()->innerJoin('regional', 'regional.code = study_center.regional_center_code');
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -69,6 +70,7 @@ class StudyCenterSearch extends StudyCenter
 
         $this->load($params);
         
+        $query ->andWhere(['study_center.is_deleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
         $query->andFilterWhere([
             'country_code' => $this->country_code,
             'state_code' => $this->state_code,

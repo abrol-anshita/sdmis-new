@@ -160,5 +160,72 @@ class StudyCenterController extends AdminController
             }
         }
     }
+    
+    public function actionDelete($guid)
+    {
+        if (!Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $model = StudyCenter::findByGuid($guid, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if ($model === NULL) {
+            throw new \yii\web\HttpException("Invalid Study Center!");
+        }
+         
+        $result1 = \common\models\StudyCenterSeat::checkStudyCenterDeleteEligibility($model->id, \common\models\Stream::STREAM_1CODE);
+        $result2 = \common\models\StudyCenterSeat::checkStudyCenterDeleteEligibility($model->id, \common\models\Stream::STREAM_2CODE);
+            
+        if($result1 && $result2){
+            try {
+              $model->is_deleted = ModelCache::IS_DELETED_YES;
+              $model->modified_by = Yii::$app->user->id;
+              $model->save(TRUE, ['is_deleted', 'modified_by']);
+              $this->setSuccessMessage('Study Center deleted successfully.');
+              return $this->redirect(\yii\helpers\Url::toRoute(['study-center/index']));
+            }
+            catch (\Exception $ex) {
+                throw new \yii\web\HttpException($ex->getMessage());
+            }  
+        }else{
+            $this->setSuccessMessage("Study Center can't be deleted due to associated data.");
+            return $this->redirect(\yii\helpers\Url::toRoute(['study-center/index']));
+        }
+    }
+    
+    public function actionStatus($guid)
+    {
+        if (!Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        try {
+           
+            $model = StudyCenter::findByGuid($guid, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if ($model === NULL) {
+                throw new \yii\web\HttpException("Invalid Invalid Study Center!");
+            }
+            $result1 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_1CODE, $model->is_active);
+            $result2 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_2CODE, $model->is_active);
+            
+            if($result1 && $result2){
+                $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
+                $model->is_active = $status;
+                $model->save(TRUE, ['is_active']);
+            }
+            
+            if(!$result1){
+                
+            }
+
+            return \components\Helper::outputJsonResponse(['success' => 1]);
+        }
+        catch (\Exception $ex) {
+            throw new \yii\web\HttpException("Invalid request.");
+        }
+    }
 
 }
