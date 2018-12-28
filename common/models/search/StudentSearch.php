@@ -302,21 +302,19 @@ class StudentSearch extends \common\models\Student
             
             // check study-center nodal
             if($this->isNodal) {
+                
                 $query->andWhere('student.reference_no IS NOT NULL');
                 $query->andFilterWhere(['student.existing_learner' => Student::IS_EXISTING_LEARNER_NO]);
                 
                 $studyCenterModel = \common\models\StudyCenter::findById($this->study_center_id);
                 
-                $studyCenterIds = [];
-                $studyCenter = \common\models\StudyCenter::findByNodalCenterCode($studyCenterModel['nodal_center_code']);
-                
-                if ($studyCenter !== NULL) {
-                    $query->andFilterWhere(['IFNULL(`student`.`study_center_id`, CASE WHEN student_study_center.perference = 1 THEN student_study_center.`study_center_id` END)' => $this->study_center_id]);
-                    $query->groupBy('student.id');
-                }
+                $query->innerJoin('student_study_center', 'student_study_center.student_id = student.id');
+                $query->innerJoin('study_center', 'student_study_center.study_center_id = study_center.id');
+                $query->andWhere('IFNULL(`student`.`study_center_id`, CASE WHEN student_study_center.perference = 1 THEN student_study_center.`study_center_id` END)');
+                $query->andFilterWhere(['study_center.nodal_center_code' => $studyCenterModel['nodal_center_code']]);
+                $query->groupBy('student.id');
                 
                 $query->andFilterWhere(['student.stream_code' => \common\models\Stream::STREAM_1CODE]);
-                $query->innerJoin('student_study_center', 'student_study_center.student_id = student.id');
             }
             else {
                 $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);

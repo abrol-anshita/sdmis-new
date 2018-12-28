@@ -246,6 +246,10 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName . '.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
         }
         
+        if (isset($params['inBlockCode'])) {
+            $modelAQ->andWhere(['IN', 'student.block_code', $params['inBlockCode']]);
+        }
+        
         if (isset($params['courseCode'])) {
             $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
         }

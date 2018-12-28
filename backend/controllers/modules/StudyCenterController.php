@@ -92,7 +92,7 @@ class StudyCenterController extends StudentController
             'academicYearCode' => \common\models\AcademicYear::ACADEMIC_YEAR_2018,
             'regionalCode' => $studyCenterModel['regional_center_code'],
             'streamCode' => \common\models\Stream::STREAM_1CODE,
-            'blockCode' => [\common\models\Block::BLOCK_1CODE,\common\models\Block::BLOCK_2CODE],
+            'inBlockCode' => [\common\models\Block::BLOCK_1CODE,\common\models\Block::BLOCK_2CODE],
             'studyCenterCode' => $studyCenterModel['code'],
         ];
         $totalStudents = \common\models\Student::getStudentsCountForPcp($params);
