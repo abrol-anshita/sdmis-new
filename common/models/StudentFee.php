@@ -803,7 +803,7 @@ class StudentFee extends BaseStudentFee
         return $days;
     }
 
-    public static function calculateExamFee($studentId)
+    public static function calculateExamFee($studentId, $params = [])
     {
         $studentModel = Student::findById($studentId,[
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -831,22 +831,22 @@ class StudentFee extends BaseStudentFee
             throw new \components\exceptions\AppException('Fees Detail data Not found !!');
         }
         
-        $examSubjects = StudentExamSubject::findByStudentId($studentId, [
-            'resultCount' => ModelCache::RETURN_ALL,
-        ]);
+        $examSubjects = [];
+        $totalPracticalExamSubjects = 0;
         
-        if(empty($examSubjects)){
-            throw new \components\exceptions\AppException('No exam subjects found');
+        if(!empty($params['selectedSubjects'])){
+            $examSubjects = $params['selectedSubjects'];
         }
-        
-        $practicalExamSubjects = StudentExamSubject::findByStudentId($studentId, [
-            'resultCount' => ModelCache::RETURN_ALL,
-            'joinWithSubject' => 'innerJoin',
-            'isPractical' => 1
-        ]);
-        
+        if(empty($examSubjects)){
+            throw new \components\exceptions\AppException('No exam subjects selected found');
+        }
+        foreach($examSubjects as $examSubject){
+            $subjectModel = Subject::findByCode($examSubject);
+            if($subjectModel['is_practical'] == Subject::IS_PRACTICAL_YES){
+                $totalPracticalExamSubjects += 1;
+            }
+        }
         $totalExamSubjects = count($examSubjects);
-        $totalPracticalExamSubjects = count($practicalExamSubjects);
         $totalFees = 0;
         $lateDays = 0;
         $list = [];
@@ -896,40 +896,26 @@ class StudentFee extends BaseStudentFee
             }
         }
         $list['totalFees'] = $totalFees;
-        return self::addExamFees($list, $studentModel);
+        return self::addExamFees($list, $studentModel, $params);
         
     }
     
-    public static function addExamFees($feesData = [], $studentModel) 
+    public static function addExamFees($feesData = [], $studentModel, $params) 
     {
         if (empty($feesData)) {
             throw new \components\exceptions\AppException('No fee data found !!');
         }
-        $model = self::find()->where(['student_id' => $studentModel->id,
-                    'module' => self::MODULE_EXAM_FEE,
-        ])->one();
-        if (!empty($model) && $model->status == self::STATUS_PAID) {
-            throw new \components\exceptions\AppException('You have already paid fees !!');
-        }
-        if (empty($model)) {
-            $model = new StudentFee();
-            $model->student_id = $studentModel->id;
-            $model->stream_code = $studentModel->stream_code;
-            $model->module = self::MODULE_EXAM_FEE;
-            
-        }
+        $model = new StudentFee();
+        $model->student_id = $studentModel->id;
+        $model->stream_code = $studentModel->stream_code;
+        $model->module = self::MODULE_EXAM_FEE;
         $model->total_fee = $feesData['totalFees'];
-        
+        $model->other_details = \yii\helpers\Json::encode([
+            'studentId' => $studentModel->id,
+            'selectedSubjects' => $params['selectedSubjects'],
+            'activeExamBlock' => $params['activeExamBlock']
+        ]);
         if ($model->save()) {
-            $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
-                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
-                        'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
-            ]);
-            if (!empty($feeDetails)) {
-                foreach ($feeDetails as $key => $value) {
-                    $value->delete();
-                }
-            }
             foreach ($feesData as $key => $value) {
                 if (array_key_exists($key, \common\models\FeeDetail::getFeeType())) {
                     $feeDetailsModel = new StudentFeeDetail();
@@ -941,14 +927,14 @@ class StudentFee extends BaseStudentFee
                     $feeDetailsModel->save();
                 }
             }
-            return true;
+            return $model->id;
         }
     }
     
-    public static function getStudentExamFee($studentId) 
+    public static function getStudentExamFee($feeId) 
     {
         $list = [];
-        $data = self::findByStudentId($studentId, [
+        $data = self::findById($feeId, [
                     'module' => self::MODULE_EXAM_FEE,
         ]);
         if (empty($data)) {

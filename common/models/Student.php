@@ -1498,7 +1498,11 @@ class Student extends BaseStudent implements IdentityInterface
 
         if (!empty($studentFeesModel)) {
             $studentFeesModel->status = StudentFee::STATUS_PAID;
-            $studentFeesModel->save(TRUE, ['status']);
+            if($studentFeesModel->save(TRUE, ['status'])){
+                if($studentFeesModel->module == StudentFee::MODULE_EXAM_FEE){
+                    StudentExamSubject::saveData(\yii\helpers\Json::decode($studentFeesModel->other_details));
+                }
+            }
         }
         
         return TRUE;

@@ -157,5 +157,29 @@ class StudentExamSubject extends BaseStudentExamSubject
             10 => [204, 205, 207, 208, 210, 228, 231, 232, 233, 235, 236, 237],
         ];
     }
+    
+    public static function saveData($params)
+    {
+        if(empty($params) || empty($params['selectedSubjects'])){
+            return;
+        }
+        foreach ($params['selectedSubjects'] as $key => $selectedSubject) {
+            $examSubjects = self::findByParams([
+                'studentId' => $params['studentId'],
+                'academicYearCode' => $params['activeExamBlock']['academic_year_code'],
+                'blockCode' => $params['activeExamBlock']['block_code'],
+                'subjectCode' => $selectedSubject,
+            ]);
+            if(empty($examSubjects)){
+                $studentExamSubjectModel = new StudentExamSubject;
+                $studentExamSubjectModel->student_id = $params['studentId'];
+                $studentExamSubjectModel->subject_code = $selectedSubject;
+                $studentExamSubjectModel->academic_year_code = $params['activeExamBlock']['academic_year_code'];
+                $studentExamSubjectModel->block_code = $params['activeExamBlock']['block_code'];
+                $studentExamSubjectModel->save();
+            }
+        }
+        return true;
+    }
 
 }

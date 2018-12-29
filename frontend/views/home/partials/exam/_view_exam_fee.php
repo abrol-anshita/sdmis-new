@@ -59,7 +59,7 @@ $form = ActiveForm::begin([
                                                         <td colspan="2">
                                                             <?php if (!empty($examSubjects)): ?>
                                                                 <?php foreach ($examSubjects as $subject): ?>
-                                                                    <?= $subject['subjectName'].' (' .$subject['subject_code'] . ')' . "<br>" ?>
+                                                                    <?= common\models\Subject::getName($subject).' (' .$subject . ')' . "<br>" ?>
                                                                 <?php endforeach; ?>
                                                             <?php endif; ?>
                                                         </td>   
@@ -133,6 +133,7 @@ $form = ActiveForm::begin([
                                             </ul>
                                         </div>
                                         <input type="hidden" id="guid" name="guid" value="<?= $studentModel->guid; ?>">
+                                        <input type="hidden" id="guid" name="feeId" value="<?= $studentFeeModel['id']; ?>">
                                         <div class="row">
                                             <div class="col-12"> 
                                                 <div class="is__button__container is__button__container--right"> 

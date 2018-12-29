@@ -284,7 +284,7 @@ class PaymentController extends HomeController
 
             $studentId = $studentModel->id;
         
-            $studentFees = StudentFee::getStudentExamFee($studentId);
+            $studentFees = StudentFee::getStudentExamFee($postParams['feeId']);
             
             
             if(empty($studentFees) || empty($studentFees['totalFees'])){
