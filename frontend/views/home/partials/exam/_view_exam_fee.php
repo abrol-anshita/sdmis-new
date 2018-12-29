@@ -52,9 +52,10 @@ $form = ActiveForm::begin([
                                                         <td><?= $studentModel->mother_name; ?></td>  
                                                     </tr> 
                                                     <tr>
-                                                        <td colspan="2" valign="middle" style="background: #efefef; line-height: 2.6;"><strong>The Subjects for which you have applied for Examination are. </strong><span><a id="edit-subject" class="button button--right-res-full button--small button--radius blue" name="button" href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid]) ?>"><span class="fa fa-pencil mr-1"></span>Update</a></span></td>   
+                                                        <td colspan="2" valign="middle" style="background: #efefef; line-height: 2.6;"><strong>The Subjects for which you have applied for Examination are. </strong><span><a id="edit-subject" class="button button--right-res-full button--small button--radius blue" name="button" href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid]) ?>"><span class="fa fa-pencil mr-1"></span>Edit Subjects</a></span></td>   
                                                     </tr> 
                                                     <tr>
+                                                        <td><strong>Selected Subjects</strong></td>
                                                         <td colspan="2">
                                                             <?php if (!empty($examSubjects)): ?>
                                                                 <?php foreach ($examSubjects as $subject): ?>
@@ -103,7 +104,7 @@ $form = ActiveForm::begin([
                                             </table>
                                         </div>
                                         <div class="is__review-section">
-                                            <div class="is__review-section--title"><span class="text">Payment Mode</span></div> 
+                                            <div class="is__review-section--title"><span class="text">Payment Gateways</span></div> 
                                             <ul class="is__review-section__payment-mode">
                                                 <li class="is__form is__form__check-inc">
                                                     <div class="radio pull-left">

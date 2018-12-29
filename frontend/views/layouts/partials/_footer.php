@@ -10,21 +10,6 @@ use yii\helpers\Url;
     <a href="/registration/check-admission-status" data-toggle="tooltip" title="Check Admission Status" class="pulse2"><span>Check Status</span></a> 
 </div>-->
 <!-- End Floating section --> 
-<div id="container-floating"> 
-    <div class="nd4 nds" data-toggle="tooltip" data-placement="top" data-original-title="e-Services">
-        <a href="/registration/existing-eservice-registration" class="letter">e-Services</a>
-    </div>
-    <div class="nd3 nds" data-toggle="tooltip" data-placement="top" data-original-title="Results">
-        <a href="https://results.nios.ac.in/" target="_blank" class="letter">Results</a>
-    </div>
-    <div class="nd1 nds" data-toggle="tooltip" data-placement="top" data-original-title="Admission Status">
-        <a href="/registration/check-admission-status" class="letter">Status</a>
-    </div> 
-    <div id="floating-button">
-        <p class="plus">Menu</p>
-        <span class="edit">Close</span>
-    </div>
-</div>
 
 
 <!-- Social Wrapper Begin -->

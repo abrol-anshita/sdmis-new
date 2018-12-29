@@ -59,7 +59,7 @@ $this->title = 'Dashboard'
                                                     <li><a href="<?= Url::toRoute(['/registration/short-fee'])?>"><strong>Pay Short Fee<span class="new--highlighterV2">New</span></strong></a></li>
                                                 <?php endif; ?>
                                                 <?php if(StudentExamSubject::hasPaymentAccess(Yii::$app->student->identity->id)): ?>
-                                                    <li><a href="<?= Url::toRoute(['/home/view-exam-fee', 'guid' => Yii::$app->student->identity->guid])?>"><strong>Pay Exam Fee<span class="new--highlighterV2">New</span></strong></a></li>
+                                                    <li><a href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => Yii::$app->student->identity->guid])?>"><strong>Pay Exam Fee<span class="new--highlighterV2">New</span></strong></a></li>
                                                 <?php endif; ?>
                                                 <li><?= Student::getPaymentStatus(Yii::$app->student->identity->pay_status) ?></li>
                                             </ul>
