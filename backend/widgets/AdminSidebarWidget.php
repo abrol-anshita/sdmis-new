@@ -898,6 +898,23 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/study-center/pcp-schedule-student-count']),
                 'name' => 'PCP Student Counter'
             ],
+            'pcp' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'PCP',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/study-center/batch']),
+                        'name' => 'Batch',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/study-center/calendar']),
+                        'name' => 'Calendar',
+                    ],
+                ]
+            ],
             'edit-profile' => [
                 'icon' => 'fa fa-edit',
                 'url' => Url::toRoute(['/modules/study-center/edit-profile']),

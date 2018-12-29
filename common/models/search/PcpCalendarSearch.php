@@ -1,0 +1,63 @@
+<?php
+namespace common\models\search;
+
+use Yii;
+use yii\base\Model;
+use yii\data\ActiveDataProvider;
+use common\models\PcpCalendar;
+/**
+ * Description of PcpCalendarSearch
+ *
+ * @author Amit Handa
+ */
+class PcpCalendarSearch extends PcpCalendar
+{
+    
+    /** @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [['code'], 'integer'],
+            [['name', 'enrolment_code'], 'safe'],
+        ];
+    }
+    /**
+     * @inheritdoc
+     */
+    public function scenarios()
+    {
+        // bypass scenarios() implementation in the parent class
+        return Model::scenarios();
+    }
+
+    /**
+     * Creates data provider instance with search query applied
+     *
+     * @param array $params
+     *
+     * @return ActiveDataProvider
+     */
+    public function search($params)
+    {
+        $query = PcpCalendar::find()
+                ->where('stream.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
+            ]
+        ]);
+
+        $this->load($params);
+        
+        $query->andFilterWhere([
+            'code' => $this->code
+        ]);
+        $query->andFilterWhere(['like', 'stream.name', $this->name]);
+        $query->andFilterWhere(['like', 'stream.enrolment_code', $this->enrolment_code]);
+
+        return $dataProvider;
+    }
+}

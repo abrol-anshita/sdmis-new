@@ -267,4 +267,46 @@ class StudyCenterController extends StudentController
             ];
         }
     }
+    
+    /**
+     * batch summary
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionBatch()
+    {
+        try {
+            $model = new \common\models\search\PcpBatchSearch;
+            $dataProvider = $model->search(\Yii::$app->request->queryParams);
+           
+            return $this->render('batch', [
+                'searchModel' => $model,
+                'dataProvider' => $dataProvider
+            ]);
+        }
+        catch (\Exception $ex) { 
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+    /**
+     * Calendar
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionCalendar()
+    {
+        try {
+            $model = new \common\models\search\PcpCalendarSearch;
+            $dataProvider = $model->search(\Yii::$app->request->queryParams);
+           
+            return $this->render('calandar', [
+                'searchModel' => $model,
+                'dataProvider' => $dataProvider
+            ]);
+        }
+        catch (\Exception $ex) { 
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
 }
