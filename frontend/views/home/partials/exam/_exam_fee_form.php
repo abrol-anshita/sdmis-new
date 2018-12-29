@@ -45,6 +45,16 @@ $form = ActiveForm::begin([
                                                         <td><strong>Mother's Name</strong></td>  
                                                         <td><?= $studentModel->mother_name; ?></td>  
                                                     </tr>
+                                                    <?php if(!empty($paidSubjects)): ?>
+                                                        <tr>
+                                                            <td><strong>Exam Fees Paid Subjects</strong></td>  
+                                                            <td>
+                                                                <?php foreach ($paidSubjects as $paidSubject): ?>
+                                                                    <?= $paidSubject. "<br>" ?>
+                                                                <?php endforeach; ?>
+                                                            </td>  
+                                                        </tr>
+                                                    <?php endif; ?>
                                                 </tbody>
                                             </table>
                                         </div>

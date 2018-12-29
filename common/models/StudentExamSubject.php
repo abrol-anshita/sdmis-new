@@ -86,11 +86,6 @@ class StudentExamSubject extends BaseStudentExamSubject
 
     public static function hasPaymentAccess($studentId)
     {
-        $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
-                    'studentId' => $studentId,
-                    'module' => StudentFee::MODULE_EXAM_FEE
-        ]);
-        
         $activeExamBlock = ExamBlockDate::getActiveExamBlock();
 
         if (empty($activeExamBlock)) {
@@ -100,7 +95,7 @@ class StudentExamSubject extends BaseStudentExamSubject
         $startDateTime = date('Y-m-d 10:00:00', strtotime($activeExamBlock['start_date']));
         $endDateTime = date('Y-m-d 24:00:00', strtotime($activeExamBlock['extension_date']));
 
-        if ($examFeeStatusPaid || $startDateTime > $currentDateTime || $endDateTime < $currentDateTime) {
+        if ($startDateTime > $currentDateTime || $endDateTime < $currentDateTime) {
             return false;
         }
         $studentModel = Student::findById($studentId);

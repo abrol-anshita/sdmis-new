@@ -1610,7 +1610,7 @@ class RegistrationController extends AppController {
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetailsExam();
                 if($type == Student::EXAM_REGISRTATION){
-                    return $this->redirect(['/home/view-exam-fee', 'guid' => Yii::$app->student->identity->guid]);
+                    return $this->redirect(['/home/pay-exam-fee', 'guid' => Yii::$app->student->identity->guid]);
                 }
                 if($type == Student::RECHECK_REGISRTATION){
                     return $this->redirect(['/home/view-recheck-fee', 'guid' => Yii::$app->student->identity->guid]);

@@ -329,8 +329,18 @@ class HomeController extends AppController
             }
         }
         $studentSubjects = StudentSubject::getStudentSubject($studentId);
-        
         $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
+        $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
+            'studentId' => $studentId,
+            'module' => StudentFee::MODULE_EXAM_FEE
+        ]);
+        $paidSubjects = [];
+        if($examFeeStatusPaid){
+            foreach ($examSubjects as $key => $examSubject) {
+                $paidSubjects[$examSubject] = $studentSubjects[$examSubject];
+                unset($studentSubjects[$examSubject]);
+            }
+        }
         $model = new ExamFeeForm;
         
         if(Yii::$app->request->isPost){
@@ -393,7 +403,9 @@ class HomeController extends AppController
             'examSubjects' => $examSubjects,
             'studentSubjects' => $studentSubjects,
             'studentModel' => $studentModel,
-            'existingLearnerSubjects' => $existingLearnerSubjects
+            'existingLearnerSubjects' => $existingLearnerSubjects,
+            'examFeeStatusPaid' => $examFeeStatusPaid,
+            'paidSubjects' => $paidSubjects
         ]);
     }
     
