@@ -852,6 +852,10 @@ class RegistrationForm extends \yii\base\Model {
             $student->aadhaar_number = NULL;
         }
         
+        if(empty($student->is_exserviceman)){
+            $student->is_exserviceman = 0;
+        }
+        
         if (empty($student->guid)) {
             $student->is_ftl = 1;
             if($student->existing_learner == 1){
@@ -957,6 +961,10 @@ class RegistrationForm extends \yii\base\Model {
         
         if(empty($student->aadhaar_number)){
             $student->aadhaar_number = NULL;
+        }
+        
+        if(empty($student->is_exserviceman)){
+            $student->is_exserviceman = 0;
         }
         
         if (empty($student->guid)) {

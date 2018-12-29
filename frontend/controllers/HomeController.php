@@ -319,11 +319,16 @@ class HomeController extends AppController
             'resultCount' => ModelCache::RETURN_ALL,
         ]);
         $existingLearnerSubjects = [];
-        $studentSubjects = StudentSubject::getStudentSubject($studentId);
         if($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES){
             $existingLearnerSubjects = ExistingStudent::getValidSubjects($studentModel->enrollment_no);
-            $studentSubjects = ExistingStudent::getSubjectWithName($studentModel->enrollment_no);
+            $existingSubjects = ExistingStudent::getSubjectWithName($studentModel->enrollment_no);
+            if(!empty($existingSubjects)){
+                foreach ($existingSubjects as $key => $existingSubject) {
+                    StudentSubject::AddExistingSubjects($studentId, $key);
+                }
+            }
         }
+        $studentSubjects = StudentSubject::getStudentSubject($studentId);
         
         $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
         $model = new ExamFeeForm;
