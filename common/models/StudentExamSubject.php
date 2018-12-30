@@ -86,11 +86,6 @@ class StudentExamSubject extends BaseStudentExamSubject
 
     public static function hasPaymentAccess($studentId)
     {
-        $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
-                    'studentId' => $studentId,
-                    'module' => StudentFee::MODULE_EXAM_FEE
-        ]);
-        
         $activeExamBlock = ExamBlockDate::getActiveExamBlock();
 
         if (empty($activeExamBlock)) {
@@ -100,7 +95,7 @@ class StudentExamSubject extends BaseStudentExamSubject
         $startDateTime = date('Y-m-d 10:00:00', strtotime($activeExamBlock['start_date']));
         $endDateTime = date('Y-m-d 24:00:00', strtotime($activeExamBlock['extension_date']));
 
-        if ($examFeeStatusPaid || $startDateTime > $currentDateTime || $endDateTime < $currentDateTime) {
+        if ($startDateTime > $currentDateTime || $endDateTime < $currentDateTime) {
             return false;
         }
         $studentModel = Student::findById($studentId);
@@ -161,6 +156,30 @@ class StudentExamSubject extends BaseStudentExamSubject
             9 => [215, 247],
             10 => [204, 205, 207, 208, 210, 228, 231, 232, 233, 235, 236, 237],
         ];
+    }
+    
+    public static function saveData($params)
+    {
+        if(empty($params) || empty($params['selectedSubjects'])){
+            return;
+        }
+        foreach ($params['selectedSubjects'] as $key => $selectedSubject) {
+            $examSubjects = self::findByParams([
+                'studentId' => $params['studentId'],
+                'academicYearCode' => $params['activeExamBlock']['academic_year_code'],
+                'blockCode' => $params['activeExamBlock']['block_code'],
+                'subjectCode' => $selectedSubject,
+            ]);
+            if(empty($examSubjects)){
+                $studentExamSubjectModel = new StudentExamSubject;
+                $studentExamSubjectModel->student_id = $params['studentId'];
+                $studentExamSubjectModel->subject_code = $selectedSubject;
+                $studentExamSubjectModel->academic_year_code = $params['activeExamBlock']['academic_year_code'];
+                $studentExamSubjectModel->block_code = $params['activeExamBlock']['block_code'];
+                $studentExamSubjectModel->save();
+            }
+        }
+        return true;
     }
 
 }

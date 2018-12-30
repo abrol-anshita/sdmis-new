@@ -228,17 +228,6 @@ class ExistingStudent extends BaseExistingStudent
                     'enrolmentNo' => $params['enrollmentNo']
         ]);
         if (!empty($studentModel)) {
-            $isExamFeePaid = StudentFee::findByStudentId($studentModel['id'], [
-                'module' => StudentFee::MODULE_EXAM_FEE,
-                'payStatus' => StudentFee::STATUS_PAID,
-                'existOnly' => true
-            ]);
-            if($isExamFeePaid){
-                return [
-                    'status' => 0,
-                    'message' => 'You have already paid public exam fee.'
-                ];
-            }
             $result = StudentExamSubject::hasPaymentAccess($studentModel['id']);
             
             if (!$result) {

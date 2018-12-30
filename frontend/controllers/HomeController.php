@@ -250,8 +250,9 @@ class HomeController extends AppController
         ]);
     }
     
-    public function actionViewExamFee($guid)
+    public function actionViewExamFee($guid, $feeId)
     {
+        $feeId = Yii::$app->security->validateData($feeId, Yii::$app->params['hashKey']);
         $studentModel = Student::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -269,26 +270,23 @@ class HomeController extends AppController
         if(empty($activeExamBlock)){
             throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }
-        
-        $examSubjects = StudentExamSubject::findByStudentId($studentId, [
-            'selectCols' => ['student_exam_subject.*', 'subject.name as subjectName'],
-            'resultCount' => ModelCache::RETURN_ALL,
-            'joinWithSubject' => 'innerJoin',
-            'orderBy' => ['subject.name' => SORT_ASC],
-            'academicYearCode' => $activeExamBlock['academic_year_code'],
-            'blockCode' => $activeExamBlock['block_code']
+        $studentFeeModel = StudentFee::findById($feeId, [
+            'studentId' => $studentModel->id
         ]);
-        
+        if(empty($studentFeeModel) || empty($studentFeeModel['other_details'])){
+            throw new \components\exceptions\AppException('No selected subjects not found');
+        }
+        $otherDetails = \yii\helpers\Json::decode($studentFeeModel['other_details']);
+        $examSubjects = $otherDetails['selectedSubjects'];
         if(empty($examSubjects)){
             return $this->redirect(['pay-exam-fee', 'guid' => $guid]);
         }
-        StudentFee::calculateExamFee($studentId);
-        $fee = StudentFee::getStudentExamFee($studentId);
-        
+        $fee = StudentFee::getStudentExamFee($feeId);
         return $this->render('partials/exam/_view_exam_fee', [
             'examSubjects' => $examSubjects,
             'studentModel' => $studentModel,
-            'fee' => $fee
+            'fee' => $fee,
+            'studentFeeModel' => $studentFeeModel
         ]);
     }
     
@@ -329,8 +327,18 @@ class HomeController extends AppController
             }
         }
         $studentSubjects = StudentSubject::getStudentSubject($studentId);
-        
         $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
+        $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
+            'studentId' => $studentId,
+            'module' => StudentFee::MODULE_EXAM_FEE
+        ]);
+        $paidSubjects = [];
+        if($examFeeStatusPaid){
+            foreach ($examSubjects as $key => $examSubject) {
+                $paidSubjects[$examSubject] = $studentSubjects[$examSubject];
+                unset($studentSubjects[$examSubject]);
+            }
+        }
         $model = new ExamFeeForm;
         
         if(Yii::$app->request->isPost){
@@ -377,23 +385,21 @@ class HomeController extends AppController
                     
                 }
             }
-            
-            if(!$model->save([
-                'studentId' => $studentId,
+            $studentFeeId = StudentFee::calculateExamFee($studentId, [
                 'selectedSubjects' => $selectedSubjects,
                 'activeExamBlock' => $activeExamBlock
-            ])){
-                throw new \components\exceptions\AppException('Oops!! Some error occured while saving the exam subject.');
-            }
+            ]);
             
-            return $this->redirect(['view-exam-fee', 'guid' => $guid]);
+            return $this->redirect(['view-exam-fee', 'guid' => $guid, 'feeId' => Yii::$app->security->hashData($studentFeeId, Yii::$app->params['hashKey'])]);
         }
         return $this->render('partials/exam/_exam_fee_form', [
             'model' => $model,
             'examSubjects' => $examSubjects,
             'studentSubjects' => $studentSubjects,
             'studentModel' => $studentModel,
-            'existingLearnerSubjects' => $existingLearnerSubjects
+            'existingLearnerSubjects' => $existingLearnerSubjects,
+            'examFeeStatusPaid' => $examFeeStatusPaid,
+            'paidSubjects' => $paidSubjects
         ]);
     }
     
