@@ -1655,7 +1655,7 @@ class RegistrationController extends AppController {
                 $this->setErrorMessage('You have not paid the exam fee.');
                 return $this->refresh();
             }
-            $studentExamFee = StudentFee::getStudentExamFee($studentModel['id']);
+            $studentExamFee = StudentFee::getStudentExamFeeByStudentId($studentModel['id']);
             if(empty($studentExamFee)){
                 $this->setErrorMessage('No exam fee found.');
                 return $this->refresh();

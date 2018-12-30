@@ -956,6 +956,39 @@ class StudentFee extends BaseStudentFee
         $list['id'] = $data['id'];
         return $list;
     }
+    
+    public static function getStudentExamFeeByStudentId($studentId) 
+    {
+        $list = [];
+        $studentFeeModels = self::findByStudentId($studentId, [
+                    'module' => self::MODULE_EXAM_FEE,
+                    'payStatus' => self::STATUS_PAID,
+                    'resultCount' => ModelCache::RETURN_ALL,
+        ]);
+        if (empty($studentFeeModels)) {
+            return $list;
+        }
+
+        $list['examFees'] = 0;
+        $list['applicationFees'] = 0;
+        $list['totalFees'] = 0;
+        foreach($studentFeeModels as $studentFeeModel){
+            $feeDetails = StudentFeeDetail::findByStudentFeesId($studentFeeModel['id'], [
+                        'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            ]);
+            $list['totalFees'] += $studentFeeModel['total_fee'];
+            
+            foreach ($feeDetails as $key => $value) {
+                if($value['component_type'] == FeeDetail::APPLICATION_FORM_FEE){
+                    $list['applicationFees'] += $value['component_amount'];
+                }else{
+                    $list['examFees'] += $value['component_amount'];
+                }
+            }
+            $list['id'] = $studentFeeModel['id'];
+        }        
+        return $list;
+    }
 
     public static function getPaymentModules()
     {
