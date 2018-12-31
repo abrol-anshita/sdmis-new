@@ -38,7 +38,7 @@ $form = ActiveForm::begin([
                                             echo $str. ' for March-April 2019 Examination';
                                         }
                                         if($type == Student::RECHECK_REGISRTATION){
-                                            echo 'Recheck/Revaluate public exam result';
+                                            echo 'Recheck/Re-evaluate public exam result';
                                         }
                                     ?>
                                     </div>
@@ -123,7 +123,7 @@ $form = ActiveForm::begin([
                                         <?php if ($type == Student::RECHECK_REGISRTATION): ?>
                                             <div class="page__head m-0 mb-4"> 
                                                 <div class="page__head-detail">
-                                                    <span><strong>Rechecking/Revaluation charges (per subject) for Public Examination</strong>*</span> 
+                                                    <span><strong>Rechecking/Re-evaluation charges (per subject) for Public Examination</strong>*</span> 
                                                 </div> 
                                             </div> 
                                             <div class="data--table mb-5">
@@ -132,7 +132,7 @@ $form = ActiveForm::begin([
                                                         <tr>
                                                             <td><strong>Course</strong></td> 
                                                             <td><strong>Rechecking</strong></td>  
-                                                            <td><strong>Revaluation</strong></td> 
+                                                            <td><strong>Re-evaluation</strong></td> 
                                                         </tr> 
                                                         <tr>
                                                             <td>Secondary</td>
@@ -149,7 +149,7 @@ $form = ActiveForm::begin([
                                             </div>
                                             <div class="page__head m-0 mb-4"> 
                                                 <div class="page__head-detail text-center">
-                                                    <span><strong>Rechecking/Revaluation charges (per subject) for On Demand Examination</strong>*</span> 
+                                                    <span><strong>Rechecking/Re-evaluation charges (per subject) for On Demand Examination</strong>*</span> 
                                                 </div> 
                                             </div> 
                                             <table class="table table-bordered table-responsive"> 
@@ -157,7 +157,7 @@ $form = ActiveForm::begin([
                                                     <tr>
                                                         <td><strong>Course</strong></td> 
                                                         <td><strong>Rechecking</strong></td>  
-                                                        <td><strong>Revaluation</strong></td> 
+                                                        <td><strong>Re-evaluation</strong></td> 
                                                     </tr> 
                                                     <tr>
                                                         <td>Secondary</td>

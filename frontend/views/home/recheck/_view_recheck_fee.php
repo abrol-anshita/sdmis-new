@@ -4,7 +4,7 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
-$this->title = 'Recheck/Revaluation subject Details';
+$this->title = 'Recheck/Re-evaluation subject Details';
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -25,7 +25,7 @@ $form = ActiveForm::begin([
                         <div class="inner__wrapper static__inner">
                             <div class="row">
                                 <div class="col-12">
-                                    <div class="inner__wrapper__head text-center">Recheck/Revaluation subject Details</div>
+                                    <div class="inner__wrapper__head text-center">Recheck/Re-evaluation subject Details</div>
                                     <div class="inner__wrapper__main">
                                         <div class="page__head m-0 mb-4"> 
                                             <div class="page__head-applied">
@@ -70,7 +70,7 @@ $form = ActiveForm::begin([
                                                         <?php endif; ?>
                                                         <?php if (!empty($subjectList[\common\models\StudentRecheckSubject::TYPE_REVALUATE])): ?>
                                                             <tr>
-                                                                <td><strong>Revaluation Subjects</strong></td>  
+                                                                <td><strong>Re-evaluation Subjects</strong></td>  
                                                                 <td>
 
                                                                     <?php

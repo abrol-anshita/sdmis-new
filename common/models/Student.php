@@ -1712,13 +1712,16 @@ class Student extends BaseStudent implements IdentityInterface
         $studentModel->is_active = 1;
         $studentModel->is_deleted = 0;
         $studentModel->is_ftl = 1;
-        $studentModel->form_step = 0;
+        $studentModel->form_step = $studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES ? 3 : 0;
         $password = Yii::$app->security->generateRandomString(8);
         $studentModel->setPassword($password);
         $studentModel->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode();
         $studentModel->ip_address = \components\Helper::GetUserIp();
         $studentModel->device_type = \common\models\StudentActivity::getDeviceType();
         if($studentModel->save()){
+            if($studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES){
+                \frontend\models\RegistrationForm::AddExamSubject($studentModel);
+            }
             Yii::$app->email->sendRegistrationSuccessEmail($studentModel->id, $password);
             Yii::$app->student->login($studentModel, 3600 * 60 * 60);
             StudentAddress::addPermanentAddress($studentModel->id, $studentData['stateCode']);

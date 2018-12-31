@@ -217,8 +217,8 @@ class RegistrationController extends AppController {
             $model->load(Yii::$app->request->post());
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();
-                if($model->existing_learner == 1){
-                    return $this->redirect(['subject']);
+                if($model->existing_learner == Student::IS_EXISTING_LEARNER_YES){
+                    return $this->redirect(['exam-center']);
                 }
                 return $this->redirect(['optional-detail']);
             }
