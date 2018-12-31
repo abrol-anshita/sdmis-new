@@ -56,6 +56,10 @@ class StudentSubject extends BaseStudentSubject
             $modelAQ->andWhere($tableName . '.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
         }
         
+        if (isset($params['isTma'])) {
+            $modelAQ->andWhere($tableName . '.is_tma =:isTma', [':isTma' => $params['isTma']]);
+        }
+        
         if (isset($params['courseGroupId'])) {
             $modelAQ->andWhere($tableName . '.course_group_id =:courseGroupId', [':courseGroupId' => $params['courseGroupId']]);
         }

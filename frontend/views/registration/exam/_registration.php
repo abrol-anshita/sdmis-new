@@ -4,12 +4,16 @@ use yii\helpers\Url;
 use yii\bootstrap\ActiveForm;
 use common\models\Student;
 
-if($type == Student::EXAM_REGISRTATION){
+if ($type == Student::EXAM_REGISRTATION) {
     $this->title = !empty($receipt) ? 'Download Receipt' : 'Registration for March-April 2019 Examination';
 }
 
-if($type == Student::RECHECK_REGISRTATION){
+if ($type == Student::RECHECK_REGISRTATION) {
     $this->title = 'Re-check/Re-evaluate public exam result';
+}
+
+if ($type == Student::TMA_REGISRTATION) {
+    $this->title = 'Apply for TMA';
 }
 ?>
 <?php
@@ -32,15 +36,19 @@ $form = ActiveForm::begin([
                             <div class="row">
                                 <div class="col-12">
                                     <div class="inner__wrapper__head text-center">
-                                    <?php
-                                        if($type == Student::EXAM_REGISRTATION){
+                                        <?php
+                                        if ($type == Student::EXAM_REGISRTATION) {
                                             $str = !empty($receipt) ? 'Download Receipt' : 'Registration';
-                                            echo $str. ' for March-April 2019 Examination';
+                                            echo $str . ' for March-April 2019 Examination';
                                         }
-                                        if($type == Student::RECHECK_REGISRTATION){
+                                        if ($type == Student::RECHECK_REGISRTATION) {
                                             echo 'Recheck/Re-evaluate public exam result';
                                         }
-                                    ?>
+
+                                        if ($type == Student::TMA_REGISRTATION) {
+                                            echo $this->title;
+                                        }
+                                        ?>
                                     </div>
                                     <?= $this->render('/layouts/partials/flash-message.php') ?>
                                     <div class="inner__wrapper__main">

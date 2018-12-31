@@ -1699,4 +1699,25 @@ class RegistrationController extends AppController {
             'type' => Student::RECHECK_REGISRTATION
         ]);
     }
+    
+    public function actionTma()
+    {
+        $model = new \frontend\models\RegistrationForm;
+        $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
+        Yii::$app->session->remove('enrollmentNo');
+        if(Yii::$app->request->isPost){
+            $model->load(Yii::$app->request->post());
+            $studentModel = \common\models\Student::findByEnrollment($model->enrolment_no);
+            
+            if(!empty($studentModel)){
+                return $this->redirect(['/home/pay-tma-fee', 'guid' => $studentModel['guid']]);
+            }
+            Yii::$app->session->set('enrollmentNo', $model->enrolment_no);
+            return $this->redirect(['exam-registration', 'type' => Student::TMA_REGISRTATION]);
+        }
+        return $this->render('exam/_registration',[
+            'model' => $model,
+            'type' => Student::TMA_REGISRTATION
+        ]);
+    }
 }

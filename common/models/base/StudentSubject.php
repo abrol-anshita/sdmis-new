@@ -9,9 +9,13 @@ use Yii;
  *
  * @property int $student_id
  * @property int $subject_code
+ * @property string $result
  * @property int $course_group_id
+ * @property int $is_tma
  * @property int $created_on
  * @property int $modified_on
+ * @property int $created_by
+ * @property int $modified_by
  *
  * @property CourseGroup $courseGroup
  * @property Student $student
@@ -19,11 +23,8 @@ use Yii;
  */
 class StudentSubject extends \yii\db\ActiveRecord
 {
-    public static function primaryKey() {
-        return ['student_id', 'subject_code', 'course_group_id'];
-    }
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public static function tableName()
     {
@@ -31,13 +32,15 @@ class StudentSubject extends \yii\db\ActiveRecord
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function rules()
     {
         return [
             [['student_id', 'subject_code', 'course_group_id'], 'required'],
-            [['student_id', 'subject_code', 'course_group_id', 'created_on', 'modified_on'], 'integer'],
+            [['student_id', 'subject_code', 'course_group_id', 'is_tma', 'created_on', 'modified_on', 'created_by', 'modified_by'], 'integer'],
+            [['result'], 'string', 'max' => 2],
+            [['student_id', 'subject_code'], 'unique', 'targetAttribute' => ['student_id', 'subject_code']],
             [['course_group_id'], 'exist', 'skipOnError' => true, 'targetClass' => CourseGroup::className(), 'targetAttribute' => ['course_group_id' => 'id']],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
             [['subject_code'], 'exist', 'skipOnError' => true, 'targetClass' => Subject::className(), 'targetAttribute' => ['subject_code' => 'code']],
@@ -45,16 +48,20 @@ class StudentSubject extends \yii\db\ActiveRecord
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function attributeLabels()
     {
         return [
-            'student_id' => 'Student ID',
-            'subject_code' => 'Subject Code',
-            'course_group_id' => 'Course Group ID',
-            'created_on' => 'Created On',
-            'modified_on' => 'Modified On',
+            'student_id' => Yii::t('app', 'Student ID'),
+            'subject_code' => Yii::t('app', 'Subject Code'),
+            'result' => Yii::t('app', 'Result'),
+            'course_group_id' => Yii::t('app', 'Course Group ID'),
+            'is_tma' => Yii::t('app', 'Is Tma'),
+            'created_on' => Yii::t('app', 'Created On'),
+            'modified_on' => Yii::t('app', 'Modified On'),
+            'created_by' => Yii::t('app', 'Created By'),
+            'modified_by' => Yii::t('app', 'Modified By'),
         ];
     }
 
