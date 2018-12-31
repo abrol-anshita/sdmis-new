@@ -869,8 +869,8 @@ class RegistrationForm extends \yii\base\Model {
             
         }
         if($student->form_step < 1){
-            if($student->existing_learner == 1){
-                $student->form_step = 2;
+            if($student->existing_learner == Student::IS_EXISTING_LEARNER_YES){
+                $student->form_step = 3;
             }else{
                 $student->form_step = 1;
             }
@@ -889,6 +889,9 @@ class RegistrationForm extends \yii\base\Model {
             $this->postAddressDetails($student->id);
         }
         if ($result && Yii::$app->student->isGuest) {
+            if($student->existing_learner == Student::IS_EXISTING_LEARNER_YES){
+                self::AddExamSubject($student);
+            }
             Yii::$app->email->sendRegistrationSuccessEmail($student->id, $password);
             return Yii::$app->student->login($student, 3600 * 60 * 60);
         }
