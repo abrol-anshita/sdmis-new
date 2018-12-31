@@ -81,7 +81,7 @@ class StudentEserviceController extends AdminController
         $this->__validateAccess($model);
         $data = \common\models\StudentDocument::getDocuments($model->student_id);
         $studentDocuments = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
-        $actionUrl = "/student/view";
+        $actionUrl = "/student/view-details";
         $historyUrl = 'history';
         return $this->render('view', [
                     'model' => $model,
@@ -376,7 +376,7 @@ class StudentEserviceController extends AdminController
     private function _allocateStudyCenter($model, $studentModel)
     {
         if ($studentModel->stream_code == \common\models\Stream::STREAM_1CODE) {
-            StudentEservice::updateStudyCenter($model, $studentModel);
+            StudentEservice::updateStudyCenter($model, $studentModel, true);
         }
         $studentModel->study_center_id = $model->updated_details;
         $studentModel->save();
@@ -385,7 +385,7 @@ class StudentEserviceController extends AdminController
     private function _deallocateStudyCenter($model, $studentModel)
     {
         if ($studentModel->stream_code == \common\models\Stream::STREAM_1CODE) {
-            StudentEservice::updateStudyCenter($model, $studentModel, $approve = false);
+            StudentEservice::updateStudyCenter($model, $studentModel, false);
         }
     }
 

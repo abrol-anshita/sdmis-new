@@ -194,6 +194,13 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Exam Center'
             ];
         }
+        //if (Yii::$app->user->hasModulePermission(Permission::STUDENT_ESERVICE)) {
+            $this->menu['student-eservice'] = [
+                'icon' => 'fa fa-universal-access',
+                'url' => Url::toRoute(['/student-eservice/index']),
+                'name' => 'Student E-Services'
+            ];
+        //}
         
         $this->menu['report'] = [
             'icon' => 'fa fa-list-alt',
