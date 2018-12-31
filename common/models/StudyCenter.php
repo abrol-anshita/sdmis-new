@@ -164,7 +164,7 @@ class StudyCenter extends BaseStudyCenter {
         if (isset($params['isNodalCenter'])) {
             $modelAQ->andWhere(self::tableName() . '.is_nodal =:isNodalCenter', [':isNodalCenter' => $params['isNodalCenter']]);
         }
-
+         //var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -250,7 +250,7 @@ class StudyCenter extends BaseStudyCenter {
 
     public static function findByDistrictCode($districtCode, $params = []) 
     {
-        $params = [
+        /*$params = [
             'selectCols' => 'study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed, study_center_seat.preference1',
             'joinWithStudyCenterSeat' => 'leftJoin',
             'joinWithStudyCenterCourse' => 'innerJoin',
@@ -289,7 +289,8 @@ class StudyCenter extends BaseStudyCenter {
         }
         
         $data = self::findByParams($params);
-
+        */
+        $data = self::getRelatedStudyCenters($districtCode, Yii::$app->student->identity->guid);
         foreach ($data as $key => $value) {
             $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId(Yii::$app->student->identity->id, [
                         'studyCenterId' => $value['id'],
@@ -520,5 +521,65 @@ class StudyCenter extends BaseStudyCenter {
             return true;
         }
         return false;
+    }
+    
+    public static function getRelatedStudyCenters($districtCode, $studentGuid,$params = []) 
+    {
+        $studentParams['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
+        $studentParams['selectCols'] = array('id', 'guid', 'course_code', 'stream_code', 'block_code', 'academic_year_code','medium_code', 
+                                            'is_jail', 'gender', 'is_nepia','disadvantage_group_id',
+                                        'disability_id', 'is_enrolled_in_science');
+        $studentModel = Student::findByGuid($studentGuid, $studentParams);
+        //print_r($studentModel->academic_year_code);exit;
+        $params = [
+            'selectCols' => 'study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed, study_center_seat.preference1',
+            'joinWithStudyCenterSeat' => 'leftJoin',
+            'joinWithStudyCenterCourse' => 'innerJoin',
+            'joinWithStudyCenterMedium' => 'innerJoin',
+            'isActive' => 1,
+            'isJail' => 'N',
+            'isArmy' => $studentModel->is_nepia,
+            'isDisabled' => 0,
+            'course' => $studentModel->course_code,
+            'medium' => $studentModel->medium_code,
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'districtCode' => $districtCode,
+            'streamCode' => $studentModel->stream_code,
+            'blockCode' => $studentModel->block_code,
+            'academicYearCode' => $studentModel->academic_year_code,
+            'orderBy' => ['study_center.name' => SORT_ASC],
+        ];
+        
+        if($studentModel->disability_id !== 33 || $studentModel->disadvantage_group_id !== 26){
+            unset($params['isDisabled']);
+        }
+        
+        if($studentModel->is_jail == Student::IS_JAIL_YES){
+            $params['isJail'] = 'Y';
+        }
+        
+        if($studentModel->gender == 'male'){
+            $params['genderFor'] = 'GIRL';
+        }
+        if($studentModel->gender == 'female' || $studentModel->gender == 'transgender'){
+            $params['genderFor'] = 'BOY';
+        }
+        
+        if(\common\models\StudentSubject::checkScienceSubject($studentModel->id)){
+            $params['isScience'] = 'Y';
+        }
+        $data = self::findByParams($params);
+       
+        foreach ($data as $key => $value) {
+            $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId($studentModel->id, [
+                        'studyCenterId' => $value['id'],
+            ]);
+            if(!empty($studentStudyCenter)){
+                $data[$key]['perference'] = $studentStudyCenter['perference'];
+            }else{
+                $data[$key]['perference'] = NULL;
+            }
+        }
+        return $data;
     }
 }

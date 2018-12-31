@@ -220,6 +220,22 @@ class StudyCenterSeat extends BaseStudyCenterSeat
         return $studyCenterArr;
     }
     
+    
+     public static function findAvailableStudyCenters($districtCode, $guid)
+    {
+       $studentStudyCenters = StudyCenter::getRelatedStudyCenters($districtCode, $guid);
+       $studyCenterArr = [];
+        if ($studentStudyCenters !== NULL) {
+            foreach ($studentStudyCenters as $studyCenter) {
+                if ($studyCenter['seats_available'] > ($studyCenter['seats_consumed'] + $studyCenter['preference1'])) {
+                    //$studyCenterArr[] = $studyCenter['id'];
+                    $studyCenterArr[$studyCenter['id']] = $studyCenter['code'].'-'.$studyCenter['name'];
+                }
+            }
+        }
+        return $studyCenterArr;
+    }
+    
     public static function changeStatus($studyCenterId, $streamCode, $status){
        $activeBlock = Block::getActiveBlock($streamCode);
        $activeAcademicYear = AcademicYear::getActiveAcademicYearCode();
