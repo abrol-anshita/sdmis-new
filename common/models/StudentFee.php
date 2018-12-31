@@ -94,7 +94,8 @@ class StudentFee extends BaseStudentFee
     public static function checkStudentFeeStatus($params)
     {
         $studentFeeModel = self::findByStudentId($params['studentId'], [
-            'module' => $params['module']
+            'module' => $params['module'],
+            'payStatus' => self::STATUS_PAID
         ]);
         
         if(empty($studentFeeModel)){
