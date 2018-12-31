@@ -194,10 +194,15 @@ class StudyCenterController extends AdminController
         }
     }
     
-    public function actionStatus($guid)
+    public function actionStatus()
     {
         if (!Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        $guid = Yii::$app->request->post('guid');
+        if (empty($guid)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
         try {
            
@@ -206,7 +211,7 @@ class StudyCenterController extends AdminController
             ]);
             
             if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid Invalid Study Center!");
+                throw new \yii\web\HttpException("Invalid Study Center!");
             }
             $result1 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_1CODE, $model->is_active);
             $result2 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_2CODE, $model->is_active);
@@ -215,17 +220,62 @@ class StudyCenterController extends AdminController
                 $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
                 $model->is_active = $status;
                 $model->save(TRUE, ['is_active']);
+                return \components\Helper::outputJsonResponse(['success' => 1]);
             }
             
             if(!$result1){
-                
+                 return \components\Helper::outputJsonResponse(['success' => 0]);
             }
 
-            return \components\Helper::outputJsonResponse(['success' => 1]);
+            return \components\Helper::outputJsonResponse(['success' => 0]);
         }
         catch (\Exception $ex) {
             throw new \yii\web\HttpException("Invalid request.");
         }
     }
 
+    
+    public function actionFutureStatus()
+    {
+        if (!Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        $guid = Yii::$app->request->post('guid');
+        if (empty($guid)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        try {
+            $model = StudyCenter::findByGuid($guid, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if ($model === NULL) {
+                throw new \yii\web\HttpException("Invalid Study Center!");
+            }
+            $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
+            $activeBlock = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
+            $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode();
+            $studyCenter['streamCode'] = \common\models\Stream::STREAM_1CODE;
+            $studyCenter['studyCenterId'] = $model->id;
+            $studyCenter['activeBlock'] = $activeBlock;
+            $studyCenter['activeAcademicYear'] = $activeAcademicYear;
+            $studyCenter['status'] = $status;
+            $result1 = \common\models\StudyCenterSeat::changeAllStatus($studyCenter, false);
+            
+            $activeBlock = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_2CODE);
+            $studyCenter['streamCode'] = \common\models\Stream::STREAM_2CODE;
+            $studyCenter['activeBlock'] = $activeBlock;
+            $result2 = \common\models\StudyCenterSeat::changeAllStatus($studyCenter, false);
+            
+            $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
+            $model->is_active = $status;
+            $model->save(TRUE, ['is_active']);
+            return \components\Helper::outputJsonResponse(['success' => 1]);
+            
+        }
+        catch (\Exception $ex) {
+            throw new \yii\web\HttpException("Invalid request.");
+        }
+    }
 }

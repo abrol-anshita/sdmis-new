@@ -204,7 +204,6 @@ class StudyCenter extends BaseStudyCenter {
         if (empty($data)) {
             return [];
         }
-
         foreach ($data as $key => $value) {
         
             $seats = \common\models\StudyCenterSeat::findByStudyCenterId($value['id'], [
@@ -213,6 +212,8 @@ class StudyCenter extends BaseStudyCenter {
                         'blockCode' => !empty($params['block_code']) ? $params['block_code'] : \common\models\Block::STREAM_1BLOCK_1_CODE
                         
             ]);
+            
+            //print_r($seats);exit;
             $mediums = \common\models\StudyCenterMedium::findByStudyCenterId($value['id'], [
                         'forceCache' => TRUE,
                         'resultCount' => caching\ModelCache::RETURN_ALL

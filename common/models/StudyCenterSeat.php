@@ -53,9 +53,15 @@ class StudyCenterSeat extends BaseStudyCenterSeat
         }
         if (isset($params['notBlockCode'])) {
             $modelAQ->andWhere($tableName . '.block_code !=:notBlockCode', [':notBlockCode' => $params['notBlockCode']]);
-            $modelAQ->andWhere($tableName . '.academic_year_code !=:notAcademicYear', [':notAcademicYear' => $params['notAcademicYear']]);
+            $modelAQ->orWhere($tableName . '.academic_year_code !=:notAcademicYear', [':notAcademicYear' => $params['notAcademicYear']]);
+            //var_dump($modelAQ->createCommand()->getRawSql());die;
         }
-//        var_dump($modelAQ->createCommand()->getRawSql());die;
+        
+        if (isset($params['isActive'])) {
+            $modelAQ->andWhere(self::tableName() . '.is_active =:isActive', [':isActive' => $params['isActive']]);
+        }
+        
+       //var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -226,7 +232,6 @@ class StudyCenterSeat extends BaseStudyCenterSeat
             $temp['studyCenterId'] = $studyCenterId;
             $temp['activeBlock'] = $activeBlock;
             $temp['activeAcademicYear'] = $activeAcademicYear;
-            
            // StudyCenterSeat::changeAllStatus($studyCenterId, $streamCode, $changeStatus);
             if($status == ModelCache::IS_ACTIVE_YES){
                 if($studyCenterSeat->seats_consumed > 0 || $studyCenterSeat->preference1 > 0){
@@ -242,7 +247,7 @@ class StudyCenterSeat extends BaseStudyCenterSeat
                 return true;
             }
        }
-        return false;
+        return true;
     }
     
     public static function changeAllStatus($studyCenter, $current = true){
@@ -250,11 +255,13 @@ class StudyCenterSeat extends BaseStudyCenterSeat
         $params['resultFormat'] = caching\ModelCache::RETURN_TYPE_OBJECT;
         $params['streamCode'] = $studyCenter['streamCode'];
         $studyCenterId = $studyCenter['studyCenterId'];
+        
         if(!$current){
             $params['notBlockCode'] = $studyCenter['activeBlock'];
             $params['notAcademicYear'] = $studyCenter['activeAcademicYear'];
         }
         $studyCenterSeats = StudyCenterSeat::findByStudyCenterId($studyCenterId, $params);
+        //print_r($studyCenterSeats);exit;
         foreach($studyCenterSeats as $studyCenterSeat){
             $studyCenterSeat->is_active = $studyCenter['status'];
             $studyCenterSeat->save(TRUE, ['is_active']);
