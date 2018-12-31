@@ -1576,6 +1576,7 @@ class Student extends BaseStudent implements IdentityInterface
             }
             catch (\Exception $ex) {
                 $this->jobError = 'Student Ref no sqs error : ' . $ex->getMessage();
+                \Yii::error($this->jobError);
                 $this->updateFailedSqsStudent($student['id']);
                 continue;
             }

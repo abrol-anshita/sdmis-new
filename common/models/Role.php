@@ -30,6 +30,10 @@ class Role extends BaseRole
     const ROLE_NEPIA_CHECKER = 16;
     const ROLE_PUBLIC_EXAM_CENTER = 17;
     
+    const ROLE_ONDEMAND_EXAM_CENTER = 18;
+    const ROLE_EDP_VIEW = 19;
+    
+    
     const RESERVED_ROLE = [
         'SuperAdmin', 'Admin', 'RegionalCenter', 'OnDemand', 'ExamCenter', 'Examiner', 'Accountant', 'MPDD'
     ];
@@ -143,7 +147,9 @@ class Role extends BaseRole
             self::ROLE_STUDYCENTER => 'Study Center',
             self::ROLE_NEPIA_MAKER => 'Nepia Maker',
             self::ROLE_NEPIA_CHECKER => 'Nepia Checker',
-            self::ROLE_PUBLIC_EXAM_CENTER => 'Public Exam Center'
+            self::ROLE_PUBLIC_EXAM_CENTER => 'Public Exam Center',
+            self::ROLE_RC_EXAM_CENTER => 'RC Exam Center',
+            self::ROLE_EDP_VIEW => 'EDP View'
         ];
     }
     

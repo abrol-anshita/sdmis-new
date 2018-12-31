@@ -1,15 +1,8 @@
 <?php
 
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
-namespace backend\models;
+namespace result\models;
 
 use Yii;
-use common\models\ExaminationPaper;
 
 /**
  * Description of UploadForm
@@ -23,9 +16,7 @@ class UploadForm extends \yii\base\Model
      * @var UploadedFile|Null file attribute
      */
     public $file;
-    public $subject_id;
-    public $subjects;
-    public $course_code;
+    public $exam_mode;
 
     /**
      * @return array the validation rules.
@@ -33,8 +24,8 @@ class UploadForm extends \yii\base\Model
     public function rules()
     {
         return [
-            [['course_code'], 'required'],
-            [['file'], 'file', 'extensions' => 'pdf', 'maxSize' => 5242880, 'tooBig'=>'The file size is too big. its size cannot exceed 5 mb.'],
+            [['exam_mode'], 'required'],
+            [['file'], 'file', 'extensions' => 'pdf', 'maxSize' => 5242880, 'tooBig' => 'The file size is too big. its size cannot exceed 5 mb.'],
             [['subject_id', 'course_code'], 'integer'],
             [['subjects'], 'safe']
         ];
@@ -46,54 +37,25 @@ class UploadForm extends \yii\base\Model
         $transaction = \Yii::$app->db->beginTransaction();
         try {
 
-            $courseModel = \common\models\Course::findByCode($this->course_code);
-            if ($courseModel === NULL) {
-                throw new \components\exceptions\AppException("Invalid course.");
-            }
+            $file = \yii\web\UploadedFile::getInstanceByName('file');
 
-            $this->subjects = array_keys($this->file);
-            foreach ($this->subjects as $subject) {
-                $this->subject_id = $subject;
-                $this->file = \yii\web\UploadedFile::getInstances($this, "file[$this->subject_id]");
-                foreach ($this->file as $file) {
+            $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
+            $fileName = time() . '_' . $file->name;
+            $filePath = $uploadDir . '/' . $fileName;
+            $extension = $file->extension;
 
-                    $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.paperFolderName'];
-                    $fileName = time() . '_' . $file->name;
-                    $filePath = $uploadDir . '/' . $fileName;
+            if ($file->saveAs($filePath)) {
 
-                    //saving the file to temporary folder
-                    if ($file->saveAs($filePath)) {
+                $options = [
+                    'ProcessLocalFile' => true,
+                    'RenameFile' => true,
+                ];
+                $filePath = \Yii::getAlias('@webroot') . \Yii::$app->params['upload.baseHttpPath.relative'] . '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . $fileName;
 
-                        $params = [
-                            'courseCode' => $this->course_code,
-                            'date' => date('Y-m-d'),
-                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-                        ];
+                $model = new \common\models\Media;
+                $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
 
-                        $examinationPaperModel = \common\models\ExaminationPaper::findBySubjectId($this->subject_id, $params);
-                        if ($examinationPaperModel !== NULL) {
-                            $examinationPaperModel->delete();
-                        }
-
-
-                        $subjectModel = \common\models\Subject::findByCourseCode($courseModel['code'], ['code' => $this->subject_id]);
-                        if ($subjectModel === NULL) {
-                            throw new \components\exceptions\AppException("Invalid Subject.");
-                        }
-
-                        $model = new ExaminationPaper;
-                        $model->isNewRecord = TRUE;
-                        $model->course_code = $this->course_code;
-                        $model->subject_code = $this->subject_id;
-                        $model->date = date('Y-m-d');
-                        $model->filename = $courseModel['name'] . '-' . $subjectModel['name'] . '-' . $subjectModel['code'] . '.pdf';
-                        $model->filecontent = base64_encode(file_get_contents($filePath));
-                        $model->created_by = Yii::$app->user->id;
-                        $model->save();
-
-                        unlink($filePath);
-                    }
-                }
+                $response = ['success' => 1, 'extension' => $extension, 'fileName' => $file->name, 'media' => $awsResponse];
             }
 
             $transaction->commit();
