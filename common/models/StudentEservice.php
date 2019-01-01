@@ -562,10 +562,11 @@ class StudentEservice extends BaseStudentEservice
         else {
             StudyCenterSeat::updateAll([
                 'preference1' => new \yii\db\Expression('preference1-1')
-                    ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+                    ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode AND academic_year_code =:academicYear', [
                 ':studyCenterId' => $model->updated_details,
                 ':streamCode' => $streamCode,
                 ':blockCode' => $blockCode,
+                ':academicYear' => $academicYear
             ]);
         }
     }
