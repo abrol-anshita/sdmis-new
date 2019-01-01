@@ -535,27 +535,28 @@ class StudentEservice extends BaseStudentEservice
         return $differenceFees;
     }
 
-    public function updateStudyCenter($model, $streamCode, $blockCode, $approve = true)
+    public function updateStudyCenter($model, $streamCode, $blockCode, $academicYear,$approve = true)
     {
-
         if ($approve) {
             // Update previous Study Center
             StudyCenterSeat::updateAll([
                 'seats_consumed' => new \yii\db\Expression('seats_consumed-1'),
-                    ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+                    ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode AND academic_year_code =:academicYear', [
                 ':studyCenterId' => $model->previous_details,
                 ':streamCode' => $streamCode,
                 ':blockCode' => $blockCode,
+                ':academicYear' => $academicYear
             ]);
 
             // Update New Study Center
             StudyCenterSeat::updateAll([
                 'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
                 'preference1' => new \yii\db\Expression('preference1-1')
-                    ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+                    ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode AND academic_year_code =:academicYear', [
                 ':studyCenterId' => $model->updated_details,
                 ':streamCode' => $streamCode,
                 ':blockCode' => $blockCode,
+                ':academicYear' => $academicYear
             ]);
         }
         else {

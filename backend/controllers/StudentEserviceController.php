@@ -376,7 +376,10 @@ class StudentEserviceController extends AdminController
     private function _allocateStudyCenter($model, $studentModel)
     {
         if ($studentModel->stream_code == \common\models\Stream::STREAM_1CODE) {
-            StudentEservice::updateStudyCenter($model, $studentModel, true);
+            $streamCode = $studentModel->stream_code;
+            $blockCode = $studentModel->block_code;
+            $academicYear = $studentModel->academic_year_code;
+            StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, true);
         }
         $studentModel->study_center_id = $model->updated_details;
         $studentModel->save();
@@ -385,7 +388,10 @@ class StudentEserviceController extends AdminController
     private function _deallocateStudyCenter($model, $studentModel)
     {
         if ($studentModel->stream_code == \common\models\Stream::STREAM_1CODE) {
-            StudentEservice::updateStudyCenter($model, $studentModel, false);
+            $streamCode = $studentModel->stream_code;
+            $blockCode = $studentModel->block_code;
+            $academicYear = $studentModel->academic_year_code;
+            StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, false);
         }
     }
 
