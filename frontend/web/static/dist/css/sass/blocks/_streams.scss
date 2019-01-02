@@ -800,9 +800,10 @@
                 background: #fb4d66 none repeat scroll 0 0 !important;
                 padding: 0px !important;
                 @include border-radius(0px !important); 
-                top: 48px !important;
+/*                top: 48px !important;*/
                 border: 0;
-                
+                @include margin(0);
+                 
 
                 a {
                     display: block;

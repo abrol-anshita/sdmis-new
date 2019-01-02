@@ -185,7 +185,7 @@ $this->title = 'Dashboard'
                                     <div class="counters__wrapper__main--tile clr7"> 
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-book"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
-                                            Exam Dates
+                                            On Demand Exam Dates
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
