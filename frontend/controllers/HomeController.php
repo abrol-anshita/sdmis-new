@@ -485,5 +485,101 @@ class HomeController extends AppController
             'result' => $result['data']
         ]);
     }
+    
+    public function actionViewTmaFee($guid, $feeId)
+    {
+        $feeId = Yii::$app->security->validateData($feeId, Yii::$app->params['hashKey']);
+        
+        $studentModel = Student::findByGuid($guid, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('No student found!!');
+        }
+        
+        $studentId = $studentModel->id;
+        
+        if(!Student::isTmaEligible($studentId)){
+            throw new \components\exceptions\AppException("You are not allowed to pay TMA fee.");
+        }
+        
+        $studentFeeModel = StudentFee::findById($feeId, [
+            'studentId' => $studentModel->id
+        ]);
+        if(empty($studentFeeModel) || empty($studentFeeModel['other_details'])){
+            throw new \components\exceptions\AppException('No selected subjects not found');
+        }
+        $otherDetails = \yii\helpers\Json::decode($studentFeeModel['other_details']);
+        $tmaSubjects = $otherDetails['selectedSubjects'];
+
+        if(empty($tmaSubjects)){
+            return $this->redirect(['pay-tma-fee', 'guid' => $guid]);
+        }
+        
+        $fee = StudentFee::getStudentTmaFee($feeId);
+        return $this->render('tma/_view_tma_fee', [
+            'tmaSubjects' => $tmaSubjects,
+            'studentModel' => $studentModel,
+            'fee' => $fee,
+            'studentFeeModel' => $studentFeeModel
+        ]);
+    }
+    
+    public function actionPayTmaFee($guid)
+    {
+        $studentModel = Student::findByGuid($guid, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('No student found!!');
+        }
+        
+        $studentId = $studentModel->id;
+        
+        if(!Student::isTmaEligible($studentId)){
+            throw new \components\exceptions\AppException("You are not allowed to pay TMA fee.");
+        }
+        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no);
+        if(empty($result['data'])){
+            throw new \components\exceptions\AppException("No public exam result found with enrollment no {$studentModel->enrollment_no}!!");
+        }
+        
+        $tmaFeeStatusPaid = StudentFee::checkStudentFeeStatus([
+            'studentId' => $studentId,
+            'module' => StudentFee::MODULE_TMA_FEE
+        ]);
+        $tmaSubjects = [];
+        if($tmaFeeStatusPaid){
+            $tmaSubjects = \common\models\StudentSubject::findByStudentId($studentId, [
+                'isTma' => StudentSubject::IS_TMA_YES,
+                'resultCount' => ModelCache::RETURN_ALL
+            ]);
+            $tmaSubjects = \yii\helpers\ArrayHelper::getColumn($tmaSubjects, 'subject_code');
+        }
+        
+        if(Yii::$app->request->isPost){
+            $postData = Yii::$app->request->post();
+            if(empty($postData['TmaFeeForm'])){
+                throw new \components\exceptions\AppException('Please select atleast one subject.');
+            }
+            
+            $selectedSubjects = $postData['TmaFeeForm']['subject'];
+            if(empty($selectedSubjects)){
+                throw new \components\exceptions\AppException('Please select atleast one subject.');
+            }
+            $studentFeeId = StudentFee::calculateTmaFee($studentId, [
+                'studentId' => $studentId,
+                'selectedSubjects' => $selectedSubjects
+            ]);
+            
+            return $this->redirect(['view-tma-fee', 'guid' => $guid, 'feeId' => Yii::$app->security->hashData($studentFeeId, Yii::$app->params['hashKey'])]);
+        }
+        return $this->render('tma/_tma_fee_form', [
+            'tmaSubjects' => $tmaSubjects,
+            'studentModel' => $studentModel,
+            'result' => $result['data']
+        ]);
+    }
 }
 

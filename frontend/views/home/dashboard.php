@@ -52,6 +52,10 @@ $this->title = 'Dashboard'
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
+                                                <?php if(common\models\StudentRecheckSubject::checkResult(Yii::$app->student->identity->enrollment_no) 
+                                                        && Student::isTmaEligible(Yii::$app->student->identity->id)): ?>
+                                                    <li><a href="<?= Url::toRoute(['/home/pay-tma-fee', 'guid' => Yii::$app->student->identity->guid])?>"><strong>Apply for TMA<span class="new--highlighterV2">New</span></strong></a></li>
+                                                <?php endif; ?>
                                                 <?php if(common\models\StudentRecheckSubject::checkResult(Yii::$app->student->identity->enrollment_no)): ?>
                                                     <li><a href="<?= Url::toRoute(['/home/view-recheck-fee', 'guid' => Yii::$app->student->identity->guid])?>"><strong>Recheck/Revaluation<span class="new--highlighterV2">New</span></strong></a></li>
                                                 <?php endif; ?>

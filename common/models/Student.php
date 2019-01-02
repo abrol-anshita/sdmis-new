@@ -53,6 +53,7 @@ class Student extends BaseStudent implements IdentityInterface
     
     const EXAM_REGISRTATION = 1;
     const RECHECK_REGISRTATION = 2;
+    const TMA_REGISRTATION = 3;
 
 
     public $jobError;
@@ -1502,6 +1503,9 @@ class Student extends BaseStudent implements IdentityInterface
                 if($studentFeesModel->module == StudentFee::MODULE_EXAM_FEE){
                     StudentExamSubject::saveData(\yii\helpers\Json::decode($studentFeesModel->other_details));
                 }
+                if($studentFeesModel->module == StudentFee::MODULE_TMA_FEE){
+                    StudentSubject::updateTma($studentFeesModel->student_id, \yii\helpers\Json::decode($studentFeesModel->other_details));
+                }
             }
         }
         
@@ -1960,6 +1964,16 @@ class Student extends BaseStudent implements IdentityInterface
         ];
 
         return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
+    
+    public static function isTmaEligible($studentId)
+    {
+        $studentModel = self::findById($studentId);
+        
+        if($studentModel['stream_code'] == Stream::STREAM_1CODE){
+            return true;
+        }
+        return false;
     }
 
 }

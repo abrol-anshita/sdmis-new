@@ -21,6 +21,7 @@ class StudentFee extends BaseStudentFee
     const MODULE_ONDEMAND_BOOK = 'ONDEMAND_BOOK';
     const MODULE_EXAM_FEE = 'EXAM_FEE';
     const MODULE_RECHECK_FEE = 'RECHECK_FEE';
+    const MODULE_TMA_FEE = 'TMA_FEE';
     
     const STATUS_PAID = 1;
     const STATUS_UNPAID = 0;
@@ -1114,6 +1115,95 @@ class StudentFee extends BaseStudentFee
             }
         }
         $list['examFees'] = $total;
+        $list['id'] = $data['id'];
+        return $list;
+    }
+    
+    public static function calculateTmaFee($studentId, $params = [])
+    {
+        $studentModel = Student::findById($studentId,[
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
+        }
+        
+        $tmaSubjects = [];
+        
+        if(!empty($params['selectedSubjects'])){
+            $tmaSubjects = $params['selectedSubjects'];
+        }
+        if(empty($tmaSubjects)){
+            throw new \components\exceptions\AppException('No selected TMA subjects found');
+        }
+        
+        $totalTmaSubjects = count($tmaSubjects);
+        $totalFees = 0;
+        $list = [];
+        
+        $list[FeeDetail::TMA_FEE_PER_SUBJECT][] = $amount = (FeeDetail::TMA_FEE_AMOUNT_PER_SUBJECT * $totalTmaSubjects);
+        $list[FeeDetail::TMA_FEE_PER_SUBJECT][] = FeeDetail::TMA_FEE_AMOUNT_PER_SUBJECT;
+        $list[FeeDetail::TMA_FEE_PER_SUBJECT][] = $totalTmaSubjects;
+        $totalFees += $amount;
+
+        
+        $list[FeeDetail::APPLICATION_FORM_FEE][] = $amount = FeeDetail::ONLINE_PROCESSING_FEE;
+        $list[FeeDetail::APPLICATION_FORM_FEE][] = FeeDetail::ONLINE_PROCESSING_FEE;
+        $list[FeeDetail::APPLICATION_FORM_FEE][] = 1;
+        $totalFees += $amount;
+        
+        $list['totalFees'] = $totalFees;
+        
+        if(!empty($list)){
+            $model = new StudentFee();
+            $model->student_id = $studentModel->id;
+            $model->stream_code = $studentModel->stream_code;
+            $model->module = self::MODULE_TMA_FEE;
+            $model->total_fee = $list['totalFees'];
+            $model->other_details = \yii\helpers\Json::encode([
+                'studentId' => $studentModel->id,
+                'selectedSubjects' => $params['selectedSubjects'],
+            ]);
+            if ($model->save()) {
+                foreach ($list as $key => $value) {
+                    if (array_key_exists($key, \common\models\FeeDetail::getFeeType())) {
+                        $feeDetailsModel = new StudentFeeDetail();
+                        $feeDetailsModel->student_fees_id = $model->id;
+                        $feeDetailsModel->component_type = (string)$key;
+                        $feeDetailsModel->component_amount = $value[0];
+                        $feeDetailsModel->unit_rate = $value[1];
+                        $feeDetailsModel->no_of_unit = $value[2];
+                        $feeDetailsModel->save();
+                    }
+                }
+                return $model->id;
+            }
+        }
+    }
+    
+    public static function getStudentTmaFee($feeId) 
+    {
+        $list = [];
+        $data = self::findById($feeId, [
+                    'module' => self::MODULE_TMA_FEE,
+        ]);
+        if (empty($data)) {
+            return $list;
+        }
+        $feeDetails = StudentFeeDetail::findByStudentFeesId($data['id'], [
+                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+        ]);
+        $list['totalFees'] = $data['total_fee'];
+        $total = 0;
+        foreach ($feeDetails as $key => $value) {
+            if($value['component_type'] == FeeDetail::APPLICATION_FORM_FEE){
+                $list['applicationFees'] = $value['component_amount'];
+            }else{
+                $total += $value['component_amount'];
+            }
+        }
+        $list['tmaFees'] = $total;
         $list['id'] = $data['id'];
         return $list;
     }
