@@ -44,13 +44,13 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                     <div class="top__links-actions">
                         <div class="dropdown">
                             <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
-                                Examination
+                                Result
                             </button>
                             <div class="dropdown-menu">
-                                <a href="https://results.nios.ac.in/" target="_blank">Result</a>
+                                <a href="https://results.nios.ac.in/" target="_blank">Check Result (Oct-Nov 2018)</a>
                                 <?php if(Yii::$app->student->isGuest): ?>
-                                    <a class="dropdown-item" href="<?= Url::toRoute(['/registration/recheck-reval'])?>">Apply for Recheck/Re-evaluation</a>
-                                    <a class="dropdown-item" href="<?= Url::toRoute(['/registration/tma'])?>">Apply for TMA</a>
+                                    <a class="dropdown-item" href="<?= Url::toRoute(['/registration/recheck-reval'])?>">Recheck/Re-evaluation</a>
+                                    <a class="dropdown-item" href="<?= Url::toRoute(['/registration/tma'])?>">TMA Late Fee Submission</a>
                                 <?php endif; ?>
                             </div>
                         </div>
