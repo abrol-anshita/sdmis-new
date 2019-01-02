@@ -102,12 +102,8 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException("Eservice reject request reason can not be empty.");
         }
 
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-        }
-
         $model = $this->findByModel($postParams['requestGuid']);
-        $this->__validateAccess($model);
+       // $this->__validateAccess($model);
         if ($model->status == StudentEservice::STATUS_REJECTED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
         }
@@ -203,6 +199,7 @@ class StudentEserviceController extends AdminController
                     'application_type' => StudentActivity::APPLICATION_TYPE_ESERVICE,
                     'user_by' => Yii::$app->user->id
                 ]);
+                
                 $this->_postApprovalAction($model);
             }
             $transaction->commit();
@@ -228,7 +225,7 @@ class StudentEserviceController extends AdminController
         }
 
         $model = $this->findByModel($postParams['requestGuid']);
-        $this->__validateAccess($model);
+        //$this->__validateAccess($model);
         if ($model->status == StudentEservice::STATUS_REJECTED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
         }
@@ -376,7 +373,10 @@ class StudentEserviceController extends AdminController
     private function _allocateStudyCenter($model, $studentModel)
     {
         if ($studentModel->stream_code == \common\models\Stream::STREAM_1CODE) {
-            StudentEservice::updateStudyCenter($model, $studentModel, true);
+            $streamCode = $studentModel->stream_code;
+            $blockCode = $studentModel->block_code;
+            $academicYear = $studentModel->academic_year_code;
+            StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, true);
         }
         $studentModel->study_center_id = $model->updated_details;
         $studentModel->save();
@@ -385,7 +385,10 @@ class StudentEserviceController extends AdminController
     private function _deallocateStudyCenter($model, $studentModel)
     {
         if ($studentModel->stream_code == \common\models\Stream::STREAM_1CODE) {
-            StudentEservice::updateStudyCenter($model, $studentModel, false);
+            $streamCode = $studentModel->stream_code;
+            $blockCode = $studentModel->block_code;
+            $academicYear = $studentModel->academic_year_code;
+            StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, false);
         }
     }
 
@@ -457,13 +460,13 @@ class StudentEserviceController extends AdminController
         $studentModel = \common\models\Student::findById($studentId, $params);
         //Validation against regional verifier and maker
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
-            if ((int) $studentModel['regional_code'] !== (int) $this->regionalCode || $studentModel['pay_status'] != \common\models\Student::PAY_STATUS_PAID) {
+            if ($studentModel['regional_code'] != $this->regionalCode) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         }
 
         if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
-            if (!\yii\helpers\ArrayHelper::isIn($studentModel['stream_code'], [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE,]) || $studentModel['pay_status'] != \common\models\Student::PAY_STATUS_PAID) {
+            if (!\yii\helpers\ArrayHelper::isIn($studentModel['stream_code'], [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE,])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         }

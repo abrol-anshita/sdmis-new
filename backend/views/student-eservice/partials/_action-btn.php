@@ -5,7 +5,12 @@ use common\models\StudentEservice;
 $params['selectCols'] = array('id', 'guid');
 $studentModel = \common\models\Student::findById($model->student_id, $params);
 ?>
-<?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole()): ?>
+<?php if (Yii::$app->user->hasAdminRole() 
+        || Yii::$app->user->hasSubAdminRole()
+        || Yii::$app->user->hasOnDemandMakerRole()
+        || Yii::$app->user->hasMakerRole()
+        || Yii::$app->user->hasVerifierRole()
+        || Yii::$app->user->hasOnDemandCheckerRole()): ?>
     <div class="dropdown pull-right"> 
         <a class="button blue small dropdown-toggle" href="javascript:;" data-toggle="dropdown">Action <i class="fa fa-angle-down" aria-hidden="true"></i></a>
         <ul class="dropdown-menu" data-guid='<?= $model->guid ?>'>
