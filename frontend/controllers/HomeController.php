@@ -513,7 +513,7 @@ class HomeController extends AppController
         $tmaSubjects = $otherDetails['selectedSubjects'];
 
         if(empty($tmaSubjects)){
-            return $this->redirect(['pay-recheck-fee', 'guid' => $guid]);
+            return $this->redirect(['pay-tma-fee', 'guid' => $guid]);
         }
         
         $fee = StudentFee::getStudentTmaFee($feeId);
@@ -552,7 +552,7 @@ class HomeController extends AppController
         $tmaSubjects = [];
         if($tmaFeeStatusPaid){
             $tmaSubjects = \common\models\StudentSubject::findByStudentId($studentId, [
-                'isTma' => 1,
+                'isTma' => StudentSubject::IS_TMA_YES,
                 'resultCount' => ModelCache::RETURN_ALL
             ]);
             $tmaSubjects = \yii\helpers\ArrayHelper::getColumn($tmaSubjects, 'subject_code');
@@ -560,6 +560,10 @@ class HomeController extends AppController
         
         if(Yii::$app->request->isPost){
             $postData = Yii::$app->request->post();
+            if(empty($postData['TmaFeeForm'])){
+                throw new \components\exceptions\AppException('Please select atleast one subject.');
+            }
+            
             $selectedSubjects = $postData['TmaFeeForm']['subject'];
             if(empty($selectedSubjects)){
                 throw new \components\exceptions\AppException('Please select atleast one subject.');

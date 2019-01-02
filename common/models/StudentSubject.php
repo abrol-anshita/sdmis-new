@@ -21,6 +21,8 @@ use common\models\base\StudentSubject As BaseStudentSubject;
 class StudentSubject extends BaseStudentSubject
 {
     const MAX_EXAM_SUBJECT_2018 = 4;
+    const IS_TMA_YES = 1;
+    const IS_TMA_NO = 0;
     /**
      * @inheritdoc
      */
@@ -228,5 +230,24 @@ class StudentSubject extends BaseStudentSubject
             $studentSubjectModel->modified_by = $studentId;
             $studentSubjectModel->save();
         }
+    }
+    
+    public static function updateTma($studentId, $params = NULL)
+    {
+        if(empty($params) || empty($params['selectedSubjects'])){
+            return;
+        }
+        foreach ($params['selectedSubjects'] as $key => $selectedSubject) {
+            $studentSubject = self::findByParams([
+                'studentId' => $studentId,
+                'subjectCode' => $selectedSubject,
+                'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            if(!empty($studentSubject) && $studentSubject->is_tma == self::IS_TMA_NO){
+                $studentSubject->is_tma = self::IS_TMA_YES;
+                $studentSubject->save(true, ['is_tma']);
+            }
+        }
+        return true;
     }
 }

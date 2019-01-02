@@ -1503,6 +1503,9 @@ class Student extends BaseStudent implements IdentityInterface
                 if($studentFeesModel->module == StudentFee::MODULE_EXAM_FEE){
                     StudentExamSubject::saveData(\yii\helpers\Json::decode($studentFeesModel->other_details));
                 }
+                if($studentFeesModel->module == StudentFee::MODULE_TMA_FEE){
+                    StudentSubject::updateTma($studentFeesModel->student_id, \yii\helpers\Json::decode($studentFeesModel->other_details));
+                }
             }
         }
         

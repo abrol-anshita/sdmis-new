@@ -8,8 +8,8 @@ $this->title = 'Recheck/Re-evaluation subject Details';
 ?>
 <?php
 $form = ActiveForm::begin([
-            'action' => ['/payment/payu-recheck-fee-payment'],
-            'id' => 'PayRecheckFeeForm',
+            'action' => ['/payment/payu-tma-fee-payment'],
+            'id' => 'PayTmakFeeForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'
@@ -53,7 +53,7 @@ $form = ActiveForm::begin([
                                                     </tr>
                                                     <?php if (!empty($tmaSubjects)): ?>
                                                         <tr>
-                                                            <td><strong>TMA Selected Subjects</strong></td>  
+                                                            <td><strong>Selected TMA Subjects</strong></td>  
                                                             <td>
                                                                 <?php
                                                                 foreach ($tmaSubjects as $subject) {
