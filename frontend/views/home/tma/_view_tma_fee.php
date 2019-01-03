@@ -4,7 +4,7 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
-$this->title = 'Recheck/Re-evaluation subject Details';
+$this->title = 'TMA subject Details';
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -25,7 +25,7 @@ $form = ActiveForm::begin([
                         <div class="inner__wrapper static__inner">
                             <div class="row">
                                 <div class="col-12">
-                                    <div class="inner__wrapper__head text-center">Recheck/Re-evaluation subject Details</div>
+                                    <div class="inner__wrapper__head text-center">TMA subject Details</div>
                                     <div class="inner__wrapper__main">
                                         <div class="page__head m-0 mb-4"> 
                                             <div class="page__head-applied">
@@ -50,6 +50,9 @@ $form = ActiveForm::begin([
                                                     <tr>
                                                         <td><strong>Mother's Name</strong></td>  
                                                         <td><?= $studentModel->mother_name; ?></td>  
+                                                    </tr>
+                                                    <tr>
+                                                        <td colspan="2" valign="middle" style="background: #efefef; line-height: 2.6;"><strong>The Subjects for which you have applied for TMA are. </strong><span><a id="edit-subject" class="button button--right-res-full button--small button--radius blue" name="button" href="<?= Url::toRoute(['/home/pay-tma-fee', 'guid' => $studentModel->guid]) ?>"><span class="fa fa-pencil mr-1"></span>Edit Subjects</a></span></td>   
                                                     </tr>
                                                     <?php if (!empty($tmaSubjects)): ?>
                                                         <tr>
@@ -104,7 +107,6 @@ $form = ActiveForm::begin([
                                         <div class="row">
                                             <div class="col-12"> 
                                                 <div class="is__button__container is__button__container--right">
-                                                    <a id="edit-subject" class="button button--right-res-full button--small button--radius blue" name="button" href="<?= Url::toRoute(['/home/pay-tma-fee', 'guid' => $studentModel->guid]) ?>"><span class="fa fa-pencil mr-1"></span>Update</a>
                                                     <button type="submit" class="button button--right-res-full button--small button--radius blue" name="button">Make Payment</button>                                            
                                                 </div>
                                             </div>
