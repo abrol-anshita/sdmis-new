@@ -37,6 +37,7 @@ $this->title = 'Exam Fee Receipt';
                                                         <td><?= $studentModel['mother_name']?></td>  
                                                     </tr>
                                                     <tr>
+                                                        <td><strong>Selected Subjects</strong></td>
                                                         <td colspan="2">
                                                             <?php if (!empty($examSubjects)): ?>
                                                                 <?php foreach ($examSubjects as $subject): ?>
