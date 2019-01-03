@@ -319,12 +319,12 @@ class HomeController extends AppController
         $existingLearnerSubjects = [];
         if($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES){
             $existingLearnerSubjects = ExistingStudent::getValidSubjects($studentModel->enrollment_no);
-            $existingSubjects = ExistingStudent::getSubjectWithName($studentModel->enrollment_no);
-            if(!empty($existingSubjects)){
-                foreach ($existingSubjects as $key => $existingSubject) {
-                    StudentSubject::AddExistingSubjects($studentId, $key);
-                }
-            }
+//            $existingSubjects = ExistingStudent::getSubjectWithName($studentModel->enrollment_no);
+//            if(!empty($existingSubjects)){
+//                foreach ($existingSubjects as $key => $existingSubject) {
+//                    StudentSubject::AddExistingSubjects($studentId, $key);
+//                }
+//            }
         }
         $studentSubjects = StudentSubject::getStudentSubject($studentId);
         $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');

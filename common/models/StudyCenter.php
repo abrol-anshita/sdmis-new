@@ -479,6 +479,9 @@ class StudyCenter extends BaseStudyCenter {
                 $studyCenterId = $studentStudyCenterModel['study_center_id'];
             }
         }
+        if(empty($studyCenterId)){
+            return $nodalStudyCenter;
+        }
         $studyCenterModel = self::findById($studyCenterId);
         if(!empty($studyCenterModel) && !empty($studyCenterModel['nodal_center_code'])){
             $nodalStudyCenter = self::findByCode($studyCenterModel['nodal_center_code']);
