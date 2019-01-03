@@ -51,6 +51,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                 <?php if(Yii::$app->student->isGuest): ?>
                                     <a class="dropdown-item" href="<?= Url::toRoute(['/registration/recheck-reval'])?>">Recheck/Re-evaluation</a>
                                     <a class="dropdown-item" href="<?= Url::toRoute(['/registration/tma'])?>">TMA Late Fee Submission</a>
+                                    <a class="dropdown-item" href="https://results.nios.ac.in/home/rw-letter" target="_blank">RW Cases Letter</a>
                                 <?php endif; ?>
                             </div>
                         </div>

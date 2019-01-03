@@ -181,5 +181,26 @@ class StudentExamSubject extends BaseStudentExamSubject
         }
         return true;
     }
+    
+    public static function checkExamSubjects($studentId)
+    {
+        $activeExamBlock = ExamBlockDate::getActiveExamBlock();
+        if (empty($activeExamBlock)) {
+            throw new \components\exceptions\AppException('Oops!! No active exam block found');
+        }
+        $examSubjects = self::findByParams([
+            'studentId' => $studentId,
+            'academicYearCode' => $activeExamBlock['academic_year_code'],
+            'blockCode' => $activeExamBlock['block_code'],
+            'resultCount' => ModelCache::RETURN_ALL
+        ]);
+        $subjects = StudentSubject::findByStudentId($studentId, [
+            'resultCount' => ModelCache::RETURN_ALL
+        ]);
+        if(count($subjects) > count($examSubjects)){
+            return true;
+        }
+        return false;
+    }
 
 }
