@@ -1720,4 +1720,61 @@ class RegistrationController extends AppController {
             'type' => Student::TMA_REGISRTATION
         ]);
     }
+    
+    public function actionTmaReceipt()
+    {
+        $model = new \frontend\models\RegistrationForm;
+        $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
+        if(Yii::$app->request->isPost){
+            $model->load(Yii::$app->request->post());
+            $studentModel = \common\models\Student::findByKeys([
+                        'enrollmentNumber' => $model->enrolment_no
+            ]);
+            if(empty($studentModel)){
+                $this->setErrorMessage('No student found with the enrollment no- '.$model->enrolment_no);
+                return $this->refresh();
+            }
+            $tmaSubjects = \common\models\StudentSubject::findByStudentId($studentModel['id'], [
+                'selectCols' => ['student_subject.*', 'subject.name as subjectName'],
+                'resultCount' => ModelCache::RETURN_ALL,
+                'joinWithSubject' => 'innerJoin',
+                'isTma' => \common\models\StudentSubject::IS_TMA_YES,
+                'orderBy' => ['subject.name' => SORT_ASC]
+            ]);
+            if(empty($tmaSubjects)){
+                $this->setErrorMessage('You have not submitted any TMA subjects.');
+                return $this->refresh();
+            }
+            $tmaFeeStatusPaid = StudentFee::checkStudentFeeStatus([
+                'studentId' => $studentModel['id'],
+                'module' => StudentFee::MODULE_TMA_FEE
+            ]);
+            if(empty($tmaFeeStatusPaid)){
+                $this->setErrorMessage('You have not paid the TMA fee.');
+                return $this->refresh();
+            }
+            $studentTmaFee = StudentFee::getStudentTmaFeeByStudentId($studentModel['id']);
+            if(empty($studentTmaFee)){
+                $this->setErrorMessage('No TMA fee found.');
+                return $this->refresh();
+            }
+            $transaction = \common\models\Transaction::findByStudentId($studentModel['id'], [
+                'studentFeeId' => $studentTmaFee['id'],
+                'payStatus' => \common\models\Transaction::TYPE_STATUS_PAID,
+            ]);
+            
+            return $this->render('tma/_tma-fee-receipt.php', [
+                'studentModel' => $studentModel,
+                'studentTmaFee' => $studentTmaFee,
+                'tmaSubjects' => $tmaSubjects,
+                'transaction' => $transaction
+            ]);
+        }
+        return $this->render('exam/_registration',[
+            'model' => $model,
+            'receipt' => true,
+            'type' => Student::TMA_REGISRTATION
+        ]);
+        
+    }
 }

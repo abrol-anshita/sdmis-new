@@ -65,6 +65,14 @@ class StudentSubject extends BaseStudentSubject
         if (isset($params['courseGroupId'])) {
             $modelAQ->andWhere($tableName . '.course_group_id =:courseGroupId', [':courseGroupId' => $params['courseGroupId']]);
         }
+        
+        if (isset($params['joinWithSubject']) && in_array($params['joinWithSubject'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithSubject']}('subject', 'subject.code = student_subject.subject_code');
+
+            if (isset($params['isPractical'])) {
+                $modelAQ->andWhere('subject.is_practical =:isPractical', [':isPractical' => $params['isPractical']]);
+            }
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
