@@ -13,7 +13,7 @@ if ($type == Student::RECHECK_REGISRTATION) {
 }
 
 if ($type == Student::TMA_REGISRTATION) {
-    $this->title = 'Apply for TMA';
+    $this->title = !empty($receipt) ? 'Download TMA Receipt' : 'Apply for TMA';
 }
 ?>
 <?php
