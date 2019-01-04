@@ -37,7 +37,7 @@ $this->registerJs('PcpController.batch();');
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>
                                 </div>
-                                <?= $this->render('/modules/study-center/partials/_search-form.php', ['model' => $searchModel]) ?>
+                                <?= $this->render('/modules/study-center/partials/_search-form.php', ['model' => $searchModel, 'url' => 'modules/study-center/batch']) ?>
                             </div>
                             <?php Pjax::begin(['id' => 'pcpBatchList']); ?>
                             <?php

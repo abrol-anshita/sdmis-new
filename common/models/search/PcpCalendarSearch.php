@@ -73,13 +73,13 @@ class PcpCalendarSearch extends PcpCalendar
         $query->andFilterWhere(['like', 'pcp_batch.batch', $this->batch]);
         
         if(isset($this->from_date) && !empty($this->from_date)) {
-            $query->andWhere('pcp_batch.date >= :fromDate', [':fromDate' => strtotime(date('Y-m-d H:i:s', strtotime($this->from_date)))]); 
+            $query->andWhere('pcp_calendar.date >= :fromDate', [':fromDate' => date('Y-m-d', strtotime($this->from_date))]); 
         }
 
         if(isset($this->to_date) && !empty($this->to_date)) {
-           $query->andWhere('pcp_batch.date <= :toDate', [':toDate' => strtotime(date('Y-m-d 23:59:59', strtotime($this->to_date)))]);
+           $query->andWhere('pcp_calendar.date <= :toDate', [':toDate' => date('Y-m-d', strtotime($this->to_date))]);
          }
-
+//echo $query->createCommand()->rawSql; die;
         return $dataProvider;
     }
 }

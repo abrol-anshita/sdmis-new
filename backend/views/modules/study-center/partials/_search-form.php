@@ -5,14 +5,14 @@ $this->registerJs('PcpController.createUpdate();');
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'PcpBatchSearchForm',
-            'action' => \yii\helpers\Url::toRoute(['modules/study-center/batch']),
+            'action' => (isset($url) && !empty($url)) ? yii\helpers\Url::toRoute([$url]) : '',
             'method' => 'GET',
     'options' => [
         'autocomplete' => 'off'
     ]
         ]);
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['PcpBatchSearch']) && !empty($searchParams['PcpBatchSearch'])) ? "style='display:block;'": "" ?>>
+<div class="filters-wrapper" <?= ((isset($searchParams['PcpBatchSearch']) && !empty($searchParams['PcpBatchSearch'])) || (isset($searchParams['PcpCalendarSearch']) && !empty($searchParams['PcpCalendarSearch']))) ? "style='display:block;'": "" ?>>
     <ul>
         <?php if(!\Yii::$app->user->hasStudyCenterRole()): ?>
         <li>
