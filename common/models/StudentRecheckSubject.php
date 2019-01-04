@@ -97,12 +97,16 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['type' => $type], $params));
     }
 
-    public static function getResult($enrollmentNo)
+    public static function getResult($enrollmentNo, $checkAllresult = false)
     {
+        $str = "?enrollmentNo={$enrollmentNo}";
+        if(!empty($checkAllresult)){
+            $str .= "&checkAllresult={$checkAllresult}";
+        }
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
-            CURLOPT_URL => "https://results.nios.ac.in/home/get-result?enrollmentNo={$enrollmentNo}",
+            CURLOPT_URL => "https://results.nios.ac.in/home/get-result".$str,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
             CURLOPT_MAXREDIRS => 10,
