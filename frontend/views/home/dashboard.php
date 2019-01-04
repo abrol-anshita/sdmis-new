@@ -62,9 +62,42 @@ $this->title = 'Dashboard'
                                             <?php endif; ?>
                                         </div>
                                     </div>
+                                    <div class="counters__wrapper__main--tile clr3"> 
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-paperclip"></span></div>
+                                        <div class="counters__wrapper__main--tile--title">
+                                            My Documents
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                            <ul> 
+                                                <li><span class="pending--document"><?= \common\models\StudentDocument::getDocumentCount(Yii::$app->student->identity->id);?></span>Documents Uploaded</li>
+                                            </ul>
+                                            <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/document-upload']) ?>"><span class="fa fa-eye"></span>View Documents</a>
+                                        </div>
+                                    </div>
+                                    <div class="counters__wrapper__main--tile clr4"> 
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-print"></span></div>
+                                        <div class="counters__wrapper__main--tile--title">
+                                           Print
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                            <ul>
+                                                <?php if(Yii::$app->student->identity->pay_status === \common\models\Student::PAY_STATUS_PAID && Yii::$app->student->identity->application_status === \common\models\Student::APPLICATION_STATUS_APPROVED && \common\models\StudentPreviousSubject::checkTocSubject()): ?>
+                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/print-form'])?>" target="_blank">Admission Form</a></li>
+                                                <?php endif;  ?>
+                                                <?php if(in_array(Yii::$app->student->identity->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) && Yii::$app->student->identity->existing_learner == Student::IS_EXISTING_LEARNER_NO  && \common\models\Student::checkUnpaidShortFee(Yii::$app->student->identity->id)): ?>
+                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/id-card'])?>" target="_blank">I Card</a></li>
+                                                <?php endif;  ?>
+                                                <?php if(Student::isHallTicketEligible(Yii::$app->student->identity->id)): ?>
+                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/hall-ticket'])?>" target="_blank">Hall Ticket</a></li>
+                                                <?php endif;  ?>
+<!--                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/student-eservices'])?>">My E-Service Requests</a></li>-->
+                                            </ul>
+<!--                                            <a class="counters__wrapper__main--tile__action--item" href="javascript:;"><span class="fa fa-eye"></span>View All</a>-->
+                                        </div>
+                                    </div>
                                     <?php if(Yii::$app->student->identity->existing_learner == Student::IS_EXISTING_LEARNER_YES 
                                             || in_array(Yii::$app->student->identity->stream_code, [common\models\Stream::STREAM_1CODE, common\models\Stream::STREAM_2CODE])): ?>
-                                        <div class="counters__wrapper__main--tile clr2"> 
+                                        <div class="counters__wrapper__main--tile clr5"> 
                                             <div class="counters__wrapper__main--tile--icon"><span class="fa fa-book"></span></div>
                                             <div class="counters__wrapper__main--tile--title">
                                                 Public Exam
@@ -85,19 +118,46 @@ $this->title = 'Dashboard'
                                                 </ul>
                                             </div>
                                         </div>
-                                    <?php endif; ?>
-                                    <div class="counters__wrapper__main--tile clr3"> 
-                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-paperclip"></span></div>
+                                    <?php endif; ?> 
+                                    <?php if(Student::isOndemandEligible(Yii::$app->student->identity->id)): ?>
+                                    <div class="counters__wrapper__main--tile clr6"> 
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-book"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
-                                            My Documents
+                                            On Demand Exam Dates
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
-                                            <ul> 
-                                                <li><span class="pending--document"><?= \common\models\StudentDocument::getDocumentCount(Yii::$app->student->identity->id);?></span>Documents Uploaded</li>
+                                            <ul>
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/exam-dates']) ?>"><span class="fa fa-link"></span>Confirm Dates / Re-Book Seats</a></li> 
                                             </ul>
-                                            <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/document-upload']) ?>"><span class="fa fa-eye"></span>View Documents</a>
                                         </div>
                                     </div>
+                                    <?php endif; ?>
+                                    <div class="counters__wrapper__main--tile clr7">  
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
+                                        <div class="counters__wrapper__main--tile--title">
+                                            Results
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                            <ul>
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="javascript:;">Public Exam Results</a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="javascript:;">On Demand Exam Results</a></li> 
+                                            </ul> 
+                                        </div>
+                                    </div>
+                                    <?php if(Yii::$app->student->identity->pay_status === 1): ?>
+                                    <div class="counters__wrapper__main--tile clr8">  
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
+                                        <div class="counters__wrapper__main--tile--title">
+                                            E-Service
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                            <ul>
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/e-services'])?>">Apply <span class="new--highlighterV2">New</span></a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/student-eservices'])?>">My Request <span class="new--highlighterV2">New</span></a></li> 
+                                            </ul> 
+                                        </div>
+                                    </div>
+                                    <?php endif; ?>
                                     <?php if(Yii::$app->student->identity->regional_code == common\models\Regional::REGION_CODE_107 
                                             && Yii::$app->student->identity->stream_code == common\models\Stream::STREAM_1CODE
                                             && Yii::$app->student->identity->pay_status == common\models\Student::PAY_STATUS_PAID): ?>
@@ -146,7 +206,16 @@ $this->title = 'Dashboard'
                                             </div>
                                         </div>
                                     <?php endif;?>
-                                    <div class="counters__wrapper__main--tile clr4"> 
+                                    <div class="counters__wrapper__main--tile clr9">  
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-slideshare"></span></div>
+                                        <div class="counters__wrapper__main--tile--title">
+                                            Personal Contract Programme (PCP) Schedule
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                              
+                                        </div>
+                                    </div>
+                                    <div class="counters__wrapper__main--tile clr10"> 
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-book"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
                                             Study Material
@@ -160,64 +229,8 @@ $this->title = 'Dashboard'
 <!--                                            <a class="counters__wrapper__main--tile__action--item" href="http://nios.ac.in/online-course-material/secondary-courses.aspx" target="_blank"><span class="fa fa-download"></span>Download Online</a>-->
                                         </div>
                                     </div>
-                                    <div class="counters__wrapper__main--tile clr5"> 
-                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-print"></span></div>
-                                        <div class="counters__wrapper__main--tile--title">
-                                           Print
-                                        </div>
-                                        <div class="counters__wrapper__main--tile__action">
-                                            <ul>
-                                                <?php if(Yii::$app->student->identity->pay_status === \common\models\Student::PAY_STATUS_PAID && Yii::$app->student->identity->application_status === \common\models\Student::APPLICATION_STATUS_APPROVED && \common\models\StudentPreviousSubject::checkTocSubject()): ?>
-                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/print-form'])?>" target="_blank">Admission Form</a></li>
-                                                <?php endif;  ?>
-                                                <?php if(in_array(Yii::$app->student->identity->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) && Yii::$app->student->identity->existing_learner == Student::IS_EXISTING_LEARNER_NO  && \common\models\Student::checkUnpaidShortFee(Yii::$app->student->identity->id)): ?>
-                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/id-card'])?>" target="_blank">I Card</a></li>
-                                                <?php endif;  ?>
-                                                <?php if(Student::isHallTicketEligible(Yii::$app->student->identity->id)): ?>
-                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/hall-ticket'])?>" target="_blank">Hall Ticket</a></li>
-                                                <?php endif;  ?>
-<!--                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/student-eservices'])?>">My E-Service Requests</a></li>-->
-                                            </ul>
-<!--                                            <a class="counters__wrapper__main--tile__action--item" href="javascript:;"><span class="fa fa-eye"></span>View All</a>-->
-                                        </div>
-                                    </div>
-                                    <?php if(Yii::$app->student->identity->pay_status === 1): ?>
-                                    <div class="counters__wrapper__main--tile clr6">  
-                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
-                                        <div class="counters__wrapper__main--tile--title">
-                                            E-Service
-                                        </div>
-                                        <div class="counters__wrapper__main--tile__action">
-                                            <ul>
-                                                <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/e-services'])?>">Apply</a></li> 
-                                                <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/student-eservices'])?>">My Request</a></li> 
-                                            </ul> 
-                                        </div>
-                                    </div>
-                                    <?php endif; ?>
-                                    <?php if(Student::isOndemandEligible(Yii::$app->student->identity->id)): ?>
-                                    <div class="counters__wrapper__main--tile clr7"> 
-                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-book"></span></div>
-                                        <div class="counters__wrapper__main--tile--title">
-                                            On Demand Exam Dates
-                                        </div>
-                                        <div class="counters__wrapper__main--tile__action">
-                                            <ul>
-                                                <li><a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/exam-dates']) ?>"><span class="fa fa-link"></span>Confirm Dates / Re-Book Seats</a></li> 
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <?php endif; ?>
-                                    <div class="counters__wrapper__main--tile clr8">  
-                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-slideshare"></span></div>
-                                        <div class="counters__wrapper__main--tile--title">
-                                            Personal Contract Programme (PCP) Schedule
-                                        </div>
-                                        <div class="counters__wrapper__main--tile__action">
-                                              
-                                        </div>
-                                    </div>
-                                    <div class="counters__wrapper__main--tile clr9">  
+                                     
+                                    <div class="counters__wrapper__main--tile clr11">  
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-leanpub"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
                                             Tutor Mark Assignment
@@ -267,9 +280,9 @@ $this->title = 'Dashboard'
                                         </div>
                                         <div class="portal__wrapper__main--tile--content">
                                             <ul class="newsSlide list__card">
-                                                <li class="news-item"><a href="#">On DD-DTH Swayam Prabha CHANNEL-30 inauguration by Sh. Prakash Javadekar, Hon'ble Minister, MHRD, Govt. of India.<span class="meta--info">Tue, 02 Oct , 10:00AM</span></a></li>
-                                                <li class="news-item"><a href="#">Stream 1 Block-II Online Admissions 2018-19 Secondary and Senior Secondary Courses</a></li>
-                                                <li class="news-item"><a href="#">Stream II Hall Ticket October 2018 Examination (Theory & Practical)</a></li>
+                                                <li class="news-item"><a href="javascript:;">On DD-DTH Swayam Prabha CHANNEL-30 inauguration by Sh. Prakash Javadekar, Hon'ble Minister, MHRD, Govt. of India.<span class="meta--info">Tue, 02 Oct , 10:00AM</span></a></li>
+                                                <li class="news-item"><a href="javascript:;">Stream 1 Block-II Online Admissions 2018-19 Secondary and Senior Secondary Courses</a></li>
+<!--                                                <li class="news-item"><a href="#">Stream II Hall Ticket October 2018 Examination (Theory & Practical)</a></li>-->
                                             </ul>
                                         </div>
                                     </div>

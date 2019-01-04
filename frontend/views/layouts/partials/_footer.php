@@ -13,7 +13,7 @@ use yii\helpers\Url;
 
 
 <!-- Social Wrapper Begin -->
-<div class="social__wrapper">
+<div class="social__wrapper d-print-none">
     <ul>
         <li class="home">
             <a href="<?= Yii::$app->homeUrl; ?>"><span class="fa fa-home"></span></a>
@@ -31,7 +31,7 @@ use yii\helpers\Url;
 </div>
 <!-- Social Wrapper End -->
 <!-- Begin Footer section -->
-<div class="footer">
+<div class="footer d-print-none">
     <div class="container">
         <div class="row">
             <div class="col-12">

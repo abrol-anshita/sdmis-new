@@ -1,6 +1,35 @@
 <?php
 $this->title = 'Exam Fee Receipt';
 ?>
+<style>
+    @media print {  
+        .logo__print {
+            border-bottom: 1px solid #e9e9e9 !important;
+        }
+        .logo__print figure {
+            width: 100%;
+            text-align: center;
+        }
+        .logo__print figure img {
+            margin: 0 auto 0px auto !important;
+        }
+        .logo__print p {
+            width: 100%;
+            text-align: center;
+            font-weight: bold;
+            font-size: 9pt;
+            text-transform: uppercase;
+        }
+        .inner__wrapper__head {
+            background: #e9e9e9 none repeat scroll 0 0;
+            padding: 10px;
+            text-align:center;
+            font-size: 11pt;
+            margin: 15px 0px;
+            font-weight: bold;
+        } 
+    }
+</style>
 <div class="page-bodySection">
     <div class="student-dashboard">
         <div class="container">
@@ -10,6 +39,12 @@ $this->title = 'Exam Fee Receipt';
                         <div class="inner__wrapper static__inner">
                             <div class="row">
                                 <div class="col-12">
+                                    <div class="logo__print d-none d-print-block">
+                                        <figure>
+                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main.png" alt="National Institute of Open Learning" class="img-responsive">
+                                        </figure>
+                                        <p>A 24/25,INSTITUTIONAL AREA, SECTOR-62,NOIDA-201309,(U.P)</p>
+                                    </div>
                                     <div class="inner__wrapper__head text-center">TMA Fees Receipt</div>
                                     <div class="inner__wrapper__main">
                                         <div class="page__head m-0 mb-4"> 
@@ -101,6 +136,7 @@ $this->title = 'Exam Fee Receipt';
                                             </table>
                                         </div>
                                     </div> 
+                                    <a href="javascript:;" class="button blue button--small button--radius pull-right print d-print-none">Print</a>
                                 </div>
                             </div>
                         </div>
@@ -110,3 +146,8 @@ $this->title = 'Exam Fee Receipt';
         </div>
     </div>
 </div>
+<script type="text/javascript">
+  $('.print').on('click', function() {
+    window.print();
+  });
+</script>
