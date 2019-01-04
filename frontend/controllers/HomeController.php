@@ -486,6 +486,52 @@ class HomeController extends AppController
         ]);
     }
     
+    public function actionResetRecheck()
+    {
+        if(!Yii::$app->request->isAjax){
+            throw new \components\exceptions\AppException('Invalid Request !!');
+        }
+        $postData = Yii::$app->request->post();
+        if(empty($postData['guid'])){
+            throw new \components\exceptions\AppException('guid can\'t be empty !!');
+        }
+        $studentModel = Student::findByGuid($postData['guid']);
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('No student found !!');
+        }
+        $studentId = $studentModel['id'];
+        $isRecheckFeePaid = StudentFee::checkStudentFeeStatus([
+            'studentId' => $studentId,
+            'module' => StudentFee::MODULE_RECHECK_FEE
+        ]);
+        if($isRecheckFeePaid){
+            return \components\Helper::outputJsonResponse([
+                'status' => 0,
+                'message' => 'You have already paid the Recheck/Re-evaluation fee',
+            ]);
+        }
+        $recheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
+            'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(),
+            'blockCode' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
+            'examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM,
+            'resultCount' => ModelCache::RETURN_ALL,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+        ]);
+        if(empty($recheckSubjects)){
+            return \components\Helper::outputJsonResponse([
+                'status' => 0,
+                'message' => 'You have not submitted any Recheck/Re-evaluation subject(s)',
+            ]);
+        }
+        foreach ($recheckSubjects as $key => $recheckSubject) {
+            $recheckSubject->delete();
+        }
+        return \components\Helper::outputJsonResponse([
+                'status' => 1
+        ]);
+    }
+
+
     public function actionViewTmaFee($guid, $feeId)
     {
         $feeId = Yii::$app->security->validateData($feeId, Yii::$app->params['hashKey']);
