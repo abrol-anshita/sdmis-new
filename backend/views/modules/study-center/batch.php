@@ -8,6 +8,8 @@ use yii\widgets\Pjax;
 $this->title = 'PCP Manager';
 $this->params['breadcrumbs'][] = ['label' => $this->title];
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+
+$this->registerJs('PcpController.batch();');
 ?>
 <div class="page__bar">
 <div class="container">
@@ -30,12 +32,12 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                                 <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title; ?></div>
+                                    <div class="section-head--title">PCP Batch</div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>
                                 </div>
-                                <?= $this->render('/partials/_search-form.php', ['model' => $searchModel]) ?>
+                                <?= $this->render('/modules/study-center/partials/_search-form.php', ['model' => $searchModel]) ?>
                             </div>
                             <?php Pjax::begin(['id' => 'pcpBatchList']); ?>
                             <?php
@@ -61,28 +63,30 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'attribute' => 'study_center_id',
                                                 'header' => 'Study Center',
                                                 'filter' => false,
+                                                'visible' => (!\Yii::$app->user->hasStudyCenterRole()),
                                                 'value' => function ($model) {
                                                     return $model->studyCenter->name;
                                                 },
                                             ],
                                             [
                                                 'attribute' => 'academic_year_code',
-                                                'filter' => false,
-                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'filter' => false
                                             ],
                                             [
                                                 'attribute' => 'block_code',
                                                 'label'=>'Block',
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                                 'value'=>function($model){
-                                                return $model->block->name;
+                                                return $model->blockCode->name;
                                                 
                                                 }
                                             ],
                                             [
                                                 'attribute' => 'course_code',
                                                 'label'=>'Course',
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                                 'value'=>function($model){
-                                                return $model->course->name;
+                                                return $model->courseCode->name;
                                              
                                                 }
                                             ],
@@ -92,7 +96,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return $model->medium->name;
+                                                    return $model->mediumCode->name;
                                                 },
                                             ],
                                             [
@@ -101,7 +105,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return $model->subject->name;
+                                                    return $model->subjectCode->name;
                                                 },
                                             ],
                                             [
@@ -115,25 +119,31 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                             [
                                                 'header' => 'ACTION',
                                                 'class' => 'yii\grid\ActionColumn',
-                                                'template' => '{update}',
+                                                'template' => '{delete} {add-calendar}',
                                                 'buttons' => [
-                                                    'update' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['study-center/save', 'guid' => $model->guid]), [
-                                                                    'title' => Yii::t('yii', 'Update'),
-                                                                    'data-pjax' => '0',
-                                                                    'class' => 'update'
+                                                    'delete' => function ($url, $model, $key) {
+                                                        return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['modules/study-center/pcp-batch-delete', 'guid' => $model->guid]), [
+                                                            'title' => Yii::t('yii', 'Pcp Batch Delete'),
+                                                            'class' => 'delete deleteRecord'
                                                         ]);
                                                     },
-                                                        ],
-                                                        'headerOptions' => [
-                                                            'width' => '15%',
-                                                            'class' => 'scrolling__element head'
-                                                        ],
-                                                        'contentOptions' => [
-                                                            'class' => 'scrolling__element'
-                                                        ]
-                                                    ],
+                                                    'add-calendar' => function ($url, $model, $key) {
+                                                        return Html::a('<i class="fa fa-calendar"></i>', 'javascript:;', [
+                                                            'data-url' => Url::toRoute(['modules/study-center/add-pcp-calendar', 'guid' => $model->guid]),
+                                                            'title' => Yii::t('yii', 'Pcp Add Calendar'),
+                                                            'class' => 'createCalendarClass'
+                                                        ]);
+                                                    },
                                                 ],
+                                                'headerOptions' => [
+                                                    'width' => '15%',
+                                                    'class' => 'scrolling__element head'
+                                                ],
+                                                'contentOptions' => [
+                                                    'class' => 'scrolling__element'
+                                                ]
+                                            ],
+                                        ],
                                     ]);
 
                                     $gridView->end();
@@ -146,3 +156,4 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
         </div>
     </section>
 </div>
+<div id="ShowModal" class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="ShowModal"></div>

@@ -46,6 +46,14 @@ class PcpCalendar extends BasePcpCalendar
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
         }
+        
+        if (isset($params['pcpBatchId'])) {
+            $modelAQ->andWhere($tableName.'.pcp_batch_id =:pcpBatchId', [':pcpBatchId' => $params['pcpBatchId']]);
+        }
+        
+        if (isset($params['greaterDate'])) {
+            $modelAQ->andWhere($tableName.'.date > :greaterDate', [':greaterDate' => date('Y-m-d', strtotime($params['greaterDate']))]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -53,6 +61,11 @@ class PcpCalendar extends BasePcpCalendar
     public static function findByGuid($guid, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
+    }
+    
+    public static function findByStudyCenterId($studyCenterId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCenterId' => $studyCenterId], $params));
     }
     
 }

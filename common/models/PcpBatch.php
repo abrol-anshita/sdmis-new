@@ -13,7 +13,6 @@ use common\models\Block;
  */
 class PcpBatch extends BasePcpBatch
 {
-    
 
     /**
      * @inheritdoc
@@ -47,6 +46,30 @@ class PcpBatch extends BasePcpBatch
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
         }
+        
+        if (isset($params['studyCenterId'])) {
+            $modelAQ->andWhere($tableName.'.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
+        }
+        
+        if (isset($params['academicYearCode'])) {
+            $modelAQ->andWhere($tableName.'.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
+        }
+        
+        if (isset($params['blockCode'])) {
+            $modelAQ->andWhere($tableName.'.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
+        }
+        
+        if (isset($params['courseCode'])) {
+            $modelAQ->andWhere($tableName.'.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
+        }
+        
+        if (isset($params['mediumCode'])) {
+            $modelAQ->andWhere($tableName.'.medium_code =:mediumCode', [':mediumCode' => $params['mediumCode']]);
+        }
+        
+        if (isset($params['subjectCode'])) {
+            $modelAQ->andWhere($tableName.'.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
+        }        
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -54,5 +77,10 @@ class PcpBatch extends BasePcpBatch
     public static function findByGuid($guid, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
+    }
+    
+    public static function findByStudyCenterId($stdudyCenterId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCenterId' => $stdudyCenterId], $params));
     }
 }

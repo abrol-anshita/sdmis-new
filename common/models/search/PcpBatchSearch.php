@@ -18,8 +18,8 @@ class PcpBatchSearch extends PcpBatch
     public function rules()
     {
         return [
-            [['code'], 'integer'],
-            [['name', 'enrolment_code'], 'safe'],
+            [['study_center_id', 'academic_year_code', 'block_code', 'course_code', 'medium_code', 'subject_code'], 'integer'],
+            [['name'], 'safe'],
         ];
     }
     /**
@@ -52,10 +52,15 @@ class PcpBatchSearch extends PcpBatch
         $this->load($params);
         
         $query->andFilterWhere([
-            
+            'pcp_batch.study_center_id' => $this->study_center_id,
+            'pcp_batch.academic_year_code' => $this->academic_year_code,
+            'pcp_batch.block_code' => $this->block_code,
+            'pcp_batch.course_code' => $this->course_code,
+            'pcp_batch.medium_code' => $this->medium_code,
+            'pcp_batch.subject_code' => $this->subject_code
         ]);
+        //echo $query->createCommand()->rawSql; die;
         $query->andFilterWhere(['like', 'pcp_batch.name', $this->name]);
-
         return $dataProvider;
     }
 }

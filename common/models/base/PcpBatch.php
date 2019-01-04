@@ -53,7 +53,7 @@ class PcpBatch extends \yii\db\ActiveRecord
             [['study_center_id', 'academic_year_code', 'block_code', 'course_code', 'medium_code', 'subject_code', 'name', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['guid'], 'string', 'max' => 36],
             [['guid'], 'unique'],
-            [['study_center_id', 'academic_year_code', 'block_code', 'subject_code'], 'unique', 'targetAttribute' => ['study_center_id', 'academic_year_code', 'block_code', 'subject_code']],
+            [['study_center_id', 'academic_year_code', 'block_code', 'subject_code', 'name'], 'unique', 'targetAttribute' => ['study_center_id', 'academic_year_code', 'block_code', 'subject_code', 'name']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['block_code' => 'code']],
             [['course_code'], 'exist', 'skipOnError' => true, 'targetClass' => Course::className(), 'targetAttribute' => ['course_code' => 'code']],

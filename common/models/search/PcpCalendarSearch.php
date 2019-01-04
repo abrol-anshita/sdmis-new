@@ -12,14 +12,23 @@ use common\models\PcpCalendar;
  */
 class PcpCalendarSearch extends PcpCalendar
 {
+    public $study_center_id;
+    public $academic_year_code;
+    public $block_code;
+    public $medium_code;
+    public $subject_code;
+    public $course_code;
+    public $batch;
+    public $from_date;
+    public $to_date;
     
     /** @inheritdoc
      */
     public function rules()
     {
         return [
-            [['code'], 'integer'],
-            [['name', 'enrolment_code'], 'safe'],
+            [['study_center_id', 'academic_year_code', 'block_code', 'medium_code', 'subject_code', 'course_code'], 'integer'],
+            [['batch', 'from_date', 'to_date'], 'safe'],
         ];
     }
     /**
@@ -41,7 +50,7 @@ class PcpCalendarSearch extends PcpCalendar
     public function search($params)
     {
         $query = PcpCalendar::find()
-                ->where('stream.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
+                ->innerJoin('pcp_batch', 'pcp_calendar.pcp_batch_id = pcp_batch.id');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -53,10 +62,23 @@ class PcpCalendarSearch extends PcpCalendar
         $this->load($params);
         
         $query->andFilterWhere([
-            'code' => $this->code
+            'pcp_batch.study_center_id' => $this->study_center_id,
+            'pcp_batch.academic_year_code' => $this->academic_year_code,
+            'pcp_batch.block_code' => $this->block_code,
+            'pcp_batch.medium_code' => $this->medium_code,
+            'pcp_batch.subject_code' => $this->subject_code,
+            'pcp_batch.course_code' => $this->course_code
         ]);
-        $query->andFilterWhere(['like', 'stream.name', $this->name]);
-        $query->andFilterWhere(['like', 'stream.enrolment_code', $this->enrolment_code]);
+        
+        $query->andFilterWhere(['like', 'pcp_batch.batch', $this->batch]);
+        
+        if(isset($this->from_date) && !empty($this->from_date)) {
+            $query->andWhere('pcp_batch.date >= :fromDate', [':fromDate' => strtotime(date('Y-m-d H:i:s', strtotime($this->from_date)))]); 
+        }
+
+        if(isset($this->to_date) && !empty($this->to_date)) {
+           $query->andWhere('pcp_batch.date <= :toDate', [':toDate' => strtotime(date('Y-m-d 23:59:59', strtotime($this->to_date)))]);
+         }
 
         return $dataProvider;
     }
