@@ -98,7 +98,7 @@ $form = ActiveForm::begin([
                                                                                         </tr>
                                                                                     </thead>
                                                                                     <tbody>
-                                                                                        <?php if ($result['OLSUB1'] > 0 && $result['stat_sub1'] == 1 && !in_array($result['OLSUB1'], $tmaSubjects)): ?>
+                                                                                        <?php if ($result['OLSUB1'] > 0 && !in_array($result['OLSUB1'], $tmaSubjects)): ?>
                                                                                             <tr>
                                                                                                 <td><?= Html::encode($result['OLSUB1']) ?></td>
                                                                                                 <td><?= Html::encode($result['SUBNAME1']) ?></td>
@@ -121,7 +121,7 @@ $form = ActiveForm::begin([
                                                                                                 </td>
                                                                                             </tr>
                                                                                         <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB2'] > 0 && $result['stat_sub2'] == 1 && !in_array($result['OLSUB2'], $tmaSubjects)): ?>
+                                                                                        <?php if ($result['OLSUB2'] > 0 && !in_array($result['OLSUB2'], $tmaSubjects)): ?>
                                                                                             <tr>
                                                                                                 <td><?= Html::encode($result['OLSUB2']) ?></td>
                                                                                                 <td><?= Html::encode($result['SUBNAME2']) ?></td>
@@ -144,7 +144,7 @@ $form = ActiveForm::begin([
                                                                                                 </td>
                                                                                             </tr>
                                                                                         <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB3'] > 0 && $result['stat_sub3'] == 1 && !in_array($result['OLSUB3'], $tmaSubjects)): ?>
+                                                                                        <?php if ($result['OLSUB3'] > 0 && !in_array($result['OLSUB3'], $tmaSubjects)): ?>
                                                                                             <tr>
                                                                                                 <td><?= Html::encode($result['OLSUB3']) ?></td>
                                                                                                 <td><?= Html::encode($result['SUBNAME3']) ?></td>
@@ -167,7 +167,7 @@ $form = ActiveForm::begin([
                                                                                                 </td>
                                                                                             </tr>
                                                                                         <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB4'] > 0 && $result['stat_sub4'] == 1 && !in_array($result['OLSUB4'], $tmaSubjects)): ?>
+                                                                                        <?php if ($result['OLSUB4'] > 0 && !in_array($result['OLSUB4'], $tmaSubjects)): ?>
                                                                                             <tr>
                                                                                                 <td><?= Html::encode($result['OLSUB4']) ?></td>
                                                                                                 <td><?= Html::encode($result['SUBNAME4']) ?></td>
@@ -190,7 +190,7 @@ $form = ActiveForm::begin([
                                                                                                 </td>
                                                                                             </tr>
                                                                                         <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB5'] > 0 && $result['stat_sub5'] == 1 && !in_array($result['OLSUB5'], $tmaSubjects)): ?>
+                                                                                        <?php if ($result['OLSUB5'] > 0 && !in_array($result['OLSUB5'], $tmaSubjects)): ?>
                                                                                             <tr>
                                                                                                 <td><?= Html::encode($result['OLSUB5']) ?></td>
                                                                                                 <td><?= Html::encode($result['SUBNAME5']) ?></td>
@@ -213,7 +213,7 @@ $form = ActiveForm::begin([
                                                                                                 </td>
                                                                                             </tr>
                                                                                         <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB6'] > 0 && $result['stat_sub6'] == 1 && !in_array($result['OLSUB6'], $tmaSubjects)): ?>
+                                                                                        <?php if ($result['OLSUB6'] > 0 && !in_array($result['OLSUB6'], $tmaSubjects)): ?>
                                                                                             <tr>
                                                                                                 <td><?= Html::encode($result['OLSUB6']) ?></td>
                                                                                                 <td><?= Html::encode($result['SUBNAME6']) ?></td>
@@ -237,7 +237,7 @@ $form = ActiveForm::begin([
                                                                                                 </td>
                                                                                             </tr>
                                                                                         <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB7'] > 0 && $result['stat_sub7'] == 1 && !in_array($result['OLSUB7'], $tmaSubjects)): ?>
+                                                                                        <?php if ($result['OLSUB7'] > 0 && !in_array($result['OLSUB7'], $tmaSubjects)): ?>
                                                                                             <tr>
                                                                                                 <td><?= Html::encode($result['OLSUB7']) ?></td>
                                                                                                 <td><?= Html::encode($result['SUBNAME7']) ?></td>

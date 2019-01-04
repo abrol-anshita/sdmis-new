@@ -1970,6 +1970,13 @@ class Student extends BaseStudent implements IdentityInterface
     {
         $studentModel = self::findById($studentId);
         
+        if($studentModel['existing_learner'] == Student::IS_EXISTING_LEARNER_YES){
+            $result = substr($studentModel['enrollment_no'], 0,2);
+            if($result == "92" || $result == "93"){
+                return false;
+            }
+            return true;
+        }
         if($studentModel['stream_code'] == Stream::STREAM_1CODE){
             return true;
         }
