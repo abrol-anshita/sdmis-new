@@ -76,7 +76,7 @@ $form = ActiveForm::begin([
                                                             <div class="is__form white--bg">
                                                                 <div class="row mt-3">
                                                                     <div class="is__form--head">
-                                                                        Choose Subjects (Please click against the radio button for the subject you want to apply for recheck or re-evaluation)
+                                                                        Choose Subjects (Please click against the checkbox for the subject you want to apply for TMA)
                                                                     </div>
                                                                 </div>
                                                                 <div class="row"> 
@@ -269,7 +269,6 @@ $form = ActiveForm::begin([
                                                                 <div class="row">
                                                                     <div class="col-12"> 
                                                                         <div class="is__button__container is__button__container--right">
-                                                                            <a id="state-reset" class="button button--right-res-full button--small button--radius blue" name="button" href="javascript:;">Reset</a>                                                
                                                                             <button type="submit" class="button button--right-res-full button--small button--radius blue" name="button">Submit</button>                                            
                                                                         </div>
                                                                     </div>
