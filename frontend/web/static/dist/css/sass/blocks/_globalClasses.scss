@@ -974,6 +974,7 @@
     bottom: 0;
     text-align: center;  
     @include translate(0%, 0%); 
+    line-height: 6.5;  
 }
 
 .reminder{

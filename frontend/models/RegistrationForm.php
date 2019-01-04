@@ -877,6 +877,10 @@ class RegistrationForm extends \yii\base\Model {
             $student->aadhaar_number = NULL;
         }
         
+        if(empty($student->is_exserviceman)){
+            $student->is_exserviceman = 0;
+        }
+        
         if (empty($student->guid)) {
             $student->is_ftl = 1;
             if($student->existing_learner == Student::IS_EXISTING_LEARNER_YES){
@@ -892,7 +896,7 @@ class RegistrationForm extends \yii\base\Model {
         }
         if($student->form_step < 1){
             if($student->existing_learner == Student::IS_EXISTING_LEARNER_YES){
-                $student->form_step = 2;
+                $student->form_step = 3;
             }else{
                 $student->form_step = 1;
             }
@@ -911,6 +915,9 @@ class RegistrationForm extends \yii\base\Model {
             $this->postAddressDetails($student->id);
         }
         if ($result && Yii::$app->student->isGuest) {
+            if($student->existing_learner == Student::IS_EXISTING_LEARNER_YES){
+                self::AddExamSubject($student);
+            }
             Yii::$app->email->sendRegistrationSuccessEmail($student->id, $password);
             return Yii::$app->student->login($student, 3600 * 60 * 60);
         }
@@ -983,6 +990,10 @@ class RegistrationForm extends \yii\base\Model {
         
         if(empty($student->aadhaar_number)){
             $student->aadhaar_number = NULL;
+        }
+        
+        if(empty($student->is_exserviceman)){
+            $student->is_exserviceman = 0;
         }
         
         if (empty($student->guid)) {
@@ -1963,7 +1974,7 @@ class RegistrationForm extends \yii\base\Model {
     
     public function validateExamCenter($studentModel)
     {
-        if(empty($studentModel) || $studentModel->existing_learner == Student::IS_EX_SERVICEMAN_NO){
+        if(empty($studentModel) || $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES){
             if($studentModel->is_result == Student::IS_RESULT_BLOCKED_YES){
                 throw new \components\exceptions\AppException('SUBJECT AND DATE SELECTION IS ACTIVATED AFTER OCT-2018 RESULT DECLARATION');
             }

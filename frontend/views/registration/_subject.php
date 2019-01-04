@@ -528,7 +528,8 @@ $form = ActiveForm::begin([
                                         if(Yii::$app->student->identity->existing_learner == 1){
                                             $subjects = \common\models\Subject::getExistingLearnerSubject([
                                                 'courseCode' => Yii::$app->student->identity->course_code,
-                                                'enrollmentNo' => Yii::$app->student->identity->enrollment_no
+                                                'enrollmentNo' => Yii::$app->student->identity->enrollment_no,
+                                                'studentId' => Yii::$app->student->identity->id
                                             ]);
                                         }else{
                                            $subjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code,

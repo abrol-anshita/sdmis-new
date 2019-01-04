@@ -21,6 +21,8 @@ use common\models\base\StudentSubject As BaseStudentSubject;
 class StudentSubject extends BaseStudentSubject
 {
     const MAX_EXAM_SUBJECT_2018 = 4;
+    const IS_TMA_YES = 1;
+    const IS_TMA_NO = 0;
     /**
      * @inheritdoc
      */
@@ -56,8 +58,20 @@ class StudentSubject extends BaseStudentSubject
             $modelAQ->andWhere($tableName . '.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
         }
         
+        if (isset($params['isTma'])) {
+            $modelAQ->andWhere($tableName . '.is_tma =:isTma', [':isTma' => $params['isTma']]);
+        }
+        
         if (isset($params['courseGroupId'])) {
             $modelAQ->andWhere($tableName . '.course_group_id =:courseGroupId', [':courseGroupId' => $params['courseGroupId']]);
+        }
+        
+        if (isset($params['joinWithSubject']) && in_array($params['joinWithSubject'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithSubject']}('subject', 'subject.code = student_subject.subject_code');
+
+            if (isset($params['isPractical'])) {
+                $modelAQ->andWhere('subject.is_practical =:isPractical', [':isPractical' => $params['isPractical']]);
+            }
         }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
@@ -68,14 +82,17 @@ class StudentSubject extends BaseStudentSubject
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
     }
     
-    public static function getStudentSubject($studentId)
+    public static function getStudentSubject($studentId, $params = [])
     {
-        $studentSubject =  self::find()
+        $query =  self::find()
                 ->select('student_subject.*, subject.name')
                 ->leftJoin('subject', 'subject.code = student_subject.subject_code')
                 ->where('student_subject.student_id=:studentId', [':studentId' => $studentId])
-                ->orderBy(['subject.name' => SORT_ASC])
-                ->asArray()
+                ->orderBy(['subject.name' => SORT_ASC]);
+        if(!empty($params) && !empty($params['onDemand'])){
+            $query->andWhere('subject.on_demand=:onDemand', [':onDemand' => $params['onDemand']]);
+        }        
+        $studentSubject =  $query->asArray()
                 ->all();
         $list = [];
         if ($studentSubject !== NULL) {
@@ -205,5 +222,40 @@ class StudentSubject extends BaseStudentSubject
             }
         }
         return $list;
+    }
+    
+    public static function AddExistingSubjects($studentId, $subjectCode)
+    {
+        $studentSubjectModel = self::findByStudentId($studentId, [
+            'subjectCode' => $subjectCode
+        ]);
+        if(empty($studentSubjectModel)){
+            $studentSubjectModel = new StudentSubject;
+            $studentSubjectModel->student_id = $studentId;
+            $studentSubjectModel->subject_code = $subjectCode;
+            $studentSubjectModel->course_group_id = 0;
+            $studentSubjectModel->created_by = $studentId;
+            $studentSubjectModel->modified_by = $studentId;
+            $studentSubjectModel->save();
+        }
+    }
+    
+    public static function updateTma($studentId, $params = NULL)
+    {
+        if(empty($params) || empty($params['selectedSubjects'])){
+            return;
+        }
+        foreach ($params['selectedSubjects'] as $key => $selectedSubject) {
+            $studentSubject = self::findByParams([
+                'studentId' => $studentId,
+                'subjectCode' => $selectedSubject,
+                'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            if(!empty($studentSubject) && $studentSubject->is_tma == self::IS_TMA_NO){
+                $studentSubject->is_tma = self::IS_TMA_YES;
+                $studentSubject->save(true, ['is_tma']);
+            }
+        }
+        return true;
     }
 }

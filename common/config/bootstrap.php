@@ -6,3 +6,4 @@ Yii::setAlias('@api', dirname(dirname(__DIR__)) . '/api');
 Yii::setAlias('@console', dirname(dirname(__DIR__)) . '/console');
 Yii::setAlias('@components', dirname(dirname(__DIR__)) . '/components');
 Yii::setAlias('@sdk', dirname(dirname(__DIR__)) . '/sdk');
+Yii::setAlias('@result', dirname(dirname(__DIR__)) . '/result');

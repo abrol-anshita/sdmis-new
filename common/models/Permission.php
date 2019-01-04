@@ -143,6 +143,7 @@ class Permission extends BasePermission
             self::REGIONAL_CENTER => 'Regional Center',
             self::STUDY_CENTER => 'Study Center',
             self::FEES => 'Fees',
+            self::STUDENT_ESERVICE =>'Student Eservices'
         ];
     }
 

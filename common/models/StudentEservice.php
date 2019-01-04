@@ -148,10 +148,6 @@ class StudentEservice extends BaseStudentEservice
                         }
                         self::sendReceiptEmail($studentEserviceId, $eserviceId);
                     }
-                    else {
-                        print_r($model->errors);
-                        exit;
-                    }
                 }
                 catch (Exception $ex) {
                     return false;
@@ -205,6 +201,14 @@ class StudentEservice extends BaseStudentEservice
         }
 
         if (!empty($metaData->previous_subject)) {
+            $params = [
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                    'subjectCode' => $metaData->previous_subject
+            ];
+            $oldSubject = \common\models\StudentPreviousSubject::findByStudentId($student->id, $params);
+            if(isset($oldSubject) && !empty($oldSubject)){
+                $oldSubject->delete();
+            }
             $previousSubject = new \common\models\StudentPreviousSubject;
             $previousSubject->student_id = $studentId;
             $previousSubject->subject_code = $metaData->previous_subject;
@@ -528,40 +532,41 @@ class StudentEservice extends BaseStudentEservice
         }
 
         $differenceFees = $feeDetail['amount'] - $feeDetailFemale['amount'];
-        //  print_r($differenceFees);exit;
         return $differenceFees;
     }
 
-    public function updateStudyCenter($model, $studentModel, $approve = true)
+    public function updateStudyCenter($model, $streamCode, $blockCode, $academicYear,$approve = true)
     {
-
         if ($approve) {
             // Update previous Study Center
             StudyCenterSeat::updateAll([
                 'seats_consumed' => new \yii\db\Expression('seats_consumed-1'),
-                    ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+                    ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode AND academic_year_code =:academicYear', [
                 ':studyCenterId' => $model->previous_details,
-                ':streamCode' => $studentModel->stream_code,
-                ':blockCode' => $studentModel->block_code,
+                ':streamCode' => $streamCode,
+                ':blockCode' => $blockCode,
+                ':academicYear' => $academicYear
             ]);
 
             // Update New Study Center
             StudyCenterSeat::updateAll([
                 'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
                 'preference1' => new \yii\db\Expression('preference1-1')
-                    ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+                    ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode AND academic_year_code =:academicYear', [
                 ':studyCenterId' => $model->updated_details,
-                ':streamCode' => $studentModel->stream_code,
-                ':blockCode' => $studentModel->block_code,
+                ':streamCode' => $streamCode,
+                ':blockCode' => $blockCode,
+                ':academicYear' => $academicYear
             ]);
         }
         else {
             StudyCenterSeat::updateAll([
                 'preference1' => new \yii\db\Expression('preference1-1')
-                    ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode', [
+                    ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode AND academic_year_code =:academicYear', [
                 ':studyCenterId' => $model->updated_details,
-                ':streamCode' => $studentModel->stream_code,
-                ':blockCode' => $studentModel->block_code,
+                ':streamCode' => $streamCode,
+                ':blockCode' => $blockCode,
+                ':academicYear' => $academicYear
             ]);
         }
     }
@@ -595,6 +600,13 @@ class StudentEservice extends BaseStudentEservice
         $address->telephone = $newDetails->telephone;
         $address->std_code = $newDetails->std_code;
         $address->save();
+    }
+    
+    public static function getRequestYears(){
+        $temp = array();
+        $temp['2018'] = '2018';
+        $temp['2019'] = '2019';
+        return $temp;
     }
 
 }

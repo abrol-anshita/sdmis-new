@@ -78,14 +78,16 @@ class StudentEserviceController extends AdminController
     public function actionView($guid)
     {
         $model = $this->findByModel($guid);
-
+        $this->__validateAccess($model);
         $data = \common\models\StudentDocument::getDocuments($model->student_id);
         $studentDocuments = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
         $actionUrl = "/student/view-details";
+        $historyUrl = 'history';
         return $this->render('view', [
                     'model' => $model,
                     'studentDocuments' => $studentDocuments,
-                    'actionUrl' => $actionUrl
+                    'actionUrl' => $actionUrl,
+                    'historyUrl' => $historyUrl,
         ]);
     }
 
@@ -100,12 +102,8 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException("Eservice reject request reason can not be empty.");
         }
 
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-        }
-
         $model = $this->findByModel($postParams['requestGuid']);
-        $this->__validateAccess($model);
+       // $this->__validateAccess($model);
         if ($model->status == StudentEservice::STATUS_REJECTED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
         }
@@ -201,6 +199,7 @@ class StudentEserviceController extends AdminController
                     'application_type' => StudentActivity::APPLICATION_TYPE_ESERVICE,
                     'user_by' => Yii::$app->user->id
                 ]);
+                
                 $this->_postApprovalAction($model);
             }
             $transaction->commit();
@@ -226,7 +225,7 @@ class StudentEserviceController extends AdminController
         }
 
         $model = $this->findByModel($postParams['requestGuid']);
-        $this->__validateAccess($model);
+        //$this->__validateAccess($model);
         if ($model->status == StudentEservice::STATUS_REJECTED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
         }
@@ -308,10 +307,10 @@ class StudentEserviceController extends AdminController
         if ($model->eservice_id == \common\models\Eservice::PREV_QUALIFICATION_CHANGE) {
             $studentModel->previous_qualification_id = $model->updated_details;
             $studentModel->save();
-            $this->_updateDocument($model, $studentModel);
+            $this->_updateDocument($model, $studentId);
         }
         if ($model->eservice_id == \common\models\Eservice::PHOTOGRAPH_CHANGE) {
-            $this->_updateDocument($model, $studentModel);
+            $this->_updateDocument($model, $studentId);
         }
         if ($model->eservice_id == \common\models\Eservice::STUDY_MEDIUM_CHANGE) {
             $studentModel->medium_code = $model->updated_details;
@@ -321,7 +320,7 @@ class StudentEserviceController extends AdminController
         if ($model->eservice_id == \common\models\Eservice::SOCIAL_CATEGORY_CHANGE) {
             $studentModel->social_class_id = $model->updated_details;
             $studentModel->save();
-            $this->_updateDocument($model, $studentModel);
+            $this->_updateDocument($model, $studentId);
         }
 
         if (in_array($model->eservice_id, array(\common\models\Eservice::DOB_CORRECTION,
@@ -329,13 +328,13 @@ class StudentEserviceController extends AdminController
                 ))) {
             $studentModel->date_of_birth = date('Y-m-d', strtotime($model->updated_details));
             $studentModel->save();
-            $this->_updateDocument($model, $studentModel);
+            $this->_updateDocument($model, $studentId);
         }
 
         if ($model->eservice_id == \common\models\Eservice::DISABILITY_CHANGE) {
             $studentModel->disability_id = $model->updated_details;
             $studentModel->save();
-            $this->_updateDocument($model, $studentModel);
+            $this->_updateDocument($model, $studentId);
         }
 
 
@@ -359,7 +358,7 @@ class StudentEserviceController extends AdminController
 
         if ($model->eservice_id == \common\models\Eservice::ADD_TOC) {
             StudentEservice::addTOCSubjects($model, $model->student_id);
-            $this->_updateDocument($model, $studentModel);
+            $this->_updateDocument($model, $studentId);
         }
 
         if ($model->eservice_id == \common\models\Eservice::CHANGE_PERMANENT_ADDRESS) {
@@ -374,7 +373,10 @@ class StudentEserviceController extends AdminController
     private function _allocateStudyCenter($model, $studentModel)
     {
         if ($studentModel->stream_code == \common\models\Stream::STREAM_1CODE) {
-            StudentEservice::updateStudyCenter($model, $studentModel);
+            $streamCode = $studentModel->stream_code;
+            $blockCode = $studentModel->block_code;
+            $academicYear = $studentModel->academic_year_code;
+            StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, true);
         }
         $studentModel->study_center_id = $model->updated_details;
         $studentModel->save();
@@ -383,11 +385,14 @@ class StudentEserviceController extends AdminController
     private function _deallocateStudyCenter($model, $studentModel)
     {
         if ($studentModel->stream_code == \common\models\Stream::STREAM_1CODE) {
-            StudentEservice::updateStudyCenter($model, $studentModel, $approve = false);
+            $streamCode = $studentModel->stream_code;
+            $blockCode = $studentModel->block_code;
+            $academicYear = $studentModel->academic_year_code;
+            StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, false);
         }
     }
 
-    private function _updateDocument($model, $studentModel)
+    private function _updateDocument($model, $studentId)
     {
         if (in_array($model->eservice_id, array(\common\models\Eservice::PREV_QUALIFICATION_CHANGE,
                     \common\models\Eservice::PHOTOGRAPH_CHANGE,
@@ -421,11 +426,11 @@ class StudentEserviceController extends AdminController
                 'type' => $type,
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ];
-            $documentModel = \common\models\StudentDocument::findByStudentId($studentModel->id, $queryParams);
+            $documentModel = \common\models\StudentDocument::findByStudentId($studentId, $queryParams);
             if ($documentModel === NULL) {
                 $documentModel = new \common\models\StudentDocument();
                 $documentModel['type'] = $type;
-                $documentModel['student_id'] = $studentModel->id;
+                $documentModel['student_id'] = $studentId;
                 $documentModel->media_id = '';
             }
 
@@ -450,18 +455,18 @@ class StudentEserviceController extends AdminController
     private function __validateAccess($model)
     {
         $studentId = $model->student_id;
-        $studentModel = \common\models\Student::findById($studentId, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-        ]);
+        $params['selectCols'] = array('id','regional_code', 'pay_status', 'name', 'stream_code');
+        //$params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+        $studentModel = \common\models\Student::findById($studentId, $params);
         //Validation against regional verifier and maker
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
-            if ((int) $studentModel->regional_code !== (int) $this->regionalCode || $studentModel->pay_status !== \common\models\Student::PAY_STATUS_PAID) {
+            if ($studentModel['regional_code'] != $this->regionalCode) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         }
 
         if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
-            if (!\yii\helpers\ArrayHelper::isIn($studentModel->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE,]) || $studentModel->pay_status !== \common\models\Student::PAY_STATUS_PAID) {
+            if (!\yii\helpers\ArrayHelper::isIn($studentModel['stream_code'], [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE,])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         }
@@ -489,6 +494,34 @@ class StudentEserviceController extends AdminController
         return $this->render('activity', [
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider
+        ]);
+    }
+    
+    public function actionHistory($guid)
+    {
+        $params['selectCols'] = array('id','enrollment_no', 'reference_no', 'name', 'course_code', 'block_code', 'academic_year_code', 'stream_code', 'regional_code', 'pay_status');
+        $studentModel = \common\models\Student::findByGuid($guid, $params);
+        //Validate Access
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            if ((int) $studentModel['regional_code'] !== (int) $this->regionalCode || $studentModel['pay_status'] != \common\models\Student::PAY_STATUS_PAID) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+        }
+
+        if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
+            if (!\yii\helpers\ArrayHelper::isIn($studentModel['stream_code'], [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE,]) || $studentModel['pay_status'] != \common\models\Student::PAY_STATUS_PAID) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+        }
+        $searchModel = new \common\models\search\StudentEserviceSearch();
+        $searchModel->student_id = $studentModel['id'];
+        $searchModel->regional_code = $this->regionalCode;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        return $this->render('history', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider,
+                    'actionUrl' => 'student-eservice/view',
+                    'studentModel' => $studentModel
         ]);
     }
 

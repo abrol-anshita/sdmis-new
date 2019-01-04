@@ -11,6 +11,9 @@ use Yii;
  */
 class AdminController extends \yii\web\Controller
 {
+
+    protected $adminLayout = FALSE;
+
     /**
      * @inheritdoc
      */
@@ -29,19 +32,6 @@ class AdminController extends \yii\web\Controller
             ],
         ];
     }
-    
-    public function beforeAction($action)
-    {
-        $this->restrictEndUser();
-        return parent::beforeAction($action);
-    }
-
-    protected function restrictEndUser()
-    {
-        if (Yii::$app->controller->id !== "auth" && !\Yii::$app->user->isGuest && !\Yii::$app->session->has('niosAdmin')) {
-            \Yii::$app->response->redirect('/', 301)->send();
-        }
-    }
 
     public function setSuccessMessage($message)
     {
@@ -51,6 +41,32 @@ class AdminController extends \yii\web\Controller
     public function setErrorMessage($message)
     {
         Yii::$app->session->setFlash('error', $message);
+    }
+
+    public function render($view, $params = [])
+    {
+        if ($this->adminLayout) {
+            $path = '@result/views/default';
+            $controllerView = \Yii::$app->controller->id . "/" . $view;
+
+            $view = $path . '/' . $controllerView;
+            $this->layout = '@result/views/default/layouts/main';
+        }
+
+        return parent::render($view, $params);
+    }
+
+    public function renderPartial($view, $params = [])
+    {
+        if ($this->adminLayout) {
+            $path = '@result/views/default';
+            $controllerView = \Yii::$app->controller->id . "/" . $view;
+
+            $view = $path . '/' . $controllerView;
+            $this->layout = '@result/views/default/layouts/main';
+        }
+
+        return parent::renderPartial($view, $params);
     }
 
 }

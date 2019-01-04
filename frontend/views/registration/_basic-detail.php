@@ -157,6 +157,9 @@ $form = ActiveForm::begin([
                                         <?= $form->field($model, 'is_nepia')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'command_id')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'other_identity_name')->hiddenInput()->label(false); ?>
+                                        <?php if($model->existing_learner == Student::IS_EXISTING_LEARNER_YES): ?>
+                                            <?= $form->field($model, 'permanent_state')->hiddenInput()->label(false); ?>
+                                        <?php endif; ?>
                                         
                                     </div>
 

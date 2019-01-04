@@ -78,6 +78,31 @@ class StudyCenterController extends StudentController
     }
     
     /**
+     * student count for pcp screen
+     * @return type
+     */
+    public function actionPcpScheduleStudentCount()
+    {
+        $studyCenterModel = StudyCenter::findById($this->studyCenterId);
+        
+        $params = [
+            'payStatus' => \common\models\Student::PAY_STATUS_PAID,
+            'isNotNullRefNumber' => TRUE,
+            'notExistingLearner' => TRUE,
+            'academicYearCode' => \common\models\AcademicYear::ACADEMIC_YEAR_2018,
+            'regionalCode' => $studyCenterModel['regional_center_code'],
+            'streamCode' => \common\models\Stream::STREAM_1CODE,
+            'inBlockCode' => [\common\models\Block::BLOCK_1CODE,\common\models\Block::BLOCK_2CODE],
+            'studyCenterCode' => $studyCenterModel['code'],
+        ];
+        $totalStudents = \common\models\Student::getStudentsCountForPcp($params);
+        
+        return $this->render('pcp-student-count', [
+            'totalStudents' => $totalStudents
+        ]);
+    }
+    
+    /**
      * Edit profile
      * @return type
      */
@@ -241,5 +266,215 @@ class StudyCenterController extends StudentController
                 'message' => 'Oops!! can\'t sent OTP right now. Please try after sometimes'
             ];
         }
+    }
+    
+    /**
+     * batch summary
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionBatch()
+    {
+        try {
+            $model = new \common\models\search\PcpBatchSearch;
+            $dataProvider = $model->search(\Yii::$app->request->queryParams);
+           
+            return $this->render('batch', [
+                'searchModel' => $model,
+                'dataProvider' => $dataProvider
+            ]);
+        }
+        catch (\Exception $ex) { 
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+    /**
+     * Calendar
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionCalendar()
+    {
+        try {
+            $model = new \common\models\search\PcpCalendarSearch;
+            $dataProvider = $model->search(\Yii::$app->request->queryParams);
+           
+            return $this->render('calendar', [
+                'searchModel' => $model,
+                'dataProvider' => $dataProvider
+            ]);
+        }
+        catch (\Exception $ex) { 
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+    public function actionPcpCreateBatch() {
+
+        $model = new \backend\models\PcpBatchForm;
+        $model->created_by = Yii::$app->user->id;
+        $model->modified_by = Yii::$app->user->id;
+        
+        $params = \Yii::$app->request->queryParams;
+        $model->study_center_id = (isset($params['study_center_id'])) ? $params['study_center_id'] : null;
+        $model->academic_year_code = (isset($params['academic_year_code'])) ? $params['academic_year_code'] : null;
+        $model->block_code = (isset($params['block_code'])) ? $params['block_code'] : null;
+        $model->course_code = (isset($params['course_code'])) ? $params['course_code'] : null;
+        $model->medium_code = (isset($params['medium_code'])) ? $params['medium_code'] : null;
+        $model->subject_code = (isset($params['subject_code'])) ? $params['subject_code'] : null;
+            
+        $success = 1;
+        if (\Yii::$app->request->isPost) {            
+            $model->load(\Yii::$app->request->post());
+            if ($model->validate() && $model->save()) {
+                return \components\Helper::outputJsonResponse(['success' => 1]);
+            }
+            $errors = $model->errors;
+            return \components\Helper::outputJsonResponse(['success' => 0, 'errors' => $errors]);
+        }
+        
+        $searchModel = new \common\models\search\PcpBatchSearch;
+        $searchModel->study_center_id = $model->study_center_id;
+        $searchModel->academic_year_code = $model->academic_year_code;
+        $searchModel->block_code = $model->block_code;
+        $searchModel->course_code = $model->course_code;
+        $searchModel->medium_code = $model->medium_code;
+        $searchModel->subject_code = $model->subject_code;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        
+        $htmlTemplate = $this->renderAjax('partials/_create_batch_modal.php', ['model' => $model, 'searchModel' => $searchModel, 'dataProvider' => $dataProvider]);
+        return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);
+    }
+    
+    /**
+     * delete batch
+     * @param type $guid
+     * @return type
+     * @throws \Exception
+     */
+    public function actionPcpBatchDelete($guid)
+    {
+        try {
+            $model = $this->__validatePcpBatchModel(['guid' => $guid], TRUE);
+            
+            $params = [];
+            $params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+            $params['resultCount'] = ModelCache::RETURN_ONE;
+            $params['greaterDate'] = date('Y-m-d');
+            $pcpCalenderModel = \common\models\PcpCalendar::findByStudyCenterId($model->study_center_id, $params);
+            
+            if ($pcpCalenderModel !== NULL) {
+                throw new \Exception("Cannot delete this record!");
+            }
+
+            $model->delete();
+            
+            $this->setSuccessMessage('PCP Batch deleted successfully.');
+            return $this->redirect(\yii\helpers\Url::toRoute(['modules/study-center/batch']));
+        }
+        catch (\Exception $ex) {
+            echo $ex->getMessage();
+        }
+    }
+    
+    /**
+     * 
+     * @return type
+     */
+    public function actionAddPcpCalendar($guid) {
+
+        $pcpBatchModel = $this->__validatePcpBatchModel(['guid' => $guid], TRUE);
+        
+        $model = new \backend\models\PcpCalendarForm;
+        $model->created_by = Yii::$app->user->id;
+        $model->modified_by = Yii::$app->user->id;
+        $model->pcp_batch_id = $pcpBatchModel->id;
+            
+        $success = 1;
+        if (\Yii::$app->request->isPost) {  
+            $model->load(\Yii::$app->request->post());
+            if ($model->validate() && $model->save()) {
+                return \components\Helper::outputJsonResponse(['success' => 1]);
+            }
+            $errors = $model->errors;
+            return \components\Helper::outputJsonResponse(['success' => 0, 'errors' => $errors]);
+        }
+        
+        $htmlTemplate = $this->renderAjax('partials/_add_calendar_modal.php', ['model' => $model]);
+        return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);
+    }
+    
+    /**
+     * validate guid
+     * @param type $params
+     * @param type $isObject
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    private function __validatePcpBatchModel($params = [], $isObject = FALSE)
+    {
+        $model = NULL;
+        $queryParams = [];
+        if ($isObject) {
+            $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+        }
+        if (isset($params['guid']) && $params['guid']) {
+            $model = \common\models\PcpBatch::findByGuid($params['guid'], $queryParams);
+        }
+
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        return $model;
+    }
+    
+    /**
+     * delete calendar
+     * @param type $guid
+     * @return type
+     * @throws \Exception
+     */
+    public function actionPcpCalendarDelete($guid)
+    {
+        try {
+            $model = $this->__validatePcpCalendarModel(['guid' => $guid], TRUE);
+            
+            if ($model->date < date('Y-m-d')) {
+                throw new \Exception("Cannot delete this record!");
+            }
+
+            $model->delete();
+            $this->setSuccessMessage('PCP Calendar deleted successfully.');
+        }
+        catch (\Exception $ex) {
+            $this->setErrorMessage($ex->getMessage());
+        }
+        
+        return $this->redirect(\yii\helpers\Url::toRoute(['modules/study-center/calendar']));
+    }
+    
+    /**
+     * get model guid
+     * @param type $params
+     * @param type $isObject
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    private function __validatePcpCalendarModel($params = [], $isObject = FALSE)
+    {
+        $model = NULL;
+        $queryParams = [];
+        if ($isObject) {
+            $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+        }
+        if (isset($params['guid']) && $params['guid']) {
+            $model = \common\models\PcpCalendar::findByGuid($params['guid'], $queryParams);
+        }
+
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        return $model;
     }
 }

@@ -52,26 +52,59 @@ $form = ActiveForm::begin([
                                                         <td><?= $studentModel->mother_name; ?></td>  
                                                     </tr> 
                                                     <tr>
-                                                        <td colspan="2"><strong>The Subjects for which you have applied for Examination are. </strong></td>   
+                                                        <td colspan="2" valign="middle" style="background: #efefef; line-height: 2.6;"><strong>The Subjects for which you have applied for Examination are. </strong><span><a id="edit-subject" class="button button--right-res-full button--small button--radius blue" name="button" href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid]) ?>"><span class="fa fa-pencil mr-1"></span>Edit Subjects</a></span></td>   
                                                     </tr> 
                                                     <tr>
+                                                        <td><strong>Selected Subjects</strong></td>
                                                         <td colspan="2">
                                                             <?php if (!empty($examSubjects)): ?>
                                                                 <?php foreach ($examSubjects as $subject): ?>
-                                                                    <?= $subject['subjectName'].' (' .$subject['subject_code'] . ')' . "<br>" ?>
+                                                                    <?= common\models\Subject::getName($subject).' (' .$subject . ')' . "<br>" ?>
                                                                 <?php endforeach; ?>
                                                             <?php endif; ?>
                                                         </td>   
-                                                    </tr> 
-                                                    <tr>
-                                                        <td><strong>Total Exam Fees</strong></td>  
-                                                        <td><?= $fee['totalFees']; ?></td>  
                                                     </tr>
+                                                    <?php if(!empty($fee)): ?>
+                                                        <tr>
+                                                            <td><strong>Exam Fee Details</strong></td>  
+                                                            <td>
+                                                                <table class="table table-bordered table-responsive">
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td>
+                                                                                Total Exam Fee
+                                                                            </td>
+                                                                            <td align="right">
+                                                                                <?= !empty($fee['examFees']) ? $fee['examFees'] : ''; ?>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td>
+                                                                                Online Processing Fee
+                                                                            </td>
+                                                                            <td align="right">
+                                                                                <?= !empty($fee['applicationFees']) ? (int)$fee['applicationFees'] : ''; ?>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td>
+                                                                                Total Fees
+                                                                            </td>
+                                                                            <td align="right">
+                                                                                <?= !empty($fee['totalFees']) ? (int)$fee['totalFees'] : ''; ?>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                    
+                                                                </table>
+                                                            </td>  
+                                                        </tr>
+                                                    <?php endif;?>
                                                 </tbody>
                                             </table>
                                         </div>
                                         <div class="is__review-section">
-                                            <div class="is__review-section--title"><span class="text">Payment Mode</span></div> 
+                                            <div class="is__review-section--title"><span class="text">Payment Gateways</span></div> 
                                             <ul class="is__review-section__payment-mode">
                                                 <li class="is__form is__form__check-inc">
                                                     <div class="radio pull-left">
@@ -100,10 +133,10 @@ $form = ActiveForm::begin([
                                             </ul>
                                         </div>
                                         <input type="hidden" id="guid" name="guid" value="<?= $studentModel->guid; ?>">
+                                        <input type="hidden" id="guid" name="feeId" value="<?= $studentFeeModel['id']; ?>">
                                         <div class="row">
                                             <div class="col-12"> 
-                                                <div class="is__button__container is__button__container--right">
-                                                    <a id="edit-subject" class="button button--right-res-full button--small button--radius blue" name="button" href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid]) ?>"><span class="fa fa-pencil mr-1"></span>Update</a>
+                                                <div class="is__button__container is__button__container--right"> 
                                                     <button type="submit" class="button button--right-res-full button--small button--radius blue" name="button">Make Payment</button>                                            
                                                 </div>
                                             </div>

@@ -360,14 +360,15 @@ class Transaction extends BaseTransaction
                 'inModule' => [
                     StudentFee::MODULE_REGISTRATION,
                     StudentFee::MODULE_SHORT_FEE,
-                    StudentFee::MODULE_RE_APPEAR
+                    StudentFee::MODULE_RE_APPEAR,
+                    StudentFee::MODULE_EXAM_FEE,
+                    StudentFee::MODULE_RECHECK_FEE
                 ],
                 'limit' => self::LIMIT,
                 'orderBy' => [
                     'id' => SORT_DESC
                 ],
                 'lessCreatedOn' => (time()- 1800),
-                'greaterCreatedOn' => 1541808000,
                 'resultCount' => caching\ModelCache::RETURN_ALL
             ];
 
@@ -532,7 +533,9 @@ class Transaction extends BaseTransaction
                 Transaction::updateAll(['is_consumed' => self::IS_CONSUMED_YES], 'id=:id', [':id' => $transactionId]);
             }
         }
-        else if ($studentFeeModel->module == StudentFee::MODULE_SHORT_FEE) {
+        elseif ($studentFeeModel->module == StudentFee::MODULE_SHORT_FEE
+                || $studentFeeModel->module == StudentFee::MODULE_EXAM_FEE
+                || $studentFeeModel->module == StudentFee::MODULE_RECHECK_FEE) {
             Student::processAfterShortFeePayment($studentFeeId);
         }
         elseif ($studentFeeModel->module == StudentFee::MODULE_RE_APPEAR) {
@@ -544,7 +547,7 @@ class Transaction extends BaseTransaction
                 }
             }
         }
-
+        
         return TRUE;
     }
     

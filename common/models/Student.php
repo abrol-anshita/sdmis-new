@@ -53,6 +53,7 @@ class Student extends BaseStudent implements IdentityInterface
     
     const EXAM_REGISRTATION = 1;
     const RECHECK_REGISRTATION = 2;
+    const TMA_REGISRTATION = 3;
 
 
     public $jobError;
@@ -246,12 +247,20 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName . '.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
         }
         
+        if (isset($params['inBlockCode'])) {
+            $modelAQ->andWhere(['IN', 'student.block_code', $params['inBlockCode']]);
+        }
+        
         if (isset($params['courseCode'])) {
             $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
         }
         
         if (isset($params['joinStudyCenter'])) {
             $modelAQ->{$params['joinStudyCenter']}('study_center', 'study_center.id = student.study_center_id');
+            
+            if (isset($params['studyCenterCode'])) {
+                $modelAQ->andWhere('study_center.code =:studyCenterCode', [':studyCenterCode' => $params['studyCenterCode']]);
+            }
         }
         
         if (isset($params['regionalCode'])) {
@@ -327,6 +336,10 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName.".reference_no IS NULL OR reference_no = ''");
         }
         
+        if (isset($params['isNotNullRefNumber'])) {
+            $modelAQ->andWhere($tableName.'.reference_no IS NOT NULL');
+        }
+        
         if (isset($params['isNepia'])) {
             $modelAQ->andWhere($tableName.'.is_nepia = :isNepia', [':isNepia' => $params['isNepia']]);
         }
@@ -364,6 +377,10 @@ class Student extends BaseStudent implements IdentityInterface
         
         if (isset($params['joinStudentSubject'])) {
             $modelAQ->{$params['joinStudentSubject']}('student_subject', 'student_subject.student_id = student.id');
+            
+            if (isset($params['joinSubject'])) {
+                $modelAQ->{$params['joinStudentSubject']}('subject', 'student_subject.subject_code = subject.code');
+            }
         }
         if (isset($params['joinMedium'])) {
             $modelAQ->{$params['joinMedium']}('medium', 'medium.code = student.medium_code');
@@ -1482,7 +1499,14 @@ class Student extends BaseStudent implements IdentityInterface
 
         if (!empty($studentFeesModel)) {
             $studentFeesModel->status = StudentFee::STATUS_PAID;
-            $studentFeesModel->save(TRUE, ['status']);
+            if($studentFeesModel->save(TRUE, ['status'])){
+                if($studentFeesModel->module == StudentFee::MODULE_EXAM_FEE){
+                    StudentExamSubject::saveData(\yii\helpers\Json::decode($studentFeesModel->other_details));
+                }
+                if($studentFeesModel->module == StudentFee::MODULE_TMA_FEE){
+                    StudentSubject::updateTma($studentFeesModel->student_id, \yii\helpers\Json::decode($studentFeesModel->other_details));
+                }
+            }
         }
         
         return TRUE;
@@ -1556,6 +1580,7 @@ class Student extends BaseStudent implements IdentityInterface
             }
             catch (\Exception $ex) {
                 $this->jobError = 'Student Ref no sqs error : ' . $ex->getMessage();
+                \Yii::error($this->jobError);
                 $this->updateFailedSqsStudent($student['id']);
                 continue;
             }
@@ -1693,13 +1718,16 @@ class Student extends BaseStudent implements IdentityInterface
         $studentModel->is_active = 1;
         $studentModel->is_deleted = 0;
         $studentModel->is_ftl = 1;
-        $studentModel->form_step = $studentModel->existing_learner == self::IS_EX_SERVICEMAN_YES ? 5 : 0;
+        $studentModel->form_step = $studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES ? 5 : 0;
         $password = Yii::$app->security->generateRandomString(8);
         $studentModel->setPassword($password);
         $studentModel->academic_year_code =  !empty($studentData['academicYearCode']) ? $studentData['academicYearCode'] : \common\models\AcademicYear::getActiveAcademicYearCode();
         $studentModel->ip_address = \components\Helper::GetUserIp();
         $studentModel->device_type = \common\models\StudentActivity::getDeviceType();
         if($studentModel->save()){
+            if($studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES){
+                \frontend\models\RegistrationForm::AddExamSubject($studentModel);
+            }
             Yii::$app->email->sendRegistrationSuccessEmail($studentModel->id, $password);
             Yii::$app->student->login($studentModel, 3600 * 60 * 60);
             StudentAddress::addPermanentAddress($studentModel->id, $studentData['stateCode']);
@@ -1860,6 +1888,100 @@ class Student extends BaseStudent implements IdentityInterface
             throw $ex;
         }
         return TRUE;
+    }
+    
+
+    public static function isOndemandEligible($studentId)
+    {
+        $studentModel = self::findById($studentId);
+        
+        if($studentModel['existing_learner'] == self::IS_EXISTING_LEARNER_YES){
+            if($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES){
+                return false;
+            }
+            return true;
+        }
+        if($studentModel['stream_code'] == Stream::STREAM_1CODE){
+            return false;
+        }elseif($studentModel['stream_code'] == Stream::STREAM_2CODE){
+            if($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES){
+                return false;
+            }
+            return true;
+        }elseif(\yii\helpers\ArrayHelper::isIn($studentModel['stream_code'], [Stream::STREAM_3CODE, Stream::STREAM_4CODE])){
+            if($studentModel['pay_status'] == self::PAY_STATUS_PAID){
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+    
+    public static function isHallTicketEligible($studentId)
+    {
+        $studentModel = self::findById($studentId);
+        
+        if($studentModel['existing_learner'] == self::IS_EXISTING_LEARNER_YES){
+            if($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES){
+                return false;
+            }
+            return true;
+        }
+        if($studentModel['stream_code'] == Stream::STREAM_1CODE){
+            return false;
+        }elseif($studentModel['stream_code'] == Stream::STREAM_2CODE){
+            if($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES){
+                return false;
+            }
+            return true;
+        }elseif(\yii\helpers\ArrayHelper::isIn($studentModel['stream_code'], [Stream::STREAM_3CODE, Stream::STREAM_4CODE])){
+            if($studentModel['application_status'] == self::APPLICATION_STATUS_APPROVED){
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    /**
+     * student count for PCP in ai login
+     * @param type $params
+     * @return type
+     */
+    public static function getStudentsCountForPcp($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [new \yii\db\Expression("study_center.id study_center_id, student.academic_year_code, study_center.code study_center_code, student.course_code, student.medium_code, student.block_code, (CASE WHEN student.course_code = ".Course::SECONDARY." THEN 'Secondary' WHEN student.course_code = ".Course::SENIOR_SECONDARY." THEN 'Sr Secondary' END) course, subject.code subject_code, subject.name, COUNT(student_subject.student_id) Totalstudents ")],
+            'joinMedium' => 'innerJoin',
+            'joinStudyCenter' => 'innerJoin',
+            'joinStudentSubject' => 'innerJoin',
+            'joinSubject' => 'innerJoin',
+            'groupBy' => "study_center.code, (CASE WHEN student.course_code = ".Course::SECONDARY." THEN 'Secondary' WHEN student.course_code = ".Course::SENIOR_SECONDARY." THEN 'Sr Secondary' END), subject.code, subject.name ",
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'orderBy' => [
+                'student.course_code' => SORT_ASC,
+                'subject.code' => SORT_ASC
+            ],
+        ];
+
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
+    
+    public static function isTmaEligible($studentId)
+    {
+        $studentModel = self::findById($studentId);
+        
+        if($studentModel['existing_learner'] == Student::IS_EXISTING_LEARNER_YES){
+            $result = substr($studentModel['enrollment_no'], 0,2);
+            if($result == "92" || $result == "93"){
+                return false;
+            }
+            return true;
+        }
+        if($studentModel['stream_code'] == Stream::STREAM_1CODE){
+            return true;
+        }
+        return false;
     }
 
 }

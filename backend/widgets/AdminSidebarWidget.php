@@ -194,6 +194,13 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Exam Center'
             ];
         }
+        //if (Yii::$app->user->hasModulePermission(Permission::STUDENT_ESERVICE)) {
+            $this->menu['student-eservice'] = [
+                'icon' => 'fa fa-universal-access',
+                'url' => Url::toRoute(['/student-eservice/index']),
+                'name' => 'Student E-Services'
+            ];
+        //}
         
         $this->menu['report'] = [
             'icon' => 'fa fa-list-alt',
@@ -786,6 +793,11 @@ class AdminSidebarWidget extends Widget
                    
                 ]
             ],
+            'student-eservices' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => Url::toRoute(['/modules/eservice-maker']),
+                'name' => 'Student E-Services',
+            ],
             'public-exam' => [
                 'icon' => 'fa fa-list',
                 'url' => 'javascript:void()',
@@ -839,6 +851,11 @@ class AdminSidebarWidget extends Widget
                    
                 ]
             ],
+            'student-eservices' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => Url::toRoute(['/modules/eservice-verifier']),
+                'name' => 'Student E-Services',
+            ],
         ];
     }
 
@@ -882,6 +899,28 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/modules/study-center/study-center-list']),
                 'name' => 'Study Center List'
+            ],
+            'pcp-schedule-counter' => [
+                'icon' => 'fa fa-star',
+                'url' => Url::toRoute(['/modules/study-center/pcp-schedule-student-count']),
+                'name' => 'PCP Student Counter'
+            ],
+            'pcp' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'PCP',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/study-center/batch']),
+                        'name' => 'Batch',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/study-center/calendar']),
+                        'name' => 'Calendar',
+                    ],
+                ]
             ],
             'edit-profile' => [
                 'icon' => 'fa fa-edit',

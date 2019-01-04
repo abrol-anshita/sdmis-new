@@ -8,7 +8,6 @@ $this->title = 'Student E-Service Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $typeArr = \common\models\Eservice::getList();
 
-$deliveryTypeArr = \common\models\Eservice::getDeliveryType();
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
@@ -57,37 +56,10 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                             return isset($typeArr[$data->eservice_id]) ? $typeArr[$data->eservice_id] : $data->eservice_id;
                                         },
                                     ],
-                                    ['attribute' => 'request_id'],
-                                    [
-                                        'attribute' => 'created_on',
-                                        'label' => 'Request Date',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($model) {
-                                            return \components\Helper::convertNetworkTimeZone($model->created_on, 'd-m-Y', Yii::$app->timeZone, 'UTC');
-                                        }
-                                    ],            
-                                    [
-                                        'attribute' => 'enrollment_no',
-                                        'label' => 'Enrollment No', 
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($model) {
-                                            return (isset($model->student->enrollment_no)) ? $model->student->enrollment_no : '';
-                                        }
-                                    ], 
-                                    [
-                                        'attribute' => 'reference_no',
-                                        'label' => 'Reference No', 
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($model) {
-                                            return (isset($model->student->reference_no)) ? $model->student->reference_no : '';
-                                        }
-                                    ], 
-                                    [
+                                    ['attribute' => 'request_id','sortLinkOptions' => ['class' => 'sort'],],
+                                     [
                                         'attribute' => 'status',
-                                        'label' => 'Adm. Status',
+                                        'label' => 'Request Status',
                                         'format' => 'raw',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
@@ -109,56 +81,79 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                         },
                                     ],
                                     [
-                                        'attribute' => 'previous_details',
-                                        'value' => function ($model) {
-                                            if (in_array($model->eservice_id , array(common\models\Eservice::RELIGION_CHANGE, common\models\Eservice::PREV_QUALIFICATION_CHANGE,
-                                            common\models\Eservice::SOCIAL_CATEGORY_CHANGE, common\models\Eservice::DISABILITY_CHANGE))) {
-                                                return \common\models\ListType::getListTypeName($model->previous_details);
-                                            }elseif($model->eservice_id == common\models\Eservice::STUDY_MEDIUM_CHANGE){
-                                                return \common\models\Medium::getName($model->previous_details);
-                                            }elseif($model->eservice_id == common\models\Eservice::STUDY_CENTER_CHANGE){
-                                                return \common\models\StudyCenter::getCode($model->previous_details);
-                                            }elseif(in_array($model->eservice_id, array(common\models\Eservice::CHANGE_CORRESPONDENCE_ADDRESS, common\models\Eservice::CHANGE_PERMANENT_ADDRESS))){
-                                                return '-';
-                                            }
-                                            else {
-                                                return $model->previous_details;
-                                            }
-
-                                            return '-';
-                                        },
-                                    ],
-                                    [
-                                        'attribute' => 'updated_details',
-                                        'value' => function ($model) {
-                                            if (in_array($model->eservice_id , array(common\models\Eservice::RELIGION_CHANGE,  common\models\Eservice::PREV_QUALIFICATION_CHANGE,
-                                            common\models\Eservice::SOCIAL_CATEGORY_CHANGE, common\models\Eservice::DISABILITY_CHANGE))) {
-                                                 return \common\models\ListType::getListTypeName($model->updated_details);
-                                            }elseif($model->eservice_id == common\models\Eservice::STUDY_MEDIUM_CHANGE){
-                                                return \common\models\Medium::getName($model->updated_details);
-                                            }elseif($model->eservice_id == common\models\Eservice::STUDY_CENTER_CHANGE){
-                                                return \common\models\StudyCenter::getCode($model->updated_details);
-                                            }elseif(in_array($model->eservice_id, array(common\models\Eservice::CHANGE_CORRESPONDENCE_ADDRESS, common\models\Eservice::CHANGE_PERMANENT_ADDRESS))){
-                                                return '-';
-                                            }
-                                            else {
-                                                 return $model->updated_details;
-                                            }
-                                            
-
-
-                                             return '-';
-                                        },
-                                    ],
-                                    [
-                                        'attribute' => 'delivery_mode',
-                                        'format' => 'html',
+                                        'attribute' => 'created_on',
+                                        'label' => 'Request Year',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($data) use($deliveryTypeArr) {
-                                            return isset($data->delivery_mode) ? $deliveryTypeArr[$data->delivery_mode] : '';
-                                        },
+                                        'value' => function ($model) {
+                                            return \components\Helper::convertNetworkTimeZone($model->created_on, 'Y', Yii::$app->timeZone, 'UTC');
+                                        }
+                                    ],  
+                                   
+                                    [
+                                        'attribute' => 'created_on',
+                                        'label' => 'Request Date',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return \components\Helper::convertNetworkTimeZone($model->created_on, 'd-m-Y', Yii::$app->timeZone, 'UTC');
+                                        }
+                                    ],  
+                                    [
+                                        'attribute' => 'academic_year_code',
+                                        'label' => 'Academic Year', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return (isset($model->student->academic_year_code)) ? $model->student->academic_year_code : '';
+                                        }
+                                    ], 
+                                    [
+                                        'attribute' => 'block_code',
+                                        'label' => 'Block Code', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return (isset($model->student->blockCode->name)) ? $model->student->blockCode->name : '';
+                                        }
                                     ],
+                                    [
+                                        'attribute' => 'course_code',
+                                        'label' => 'Course Code', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return (isset($model->student->courseCode->name)) ? $model->student->courseCode->name : '';
+                                        }
+                                    ],
+                                    [
+                                        'attribute' => 'name',
+                                        'label' => 'Student Name', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return (isset($model->student->name)) ? $model->student->name : '';
+                                        }
+                                    ], 
+                                    [
+                                        'attribute' => 'reference_no',
+                                        'label' => 'Reference No', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return (isset($model->student->reference_no)) ? $model->student->reference_no : '';
+                                        }
+                                    ], 
+                                    [
+                                        'attribute' => 'enrollment_no',
+                                        'label' => 'Enrollment No', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return (isset($model->student->enrollment_no)) ? $model->student->enrollment_no : '';
+                                        }
+                                    ], 
+                                    
                                     [
                                         'attribute' => 'admin_action',
                                         'filter' => false,

@@ -4,12 +4,16 @@ use yii\helpers\Url;
 use yii\bootstrap\ActiveForm;
 use common\models\Student;
 
-if($type == Student::EXAM_REGISRTATION){
+if ($type == Student::EXAM_REGISRTATION) {
     $this->title = !empty($receipt) ? 'Download Receipt' : 'Registration for March-April 2019 Examination';
 }
 
-if($type == Student::RECHECK_REGISRTATION){
+if ($type == Student::RECHECK_REGISRTATION) {
     $this->title = 'Re-check/Re-evaluate public exam result';
+}
+
+if ($type == Student::TMA_REGISRTATION) {
+    $this->title = !empty($receipt) ? 'Download TMA Receipt' : 'Apply for TMA';
 }
 ?>
 <?php
@@ -32,15 +36,19 @@ $form = ActiveForm::begin([
                             <div class="row">
                                 <div class="col-12">
                                     <div class="inner__wrapper__head text-center">
-                                    <?php
-                                        if($type == Student::EXAM_REGISRTATION){
+                                        <?php
+                                        if ($type == Student::EXAM_REGISRTATION) {
                                             $str = !empty($receipt) ? 'Download Receipt' : 'Registration';
-                                            echo $str. ' for March-April 2019 Examination';
+                                            echo $str . ' for March-April 2019 Examination';
                                         }
-                                        if($type == Student::RECHECK_REGISRTATION){
-                                            echo 'Recheck/Revaluate public exam result';
+                                        if ($type == Student::RECHECK_REGISRTATION) {
+                                            echo 'Recheck/Re-evaluate public exam result';
                                         }
-                                    ?>
+
+                                        if ($type == Student::TMA_REGISRTATION) {
+                                            echo $this->title;
+                                        }
+                                        ?>
                                     </div>
                                     <?= $this->render('/layouts/partials/flash-message.php') ?>
                                     <div class="inner__wrapper__main">
@@ -119,6 +127,59 @@ $form = ActiveForm::begin([
                                                     </tbody>
                                                 </table>
                                             </div>
+                                        <?php endif; ?>
+                                        <?php if ($type == Student::RECHECK_REGISRTATION): ?>
+                                            <div class="page__head m-0 mb-4"> 
+                                                <div class="page__head-detail">
+                                                    <span><strong>Rechecking/Re-evaluation charges (per subject) for Public Examination</strong>*</span> 
+                                                </div> 
+                                            </div> 
+                                            <div class="data--table mb-5">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>Course</strong></td> 
+                                                            <td><strong>Rechecking</strong></td>  
+                                                            <td><strong>Re-evaluation</strong></td> 
+                                                        </tr> 
+                                                        <tr>
+                                                            <td>Secondary</td>
+                                                            <td>300</td>
+                                                            <td>Not Applicable</td> 
+                                                        </tr> 
+                                                        <tr>
+                                                            <td>Sr. Secondary</td> 
+                                                            <td>300</td>
+                                                            <td>800</td>
+                                                        </tr>   
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="page__head m-0 mb-4"> 
+                                                <div class="page__head-detail text-center">
+                                                    <span><strong>Rechecking/Re-evaluation charges (per subject) for On Demand Examination</strong>*</span> 
+                                                </div> 
+                                            </div> 
+                                            <table class="table table-bordered table-responsive"> 
+                                                <tbody>
+                                                    <tr>
+                                                        <td><strong>Course</strong></td> 
+                                                        <td><strong>Rechecking</strong></td>  
+                                                        <td><strong>Re-evaluation</strong></td> 
+                                                    </tr> 
+                                                    <tr>
+                                                        <td>Secondary</td>
+                                                        <td>300</td>
+                                                        <td>Not Applicable</td> 
+                                                    </tr> 
+                                                    <tr>
+                                                        <td>Sr. Secondary</td> 
+                                                        <td>300</td>
+                                                        <td>1000</td>
+                                                    </tr>   
+                                                </tbody>
+                                            </table>
+                                            <p style="font-size: 12px; color: #bababa;">*Rs. 50/- will be charged as online processing fee</p>
                                         <?php endif; ?>
                                     </div> 
                                 </div>

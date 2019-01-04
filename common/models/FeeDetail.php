@@ -53,6 +53,7 @@ class FeeDetail extends BaseFeeDetail
     const PUBLIC_EXAM_FEE_PER_SUBJECT = 29;
     const PUBLIC_EXAM_PRACTICAL_FEE_PER_SUBJECT = 30;
     const PUBLIC_EXAM_LATE_FEE = 31;
+    const TMA_FEE_PER_SUBJECT = 32;
     
     const DUPLICATE_IDCARD = 32;
     const CHANGE_PERMANENT_ADDRESS = 33;
@@ -64,6 +65,9 @@ class FeeDetail extends BaseFeeDetail
     
     const PUBLIC_EXAM_RECHECK_FEE_PER_SUBJECT = 300;
     const PUBLIC_EXAM_REVAL_FEE_PER_SUBJECT = 800;
+    
+    const TMA_FEE_AMOUNT_PER_SUBJECT = 1500;
+    const ONLINE_PROCESSING_FEE = 50;
     
     //recheck : 300 : reval - 800
     
@@ -194,7 +198,8 @@ class FeeDetail extends BaseFeeDetail
             self::CHANGE_EXAMC_ENTER => 'Change of exam center',
             self::PUBLIC_EXAM_FEE_PER_SUBJECT => 'Public Exam fees',
             self::PUBLIC_EXAM_PRACTICAL_FEE_PER_SUBJECT => 'Public Exam Practical fees',
-            self::PUBLIC_EXAM_LATE_FEE => 'Public Exam Late Fees'
+            self::PUBLIC_EXAM_LATE_FEE => 'Public Exam Late Fees',
+            self::TMA_FEE_PER_SUBJECT => 'TMA Fee Per SUbject'
         ];
     }
     

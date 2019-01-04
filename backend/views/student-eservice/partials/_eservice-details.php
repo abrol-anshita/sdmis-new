@@ -1,0 +1,25 @@
+ <?php $studentFee = common\models\StudentFee::findById($model->student_fees_id);
+ ?>
+<div class="clearfix"></div>
+<div class="is__review-section--title has-margin-top-10"><span class="text">Eservice Details </span></div> 
+<ul class="is__review-section__list">
+    <li>
+        <span class="is__review-section__list--field">Request ID</span>
+        <span class="is__review-section__list--detail"><?= $model->request_id ?></span>
+    </li>
+
+    <li>
+        <span class="is__review-section__list--field">Request Date</span>
+        <span class="is__review-section__list--detail"><?= \components\Helper::convertNetworkTimeZone($model->created_on, 'd-m-Y', Yii::$app->timeZone, 'UTC'); ?></span>
+    </li>
+
+    <li>
+        <span class="is__review-section__list--field">E-Service</span>
+        <span class="is__review-section__list--detail"><?= $model->eservice->title ?></span>
+    </li>
+
+    <li>
+        <span class="is__review-section__list--field">Delivery Mode</span>
+        <span class="is__review-section__list--detail"><?= isset($model->delivery_mode) ? $deliveryTypeArr[$model->delivery_mode]: '' ?></span>
+    </li>
+</ul>
