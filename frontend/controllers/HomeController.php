@@ -586,7 +586,7 @@ class HomeController extends AppController
         if(!Student::isTmaEligible($studentId)){
             throw new \components\exceptions\AppException("You are not allowed to pay TMA fee.");
         }
-        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no);
+        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, true);
         if(empty($result['data'])){
             throw new \components\exceptions\AppException("No public exam result found with enrollment no {$studentModel->enrollment_no}!!");
         }
