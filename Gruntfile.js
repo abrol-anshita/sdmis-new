@@ -45,6 +45,7 @@ module.exports = function (grunt) {
                         "backend/web/static/dist/vendors/bootstrap-modalmanager.js", 
                         "backend/web/static/dist/vendors/bootbox.min.js", 
                         "backend/web/static/dist/vendors/bootstrap-datepicker/js/bootstrap-datepicker.js", 
+                        "backend/web/static/dist/vendors/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js", 
                         "backend/web/static/dist/vendors/handlebars-v4.0.5.js", 
                         "backend/web/static/dist/vendors/toaster/toastr.min.js", 
                         "backend/web/static/dist/vendors/multiselect-bootstrap/dist/js/bootstrap-select.min.js", 
@@ -85,7 +86,8 @@ module.exports = function (grunt) {
                         "backend/web/static/dev/js/exam/exam-center.js",
                         "backend/web/static/dev/js/student-eservice/student-eservice.js",
                         "backend/web/static/dev/js/report/account.js",
-                        "backend/web/static/dev/js/study-center/study-center.js"
+                        "backend/web/static/dev/js/study-center/study-center.js",
+                        "backend/web/static/dev/js/study-center/pcp.js"
                     ],
                     'frontend/web/static/dist/deploy/app.min.js': [
                         "frontend/web/static/dist/plugins/jquery/js/jquery.min.js",
