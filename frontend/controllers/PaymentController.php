@@ -41,7 +41,7 @@ class PaymentController extends HomeController
                             'payu-short-fee-success', 'payu-reappear-fee-success', 'payu-failed', 'payu-short-fee-failed', 
                             'payu-reappear-fee-failed', 'payu-eservice-payment', 'payu-eservice-success', 'payu-exam-fee-payment', 
                             'payu-exam-fee-success', 'payu-recheck-fee-payment', 'payu-recheck-fee-success', 'csc-connect', 
-                            'csc-connect-response', 'csc-wallet-success', 'csc-wallet-failed', 'payu-tma-fee-payment', 'payu-tma-fee-success'],
+                            'csc-connect-response', 'csc-payment', 'csc-wallet-success', 'csc-wallet-failed', 'payu-tma-fee-payment', 'payu-tma-fee-success'],
                         'allow' => true,
                         'roles' => ['@'],
                     ]
