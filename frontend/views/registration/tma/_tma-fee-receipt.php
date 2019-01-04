@@ -94,7 +94,7 @@ $this->title = 'Exam Fee Receipt';
                                                     </tr>
                                                     <tr>
                                                         <td colspan="2">
-                                                            <strong>NOTE:</strong> Learner is suggested submit the Tutor Marked Assignment (TMA) along with the printed Payment Receipt at the Regional Centre within 10 days from the date of TMA fee payment.
+                                                            <strong>NOTE:</strong> Learner is suggested to submit the Tutor Marked Assignment (TMA) along with the printed Payment Receipt at the Regional Centre within 10 days from the date of TMA fee payment.
                                                         </td>
                                                     </tr>
                                                 </tbody>
