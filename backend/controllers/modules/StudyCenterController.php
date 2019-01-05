@@ -277,6 +277,7 @@ class StudyCenterController extends StudentController
     {
         try {
             $model = new \common\models\search\PcpBatchSearch;
+            $model->study_center_id = $this->studyCenterId;
             $dataProvider = $model->search(\Yii::$app->request->queryParams);
            
             return $this->render('batch', [
@@ -298,6 +299,7 @@ class StudyCenterController extends StudentController
     {
         try {
             $model = new \common\models\search\PcpCalendarSearch;
+            $model->study_center_id = $this->studyCenterId;
             $dataProvider = $model->search(\Yii::$app->request->queryParams);
            
             return $this->render('calendar', [
