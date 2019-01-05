@@ -3,6 +3,7 @@ use common\models\Student;
 use common\models\StudentFee;
 use common\models\StudentExamSubject;
 use yii\helpers\Url;
+use common\models\ExamOnDemand;
 
 $this->title = 'Dashboard'
 ?>
@@ -229,8 +230,7 @@ $this->title = 'Dashboard'
 <!--                                            <a class="counters__wrapper__main--tile__action--item" href="http://nios.ac.in/online-course-material/secondary-courses.aspx" target="_blank"><span class="fa fa-download"></span>Download Online</a>-->
                                         </div>
                                     </div>
-                                     
-                                    <div class="counters__wrapper__main--tile clr11">  
+                                    <div class="counters__wrapper__main--tile clr9">
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-leanpub"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
                                             Tutor Mark Assignment
