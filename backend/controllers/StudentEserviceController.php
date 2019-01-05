@@ -378,6 +378,9 @@ class StudentEserviceController extends AdminController
             $academicYear = $studentModel->academic_year_code;
             StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, true);
         }
+        $params['selectCols'] = array('id', 'regional_center_code');
+        $studyCenterModel = \common\models\StudyCenter::findById($model->updated_details, $params);
+        $studentModel->regional_code = $studyCenterModel['regional_center_code'];
         $studentModel->study_center_id = $model->updated_details;
         $studentModel->save();
     }
