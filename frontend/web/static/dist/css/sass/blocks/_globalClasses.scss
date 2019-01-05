@@ -734,7 +734,12 @@
     } 
 }
 /* Center View Section End */
-
+.modal__wrapper-bootBox .modal-header .close {
+    position: absolute;
+    right:15px;
+    top:50%;
+    @include translate(0,-50%);
+}
 /* Social Icons View Begin */
 .social__wrapper {
     position: fixed;

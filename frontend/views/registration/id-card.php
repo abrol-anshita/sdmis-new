@@ -22,7 +22,7 @@ if(!empty($model->exam_center)){
 $params = serialize($params);
 $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $params);
 $params = $encrypt->getData();
-$studentAddress = common\models\StudentAddress::findByStudentId($model->id);
+$studentAddress = common\models\StudentAddress::getStudentAddress($model->id);
 ?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -178,7 +178,7 @@ size:portrait;
                               <tr>
                                 <td valign="top" align="left"><div style="width:49px; font-size: 8.5pt; color:#000000;">Address</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" colspan="4" align="left"><div style="width:200px; height:46px; overflow: hidden; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= $studentAddress['house_number'] . $studentAddress['street']. ', ' . $studentAddress['village']. ', ' . $studentAddress['pincode']; ?></strong></div></td>
+                                <td valign="top" colspan="4" align="left"><div style="width:200px; height:46px; overflow: hidden; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= $studentAddress['correspondenceAddress']['house_number'] . $studentAddress['correspondenceAddress']['street']. ', ' . $studentAddress['correspondenceAddress']['village']. ', ' . $studentAddress['correspondenceAddress']['pincode']; ?></strong></div></td>
                               </tr>
                             </table>
                           </div></td>

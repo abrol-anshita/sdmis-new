@@ -488,4 +488,22 @@ class ExamOnDemand extends BaseExamOnDemand {
         }
         return TRUE;
     }
+    
+    
+    public static function checkConfirmDate($studentId)
+    {
+        $examDateModels = self::findByStudentId($studentId, [
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ]);
+        if(empty($examDateModels)){
+            return false;
+        }
+        foreach($examDateModels as $examDateModel){
+            if(!empty($examDateModel['confirm_date'])){
+                return true;
+                break;
+            }
+        }
+        return false;
+    }
 }
