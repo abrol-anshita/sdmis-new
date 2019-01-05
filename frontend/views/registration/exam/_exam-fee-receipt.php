@@ -131,7 +131,7 @@ $this->title = 'Exam Fee Receipt';
                                             </table>
                                         </div>
                                     </div> 
-                                    <a href="javascript:;" class="button blue button--small button--radius pull-right print d-print-none">Print</a>
+                                    <a href="javascript:;" onclick="window.print()" class="button blue button--small button--radius pull-right print d-print-none">Print</a>
                                 </div>
                             </div>
                         </div>
