@@ -65,7 +65,7 @@ use yii\helpers\Html;
         <?= $this->render('partials/_header.php') ?>
         <div class="clearfix"></div>
         <div class="page-bodySection">
-            <div id="globalLoader" class="loading__wrapper theme3 hide">
+            <div id="globalLoader" class="loading__wrapper theme3 hide d-print-none">
                 <div class="loading__spinner"> 
                     <div class="loader"> 
                         <span><img width="24" height="24" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/loading.svg"></span> 
