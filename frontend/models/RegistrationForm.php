@@ -669,18 +669,32 @@ class RegistrationForm extends \yii\base\Model {
             $this->stream_code = Stream::STREAM_2CODE;
             $this->block_code = \common\models\Block::STREAM_2_BLOCK;
         }elseif ($result1 == '93') {
-            $this->stream_code = Stream::STREAM_2CODE;
+            $this->stream_code = Stream::STREAM_3CODE;
+            if($this->course_code == \common\models\Course::SECONDARY){
+                $this->stream_code = Stream::STREAM_3CODE;
+            }
+            if($this->course_code == \common\models\Course::SENIOR_SECONDARY){
+                $this->stream_code = Stream::STREAM_4CODE;
+            }
             $result2 = substr($this->enrolment_no,-3);
-            $this->block_code = \common\models\Block::STREAM_2_BLOCK;
-            if($result2 <= 500){
-                $this->block_code = \common\models\Block::STREAM_1BLOCK_1_CODE;
-            }else{
-                $this->block_code = \common\models\Block::STREAM_1BLOCK_2_CODE;
+            if($this->stream_code == Stream::STREAM_3CODE){
+                if($result2 <= 500){
+                    $this->block_code = \common\models\Block::STREAM_3BLOCK_1_CODE;
+                }else{
+                    $this->block_code = \common\models\Block::STREAM_3BLOCK_2_CODE;
+                }
+            }
+            if($this->stream_code == Stream::STREAM_4CODE){
+                if($result2 <= 500){
+                    $this->block_code = \common\models\Block::STREAM_4BLOCK_1_CODE;
+                }else{
+                    $this->block_code = \common\models\Block::STREAM_4BLOCK_2_CODE;
+                }
             }
         }else{
             $this->stream_code = Stream::STREAM_1CODE;
-            $result2 = substr($this->enrolment_no,-3);
-            if($result2 <= 500){
+            $result3 = substr($this->enrolment_no,-3);
+            if($result3 <= 500){
                 $this->block_code = \common\models\Block::STREAM_1BLOCK_1_CODE;
             }else{
                 $this->block_code = \common\models\Block::STREAM_1BLOCK_2_CODE;
