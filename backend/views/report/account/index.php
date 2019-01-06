@@ -16,6 +16,15 @@ $this->registerJs("AccountController.summary();");
             <div class="row">
                 <div class="col-md-12 col-sm-12 col-xs-12 flash_message-ajax">
                     <?= $this->render('/layouts/partials/flash-message.php') ?>
+                    <ul class="nav nav-tabs" style="background: #ddd;">
+                        <li class="active"><a href="<?= \yii\helpers\Url::toRoute(['report/account/index']) ?>">All Fee</a></li>
+                        <li><a href="<?= \yii\helpers\Url::toRoute(['report/account/registration']) ?>">Admission</a></li>
+                        <li><a href="<?= \yii\helpers\Url::toRoute(['report/account/exam-fee']) ?>">Exam Fee</a></li>
+                        <li><a href="<?= \yii\helpers\Url::toRoute(['report/account/eservice']) ?>">Eservice</a></li>
+                        <li><a href="<?= \yii\helpers\Url::toRoute(['report/account/recheck']) ?>">Recheck</a></li>
+                        <li><a href="<?= \yii\helpers\Url::toRoute(['report/account/tma-fee']) ?>">TMA</a></li>
+                    </ul>
+                    
                     <section class="widget__wrapper">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
