@@ -37,9 +37,9 @@ $this->registerJs('StudyCenterController.inactiveSC();');
                                         <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['study-center/save']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
-                                        <div class="section-head__optionSets--addButton">
+<!--                                        <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['study-center/import']) ?>">Import</a>
-                                        </div>
+                                        </div>-->
                                     </div>
                                 </div>
                                 <?= $this->render('/study-center/partials/_search-form.php', ['model' => $searchModel]) ?>
