@@ -207,7 +207,12 @@ class AccountSearchForm extends \yii\base\Model
         $list = [
             \common\models\StudentFee::MODULE_REGISTRATION => 'Registration',
             \common\models\StudentFee::MODULE_EXAM_FEE => 'Exams',
-            \common\models\StudentFee::MODULE_E_SERVICES => 'Eservices'
+            \common\models\StudentFee::MODULE_E_SERVICES => 'Eservices',
+            \common\models\StudentFee::MODULE_RECHECK_FEE => 'Recheck',
+            \common\models\StudentFee::MODULE_SHORT_FEE => 'Short Fee',
+            \common\models\StudentFee::MODULE_ONDEMAND_BOOK => 'On Demand Book',
+            \common\models\StudentFee::MODULE_RE_APPEAR => 'Re appear',
+            \common\models\StudentFee::MODULE_TMA_FEE => 'Tma'
         ];
 
         return !empty($key) ? $list[$key] : $list;
