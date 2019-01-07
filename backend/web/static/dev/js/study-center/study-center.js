@@ -45,7 +45,7 @@ var StudyCenterController = (function ($) {
                                     } else {
                                             bootbox.confirm({
                                             title: "Confirm",
-                                            message: 'Study Center cannot be made inactive in current blcok, do you want to make it inactive for future',
+                                            message: 'Study Center cannot be made inactive in current block, do you want to make it inactive for future',
                                             className: "modal__wrapper",
                                             buttons: {
                                                 confirm: {
