@@ -130,7 +130,7 @@ $this->registerJs('StudyCenterController.inactiveSC();');
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return ($model->jail=='Y') ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
+                                                    return ($model->is_science=='Y') ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
                                                 },
                                             ], 
                                             [

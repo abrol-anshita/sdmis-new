@@ -163,9 +163,14 @@ class StudyCenterController extends AdminController
     
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
+//        if (!Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
+//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+//        }
+        
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        
         $model = StudyCenter::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -196,10 +201,12 @@ class StudyCenterController extends AdminController
     
     public function actionStatus()
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
+//        if (!Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
+//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+//        }
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
         $guid = Yii::$app->request->post('guid');
         if (empty($guid)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
@@ -237,7 +244,11 @@ class StudyCenterController extends AdminController
     
     public function actionFutureStatus()
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
+//        if (!Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
+//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+//        }
+        
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         

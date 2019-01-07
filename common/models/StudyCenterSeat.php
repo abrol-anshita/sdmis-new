@@ -224,7 +224,7 @@ class StudyCenterSeat extends BaseStudyCenterSeat
      public static function findAvailableStudyCenters($districtCode, $guid)
     {
        $studentStudyCenters = StudyCenter::getRelatedStudyCenters($districtCode, $guid);
-       $studyCenterArr = [];
+        $studyCenterArr = [];
         if ($studentStudyCenters !== NULL) {
             foreach ($studentStudyCenters as $studyCenter) {
                 if ($studyCenter['seats_available'] > ($studyCenter['seats_consumed'] + $studyCenter['preference1'])) {

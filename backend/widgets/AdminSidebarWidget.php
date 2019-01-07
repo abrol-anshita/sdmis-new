@@ -67,6 +67,9 @@ class AdminSidebarWidget extends Widget
         elseif (Yii::$app->user->hasPublicExamCenterRole()) {
             $this->publicExamCenterMenu();
         }
+        elseif (Yii::$app->user->hasStudyCenterAccrediationRole()) {
+            $this->studyCenterAccrediationMenu();
+        }
     }
     
     public function publicExamCenterMenu()
@@ -112,6 +115,18 @@ class AdminSidebarWidget extends Widget
         ];
     }
 
+    public function studyCenterAccrediationMenu()
+    {
+        $this->menu = [
+            'study-center' => [
+                'icon' => 'fa fa-snowflake-o',
+                'url' => Url::toRoute(['/study-center/index']),
+                'name' => 'Study Center'
+            ],
+            
+        ];
+    }
+    
     public function subAdminMenu()
     {
         $this->menu = [

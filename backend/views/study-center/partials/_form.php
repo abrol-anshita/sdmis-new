@@ -117,8 +117,15 @@ $form = ActiveForm::begin([
         ])->label('Address Line 2');
         ?>
     </div>
-</div>
-<div class="row">
+
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+        $form->field($model, 'address3')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+        ])->label('Address Line 3');
+        ?>
+    </div>
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'country_code', [
@@ -158,8 +165,7 @@ $form = ActiveForm::begin([
         ]);
         ?>
     </div> 
-</div>
-<div class="row">
+
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'gender_for', [
@@ -180,8 +186,7 @@ $form = ActiveForm::begin([
                 )->label('Is Science');
         ?>
     </div>
-</div>
-<div class="row">
+
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'jail', [
@@ -202,8 +207,7 @@ $form = ActiveForm::begin([
                 )->label('Type');
         ?>
     </div>
-</div>
-<div class="row">
+
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'is_army', [
@@ -224,8 +228,7 @@ $form = ActiveForm::begin([
                 )->label('Command Center Name');
         ?>
     </div>
-</div>
-<div class="row">  
+ 
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'phone_no')->textInput([
@@ -243,8 +246,7 @@ $form = ActiveForm::begin([
                 ])->label('Email Id');
         ?>
     </div>
-</div>
-<div class="row">  
+ 
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'school')->textInput([
@@ -253,7 +255,7 @@ $form = ActiveForm::begin([
                 ])->label('School');
         ?>
     </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
+<!--    <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'is_active', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -262,7 +264,7 @@ $form = ActiveForm::begin([
                         ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
                 )->label('Status');
         ?>
-    </div>
+    </div>-->
 </div>
 <div class="row">
     <div class="col-md-12 col-xs-12">

@@ -121,4 +121,9 @@ class User extends \yii\web\User
     {
         return ($this->getIdentity()->role_id == Role::ROLE_PUBLIC_EXAM_CENTER) ? TRUE : FALSE;
     }
+    
+    public function hasStudyCenterAccrediationRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_STUDY_CENTER_ACCREDIATION) ? TRUE : FALSE;
+    }
 }

@@ -549,7 +549,6 @@ class StudyCenter extends BaseStudyCenter {
                                             'is_jail', 'gender', 'is_nepia','disadvantage_group_id',
                                         'disability_id', 'is_enrolled_in_science');
         $studentModel = Student::findByGuid($studentGuid, $studentParams);
-        //print_r($studentModel->academic_year_code);exit;
         $params = [
             'selectCols' => 'study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed, study_center_seat.preference1',
             'joinWithStudyCenterSeat' => 'leftJoin',
@@ -569,7 +568,7 @@ class StudyCenter extends BaseStudyCenter {
             'orderBy' => ['study_center.name' => SORT_ASC],
         ];
         
-        if($studentModel->disability_id !== 33 || $studentModel->disadvantage_group_id !== 26){
+        if($studentModel->disability_id !== ListType::DISABILITY_NOT_APPLICABLE || $studentModel->disadvantage_group_id !== ListType::DISADVANTAGE_GROUP_NOT_APPLICABLE){
             unset($params['isDisabled']);
         }
         
@@ -588,7 +587,6 @@ class StudyCenter extends BaseStudyCenter {
             $params['isScience'] = 'Y';
         }
         $data = self::findByParams($params);
-       
         foreach ($data as $key => $value) {
             $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId($studentModel->id, [
                         'studyCenterId' => $value['id'],

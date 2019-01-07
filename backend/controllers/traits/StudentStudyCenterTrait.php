@@ -63,7 +63,7 @@ trait StudentStudyCenterTrait
             'selectedStudyCenters' => $studentStudyCenters,
             //'availableStudyCenters' => $sheetAvailableStudyCenters,
             'states' => $states,
-            'districts' =>$districts,
+            'districts' => $districts,
             'studyCenters' => $studyCenters,
             'studentAddress' =>$studentAddress
         ]);
