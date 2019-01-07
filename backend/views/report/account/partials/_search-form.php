@@ -140,7 +140,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 )->label(FALSE);
             ?>
         </li>
-        <li class="hide">
+        <li>
             <?=
                 $form->field($model, 'group_by_account_head', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
