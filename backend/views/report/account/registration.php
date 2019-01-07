@@ -35,7 +35,6 @@ $blockList = \common\models\Block::getBlockDropdown();
                                             <th>#</th>
                                             <th>Stream</th>
                                             <th>Block</th>
-                                            <th>Type</th>
                                             <th>Total Students</th>
                                             <th class="scrolling__element head">Amount</th>
                                         </tr>

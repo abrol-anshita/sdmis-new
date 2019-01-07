@@ -39,7 +39,7 @@ $this->title = 'Eservice Report';
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <?php if(empty($reports)):?> 
+                                        <?php if(!empty($reports)):?> 
                                         <?php $i = 1; $total = 0; foreach($reports as $report):?> 
                                         <tr>
                                                     <td><?= $i; ?></td>
