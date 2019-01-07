@@ -196,6 +196,7 @@ class RegistrationController extends AppController {
             if($model->is_nepia == 1){
                 $model->email_verified = 1;
                 $model->mobile_verified = 1;
+                $model->ex_serviceman = 0;
             }
             
             if($model->is_jail == 1){
