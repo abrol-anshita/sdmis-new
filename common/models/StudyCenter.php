@@ -204,26 +204,45 @@ class StudyCenter extends BaseStudyCenter {
         if (empty($data)) {
             return [];
         }
+        
+        if(!empty($params['stream_code'])){
+            $activeBlock = Block::getActiveBlock($params['stream_code']);
+        }else{
+            $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
+        }
+        
+        $activeAcademicYear = AcademicYear::getActiveAcademicYearCode();
         foreach ($data as $key => $value) {
         
+//            $seats = \common\models\StudyCenterSeat::findByStudyCenterId($value['id'], [
+//                        'forceCache' => TRUE,
+//                        'streamCode' => !empty($params['stream_code']) ? $params['stream_code'] : \common\models\Stream::STREAM_1CODE,
+//                        'blockCode' => !empty($params['block_code']) ? $params['block_code'] : \common\models\Block::STREAM_1BLOCK_1_CODE
+//                        
+//            ]);
+            
             $seats = \common\models\StudyCenterSeat::findByStudyCenterId($value['id'], [
                         'forceCache' => TRUE,
                         'streamCode' => !empty($params['stream_code']) ? $params['stream_code'] : \common\models\Stream::STREAM_1CODE,
-                        'blockCode' => !empty($params['block_code']) ? $params['block_code'] : \common\models\Block::STREAM_1BLOCK_1_CODE
+                        'blockCode' => !empty($params['block_code']) ? $params['block_code'] : $activeBlock,
+                        'academicYearCode' => $activeAcademicYear
                         
             ]);
             
-            //print_r($seats);exit;
+           // print_r($seats);exit;
             $mediums = \common\models\StudyCenterMedium::findByStudyCenterId($value['id'], [
                         'forceCache' => TRUE,
-                        'resultCount' => caching\ModelCache::RETURN_ALL
+                        'resultCount' => caching\ModelCache::RETURN_ALL,
+                        'mediumName' => true,
+                        'selectCols' =>array('study_center_id', 'study_medium_code', 'medium.name')
             ]);
 
             $courses = \common\models\StudyCenterCourse::findByStudyCenterId($value['id'], [
                         'forceCache' => TRUE,
-                        'resultCount' => caching\ModelCache::RETURN_ALL
+                        'resultCount' => caching\ModelCache::RETURN_ALL,
+                        'courseName' => true,
+                        'selectCols' =>array('study_center_id', 'course_code', 'course.name')
             ]);
-
             $data[$key]['seat']['total'] = 0;
             $data[$key]['seat']['consumed'] = 0;
             $data[$key]['medium'] = '';
@@ -235,13 +254,13 @@ class StudyCenter extends BaseStudyCenter {
 
             if (!empty($mediums)) {
                 foreach ($mediums as $medium) {
-                    $data[$key]['medium'] .= \common\models\Medium::getName($medium['study_medium_code']) . ', ';
+                    $data[$key]['medium'] .= $medium['name'] . ', ';
                 }
             }
 
             if (!empty($courses)) {
                 foreach ($courses as $course) {
-                    $data[$key]['course'] .= \common\models\Course::getNameByCode($course['course_code']) . ', ';
+                    $data[$key]['course'] .= $course['name'] . ', ';
                 }
             }
         }

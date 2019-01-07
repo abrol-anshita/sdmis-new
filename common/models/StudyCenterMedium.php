@@ -43,6 +43,10 @@ class StudyCenterMedium extends BaseStudyCenterMedium
         if (isset($params['studyMediumCode'])) {
             $modelAQ->andWhere($tableName . '.study_medium_code =:studyMediumCode', [':studyMediumCode' => $params['studyMediumCode']]);
         }
+        
+        if (isset($params['mediumName']) && $params['mediumName'] == true) {
+            $modelAQ->innerJoin('medium', 'medium.code = study_center_medium.study_medium_code');
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
