@@ -45,6 +45,9 @@ class AccountSearchForm extends \yii\base\Model
     const TMA_FEE  = 15;
     const RE_EVALUATION_FEE =16;
     const RE_CHECKING_FEE = 17;
+    const SHORT_FEE = 18;
+    const ONDEMAND_BOOK_FEE = 19;
+    const ESERVICE_FEE = 20;
     
     public $sep_account_head;
     /**
@@ -87,7 +90,6 @@ class AccountSearchForm extends \yii\base\Model
             'student.course_code' => $this->course_code,
             'student.stream_code' => $this->stream_code,
             'transaction.type' => $this->type,
-            //'student_fee.module' => $this->account_head,
             'student.regional_code' => $this->regional_code,
             'student.gender' => $this->gender,
             'student.social_class_id' => $this->social_category
@@ -130,8 +132,17 @@ class AccountSearchForm extends \yii\base\Model
         else if($this->account_head == self::RE_EVALUATION_FEE) {
             $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_RE_APPEAR]);
         }
+        else if($this->account_head == self::SHORT_FEE) {
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_SHORT_FEE]);
+        }
+        else if($this->account_head == self::ONDEMAND_BOOK_FEE) {
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_ONDEMAND_BOOK]);
+        }
+        else if($this->account_head == self::ESERVICE_FEE) {
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_E_SERVICES]);
+        }
         
-        
+
         if (!empty($this->disablity)) {
             $query->andWhere("student.disablity_id IS NOT NULL");
         }
@@ -174,7 +185,7 @@ class AccountSearchForm extends \yii\base\Model
         }
         
         if (!empty($this->group_by_account_head)) {
-          //  $groupBy[] = 'student_fee.module';
+           $groupBy[] = 'student_fee.module';
         }
         
         if (!empty($this->group_by_gender)) {
@@ -196,7 +207,12 @@ class AccountSearchForm extends \yii\base\Model
         $list = [
             \common\models\StudentFee::MODULE_REGISTRATION => 'Registration',
             \common\models\StudentFee::MODULE_EXAM_FEE => 'Exams',
-            \common\models\StudentFee::MODULE_E_SERVICES => 'Eservices'
+            \common\models\StudentFee::MODULE_E_SERVICES => 'Eservices',
+            \common\models\StudentFee::MODULE_RECHECK_FEE => 'Recheck',
+            \common\models\StudentFee::MODULE_SHORT_FEE => 'Short Fee',
+            \common\models\StudentFee::MODULE_ONDEMAND_BOOK => 'On Demand Book',
+            \common\models\StudentFee::MODULE_RE_APPEAR => 'Re appear',
+            \common\models\StudentFee::MODULE_TMA_FEE => 'Tma'
         ];
 
         return !empty($key) ? $list[$key] : $list;
@@ -219,9 +235,13 @@ class AccountSearchForm extends \yii\base\Model
           //  self::CHANGE_EXAM_CENTRE_FEE  => 'Change of Exam Centre Fee',
            // self::ACCREDITATION_FEE=> 'Accreditation Proccessing Fee',
           //  self::TOC_FEE => 'TOC Fee',
+            
             self::TMA_FEE => 'TMA Fee',
             self::RE_EVALUATION_FEE => 'Re-evaluation Fee',
             self::RE_CHECKING_FEE => 'Re-checking',
+            self::SHORT_FEE => 'Short Fee',
+            self::ONDEMAND_BOOK_FEE => 'On Demand Book',
+            self::ESERVICE_FEE => 'Eservice'
         ];
 
         return !empty($key) ? $list[$key] : $list;

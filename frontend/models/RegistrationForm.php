@@ -740,6 +740,13 @@ class RegistrationForm extends \yii\base\Model {
         }else{
             $this->reference_no = $studentData['ENROL'];
         }
+        $isExistReferenceNo = Student::findByKeys([
+            'referenceNo' => $this->reference_no,
+            'existOnly' => true
+        ]);
+        if($isExistReferenceNo){
+            $this->reference_no = substr($this->enrolment_no, -11);
+        }
         $this->enrolment_no = $studentData['ENROL_N'];
         $this->academic_year = $studentData['YEAR'];
         $this->aadhaar_no = $studentData['AADHAAR'];
