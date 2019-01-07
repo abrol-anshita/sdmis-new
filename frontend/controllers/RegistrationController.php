@@ -810,6 +810,8 @@ class RegistrationController extends AppController {
         $model->subject_code = $postData['subjectCode'];
         $model->student_id = $this->studentId;
         $model->proposed_date = $proposeDate;
+        $model->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode();
+        $model->block_code = \common\models\Block::getActiveBlock($this->_studentModel->stream_code);
         if ($model->save()) {
             return [
                 'status' => 1,
