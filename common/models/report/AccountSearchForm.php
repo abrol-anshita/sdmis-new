@@ -87,12 +87,51 @@ class AccountSearchForm extends \yii\base\Model
             'student.course_code' => $this->course_code,
             'student.stream_code' => $this->stream_code,
             'transaction.type' => $this->type,
-            'student_fee.module' => $this->account_head,
+            //'student_fee.module' => $this->account_head,
             'student.regional_code' => $this->regional_code,
             'student.gender' => $this->gender,
             'student.social_class_id' => $this->social_category
         ]);
-
+        
+        if($this->account_head == self::ADMISSION_FEE_STREAM_11) {
+            $query->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE]);
+            $query->andWhere('student.block_code = :blockCode', [':blockCode' => \common\models\Block::BLOCK_1CODE]);
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_REGISTRATION]);
+        }
+        else if($this->account_head == self::ADMISSION_FEE_STREAM_12) {
+            $query->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE]);
+            $query->andWhere('student.block_code = :blockCode', [':blockCode' => \common\models\Block::BLOCK_2CODE]);
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_REGISTRATION]);
+        }
+        else if($this->account_head == self::ADMISSION_FEE_STREAM_2) {
+            $query->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_2CODE]);
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_REGISTRATION]);
+        }
+        else if($this->account_head == self::ADMISSION_FEE_STREAM_3) {
+            $query->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_3CODE]);
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_REGISTRATION]);
+        }
+        else if($this->account_head == self::ADMISSION_FEE_STREAM_4) {
+            $query->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_4CODE]);
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_REGISTRATION]);
+        }
+        else if($this->account_head == self::EXAM_FEE_APR_MAY) {
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_EXAM_FEE]);
+        }
+        else if($this->account_head == self::EXAM_FEE_OCT_NOV) {
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_EXAM_FEE]);
+        }
+        else if($this->account_head == self::TMA_FEE) {
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_TMA_FEE]);
+        }
+        else if($this->account_head == self::RE_CHECKING_FEE) {
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_RECHECK_FEE]);
+        }
+        else if($this->account_head == self::RE_EVALUATION_FEE) {
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_RE_APPEAR]);
+        }
+        
+        
         if (!empty($this->disablity)) {
             $query->andWhere("student.disablity_id IS NOT NULL");
         }
@@ -171,15 +210,15 @@ class AccountSearchForm extends \yii\base\Model
             self::ADMISSION_FEE_STREAM_2 => 'Admission Fee Stream-2',
             self::ADMISSION_FEE_STREAM_3 => 'Admission Fee Stream-3',
             self::ADMISSION_FEE_STREAM_4 => 'Admission Fee Stream-4',
-            self::EXAM_FEE_APR_MAY => 'Examination Fee (April/May)',
-            self::EXAM_FEE_OCT_NOV=> 'Examination Fee (October/November)',
-            self::DUPLICAET_IDENTITY_FEE=> 'Duplicate Identity Card Fee',
-            self::DATA_CORRECTION_FEE=> 'Data Correction Fee',
-            self::CHANGE_SUBJECT_FEE => 'Change of Subject/Additional Fee',
-            self::CHANGE_STUDY_CENTER_FEE => 'Change of Study Centre Fee',
-            self::CHANGE_EXAM_CENTRE_FEE  => 'Change of Exam Centre Fee',
-            self::ACCREDITATION_FEE=> 'Accreditation Proccessing Fee',
-            self::TOC_FEE => 'TOC Fee',
+            self::EXAM_FEE_APR_MAY => 'Examination Fee', //(April/May)
+          //  self::EXAM_FEE_OCT_NOV=> 'Examination Fee (October/November)',
+         //   self::DUPLICAET_IDENTITY_FEE=> 'Duplicate Identity Card Fee',
+         //   self::DATA_CORRECTION_FEE=> 'Data Correction Fee',
+         //   self::CHANGE_SUBJECT_FEE => 'Change of Subject/Additional Fee',
+         //   self::CHANGE_STUDY_CENTER_FEE => 'Change of Study Centre Fee',
+          //  self::CHANGE_EXAM_CENTRE_FEE  => 'Change of Exam Centre Fee',
+           // self::ACCREDITATION_FEE=> 'Accreditation Proccessing Fee',
+          //  self::TOC_FEE => 'TOC Fee',
             self::TMA_FEE => 'TMA Fee',
             self::RE_EVALUATION_FEE => 'Re-evaluation Fee',
             self::RE_CHECKING_FEE => 'Re-checking',
