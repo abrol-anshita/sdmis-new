@@ -1894,25 +1894,18 @@ class Student extends BaseStudent implements IdentityInterface
     public static function isOndemandEligible($studentId)
     {
         $studentModel = self::findById($studentId);
-        
+        if($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES){
+            return false;
+        }
         if($studentModel['existing_learner'] == self::IS_EXISTING_LEARNER_YES){
-            if($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES){
-                return false;
-            }
             return true;
         }
         if($studentModel['stream_code'] == Stream::STREAM_1CODE){
             return false;
         }elseif($studentModel['stream_code'] == Stream::STREAM_2CODE){
-            if($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES){
-                return false;
-            }
             return true;
         }elseif(\yii\helpers\ArrayHelper::isIn($studentModel['stream_code'], [Stream::STREAM_3CODE, Stream::STREAM_4CODE])){
-            if($studentModel['pay_status'] == self::PAY_STATUS_PAID){
-                return true;
-            }
-            return false;
+            return true;
         }
         return false;
     }

@@ -292,7 +292,7 @@ class RegistrationController extends AppController {
     }
 
     public function actionExamCenter() {
-        if ($this->_studentModel->stream_code < 3) {
+        if (!Student::isOndemandEligible($this->studentId)) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
         if ($this->_studentModel->form_step < 3) {
