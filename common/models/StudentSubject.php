@@ -215,9 +215,9 @@ class StudentSubject extends BaseStudentSubject
     {
         $studentSubject =  self::find()
                 ->select('student_subject.*, subject.name, student_id')
-                ->leftJoin('subject', 'subject.code = student_subject.subject_code')
+                ->innerJoin('subject', 'subject.code = student_subject.subject_code')
                 ->where('student_subject.student_id=:studentId', [':studentId' => $studentId])
-                ->andWhere('student_subject.result=:result', [':result' => StudentSubject::IS_ELIGIBLE_FOR_CHANGE])
+                ->andWhere('student_subject.result IS NULL OR student_subject.result = :result', [':result' =>  StudentSubject::IS_ELIGIBLE_FOR_CHANGE])
                 ->asArray()
                 ->all();
         
