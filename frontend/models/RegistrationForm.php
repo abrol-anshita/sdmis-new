@@ -644,11 +644,39 @@ class RegistrationForm extends \yii\base\Model {
             throw new \components\exceptions\AppException('You have already registered with this enrollment number, Please login and complete your application !!');
         }
         $studentData = \common\models\ExistingStudent::findByEnrollmentNo($this->enrolment_no);
+        $this->loadExistingStudentData($studentData);
+    }
+    
+    public function loadExistingExamData($enrollmentNo, $type = null)
+    {
+        if($type == 'eservice')
+        {
+            $result = \common\models\ExistingStudent::checkValidityEservice([
+            'enrollmentNo' => $enrollmentNo
+            ]);
+        }
+        else
+        {
+            $result = \common\models\ExistingStudent::checkValidityExam([
+            'enrollmentNo' => $enrollmentNo
+            ]);
+        }
+        
+        if(empty($result['student'])){
+            throw new \components\exceptions\AppException('No existing learner record found!!');
+        }
+        $studentData = $result['student'];
+        $this->loadExistingStudentData($studentData);
+    }
+    
+    public function loadExistingStudentData($studentData)
+    {
         $bdate = date('d-m-Y', strtotime($studentData['BDATE']));
         $this->name = $studentData['NAME'];
         $this->father_name = $studentData['FNAME'];
         $this->mother_name = $studentData['MNAME'];
         $this->date_of_birth = $bdate;
+        $this->enrolment_no = $studentData['ENROL_N'];
         if($studentData['SEX'] == 1){
             $this->gender = 'male';
         }elseif ($studentData['SEX'] == 2) {
@@ -661,7 +689,21 @@ class RegistrationForm extends \yii\base\Model {
         }else{
             $this->reference_no = $studentData['ENROL'];
         }
-        
+        $isExistReferenceNo = Student::findByKeys([
+            'referenceNo' => $this->reference_no,
+            'existOnly' => true
+        ]);
+        if($isExistReferenceNo){
+            $this->reference_no = substr($this->enrolment_no, -11);
+        }
+        if($studentData['COURSE'] == 1){
+            $this->course_code = \common\models\Course::SECONDARY;
+        }else if($studentData['COURSE'] == 2){
+            $this->course_code = \common\models\Course::SENIOR_SECONDARY;
+        }
+        if(!empty($studentData['YR_PASS_X'])){
+            $this->x_passing_year = $studentData['YR_PASS_X'];
+        }
         $this->aadhaar_no = $studentData['AADHAAR'];
         $this->regional_code = '1'.substr($studentData['REGION'], -2);
         $result1 = substr($this->enrolment_no, 0,2);
@@ -701,64 +743,6 @@ class RegistrationForm extends \yii\base\Model {
             }
         }
         $this->academic_year = $studentData['YEAR'];
-    }
-    
-    public function loadExistingExamData($enrollmentNo, $type = null)
-    {
-        if($type == 'eservice')
-        {
-            $result = \common\models\ExistingStudent::checkValidityEservice([
-            'enrollmentNo' => $enrollmentNo
-            ]);
-        }
-        else
-        {
-            $result = \common\models\ExistingStudent::checkValidityExam([
-            'enrollmentNo' => $enrollmentNo
-            ]);
-        }
-        
-        if(empty($result['student'])){
-            throw new \components\exceptions\AppException('No existing learner record found!!');
-        }
-        $studentData = $result['student'];
-        $bdate = date('d-m-Y', strtotime($studentData['BDATE']));
-        
-        $this->name = $studentData['NAME'];
-        $this->father_name = $studentData['FNAME'];
-        $this->mother_name = $studentData['MNAME'];
-        $this->date_of_birth = $bdate;
-        if($studentData['SEX'] == 1){
-            $this->gender = 'male';
-        }elseif ($studentData['SEX'] == 2) {
-            $this->gender = 'female';
-        }elseif ($studentData['SEX'] == 3) {
-            $this->gender = 'transgender';
-        }
-        if(strlen($studentData['ENROL']) != 11){
-            $this->reference_no = substr($this->enrolment_no, -11);
-        }else{
-            $this->reference_no = $studentData['ENROL'];
-        }
-        $isExistReferenceNo = Student::findByKeys([
-            'referenceNo' => $this->reference_no,
-            'existOnly' => true
-        ]);
-        if($isExistReferenceNo){
-            $this->reference_no = substr($this->enrolment_no, -11);
-        }
-        $this->enrolment_no = $studentData['ENROL_N'];
-        $this->academic_year = $studentData['YEAR'];
-        $this->aadhaar_no = $studentData['AADHAAR'];
-        $this->regional_code = '1'.substr($studentData['REGION'], -2);
-        if($studentData['COURSE'] == 1){
-            $this->course_code = \common\models\Course::SECONDARY;
-        }else if($studentData['COURSE'] == 2){
-            $this->course_code = \common\models\Course::SENIOR_SECONDARY;
-        }
-        if(!empty($studentData['YR_PASS_X'])){
-            $this->x_passing_year = $studentData['YR_PASS_X'];
-        }
     }
 
     public function validateBasicDetail() 

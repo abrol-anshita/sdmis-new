@@ -1593,19 +1593,6 @@ class RegistrationController extends AppController {
         $model->existing_learner = Student::IS_EXISTING_LEARNER_YES;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
-            $result1 = substr($model->enrolment_no, 0,2);
-            if($result1 == '92'){
-                $model->stream_code = Stream::STREAM_2CODE;
-                $model->block_code = \common\models\Block::STREAM_2_BLOCK;
-            }else{
-                $model->stream_code = Stream::STREAM_1CODE;
-                $result2 = substr($model->enrolment_no,-3);
-                if($result2 <= 500){
-                    $model->block_code = \common\models\Block::STREAM_1BLOCK_1_CODE;
-                }else{
-                    $model->block_code = \common\models\Block::STREAM_1BLOCK_2_CODE;
-                }
-            }
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetailsExam();
                 if($type == Student::EXAM_REGISRTATION){
