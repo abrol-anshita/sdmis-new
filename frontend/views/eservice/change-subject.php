@@ -22,8 +22,6 @@ if(Yii::$app->student->identity->existing_learner == 1 && Yii::$app->student->id
     ]);
 }
 
-$changeSubjects = array_diff($subjects, $passSubjects);
-
 $commonSubjects = array_intersect($newSubjects, $subjects);
 $newSubjects = array_diff($newSubjects, $commonSubjects);
 
@@ -43,7 +41,7 @@ $newSubjects = array_diff($newSubjects, $commonSubjects);
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
                                     <span class="is__accordion__header--icon"><i class="fa fa-map-marker"></i></span>
-                                    <span class="is__accordion__header--title">Already Registered Subjects</span>
+                                    <span class="is__accordion__header--title">Eligible Subjects for Change</span>
                                 </button>
                             </h5>
                         </div>
@@ -56,7 +54,7 @@ $newSubjects = array_diff($newSubjects, $commonSubjects);
                                         <table class="table table-bordered table-responsive"> 
                                             <tbody>
                                                 <?php $k = 1; ?>
-                                                <?php foreach ($subjects as $subject): ?>
+                                                <?php foreach ($eligibleSubjects as $subject): ?>
                                                     <tr>
                                                         <td><?php echo $subject; ?></td> 
                                                     </tr>
@@ -133,7 +131,7 @@ $newSubjects = array_diff($newSubjects, $commonSubjects);
                                                          <td> 
 
                                                         <?=
-                                                            yii\bootstrap\Html::dropDownList("previous_subject", NULL, $changeSubjects, [
+                                                            yii\bootstrap\Html::dropDownList("previous_subject", NULL, $eligibleSubjects, [
                                                                 'class' => 'main__subject_single chznSearchSingle chzn-search new_subject',
                                                                 'prompt' => 'Select Subject',
                                                                 'required' => true   
