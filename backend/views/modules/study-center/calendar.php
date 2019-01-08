@@ -8,6 +8,8 @@ use yii\widgets\Pjax;
 $this->title = 'PCP Manager';
 $this->params['breadcrumbs'][] = ['label' => $this->title];
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+
+$this->registerJs('PcpController.calendar();');
 ?>
 <div class="page__bar">
 <div class="container">
@@ -137,12 +139,19 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                             [
                                                 'header' => 'ACTION',
                                                 'class' => 'yii\grid\ActionColumn',
-                                                'template' => '{delete}',
+                                                'template' => '{delete} {add-student}',
                                                 'buttons' => [
                                                     'delete' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['modules/study-center/pcp-calendar-delete', 'guid' => $model->guid]), [
                                                             'title' => Yii::t('yii', 'Pcp Batch Delete'),
                                                             'class' => 'delete deleteRecord'
+                                                        ]);
+                                                    },
+                                                    'add-student' => function ($url, $model, $key) {
+                                                        return Html::a('<i class="fa fa-users"></i>', 'javascript:;', [
+                                                            'data-url' => Url::toRoute(['modules/study-center/add-pcp-student', 'guid' => $model->guid]),
+                                                            'title' => Yii::t('yii', 'Add Student'),
+                                                            'class' => 'addStudentClass'
                                                         ]);
                                                     },
                                                 ],
@@ -167,3 +176,4 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
         </div>
     </section>
 </div>
+<div id="ShowModal" class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="ShowModal"></div>

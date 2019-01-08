@@ -86,14 +86,8 @@ class StudyCenterController extends StudentController
         $studyCenterModel = StudyCenter::findById($this->studyCenterId);
         
         $params = [
-            'payStatus' => \common\models\Student::PAY_STATUS_PAID,
-            'isNotNullRefNumber' => TRUE,
-            'notExistingLearner' => TRUE,
-            'academicYearCode' => \common\models\AcademicYear::ACADEMIC_YEAR_2018,
-            'regionalCode' => $studyCenterModel['regional_center_code'],
-            'streamCode' => \common\models\Stream::STREAM_1CODE,
-            'inBlockCode' => [\common\models\Block::BLOCK_1CODE,\common\models\Block::BLOCK_2CODE],
             'studyCenterCode' => $studyCenterModel['code'],
+            'regionalCode' => $studyCenterModel['regional_center_code'],
         ];
         $totalStudents = \common\models\Student::getStudentsCountForPcp($params);
         
@@ -404,6 +398,56 @@ class StudyCenterController extends StudentController
         }
         
         $htmlTemplate = $this->renderAjax('partials/_add_calendar_modal.php', ['model' => $model]);
+        return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);
+    }
+    
+    /**
+     * 
+     * @return type
+     */
+    public function actionAddPcpStudent($guid) {
+
+        $pcpCalendarModel = $this->__validatePcpCalendarModel(['guid' => $guid], TRUE);
+        $studyCenterModel = StudyCenter::findById($this->studyCenterId);
+        
+        $params = [
+            'studyCenterCode' => $studyCenterModel['code'],
+            'regionalCode' => $studyCenterModel['regional_center_code'],
+        ];
+        
+        $model = new \backend\models\PcpBatchStudentForm;
+        $model->pcp_calendar_id = $pcpCalendarModel->id;
+        $model->pcp_batch_id = $pcpCalendarModel->pcp_batch_id;
+        
+        if (\Yii::$app->request->isPost) {  
+            $model->load(\Yii::$app->request->post());
+            if ($model->validate() && $model->save()) {
+                return \components\Helper::outputJsonResponse(['success' => 1]);
+            }
+            $errors = $model->errors;
+            return \components\Helper::outputJsonResponse(['success' => 0, 'errors' => $errors]);
+        }
+        
+        $totalStudents = \common\models\Student::getStudentsIdsForPcp($params);
+        $batchStudents = \common\models\PcpBatchStudent::findByBatchId($pcpCalendarModel->pcp_batch_id, ['resultCount' => ModelCache::RETURN_ALL]);
+        
+        $studentList = \yii\helpers\ArrayHelper::map($totalStudents, 'id', 'name');
+        $batchList = \yii\helpers\ArrayHelper::map($batchStudents, 'student_id', 'pcp_calendar_id');
+        
+        $pendingStudents = $selectedStudents = [];
+        foreach ($studentList as $studentId => $studentName) {
+            if(\yii\helpers\ArrayHelper::keyExists($studentId, $batchList)) {
+                if($batchList[$studentId] == $pcpCalendarModel->id) {
+                    $selectedStudents[$studentId] = $studentName;
+                }
+            }
+            else {
+                $pendingStudents[$studentId] = $studentName;
+            }
+        }     
+        
+        $success = 1;
+        $htmlTemplate = $this->renderAjax('partials/_add_pcp_batch_student.php', ['model' => $model, 'selectedStudents' => $selectedStudents, 'pendingStudents' => $pendingStudents]);
         return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);
     }
     
