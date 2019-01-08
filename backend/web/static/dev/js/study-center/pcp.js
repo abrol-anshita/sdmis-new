@@ -107,6 +107,7 @@ var PcpController = (function ($) {
                             $(".chzn-select").chosen({width: '100%', disable_search: true});
 
                             $('#createPcpBatchStudentForm').unbind().on('submit', function(e){
+                                $('#lstBox2 option').prop('selected', true);
                                 e.preventDefault();
                                 var message = 'Batch Save Successfully!';
                                 sectionAjaxForm($(this), $modal, message);
@@ -169,7 +170,7 @@ var sectionAjaxForm = function (elem, $modal, message) {
             if (data.success == '1') { 
                 $(elem).trigger('reset');
                 $modal.modal('hide');
-                location.reload();
+                $().General_ShowNotification({message: message});
             }
             else {
                 $.each(data.errors, function(key, val) {

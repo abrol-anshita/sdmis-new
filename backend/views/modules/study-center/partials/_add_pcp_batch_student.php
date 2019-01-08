@@ -41,7 +41,7 @@ $this->registerJs('PcpController.manageStudent();');
                                         'template' => "{label}\n{input}\n{hint}\n{error}",
                                     ])
                                     ->dropDownList(
-                                            [], ['class' => 'form-control', 'id' => 'lstBox1', 'multiple']
+                                            $pendingStudents, ['class' => 'form-control', 'id' => 'lstBox1', 'multiple' => 'multiple']
                                     )->label('Available Students');
                                 ?>
                             </div>
@@ -60,7 +60,7 @@ $this->registerJs('PcpController.manageStudent();');
                                         'template' => "{label}\n{input}\n{hint}\n{error}",
                                     ])
                                     ->dropDownList(
-                                            [], ['class' => 'form-control', 'id' => 'lstBox2', 'multiple']
+                                            $selectedStudents, ['class' => 'form-control', 'id' => 'lstBox2', 'multiple' => 'multiple']
                                     )->label('Selected Students');
                                 ?>
                             </div>
@@ -71,6 +71,9 @@ $this->registerJs('PcpController.manageStudent();');
 
                 </div>
             </div>
+        </div>
+        <div class="modal-footer">
+            <?= Html::submitButton('Save', ['class' => 'button blue classSubmitBtn', 'name' => 'class-button']) ?>
         </div>
         <?php ActiveForm::end(); ?>
         <!-- /.modal-content -->
