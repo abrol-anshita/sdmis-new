@@ -158,13 +158,39 @@ class StudentEservice extends BaseStudentEservice
 
     public static function addSubjects($subjectCodes, $studentId)
     {
-        foreach ($subjectCodes as $subjectCode) {
-            $data = array();
-            $data['studentId'] = $studentId;
-            $data['subjectCode'] = $subjectCode;
-            StudentSubject::saveRecord($data);
+        $newSubjectsCount = count($subjectCodes);
+        $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($studentId);
+        $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($studentId);
+        
+        $studentModel = \common\models\Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'selectCols' => array('id', 'previous_qualification_id','part_admission', 'course_code')
+        ]);
+        if (($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_X && $studentModel->course_code == \common\models\Course::SECONDARY)
+                   || ($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_XII && $studentModel->course_code == \common\models\Course::SENIOR_SECONDARY)
+                   || ($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_MORE_XII)) {
+            $courseMaxSubjects = \common\models\Course::getCoursePartAdmissionMaxSubjects($studentModel->course_code);
+        } else if($studentModel->part_admission == \common\models\ListType::PART_ADMISSION_YES) {
+            $courseMaxSubjects = \common\models\Course::getCoursePartAdmissionMaxSubjects($studentModel->course_code);
+        }else {
+            $courseMaxSubjects = \common\models\Course::getCourseMaximumSubjects($studentModel->course_code);
+        }
+        $tocSubjectsCount = count($previousSubjects);
+        $existingSubjectsCount = count($alreadyRegisteredSubjects);
+        $totalSubjects = $newSubjectsCount + $existingSubjectsCount + $tocSubjectsCount;
+        
+        if($totalSubjects > $courseMaxSubjects){
+            throw new \components\exceptions\AppException("Can't be approved as already applied for Maximum subjects !!", 403);
+        }else{
+            foreach ($subjectCodes as $subjectCode) {
+                $data = array();
+                $data['studentId'] = $studentId;
+                $data['subjectCode'] = $subjectCode;
+                StudentSubject::saveRecord($data);
+            }
         }
     }
+
 
     public static function changeSubjects($model, $studentId)
     {
