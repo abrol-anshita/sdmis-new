@@ -30,7 +30,7 @@ class Role extends BaseRole
     const ROLE_NEPIA_CHECKER = 16;
     const ROLE_PUBLIC_EXAM_CENTER = 17;
     
-    const ROLE_ONDEMAND_EXAM_CENTER = 18;
+    const ROLE_RC_EXAM_CENTER = 18;
     const ROLE_EDP_VIEW = 19;
     
     
