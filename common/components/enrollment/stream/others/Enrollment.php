@@ -18,7 +18,8 @@ use components\exceptions\AppException;
 
 class Enrollment
 {
-
+    const STREAM_3_AND_STREAM_4_BLOCK1 = 50001;
+  
     public $error;
 
     public function init($studentId, $status = NULL, $perview = FALSE)
@@ -38,19 +39,23 @@ class Enrollment
         $buildStr = $this->build($studentModel);
         $enrollment = $this->buildEnrollment($studentModel, $buildStr);
         $five = substr($enrollment, -5);
-        if (($studentModel->block_code == Block::STREAM_3BLOCK_1_CODE || $studentModel->block_code == Block::STREAM_4BLOCK_1_CODE) && $five > 50001) {
+        if (($studentModel->block_code == Block::STREAM_3BLOCK_1_CODE || $studentModel->block_code == Block::STREAM_4BLOCK_1_CODE) && $five > self::STREAM_3_AND_STREAM_4_BLOCK1) {
             $number = $this->findEmptyNumber($studentModel, 1, 50000);
             if (!$number) {
                 $enrollment = $buildStr . '' . $number;
             }
         }
+        
+      
 
-        if (($studentModel->block_code == Block::STREAM_3BLOCK_2_CODE || $studentModel->block_code == Block::STREAM_4BLOCK_2_CODE) && $five < 50001) {
+        if (($studentModel->block_code == Block::STREAM_3BLOCK_2_CODE || $studentModel->block_code == Block::STREAM_4BLOCK_2_CODE) && $five < self::STREAM_3_AND_STREAM_4_BLOCK1) {
+         
             $number = $this->findEmptyNumber($studentModel, 50001, 99999);
-            if (!$number) {
+            if (!empty($number)) {
                 $enrollment = $buildStr . '' . $number;
             }
         }
+        
         $enrollment = $this->getUniqueEnrollment($studentModel, $enrollment);
 
         //check enrollment length
@@ -255,10 +260,19 @@ class Enrollment
                 'notExistingLearner' => TRUE,
                 'existOnly' => TRUE
             ];
-            if (!Student::findByKeys($params)) {
-                return $enrollment;
-            }
             
+            if (!Student::findByKeys($params)) {
+                if ($studentModel->block_code == Block::STREAM_3BLOCK_2_CODE || $studentModel->block_code == Block::STREAM_4BLOCK_2_CODE) {
+                    $five = substr($enrollment, -5);
+                    if ($five >= self::STREAM_3_AND_STREAM_4_BLOCK1) {
+                        return $enrollment;
+                    }
+                }
+                else {
+                    return $enrollment;
+                }
+            }
+
             $lastDigit = substr($enrollment, -5);
             $firstSevenDigit = substr($enrollment, 0, -5);
             
@@ -278,6 +292,7 @@ class Enrollment
                     $str = '0' . $last;
                 }
             }
+
             $enrollment = $firstSevenDigit . "{$str}";
         }
     }
