@@ -86,14 +86,8 @@ class StudyCenterController extends StudentController
         $studyCenterModel = StudyCenter::findById($this->studyCenterId);
         
         $params = [
-            'payStatus' => \common\models\Student::PAY_STATUS_PAID,
-            'isNotNullRefNumber' => TRUE,
-            'notExistingLearner' => TRUE,
-            'academicYearCode' => \common\models\AcademicYear::ACADEMIC_YEAR_2018,
-            'regionalCode' => $studyCenterModel['regional_center_code'],
-            'streamCode' => \common\models\Stream::STREAM_1CODE,
-            'inBlockCode' => [\common\models\Block::BLOCK_1CODE,\common\models\Block::BLOCK_2CODE],
             'studyCenterCode' => $studyCenterModel['code'],
+            'regionalCode' => $studyCenterModel['regional_center_code'],
         ];
         $totalStudents = \common\models\Student::getStudentsCountForPcp($params);
         
@@ -402,6 +396,30 @@ class StudyCenterController extends StudentController
         }
         
         $htmlTemplate = $this->renderAjax('partials/_add_calendar_modal.php', ['model' => $model]);
+        return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);
+    }
+    
+    /**
+     * 
+     * @return type
+     */
+    public function actionAddPcpStudent($guid) {
+
+        $pcpCalendarModel = $this->__validatePcpCalendarModel(['guid' => $guid], TRUE);
+        
+        $studyCenterModel = StudyCenter::findById($this->studyCenterId);
+        
+        $params = [
+            'studyCenterCode' => $studyCenterModel['code'],
+            'regionalCode' => $studyCenterModel['regional_center_code'],
+        ];
+        $students = \common\models\Student::getStudentsIdsForPcp($params);
+        echo '<pre>'; print_r($pcpCalendarModel);die;
+        $model = new \backend\models\PcpBatchStudentForm;
+        $model->pcp_calendar_id = $pcpCalendarModel->id;
+        
+        $success = 1;
+        $htmlTemplate = $this->renderAjax('partials/_add_pcp_batch_student.php', ['model' => $model]);
         return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);
     }
     
