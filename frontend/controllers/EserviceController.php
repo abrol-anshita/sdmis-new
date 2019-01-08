@@ -912,16 +912,13 @@ class EserviceController extends AppController
     
     public function actionChangeSubject($guid){
         $streamCode = Yii::$app->student->identity->stream_code;
-        if ($streamCode == \common\models\Stream::STREAM_3CODE || $streamCode == \common\models\Stream::STREAM_4CODE) {
-           //throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
         $payStatus = Yii::$app->student->identity->pay_status;
         $eserviceModel = $this->_validateEservice($guid, [Eservice::CHANGE_SUBJECT]);
         $eserviceId = $eserviceModel['id'];
         $model = new \frontend\models\eservices\ChangeSubject;
         $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
-        $passSubjects = \common\models\StudentSubject::getStudentPassSubject($this->studentId);
+        $eligibleSubjects = \common\models\StudentSubject::getSubjectsEligibleForChange($this->studentId);
         $tocSubjects = [];
         if ($previousSubjects !== NULL) {
             foreach ($previousSubjects as $value) {
@@ -956,8 +953,8 @@ class EserviceController extends AppController
                 $this->setErrorMessage('You have aleady taken TOC of this subject');
                 return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
             }
-            if(in_array($newSubjectCode, $passSubjects)){
-                $this->setErrorMessage('You have aleady passed this subject');
+            if(in_array($newSubjectCode, $eligibleSubjects)){
+                $this->setErrorMessage('You have aleady registered for this subject');
                 return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
             }
             
@@ -995,7 +992,7 @@ class EserviceController extends AppController
                     'subjects' => $alreadyRegisteredSubjects,
                     'previousSubjects' => $previousSubjects,
                     'tocSubjects' => $tocSubjects,
-                    'passSubjects' => $passSubjects,
+                    'eligibleSubjects' => $eligibleSubjects,
                     'model' => $model,
         ]);
     }

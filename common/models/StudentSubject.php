@@ -4,6 +4,7 @@ namespace common\models;
 
 use Yii;
 use common\models\base\StudentSubject As BaseStudentSubject;
+use common\models\caching\ModelCache;
 
 /**
  * This is the model class for table "student_subject".
@@ -23,6 +24,10 @@ class StudentSubject extends BaseStudentSubject
     const MAX_EXAM_SUBJECT_2018 = 4;
     const IS_TMA_YES = 1;
     const IS_TMA_NO = 0;
+    const IS_RESULT_PASS = 1;
+    const IS_ELIGIBLE_FOR_CHANGE = 0;
+    const IS_APPLIED_FOR_CHANGE = 4;
+    
     /**
      * @inheritdoc
      */
@@ -206,19 +211,20 @@ class StudentSubject extends BaseStudentSubject
         return $list;
     }
     
-    public static function getStudentPassSubject($studentId)
+    public static function getSubjectsEligibleForChange($studentId)
     {
         $studentSubject =  self::find()
                 ->select('student_subject.*, subject.name, student_id')
-                ->leftJoin('subject', 'subject.code = student_subject.subject_code')
+                ->innerJoin('subject', 'subject.code = student_subject.subject_code')
                 ->where('student_subject.student_id=:studentId', [':studentId' => $studentId])
-                ->andWhere('student_subject.result=:result', [':result' => 'P'])
+                ->andWhere('student_subject.result IS NULL OR student_subject.result = :result', [':result' =>  StudentSubject::IS_ELIGIBLE_FOR_CHANGE])
                 ->asArray()
                 ->all();
+        
         $list = [];
         if ($studentSubject !== NULL) {
             foreach ($studentSubject as $value) {
-                $list['subject_code'] = $value['name'].'-'.$value['subject_code'];
+                $list[$value['subject_code']] = $value['name'].'-'.$value['subject_code'];
             }
         }
         return $list;
@@ -257,5 +263,20 @@ class StudentSubject extends BaseStudentSubject
             }
         }
         return true;
+    }
+    
+    public static function updateResultForChange($subjectCode, $studentId)
+    {
+        //Find Subject & Set Flag for Applied for Change
+        $params = [
+            'resultCount' => ModelCache::RETURN_ONE,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'subjectCode' => $subjectCode
+        ];
+       $studentSubject = \common\models\StudentSubject::findByStudentId($studentId, $params);
+        if(!empty($studentSubject)){
+            $studentSubject->result = StudentSubject::IS_APPLIED_FOR_CHANGE;
+            $studentSubject->save(true, ['result']);
+        }
     }
 }

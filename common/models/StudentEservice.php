@@ -146,6 +146,10 @@ class StudentEservice extends BaseStudentEservice
                         if ($eserviceId == Eservice::STUDY_CENTER_CHANGE) {
                             StudyCenterSeat::calculateScSeats($val->updated_details, $studentId);
                         }
+                        
+                        if ($eserviceId == Eservice::CHANGE_SUBJECT) {
+                            StudentSubject::updateResultForChange($val->previous_details, $studentId);
+                        }
                         self::sendReceiptEmail($studentEserviceId, $eserviceId);
                     }
                 }
@@ -194,21 +198,20 @@ class StudentEservice extends BaseStudentEservice
 
     public static function changeSubjects($model, $studentId)
     {
-        //Find Previous Subject and Delete
+        //Find Previous Subject and Update
         $params = [
             'resultCount' => ModelCache::RETURN_ONE,
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
             'subjectCode' => $model->previous_details
         ];
         $studentSubject = \common\models\StudentSubject::findByStudentId($studentId, $params);
-        if (!empty($studentSubject)) {
-            $studentSubject->delete();
+        
+        if(!empty($studentSubject)){
+            $studentSubject->subject_code = $model->updated_details;
+            $studentSubject->result = $studentSubject->result == 4 ? 0 : $studentSubject->result;
+            $studentSubject->modified_by = Yii::$app->user->id;
+            $studentSubject->save();
         }
-        // Save New Subject
-        $data = array();
-        $data['studentId'] = $studentId;
-        $data['subjectCode'] = $model->updated_details;
-        StudentSubject::saveRecord($data);
     }
 
     public static function addTOCSubjects($model, $studentId)
