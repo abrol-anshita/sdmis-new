@@ -1753,6 +1753,8 @@ class Student extends BaseStudent implements IdentityInterface
         $studentModel->academic_year_code =  !empty($studentData['academicYearCode']) ? $studentData['academicYearCode'] : \common\models\AcademicYear::getActiveAcademicYearCode();
         $studentModel->ip_address = \components\Helper::GetUserIp();
         $studentModel->device_type = \common\models\StudentActivity::getDeviceType();
+        $studentModel->pay_status = $studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES ? self::PAY_STATUS_PAID : self::PAY_STATUS_UNPAID;
+        $studentModel->application_status = $studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES ? self::APPLICATION_STATUS_APPROVED : self::APPLICATION_STATUS_PENDING;
         if($studentModel->save()){
             if($studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES){
                 \frontend\models\RegistrationForm::AddExamSubject($studentModel);
