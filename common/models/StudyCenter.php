@@ -19,6 +19,9 @@ class StudyCenter extends BaseStudyCenter {
     
     const IS_NODAL_CENTER_YES = 1; 
     const IS_NODAL_CENTER_NO = 0; 
+    const GENDER_FOR_BOY = 1;
+    const GENDER_FOR_GIRL = 2;
+    const GENDER_FOR_BOTH = 3;
 
     public function rules() {
         $baseRules = parent::rules();
@@ -229,7 +232,6 @@ class StudyCenter extends BaseStudyCenter {
                         
             ]);
             
-           // print_r($seats);exit;
             $mediums = \common\models\StudyCenterMedium::findByStudyCenterId($value['id'], [
                         'forceCache' => TRUE,
                         'resultCount' => caching\ModelCache::RETURN_ALL,
@@ -329,7 +331,7 @@ class StudyCenter extends BaseStudyCenter {
             'selectCols' => 'study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed, study_center_seat.preference1',
             'joinWithStudyCenterSeat' => 'leftJoin',
 //            'isActive' => 1,
-            'isJail' => 'N',
+            'isJail' => 0,
             'isArmy' => 1,
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             'commandId' => $commandId,
@@ -555,7 +557,7 @@ class StudyCenter extends BaseStudyCenter {
             'joinWithStudyCenterCourse' => 'innerJoin',
             'joinWithStudyCenterMedium' => 'innerJoin',
             'isActive' => 1,
-            'isJail' => 'N',
+            'isJail' => 0,
             'isArmy' => $studentModel->is_nepia,
             'isDisabled' => 0,
             'course' => $studentModel->course_code,
@@ -573,18 +575,18 @@ class StudyCenter extends BaseStudyCenter {
         }
         
         if($studentModel->is_jail == Student::IS_JAIL_YES){
-            $params['isJail'] = 'Y';
+            $params['isJail'] = 1;
         }
         
         if($studentModel->gender == 'male'){
-            $params['genderFor'] = 'GIRL';
+            $params['genderFor'] = StudyCenter::GENDER_FOR_GIRL;
         }
         if($studentModel->gender == 'female' || $studentModel->gender == 'transgender'){
-            $params['genderFor'] = 'BOY';
+            $params['genderFor'] = StudyCenter::GENDER_FOR_BOY;
         }
         
         if(\common\models\StudentSubject::checkScienceSubject($studentModel->id)){
-            $params['isScience'] = 'Y';
+            $params['isScience'] = 1;
         }
         $data = self::findByParams($params);
         foreach ($data as $key => $value) {
@@ -598,5 +600,14 @@ class StudyCenter extends BaseStudyCenter {
             }
         }
         return $data;
+    }
+    
+    public static function getGenderForList()
+    {
+        return [
+            self::GENDER_FOR_BOTH => 'BOTH',
+            self::GENDER_FOR_BOY => 'BOY',
+            self::GENDER_FOR_GIRL => 'GIRL',
+        ];
     }
 }

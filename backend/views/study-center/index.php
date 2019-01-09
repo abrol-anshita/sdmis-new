@@ -7,8 +7,10 @@ use yii\widgets\Pjax;
 
 $this->title = 'Study Center Manager';
 $this->params['breadcrumbs'][] = ['label' => $this->title];
+$genderList = \common\models\StudyCenter::getGenderForList();
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $this->registerJs('StudyCenterController.inactiveSC();');
+
 ?>
 <div class="page__bar">
 <div class="container">
@@ -110,8 +112,8 @@ $this->registerJs('StudyCenterController.inactiveSC();');
                                                 'label'=>'Gender',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return isset($model->gender_for) ? $model->gender_for :'-';
+                                                'value' => function ($model) use($genderList) {
+                                                    return isset($genderList[$model->gender_for]) ? $genderList[$model->gender_for] :'-';
                                                 },
                                             ],
                                             [
@@ -120,7 +122,7 @@ $this->registerJs('StudyCenterController.inactiveSC();');
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return ($model->jail=='Y') ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
+                                                    return ($model->jail== 1) ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
                                                 },
                                             ],
                                             [
@@ -130,7 +132,7 @@ $this->registerJs('StudyCenterController.inactiveSC();');
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return ($model->is_science=='Y') ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
+                                                    return ($model->is_science== 1) ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
                                                 },
                                             ], 
                                             [

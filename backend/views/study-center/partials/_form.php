@@ -172,7 +172,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        ['BOTH' => 'BOTH', 'BOY' => 'BOY', 'GIRL' => 'GIRL'], ['class' => 'chzn-select',  'prompt' => 'Select Gender']
+                \common\models\StudyCenter::getGenderForList(), ['class' => 'chzn-select',  'prompt' => 'Select Gender']
                 )->label('Gender');
         ?>
     </div>    
@@ -182,7 +182,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        ['N' => 'No', 'Y' => 'Yes'], ['class' => 'chzn-select']
+                        [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select']
                 )->label('Is Science');
         ?>
     </div>
@@ -193,7 +193,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        [ 'N' => 'No', 'Y' => 'Yes'], ['class' => 'chzn-select']
+                        [ 0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select']
                 )->label('Is Jail');
         ?>
     </div>
