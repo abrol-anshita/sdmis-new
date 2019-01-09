@@ -752,6 +752,14 @@ class StudentController extends \backend\controllers\AdminController
                 }
             }
             
+            $currentDateTime = date('Y-m-d H:i:s');
+            if ($model->stream_code == Stream::STREAM_1CODE 
+                    && $model->block_code == \common\models\Block::STREAM_1BLOCK_1_CODE
+                    && $currentDateTime > Stream::STREAM1_BLOCK1_ENDTIME
+                    ) {
+                throw new \components\exceptions\AppException('Student approval is now closed  for stream-1 block-1');
+            }
+            
             if(!Yii::$app->user->hasOnDemandMakerRole() 
                     && in_array($model->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE]) && $postParams['status'] == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
                 $applicationStatus = \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED;
