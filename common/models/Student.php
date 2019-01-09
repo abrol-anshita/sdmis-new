@@ -1724,6 +1724,7 @@ class Student extends BaseStudent implements IdentityInterface
         $studentModel->course_code = $studentData['courseCode'];
         $studentModel->existing_learner = $studentData['existingLearner'];
         $studentModel->enrollment_no = !empty($studentData['enrollmentNo']) ? $studentData['enrollmentNo'] : NULL ;
+        $studentModel->reference_no = !empty($studentData['referenceNo']) ? $studentData['referenceNo'] : NULL ;
         $studentModel->identity_type = $studentData['identityType'];
         $studentModel->identity_no = $studentData['identityNo'];
         $studentModel->is_nepia = !empty($studentData['isNepia']) ? $studentData['isNepia'] : 0;
@@ -1746,12 +1747,14 @@ class Student extends BaseStudent implements IdentityInterface
         $studentModel->is_active = 1;
         $studentModel->is_deleted = 0;
         $studentModel->is_ftl = 1;
-        $studentModel->form_step = $studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES ? 3 : 0;
+        $studentModel->form_step = $studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES ? 5 : 0;
         $password = Yii::$app->security->generateRandomString(8);
         $studentModel->setPassword($password);
-        $studentModel->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode();
+        $studentModel->academic_year_code =  !empty($studentData['academicYearCode']) ? $studentData['academicYearCode'] : \common\models\AcademicYear::getActiveAcademicYearCode();
         $studentModel->ip_address = \components\Helper::GetUserIp();
         $studentModel->device_type = \common\models\StudentActivity::getDeviceType();
+        $studentModel->pay_status = $studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES ? self::PAY_STATUS_PAID : self::PAY_STATUS_UNPAID;
+        $studentModel->application_status = $studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES ? self::APPLICATION_STATUS_APPROVED : self::APPLICATION_STATUS_PENDING;
         if($studentModel->save()){
             if($studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES){
                 \frontend\models\RegistrationForm::AddExamSubject($studentModel);
@@ -1922,25 +1925,18 @@ class Student extends BaseStudent implements IdentityInterface
     public static function isOndemandEligible($studentId)
     {
         $studentModel = self::findById($studentId);
-        
+        if($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES){
+            return false;
+        }
         if($studentModel['existing_learner'] == self::IS_EXISTING_LEARNER_YES){
-            if($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES){
-                return false;
-            }
             return true;
         }
         if($studentModel['stream_code'] == Stream::STREAM_1CODE){
             return false;
         }elseif($studentModel['stream_code'] == Stream::STREAM_2CODE){
-            if($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES){
-                return false;
-            }
             return true;
         }elseif(\yii\helpers\ArrayHelper::isIn($studentModel['stream_code'], [Stream::STREAM_3CODE, Stream::STREAM_4CODE])){
-            if($studentModel['pay_status'] == self::PAY_STATUS_PAID){
-                return true;
-            }
-            return false;
+            return true;
         }
         return false;
     }

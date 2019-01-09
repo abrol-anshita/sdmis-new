@@ -7,6 +7,7 @@ use common\models\Student;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
+$isExistingLearner = !Yii::$app->student->isGuest && Yii::$app->student->identity->existing_learner == Student::IS_EXISTING_LEARNER_YES ? true : false;
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -330,7 +331,7 @@ $form = ActiveForm::begin([
                         </div>
                     <?php endif; ?>
                     <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Subjects</span> <a class="icon" href="<?= Url::toRoute(['subject']) ?>"><span class="fa fa-pencil"></span></a></div>
+                        <div class="is__review-section--title"><span class="text">Subjects</span> <a class="icon" href="<?= !$isExistingLearner ? Url::toRoute(['subject']) : '' ?>"><span class="<?= !$isExistingLearner ? 'fa fa-pencil' : ''?>"></span></a></div>
                         <?php
                         if (!empty($subjects)) {
                             $i = 0
@@ -345,7 +346,7 @@ $form = ActiveForm::begin([
                             </ul>
                         <?php } ?>
                     </div>
-                    <?php if (Yii::$app->student->identity->stream_code <= 2) { ?>
+                    <?php if (Yii::$app->student->identity->stream_code <= 2 && !$isExistingLearner) { ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Study Centers</span> <a class="icon" href="<?= Url::toRoute(['study-center']) ?>"><span class="fa fa-pencil"></span></a></div>
                             <?php if (!empty($studentStudyCentes)) { ?>
@@ -369,7 +370,7 @@ $form = ActiveForm::begin([
                         </div>
                     <?php } ?>
 
-                    <?php if (Yii::$app->student->identity->stream_code >= 3) { ?>
+                    <?php if (Student::isOndemandEligible(Yii::$app->student->identity->id)) { ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Exam Centers</span> <a class="icon" href="<?= Url::toRoute(['exam-center']) ?>"><span class="fa fa-pencil"></span></a></div>
                             <?php if (!empty($studentExamCentes)) { ?>

@@ -122,7 +122,7 @@ class StudentFee extends BaseStudentFee
         $days = 0;
         $blockDateModel = \common\models\BlockDate::findByBlockCode($studentModel->block_code, [
             'streamCode' => $studentModel->stream_code,
-            'academicYearCode' => $studentModel->academic_year_code,
+//            'academicYearCode' => $studentModel->academic_year_code,
         ]);
         
         if(empty($blockDateModel)){
@@ -164,10 +164,22 @@ class StudentFee extends BaseStudentFee
         }
         
         $fees = \common\models\Fee::findByKeys([
-                    'academicYearCode' => $studentModel->academic_year_code,
+//                    'academicYearCode' => $studentModel->academic_year_code,
                     'streamCode' => $studentModel->stream_code,
                     'courseCode' => $studentModel->course_code
         ]);
+        if($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES){
+            if($studentModel->course_code == Course::SECONDARY){
+                $streamCode = Stream::STREAM_3CODE;
+            }else{
+                $streamCode = Stream::STREAM_4CODE;
+            }
+            $fees = \common\models\Fee::findByKeys([
+//                        'academicYearCode' => $studentModel->academic_year_code,
+                        'streamCode' => $streamCode,
+                        'courseCode' => $studentModel->course_code
+            ]);
+        }
 
         if (empty($fees)) {
             throw new \components\exceptions\AppException('Fees data Not found !!');
@@ -224,7 +236,7 @@ class StudentFee extends BaseStudentFee
         if($studentModel->stream_code >= Stream::STREAM_3CODE && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES){
             $changeSubjectCount = 0;
         }
-        if ($studentModel->stream_code == Stream::STREAM_1CODE) {
+        if ($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_NO) {
             if ($studentModel->part_admission == Student::IS_PART_ADMISSION_YES || $mainSubjectsCount < 5) {
                 foreach ($feeDetail as $value) {
                     if ($value['fee_type'] == FeeDetail::PART_ADMISSION_REGISTRATION_FEE_PER_SUBJECT) {
@@ -423,17 +435,17 @@ class StudentFee extends BaseStudentFee
                 return self::addFees($list, $studentModel);
             }
         } elseif ($studentModel->stream_code == Stream::STREAM_2CODE 
-                || $studentModel->stream_code == Stream::STREAM_3CODE 
-                || $studentModel->stream_code == Stream::STREAM_4CODE) {
+                || Student::isOndemandEligible($studentModel->id)) {
             foreach ($feeDetail as $value) {
-                if ($value['fee_type'] == FeeDetail::REGISTRATION_FEE_PER_SUBJECT && $studentModel->existing_learner != 1) {
+                if ($value['fee_type'] == FeeDetail::REGISTRATION_FEE_PER_SUBJECT && $studentModel->existing_learner != Student::IS_EXISTING_LEARNER_YES) {
                     $list[$value['fee_type']][] = $amount = ($value['amount'] * $mainSubjectsCount);
                     $list[$value['fee_type']][] = $value['amount'];
                     $list[$value['fee_type']][] = $mainSubjectsCount;
                     $totalFees += $amount;
                 }
                 
-                if(in_array($studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])){
+                if(in_array($studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE]) 
+                        || $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES){
                     if ($value['fee_type'] == FeeDetail::EXAM_FEE_PER_SUBJECT && $onDemandSubjectsCount > 0) {
                         $list[$value['fee_type']][] = $amount = ($value['amount'] * $onDemandSubjectsCount);
                         $list[$value['fee_type']][] = $value['amount'];
@@ -448,7 +460,7 @@ class StudentFee extends BaseStudentFee
                         $totalFees += $amount;
                     }
                 }
-                
+
                 if ($value['fee_type'] == FeeDetail::PRACTICAL_FEE_PER_SUBJECT && $practicalSubjectsCount > 0) {
                     $list[$value['fee_type']][] = $amount = ($value['amount'] * $practicalSubjectsCount);
                     $list[$value['fee_type']][] = $value['amount'];
@@ -462,7 +474,8 @@ class StudentFee extends BaseStudentFee
                     $list[$value['fee_type']][] = $previousTocSubjectsCount;
                     $totalFees += $amount;
                 }
-                if ($value['fee_type'] == FeeDetail::ADDITIONAL_FEE_PER_SUBJECT && $changeSubjectCount > 0) {
+                if ($value['fee_type'] == FeeDetail::ADDITIONAL_FEE_PER_SUBJECT && $changeSubjectCount > 0 
+                        && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_NO) {
                     $list[$value['fee_type']][] = $amount = ($value['amount'] * $changeSubjectCount);
                     $list[$value['fee_type']][] = $value['amount'];
                     $list[$value['fee_type']][] = $changeSubjectCount;
