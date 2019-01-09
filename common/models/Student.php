@@ -1241,14 +1241,43 @@ class Student extends BaseStudent implements IdentityInterface
 
         $transaction = \Yii::$app->db->beginTransaction();
         try {
+            $queryParams = [
+                'courseCode' => $courseCode,
+                'regionalCode' => $regional,
+                'streamCode' => $studentModel->stream_code,
+                'blockCode' => $studentModel->block_code,
+                'academicYearCode' => $studentModel->academic_year_code,
+                'notExistingLearner' => TRUE,
+            ];
             if(in_array($blockCode, [Block::STREAM_3BLOCK_2_CODE, Block::STREAM_4BLOCK_2_CODE])){
-                $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', RPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 5), 4)+1, 5, 0)) AS newReferenceNo FROM student WHERE course_code = '{$courseCode}' AND regional_code = '{$regional}' AND stream_code = '{$studentModel->stream_code}' AND block_code = '{$studentModel->block_code}' AND academic_year_code = '{$studentModel->academic_year_code}' AND existing_learner = 0) as mu
-                  SET s.reference_no = mu.newReferenceNo WHERE s.id = $studentId";
+                $queryParams['selectCols'] = [
+                        new \yii\db\Expression("CONCAT('$buildStr', RPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 5), 4)+1, 5, 0)) AS newReferenceNo"),
+                ];
             }else{
-                $query = "UPDATE student AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 5), 0)+1, 5, 0)) AS newReferenceNo FROM student WHERE course_code = '{$courseCode}' AND regional_code = '{$regional}' AND stream_code = '{$studentModel->stream_code}' AND block_code = '{$studentModel->block_code}' AND academic_year_code = '{$studentModel->academic_year_code}' AND existing_learner = 0) as mu
-                  SET s.reference_no = mu.newReferenceNo WHERE s.id = $studentId";
+                $queryParams['selectCols'] = [
+                        new \yii\db\Expression("CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 5), 0)+1, 5, 0)) AS newReferenceNo"),
+                ];
             }
-            Yii::$app->db->createCommand($query)->execute();
+            $studentData = self::findByParams($queryParams);
+            if(empty($studentData) || empty($studentData['newReferenceNo'])){
+                return;
+            }
+            $newReferenceNo = $studentData['newReferenceNo'];
+            
+            while(true){
+                $isExists = self::findByKeys([
+                    'referenceNo' => $newReferenceNo,
+                    'existOnly' => true
+                ]);
+                if(!$isExists){
+                    break;
+                }
+                $number = (int)substr($newReferenceNo, -5);
+                $number += 1;
+                $newReferenceNo = "$buildStr$number";
+            }
+            $studentModel->reference_no = $newReferenceNo;
+            $studentModel->save(true, ['reference_no']);
             $transaction->commit();
         }
         catch (\Exception $ex) {
