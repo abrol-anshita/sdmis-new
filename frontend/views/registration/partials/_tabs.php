@@ -1,3 +1,8 @@
+<?php
+use common\models\Student;
+
+$isExistingLearner = !Yii::$app->student->isGuest && Yii::$app->student->identity->existing_learner == Student::IS_EXISTING_LEARNER_YES ? true : false;
+?>
 <div class="is__steps">
     <ul>
         <?php if (Yii::$app->student->isGuest) { ?>
@@ -32,7 +37,7 @@
             $optionalClass = 'completed';
         }
         ?>
-        <li class="<?= $optionalClass; ?>">
+        <li class="<?= $optionalClass; ?> <?= $isExistingLearner == true ? 'd-none' : ''?>">
             <a>
                 <span class="is__steps--icon"><i class="fa fa-columns"></i></span>
                 <span class="is__steps--title">Optional Details</span>
@@ -47,7 +52,7 @@
             $subjectClass = 'completed';
         }
         ?>
-        <li class="<?= $subjectClass; ?>">
+        <li class="<?= $subjectClass; ?> <?= $isExistingLearner == true ? 'd-none' : ''?>">
             <a>
                 <span class="is__steps--icon"><i class="fa fa-book"></i></span>
                 <span class="is__steps--title">Subjects</span>
@@ -63,7 +68,7 @@
                     $studyCenterClass = 'completed';
                 }
             ?>
-            <li class="<?= $studyCenterClass; ?>">
+            <li class="<?= $studyCenterClass; ?> <?= $isExistingLearner == true ? 'd-none' : ''?>">
                 <a>
                     <span class="is__steps--icon"><i class="fa fa-bank"></i></span>
                     <span class="is__steps--title">Study Centers</span>
@@ -71,7 +76,7 @@
                 </a>
             </li>
         <?php } ?>
-        <?php if(!Yii::$app->student->isGuest && Yii::$app->student->identity->stream_code >= 3) {?>
+        <?php if(!Yii::$app->student->isGuest && Student::isOndemandEligible(Yii::$app->student->identity->id)) { ?>
             <?php
                 $examClass = '';
                 if (!empty($examCenter)) {
@@ -96,7 +101,7 @@
             $docClass = 'completed';
         }
         ?>
-        <li class="<?= $docClass; ?>">
+        <li class="<?= $docClass; ?> <?= $isExistingLearner == true ? 'd-none' : ''?>">
             <a>
                 <span class="is__steps--icon"><i class="fa fa-file"></i></span>
                 <span class="is__steps--title">Document Upload</span>

@@ -474,11 +474,15 @@ class ExamOnDemand extends BaseExamOnDemand {
     public function saveRecord($data) {
         
         try {
+            $studentModel = Student::findById($data['studentId']);
+            
             $model = new ExamOnDemand;
             $model->exam_center_code = $data['examCenterCode'];
             $model->student_id = $data['studentId'];
             $model->subject_code = $data['subjectCode'];
             $model->proposed_date = $data['proposeDate'];
+            $model->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode();
+            $model->block_code = \common\models\Block::getActiveBlock($studentModel['stream_code']);
             if(!$model->save()) {
                 throw new \components\exceptions\AppException(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
