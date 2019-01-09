@@ -1945,11 +1945,46 @@ class Student extends BaseStudent implements IdentityInterface
     {
         $queryParams = [
             'selectCols' => [new \yii\db\Expression("study_center.id study_center_id, student.academic_year_code, study_center.code study_center_code, student.course_code, student.medium_code, student.block_code, (CASE WHEN student.course_code = ".Course::SECONDARY." THEN 'Secondary' WHEN student.course_code = ".Course::SENIOR_SECONDARY." THEN 'Sr Secondary' END) course, subject.code subject_code, subject.name, COUNT(student_subject.student_id) Totalstudents ")],
+            'payStatus' => Student::PAY_STATUS_PAID,
+            'isNotNullRefNumber' => TRUE,
+            'notExistingLearner' => TRUE,
+            'academicYearCode' => AcademicYear::ACADEMIC_YEAR_2018,
+            'streamCode' => Stream::STREAM_1CODE,
+            'inBlockCode' => [Block::BLOCK_1CODE,Block::BLOCK_2CODE],
             'joinMedium' => 'innerJoin',
             'joinStudyCenter' => 'innerJoin',
             'joinStudentSubject' => 'innerJoin',
             'joinSubject' => 'innerJoin',
             'groupBy' => "study_center.code, (CASE WHEN student.course_code = ".Course::SECONDARY." THEN 'Secondary' WHEN student.course_code = ".Course::SENIOR_SECONDARY." THEN 'Sr Secondary' END), subject.code, subject.name ",
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'orderBy' => [
+                'student.course_code' => SORT_ASC,
+                'subject.code' => SORT_ASC
+            ],
+        ];
+
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
+    
+    /**
+     * 
+     * @param type $params
+     * @return type
+     */
+    public static function getStudentsIdsForPcp($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [new \yii\db\Expression("student.id, student.name ")],
+            'payStatus' => Student::PAY_STATUS_PAID,
+            'isNotNullRefNumber' => TRUE,
+            'notExistingLearner' => TRUE,
+            'academicYearCode' => AcademicYear::ACADEMIC_YEAR_2018,
+            'streamCode' => Stream::STREAM_1CODE,
+            'inBlockCode' => [Block::BLOCK_1CODE,Block::BLOCK_2CODE],
+            'joinMedium' => 'innerJoin',
+            'joinStudyCenter' => 'innerJoin',
+            'joinStudentSubject' => 'innerJoin',
+            'joinSubject' => 'innerJoin',
             'resultCount' => caching\ModelCache::RETURN_ALL,
             'orderBy' => [
                 'student.course_code' => SORT_ASC,

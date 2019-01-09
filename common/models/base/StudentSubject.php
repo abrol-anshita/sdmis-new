@@ -9,7 +9,7 @@ use Yii;
  *
  * @property int $student_id
  * @property int $subject_code
- * @property string $result
+ * @property int $result
  * @property int $course_group_id
  * @property int $is_tma
  * @property int $created_on
@@ -38,8 +38,7 @@ class StudentSubject extends \yii\db\ActiveRecord
     {
         return [
             [['student_id', 'subject_code', 'course_group_id'], 'required'],
-            [['student_id', 'subject_code', 'course_group_id', 'is_tma', 'created_on', 'modified_on', 'created_by', 'modified_by'], 'integer'],
-            [['result'], 'string', 'max' => 2],
+            [['student_id', 'subject_code', 'result', 'course_group_id', 'created_on', 'modified_on', 'created_by', 'modified_by', 'is_tma'], 'integer'],
             [['student_id', 'subject_code'], 'unique', 'targetAttribute' => ['student_id', 'subject_code']],
             [['course_group_id'], 'exist', 'skipOnError' => true, 'targetClass' => CourseGroup::className(), 'targetAttribute' => ['course_group_id' => 'id']],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
