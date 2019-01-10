@@ -27,6 +27,7 @@ class StudentSubject extends BaseStudentSubject
     const IS_RESULT_PASS = 1;
     const IS_ELIGIBLE_FOR_CHANGE = 0;
     const IS_APPLIED_FOR_CHANGE = 4;
+    const IS_ATTEMPTED = 2;
     
     /**
      * @inheritdoc
