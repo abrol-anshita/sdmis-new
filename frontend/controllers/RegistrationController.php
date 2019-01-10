@@ -1023,8 +1023,7 @@ class RegistrationController extends AppController {
         if (empty($this->_studentModel->guid)) {
             return $this->redirect(['/auth/login']);
         }
-        if($this->_studentModel->pay_status !== \common\models\Student::PAY_STATUS_PAID ||
-                $this->_studentModel->application_status !== \common\models\Student::APPLICATION_STATUS_APPROVED){
+        if(!Student::isHallTicketEligible(Yii::$app->student->identity->id)){
             throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
         }
         $this->layout = false;
