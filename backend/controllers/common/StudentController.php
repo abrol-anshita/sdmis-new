@@ -26,7 +26,9 @@ class StudentController extends \backend\controllers\AdminController
     protected $unpaid = FALSE;
     protected $examFeePaid = FALSE;
     protected $isNodal = FALSE;
-    
+    protected $recheckFeePaid = FALSE;
+
+
     use \backend\controllers\traits\StudentTrait;
     use \backend\controllers\traits\StudentPhotoTrait;
     use \backend\controllers\traits\StudentExportTrait;
@@ -73,6 +75,7 @@ class StudentController extends \backend\controllers\AdminController
             $model->unpaid = $this->unpaid;
             $model->examFeePaid = $this->examFeePaid;
             $model->isNodal = $this->isNodal;
+            $model->recheckFeePaid = $this->recheckFeePaid;
             $dataProvider = $model->search(\Yii::$app->request->queryParams);
            
             return $this->render((!$this->approved ? 'index' : 'approved'), [
@@ -99,6 +102,12 @@ class StudentController extends \backend\controllers\AdminController
     public function actionExamFeePaid()
     {
         $this->examFeePaid = TRUE;
+        return $this->actionIndex();
+    }
+    
+    public function actionRecheckFeePaid()
+    {
+        $this->recheckFeePaid = TRUE;
         return $this->actionIndex();
     }
 
