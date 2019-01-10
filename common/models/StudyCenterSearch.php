@@ -24,13 +24,14 @@ class StudyCenterSearch extends StudyCenter
     public $regional_center_code;
     public $is_army;
     public $jail;
+    public $is_science;
     public $search;
 
     public function rules()
     {
         return [
             [['country_code', 'state_code','district_code', 'regional_center_code','is_army'], 'integer'],
-            [['search', 'jail','code'], 'string'],
+            [['search', 'jail','code', 'is_science'], 'string'],
         ];
     }
 
@@ -51,6 +52,7 @@ class StudyCenterSearch extends StudyCenter
      */
     public function search($params =[])
     {
+       
         $query = StudyCenter::find()->innerJoin('regional', 'regional.code = study_center.regional_center_code');
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -69,6 +71,7 @@ class StudyCenterSearch extends StudyCenter
 
         $this->load($params);
         
+        $query ->andWhere(['study_center.is_deleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
         $query->andFilterWhere([
             'country_code' => $this->country_code,
             'state_code' => $this->state_code,
@@ -85,6 +88,7 @@ class StudyCenterSearch extends StudyCenter
             ['like', 'study_center.school', $this->search],
             ['like', 'study_center.address1', $this->search],
             ['like', 'study_center.address2', $this->search],
+            ['like', 'study_center.address3', $this->search],
             ['like', 'study_center.town_name', $this->search]
         ]);
         

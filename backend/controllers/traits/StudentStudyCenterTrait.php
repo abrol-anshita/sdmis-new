@@ -31,9 +31,25 @@ trait StudentStudyCenterTrait
 
         $guid = Yii::$app->request->post('guid');
         $model = $this->__validateModelAndAccess($guid);
+        
+        $studentAddress = \common\models\StudentAddress::getStudentAddress($model->id);
 
-        $sheetAvailableStudyCenters = StudyCenterSeat::findAvailableStudyCenter($model->stream_code, $model->block_code, $model->academic_year_code);
 
+        $states = \common\models\location\State::getStateDropdown();
+
+
+        $districts = [];
+        if (isset($studentAddress['correspondenceAddress']['state_code'])) {
+            $districts = \common\models\location\District::getDistrictDropdown(['stateCode' => $studentAddress['correspondenceAddress']['state_code']]);
+        }
+
+        $districtCode = '';
+        if (isset($studentAddress['correspondenceAddress']['district_code'])) {
+           $districtCode = $studentAddress['correspondenceAddress']['district_code'];
+        }
+        //$sheetAvailableStudyCenters = StudyCenterSeat::findAvailableStudyCenter($model->district_code, $model->block_code, $model->academic_year_code);
+        $studyCenters = StudyCenterSeat::findAvailableStudyCenters($districtCode, $guid);
+        //print_r($sheetAvailableStudyCenters);exit;
         //Get Student StudyCenter
         $params = [
             'orderBy' => [
@@ -45,7 +61,11 @@ trait StudentStudyCenterTrait
         $template = $this->renderPartial('/layouts/partials/_study-center-modal', [
             'student' => $model,
             'selectedStudyCenters' => $studentStudyCenters,
-            'availableStudyCenters' => $sheetAvailableStudyCenters,
+            //'availableStudyCenters' => $sheetAvailableStudyCenters,
+            'states' => $states,
+            'districts' => $districts,
+            'studyCenters' => $studyCenters,
+            'studentAddress' =>$studentAddress
         ]);
 
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
@@ -72,11 +92,22 @@ trait StudentStudyCenterTrait
         if (empty($district)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
-
+        
         $studyCenters = \common\models\StudyCenter::getStudyCenterDropdown([
                     'districtCode' => $district['code']
         ]);
 
+        $studyCenters = StudyCenterSeat::findAvailableStudyCenters($districtCode, $guid);
+        
+        //Get Student StudyCenter
+        $params = [
+            'orderBy' => [
+                'student_study_center.perference' => SORT_ASC
+            ],
+            'resultCount' => ModelCache::RETURN_ALL
+        ];
+        //$studentStudyCenters = StudentStudyCenter::findByStudentId($model->id, $params);
+        
         $template = $this->renderPartial('/common/location/_dropdown.php', ['dropdownArr' => $studyCenters, 'prompt' => 'Select AI Center']);
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
     }

@@ -7,6 +7,7 @@ use common\models\AcademicYear;
 use common\models\base\StudyCenterSeat as BaseStudyCenterSeat;
 use common\models\Stream;
 use common\models\Block;
+use common\models\caching\ModelCache;
 
 /**
  * Description of StudyCenterSeat
@@ -50,7 +51,17 @@ class StudyCenterSeat extends BaseStudyCenterSeat
         if (isset($params['academicYearCode'])) {
             $modelAQ->andWhere($tableName . '.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
         }
-//        var_dump($modelAQ->createCommand()->getRawSql());die;
+        if (isset($params['notBlockCode'])) {
+            $modelAQ->andWhere($tableName . '.block_code !=:notBlockCode', [':notBlockCode' => $params['notBlockCode']]);
+            $modelAQ->orWhere($tableName . '.academic_year_code !=:notAcademicYear', [':notAcademicYear' => $params['notAcademicYear']]);
+            //var_dump($modelAQ->createCommand()->getRawSql());die;
+        }
+        
+        if (isset($params['isActive'])) {
+            $modelAQ->andWhere(self::tableName() . '.is_active =:isActive', [':isActive' => $params['isActive']]);
+        }
+        
+       //var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -207,6 +218,87 @@ class StudyCenterSeat extends BaseStudyCenterSeat
             }
         }
         return $studyCenterArr;
+    }
+    
+    
+     public static function findAvailableStudyCenters($districtCode, $guid)
+    {
+       $studentStudyCenters = StudyCenter::getRelatedStudyCenters($districtCode, $guid);
+        $studyCenterArr = [];
+        if ($studentStudyCenters !== NULL) {
+            foreach ($studentStudyCenters as $studyCenter) {
+                if ($studyCenter['seats_available'] > ($studyCenter['seats_consumed'] + $studyCenter['preference1'])) {
+                    //$studyCenterArr[] = $studyCenter['id'];
+                    $studyCenterArr[$studyCenter['id']] = $studyCenter['code'].'-'.$studyCenter['name'];
+                }
+            }
+        }
+        return $studyCenterArr;
+    }
+    
+    public static function changeStatus($studyCenterId, $streamCode, $status){
+       $activeBlock = Block::getActiveBlock($streamCode);
+       $activeAcademicYear = AcademicYear::getActiveAcademicYearCode();
+       if(isset($activeBlock) && !empty($activeBlock)){
+            $params['blockCode'] = $activeBlock;
+            $params['academicYearCode'] = $activeAcademicYear;
+            $params['resultFormat'] = caching\ModelCache::RETURN_TYPE_OBJECT;
+            $studyCenterSeat = StudyCenterSeat::findByStudyCenterId($studyCenterId, $params);
+            $temp['streamCode'] = $streamCode;
+            $temp['studyCenterId'] = $studyCenterId;
+            $temp['activeBlock'] = $activeBlock;
+            $temp['activeAcademicYear'] = $activeAcademicYear;
+           // StudyCenterSeat::changeAllStatus($studyCenterId, $streamCode, $changeStatus);
+            if($status == ModelCache::IS_ACTIVE_YES){
+                if($studyCenterSeat->seats_consumed > 0 || $studyCenterSeat->preference1 > 0){
+                    return false;
+                }else{
+                    $temp['status'] = ModelCache::IS_ACTIVE_NO;
+                    StudyCenterSeat::changeAllStatus($temp);
+                    return true;
+                } 
+            }else{
+                $temp['status'] = ModelCache::IS_ACTIVE_YES;
+                StudyCenterSeat::changeAllStatus($temp);
+                return true;
+            }
+       }
+        return true;
+    }
+    
+    public static function changeAllStatus($studyCenter, $current = true){
+        $params['resultCount']= \common\models\caching\ModelCache::RETURN_ALL;
+        $params['resultFormat'] = caching\ModelCache::RETURN_TYPE_OBJECT;
+        $params['streamCode'] = $studyCenter['streamCode'];
+        $studyCenterId = $studyCenter['studyCenterId'];
+        
+        if(!$current){
+            $params['notBlockCode'] = $studyCenter['activeBlock'];
+            $params['notAcademicYear'] = $studyCenter['activeAcademicYear'];
+        }
+        $studyCenterSeats = StudyCenterSeat::findByStudyCenterId($studyCenterId, $params);
+        //print_r($studyCenterSeats);exit;
+        foreach($studyCenterSeats as $studyCenterSeat){
+            $studyCenterSeat->is_active = $studyCenter['status'];
+            $studyCenterSeat->save(TRUE, ['is_active']);
+        }
+    }
+    
+    public static function checkStudyCenterDeleteEligibility($studyCenterId, $streamCode){
+       $activeBlock = Block::getActiveBlock($streamCode);
+       $activeAcademicYear = AcademicYear::getActiveAcademicYearCode();
+       if(isset($activeBlock) && !empty($activeBlock)){
+            $params['blockCode'] = $activeBlock;
+            $params['academicYearCode'] = $activeAcademicYear;
+            $params['resultFormat'] = caching\ModelCache::RETURN_TYPE_OBJECT;
+            $studyCenterSeat = StudyCenterSeat::findByStudyCenterId($studyCenterId, $params);
+            if($studyCenterSeat->seats_consumed > 0 || $studyCenterSeat->preference1 > 0){
+                return false;
+            }else{
+                return true;
+            } 
+       }
+        return true;
     }
 
 }

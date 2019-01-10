@@ -117,8 +117,15 @@ $form = ActiveForm::begin([
         ])->label('Address Line 2');
         ?>
     </div>
-</div>
-<div class="row">
+
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+        $form->field($model, 'address3')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+        ])->label('Address Line 3');
+        ?>
+    </div>
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'country_code', [
@@ -158,15 +165,14 @@ $form = ActiveForm::begin([
         ]);
         ?>
     </div> 
-</div>
-<div class="row">
+
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'gender_for', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        ['BOTH' => 'BOTH', 'BOY' => 'BOY', 'GIRL' => 'GIRL'], ['class' => 'chzn-select',  'prompt' => 'Select Gender']
+                \common\models\StudyCenter::getGenderForList(), ['class' => 'chzn-select',  'prompt' => 'Select Gender']
                 )->label('Gender');
         ?>
     </div>    
@@ -176,19 +182,18 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        ['N' => 'No', 'Y' => 'Yes'], ['class' => 'chzn-select']
+                        [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select']
                 )->label('Is Science');
         ?>
     </div>
-</div>
-<div class="row">
+
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'jail', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        [ 'N' => 'No', 'Y' => 'Yes'], ['class' => 'chzn-select']
+                        [ 0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select']
                 )->label('Is Jail');
         ?>
     </div>
@@ -202,8 +207,7 @@ $form = ActiveForm::begin([
                 )->label('Type');
         ?>
     </div>
-</div>
-<div class="row">
+
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'is_army', [
@@ -224,8 +228,7 @@ $form = ActiveForm::begin([
                 )->label('Command Center Name');
         ?>
     </div>
-</div>
-<div class="row">  
+ 
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'phone_no')->textInput([
@@ -243,8 +246,7 @@ $form = ActiveForm::begin([
                 ])->label('Email Id');
         ?>
     </div>
-</div>
-<div class="row">  
+ 
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'school')->textInput([
@@ -253,7 +255,7 @@ $form = ActiveForm::begin([
                 ])->label('School');
         ?>
     </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
+<!--    <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'is_active', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -262,7 +264,7 @@ $form = ActiveForm::begin([
                         ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
                 )->label('Status');
         ?>
-    </div>
+    </div>-->
 </div>
 <div class="row">
     <div class="col-md-12 col-xs-12">

@@ -20,10 +20,10 @@ class StudyCenterController extends AdminController
     {
         $searchModel = new \common\models\StudyCenterSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-       
         return $this->render('index', [
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider,
+                    'genderList' => $genderList
         ]);
     }
 
@@ -160,5 +160,133 @@ class StudyCenterController extends AdminController
             }
         }
     }
+    
+    public function actionDelete($guid)
+    {
+//        if (!Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
+//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+//        }
+        
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        $model = StudyCenter::findByGuid($guid, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
 
+        if ($model === NULL) {
+            throw new \yii\web\HttpException("Invalid Study Center!");
+        }
+         
+        $result1 = \common\models\StudyCenterSeat::checkStudyCenterDeleteEligibility($model->id, \common\models\Stream::STREAM_1CODE);
+        $result2 = \common\models\StudyCenterSeat::checkStudyCenterDeleteEligibility($model->id, \common\models\Stream::STREAM_2CODE);
+            
+        if($result1 && $result2){
+            try {
+              $model->is_deleted = ModelCache::IS_DELETED_YES;
+              $model->modified_by = Yii::$app->user->id;
+              $model->save(TRUE, ['is_deleted', 'modified_by']);
+              $this->setSuccessMessage('Study Center deleted successfully.');
+              return $this->redirect(\yii\helpers\Url::toRoute(['study-center/index']));
+            }
+            catch (\Exception $ex) {
+                throw new \yii\web\HttpException($ex->getMessage());
+            }  
+        }else{
+            $this->setSuccessMessage("Study Center can't be deleted due to associated data.");
+            return $this->redirect(\yii\helpers\Url::toRoute(['study-center/index']));
+        }
+    }
+    
+    public function actionStatus()
+    {
+//        if (!Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
+//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+//        }
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $guid = Yii::$app->request->post('guid');
+        if (empty($guid)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        try {
+           
+            $model = StudyCenter::findByGuid($guid, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if ($model === NULL) {
+                throw new \yii\web\HttpException("Invalid Study Center!");
+            }
+            $result1 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_1CODE, $model->is_active);
+            $result2 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_2CODE, $model->is_active);
+            
+            if($result1 && $result2){
+                $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
+                $model->is_active = $status;
+                $model->save(TRUE, ['is_active']);
+                return \components\Helper::outputJsonResponse(['success' => 1]);
+            }
+            
+            if(!$result1){
+                 return \components\Helper::outputJsonResponse(['success' => 0]);
+            }
+
+            return \components\Helper::outputJsonResponse(['success' => 0]);
+        }
+        catch (\Exception $ex) {
+            throw new \yii\web\HttpException("Invalid request.");
+        }
+    }
+
+    
+    public function actionFutureStatus()
+    {
+//        if (!Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
+//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+//        }
+        
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        $guid = Yii::$app->request->post('guid');
+        if (empty($guid)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        try {
+            $model = StudyCenter::findByGuid($guid, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if ($model === NULL) {
+                throw new \yii\web\HttpException("Invalid Study Center!");
+            }
+            $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
+            $activeBlock = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
+            $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode();
+            $studyCenter['streamCode'] = \common\models\Stream::STREAM_1CODE;
+            $studyCenter['studyCenterId'] = $model->id;
+            $studyCenter['activeBlock'] = $activeBlock;
+            $studyCenter['activeAcademicYear'] = $activeAcademicYear;
+            $studyCenter['status'] = $status;
+            $result1 = \common\models\StudyCenterSeat::changeAllStatus($studyCenter, false);
+            
+            $activeBlock = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_2CODE);
+            $studyCenter['streamCode'] = \common\models\Stream::STREAM_2CODE;
+            $studyCenter['activeBlock'] = $activeBlock;
+            $result2 = \common\models\StudyCenterSeat::changeAllStatus($studyCenter, false);
+            
+            $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
+            $model->is_active = $status;
+            $model->save(TRUE, ['is_active']);
+            return \components\Helper::outputJsonResponse(['success' => 1]);
+            
+        }
+        catch (\Exception $ex) {
+            throw new \yii\web\HttpException("Invalid request.");
+        }
+    }
 }

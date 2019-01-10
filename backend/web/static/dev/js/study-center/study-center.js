@@ -2,7 +2,114 @@ var StudyCenterController = (function ($) {
     return {
         createUpdate: function () {
             StudyCenterController.CreateUpdate.init();
-        }
+        },
+        inactiveSC: function() {
+           
+        $('.updateStatus').on('click', function(e) {
+              e.preventDefault();
+              var elem = $(this);
+              var guid = elem.data('guid');
+              if(typeof guid === "undefined" || guid === "") {
+                  return;
+              }
+              
+              bootbox.confirm({
+                title: "Confirm",
+                message: 'Do you really want to change Study Center Status',
+                className: "modal__wrapper",
+                buttons: {
+                    confirm: {
+                        label: 'Yes',
+                        className: 'button blue small'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button grey small'
+                    }
+                },
+                callback: function (result) {
+                    if (result == true) {
+                        var url = baseHttpPath + '/study-center/status';
+                        $.ajax({
+                            type: 'POST',
+                            url: url,
+                            dataType: 'json',
+                            data: {guid: guid, _csrf: yii.getCsrfToken()},
+                            success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        window.location.reload();
+                                        $.fn.ShowFlashMessages({
+                                            type: 'success',
+                                            message: 'Study Center Status changed successfully'
+                                        });
+                                    } else {
+                                            bootbox.confirm({
+                                            title: "Confirm",
+                                            message: 'Study Center cannot be made inactive in current block, do you want to make it inactive for future',
+                                            className: "modal__wrapper",
+                                            buttons: {
+                                                confirm: {
+                                                    label: 'Yes',
+                                                    className: 'button blue small'
+                                                },
+                                                cancel: {
+                                                    label: 'Cancel',
+                                                    className: 'button grey small'
+                                                }
+                                            },
+                                            callback: function (result) {
+                                                if (result == true) {
+                                                    var url = baseHttpPath + '/study-center/future-status';
+                                                    $.ajax({
+                                                        type: 'POST',
+                                                        url: url,
+                                                        dataType: 'json',
+                                                        data: {guid: guid, _csrf: yii.getCsrfToken()},
+                                                        success: function (data, textStatus, jqXHR) {
+                                                                if (data.success == "1") {
+                                                                    window.location.reload();
+                                                                    $.fn.ShowFlashMessages({
+                                                                        type: 'success',
+                                                                        message: 'Study Center Status changed successfully'
+                                                                    });
+                                                                } else {
+                                                                    $.fn.ShowFlashMessages({
+                                                                        type: 'error',
+                                                                        message: 'Study Center Status could not be changed'
+                                                                    });
+
+                                                                }
+                                                            },
+                                                            error: function (jqXHR, textStatus, errorThrown) {
+                                                                $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                                            },
+                                                            beforeSend: function (jqXHR, settings) {
+                                                                $().showScreenLoader();
+                                                            },
+                                                            complete: function (jqXHR, textStatus) {
+                                                                $().hideScreenLoader();
+                                                            }
+                                                        });
+                                                    }
+                                                }
+                                            });
+                                    }
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                $().General_ShowErrorMessage({message: jqXHR.responseText});
+                            },
+                            beforeSend: function (jqXHR, settings) {
+                                $().showScreenLoader();
+                            },
+                            complete: function (jqXHR, textStatus) {
+                                $().hideScreenLoader();
+                            }
+                        });
+                    }
+                }
+            });
+          });
+        },
     };
 }(jQuery));
 
@@ -150,6 +257,7 @@ StudyCenterController.CreateUpdate = (function ($) {
             });
 
         });
+        StudyCenterController.inactiveSC();
     };
     return {
         init: function () {

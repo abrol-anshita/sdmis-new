@@ -122,6 +122,7 @@ class User extends \yii\web\User
         return ($this->getIdentity()->role_id == Role::ROLE_PUBLIC_EXAM_CENTER) ? TRUE : FALSE;
     }
     
+
     public function hasRcExamCenterRole()
     {
         return ($this->getIdentity()->role_id == Role::ROLE_RC_EXAM_CENTER) ? TRUE : FALSE;
@@ -130,6 +131,11 @@ class User extends \yii\web\User
     public function hasEdpViewRole()
     {
         return ($this->getIdentity()->role_id == Role::ROLE_EDP_VIEW) ? TRUE : FALSE;
+    }
+
+    public function hasStudyCenterAccrediationRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_STUDY_CENTER_ACCREDIATION) ? TRUE : FALSE;
     }
 
 }

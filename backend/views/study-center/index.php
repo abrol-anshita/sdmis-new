@@ -7,9 +7,10 @@ use yii\widgets\Pjax;
 
 $this->title = 'Study Center Manager';
 $this->params['breadcrumbs'][] = ['label' => $this->title];
+$genderList = \common\models\StudyCenter::getGenderForList();
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
-$this->registerJs(' ExamCenterController.getState();');
-$this->registerJs('ExamCenterController.getDistrict();');
+$this->registerJs('StudyCenterController.inactiveSC();');
+
 ?>
 <div class="page__bar">
 <div class="container">
@@ -38,9 +39,9 @@ $this->registerJs('ExamCenterController.getDistrict();');
                                         <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['study-center/save']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
-                                        <div class="section-head__optionSets--addButton">
+<!--                                        <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['study-center/import']) ?>">Import</a>
-                                        </div>
+                                        </div>-->
                                     </div>
                                 </div>
                                 <?= $this->render('/study-center/partials/_search-form.php', ['model' => $searchModel]) ?>
@@ -111,8 +112,8 @@ $this->registerJs('ExamCenterController.getDistrict();');
                                                 'label'=>'Gender',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return isset($model->gender_for) ? $model->gender_for :'-';
+                                                'value' => function ($model) use($genderList) {
+                                                    return isset($genderList[$model->gender_for]) ? $genderList[$model->gender_for] :'-';
                                                 },
                                             ],
                                             [
@@ -121,7 +122,7 @@ $this->registerJs('ExamCenterController.getDistrict();');
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return ($model->jail=='Y') ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
+                                                    return ($model->jail== 1) ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
                                                 },
                                             ],
                                             [
@@ -131,7 +132,7 @@ $this->registerJs('ExamCenterController.getDistrict();');
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return ($model->jail=='Y') ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
+                                                    return ($model->is_science== 1) ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
                                                 },
                                             ], 
                                             [
@@ -144,9 +145,24 @@ $this->registerJs('ExamCenterController.getDistrict();');
                                                 'attribute' => 'address3'
                                             ],
                                             [
+                                                'attribute' => 'is_active',
+                                                'label' => 'Status',
+                                                'format' => 'raw',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    if ($model->is_active) {
+                                                        return Html::a("<span class='badge badge-success' ><span class='title'>Active</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active','data-guid' => $model->guid]);
+                                                    }
+                                                    else {
+                                                        return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive','data-guid' => $model->guid]);
+                                                    }
+                                                },
+                                            ],            
+                                            [
                                                 'header' => 'ACTION',
                                                 'class' => 'yii\grid\ActionColumn',
-                                                'template' => '{update}',
+                                                'template' => '{update}{delete}',
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['study-center/save', 'guid' => $model->guid]), [
@@ -155,6 +171,12 @@ $this->registerJs('ExamCenterController.getDistrict();');
                                                                     'class' => 'update'
                                                         ]);
                                                     },
+                                                    'delete' => function ($url, $model, $key) {
+                                                            return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['study-center/delete', 'guid' => $model->guid]), [
+                                                                'title' => Yii::t('yii', 'Delete'),
+                                                                'class' => 'delete deleteRecord'
+                                                            ]);
+                                                        },
                                                         ],
                                                         'headerOptions' => [
                                                             'width' => '15%',

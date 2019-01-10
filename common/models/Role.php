@@ -29,6 +29,7 @@ class Role extends BaseRole
     const ROLE_NEPIA_MAKER = 15;
     const ROLE_NEPIA_CHECKER = 16;
     const ROLE_PUBLIC_EXAM_CENTER = 17;
+    const ROLE_STUDY_CENTER_ACCREDIATION = 20;
     
     const ROLE_RC_EXAM_CENTER = 18;
     const ROLE_EDP_VIEW = 19;
@@ -150,6 +151,7 @@ class Role extends BaseRole
             self::ROLE_PUBLIC_EXAM_CENTER => 'Public Exam Center',
             self::ROLE_RC_EXAM_CENTER => 'RC Exam Center',
             self::ROLE_EDP_VIEW => 'EDP View'
+            self::ROLE_STUDY_CENTER_ACCREDIATION => 'Study Center Accrediation'
         ];
     }
     

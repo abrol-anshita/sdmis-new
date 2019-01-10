@@ -6,6 +6,13 @@ $params = array_merge(
 return [
     'vendorPath' => dirname(dirname(__DIR__)) . '/vendor',
     'timeZone' => 'Asia/Kolkata',
+    'on beforeRequest' => function ($event) {
+        if (\Yii::$app->maintenance->enable) {
+          \Yii::$app->catchAll = [
+                'maintenance/index',
+            ];  
+        }     
+    },
     'components' => [
         'cache' => [
             'class' => 'yii\redis\Connection',
@@ -97,6 +104,9 @@ return [
         ],
         'amazonSqs' => [
             'class' => 'components\amazon\AmazonSqs'
+        ],
+        'maintenance' => [
+            'class' => 'components\Maintenance'
         ],
         'qrcode' => [
             'class' => '\Da\QrCode\Component\QrCodeComponent'
