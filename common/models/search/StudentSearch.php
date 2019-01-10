@@ -55,6 +55,7 @@ class StudentSearch extends \common\models\Student
     public $unpaid = FALSE;
     public $examFeePaid = FALSE;
     public $isNodal = FALSE;
+    public $recheckFeePaid = FALSE;
     
     
     const SHORT_FEE_PAID = 1;
@@ -220,6 +221,12 @@ class StudentSearch extends \common\models\Student
                 $query->innerJoin('student_fee', 'student.id = student_fee.student_id');
                 $query->andWhere('student_fee.status =:examFeeStatus', ['examFeeStatus' => \common\models\StudentFee::STATUS_PAID]);
                 $query->andWhere('student_fee.module =:module', ['module' => \common\models\StudentFee::MODULE_EXAM_FEE]);
+            }
+            
+            if (!empty($this->recheckFeePaid)) {
+                $query->innerJoin('student_fee', 'student.id = student_fee.student_id');
+                $query->andWhere('student_fee.status =:examFeeStatus', ['examFeeStatus' => \common\models\StudentFee::STATUS_PAID]);
+                $query->andWhere('student_fee.module =:module', ['module' => \common\models\StudentFee::MODULE_RECHECK_FEE]);
             }  
         }
         

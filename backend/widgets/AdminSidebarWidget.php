@@ -177,6 +177,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/student/exam-fee-paid']),
                         'name' => 'Exam Fee Paid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/recheck-fee-paid']),
+                        'name' => 'Recheck/Re-eval Fee Paid',
                     ]
                 ]
             ];
@@ -503,6 +508,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/student/exam-fee-paid']),
                         'name' => 'Exam Fee Paid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/recheck-fee-paid']),
+                        'name' => 'Recheck/Re-eval Fee Paid',
                     ]
                 ]
             ],
