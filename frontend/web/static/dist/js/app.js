@@ -126,3 +126,142 @@ $(function () {
         }
     });
 });
+
+$(document).ready(function () {
+    $('.streams__wrapper-banner').slick({
+        dots: true,
+        infinite: true,
+        arrows: true,
+        speed: 1000,
+        arrows: false,
+        autoplay: true,
+        autoplaySpeed: 2000,
+        slidesToShow: 1
+    });
+});
+
+
+/***********************************/
+/* Sidebar Slide in on top */
+/**********************************/
+$('.menu-section').clone().appendTo('.standalone-menu');
+$('.navigation__wrapper-menu-icon').on('click', function (event) {
+    event.preventDefault();
+    $('body').addClass('noscroll');
+    $('.responsive-standalone').addClass('navigation-active');
+    $(".responsive-standalone-overlay").animate({
+        "opacity": "toggle"
+    }, {
+        duration: 500
+    }, function () {
+        $(".responsive-standalone-overlay").fadeIn();
+    });
+    return false;
+});
+$('.responsive-standalone-close').on('click', function (event) {
+    event.preventDefault();
+    $('body').removeClass('noscroll');
+    $('.responsive-standalone').removeClass('navigation-active');
+    $(".responsive-standalone-overlay").hide();
+    return false;
+});
+$(".responsive-standalone-overlay").on('click', function () {
+    $('.responsive-standalone').removeClass('navigation-active');
+    $(".responsive-standalone-overlay").hide();
+    $('body').removeClass('noscroll');
+});
+
+var subMenu = $('.responsive-standalone li.dropdown');
+if(subMenu) {
+    subMenu.append("<span class='arrowIcon'><i class='fa fa-angle-down'></i></span>");
+};
+
+var accordianMenu = $('.responsive-standalone .menu-section > li.dropdown > span');
+$(accordianMenu).removeClass('active').prev('.sub-menu').slideUp();
+$(accordianMenu).on('click', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if ($(this).hasClass('active')) {
+        $(this).removeClass('active').prev('.sub-menu').slideUp();
+    }
+    else {
+        accordianMenu.removeClass('active').prev('.sub-menu').slideUp();
+        $(this).addClass('active').prev('.sub-menu').slideToggle();
+    };
+});
+
+// for Seound Level
+var accordianSubMenu = $('.responsive-standalone .menu-section .sub-menu > li.dropdown > span');
+$(accordianSubMenu).removeClass('active').prev('.sub-sub-menu').slideUp();
+$(accordianSubMenu).on('click', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if ($(this).hasClass('active')) {
+        $(this).removeClass('active').prev('.sub-sub-menu').slideUp();
+    }
+    else {
+        accordianSubMenu.removeClass('active').prev('.sub-sub-menu').slideUp();
+        $(this).addClass('active').prev('.sub-sub-menu').slideToggle();
+    };
+});
+
+// for third Level
+var accordianSubMenu = $('.responsive-standalone .menu-section .sub-sub-menu > li.dropdown > span');
+$(accordianSubMenu).removeClass('active').prev('.sub-sub-sub-menu').slideUp();
+$(accordianSubMenu).on('click', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if ($(this).hasClass('active')) {
+        $(this).removeClass('active').prev('.sub-sub-sub-menu').slideUp();
+    }
+    else {
+        accordianSubMenu.removeClass('active').prev('.sub-sub-sub-menu').slideUp();
+        $(this).addClass('active').prev('.sub-sub-sub-menu').slideToggle();
+    };
+});
+
+// for Fourth Level
+var accordianSubMenu = $('.responsive-standalone .menu-section .sub-sub-sub-menu > li.dropdown > span');
+$(accordianSubMenu).removeClass('active').prev('.sub-sub-sub-sub-menu').slideUp();
+$(accordianSubMenu).on('click', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if ($(this).hasClass('active')) {
+        $(this).removeClass('active').prev('.sub-sub-sub-sub-menu').slideUp();
+    }
+    else {
+        accordianSubMenu.removeClass('active').prev('.sub-sub-sub-sub-menu').slideUp();
+        $(this).addClass('active').prev('.sub-sub-sub-sub-menu').slideToggle();
+    };
+});
+
+// for Fifth Level
+var accordianSubMenu = $('.responsive-standalone .menu-section .sub-sub-sub-sub-menu > li.dropdown > span');
+$(accordianSubMenu).removeClass('active').prev('.sub-sub-sub-sub-sub-menu').slideUp();
+$(accordianSubMenu).on('click', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if ($(this).hasClass('active')) {
+        $(this).removeClass('active').prev('.sub-sub-sub-sub-sub-menu').slideUp();
+    }
+    else {
+        accordianSubMenu.removeClass('active').prev('.sub-sub-sub-sub-sub-menu').slideUp();
+        $(this).addClass('active').prev('.sub-sub-sub-sub-sub-menu').slideToggle();
+    };
+});
+
+
+// for sixth Level
+var accordianSubMenu = $('.responsive-standalone .menu-section .sub-sub-sub-sub-sub-menu > li.dropdown > span');
+$(accordianSubMenu).removeClass('active').prev('.sub-sub-sub-sub-sub-sub-menu').slideUp();
+$(accordianSubMenu).on('click', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if ($(this).hasClass('active')) {
+        $(this).removeClass('active').prev('.sub-sub-sub-sub-sub-sub-menu').slideUp();
+    }
+    else {
+        accordianSubMenu.removeClass('active').prev('.sub-sub-sub-sub-sub-sub-menu').slideUp();
+        $(this).addClass('active').prev('.sub-sub-sub-sub-sub-sub-menu').slideToggle();
+    };
+});

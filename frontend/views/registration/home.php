@@ -40,7 +40,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                         <a href="/registration/locate-study-center" target="_blank">Locate AI (Study Centres)</a> 
                     </div>
                 </div>-->
-                <div class="top__links">
+<!--                <div class="top__links">
                     <div class="top__links-actions">
                         <div class="dropdown">
                             <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
@@ -57,32 +57,10 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                             </div>
                         </div>
                     </div> 
-<!--                    <div class="top__links-actions">
+                    <div class="top__links-actions">
                         <a href="javascript:;"  data-toggle="modal" data-target="#eServicesModal" class="new--highlighterV3">e-Services</a> 
-                    </div>-->
-                    <div class="modal__wrapper">
-                        <!-- The Modal -->
-                        <div class="modal" id="eServicesModal">
-                            <div class="modal-dialog">
-                                <div class="modal-content"> 
-                                    <button type="button" class="close" data-dismiss="modal">&times;</button> 
+                    </div> 
 
-                                    <!-- Modal body -->
-                                    <div class="modal-body">
-                                        <figure>
-                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/eServices_banner.png" alt="eServices" class="img-fluid">
-                                        </figure>
-                                    </div>
-
-                                    <!-- Modal footer -->
-                                    <div class="modal-footer">
-                                        <a class="button blue" href="/auth">Click Here to use e-Services</a>
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                     <div class="top__links-actions">
                         <a href="/registration/exam-center-seats" target="_blank">Seat Availability (On-demand)</a> 
                     </div>
@@ -105,43 +83,235 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     <a class="dropdown-item" href="<?= Url::toRoute(['/home/payment-history'])?>">Download Receipt</a>
                                 <?php endif; ?>
                             </div>
-                        </div>
-                        <!-- The Modal -->
-                        <div class="modal" id="feeDetailDateProcess">
-                            <div class="modal-dialog">
-                                <div class="modal-content">
-
-                                    <!-- Modal Header -->
-                                    <div class="modal-header">
-                                        <h4 class="modal-title">Exam fee Details for March/April 2019</h4>
-                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
-                                    </div>
-
-                                    <!-- Modal body -->
-                                    <div class="modal-body">
-                                        <figure>
-                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/process-flow_ExamFeePayment_Apr2019.PNG" class="img-fluid" alt="Details, Dates & Process">
-                                        </figure>
-                                    </div>
-
-                                    <!-- Modal footer -->
-                                    <div class="modal-footer">
-                                        <?php if(Yii::$app->student->isGuest): ?>
-                                            <div class="is__button__container">
-                                                <a href="<?= Url::toRoute(['/registration/exam']) ?>" class="button blue button--small button--block button--radius mr-5 ml-5">Pay Exam Fee</a>       
-                                            </div>
-                                        <?php endif; ?>
-                                    </div>
-
+                        </div>  
+                    </div>
+                </div>-->
+                <!-- Main Menu Begin -->
+                <!-- Begin Navigation section -->
+                <nav class="navigation__wrapper">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-12 col-xs-12 p-0">
+                                <div class="navigation__wrapper-main">
+                                    <div class="navigation__wrapper-menu">
+                                        <div class="navigation__wrapper-menu-icon">Menu <i class="fa fa-bars"></i></div>
+                                        <ul class="menu-section"> 
+                                            <li class="dropdown">
+                                                <a href="javascript:;">Admission</a>
+                                                <ul class="sub-menu"> 
+                                                    <li class="dropdown">
+                                                        <a href="javascript:;"> 
+                                                            Academic
+                                                        </a>
+                                                        <ul class="sub-sub-menu">
+                                                            <li>
+                                                                <a href="javascript:;"> 
+                                                                    Secondary
+                                                                </a>
+                                                            </li> 
+                                                            <li>
+                                                                <a href="javascript:;"> 
+                                                                    Sr. Secondary 
+                                                                </a>
+                                                            </li> 
+                                                        </ul>
+                                                    </li>
+                                                    <li class="dropdown">
+                                                        <a href="javascript:;"> 
+                                                            On-Demand
+                                                        </a>
+                                                        <ul class="sub-sub-menu">
+                                                            <li>
+                                                                <a href="javascript:;"> 
+                                                                    Dec. 2018 - Mar. 2019
+                                                                </a>
+                                                            </li> 
+                                                            <li>
+                                                                <a href="javascript:;"> 
+                                                                    Seat Availability (On-demand)
+                                                                </a>
+                                                            </li> 
+                                                        </ul>
+                                                    </li>
+                                                    <li class="dropdown">
+                                                        <a href="javascript:;"> 
+                                                            NEPIA Project
+                                                        </a>
+                                                        <ul class="sub-sub-menu">
+                                                            <li>
+                                                                <a href="javascript:;"> 
+                                                                    Army Personnel - (Oct. 2019)
+                                                                </a>
+                                                            </li> 
+                                                        </ul>
+                                                    </li>
+                                                    <li class="dropdown">
+                                                        <a href="javascript:;"> 
+                                                            JAIL
+                                                        </a>
+                                                        <ul class="sub-sub-menu">
+                                                            <li>
+                                                                <a href="javascript:;"> 
+                                                                    Jail Inmates - (Oct. 2019)
+                                                                </a>
+                                                            </li> 
+                                                        </ul>
+                                                    </li>
+                                                    <li class="dropdown">
+                                                        <a href="javascript:;"> 
+                                                            ITI Learners
+                                                        </a>
+                                                        <ul class="sub-sub-menu">
+                                                            <li>
+                                                                <a href="javascript:;"> 
+                                                                    ITI - (Oct. 2019)
+                                                                </a>
+                                                            </li> 
+                                                        </ul>
+                                                    </li>
+                                                    <li class="dropdown">
+                                                        <a href="javascript:;"> 
+                                                            SPQEM
+                                                        </a>
+                                                        <ul class="sub-sub-menu">
+                                                            <li>
+                                                                <a href="javascript:;"> 
+                                                                    SPQEM - (Oct. 2019)
+                                                                </a>
+                                                            </li> 
+                                                        </ul>
+                                                    </li>  
+                                                </ul>
+                                            </li> 
+                                            <li class="dropdown">
+                                                <a href="javascript:;">Result</a>
+                                                <ul class="sub-menu"> 
+                                                    <li class="">
+                                                        <a href="https://results.nios.ac.in/" target="_blank"> 
+                                                            Check Result (Oct-Nov 2018)
+                                                        </a> 
+                                                    </li>
+                                                    <li class="">
+                                                        <a href="/registration/recheck-reval"> 
+                                                            Recheck/Re-evaluation
+                                                        </a> 
+                                                    </li>
+                                                    <li class="">
+                                                        <a href="/registration/tma"> 
+                                                            TMA Late Fee Submission
+                                                        </a> 
+                                                    </li>
+                                                    <li class="">
+                                                        <a href="/registration/tma-receipt"> 
+                                                            TMA Fee Recipt
+                                                        </a> 
+                                                    </li>
+                                                    <li class="">
+                                                        <a href="https://results.nios.ac.in/home/rw-letter" target="_blank"> 
+                                                            RW Cases Letter
+                                                        </a> 
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                            <li class="dropdown">
+                                                <a href="javascript:;">Exam fee - Mar./Apr. 2019</a>
+                                                <ul class="sub-menu"> 
+                                                    <li class="">
+                                                        <a href="#feeDetailDateProcess" data-toggle="modal"> 
+                                                            Fee Details/Dates/Process
+                                                        </a> 
+                                                    </li>
+                                                    <li class="">
+                                                        <a href="/registration/exam"> 
+                                                            Pay Exam Fee
+                                                        </a> 
+                                                    </li>
+                                                    <li class="">
+                                                        <a href="/registration/exam-fee-receipt"> 
+                                                            Download Receipt
+                                                        </a> 
+                                                    </li>  
+                                                </ul>
+                                            </li> 
+                                            <li class="dropdown">
+                                                <a href="javascript:;">Study Centres</a>
+                                                <ul class="sub-menu"> 
+                                                    <li class="">
+                                                        <a href="/registration/locate-study-center" target="_blank"> 
+                                                            Search
+                                                        </a> 
+                                                    </li> 
+                                                    <li class="">
+                                                        <a href="/registration/locate-study-center" target="_blank"> 
+                                                            Study Centres for JAIL
+                                                        </a> 
+                                                    </li>
+                                                    <li class="">
+                                                        <a href="/registration/locate-study-center" target="_blank"> 
+                                                            Study Centres for SPQEM
+                                                        </a> 
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                            <li class="">
+                                                <a href="javascript:;">Regional Centres</a> 
+                                            </li>
+<!--                                            <li class="dropdown">
+                                                <a href="javascript:;">Important Links</a>
+                                                <ul class="sub-menu"> 
+                                                    <li class="">
+                                                        <a href="/registration/locate-study-center" target="_blank"> 
+                                                            Search
+                                                        </a> 
+                                                    </li> 
+                                                    <li class="">
+                                                        <a href="" > 
+                                                            Academic Prospective
+                                                        </a> 
+                                                    </li> 
+                                                </ul>
+                                            </li>-->
+                                        </ul>
+                                    </div> 
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
+                </nav>
+                <!-- End Navigation section --> 
+                <!-- Main Menu end -->
                 <div class="streams__wrapper-banner">
-                    <figure>
-                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-1V2.jpg" class="img-fluid">
-                    </figure>
+                    <div class="banner--item">
+                        <figure>
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-1V2.jpg" class="img-fluid">
+                        </figure>
+                    </div>
+                    <div class="banner--item">
+                        <figure>
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-eservices.jpg" class="img-fluid">
+                        </figure>
+                    </div>
+                    <div class="banner--item">
+                        <figure>
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-ondemand-exam.jpg" class="img-fluid">
+                        </figure>
+                    </div>
+                    <div class="banner--item">
+                        <figure>
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-online-admission.jpg" class="img-fluid">
+                        </figure>
+                    </div>
+                    <div class="banner--item">
+                        <figure>
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-our-priority.jpg" class="img-fluid">
+                        </figure>
+                    </div>
+                    <div class="banner--item">
+                        <figure>
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-yoga-teacher.jpg" class="img-fluid">
+                        </figure>
+                    </div>
+                    
                 </div> 
                 <?php $blockCode = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);?>
                 <?php $blockName = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
@@ -1563,4 +1733,60 @@ Country.</td>
     </div>
 
 </div>
+
+<!--  Modal Markups Start here -->
+    <!-- fee details popup start -->
+    <div class="modal" id="feeDetailDateProcess">
+        <div class="modal-dialog">
+            <div class="modal-content">  
+                <div class="modal-header">
+                    <h4 class="modal-title">Exam fee Details for March/April 2019</h4>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+ 
+                <div class="modal-body">
+                    <figure>
+                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/process-flow_ExamFeePayment_Apr2019.PNG" class="img-fluid" alt="Details, Dates & Process">
+                    </figure>
+                </div>  
+                <div class="modal-footer">
+                    <?php if (Yii::$app->student->isGuest): ?>
+                        <div class="is__button__container">
+                            <a href="<?= Url::toRoute(['/registration/exam']) ?>" class="button blue button--small button--block button--radius mr-5 ml-5">Pay Exam Fee</a>       
+                        </div>
+                    <?php endif; ?>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- fee details popup end -->
+    <!-- Eservices popup Start -->
+    <div class="modal__wrapper">  
+        <div class="modal" id="eServicesModal">
+            <div class="modal-dialog">
+                <div class="modal-content"> 
+                    <button type="button" class="close" data-dismiss="modal">&times;</button> 
+
+
+                    <div class="modal-body">
+                        <figure>
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/eServices_banner.png" alt="eServices" class="img-fluid">
+                        </figure>
+                    </div>
+
+
+                    <div class="modal-footer">
+                        <a class="button blue" href="/auth">Click Here to use e-Services</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Eservices popup end -->
+    
+    
+
+<!--  Modal Markups End here -->
 
