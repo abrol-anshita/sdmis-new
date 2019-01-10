@@ -150,7 +150,7 @@ class Role extends BaseRole
             self::ROLE_NEPIA_CHECKER => 'Nepia Checker',
             self::ROLE_PUBLIC_EXAM_CENTER => 'Public Exam Center',
             self::ROLE_RC_EXAM_CENTER => 'RC Exam Center',
-            self::ROLE_EDP_VIEW => 'EDP View'
+            self::ROLE_EDP_VIEW => 'EDP View',
             self::ROLE_STUDY_CENTER_ACCREDIATION => 'Study Center Accrediation'
         ];
     }
