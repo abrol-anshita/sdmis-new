@@ -753,7 +753,8 @@ class StudentController extends \backend\controllers\AdminController
             }
             
             $currentDateTime = date('Y-m-d H:i:s');
-            if ($model->stream_code == Stream::STREAM_1CODE 
+            if (!Yii::$app->user->hasAdminRole() 
+                    && $model->stream_code == Stream::STREAM_1CODE 
                     && $model->block_code == \common\models\Block::STREAM_1BLOCK_1_CODE
                     && $currentDateTime > Stream::STREAM1_BLOCK1_ENDTIME
                     ) {
