@@ -406,6 +406,7 @@ class HomeController extends AppController
     
     public function actionViewRecheckFee($guid)
     {
+        throw new \components\exceptions\AppException('Recheck/Re-evaluation process is Now Closed');
         $studentModel = Student::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -446,6 +447,7 @@ class HomeController extends AppController
     
     public function actionPayRecheckFee($guid)
     {
+        throw new \components\exceptions\AppException('Recheck/Re-evaluation process is Now Closed');
         $studentModel = Student::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
