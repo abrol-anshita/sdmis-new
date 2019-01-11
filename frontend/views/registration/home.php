@@ -40,7 +40,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                         <a href="/registration/locate-study-center" target="_blank">Locate AI (Study Centres)</a> 
                     </div>
                 </div>-->
-<!--                <div class="top__links">
+                <div class="top__links">
                     <div class="top__links-actions">
                         <div class="dropdown">
                             <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
@@ -49,7 +49,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                             <div class="dropdown-menu">
                                 <a href="https://results.nios.ac.in/" target="_blank">Check Result (Oct-Nov 2018)</a>
                                 <?php if(Yii::$app->student->isGuest): ?>
-                                    <a class="dropdown-item" href="<?= Url::toRoute(['/registration/recheck-reval'])?>">Recheck/Re-evaluation</a>
+<!--                                    <a class="dropdown-item" href="<?= Url::toRoute(['/registration/recheck-reval'])?>">Recheck/Re-evaluation</a>-->
                                     <a class="dropdown-item" href="<?= Url::toRoute(['/registration/tma'])?>">TMA Late Fee Submission</a>
                                     <a class="dropdown-item" href="<?= Url::toRoute(['/registration/tma-receipt'])?>">TMA Fee Recipt</a>
                                     <a class="dropdown-item" href="https://results.nios.ac.in/home/rw-letter" target="_blank">RW Cases Letter</a>
@@ -57,9 +57,9 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                             </div>
                         </div>
                     </div> 
-                    <div class="top__links-actions">
+<!--                    <div class="top__links-actions">
                         <a href="javascript:;"  data-toggle="modal" data-target="#eServicesModal" class="new--highlighterV3">e-Services</a> 
-                    </div> 
+                    </div> -->
 
                     <div class="top__links-actions">
                         <a href="/registration/exam-center-seats" target="_blank">Seat Availability (On-demand)</a> 
@@ -85,10 +85,10 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                             </div>
                         </div>  
                     </div>
-                </div>-->
+                </div>
                 <!-- Main Menu Begin -->
                 <!-- Begin Navigation section -->
-                <nav class="navigation__wrapper">
+<!--                <nav class="navigation__wrapper">
                     <div class="container">
                         <div class="row">
                             <div class="col-md-12 col-xs-12 p-0">
@@ -255,32 +255,22 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                             </li>
                                             <li class="">
                                                 <a href="javascript:;">Regional Centres</a> 
-                                            </li>
-<!--                                            <li class="dropdown">
-                                                <a href="javascript:;">Important Links</a>
-                                                <ul class="sub-menu"> 
-                                                    <li class="">
-                                                        <a href="/registration/locate-study-center" target="_blank"> 
-                                                            Search
-                                                        </a> 
-                                                    </li> 
-                                                    <li class="">
-                                                        <a href="" > 
-                                                            Academic Prospective
-                                                        </a> 
-                                                    </li> 
-                                                </ul>
-                                            </li>-->
+                                            </li> 
                                         </ul>
                                     </div> 
                                 </div>
                             </div>
                         </div>
                     </div>
-                </nav>
+                </nav>-->
                 <!-- End Navigation section --> 
                 <!-- Main Menu end -->
                 <div class="streams__wrapper-banner">
+                    <div class="banner--item">
+                        <figure>
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-1V3.jpg" class="img-fluid">
+                        </figure>
+                    </div>
                     <div class="banner--item">
                         <figure>
                             <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-1V2.jpg" class="img-fluid">
