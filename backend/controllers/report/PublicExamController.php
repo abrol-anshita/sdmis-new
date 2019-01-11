@@ -32,122 +32,75 @@ class PublicExamController extends \backend\controllers\AdminController
         return parent::beforeAction($action);
     }
 
-    public function actionIndex()
+    public function actionRecheckReport()
     {
         $model = new \common\models\report\AccountSearchForm;
-        if ($this->regionalCode !== NULL) {
-            $model->regional_code = $this->regionalCode;
+        $model->load(Yii::$app->request->queryParams);
+        if(!empty($model->regional_code)){
+            $this->regionalCode = $model->regional_code;
         }
-        $dataProvider = $model->search(Yii::$app->request->queryParams);
+        $secondary = \common\models\Course::SECONDARY;
+        $srSecondary = \common\models\Course::SENIOR_SECONDARY;
+        $selectParams = [
+            'subject.name', 'student.enrollment_no',
+            new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional"),
+            new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
+        ];
 
-        return $this->render('index', [
+        $query = \common\models\Student::find()
+                ->select($selectParams)
+                ->innerJoin('regional', 'regional.code = student.regional_code')
+                ->innerJoin('student_recheck_subject', 'student_recheck_subject.student_id = student.id')
+                ->innerJoin("(SELECT student_fee.id fees_id, student_id FROM student_fee JOIN student_fee_detail  ON (student_fee.id = student_fee_detail.student_fees_id )
+                    WHERE `component_type` = 3 AND unit_rate = 300 AND module = 'RECHECK_FEE' AND `status` = 1) sf", 'sf.student_id = student.id'
+                )
+                ->innerJoin('subject', 'student_recheck_subject.subject_code = subject.code')
+                ->where('student_recheck_subject.type = :type', [':type' => \common\models\StudentRecheckSubject::TYPE_RECHECK])
+                ->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM])
+                ->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
+        if (!empty($this->regionalCode)) {
+            $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regionalCode]);
+        }
+        $report = $query->asArray()->all();
+        return $this->render('_recheck-report', [
                     'model' => $model,
-                    'accounts' => $dataProvider]);
-    }
-
-    public function actionRegistration()
-    {
-        $selectParams = [
-            'student.stream_code', 'student.block_code',
-            new \yii\db\Expression("(CASE WHEN student_fee.module = 'REGISTRATION' THEN 'ACADEMIC_FEE' END) feeType"),
-            new \yii\db\Expression("COUNT(CASE WHEN student_fee.module = 'REGISTRATION' THEN student_id END) totalStudent"),
-            new \yii\db\Expression("SUM(CASE WHEN student_fee.module = 'REGISTRATION' THEN total_fee END) amount"),
-        ];
-
-        $report = \common\models\Student::find()
-                ->select($selectParams)
-                ->innerJoin('student_fee', 'student_fee.student_id = student.id')
-                ->where('student.pay_status = :payStatus', [':payStatus' => \common\models\Student::PAY_STATUS_PAID])
-                ->andWhere(['IN', 'student.application_status', [\common\models\Student::APPLICATION_STATUS_APPROVED, \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]])
-                ->groupBy(['student.stream_code', 'student.block_code'])
-                ->asArray()
-                ->all();
-        
-        return $this->render('registration', ['reports' => $report]);
-    }
-
-    public function actionExamFee()
-    {
-        $selectParams = [
-            'student.stream_code', 'student.block_code',
-            new \yii\db\Expression("(CASE WHEN student_fee.module = 'EXAM_FEE' THEN 'EXAM_FEES' END) feeType"),
-            new \yii\db\Expression("COUNT(CASE WHEN student_fee.module = 'EXAM_FEE' THEN student_id END) totalStudent"),
-            new \yii\db\Expression("SUM(CASE WHEN student_fee.module = 'EXAM_FEE' THEN total_fee END) amount"),
-        ];
-
-        $report = \common\models\Student::find()
-                ->select($selectParams)
-                ->innerJoin('student_fee', 'student_fee.student_id = student.id')
-                ->where('student.pay_status = :payStatus', [':payStatus' => \common\models\Student::PAY_STATUS_PAID])
-                ->andWhere(['IN', 'student.application_status', [\common\models\Student::APPLICATION_STATUS_APPROVED, \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]])
-                ->groupBy(['student.stream_code', 'student.block_code'])
-                ->asArray()
-                ->all();
-        
-        return $this->render('exam-fee', ['reports' => $report]);
-    }
-
-    public function actionEservice()
-    {
-        $selectParams = [
-            'eservice.id As eservice_id', 'eservice.title As eservice_name',
-            new \yii\db\Expression("COUNT(se.student_id) totalStudent"),
-            new \yii\db\Expression("SUM(CASE WHEN sf.module = 'E_SERVICES' THEN sf.total_fee END) amount"),
-        ];
-
-        $report = \common\models\Eservice::find()
-                ->select($selectParams)
-                ->innerJoin('student_eservice se', 'se.eservice_id = eservice.id')
-                ->innerJoin('student_fee sf', 'se.student_fees_id = sf.id')
-                ->groupBy("eservice.id, eservice.title")
-                ->asArray()
-                ->all();
-
-        return $this->render('eservice', ['reports' => $report]);
-    }
-
-    public function actionRecheck()
-    {
-        $selectParams = [
-            'student.stream_code', 'student.block_code',
-            new \yii\db\Expression("(CASE WHEN student_fee.module = 'RECHECK_FEE' THEN 'RECHECK_FEE' END) feeType"),
-            new \yii\db\Expression("COUNT(CASE WHEN student_fee.module = 'RECHECK_FEE' THEN student_id END) totalStudent"),
-            new \yii\db\Expression("SUM(CASE WHEN student_fee.module = 'RECHECK_FEE' THEN total_fee END) amount"),
-        ];
-
-        $report = \common\models\Student::find()
-                ->select($selectParams)
-                ->innerJoin('student_fee', 'student.id = student_fee.student_id')
-                ->where('student.pay_status = :payStatus', [':payStatus' => \common\models\Student::PAY_STATUS_PAID])
-                ->andWhere(['IN', 'application_status', [\common\models\Student::APPLICATION_STATUS_APPROVED, \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]])
-                ->groupBy(['student.stream_code', 'student.block_code'])
-                ->asArray()
-                ->all();
-        
-        return $this->render('recheck', ['reports' => $report]);
-        
+                    'reports' => $report
+        ]);
     }
     
-    public function actionTmaFee()
+    public function actionReEvalReport()
     {
+        $model = new \common\models\report\AccountSearchForm;
+        $model->load(Yii::$app->request->queryParams);
+        if(!empty($model->regional_code)){
+            $this->regionalCode = $model->regional_code;
+        }
+        $secondary = \common\models\Course::SECONDARY;
+        $srSecondary = \common\models\Course::SENIOR_SECONDARY;
         $selectParams = [
-            'student.stream_code', 'student.block_code',
-            new \yii\db\Expression("(CASE WHEN student_fee.module = 'TMA_FEE' THEN 'TMA_FEE' END) feeType"),
-            new \yii\db\Expression("COUNT(CASE WHEN student_fee.module = 'TMA_FEE' THEN student_id END) totalStudent"),
-            new \yii\db\Expression("SUM(CASE WHEN student_fee.module = 'TMA_FEE' THEN total_fee END) amount"),
+            'subject.name', 'student.enrollment_no',
+            new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional"),
+            new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
         ];
-        
 
-        $report = \common\models\Student::find()
+        $query = \common\models\Student::find()
                 ->select($selectParams)
-                ->innerJoin('student_fee', 'student.id = student_fee.student_id')
-                ->where('student.pay_status = :payStatus', [':payStatus' => \common\models\Student::PAY_STATUS_PAID])
-                ->andWhere(['IN', 'application_status', [\common\models\Student::APPLICATION_STATUS_APPROVED, \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]])
-                ->groupBy(['student.stream_code', 'student.block_code'])
-                ->asArray()
-                ->all();
-        
-        return $this->render('tma-fee', ['reports' => $report]);
+                ->innerJoin('regional', 'regional.code = student.regional_code')
+                ->innerJoin('student_recheck_subject', 'student_recheck_subject.student_id = student.id')
+                ->innerJoin("(SELECT student_fee.id fees_id, student_id FROM student_fee JOIN student_fee_detail  ON (student_fee.id = student_fee_detail.student_fees_id )
+                    WHERE `component_type` = 4 AND unit_rate = 800 AND module = 'RECHECK_FEE' AND `status` = 1) sf", 'sf.student_id = student.id'
+                )
+                ->innerJoin('subject', 'student_recheck_subject.subject_code = subject.code')
+                ->where('student_recheck_subject.type = :type', [':type' => \common\models\StudentRecheckSubject::TYPE_REVALUATE])
+                ->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM])
+                ->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
+        if (!empty($this->regionalCode)) {
+            $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regionalCode]);
+        }
+        $report = $query->asArray()->all();
+        return $this->render('_re-eval-report', [
+                    'model' => $model,
+                    'reports' => $report
+        ]);
     }
-
 }
