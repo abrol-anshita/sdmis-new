@@ -10,6 +10,7 @@ $this->params['breadcrumbs'][] = ['label' => $this->title];
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
 $this->registerJs('PcpController.batch();');
+$this->registerJs('PcpController.calendar();');
 ?>
 <div class="page__bar">
 <div class="container">
@@ -119,7 +120,7 @@ $this->registerJs('PcpController.batch();');
                                             [
                                                 'header' => 'ACTION',
                                                 'class' => 'yii\grid\ActionColumn',
-                                                'template' => '{delete} {add-calendar}',
+                                                'template' => '{delete} {add-calendar} {add-student}',
                                                 'buttons' => [
                                                     'delete' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['modules/study-center/pcp-batch-delete', 'guid' => $model->guid]), [
@@ -132,6 +133,13 @@ $this->registerJs('PcpController.batch();');
                                                             'data-url' => Url::toRoute(['modules/study-center/add-pcp-calendar', 'guid' => $model->guid]),
                                                             'title' => Yii::t('yii', 'Pcp Add Calendar'),
                                                             'class' => 'createCalendarClass'
+                                                        ]);
+                                                    },
+                                                    'add-student' => function ($url, $model, $key) {
+                                                        return Html::a('<i class="fa fa-users"></i>', 'javascript:;', [
+                                                            'data-url' => Url::toRoute(['modules/study-center/add-pcp-student', 'guid' => $model->guid]),
+                                                            'title' => Yii::t('yii', 'Add Student'),
+                                                            'class' => 'addStudentClass'
                                                         ]);
                                                     },
                                                 ],

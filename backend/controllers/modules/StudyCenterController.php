@@ -407,7 +407,7 @@ class StudyCenterController extends StudentController
      */
     public function actionAddPcpStudent($guid) {
 
-        $pcpCalendarModel = $this->__validatePcpCalendarModel(['guid' => $guid], TRUE);
+        $pcpBatchModel = $this->__validatePcpBatchModel(['guid' => $guid], TRUE);
         $studyCenterModel = StudyCenter::findById($this->studyCenterId);
         
         $params = [
@@ -416,8 +416,7 @@ class StudyCenterController extends StudentController
         ];
         
         $model = new \backend\models\PcpBatchStudentForm;
-        $model->pcp_calendar_id = $pcpCalendarModel->id;
-        $model->pcp_batch_id = $pcpCalendarModel->pcp_batch_id;
+        $model->pcp_batch_id = $pcpBatchModel->id;
         
         if (\Yii::$app->request->isPost) {  
             $model->load(\Yii::$app->request->post());
@@ -429,15 +428,22 @@ class StudyCenterController extends StudentController
         }
         
         $totalStudents = \common\models\Student::getStudentsIdsForPcp($params);
-        $batchStudents = \common\models\PcpBatchStudent::findByBatchId($pcpCalendarModel->pcp_batch_id, ['resultCount' => ModelCache::RETURN_ALL]);
+        
+        $pcpBatchParams['blockCode'] = $pcpBatchModel->block_code;
+        $pcpBatchParams['courseCode'] = $pcpBatchModel->course_code;
+        $pcpBatchParams['mediumCode'] = $pcpBatchModel->medium_code;
+        $pcpBatchParams['resultCount'] = ModelCache::RETURN_ALL;
+        $getBatches = \common\models\PcpBatch::findBySubjectCode($pcpBatchModel->subject_code, $pcpBatchParams);
+        $batchIds = \yii\helpers\ArrayHelper::map($getBatches, 'id', 'id');
+        $batchStudents = \common\models\PcpBatchStudent::findByBatchIds($batchIds, ['resultCount' => ModelCache::RETURN_ALL]);
         
         $studentList = \yii\helpers\ArrayHelper::map($totalStudents, 'id', 'name');
-        $batchList = \yii\helpers\ArrayHelper::map($batchStudents, 'student_id', 'pcp_calendar_id');
+        $batchList = \yii\helpers\ArrayHelper::map($batchStudents, 'student_id', 'pcp_batch_id');
         
         $pendingStudents = $selectedStudents = [];
         foreach ($studentList as $studentId => $studentName) {
             if(\yii\helpers\ArrayHelper::keyExists($studentId, $batchList)) {
-                if($batchList[$studentId] == $pcpCalendarModel->id) {
+                if($batchList[$studentId] == $pcpBatchModel->id) {
                     $selectedStudents[$studentId] = $studentName;
                 }
             }

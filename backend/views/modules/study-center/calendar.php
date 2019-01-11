@@ -9,7 +9,6 @@ $this->title = 'PCP Manager';
 $this->params['breadcrumbs'][] = ['label' => $this->title];
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
-$this->registerJs('PcpController.calendar();');
 ?>
 <div class="page__bar">
 <div class="container">
@@ -139,21 +138,14 @@ $this->registerJs('PcpController.calendar();');
                                             [
                                                 'header' => 'ACTION',
                                                 'class' => 'yii\grid\ActionColumn',
-                                                'template' => '{delete} {add-student}',
+                                                'template' => '{delete}',
                                                 'buttons' => [
                                                     'delete' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['modules/study-center/pcp-calendar-delete', 'guid' => $model->guid]), [
                                                             'title' => Yii::t('yii', 'Pcp Batch Delete'),
                                                             'class' => 'delete deleteRecord'
                                                         ]);
-                                                    },
-                                                    'add-student' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-users"></i>', 'javascript:;', [
-                                                            'data-url' => Url::toRoute(['modules/study-center/add-pcp-student', 'guid' => $model->guid]),
-                                                            'title' => Yii::t('yii', 'Add Student'),
-                                                            'class' => 'addStudentClass'
-                                                        ]);
-                                                    },
+                                                    }
                                                 ],
                                                 'headerOptions' => [
                                                     'width' => '15%',

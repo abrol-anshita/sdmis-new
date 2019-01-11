@@ -47,6 +47,10 @@ class PcpBatchStudent extends BasePcpBatchStudent
             $modelAQ->andWhere($tableName . '.pcp_batch_id =:pcpBatchId', [':pcpBatchId' => $params['pcpBatchId']]);
         }
         
+        if (isset($params['pcpBatchIds'])) {
+            $modelAQ->andWhere(['IN', 'pcp_batch_student.pcp_batch_id', $params['pcpBatchIds']]);
+        }
+        
         if (isset($params['pcpCalendarId'])) {
             $modelAQ->andWhere($tableName . '.pcp_calendar_id =:pcpCalendarId', [':pcpCalendarId' => $params['pcpCalendarId']]);
         }
@@ -57,6 +61,11 @@ class PcpBatchStudent extends BasePcpBatchStudent
     public static function findByStudentId($studentId, $params=[])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
+    }
+    
+    public static function findByBatchIds($pcpBatchIds, $params=[])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['pcpBatchIds' => $pcpBatchIds], $params));
     }
     
     public static function findByBatchId($pcpBatchId, $params=[])

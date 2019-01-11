@@ -83,4 +83,9 @@ class PcpBatch extends BasePcpBatch
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCenterId' => $stdudyCenterId], $params));
     }
+    
+    public static function findBySubjectCode($subjectCode, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['subjectCode' => $subjectCode], $params));
+    }
 }
