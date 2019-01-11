@@ -93,9 +93,9 @@ return [
         ]
     ],
     'csc.wallet' => [
-        'clientId' => 'e3aa5a67-ba10-4e6e-a821-501b3f4826d1',
-        'clientSecret' => 'b5Xg7Wv0FRry',
-        'clientToken' => 'TZydhH1rS8gmjZkB',
+        'clientId' => 'fc65ca98-b68c-487d-b41b-90d03045a022',
+        'clientSecret' => 'NLgqhTjdC4rQ',
+        'clientToken' => 'm1n6p2wVt8EfVhAu',
         'responseType' => 'code',
         'productId' => '9920326969',
         'redirectUrl' => $httpProtocol.'://' .$domain.'/payment/csc-connect-response',
