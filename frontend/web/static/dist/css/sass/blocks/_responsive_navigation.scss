@@ -8,7 +8,7 @@
     width: 229px;
     height: $viewportSize;
     display: none;
-    text-align: left; 
+    text-align: left;
     z-index: 99999999;
     visibility: hidden;
     padding: 0px 0px 10px;
@@ -30,16 +30,7 @@
     @media #{$media-ipadPortrait} {
         display: block;
     }
-    &-sideBarRight {
-        display: block;
-        left: auto;
-        right: 0;
-        -webkit-transform: translate3d(100%, 0, 0);
-        -moz-transition: translate3d(100%, 0, 0);
-        -ms-transition: translate3d(100%, 0, 0);
-        -o-transition: translate3d(100%, 0, 0);
-        transform: translate3d(100%, 0, 0);
-    }
+ 
     &.navigation-active {
         visibility: visible;
         -webkit-transform: translate3d(0, 0, 0);
@@ -61,7 +52,7 @@
         -webkit-border-radius: 3px;
         border-radius: 3px;
         .close-text {
-            width: 3em;
+            width: auto;
             float: left;
             height: 1.5em;
             color: $white;
@@ -74,16 +65,16 @@
     }
     &-overlay {
         display: none;
-        background: rgba($black,0.5);
+        background: rgba($zblack,0.5);
         position: fixed;
         @include size(#{$viewportSize});
         top: 0;
-        z-index: 9999;
+        z-index: 10;
     }
     
     /* Begin navigation inner section */
-    .standalone-menu, .sidebar-menu {
-        @include padding-top(60);
+    .standalone-menu {
+        @include padding-top(10); 
         .menu-section {
             li {
                 a {
@@ -91,13 +82,24 @@
                     display: block;
                     @include padding(12 24);
                     position: relative;
-                    border-bottom: 1px solid lighten($blue, 5%); 
+                    border-bottom: 1px solid lighten($blue, 5%);
                     @include transition(all 0.3s ease);
+                    font-size: 14px;
                     .icon {
-                        display: inline-block; 
+                        display: inline-block;
+                        svg {
+                            @include size(10px);
+                            margin-right: 8px;
+                            path {
+                                fill: $white;
+                            }
+                        }
                     }
                     &:hover, &:focus {
-                        color: $skyblue; 
+                        color: $orange;
+                        .icon svg path {
+                            fill: $orange;
+                        }
                     }
                 }
                 &.dropdown {
@@ -105,28 +107,23 @@
                     .arrowIcon {
                         color: $white;
                         position: absolute;
-                        @include size(43px);
+                        @include size(43px); 
                         z-index: 100;
-                        background: lighten($blue, 5%) none repeat scroll 0 0;
+                        background: rgba(86,189,234,0.3) none repeat scroll 0 0;
                         right: 0;
-                        top: 1px;
+                        top: 0px;
                         text-align: center;
                         cursor: pointer;
-                        i {
-                            @include font-size(16);
-                            line-height: 45px; 
+                        i { 
+                            font-size: 16px;
+                            line-height: 48px; 
                         }
                     }
                 }
                 .sub-menu, .sub-sub-menu {
                     display: none;
                 }
-                &.notify, &.menu-icon {
-                    display: none;
-                }
-                &.active {
-                    background: darken($blue , 15%);
-                } 
+                
             }
         }
     }

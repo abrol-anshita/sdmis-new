@@ -1,0 +1,253 @@
+/* Main Navigation section
+================================ */
+.navigation {
+    &__wrapper {
+        background: $blue none repeat scroll 0 0;
+        @include margin-top(10);
+        &-main {
+            display: table;
+            width: $viewportSize;
+        }
+        &-menu {
+            display: table-cell;
+            vertical-align: middle;;
+            width: $viewportSize;
+            &-icon {
+                display: none;
+                @media #{$media-ipadPortrait} {
+                    display: inline-block;
+                    cursor: pointer;
+                    color: $zblack;    
+                    text-transform: uppercase;
+                    float: right;
+                    font-size: 14px;
+                    padding: 12px 12px;
+                }
+                i {
+                    @include font-size(20);
+                    @include padding-left(10px);
+                    margin-left: 4px;
+                }
+                &:hover, &:focus {
+                    background: $darkPink none repeat scroll 0 0;
+                    color: $white;
+                    
+                    i {
+                        color: $white;
+                    }
+                }
+            }
+            > .menu-section { 
+                @media #{$media-ipadPortrait} {
+                    display: none; 
+                } 
+                > li {
+                    display: inline-block;
+                    position: relative;
+                    float: left;
+                    + li {
+                        border-left: 1px solid darken($blue , 5%);
+                        &:hover, &:focus { 
+                            border-left: 1px solid $transparent;
+                        }
+                    }
+                    > a { 
+                        display: block;
+                        font-size: 16px; 
+                        padding: 13px 30px;
+                        @include transition(all 0.3s ease-in-out);
+                        background: $blue none repeat scroll 0 0;
+                        color: $zblack;
+                    }
+                    &.dropdown {
+                        @include transition(all 0.3s ease);
+                        > a { 
+                            &:after {
+                                display: inline-block;
+                                width: 0;
+                                height: 0;
+                                margin-left: .255em;
+                                vertical-align: .255em;
+                                content: "";
+                                border-top: .3em solid;
+                                border-right: .3em solid transparent;
+                                border-left: .3em solid transparent;
+
+                            }
+                        }
+                        &:hover, &:focus {
+                            .sub-menu {
+                                @include opacity(1);
+                                visibility: visible;
+                                top: 48px; 
+                            }
+                        }  
+                    }
+                    &:hover, &:focus { 
+                        a {
+                            color: $white;
+                            background: $darkPink none repeat scroll 0 0;
+                        }
+                        > a, > a:after {
+                            color: $white;
+                        }
+                    }
+                    
+                    /* Begin submenu style */
+                    .sub-menu, .sub-sub-menu, .sub-sub-sub-menu, .sub-sub-sub-sub-menu, .sub-sub-sub-sub-sub-menu, .sub-sub-sub-sub-sub-sub-menu {
+                        position: absolute;
+                        top: 70px;
+                        left: 0;
+                        background: $darkBlue2 none repeat scroll 0 0; 
+                        width: 240px;
+                        @include opacity(0); 
+                        visibility: hidden;
+                        z-index: 10;
+                        @include transition(all 0.3s ease); 
+                        li {
+                            position: relative;
+                            a {
+                                display: block;
+                                border-top: 1px solid rgba(0,0,0,0.2);
+                                background: $darkBlue2 none repeat scroll 0 0; 
+                                @include padding(15 13);
+                                font-size: 14px;
+                                
+                                color: $white;
+                                @include transition(all 0.3s ease);
+                                .icon {
+                                    display: inline-block;
+                                    svg {
+                                        @include size(10);
+                                        margin-right: 8px;
+                                        path {
+                                            fill: $white;
+                                        }
+                                    }
+                                }
+                                &:hover, &:focus {
+                                    color: $darkPink;
+                                    @include padding(15 13 15 25); 
+                                    .icon svg path {
+                                        fill: $orange;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    .sub-sub-menu {
+                        left: 240px;
+                        top: 20px;
+                        border-left: 2px solid rgba(0,0,0,0.2);
+                    }
+                    .sub-sub-sub-menu {
+                        left: 240px;
+                        top: 20px;
+                        border-left: 2px solid rgba(0,0,0,0.2);
+                    }
+                    .sub-sub-sub-sub-menu {
+                        left: 240px;
+                        top: 20px;
+                        border-left: 2px solid rgba(0,0,0,0.2);
+                    }
+                    .sub-sub-sub-sub-sub-menu {
+                        left: 200px;
+                        top: 20px;
+                        border-left: 2px solid rgba(0,0,0,0.2);
+                    }
+                    .sub-sub-sub-sub-sub-menu {
+                        left: 240px;
+                        top: 20px;
+                        border-left: 2px solid rgba(0,0,0,0.2);
+                    }
+                    .sub-sub-sub-sub-sub-sub-menu {
+                        left: 240px;
+                        top: 20px;
+                        border-left: 2px solid rgba(0,0,0,0.2);
+                    }
+                    .sub-menu {
+                        li {
+                            &.dropdown {
+                                > a {
+                                    &:after {
+                                        content:'\f105';
+                                        font-family: $iconfont;
+                                        color: $white;
+                                        @include font-size(16);
+                                        @include padding-left(8px);
+                                        @include transition(all 0.3s ease);
+                                        float: right;
+                                    }
+                                }
+                                &:hover, &:focus {
+                                    .sub-sub-menu,  {
+                                        @include opacity(1);
+                                        visibility: visible;
+                                        top: 0px;
+                                    }
+                                }
+                                .sub-sub-menu {
+                                    li {
+                                        &.dropdown {
+                                            &:hover, &:focus {
+                                                .sub-sub-sub-menu,  {
+                                                    @include opacity(1);
+                                                    visibility: visible;
+                                                    top: 0px;
+                                                    left: 198px;
+                                                }
+                                            }
+
+                                            .sub-sub-sub-menu,  {
+                                                li {
+                                                    &.dropdown {
+                                                        &:hover, &:focus {
+                                                            .sub-sub-sub-sub-menu,  {
+                                                                @include opacity(1);
+                                                                visibility: visible;
+                                                                top: 0px;
+                                                                left: 198px;
+                                                            }
+                                                        }
+                                                        .sub-sub-sub-sub-menu {
+                                                            li {
+                                                                &.dropdown {
+                                                                    &:hover, &:focus {
+                                                                        .sub-sub-sub-sub-sub-menu  {
+                                                                            @include opacity(1);
+                                                                            visibility: visible;
+                                                                            top: 0px;
+                                                                            left: 198px;
+                                                                        }
+                                                                    }
+                                                                    .sub-sub-sub-sub-sub-menu {
+                                                                        li {
+                                                                            &.dropdown {
+                                                                                &:hover, &:focus {
+                                                                                    .sub-sub-sub-sub-sub-sub-menu  {
+                                                                                        @include opacity(1);
+                                                                                        visibility: visible;
+                                                                                        top: 0px;
+                                                                                        left: 198px;
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } 
+                }
+            }
+        } 
+    }
+}

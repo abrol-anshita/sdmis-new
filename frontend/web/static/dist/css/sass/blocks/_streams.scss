@@ -366,6 +366,25 @@
     
     &-banner {
         @include margin(10 0);
+        
+        .slick-dots {
+            bottom: 15px;
+            
+            li {
+                width: 20px;
+                height: 20px;
+                border-radius: 100%;  
+                background: rgba(255,255,255,0.3) none repeat scroll 0 0;
+                
+                &:hover {
+                    background: rgba(251,77,102,0.6) none repeat scroll 0 0;
+                }
+                
+                &.slick-active {
+                    background: rgba(251,77,102,0.9) none repeat scroll 0 0;
+                }
+            }
+        }
     }
     
     &-stream {
