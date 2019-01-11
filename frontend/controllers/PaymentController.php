@@ -1754,7 +1754,7 @@ class PaymentController extends HomeController
             throw new AppException("Sorry, Invalid csc detail.");
         }
         
-        $studentFees = StudentFee::getStudentFees();
+        $studentFees = StudentFee::getStudentFees($this->studentId);
         if(empty($studentFees) || empty($studentFees['totalFees'])){
             throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
         }
@@ -1805,7 +1805,8 @@ class PaymentController extends HomeController
             'merchant_txn' => $orderId,
             'param_1' => $this->_studentModel->name
         ];
-
+        
+        $this->cscObj->set_params($requestedParams);
         $encText = $this->cscObj->get_parameter_string();
         $frac = $this->cscObj->get_fraction();
 
