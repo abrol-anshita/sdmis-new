@@ -1,0 +1,169 @@
+<?php
+$searchParams = Yii::$app->request->queryParams;
+
+$form = \yii\bootstrap\ActiveForm::begin([
+            'id' => 'accountSearchForm',
+            'action' => \yii\helpers\Url::toRoute(['report/account/index']),
+            'method' => 'GET',
+        ]);
+?>
+<div class="filters-wrapper" <?= (isset($searchParams['AccountSearchForm']) && !empty($searchParams['AccountSearchForm'])) ? "style='display:block;'" : "" ?>>
+    <ul>
+        <li>
+            <?=
+            $form->field($model, 'from_date')->textInput([
+                'placeholder' => 'From Date',
+                'class' => 'from_date',
+                'autocomplete' => 'off'
+            ])->label(FALSE)
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'to_date')->textInput([
+                'placeholder' => 'To Date',
+                'class' => 'to_date',
+                'autocomplete' => 'off'
+            ])->label(FALSE)
+            ?>
+        </li>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()):?>
+            <li>
+                <?=
+                    $form->field($model, 'regional_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
+                    )->label(FALSE);
+                ?>
+            </li>
+        <?php endif;?>
+        <li>
+            <?=
+                $form->field($model, 'course_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
+                )->label(FALSE);
+            ?>
+        </li>
+        
+        <li>
+            <?=
+                $form->field($model, 'account_head', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                common\models\report\AccountSearchForm::accountHeadList(), ['class' => 'chzn-select', 'prompt' => 'Select Account Head']
+                )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'type', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        [
+                    common\models\Transaction::PAYMENT_TYPE_UBI => 'UBI',
+                    common\models\Transaction::PAYMENT_TYPE_IDBI => 'IDBI',
+                    common\models\Transaction::PAYMENT_TYPE_HDFC => 'HDFC'
+                        ], ['class' => 'chzn-select', 'prompt' => 'Select Payment Type']
+                )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'gender', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            [
+                        'male' => 'Male',
+                        'female' => 'Female',
+                            ], ['class' => 'chzn-select', 'prompt' => 'Select Gender']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'disablity', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        [
+                    '1' => 'Yes',
+                    '2' => 'No',
+                        ], ['class' => 'chzn-select', 'prompt' => 'Select Disablity']
+                )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'group_by_month', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            ['No', 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Group By Month']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'group_by_course', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            ['No', 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Group By Course']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'group_by_regional', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        ['No', 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Group By Regional Center']
+                )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'group_by_payment', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        ['No', 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Group By Payment Type']
+                )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'group_by_account_head', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        ['No', 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Group By Account Head']
+                )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'group_by_gender', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        ['No', 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Group By Gender']
+                )->label(FALSE);
+            ?>
+        </li>
+        <li class="action-button">
+            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
+        </li>
+    </ul>
+</div>
+<?php \yii\bootstrap\ActiveForm::end(); ?>
+
