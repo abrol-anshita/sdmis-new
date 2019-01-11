@@ -243,6 +243,11 @@ class AdminSidebarWidget extends Widget
                     'url' => Url::toRoute(['/auth/study-center-wise-report']),
                     'name' => 'Study Center Wise',
                     'target' => '_blank',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/report/public-exam/recheck-report']),
+                    'name' => 'Recheck/Re-eval Report',
                 ]
             ],
         ];
@@ -724,6 +729,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/auth/study-center-wise-report']),
                         'name' => 'Study Center Wise',
                         'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/recheck-report']),
+                        'name' => 'Recheck/Re-eval Report',
                     ]
                 ]
             ],
@@ -844,6 +854,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/report/account']),
                         'name' => 'Accounts',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/recheck-report']),
+                        'name' => 'Recheck/Re-eval Report',
                     ]
                 ]
             ],
