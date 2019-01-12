@@ -160,16 +160,13 @@ class StudentEservice extends BaseStudentEservice
         }
     }
 
-    public static function addSubjects($subjectCodes, $studentId)
+    public static function addSubjects($subjectCode, $studentId)
     {
-        $newSubjectsCount = count($subjectCodes);
-        self::isEligibleForAddSubjectOrToc($studentId, $newSubjectsCount, Eservice::ADD_SUBJECT);
-        foreach ($subjectCodes as $subjectCode) {
-            $data = array();
-            $data['studentId'] = $studentId;
-            $data['subjectCode'] = $subjectCode;
-            StudentSubject::saveRecord($data);
-        }
+        self::isEligibleForAddSubjectOrToc($studentId, Eservice::ADD_SUBJECT);
+        $data = array();
+        $data['studentId'] = $studentId;
+        $data['subjectCode'] = $subjectCode;
+        StudentSubject::saveRecord($data);
     }
 
     public static function changeSubjects($model, $studentId)
@@ -199,7 +196,7 @@ class StudentEservice extends BaseStudentEservice
                         'resultFormat' => 'object'
                     ]);
         
-        self::isEligibleForAddSubjectOrToc($studentId, 1, Eservice::ADD_TOC);
+        self::isEligibleForAddSubjectOrToc($studentId, Eservice::ADD_TOC);
         
         if (isset($metaData->previous_board)) {
             $student->previous_board = $metaData->previous_board;
@@ -618,7 +615,7 @@ class StudentEservice extends BaseStudentEservice
         return $temp;
     }
     
-    public static function isEligibleForAddSubjectOrToc($studentId, $newSubjectsCount, $eserviceType){
+    public static function isEligibleForAddSubjectOrToc($studentId,  $eserviceType){
         $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($studentId);
         $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($studentId);
         $studentModel = \common\models\Student::findById($studentId, [
@@ -636,8 +633,8 @@ class StudentEservice extends BaseStudentEservice
         }
         $tocSubjectsCount = count($previousSubjects);
         $existingSubjectsCount = count($alreadyRegisteredSubjects);
-        $totalSubjects = $newSubjectsCount + $existingSubjectsCount + $tocSubjectsCount;
-        if($totalSubjects > $courseMaxSubjects){
+        $totalSubjects =  $existingSubjectsCount + $tocSubjectsCount;
+        if($totalSubjects >= $courseMaxSubjects){
             throw new \components\exceptions\AppException("Can't be approved as already applied for Maximum subjects !!", 403);
         }
         

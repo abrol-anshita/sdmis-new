@@ -348,8 +348,8 @@ class StudentEserviceController extends AdminController
         }
 
         if ($model->eservice_id == \common\models\Eservice::ADD_SUBJECT) {
-            $subjectCodes[] = $model->updated_details;
-            StudentEservice::addSubjects($subjectCodes, $model->student_id);
+            $subjectCode = $model->updated_details;
+            StudentEservice::addSubjects($subjectCode, $model->student_id);
         }
 
         if ($model->eservice_id == \common\models\Eservice::CHANGE_SUBJECT) {
