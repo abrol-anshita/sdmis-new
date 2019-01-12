@@ -9,11 +9,8 @@ use Yii;
  *
  * @property int $id
  * @property int $transaction_id
- * @property string $type
- * @property string $unit_amount
- * @property int $no_of_unit
- * @property string $total_amount
- * @property string $description
+ * @property string $request_data
+ * @property string $response_data
  * @property int $created_on
  *
  * @property Transaction $transaction
@@ -35,10 +32,8 @@ class TransactionDetail extends \yii\db\ActiveRecord
     {
         return [
             [['id', 'transaction_id'], 'required'],
-            [['id', 'transaction_id', 'no_of_unit', 'created_on'], 'integer'],
-            [['unit_amount', 'total_amount'], 'number'],
-            [['description'], 'string'],
-            [['type'], 'string', 'max' => 100],
+            [['id', 'transaction_id', 'created_on'], 'integer'],
+            [['request_data', 'response_data'], 'string'],
             [['id'], 'unique'],
             [['transaction_id'], 'exist', 'skipOnError' => true, 'targetClass' => Transaction::className(), 'targetAttribute' => ['transaction_id' => 'id']],
         ];
@@ -52,11 +47,8 @@ class TransactionDetail extends \yii\db\ActiveRecord
         return [
             'id' => Yii::t('app', 'ID'),
             'transaction_id' => Yii::t('app', 'Transaction ID'),
-            'type' => Yii::t('app', 'Type'),
-            'unit_amount' => Yii::t('app', 'Unit Amount'),
-            'no_of_unit' => Yii::t('app', 'No Of Unit'),
-            'total_amount' => Yii::t('app', 'Total Amount'),
-            'description' => Yii::t('app', 'Description'),
+            'request_data' => Yii::t('app', 'Request Data'),
+            'response_data' => Yii::t('app', 'Response Data'),
             'created_on' => Yii::t('app', 'Created On'),
         ];
     }

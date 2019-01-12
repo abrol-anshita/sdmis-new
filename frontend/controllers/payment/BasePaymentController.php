@@ -6,6 +6,7 @@ use Yii;
 use common\models\Transaction;
 use common\models\StudentFee;
 use common\models\Stream;
+use components\exceptions\AppException;
 
 /**
  * Description of BasePaymentController
@@ -19,8 +20,14 @@ class BasePaymentController extends frontend\controllers\AppController
     protected $_studentModel = null;
     protected $module = null;
     protected $integration = null; //payu,csc,icici
+    protected $paymentMethod = null;
     private $obj;
     private $sessionKey = '_payment';
+    
+    const GATEWAY_PAYU = 'payu';
+    const GATEWAY_CSC = 'csc';
+    const GATEWAY_ICICI = 'icici';
+    
 
     public function beforeAction($action)
     {
@@ -36,17 +43,47 @@ class BasePaymentController extends frontend\controllers\AppController
     public function actionRequest()
     {
         if ($this->module === StudentFee::MODULE_REGISTRATION) {
-            $this->__initTransaction($this->module);
+            
+            $this->_validateAdmission();
+            $data = $this->getStudentFeeIdAndAmount($this->module);
+            $this->__initTransaction($data['id'], $data['total_fee'], $this->module);
         }
         elseif ($this->module === StudentFee::MODULE_SHORT_FEE) {
-            $this->__initTransaction($this->module);
+            $data = $this->getStudentFeeIdAndAmount($this->module);
+            $this->__initTransaction($data['id'], $data['total_fee'], $this->module);
         }
+    }
+
+    public function actionResponse($postParams = null)
+    {
+        $responseTransactionId = null;
+        $sessionTransaction = $this->getTransaction();
+        try {
+            if ($this->integration === self::GATEWAY_PAYU) {
+                $responseTransactionId = isset($postParams["txnid"]) ? $postParams["txnid"] : null;
+                if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
+                    throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+                }
+                $this->__responseTransaction($responseTransactionId, $postParams['status'], $postParams);
+            }
+            elseif ($this->integration === self::GATEWAY_CSC) {
+                
+            }
+        }
+        catch (\Exception $ex) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        }
+
+        return $this->render('thank-you', [
+                    'transactionId' => $responseTransactionId,
+                    'studentModel' => $this->_studentModel
+        ]);
     }
 
     protected function __initTransaction($studentFeeId, $amount, $params = [])
     {
-
-        if ($this->integration === 'payu') {
+        $this->__initPaymentClient($this->paymentMethod);
+        if ($this->integration === self::GATEWAY_PAYU) {
 
             $transactionModel = new Transaction;
             $orderId = $transactionModel->createTransactionId();
@@ -71,17 +108,17 @@ class BasePaymentController extends frontend\controllers\AppController
             // Create Order In Table while generate transaction
             $transactionData = [
                 'transaction_id' => $orderId,
-                'type' => $params['paymentMethod'],
+                'type' => $this->paymentMethod,
                 'student_fees_id' => $studentFeeId,
                 'student_id' => $this->_studentModel->id,
                 'status' => Transaction::TYPE_STATUS_FOR_CREATED,
-                'amount' => $params['amount'],
+                'amount' => $amount,
                 'requested_data' => \yii\helpers\Json::encode($requestedParams)
             ];
 
             $transactionId = $transactionModel->createTransaction($transactionData);
             if (!$transactionId) {
-                throw new \components\exceptions\AppException("Sorry, While processing payment has been raise error. Please try again.");
+                throw new AppException("Sorry, While processing payment has been raise error. Please try again.");
             }
 
             $this->clearTransaction();
@@ -96,19 +133,62 @@ class BasePaymentController extends frontend\controllers\AppController
         }
     }
 
+    private function __responseTransaction($transactionId, $status, $responseParams =[])
+    {
+        $transactionModel = Transaction::findById($transactionId, [
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if (empty($transactionModel)) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        }
+
+        $transaction = \Yii::$app->db->beginTransaction();
+
+        try {
+
+            $transStatus = Transaction::TYPE_STATUS_FAILED;
+            if ($status == Transaction::PAYMENT_SUCCESS) {
+                $this->setSuccessMessage('Payment has been recieved successfully.');
+                $transStatus = Transaction::TYPE_STATUS_PAID;
+                $transactionModel->is_consumed = Transaction::IS_CONSUMED_YES;
+                if ($this->integration == self::GATEWAY_PAYU) {
+                    $transactionModel->gateway_id = $responseParams['mihpayid'];
+                }
+            }
+            else {
+                $this->setErrorMessage('Payment declined by gateway due to cancelation or some error. please try again.');
+            }
+
+            $transactionModel->response_amount = $responseParams['amount'];
+            $transactionModel->status = $transStatus;
+            if ($transactionModel->save()) {
+                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionId,[
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                
+                if($transactionDetails !== null) {
+                   $transactionDetails->response_data =  \yii\helpers\Json::encode($responseParams);
+                   $transactionDetails->save(true, ['response_data']);
+                }
+                
+                $transaction->commit();
+                if ($transactionModel->status == Transaction::TYPE_STATUS_PAID) {
+                    //After Success Payment Perform some action
+                }
+            }
+            
+            $this->clearTransaction();
+        }
+        catch (Exception $ex) {
+            $transaction->rollBack();
+            $this->clearTransaction();
+            throw new AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
+        }
+    }
+
     protected function _validateAdmission()
     {
-        $studentFees = \common\models\StudentFee::getStudentFees($this->studentId);
-        $postParams = Yii::$app->request->post();
-
-        if (empty($studentFees) || empty($studentFees['totalFees'])) {
-            throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
-        }
-
-        if (empty($postParams['paymentMethod'])) {
-            throw new AppException('Before payment please select a payment method.');
-        }
-
         if ($this->_studentModel->stream_code < Stream::STREAM_3CODE) {
             \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId, $this->_studentModel->stream_code, $this->_studentModel->block_code);
         }
@@ -129,13 +209,13 @@ class BasePaymentController extends frontend\controllers\AppController
             throw new AppException('Sorry, Payment for stream 2 is now closed.');
         }
     }
-
+    
     private function __initPaymentClient($paymentMethod)
     {
-        if ($this->integration === 'payu') {
+        if ($this->integration === self::GATEWAY_PAYU) {
             $this->_setPayuConfig($paymentMethod);
         }
-        else if ($this->integration === 'csc') {
+        else if ($this->integration === self::GATEWAY_CSC) {
             $this->_setCscConfig($paymentMethod);
         }
     }
@@ -184,6 +264,27 @@ class BasePaymentController extends frontend\controllers\AppController
         }
         \Yii::$app->session->set($this->sessionKey, $data);
         return true;
+    }
+    
+    public function getTransaction()
+    {
+        if (\Yii::$app->session->has($this->sessionKey)) {
+            return \Yii::$app->session->get($this->sessionKey);
+        }
+        return [];
+    }
+    
+    protected function getStudentFeeIdAndAmount($module)
+    {
+        $model = StudentFee::findByStudentId($this->studentId, [
+                    'module' => $module,
+        ]);
+
+        if (empty($model)) {
+            throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
+        }
+
+        return $model;
     }
 
 }

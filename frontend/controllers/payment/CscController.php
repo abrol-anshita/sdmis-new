@@ -10,5 +10,5 @@ use Yii;
  */
 class CscController extends BasePaymentController
 {
-    protected $csc = true;
+    protected $integration = 'csc';
 }

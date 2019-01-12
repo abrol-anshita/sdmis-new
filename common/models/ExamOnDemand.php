@@ -391,10 +391,6 @@ class ExamOnDemand extends BaseExamOnDemand {
         $examSubjectCodes = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
         $result = array_diff($mainSubjectCodes, $examSubjectCodes);
         
-//        if (!empty($result)) {
-//            throw new \components\exceptions\AppException('Please select exam dates for all your subjects');
-//        }
-        
         if($studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES){
             $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['existing.learner.exam.date']));
         }else{

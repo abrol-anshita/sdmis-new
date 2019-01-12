@@ -3,6 +3,7 @@
 namespace frontend\controllers\payment;
 
 use Yii;
+use components\exceptions\AppException;
 
 /**
  * Description of PayuController
@@ -12,9 +13,14 @@ use Yii;
 class PayuController extends BasePaymentController
 {
 
+    protected $integration = 'payu';
+
     public function beforeAction($action)
     {
-        $this->integration = 'payu';
+        $this->paymentMethod = Yii::$app->request->post('paymentMethod');
+        if (empty($this->paymentMethod) && \yii\helpers\ArrayHelper::isIn($action->id, ['admission', 'recheck', 're-appear', 'tma'])) {
+            throw new AppException('Before payment please select a payment method.');
+        }
         return parent::beforeAction($action);
     }
 
@@ -41,7 +47,15 @@ class PayuController extends BasePaymentController
         $this->module = \common\models\StudentFee::MODULE_TMA_FEE;
         return parent::actionRequest();
     }
-    
-    //public function action
+
+    public function actionResponse()
+    {
+        $postParams = Yii::$app->request->post();
+        if (empty($postParams)) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        }
+        
+        return parent::actionResponse($postParams);
+    }
 
 }

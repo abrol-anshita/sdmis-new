@@ -10,5 +10,5 @@ use Yii;
  */
 class IciciController extends BasePaymentController
 {
-    protected $icici = true;
+    protected $integration = 'icici';
 }

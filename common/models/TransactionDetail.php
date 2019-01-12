@@ -8,7 +8,7 @@ use common\models\base\TransactionDetail as BaseTransactionDetail;
 /**
  * Description of Transaction Detail
  *
- * @author Ravi
+ * @author Pawan Kumar
  */
 class TransactionDetail extends BaseTransactionDetail
 {
@@ -23,6 +23,34 @@ class TransactionDetail extends BaseTransactionDetail
                 ],
             ],
         ];
+    }
+
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName . '.*');
+        }
+
+        if (isset($params['id'])) {
+            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        }
+
+        if (isset($params['transactionId'])) {
+            $modelAQ->andWhere($tableName . '.transaction_id =:transactionId', [':transactionId' => $params['transactionId']]);
+        }
+
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+
+    public static function findByTransactionId($transactionId, $params =[])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['transactionId' => $transactionId], $params));
     }
 
 }
