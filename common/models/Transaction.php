@@ -194,11 +194,11 @@ class Transaction extends BaseTransaction
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['type' => $type], $params));
     }
 
-    public function createTransactionId($perfix)
+    public function createTransactionId()
     {
         while (true)
         {
-            $transactionId = $perfix . '_' . rand(10000, 99999999);
+            $transactionId = substr(hash('sha256', mt_rand() . microtime()), 0, 20);;
             $exists = Transaction::find()->where('transaction_id = :transactionId ', [':transactionId' => $transactionId])->exists();
             if (!$exists) {
                 break;

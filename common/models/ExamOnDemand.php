@@ -369,8 +369,9 @@ class ExamOnDemand extends BaseExamOnDemand {
     public static function checkStudentExamSubjects($studentId) 
     {
         $studentModel = Student::findById($studentId, [
-            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
+        
         $subjects = StudentSubject::findByStudentId($studentId, [
                     'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
