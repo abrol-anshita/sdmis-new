@@ -43,6 +43,7 @@ class EserviceController extends AppController
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         $eserviceModel = $this->_validateEservice($guid, [Eservice::ADD_SUBJECT]);
+        
         $model = new \common\models\Eservice;
         
         $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
@@ -66,6 +67,13 @@ class EserviceController extends AppController
         $newSubjectCount = 0;
         $tocSubjectsCount = count($previousSubjects);
         $existingSubjectsCount = count($alreadyRegisteredSubjects);
+        $pendingAddRequests = \common\models\StudentEservice::checkPendingRequests(Yii::$app->student->identity->id, Eservice::ADD_SUBJECT);
+        $pendingTOCRequests = \common\models\StudentEservice::checkPendingRequests(Yii::$app->student->identity->id, Eservice::ADD_TOC);
+        $pendingRequestsCount = $pendingAddRequests + $pendingTOCRequests;
+        // Check Total Subjects Validation
+        if (!$this->_checkMaximumSubjectValidation($existingSubjectsCount, $tocSubjectsCount, $pendingRequestsCount)) {
+            throw new \components\exceptions\AppException('Not Eligible to add more subjects');
+        }
         $temp = array();
         if (Yii::$app->request->isPost) {
             
@@ -87,10 +95,7 @@ class EserviceController extends AppController
                 }
             }
                 
-            // Check Total Subjects Validation
-            if (!$this->_checkMaximumSubjectValidation($existingSubjectsCount, $tocSubjectsCount)) {
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
-            }
+            
             if(isset($alreadyRegisteredSubjects[$subject_code])){
                 $this->setErrorMessage('You have aleady registered for this subject');
                 return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
@@ -149,7 +154,7 @@ class EserviceController extends AppController
         ]);
     }
     
-    private  function _checkMaximumSubjectValidation($mainSubjectsCount, $tocSubjectsCount) {
+    private  function _checkMaximumSubjectValidation($mainSubjectsCount, $tocSubjectsCount, $pendingRequestsCount) {
         $courseCode = Yii::$app->student->identity->course_code;
         if ((Yii::$app->student->identity->previous_qualification_id == \common\models\ListType::PREV_QUAL_X && $courseCode == \common\models\Course::SECONDARY)
                    || (Yii::$app->student->identity->previous_qualification_id == \common\models\ListType::PREV_QUAL_XII && $courseCode == \common\models\Course::SENIOR_SECONDARY)
@@ -160,7 +165,7 @@ class EserviceController extends AppController
         }else {
             $courseMaxSubjects = \common\models\Course::getCourseMaximumSubjects($courseCode);
         }
-        if ($mainSubjectsCount + $tocSubjectsCount >= $courseMaxSubjects) {
+        if ($mainSubjectsCount + $tocSubjectsCount + $pendingRequestsCount >= $courseMaxSubjects) {
            $this->setErrorMessage("You can't  apply more than " . $courseMaxSubjects.' subjects including TOC subjects');
            return false;
         }
@@ -782,102 +787,102 @@ class EserviceController extends AppController
         }
     }
     
-    public function actionChngeSubject(){
-        $streamCode = Yii::$app->student->identity->stream_code;
-        if ($streamCode == \common\models\Stream::STREAM_2CODE  || $streamCode == \common\models\Stream::STREAM_1CODE ) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
-        $payStatus = Yii::$app->student->identity->pay_status;
-        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
-        //$model = new \common\models\Eservice;
-        $model = new \frontend\models\eservices\ChangeSubject;
-        $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
-        $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
-        $tocSubjects = [];
-        if ($previousSubjects !== NULL) {
-            foreach ($previousSubjects as $value) {
-                $tocSubjects[$value['subject_code']] = $value['subject_name']. '-'. $value['subject_code'];
-            }
-        }
-        $tocSubjectsCount = count($previousSubjects);
-        $existingSubjectsCount = count($alreadyRegisteredSubjects);
-        if (Yii::$app->request->isPost) {
-            $postParams = Yii::$app->request->post();
-            $subjects = $postParams['Subjects'];
-            $eserviceId = Eservice::CHANGE_SUBJECT;
-            if (empty($postParams['paymentMethod'])) {
-                $this->setErrorMessage('Before payment please select a payment method.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/chnge-subject']));
-            }
-            
-            $temp = $this->_getChangeSubject($subjects);
-            $newSubjectsCount = count($temp);
-            
-            $mainSubjectsCount = $existingSubjectsCount + $newSubjectsCount - $newSubjectsCount;
-            // Check Total Subjects Validation
-            if (!$this->_checkMaximumSubjectValidation($mainSubjectsCount, $tocSubjectsCount)) {
-                //$this->setErrorMessage('You can\'t  apply more than 7 subjects including TOC subjects');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/chnge-subject']));
-            }
-            $registeredSubjectCodes = array_keys($alreadyRegisteredSubjects);
-            $tocSubjectCodes = ArrayHelper::getColumn($previousSubjects, 'subject_code');
-            $newSubjectCodes = ArrayHelper::getColumn($temp, 'new_subject_id');
-            
-            $commonSubjects = array_intersect($registeredSubjectCodes, $newSubjectCodes);
-            if (count($commonSubjects) > 0) {
-                $this->setErrorMessage('You have aleady registered for these subjects');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
-            }
-
-            $commonTocSubjects = array_intersect($tocSubjectCodes, $newSubjectCodes);
-            if (count($commonTocSubjects) > 0) {
-                $this->setErrorMessage('You have aleady taken TOC of these subjects');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
-            }
-            
-            if ($newSubjectsCount == 0) {
-                $this->setErrorMessage('Choose at least one subject to change');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
-            }
-            $noOfUnits = count($newSubjectCodes);
-            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
-            
-            // Save Student Fee & Student Fee Detail
-            $feesData = array();
-            $feesData['totalFees'] = $eserviceFees['totalFees'];
-            $feesData[\common\models\FeeDetail::CHANGE_SUBJECT] = $eserviceFees['eservice_fee'];
-            // Saving in EserviceDetails in Session
-            foreach ($temp as $key => $val) {
-                $arr = array();
-                $arr['eservice_id'] = $eserviceId;
-                $arr['student_id'] = $val['student_id'];
-                $arr['updated_details'] = $val['new_subject_id'];
-                $arr['previous_details'] = $val['prev_subject_id'];
-                $studentEservices[] = $arr;
-            }
-            
-            $feesData['otherDetails'] = json_encode($studentEservices);
-            $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
-            $params['student_fee_id'] = $studentFeeId;
-            $params['no_of_units'] = $noOfUnits;
-            $params['payment_method'] = $postParams['paymentMethod'];
-            $params['fees'] = $eserviceFees['totalFees'];
-            if (!Yii::$app->session->getIsActive()) {
-                Yii::$app->session->open();
-            }
-            Yii::$app->session['eserviceParams'] = $params;
-            Yii::$app->session->close();
-            $this->redirect('/payment/payu-eservice-payment');
-        }
-        return $this->render('chnge-subject', [
-                    'subjects' => $alreadyRegisteredSubjects,
-                    'previousSubjects' => $previousSubjects,
-                    'tocSubjects' => $tocSubjects,
-                    'model' => $model
-        ]);
-    }
+//    public function actionChngeSubject(){
+//        $streamCode = Yii::$app->student->identity->stream_code;
+//        if ($streamCode == \common\models\Stream::STREAM_2CODE  || $streamCode == \common\models\Stream::STREAM_1CODE ) {
+//            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+//        }
+//        $payStatus = Yii::$app->student->identity->pay_status;
+//        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
+//            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+//        }
+//        //$model = new \common\models\Eservice;
+//        $model = new \frontend\models\eservices\ChangeSubject;
+//        $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
+//        $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
+//        $tocSubjects = [];
+//        if ($previousSubjects !== NULL) {
+//            foreach ($previousSubjects as $value) {
+//                $tocSubjects[$value['subject_code']] = $value['subject_name']. '-'. $value['subject_code'];
+//            }
+//        }
+//        $tocSubjectsCount = count($previousSubjects);
+//        $existingSubjectsCount = count($alreadyRegisteredSubjects);
+//        if (Yii::$app->request->isPost) {
+//            $postParams = Yii::$app->request->post();
+//            $subjects = $postParams['Subjects'];
+//            $eserviceId = Eservice::CHANGE_SUBJECT;
+//            if (empty($postParams['paymentMethod'])) {
+//                $this->setErrorMessage('Before payment please select a payment method.');
+//                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/chnge-subject']));
+//            }
+//            
+//            $temp = $this->_getChangeSubject($subjects);
+//            $newSubjectsCount = count($temp);
+//            
+//            $mainSubjectsCount = $existingSubjectsCount + $newSubjectsCount - $newSubjectsCount;
+//            // Check Total Subjects Validation
+//            if (!$this->_checkMaximumSubjectValidation($mainSubjectsCount, $tocSubjectsCount)) {
+//                //$this->setErrorMessage('You can\'t  apply more than 7 subjects including TOC subjects');
+//                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/chnge-subject']));
+//            }
+//            $registeredSubjectCodes = array_keys($alreadyRegisteredSubjects);
+//            $tocSubjectCodes = ArrayHelper::getColumn($previousSubjects, 'subject_code');
+//            $newSubjectCodes = ArrayHelper::getColumn($temp, 'new_subject_id');
+//            
+//            $commonSubjects = array_intersect($registeredSubjectCodes, $newSubjectCodes);
+//            if (count($commonSubjects) > 0) {
+//                $this->setErrorMessage('You have aleady registered for these subjects');
+//                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
+//            }
+//
+//            $commonTocSubjects = array_intersect($tocSubjectCodes, $newSubjectCodes);
+//            if (count($commonTocSubjects) > 0) {
+//                $this->setErrorMessage('You have aleady taken TOC of these subjects');
+//                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
+//            }
+//            
+//            if ($newSubjectsCount == 0) {
+//                $this->setErrorMessage('Choose at least one subject to change');
+//                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
+//            }
+//            $noOfUnits = count($newSubjectCodes);
+//            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+//            
+//            // Save Student Fee & Student Fee Detail
+//            $feesData = array();
+//            $feesData['totalFees'] = $eserviceFees['totalFees'];
+//            $feesData[\common\models\FeeDetail::CHANGE_SUBJECT] = $eserviceFees['eservice_fee'];
+//            // Saving in EserviceDetails in Session
+//            foreach ($temp as $key => $val) {
+//                $arr = array();
+//                $arr['eservice_id'] = $eserviceId;
+//                $arr['student_id'] = $val['student_id'];
+//                $arr['updated_details'] = $val['new_subject_id'];
+//                $arr['previous_details'] = $val['prev_subject_id'];
+//                $studentEservices[] = $arr;
+//            }
+//            
+//            $feesData['otherDetails'] = json_encode($studentEservices);
+//            $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+//            $params['student_fee_id'] = $studentFeeId;
+//            $params['no_of_units'] = $noOfUnits;
+//            $params['payment_method'] = $postParams['paymentMethod'];
+//            $params['fees'] = $eserviceFees['totalFees'];
+//            if (!Yii::$app->session->getIsActive()) {
+//                Yii::$app->session->open();
+//            }
+//            Yii::$app->session['eserviceParams'] = $params;
+//            Yii::$app->session->close();
+//            $this->redirect('/payment/payu-eservice-payment');
+//        }
+//        return $this->render('chnge-subject', [
+//                    'subjects' => $alreadyRegisteredSubjects,
+//                    'previousSubjects' => $previousSubjects,
+//                    'tocSubjects' => $tocSubjects,
+//                    'model' => $model
+//        ]);
+//    }
     
     private function _getChangeSubject($subjects){
         $temp = array();
@@ -1032,9 +1037,12 @@ class EserviceController extends AppController
         
         $board = \common\models\Board::findByCode($model->previous_board);
         if($tocSubjectsCount >= $board['toc_subjects_limit']){
-           throw new \components\exceptions\AppException('You are not eligible for TOC');
+           //throw new \components\exceptions\AppException('You are not eligible for TOC');
         }
-        if (!$this->_checkMaximumSubjectValidation($existingSubjectsCount, $tocSubjectsCount)) {
+        $pendingAddSubjects = \common\models\StudentEservice::checkPendingRequests(Yii::$app->student->identity->id, Eservice::ADD_SUBJECT);
+        $pendingTOCSubjects = \common\models\StudentEservice::checkPendingRequests(Yii::$app->student->identity->id, Eservice::ADD_TOC);
+        $pendingRequestsCount = $pendingAddSubjects + $pendingTOCSubjects;
+        if (!$this->_checkMaximumSubjectValidation($existingSubjectsCount, $tocSubjectsCount, $pendingRequestsCount)) {
            throw new \components\exceptions\AppException('You are not eligible for TOC');
         }
         if (Yii::$app->request->isPost) {

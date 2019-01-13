@@ -61,8 +61,8 @@ class StudentEservice extends BaseStudentEservice
             $modelAQ->andWhere($tableName . '.student_fees_id =:studentFeeId', [':studentFeeId' => $params['studentFeeId']]);
         }
 
-        if (isset($params['status'])) {
-            $modelAQ->andWhere($tableName . '.status =:status', [':status' => $params['status']]);
+        if (isset($params['requestStatus'])) {
+            $modelAQ->andWhere($tableName . '.status =:requestStatus', [':requestStatus' => $params['requestStatus']]);
         }
 
         if (isset($params['joinStudent'])) {
@@ -648,4 +648,18 @@ class StudentEservice extends BaseStudentEservice
         }
     }
 
+    public static function checkPendingRequests($studentId, $eserviceId){
+        $params['studentId']= $studentId;
+        $params['eserviceId'] = $eserviceId;
+        $params['requestStatus'] = StudentEservice::IS_NOT_PROCESS;
+        $params['resultCount'] =   ModelCache::RETURN_ALL;
+        $result = self::findByParams($params);
+        if(isset($result) && !empty($result)){
+            $pendingRequests = count($result);
+           return $pendingRequests;
+        }
+        return 0;
+    }
+    
+    
 }
