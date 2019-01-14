@@ -52,5 +52,21 @@ class TransactionDetail extends BaseTransactionDetail
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['transactionId' => $transactionId], $params));
     }
+    
+    public function createTransactionDetails($data)
+    {
+        try {
+            $model = new TransactionDetail;
+            $model->isNewRecord = TRUE;
+            $model->setAttributes($data);
+            if (!$model->save()) {
+                return FALSE;
+            }
+        }
+        catch (\Exception $ex) {
+            return FALSE;
+        }
+        return $model->id;
+    }
 
 }

@@ -611,4 +611,47 @@ class Transaction extends BaseTransaction
         
         return $transactionModel->save(true, ['is_consumed']);
     }
+    
+    public static function processAfterTransaction($studentId, $transactionId)
+    {
+        $model = self::findById($transactionId, [
+                    'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if (empty($model) || empty($studentModel)) {
+            return false;
+        }
+
+        $fees = StudentFee::findById($model->student_fees_id);
+        if (empty($fees)) {
+            return false;
+        }
+
+        if ($fees['module'] == StudentFee::MODULE_REGISTRATION) {
+            if ($studentModel->stream_code < Stream::STREAM_3CODE || $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_NO) {
+                Student::generateReferenceNumber($studentModel->id);
+            }
+            if (Yii::$app->id == "app-frontend") {
+                // Send Confirmation Payment Email
+                Yii::$app->email->sendPaymentSuccessEmail($studentModel->id);
+            }
+        }
+        elseif ($fees['module'] == StudentFee::MODULE_SHORT_FEE) {
+            Student::processAfterShortFeePayment($model->student_fees_id);
+            if (Yii::$app->id == "app-frontend") {
+                Yii::$app->email->sendTransactionSuccessEmail($model->id);
+            }
+        }
+        elseif ($fees['module'] == StudentFee::MODULE_EXAM_FEE) {
+            
+        }
+        elseif ($fees['module'] == StudentFee::MODULE_E_SERVICES) {
+            
+        }
+    }
+
 }
