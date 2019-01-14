@@ -110,96 +110,42 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                             'autofocus' => false,
                                             'class' => 'c9n-ippt',]);
                                         ?>
-                                        <?php if (Yii::$app->student->identity->stream_code < 3) { ?>
-                                            <?php foreach ($courseGroups as $courseGroup): ?>
-
-                                                <div class="col-12 col-md-4">
-                                                    <div class="form-group select-row">
-                                                        <label class="is__form__label " for="course_group">
-                                                            <span class="is__form__label--title"><?= $courseGroup['course_group'] ?> - Subjects Available <?= $courseGroup['max_limit'] ?></span></label>
-                                                        <div class="chsn-noSearch">
-                                                            <?=
-                                                            yii\bootstrap\Html::hiddenInput("Subjects[$i][course_group_id]", $courseGroup['id'], [
-                                                                'autofocus' => false,
-                                                                'class' => 'c9n-ippt',
-                                                            ]);
-                                                            ?>
-                                                            <?=
-                                                            yii\bootstrap\Html::hiddenInput("Subjects[$i][max_limit]", $courseGroup['max_limit'], [
-                                                                'autofocus' => false,
-                                                                'class' => 'c9n-ippt',
-                                                            ]);
-                                                            ?>
-                                                            <?php
-                                                            $multiple = false;
-                                                            $disabled = false;
-                                                            if ($courseGroup['max_limit'] > 1) {
-                                                                $multiple = true;
-                                                            }
-                                                            
-                                                            if ($courseGroup['max_limit'] == 0) {
-                                                                $disabled = true;
-                                                            }
-                                                            
-                                                            ?>
-                                                            <?php   $newSubjects = \common\models\CourseGroupSubject::getCourseGroupSubjectDropdown($courseGroup['id']) ;
-                                                                    $commonSubjects = array_intersect($newSubjects, $subjects);
-                                                                    $newSubjects = array_diff($newSubjects, $commonSubjects);
-                                                                    
-                                                                    $commonSubjects = array_intersect($newSubjects, $tocSubjects);
-                                                                    $newSubjects = array_diff($newSubjects, $commonSubjects);
-                                                            ?>
-                                                            
-                                                            <?=
-                                                            yii\bootstrap\Html::dropDownList("Subjects[$i][subjects]", NULL, $newSubjects, [
-                                                                'class' => 'main__subject_single chznSearchSingle chzn-search',
-                                                                'multiple' => $multiple,
-                                                                'prompt' => 'Select Subject',
-                                                                'disabled' => $disabled
-                                                            ]);
-                                                            ?>
-                                                        </div>
-                                                        <?php $i++; ?>
-                                                    </div></div>
-                                            <?php endforeach; ?>
-                                        <?php } else { ?>
-                                            <?php
-                                            if (Yii::$app->student->identity->existing_learner == 1 && Yii::$app->student->identity->stream_code >= 3) {
+                                        <?php 
+                                        if (Yii::$app->student->identity->stream_code < 3) { ?>
+                                            <?php   $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
+                                            ]);
+                                        }
+                                        if (Yii::$app->student->identity->existing_learner == 1 && Yii::$app->student->identity->stream_code >= 3) {
                                                 $newSubjects = \common\models\Subject::getExistingLearnerSubject([
                                                             'courseCode' => Yii::$app->student->identity->course_code,
                                                             'enrollmentNo' => Yii::$app->student->identity->enrollment_no
                                                 ]);
-                                            } else {
-                                                $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
-                                                            'onDemand' => 1
-                                                ]);
-                                            }
-                                            $commonSubjects = array_intersect($newSubjects, $subjects);
-                                            $newSubjects = array_diff($newSubjects, $commonSubjects);
-                                             
-                                            $commonSubjects = array_intersect($newSubjects, $tocSubjects);
-                                            $newSubjects = array_diff($newSubjects, $commonSubjects);
-                                            ?>
-                                            <div class="col-12 col-md-4">
-                                                <div class="form-group">
-                                                    <div class="chsn-noSearch">
-                                                        <?=
-                                                        yii\bootstrap\Html::hiddenInput("Subjects[$i][course_group_id]", 0, [
-                                                            'autofocus' => false,
-                                                            'class' => 'c9n-ippt',
-                                                        ]);
-                                                        ?>
-                                                        <?=
-                                                        yii\bootstrap\Html::dropDownList("Subjects[$i][subjects]", NULL, $newSubjects, [
-                                                            'class' => 'main__subject_single chznSearchSingle chzn-search',
-                                                            'multiple' => 'multiple',
-                                                            'prompt' => 'Select Subject'
-                                                            
-                                                        ]);
-                                                        ?>
-                                                    </div>
-                                                </div> </div>
-                                        <?php } ?>
+                                        }
+                                        else {
+                                            $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
+                                                        'onDemand' => 1
+                                            ]);
+                                        }
+                                            
+                                        $commonSubjects = array_intersect($newSubjects, $subjects);
+                                        $newSubjects = array_diff($newSubjects, $commonSubjects);
+
+                                        $commonSubjects = array_intersect($newSubjects, $tocSubjects);
+                                        $newSubjects = array_diff($newSubjects, $commonSubjects);
+                                        ?>
+                                        <div class="col-12 col-md-4">
+                                            <div class="form-group">
+                                                <div class="chsn-noSearch">
+                                                    <?=
+                                                    yii\bootstrap\Html::dropDownList("subject", NULL, $newSubjects, [
+                                                        'class' => 'main__subject_single chznSearchSingle chzn-search',
+                                                        'prompt' => 'Select Subject'
+
+                                                    ]);
+                                                    ?>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>	 
                                 </div>
                             </div>

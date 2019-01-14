@@ -61,8 +61,8 @@ class StudentEservice extends BaseStudentEservice
             $modelAQ->andWhere($tableName . '.student_fees_id =:studentFeeId', [':studentFeeId' => $params['studentFeeId']]);
         }
 
-        if (isset($params['status'])) {
-            $modelAQ->andWhere($tableName . '.status =:status', [':status' => $params['status']]);
+        if (isset($params['requestStatus'])) {
+            $modelAQ->andWhere($tableName . '.status =:requestStatus', [':requestStatus' => $params['requestStatus']]);
         }
 
         if (isset($params['joinStudent'])) {
@@ -160,55 +160,30 @@ class StudentEservice extends BaseStudentEservice
         }
     }
 
-    public static function addSubjects($subjectCodes, $studentId)
+    public static function addSubjects($subjectCode, $studentId)
     {
-        $newSubjectsCount = count($subjectCodes);
-        $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($studentId);
-        $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($studentId);
-        
-        $studentModel = \common\models\Student::findById($studentId, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-                    'selectCols' => array('id', 'previous_qualification_id','part_admission', 'course_code')
-        ]);
-        if (($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_X && $studentModel->course_code == \common\models\Course::SECONDARY)
-                   || ($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_XII && $studentModel->course_code == \common\models\Course::SENIOR_SECONDARY)
-                   || ($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_MORE_XII)) {
-            $courseMaxSubjects = \common\models\Course::getCoursePartAdmissionMaxSubjects($studentModel->course_code);
-        } else if($studentModel->part_admission == \common\models\ListType::PART_ADMISSION_YES) {
-            $courseMaxSubjects = \common\models\Course::getCoursePartAdmissionMaxSubjects($studentModel->course_code);
-        }else {
-            $courseMaxSubjects = \common\models\Course::getCourseMaximumSubjects($studentModel->course_code);
-        }
-        $tocSubjectsCount = count($previousSubjects);
-        $existingSubjectsCount = count($alreadyRegisteredSubjects);
-        $totalSubjects = $newSubjectsCount + $existingSubjectsCount + $tocSubjectsCount;
-        
-        if($totalSubjects > $courseMaxSubjects){
-            throw new \components\exceptions\AppException("Can't be approved as already applied for Maximum subjects !!", 403);
-        }else{
-            foreach ($subjectCodes as $subjectCode) {
-                $data = array();
-                $data['studentId'] = $studentId;
-                $data['subjectCode'] = $subjectCode;
-                StudentSubject::saveRecord($data);
-            }
-        }
+        self::isEligibleForAddSubjectOrToc($studentId, Eservice::ADD_SUBJECT);
+        $data = array();
+        $data['studentId'] = $studentId;
+        $data['subjectCode'] = $subjectCode;
+        StudentSubject::saveRecord($data);
     }
-
 
     public static function changeSubjects($model, $studentId)
     {
-        //Find Previous Subject and Update
+        //Find Previous Subject and Update, if eligible for Change otherwise throws error
         $params = [
             'resultCount' => ModelCache::RETURN_ONE,
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
             'subjectCode' => $model->previous_details
         ];
         $studentSubject = \common\models\StudentSubject::findByStudentId($studentId, $params);
-        
+        if($studentSubject->result == StudentSubject::IS_RESULT_PASS || $studentSubject->result == StudentSubject::IS_ATTEMPTED){
+             throw new \components\exceptions\AppException("Not Eligible for change of Subject!!", 403);
+        }
         if(!empty($studentSubject)){
             $studentSubject->subject_code = $model->updated_details;
-            $studentSubject->result = $studentSubject->result == 4 ? 0 : $studentSubject->result;
+            $studentSubject->result = $studentSubject->result == StudentSubject::IS_APPLIED_FOR_CHANGE ? 0 : $studentSubject->result;
             $studentSubject->modified_by = Yii::$app->user->id;
             $studentSubject->save();
         }
@@ -217,11 +192,13 @@ class StudentEservice extends BaseStudentEservice
     public static function addTOCSubjects($model, $studentId)
     {
         $metaData = json_decode($model->comments);
-        if (isset($metaData->previous_board)) {
-            $student = \common\models\Student::findById($studentId, [
+        $student = \common\models\Student::findById($studentId, [
                         'resultFormat' => 'object'
-            ]);
-
+                    ]);
+        
+        self::isEligibleForAddSubjectOrToc($studentId, Eservice::ADD_TOC);
+        
+        if (isset($metaData->previous_board)) {
             $student->previous_board = $metaData->previous_board;
             $student->previous_year_of_passing = $metaData->previous_passing_year;
             $student->previous_roll_number = $metaData->previous_roll_number;
@@ -637,5 +614,52 @@ class StudentEservice extends BaseStudentEservice
         $temp['2019'] = '2019';
         return $temp;
     }
+    
+    public static function isEligibleForAddSubjectOrToc($studentId,  $eserviceType){
+        $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($studentId);
+        $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($studentId);
+        $studentModel = \common\models\Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'selectCols' => array('id', 'previous_qualification_id','part_admission', 'course_code', 'previous_board')
+        ]);
+        if (($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_X && $studentModel->course_code == \common\models\Course::SECONDARY)
+                   || ($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_XII && $studentModel->course_code == \common\models\Course::SENIOR_SECONDARY)
+                   || ($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_MORE_XII)) {
+            $courseMaxSubjects = \common\models\Course::getCoursePartAdmissionMaxSubjects($studentModel->course_code);
+        } else if($studentModel->part_admission == \common\models\ListType::PART_ADMISSION_YES) {
+            $courseMaxSubjects = \common\models\Course::getCoursePartAdmissionMaxSubjects($studentModel->course_code);
+        }else {
+            $courseMaxSubjects = \common\models\Course::getCourseMaximumSubjects($studentModel->course_code);
+        }
+        $tocSubjectsCount = count($previousSubjects);
+        $existingSubjectsCount = count($alreadyRegisteredSubjects);
+        $totalSubjects =  $existingSubjectsCount + $tocSubjectsCount;
+        if($totalSubjects >= $courseMaxSubjects){
+            throw new \components\exceptions\AppException("Can't be approved as already applied for Maximum subjects !!", 403);
+        }
+        
+        if($eserviceType == Eservice::ADD_TOC){
+            if(isset($studentModel->previous_board)){
+            $board = Board::findByCode($studentModel->previous_board);
+                if($tocSubjectsCount >= $board['toc_subjects_limit']){
+                   throw new \components\exceptions\AppException('The Candidate is not eligible for TOC');
+                }   
+            }
+        }
+    }
 
+    public static function checkPendingRequests($studentId, $eserviceId){
+        $params['studentId']= $studentId;
+        $params['eserviceId'] = $eserviceId;
+        $params['requestStatus'] = StudentEservice::IS_NOT_PROCESS;
+        $params['resultCount'] =   ModelCache::RETURN_ALL;
+        $result = self::findByParams($params);
+        if(isset($result) && !empty($result)){
+            $pendingRequests = count($result);
+           return $pendingRequests;
+        }
+        return 0;
+    }
+    
+    
 }
