@@ -13,16 +13,19 @@ class EserviceMakerController extends StudentEserviceController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasMakerRole()) {
+        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
-        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-        if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        if(Yii::$app->user->hasMakerRole()){
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
 
-        $this->regionalCode = $userConnectionModel['regional_code'];
+            $this->regionalCode = $userConnectionModel['regional_code']; 
+        }
+       
         return parent::beforeAction($action);
     }
     
