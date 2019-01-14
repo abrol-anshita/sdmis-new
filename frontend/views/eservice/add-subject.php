@@ -115,12 +115,12 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                             <?php   $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
                                             ]);
                                         }
-                                        if (Yii::$app->student->identity->existing_learner == 1 && Yii::$app->student->identity->stream_code >= 3) {
-                                                $newSubjects = \common\models\Subject::getExistingLearnerSubject([
-                                                            'courseCode' => Yii::$app->student->identity->course_code,
-                                                            'enrollmentNo' => Yii::$app->student->identity->enrollment_no
-                                                ]);
-                                        }
+//                                        if (Yii::$app->student->identity->existing_learner == 1 && Yii::$app->student->identity->stream_code >= 3) {
+//                                                $newSubjects = \common\models\Subject::getExistingLearnerSubject([
+//                                                            'courseCode' => Yii::$app->student->identity->course_code,
+//                                                            'enrollmentNo' => Yii::$app->student->identity->enrollment_no
+//                                                ]);
+//                                        }
                                         else {
                                             $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
                                                         'onDemand' => 1
