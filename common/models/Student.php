@@ -54,6 +54,8 @@ class Student extends BaseStudent implements IdentityInterface
     const EXAM_REGISRTATION = 1;
     const RECHECK_REGISRTATION = 2;
     const TMA_REGISRTATION = 3;
+    
+    const TMA_END_DATE = '2019-01-15';
 
 
     public $jobError;

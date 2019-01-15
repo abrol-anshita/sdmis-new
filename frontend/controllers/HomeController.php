@@ -549,6 +549,12 @@ class HomeController extends AppController
 
     public function actionViewTmaFee($guid, $feeId)
     {
+        $currentDateTime = date('Y-m-d H:i:s');
+        $endDateTime = date('Y-m-d 24:00:00', strtotime(Student::TMA_END_DATE));
+        if ($endDateTime < $currentDateTime) {
+            throw new \components\exceptions\AppException('TMA Fee has been closed !!');
+        }
+        
         $feeId = Yii::$app->security->validateData($feeId, Yii::$app->params['hashKey']);
         
         $studentModel = Student::findByGuid($guid, [
@@ -588,6 +594,12 @@ class HomeController extends AppController
     
     public function actionPayTmaFee($guid)
     {
+        $currentDateTime = date('Y-m-d H:i:s');
+        $endDateTime = date('Y-m-d 24:00:00', strtotime(Student::TMA_END_DATE));
+        if ($endDateTime < $currentDateTime) {
+            throw new \components\exceptions\AppException('TMA Fee has been closed !!');
+        }
+        
         $studentModel = Student::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
