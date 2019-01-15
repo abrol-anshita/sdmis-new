@@ -33,6 +33,8 @@ class Role extends BaseRole
     
     const ROLE_RC_EXAM_CENTER = 18;
     const ROLE_EDP_VIEW = 19;
+    const ROLE_STUDENT_ESERVICE_MAKER = 21;
+    const ROLE_STUDENT_ESERVICE_VERIFIER = 22;
     
     
     const RESERVED_ROLE = [
@@ -151,7 +153,9 @@ class Role extends BaseRole
             self::ROLE_PUBLIC_EXAM_CENTER => 'Public Exam Center',
             self::ROLE_RC_EXAM_CENTER => 'RC Exam Center',
             self::ROLE_EDP_VIEW => 'EDP View',
-            self::ROLE_STUDY_CENTER_ACCREDIATION => 'Study Center Accrediation'
+            self::ROLE_STUDY_CENTER_ACCREDIATION => 'Study Center Accrediation',
+            self::ROLE_STUDENT_ESERVICE_MAKER => 'Student Eservice Maker',
+            self::ROLE_STUDENT_ESERVICE_VERIFIER => 'Student Eservice Verifier'
         ];
     }
     

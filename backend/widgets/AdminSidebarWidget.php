@@ -70,6 +70,12 @@ class AdminSidebarWidget extends Widget
         elseif (Yii::$app->user->hasStudyCenterAccrediationRole()) {
             $this->studyCenterAccrediationMenu();
         }
+        elseif (Yii::$app->user->hasStudentEserviceMakerRole()) {
+            $this->studentEserviceMakerMenu();
+        }
+        elseif (Yii::$app->user->hasStudentEserviceVerifierRole()) {
+            $this->studentEserviceVerifierMenu();
+        }
     }
     
     public function publicExamCenterMenu()
@@ -970,6 +976,28 @@ class AdminSidebarWidget extends Widget
         ];
     }
 
+    private function studentEserviceVerifierMenu()
+    {
+        return $this->menu = [
+            'student-eservices' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => Url::toRoute(['/modules/eservice-verifier']),
+                'name' => 'Student E-Services',
+            ],
+        ];
+    }
+    
+    private function studentEserviceMakerMenu()
+    {
+        return $this->menu = [
+            'student-eservices' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => Url::toRoute(['/modules/eservice-maker']),
+                'name' => 'Student E-Services',
+            ],
+        ];
+    }
+    
     public function run()
     {
         return $this->render('sidebar', [
