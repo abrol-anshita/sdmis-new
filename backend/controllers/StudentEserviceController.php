@@ -168,7 +168,7 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
         }
 
-        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceVerifierRole()) {
+        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 

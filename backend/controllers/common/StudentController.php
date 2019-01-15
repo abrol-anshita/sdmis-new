@@ -55,6 +55,9 @@ class StudentController extends \backend\controllers\AdminController
             $allowActions[] = 'send-message';
         }
         
+        if (Yii::$app->user->hasStudentEserviceMakerRole() || Yii::$app->user->hasStudentEserviceVerifierRole()) {
+            $allowActions = ['view-details'];
+        }
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             if (Yii::$app->controller->id == "student" && !\yii\helpers\ArrayHelper::isIn($action->id, $allowActions)) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
