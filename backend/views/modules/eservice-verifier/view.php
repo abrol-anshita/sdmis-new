@@ -1,10 +1,18 @@
+<?php
+$actionUrl = '';
+ if(Yii::$app->user->hasMakerRole()){
+     $actionUrl = 'modules/verifier/view-details';
+ }
+ if(Yii::$app->user->hasStudentEserviceVerifierRole()){
+     $actionUrl = 'student/view-details';
+ }
+?>
 <?=
-//$this->render('/student-eservice/index.php');
 $this->render('/student-eservice/view.php', [
             'model' => $model,
             'studentDocuments' => $studentDocuments,
             'url' => 'modules/eservice-verifier',
-            'actionUrl' => 'modules/verifier/view-details',
+            'actionUrl' => $actionUrl,
             'searchUrl' => 'modules/eservice-verifier/index',
             'historyUrl' => 'modules/eservice-verifier/history',
         ]);
