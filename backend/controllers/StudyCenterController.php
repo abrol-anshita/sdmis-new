@@ -289,4 +289,13 @@ class StudyCenterController extends AdminController
             throw new \yii\web\HttpException("Invalid request.");
         }
     }
+    
+    public function actionShiftStudents(){
+        $searchModel = new \common\models\Search\StudyCenterShiftSearch;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        return $this->render('shift_students', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider,
+        ]);
+    }
 }
