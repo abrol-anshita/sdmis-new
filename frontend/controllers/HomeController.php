@@ -198,6 +198,14 @@ class HomeController extends AppController
     {
         return $this->render('vocal-home'); 
     }
+    public function actionProfileList()
+    {
+        return $this->render('profile-list'); 
+    }
+    public function actionProDetail()
+    {
+        return $this->render('pro-detail'); 
+    } 
     public function actionNewHome()
     {
         return $this->render('new-home'); 
