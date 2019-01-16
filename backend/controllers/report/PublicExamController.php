@@ -31,6 +31,46 @@ class PublicExamController extends \backend\controllers\AdminController
 
         return parent::beforeAction($action);
     }
+    
+    public function actionExamFeeReport()
+    {
+        $model = new \common\models\report\AccountSearchForm;
+        $model->load(Yii::$app->request->queryParams);
+        if(!empty($model->regional_code)){
+            $this->regionalCode = $model->regional_code;
+        }
+        $secondary = \common\models\Course::SECONDARY;
+        $srSecondary = \common\models\Course::SENIOR_SECONDARY;
+        $selectParams = [
+            'state.name stateName', 'district.name districtName', 'study_center.name studyCenterName',
+            new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional"),
+            new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
+            new \yii\db\Expression("COUNT(DISTINCT student.`enrollment_no`) totalCount"),
+        ];
+
+        $query = \common\models\Student::find()
+                ->select($selectParams)
+                ->leftJoin('regional', 'regional.code = student.regional_code')
+                ->leftJoin('study_center', 'study_center.id = student.study_center_id')
+                ->leftJoin('state', 'state.code = study_center.state_code')
+                ->leftJoin('district', 'district.code = study_center.district_code')
+                ->innerJoin('student_exam_subject', 'student_exam_subject.student_id = student.id')
+                ->innerJoin("(SELECT student_fee.id fees_id, student_id FROM student_fee JOIN student_fee_detail  ON (student_fee.id = student_fee_detail.student_fees_id )
+                    WHERE `component_type` = 29 AND module = 'EXAM_FEE' AND `status` = 1) sf", 'sf.student_id = student.id'
+                )
+                ->where('student.pay_status = :payStatus', [':payStatus' => \common\models\Student::PAY_STATUS_PAID])
+                ->andWhere(['IN', 'application_status', [\common\models\Student::APPLICATION_STATUS_APPROVED, \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]])
+                ->groupBy(new \yii\db\Expression("CONCAT(regional.code,'-',regional.name)"))
+                ->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
+        if (!empty($this->regionalCode)) {
+            $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regionalCode]);
+        }
+        $report = $query->asArray()->all();
+        return $this->render('_exam-fee-report', [
+                    'model' => $model,
+                    'reports' => $report
+        ]);
+    }
 
     public function actionRecheckReport()
     {
