@@ -2,7 +2,7 @@
 
 use yii\helpers\Html;
 use yii\helpers\Url;
-
+$genderList = common\models\StudyCenter::getGenderForList();
 ?>
 <div class="studycenter__main-content fullwidth">
 <?php if(!empty($studyCenterData)){ ?>
@@ -23,7 +23,7 @@ use yii\helpers\Url;
             <span class="ai-balancs-seats"><strong>Balance Seats</strong> <?=  $balanceSeats < 0 ? 0 : $balanceSeats ?></span>
             <span class="ai-course"><strong>Course</strong> <?= $value['course'] ?></span>
             <span class="ai-gender"><strong>Study Medium</strong> <?= $value['medium'] ?></span> 
-            <span class="ai-gender"><strong>Gender</strong> <?= $value['gender_for'] ?></span> 
+            <span class="ai-gender"><strong>Gender</strong> <?= isset($genderList[$value['gender_for']])? $genderList[$value['gender_for']]: '-' ?></span> 
             <span class="ai-science-only"><strong>Science Available</strong> <?= $value['is_science'] == 'N' ? 'No' : 'Yes' ?></span> 
         </div>
     </div>                   
