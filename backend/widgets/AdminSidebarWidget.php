@@ -254,6 +254,11 @@ class AdminSidebarWidget extends Widget
                     'icon' => 'fa fa-angle-double-right',
                     'url' => Url::toRoute(['/report/public-exam/recheck-report']),
                     'name' => 'Recheck/Re-eval Report',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/report/public-exam/tma']),
+                    'name' => 'TMA Report',
                 ]
             ],
         ];
@@ -740,6 +745,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/report/public-exam/recheck-report']),
                         'name' => 'Recheck/Re-eval Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/tma']),
+                        'name' => 'TMA Report',
                     ]
                 ]
             ],
@@ -865,6 +875,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/report/public-exam/recheck-report']),
                         'name' => 'Recheck/Re-eval Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/tma']),
+                        'name' => 'TMA Report',
                     ]
                 ]
             ],
