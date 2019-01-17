@@ -139,7 +139,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                     <?=
                                                     yii\bootstrap\Html::dropDownList("subject", NULL, $newSubjects, [
                                                         'class' => 'main__subject_single chznSearchSingle chzn-search',
-                                                        'prompt' => 'Select Subject'
+                                                        'prompt' => 'Select Subject',
+                                                        'required' => TRUE
 
                                                     ]);
                                                     ?>

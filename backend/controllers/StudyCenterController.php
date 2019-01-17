@@ -23,7 +23,6 @@ class StudyCenterController extends AdminController
         return $this->render('index', [
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider,
-                    'genderList' => $genderList
         ]);
     }
 

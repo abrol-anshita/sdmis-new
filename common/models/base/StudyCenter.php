@@ -93,7 +93,7 @@ class StudyCenter extends \yii\db\ActiveRecord
             [['phone_no', 'std_code', 'email'], 'string', 'max' => 50],
             [['mobile_no'], 'string', 'max' => 10],
             [['email'], 'email'],
-            [['gender_for'], 'in','range' => array('BOTH','BOY','GIRL')],
+            //[['gender_for'], 'in','range' => array('BOTH','BOY','GIRL')],
             [['code'], 'unique'],
             [['name'], 'unique','on'=>'updateuser'],
             [['guid'], 'unique'],

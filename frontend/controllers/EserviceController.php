@@ -85,6 +85,11 @@ class EserviceController extends AppController
                 return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
             }
             
+            if (empty($postParams['subject'])) {
+                $this->setErrorMessage('Please Subject atleast one subject');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
+            }
+            
             if( Yii::$app->student->identity->stream_code == \common\models\Stream::STREAM_1CODE){
                $courseGroupCode = \common\models\CourseGroupSubject::getCode($subject_code);
                $maxLimit = $courseGroups[$courseGroupCode];
