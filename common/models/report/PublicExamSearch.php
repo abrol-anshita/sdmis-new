@@ -18,16 +18,23 @@ class PublicExamSearch extends \yii\base\Model
     public $course_code;
     public $sort;
     public $sort_type;
-    
-    
+    public $subject_code;
+    public $enrollment_no;
+    public $from_date;
+    public $to_date;
+
+    const TYPE_EXAM_FEE = 1;
+    const TYPE_TMA_FEE = 2;
+
+
     /**
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['state_code', 'district_code', 'course_code', 'regional_code', 'study_center_id'], 'integer'],
-            [['sort', 'sort_type'], 'string']
+            [['state_code', 'district_code', 'course_code', 'regional_code', 'study_center_id', 'subject_code'], 'integer'],
+            [['sort', 'sort_type', 'enrollment_no', 'from_date', 'to_date'], 'string']
         ];
     }
 
@@ -36,7 +43,7 @@ class PublicExamSearch extends \yii\base\Model
      *
      * @param array $params
      *
-     * @return ActiveDataProvider
+     * @return Array
      */
     public function searchExamFee($params)
     {
@@ -91,28 +98,113 @@ class PublicExamSearch extends \yii\base\Model
         return $query->asArray()->all();
     }
     
-    public static function getSortDropDown()
+    public static function getSortDropDown($type)
     {
-        return [
+        $params = [
             'student.regional_code' => 'Regional Center',
-            'study_center.state_code' => 'State',
-            'study_center.district_code' => 'District',
-            'student.study_center_id' => 'Study Center',
-            'student.course_code' => 'Course',
-            'totalCount' => 'Total Count',
+            'student.course_code' => 'Course'
         ];
+        if($type == self::TYPE_EXAM_FEE){
+            $params['study_center.state_code'] = 'State';
+            $params['study_center.district_code'] = 'District';
+            $params['student.study_center_id'] = 'Study Center';
+            $params['totalCount'] = 'Total Count';
+        }
+        if($type == self::TYPE_TMA_FEE){
+            $params['student_subject.subject_code'] = 'Subject';
+            $params['sf.modified_on'] = 'Fee Date';
+            $params['sf.total_fee'] = 'Total Fee';
+        }
+        return $params;
+    }
+        
+    public static function getExamFeeHeader($type)
+    {
+        if($type == self::TYPE_EXAM_FEE){
+            return [
+                0 => 'Regional Center',
+                1 => 'State',
+                2 => 'District',
+                3 => 'Study Center',
+                4 => 'Course Name',
+                5 => 'Total Count',
+            ];
+        }
+        if($type == self::TYPE_TMA_FEE){
+            return [
+                0 => 'Regional Center',
+                1 => 'Course Name',
+                2 => 'Subject Name',
+                3 => 'Enrollment No',
+                4 => 'Fee Date',
+                5 => 'Total Fee',
+            ];
+        }
     }
     
-    public static function getExamFeeHeader()
+    /**
+     * Creates data provider instance with search query applied
+     *
+     * @param array $params
+     *
+     * @return Array
+     */
+    public function searchTma($params)
     {
-        return [
-            0 => 'Regional Center',
-            1 => 'State',
-            2 => 'District',
-            3 => 'Study Center',
-            4 => 'Course Name',
-            5 => 'Total Count',
+        $secondary = \common\models\Course::SECONDARY;
+        $srSecondary = \common\models\Course::SENIOR_SECONDARY;
+        $selectParams = [
+            'student.enrollment_no AS enrollmentNo', 'sf.modified_on AS feeDate', 'sf.total_fee AS totalFee',
+            new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional"),
+            new \yii\db\Expression("CONCAT(subject.name,'-',subject.code) AS subjectName"),
+            new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
         ];
+
+        $query = \common\models\Student::find()
+                ->select($selectParams)
+                ->innerJoin('regional', 'regional.code = student.regional_code')
+                ->innerJoin('student_subject', 'student_subject.student_id = student.id')
+                ->innerJoin("(SELECT student_fee.id fees_id, student_id, student_fee.modified_on, student_fee.total_fee  FROM student_fee JOIN student_fee_detail  ON (student_fee.id = student_fee_detail.student_fees_id )
+                    WHERE `component_type` = 32 AND module = 'TMA_FEE' AND `status` = 1) sf", 'sf.student_id = student.id'
+                )
+                ->innerJoin('subject', 'student_subject.subject_code = subject.code')
+                ->where('student.pay_status = :payStatus', [':payStatus' => \common\models\Student::PAY_STATUS_PAID])
+                ->andWhere('student_subject.is_tma = :isTma', [':isTma' => \common\models\StudentSubject::IS_TMA_YES])
+                ->andWhere(['IN', 'application_status', [\common\models\Student::APPLICATION_STATUS_APPROVED, \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]])
+                ->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
+        $this->load($params);
+        if(empty($this->sort)){
+            $query->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
+        }else{
+            $query->orderBy([$this->sort => $this->sort_type == 4 ? SORT_ASC : SORT_DESC]);
+        }
+        if (!empty($this->regional_code)) {
+            $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
+        }
+        if (!empty($this->course_code)) {
+            $query->andWhere('student.course_code = :courseCode', [':courseCode' => $this->course_code]);
+        }
+        if (!empty($this->subject_code)) {
+            $query->andWhere('student_subject.subject_code = :subjectCode', [':subjectCode' => $this->subject_code]);
+        }
+        if (!empty($this->enrollment_no)) {
+            $query->andWhere('student.enrollment_no = :enrollmentNo', [':enrollmentNo' => $this->enrollment_no]);
+        }
+        if (!empty($this->from_date) && empty($this->to_date)) {
+            $from_date = strtotime($this->from_date.'00:00:00');
+            $query->andWhere('sf.modified_on >= :fromDate', [':fromDate' => $from_date]);
+        }
+        if (!empty($this->from_date) && !empty($this->to_date)) {
+            $from_date = strtotime($this->from_date.'00:00:00');
+            $to_date = strtotime($this->to_date.'24:00:00');
+            $query->andWhere('sf.modified_on >= :fromDate', [':fromDate' => $from_date]);
+            $query->andWhere('sf.modified_on <= :toDate', [':toDate' => $to_date]);
+        }
+        if (empty($this->from_date) && !empty($this->to_date)) {
+            $to_date = strtotime($this->to_date.'00:00:00');
+            $query->andWhere('sf.modified_on <= :toDate', [':toDate' => $to_date]);
+        }
+        return $query->asArray()->all();
     }
 
 }

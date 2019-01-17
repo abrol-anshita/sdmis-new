@@ -20,7 +20,7 @@ $this->title = 'TMA Report';
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search hide"></i>&nbsp;&nbsp; <i class="icon fa fa-angle-down"></i></div>
                                     </div>
                                 </div>
-                                <?= $this->render('partials/_search-form.php', ['model' => $model]) ?>
+                                <?= $this->render('partials/_search-form.php', ['model' => $model, 'isTmaFee' => true]) ?>
                             </div><div class="table-responsive scrolling">
                                 <table class="table">
                                     <thead>
@@ -30,6 +30,8 @@ $this->title = 'TMA Report';
                                             <th>Course Name</th>
                                             <th>Subject Name</th>
                                             <th>Enrollment No</th>
+                                            <th>Fee Date</th>
+                                            <th>Total Fee</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -39,8 +41,10 @@ $this->title = 'TMA Report';
                                                     <td><?= $i++; ?></td>
                                                     <td><?= $report['regional'] ?></td>
                                                     <td><?= $report['courseName'] ?></td>
-                                                    <td><?= $report['name'] ?></td>
-                                                    <td><?= $report['enrollment_no'] ?></td>
+                                                    <td><?= $report['subjectName'] ?></td>
+                                                    <td><?= $report['enrollmentNo'] ?></td>
+                                                    <td><?= date('d-m-Y', $report['feeDate']) ?></td>
+                                                    <td><?= $report['totalFee'] ?></td>
                                                 </tr>
                                         <?php endforeach; ?>
                                         <?php else:?>
