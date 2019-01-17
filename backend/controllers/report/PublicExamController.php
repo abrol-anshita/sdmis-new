@@ -83,7 +83,7 @@ class PublicExamController extends \backend\controllers\AdminController
     
     public function actionRecheckReport()
     {
-        $model = new \common\models\report\AccountSearchForm;
+        $model = new \common\models\report\PublicExamSearch;
         $model->load(Yii::$app->request->queryParams);
         if(!empty($model->regional_code)){
             $this->regionalCode = $model->regional_code;
@@ -119,7 +119,7 @@ class PublicExamController extends \backend\controllers\AdminController
     
     public function actionReEvalReport()
     {
-        $model = new \common\models\report\AccountSearchForm;
+        $model = new \common\models\report\PublicExamSearch;
         $model->load(Yii::$app->request->queryParams);
         if(!empty($model->regional_code)){
             $this->regionalCode = $model->regional_code;
@@ -155,7 +155,7 @@ class PublicExamController extends \backend\controllers\AdminController
     
     public function actionTma()
     {
-        $model = new \common\models\report\AccountSearchForm;
+        $model = new \common\models\report\PublicExamSearch;
         $model->load(Yii::$app->request->queryParams);
         if(!empty($model->regional_code)){
             $this->regionalCode = $model->regional_code;
