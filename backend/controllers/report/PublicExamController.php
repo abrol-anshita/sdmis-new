@@ -45,7 +45,42 @@ class PublicExamController extends \backend\controllers\AdminController
                     'reports' => $dataProvider
         ]);
     }
+    
+    public function actionExamFeeExport()
+    {
+        try{
+            $model = new \common\models\report\PublicExamSearch;
+            if(!empty($model->regional_code)){
+                $model->regional_code = $this->regionalCode;
+            }
+            $studentData = $model->searchExamFee(Yii::$app->request->queryParams);
+            $filename = "student_exam_fee" . time() . '.csv';
+            $headerFields = \common\models\report\PublicExamSearch::getExamFeeHeader();
+            $output = "";
+            for ($f = 0; $f < count($headerFields); $f++) {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+            $output .= "\r\n";
 
+            if (!empty($studentData)) {
+                foreach ($studentData as $student) {
+                    $output .= '"' . $student['regional'] . '",';
+                    $output .= '"' . $student['stateName'] . '",';
+                    $output .= '"' . $student['districtName'] . '",';
+                    $output .= '"' . $student['studyCenterName'] . '",';
+                    $output .= '"' . $student['courseName'] . '",';
+                    $output .= '"' . $student['totalCount'] . '",';
+                    $output .= "\r\n";
+                }
+            }
+            $response = Yii::$app->getResponse();
+            $response->setDownloadHeaders($filename);
+            $response->content = $output;
+        }catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
     public function actionRecheckReport()
     {
         $model = new \common\models\report\AccountSearchForm;

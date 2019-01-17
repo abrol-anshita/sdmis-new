@@ -60,8 +60,30 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 )->label(FALSE);
             ?>
         </li>
+        <li>
+            <?=
+                $form->field($model, 'sort', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        common\models\report\PublicExamSearch::getSortDropDown(), ['class' => 'chzn-select', 'prompt' => 'Sort']
+                )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'sort_type', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList([4 => 'SORT_ASC', 3 => 'SORT_DESC']
+                )->label(FALSE);
+            ?>
+        </li>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
+        </li>
+        <li class="action-button">
+            <input type="submit" class="button blue small exportStudent" value="Export" formaction="/report/public-exam/exam-fee-export">
         </li>
     </ul>
 </div>

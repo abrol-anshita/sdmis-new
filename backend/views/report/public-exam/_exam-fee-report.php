@@ -26,7 +26,7 @@ $this->title = 'Exam Fee Report';
                                     <thead>
                                         <tr>
                                             <th>#</th>
-                                            <th>Region</th>
+                                            <th>Regional Center</th>
                                             <th>State</th>
                                             <th>District</th>
                                             <th>Study Center</th>
