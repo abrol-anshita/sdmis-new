@@ -20,6 +20,46 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 ?>
             </li>
         <?php endif;?>
+        <li>
+            <?=
+                $form->field($model, 'state_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        common\models\location\State::getStateDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select State']
+                )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'district_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        common\models\location\District::getDistrictDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select District']
+                )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'study_center_id', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        common\models\StudyCenter::getStudyCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Study Centre']
+                )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'course_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
+                )->label(FALSE);
+            ?>
+        </li>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
