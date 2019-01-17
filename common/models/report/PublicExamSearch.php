@@ -43,8 +43,9 @@ class PublicExamSearch extends \yii\base\Model
         $secondary = \common\models\Course::SECONDARY;
         $srSecondary = \common\models\Course::SENIOR_SECONDARY;
         $selectParams = [
-            'state.name stateName', 'district.name districtName', 'study_center.name studyCenterName',
+            'state.name stateName', 'district.name districtName',
             new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional"),
+            new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name) AS studyCenterName"),
             new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
             new \yii\db\Expression("COUNT(DISTINCT student.`enrollment_no`) totalCount"),
         ];
@@ -70,7 +71,7 @@ class PublicExamSearch extends \yii\base\Model
         if(empty($this->sort)){
             $query->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
         }else{
-            $query->orderBy([$this->sort => $this->sort_type]);
+            $query->orderBy([$this->sort => $this->sort_type == 4 ? SORT_ASC : SORT_DESC]);
         }
         if (!empty($this->regional_code)) {
             $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
