@@ -281,6 +281,11 @@ class ExamOnDemand extends BaseExamOnDemand {
      */
     public static function calculateSeats($studentId)
     {
+        $studentData = Student::findById($studentId);
+        $streamCode = $studentData['stream_code'];
+        if($studentData['stream_code'] < Stream::STREAM_3CODE){
+            $streamCode = $studentData['course_code'] == Course::SECONDARY ? Stream::STREAM_3CODE : Stream::STREAM_4CODE;
+        }
         $studentModel = self::findByStudentId($studentId, [
                     'resultCount' => caching\ModelCache::RETURN_ALL,
                     'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
@@ -300,7 +305,9 @@ class ExamOnDemand extends BaseExamOnDemand {
                     $examCenterCalendarModel->seats_consume += 1;
                     if ($examCenterCalendarModel->save(TRUE, ['seats_consume'])) {
                         $student->confirm_date = $student->proposed_date;
-                        $student->save(TRUE, ['confirm_date']);
+                        $student->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode();
+                        $student->block_code = \common\models\Block::getActiveBlock($streamCode);
+                        $student->save(TRUE, ['confirm_date', 'academic_year_code', 'block_code']);
                     }
                 } 
             }
@@ -313,6 +320,11 @@ class ExamOnDemand extends BaseExamOnDemand {
 
         $transaction = \Yii::$app->db->beginTransaction();
         try {
+            $studentData = Student::findById($params['studentId']);
+            $streamCode = $studentData['stream_code'];
+            if($studentData['stream_code'] < Stream::STREAM_3CODE){
+                $streamCode = $studentData['course_code'] == Course::SECONDARY ? Stream::STREAM_3CODE : Stream::STREAM_4CODE;
+            }
             
             $studentModel = self::findByStudentId($params['studentId'], [
                     'resultCount' => caching\ModelCache::RETURN_ONE,
@@ -336,6 +348,8 @@ class ExamOnDemand extends BaseExamOnDemand {
                     if ($examCenterCalendarModel->save(TRUE, ['seats_consume'])) {
                         $studentModel->confirm_date = $studentModel->proposed_date = $params['proposeDate'];
                         $studentModel->exam_center_code = $params['examCenterCode'];
+                        $studentModel->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode();
+                        $studentModel->block_code = \common\models\Block::getActiveBlock($streamCode);
                         $studentModel->save(TRUE);
                     }
                 }
@@ -475,14 +489,17 @@ class ExamOnDemand extends BaseExamOnDemand {
         
         try {
             $studentModel = Student::findById($data['studentId']);
-            
+            $streamCode = $studentModel['stream_code'];
+            if($studentModel['stream_code'] < Stream::STREAM_3CODE){
+                $streamCode = $studentModel['course_code'] == Course::SECONDARY ? Stream::STREAM_3CODE : Stream::STREAM_4CODE;
+            }
             $model = new ExamOnDemand;
             $model->exam_center_code = $data['examCenterCode'];
             $model->student_id = $data['studentId'];
             $model->subject_code = $data['subjectCode'];
             $model->proposed_date = $data['proposeDate'];
             $model->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode();
-            $model->block_code = \common\models\Block::getActiveBlock($studentModel['stream_code']);
+            $model->block_code = \common\models\Block::getActiveBlock($streamCode);
             if(!$model->save()) {
                 throw new \components\exceptions\AppException(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
