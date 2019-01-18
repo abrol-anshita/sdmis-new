@@ -147,6 +147,7 @@ $form = ActiveForm::begin([
                                         <?= $form->field($model, 'stream_code')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'block_code')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'academic_year')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'study_center_id')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'state_code')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'course_code')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'existing_learner')->hiddenInput()->label(false); ?>
