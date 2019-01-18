@@ -472,7 +472,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'previous_qualification', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::PREVIOUS_QUAL, ['courseCode' => $model->course_code]), ['class' => 'chzn-search chznSearchSingle'])
+                                                    ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::PREVIOUS_QUAL, ['courseCode' => $model->course_code]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Previous Qualification'])
                                                     ->label('<span class="is__form__label--title">Your Previous Qualification</span>');
                                             ?>
                                             <div id="self-certificate">
