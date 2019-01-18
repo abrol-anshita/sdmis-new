@@ -176,7 +176,9 @@ class StudentExamSubject extends BaseStudentExamSubject
                 $studentExamSubjectModel->subject_code = $selectedSubject;
                 $studentExamSubjectModel->academic_year_code = $params['activeExamBlock']['academic_year_code'];
                 $studentExamSubjectModel->block_code = $params['activeExamBlock']['block_code'];
-                $studentExamSubjectModel->save();
+                if($studentExamSubjectModel->save()){
+                    StudentSubject::updateOnExamFee($studentExamSubjectModel->student_id, $selectedSubject);
+                }
             }
         }
         return true;

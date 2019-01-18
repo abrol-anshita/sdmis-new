@@ -280,4 +280,18 @@ class StudentSubject extends BaseStudentSubject
             $studentSubject->save(true, ['result']);
         }
     }
+    
+    public static function updateOnExamFee($studentId, $subjectCode)
+    {
+        $params = [
+            'resultCount' => ModelCache::RETURN_ONE,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'subjectCode' => $subjectCode
+        ];
+        $studentSubject = \common\models\StudentSubject::findByStudentId($studentId, $params);
+        if(!empty($studentSubject) && $studentSubject->result != self::IS_RESULT_PASS){
+            $studentSubject->result = StudentSubject::IS_ATTEMPTED;
+            $studentSubject->save(true, ['result']);
+        }
+    }
 }
