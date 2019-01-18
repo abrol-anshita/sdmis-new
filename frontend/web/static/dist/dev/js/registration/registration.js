@@ -889,6 +889,7 @@ RegistrationController.CreateUpdate = (function ($) {
             studentData = {
                 streamCode: $('#registrationform-stream_code').val(),
                 blockCode: $('#registrationform-block_code').val(),
+                regionalCode: $('#registrationform-regional_code').val(),
                 academicYearCode: $('#registrationform-academic_year').val(),
                 studyCenterId: $('#registrationform-study_center_id').val(),
                 courseCode: $('#registrationform-course_code').val(),
