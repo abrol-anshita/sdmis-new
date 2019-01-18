@@ -20,13 +20,14 @@
             </ul>
         </div>
     </div>
-    <?php foreach($studyCenters as $key => $value) { ?>
+    <?php $totalAI = 0; foreach($studyCenters as $key => $value) { ?>
         <div class="is__preference__list-view">
             <div class="is__preference__list-view--ls">
                 <ul>
                     <li><?= $value['name'] ?><span class="code"><?= $value['code'] ?></span></li>
                     <li><?= $value['seats_available'] ?></li>
-                    <li><?= $value['seats_available'] -  ($value['seats_consumed'] + $value['preference1']) ?></li>
+                    <?php $vacantSeats = $value['seats_available'] -  ($value['seats_consumed'] + $value['preference1']); ?>
+                    <li><?= $vacantSeats > 0 ? $vacantSeats : 0 ?></li>
                     <li class="multi">
                         <span class="label">Address</span>
                         <span><?= $value['address1'] ?>, <?= $value['address2'] ?>, <?= $value['address3'] ?>.</span>
@@ -36,7 +37,7 @@
             <div class="is__preference__list-view--rs">
                 <ul>
                     <li class="label">Preference</li>
-                    <?php if($value['seats_available'] -  ($value['seats_consumed'] + $value['preference1']) > 0){ ?>
+                    <?php if($vacantSeats > 0){  $totalAI++;?>
                         <li id="<?= $value['id']. '_1_'. $key ?>" class="select_center_preference <?php if($value['perference'] == 1) {echo 'active';} ?>" data-code="<?= $value['id'] ?>" data-pref="1">
                             <a href="javascript:;">1</a>
                         </li>
@@ -51,5 +52,6 @@
             </div>
         </div>
     <?php } ?>
+    <span id="ai-counter" data-totalAiCount="<?= $totalAI; ?>"></span>
 </div>
 
