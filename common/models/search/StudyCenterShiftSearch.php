@@ -12,14 +12,17 @@ use common\models\Student;
  */
 class StudyCenterShiftSearch extends Student
 {   
+    public $study_center_id;
+    public $academic_year_code;
+    public $stream_code;
     /** 
      ** @inheritdoc
      */
     public function rules()
     {
         return [
-            [['study_center_id', 'course_code'], 'integer'],
-            [['name'], 'safe'],
+            [['study_center_id','stream_code', 'academic_year_code'], 'integer'],
+            [['study_center_id'], 'required']
         ];
     }
     /**
@@ -41,9 +44,9 @@ class StudyCenterShiftSearch extends Student
     public function search($params)
     {
         $query = Student::find()
-                ->where('Student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO])
-                        ->Andwhere('Student.study_center_id = :studyCenterId', [':studyCenterId' => $this->study_center_id]);
-       
+                ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
+                
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
@@ -53,7 +56,39 @@ class StudyCenterShiftSearch extends Student
 
         $this->load($params);
         
-
+        $query->andWhere([
+            'application_status' => Student::APPLICATION_STATUS_APPROVED,
+            'stream_code' => array(\common\models\Stream::STREAM_1CODE,\common\models\Stream::STREAM_2CODE ),
+            'study_center_id' => $this->study_center_id,
+        ]);
+        
+        if(empty($this->academic_year_code)){
+            $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode();
+            $this->academic_year_code = $activeAcademicYear;
+        }
+        
+        $query->andFilterWhere([
+                'student.academic_year_code' =>  $this->academic_year_code,
+        ]);
+        if (!empty($this->stream_code)) {
+            if (strlen($this->stream_code) > 1) {
+                $arr = str_split($this->stream_code);
+                $streamCode = $arr[0];
+                $blockCode = $arr[1];
+                $query->andFilterWhere([
+                    'student.stream_code' => $streamCode,
+                    'student.block_code' => $this->stream_code
+                ]);
+            }
+            else {
+                $query->andFilterWhere(['student.stream_code' => $this->stream_code]);
+            }
+        }
+        
+        if(empty($this->stream_code)){
+            // To Do
+        }
+        //echo $query->createCommand()->rawSql; die;
         return $dataProvider;
     }
 }
