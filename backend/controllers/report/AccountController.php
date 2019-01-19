@@ -47,44 +47,24 @@ class AccountController extends \backend\controllers\AdminController
 
     public function actionRegistration()
     {
-        $selectParams = [
-            'student.stream_code', 'student.block_code',
-            new \yii\db\Expression("(CASE WHEN student_fee.module = 'REGISTRATION' THEN 'ACADEMIC_FEE' END) feeType"),
-            new \yii\db\Expression("COUNT(CASE WHEN student_fee.module = 'REGISTRATION' THEN student_id END) totalStudent"),
-            new \yii\db\Expression("SUM(CASE WHEN student_fee.module = 'REGISTRATION' THEN total_fee END) amount"),
-        ];
-
-        $report = \common\models\Student::find()
-                ->select($selectParams)
-                ->innerJoin('student_fee', 'student_fee.student_id = student.id')
-                ->where('student.pay_status = :payStatus', [':payStatus' => \common\models\Student::PAY_STATUS_PAID])
-                ->andWhere(['IN', 'student.application_status', [\common\models\Student::APPLICATION_STATUS_APPROVED, \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]])
-                ->groupBy(['student.stream_code', 'student.block_code'])
-                ->asArray()
-                ->all();
         
-        return $this->render('registration', ['reports' => $report]);
+        $model = new \common\models\report\RegistrationSearchForm;
+        $dataProvider = $model->search(Yii::$app->request->queryParams);
+
+        return $this->render('registration', [
+                    'model' => $model,
+                    'reports' => $dataProvider]);
     }
 
     public function actionExamFee()
     {
-        $selectParams = [
-            'student.stream_code', 'student.block_code',
-            new \yii\db\Expression("(CASE WHEN student_fee.module = 'EXAM_FEE' THEN 'EXAM_FEES' END) feeType"),
-            new \yii\db\Expression("COUNT(CASE WHEN student_fee.module = 'EXAM_FEE' THEN student_id END) totalStudent"),
-            new \yii\db\Expression("SUM(CASE WHEN student_fee.module = 'EXAM_FEE' THEN total_fee END) amount"),
-        ];
-
-        $report = \common\models\Student::find()
-                ->select($selectParams)
-                ->innerJoin('student_fee', 'student_fee.student_id = student.id')
-                ->where('student.pay_status = :payStatus', [':payStatus' => \common\models\Student::PAY_STATUS_PAID])
-                ->andWhere(['IN', 'student.application_status', [\common\models\Student::APPLICATION_STATUS_APPROVED, \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]])
-                ->groupBy(['student.stream_code', 'student.block_code'])
-                ->asArray()
-                ->all();
         
-        return $this->render('exam-fee', ['reports' => $report]);
+        $model = new \common\models\report\ExamFeeSearchForm;
+        $dataProvider = $model->search(Yii::$app->request->queryParams);
+
+        return $this->render('exam-fee', [
+                    'model' => $model,
+                    'reports' => $dataProvider]);
     }
 
     public function actionEservice()
