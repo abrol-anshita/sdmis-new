@@ -1,11 +1,52 @@
 var StudyCenterController = (function ($) {
     return {
+        listing: function() {
+            StudyCenterController.Listing.init();
+        },
         createUpdate: function () {
             StudyCenterController.CreateUpdate.init();
         },
+        bulkUpdateSC : function (students, type, isMakerRole, oldStudyCenter) {
+             $('#scModal').modal('show');
+             $('.updateStudyCenter').click(function(){
+                 var newStudyCenter = $(".new-sc").val();
+                 if (newStudyCenter === "undefined" || newStudyCenter === "") {
+                     $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
+                                '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
+                                '<p>Oops! Study Center not be empty.</p>' +
+                                '</div>');
+                        return;
+                 }
+                  var url = baseHttpPath + '/study-center/update-study-center';
+                  $.ajax({
+                        type: 'POST',
+                        url:   url ,
+                        dataType: 'json',
+                        data: {students: students, newStudyCenter: newStudyCenter,oldStudyCenter : oldStudyCenter, _csrf: yii.getCsrfToken()},
+                        success: function (data, textStatus, jqXHR) {
+                            if (data.success == "1") {
+                                $('#scModal').modal('hide');
+                                window.location.reload();
+                                $().ShowFlashMessages({type: 'success', message: "Student Study Center Changed successfully."})
+                                window.scrollTo(0, 0);
+                            }
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        },
+                        beforeSend: function (jqXHR, settings) {
+                            $().showScreenLoader();
+                        },
+                        complete: function (jqXHR, textStatus) {
+                            $().hideScreenLoader();
+                        }
+                    });
+             });
+
+        },
         inactiveSC: function() {
            
-        $('.updateStatus').on('click', function(e) {
+          $('.updateStatus').on('click', function(e) {
               e.preventDefault();
               var elem = $(this);
               var guid = elem.data('guid');
@@ -45,7 +86,7 @@ var StudyCenterController = (function ($) {
                                     } else {
                                             bootbox.confirm({
                                             title: "Confirm",
-                                            message: 'Study Center cannot be made inactive in current block, do you want to make it inactive for future',
+                                            message: 'Study Center cannot be made inactive, need to shift students. Do you want to shift the students right now?',
                                             className: "modal__wrapper",
                                             buttons: {
                                                 confirm: {
@@ -59,37 +100,39 @@ var StudyCenterController = (function ($) {
                                             },
                                             callback: function (result) {
                                                 if (result == true) {
-                                                    var url = baseHttpPath + '/study-center/future-status';
-                                                    $.ajax({
-                                                        type: 'POST',
-                                                        url: url,
-                                                        dataType: 'json',
-                                                        data: {guid: guid, _csrf: yii.getCsrfToken()},
-                                                        success: function (data, textStatus, jqXHR) {
-                                                                if (data.success == "1") {
-                                                                    window.location.reload();
-                                                                    $.fn.ShowFlashMessages({
-                                                                        type: 'success',
-                                                                        message: 'Study Center Status changed successfully'
-                                                                    });
-                                                                } else {
-                                                                    $.fn.ShowFlashMessages({
-                                                                        type: 'error',
-                                                                        message: 'Study Center Status could not be changed'
-                                                                    });
-
-                                                                }
-                                                            },
-                                                            error: function (jqXHR, textStatus, errorThrown) {
-                                                                $().General_ShowErrorMessage({message: jqXHR.responseText});
-                                                            },
-                                                            beforeSend: function (jqXHR, settings) {
-                                                                $().showScreenLoader();
-                                                            },
-                                                            complete: function (jqXHR, textStatus) {
-                                                                $().hideScreenLoader();
-                                                            }
-                                                        });
+                                                    var url = baseHttpPath + '/study-center/shift-students?studyCenter='+guid
+                                                    window.location.href = url;
+//                                                    var url = baseHttpPath + '/study-center/future-status';
+//                                                    $.ajax({
+//                                                        type: 'POST',
+//                                                        url: url,
+//                                                        dataType: 'json',
+//                                                        data: {guid: guid, _csrf: yii.getCsrfToken()},
+//                                                        success: function (data, textStatus, jqXHR) {
+//                                                                if (data.success == "1") {
+//                                                                    window.location.reload();
+//                                                                    $.fn.ShowFlashMessages({
+//                                                                        type: 'success',
+//                                                                        message: 'Study Center Status changed successfully'
+//                                                                    });
+//                                                                } else {
+//                                                                    $.fn.ShowFlashMessages({
+//                                                                        type: 'error',
+//                                                                        message: 'Study Center Status could not be changed'
+//                                                                    });
+//
+//                                                                }
+//                                                            },
+//                                                            error: function (jqXHR, textStatus, errorThrown) {
+//                                                                $().General_ShowErrorMessage({message: jqXHR.responseText});
+//                                                            },
+//                                                            beforeSend: function (jqXHR, settings) {
+//                                                                $().showScreenLoader();
+//                                                            },
+//                                                            complete: function (jqXHR, textStatus) {
+//                                                                $().hideScreenLoader();
+//                                                            }
+//                                                        });
                                                     }
                                                 }
                                             });
@@ -258,6 +301,45 @@ StudyCenterController.CreateUpdate = (function ($) {
 
         });
         StudyCenterController.inactiveSC();
+    };
+    return {
+        init: function () {
+            attachEvents();
+        }
+    };
+}(jQuery));
+StudyCenterController.Listing = (function ($) {
+    var attachEvents = function () {
+        
+        $('.triggerAction').on('click', function (e) {
+            e.preventDefault();
+            var elem = $(this);
+            var students = [];
+            $('.checkboxMessages:checked').each(function () {
+                students.push(this.value);
+            });
+
+            var oldStudyCenter = $("#studycentershiftsearch-study_center_id").val();
+            if (oldStudyCenter === "undefined" || oldStudyCenter === "") {
+                $().General_ShowErrorMessage({message: "Oops! No study Center selected"});
+                return;
+            }
+            if (students.length <= 0) {
+                $().General_ShowErrorMessage({message: "Oops! no students selected for perform this action."});
+                return;
+            }
+            
+            var role = $('.selectAction').data('role');
+            var isMaker = (role === 'maker') ? 1 : 0;
+            
+            var selected = $('.selectAction :selected').val();
+            if (selected === 'shift') {
+                StudyCenterController.bulkUpdateSC(students, 'confirm', isMaker, oldStudyCenter);
+                return;
+            }
+            
+        });
+        
     };
     return {
         init: function () {

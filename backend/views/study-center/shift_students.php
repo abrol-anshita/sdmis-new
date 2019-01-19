@@ -21,30 +21,18 @@ if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Y
 
     $actionDropdown = "<div class='cog-select'>"
             . "<select class='chzn-select selectAction' data-role='$role'>"
-            . "<option value=''>Select Action</option>"
-            . "<option value='confirm'>Confirm Admission</option>"
-            . "<option value='provisionalConfirm'>Provisional Confirm Admission</option>"
-            . "<option value='sendMessage'>Send Message</option>"
-            . "<option value='sendEmail'>Send Email</option>"
+//            . "<option value=''>Select Action</option>"
+            . "<option value='shift'>Shift Students</option>"
             . "</select>"
             . "</div>"
-            . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+            . "<a href='javascript:;' class='button small grey triggerAction'>Update</a>";
 }
 
-if (Yii::$app->user->hasMakerRole()) {
-    $role = Yii::$app->user->hasOnDemandMakerRole() ? 'rcmaker' : '';
-    $actionDropdown = "<div class='cog-select'>"
-            . "<select class='chzn-select selectAction' data-role='$role'>"
-            . "<option value=''>Select Action</option>"
-            . "<option value='sendMessage'>Send Message</option>"
-            . "<option value='sendEmail'>Send Email</option>"
-            . "</select>"
-            . "</div>"
-            . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
-}
-
-$this->registerJs('CommonStudentController.listing();');
+$this->registerJs('StudyCenterController.listing();');
 ?>
+<div class="page-main-content">
+    <section class="container" >
+        <div class="content-wrap">
 <div class="row">
     <div class="col-md-12 col-sm-12 col-xs-12">
         <?= $this->render('/layouts/partials/flash-message.php') ?>
@@ -55,15 +43,6 @@ $this->registerJs('CommonStudentController.listing();');
                         <div class="section-head--title"><?= "Shift Students" ?></div>
                         <div class="section-head__optionSets">
                             <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
-                             <?php if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
-                                <div class="section-head__optionSets--dropdown cog-select">
-
-                                    <select class="chzn-select moreActionPerform" data-url="<?= isset($exportUrl) ? $exportUrl.''.$queryString : Url::toRoute(['student/download']) ?>">
-                                        <option value="">More Action</option>
-                                        <option value="export">Export</option>
-                                    </select>
-                                </div>
-                            <?php endif;?>
                         </div>
                     </div>
                     <?= $this->render('partials/_shift_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
@@ -86,35 +65,11 @@ $this->registerJs('CommonStudentController.listing();');
                             ],
                             'rowOptions' => function ($model) {
                     
-                                if($model->block_code == common\models\Block::STREAM_1BLOCK_1_CODE
-                                        && ! \common\models\StudentStudyCenter::findByStudentId($model->id, ['existOnly' => TRUE])) {
-                                    return ['class' => 'bg__grey'];
-                                }
+//                                if($model->block_code == common\models\Block::STREAM_1BLOCK_1_CODE
+//                                        && ! \common\models\StudentStudyCenter::findByStudentId($model->id, ['existOnly' => TRUE])) {
+//                                    return ['class' => 'bg__grey'];
+//                                }
                                 
-//                                if ($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED) {
-//                                    return ['class' => ''];
-//                                }
-//                                elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_VERIFIED) {
-//                                    return ['class' => 'bg__green'];
-//                                }
-//                                elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_REJECTED) {
-//                                    return ['class' => 'bg__red'];
-//                                }
-//                                elseif ($model->application_status == common\models\Student::APPLICATION_PERMANENTLY_REJECTED) {
-//                                    return ['class' => 'bg__red'];
-//                                }
-//                                elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_DOC_REQUIRED) {
-//                                    if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
-//                                        return ['class' => 'bg__orange'];
-//                                    }
-//                                    return ['class' => 'bg__yellow'];
-//                                }
-//                                else if (common\models\StudentDocument::isRejectedDocument($model->id)) {
-//                                    return ['class' => 'bg__yellow'];
-//                                }
-//                                else if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
-//                                    return ['class' => 'bg__orange'];
-//                                }  
                             },
                             'columns' => [
                                 [
@@ -135,20 +90,6 @@ $this->registerJs('CommonStudentController.listing();');
                                         'label' => '<span></span>',
                                         'labelOptions' => ['class' => 'custom-checkbox']
                                     ]),
-                                ],
-                                        [
-                                    'attribute' => 'is_books_sent',
-                                    'label' => 'Book Status',
-                                    'format' => 'raw',
-                                    'filter' => false,
-                                    'visible' => (Yii::$app->user->identity->role_id == \common\models\Role::ROLE_STUDYCENTER && !empty($studyCenterIsNodal)),
-                                    'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        if ($model->is_books_sent) {
-                                            return '<div class="check-status"><i class="fa fa-check green__color"></i></div>';
-                                        }
-                                        return '<div class="check-status"><i class="fa fa-close red__color"></i></div>';
-                                    },
                                 ],
                                 [
                                     'attribute' => 'application_status',
@@ -267,31 +208,7 @@ $this->registerJs('CommonStudentController.listing();');
                                         return $model->mobile_no;
                                     },
                                 ],
-                                [
-                                    'attribute' => 'is_books_sent',
-                                    'label' => 'Book Status',
-                                    'format' => 'raw',
-                                    'filter' => false,
-                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMPDDRole()),
-                                    'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        if ($model->is_books_sent) {
-                                            return '<div class="check-status"><i class="fa fa-check green__color"></i></div>';
-                                        }
-                                        return '<div class="check-status"><i class="fa fa-close red__color"></i></div>';
-                                    },
-                                ],
-                                [
-                                    'attribute' => 'admin_action',
-                                    'filter' => false,
-                                    'format' => 'raw',
-                                    'visible' => (Yii::$app->user->hasAdminRole()),
-                                    'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return Html::a("<span class='badge badge-info'><span class='title'>logs</span></span>", [yii\helpers\Url::toRoute(['activity', 'guid' => $model->guid])], ['class' => 'FeeDetail', 'title' => 'View Detail', 'target' => '_blank']);
-                                    }
-                                ],
-                          
+                                
                             ],
                 ]);
 
@@ -301,39 +218,6 @@ $this->registerJs('CommonStudentController.listing();');
         </section>
     </div> 
 </div>
-
-<div id="exportModal" class="modal modal__wrapper fade">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-                <h4 class="modal-title">Export Options</h4>
-            </div>
-            <div class="modal-body">
-                <table class="table">
-                    <tbody>
-                        <tr>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="reference_no"> <span>Reference Number</span></label></td>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="enrollment_no"> <span>Enrollment Number</span></label></td>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="name"> <span>Name</span></label></td>
-                        </tr>
-                        <tr>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="stream_code"> <span>Stream</span></label></td>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="course_code"> <span>Course</span></label></td>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="medium_code"> <span>Medium</span></label></td>
-                        </tr>
-                       <tr>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="application_staus"> <span>Status</span></label></td>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="state_code"> <span>State</span></label></td>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="created_on"> <span>Date</span></label></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="button grey small" data-dismiss="modal">Close</button>
-                <button type="button" class="button blue small exportForm">Export</button>
-            </div>
-        </div>
-    </div>
+                    </div>
+    </section>
 </div>

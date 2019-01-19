@@ -289,12 +289,95 @@ class StudyCenterController extends AdminController
         }
     }
     
-    public function actionShiftStudents(){
+    public function actionShiftStudents($studyCenter = null){
         $searchModel = new \common\models\Search\StudyCenterShiftSearch;
-        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        if(isset($studyCenter) && !empty($studyCenter)){
+            $model = StudyCenter::findByGuid($studyCenter, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            $searchModel->study_center_id = $model->id;
+        }
+                
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         return $this->render('shift_students', [
-                    'searchModel' => $searchModel,
-                    'dataProvider' => $dataProvider,
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
         ]);
+    }
+    
+    public function actionUpdateStudyCenter(){
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['students']) || empty($postParams['students'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        if (!isset($postParams['newStudyCenter']) || empty($postParams['newStudyCenter'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        
+        if (!isset($postParams['oldStudyCenter']) || empty($postParams['oldStudyCenter'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+
+        if (!Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        $studyCenterModel = \common\models\StudyCenter::findById($postParams['newStudyCenter']);
+        $messages = [];
+        foreach ($postParams['students'] as $studentId) {
+            
+            $studentModel =  \common\models\Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+            if ($studentModel == NULL) {
+                $messages[] = "Student ID -$studentId doesn't exist.";
+                continue;
+            }
+            
+            if($studentModel->study_center_id != $postParams['oldStudyCenter']){
+                $messages[] = "Student ID -$studentId old study center mismatch";
+                continue;
+            }
+            
+            $transaction = \Yii::$app->db->beginTransaction();
+            try {
+                $streamCode = $studentModel->stream_code;
+                $blockCode = $studentModel->block_code;
+                $academicYear = $studentModel->academic_year_code;
+                
+                $studentModel->regional_code = $studyCenterModel['regional_center_code'];
+                $studentModel->study_center_id = $postParams['newStudyCenter'];
+                $studentModel->save();
+                
+                if($streamCode == \common\models\Stream::STREAM_1CODE){
+                   //Update Old Study Center
+                    \common\models\StudyCenterSeat::updateAll([
+                        'seats_consumed' => new \yii\db\Expression('seats_consumed-1'),
+                            ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode AND academic_year_code =:academicYear', [
+                        ':studyCenterId' => $postParams['oldStudyCenter'],
+                        ':streamCode' => $streamCode,
+                        ':blockCode' => $blockCode,
+                        ':academicYear' => $academicYear
+                    ]);
+
+                     // Update New Study Center
+                     \common\models\StudyCenterSeat::updateAll([
+                        'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
+                        'preference1' => new \yii\db\Expression('preference1-1')
+                            ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode AND academic_year_code =:academicYear', [
+                        ':studyCenterId' => $postParams['newStudyCenter'],
+                        ':streamCode' => $streamCode,
+                        ':blockCode' => $blockCode,
+                        ':academicYear' => $academicYear
+                    ]); 
+                }
+                $transaction->commit();
+            }
+            catch (\Exception $ex) {
+                $transaction->rollBack();
+                $messages[] = "Student :- $studentModel->name raised error:-" . $ex->getMessage();
+                continue;
+            } 
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
     }
 }

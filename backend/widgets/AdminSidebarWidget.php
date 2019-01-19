@@ -561,9 +561,26 @@ class AdminSidebarWidget extends Widget
             ],
             'study-center' => [
                 'icon' => 'fa fa-snowflake-o',
-                'url' => Url::toRoute(['/study-center/index']),
-                'name' => 'Study Center'
+                'url' => 'javascript:void(0);',
+                'name' => 'Study Center Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-center/index']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa fa-random',
+                        'url' => Url::toRoute(['/study-center/shift-students']),
+                        'name' => 'Shift Students'
+                    ]
+                ]
             ],
+//            'study-center' => [
+//                'icon' => 'fa fa-snowflake-o',
+//                'url' => Url::toRoute(['/study-center/index']),
+//                'name' => 'Study Center'
+//            ],
             'examcenter' => [
                 'icon' => 'fa fa-server',
                 'url' => Url::toRoute(['/exam-center/index']),
