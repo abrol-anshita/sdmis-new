@@ -146,7 +146,9 @@ $form = ActiveForm::begin([
                                         <?= $form->field($model, 'mobile_verified')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'stream_code')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'block_code')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'regional_code')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'academic_year')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'study_center_id')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'state_code')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'course_code')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'existing_learner')->hiddenInput()->label(false); ?>
@@ -470,7 +472,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'previous_qualification', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::PREVIOUS_QUAL, ['courseCode' => $model->course_code]), ['class' => 'chzn-search chznSearchSingle'])
+                                                    ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::PREVIOUS_QUAL, ['courseCode' => $model->course_code]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Previous Qualification'])
                                                     ->label('<span class="is__form__label--title">Your Previous Qualification</span>');
                                             ?>
                                             <div id="self-certificate">

@@ -1753,6 +1753,8 @@ class Student extends BaseStudent implements IdentityInterface
         $password = Yii::$app->security->generateRandomString(8);
         $studentModel->setPassword($password);
         $studentModel->academic_year_code =  !empty($studentData['academicYearCode']) ? $studentData['academicYearCode'] : \common\models\AcademicYear::getActiveAcademicYearCode();
+        $studentModel->study_center_id =  !empty($studentData['studyCenterId']) ? $studentData['studyCenterId'] : NULL;
+        $studentModel->regional_code =  !empty($studentData['regionalCode']) ? $studentData['regionalCode'] : NULL;
         $studentModel->ip_address = \components\Helper::GetUserIp();
         $studentModel->device_type = \common\models\StudentActivity::getDeviceType();
         $studentModel->pay_status = $studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES ? self::PAY_STATUS_PAID : self::PAY_STATUS_UNPAID;

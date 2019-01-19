@@ -889,7 +889,9 @@ RegistrationController.CreateUpdate = (function ($) {
             studentData = {
                 streamCode: $('#registrationform-stream_code').val(),
                 blockCode: $('#registrationform-block_code').val(),
+                regionalCode: $('#registrationform-regional_code').val(),
                 academicYearCode: $('#registrationform-academic_year').val(),
+                studyCenterId: $('#registrationform-study_center_id').val(),
                 courseCode: $('#registrationform-course_code').val(),
                 existingLearner: $('#registrationform-existing_learner').val(),
                 enrollmentNo: $('#registrationform-enrolment_no').val(),
@@ -1853,16 +1855,17 @@ RegistrationController.CreateUpdate = (function ($) {
         });
         var ajaxSent = false;
         $('#submitStudyCenter').on('click', function (e) {
+            var totalAi = $("#ai-counter").data('totalaicount');
             $.ajax({
                 url: 'check-study-center-status',
                 method: 'post',
-                data: {},
+                data: {totalAi: totalAi, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     if (data.status == 1) {
                         ajaxSent = true;
                         $('#StudyCenterForm').submit();
                     } else {
-                        alert('You have to select atleast one preference !!');
+                        bootbox.alert(data.message);
                     }
                 }
             });

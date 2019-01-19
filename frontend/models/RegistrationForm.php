@@ -176,6 +176,7 @@ class RegistrationForm extends \yii\base\Model {
     public $is_self_certificate;
     public $not_stream_one;
     public $academic_year;
+    public $study_center_id;
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
@@ -255,6 +256,7 @@ class RegistrationForm extends \yii\base\Model {
             ],
             [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender'], 'required', 'on' => self::SCENARIO_EXISTING_LEARNER],
             [['email'], 'email'],
+            [['study_center_id'], 'integer'],
             [['mobile_no'], 'string', 'max' => 10],
             [['aadhaar_no', 'enrollment_no'], 'string', 'max' => 12],
             [['reference_no'], 'string'],
@@ -461,7 +463,7 @@ class RegistrationForm extends \yii\base\Model {
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
-            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'reference_no', 'regional_code', 'academic_year'];
+            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'reference_no', 'regional_code', 'academic_year', 'study_center_id'];
 
         $scenarios[self::SCENARIO_THIRD_STEP] = ['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
             , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
@@ -585,6 +587,7 @@ class RegistrationForm extends \yii\base\Model {
         $this->other_identity_name = $studentModel['other_docname'];
         $this->is_self_certificate = $studentModel['is_self_certificate'];
         $this->academic_year = $studentModel['academic_year_code'];
+        $this->study_center_id = $studentModel['study_center_id'];
     }
     
     public function loadAddressDetails($studentId)
@@ -743,6 +746,12 @@ class RegistrationForm extends \yii\base\Model {
             }
         }
         $this->academic_year = $studentData['YEAR'];
+        if(!empty($studentData['AINO_N'])){
+            $studyCenterModel = \common\models\StudyCenter::findByCode($studentData['AINO_N']);
+            $this->study_center_id = !empty($studyCenterModel) && in_array($this->stream_code, [
+                                        Stream::STREAM_1CODE, Stream::STREAM_2CODE
+                                    ]) ? $studyCenterModel['id'] : NULL;
+        }
     }
 
     public function validateBasicDetail() 
@@ -842,6 +851,7 @@ class RegistrationForm extends \yii\base\Model {
         $student->other_docname = $this->other_identity_name;
         $student->is_self_certificate = $this->is_self_certificate;
         $student->academic_year_code = $this->academic_year;
+        $student->study_center_id = $this->study_center_id;
         if(empty($student->other_docname)){
             $student->other_docname = NULL;
         }
@@ -952,6 +962,7 @@ class RegistrationForm extends \yii\base\Model {
         $student->reference_no = $this->reference_no;
         $student->regional_code = $this->regional_code;
         $student->academic_year_code = $this->academic_year;
+        $student->study_center_id = $this->study_center_id;
         $student->pay_status = Student::PAY_STATUS_PAID;
         $student->application_status = Student::APPLICATION_STATUS_APPROVED;
         $student->ip_address = \components\Helper::GetUserIp();

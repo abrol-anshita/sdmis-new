@@ -991,30 +991,29 @@ class RegistrationController extends AppController {
         }
     }
 
-    public function actionCheckStudyCenterStatus() {
+    public function actionCheckStudyCenterStatus() 
+    {
         if (Yii::$app->request->isAjax) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $postData = Yii::$app->request->post();
+            $totalStudyCenter = $postData['totalAi'];
             $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId($this->studentId, [
                         'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
             ]);
-
-            if (!empty($studentStudyCenter)) {
-                $count = 0;
-                $pref = [];
-                foreach ($studentStudyCenter as $key => $value) {
-                    $count += 1;
-                }
-                if ($count >= 1) {
-                    return [
-                        'status' => 1
-                    ];
-                }
+            if(empty($studentStudyCenter)){
                 return [
-                    'status' => 0
+                    'status' => 0,
+                    'message' => 'Please select at least one preference'
+                ];
+            }
+            if($totalStudyCenter >= 3 && count($studentStudyCenter) < 3){
+                return [
+                    'status' => 0,
+                    'message' => 'Please select all 3 preferences'
                 ];
             }
             return [
-                'status' => 0
+                'status' => 1
             ];
         }
     }
