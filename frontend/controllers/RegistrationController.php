@@ -103,6 +103,19 @@ class RegistrationController extends AppController {
 
     public function actionIndex() 
     {
+        if(!empty(Yii::$app->request->get('stream_code'))){
+            Yii::$app->session->set('stream_code', Yii::$app->request->get('stream_code'));
+        }
+        if(!empty(Yii::$app->request->get('block_code'))){
+            Yii::$app->session->set('block_code', Yii::$app->request->get('block_code'));
+        }
+        if(!empty(Yii::$app->request->get('is_nepia'))){
+            Yii::$app->session->set('is_nepia', Yii::$app->request->get('is_nepia'));
+        }
+        if(!empty(Yii::$app->request->get('is_jail'))){
+            Yii::$app->session->set('is_jail', Yii::$app->request->get('is_jail'));
+        }
+        
         if (empty(Yii::$app->session->get('stream_code')) || empty(Yii::$app->session->get('block_code'))) {
             return $this->redirect(['home']);
         }
