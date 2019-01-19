@@ -100,7 +100,11 @@ return [
             'class' => 'components\EmailComponent',
         ],
         'amazons3' => [
-            'class' => 'components\AmazonS3'
+            'class' => 'components\AmazonS3',
+            'key' => '',
+            'secret' => '',
+            'bucket' => '',
+            'region' => ''
         ],
         'amazonSqs' => [
             'class' => 'components\amazon\AmazonSqs'

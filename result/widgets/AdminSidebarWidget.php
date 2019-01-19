@@ -33,7 +33,7 @@ class AdminSidebarWidget extends Widget
             ],
             'upload-result' => [
                 'icon' => 'fa fa-graduation-cap',
-                'url' => Url::toRoute(['/home/upload-result']),
+                'url' => Url::toRoute(['/home/public-exam-result']),
                 'name' => 'Upload Result'
             ],
         ];

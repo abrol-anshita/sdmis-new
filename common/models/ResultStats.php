@@ -60,5 +60,19 @@ class ResultStats extends BaseResultStats
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['mediaId' => $mediaId], $params));
     }
+    
+    public function saveResult($data)
+    {
+        try {
+            $model = new ResultStats;
+            $model->isNewRecord = TRUE;
+            $model->setAttributes($data);
+            $model->save();
+        }
+        catch (\Exception $ex) {
+            throw $ex;
+        }
+        return true;
+    }
 
 }

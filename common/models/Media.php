@@ -16,6 +16,9 @@ class Media extends BaseMedia
     const TYPE_IMAGE = 'image';
     const TYPE_VIDEO = 'video';
     const TYPE_ATTACHMENT = 'attachment';
+    
+    const IS_RESULT_YES = 1;
+    const IS_HIDDEN_YES = 1;
 
     /**
      * @inheritdoc
@@ -92,6 +95,13 @@ class Media extends BaseMedia
                     $mediaModel->width = $image['imageProperties'][0]; // width
                     $mediaModel->height = $image['imageProperties'][1]; // height
                 }
+                
+                if (isset($options['isResult'])) {
+                    $mediaModel->is_result = self::IS_RESULT_YES;
+                    $mediaModel->is_hidden = self::IS_HIDDEN_YES;
+                }
+
+
                 if (!$mediaModel->save()) {
                     throw new \Exception('Error creating Media record.');
                 }
@@ -110,6 +120,7 @@ class Media extends BaseMedia
             }
         }
         catch (\Exception $e) {
+            //print_r($e->getTrace()); die;
             throw new \Exception($e->getMessage());
         }
 
