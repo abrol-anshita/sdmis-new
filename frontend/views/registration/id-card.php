@@ -106,7 +106,7 @@ size:portrait;
                                 <tr>
                                 <td valign="top" align="left"><div style="width:49px;  font-size: 8.5pt; color:#000000;">Enrol No</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" colspan="4" align="left"><div style="width:231px; font-size: 8.5pt; color:#000000; text-decoration:none;"><strong style="font-size: 8.5pt; color:#000000; text-decoration:none;"><?= $model->enrollment_no ?></strong></div></td>
+                                <td valign="top" colspan="4" align="left"><div style="width:231px; font-size: 8.5pt; color:#000000; text-decoration:none;"><strong style="font-size: 10.5pt; color:#000000; text-decoration:none;"><?= $model->enrollment_no ?></strong></div></td>
                               </tr>
                               
                               <tr>
