@@ -22,18 +22,33 @@ $this->title = 'Eservice Report';
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                                 <div class="section-head">
-                                    <div class="section-head--title">Eservice Report</div>
+                                    <div class="section-head--title">Exam Fee Report</div>
                                     <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search hide"></i>&nbsp;&nbsp; <i class="icon fa fa-angle-down hide"></i></div>
+                                        <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>
                                 </div>
+                                <?= $this->render('partials/_search-eservice-form.php', [
+                                    'model' => $model, 
+                                    'formName' => 'EserviceSearchForm',
+                                    'actionUrl' => 'report/account/eservice'
+                                ]) ?>
                             </div><div class="table-responsive scrolling">
                                 <table class="table">
                                     <thead>
                                         <tr>
                                             <th>#</th>
-                                            <th>Eservice ID</th>
-                                            <th>Name</th>
+                                            <?php if (empty($model->group_by_payment) && !empty($model->group_by_eservice)): ?>
+                                                <th>Eservice ID</th>
+                                            <?php endif; ?>
+                                            <?php if (!empty($model->regional_code)): ?>
+                                                <th>Regional Center</th>
+                                            <?php endif; ?>
+                                            <?php if (!empty($model->type) || !empty($model->group_by_payment)): ?>
+                                                <th>Bank</th>
+                                            <?php endif; ?>
+                                            <?php if (empty($model->group_by_payment) && !empty($model->group_by_eservice)): ?>
+                                                <th>Name</th>
+                                            <?php endif; ?>
                                             <th>Total Students</th>
                                             <th class="scrolling__element head">Amount</th>
                                         </tr>
@@ -42,12 +57,22 @@ $this->title = 'Eservice Report';
                                         <?php if(!empty($reports)):?> 
                                         <?php $i = 1; $total = 0; foreach($reports as $report):?> 
                                         <tr>
-                                                    <td><?= $i; ?></td>
-                                                    <td><?= $report['eservice_id'] ?></td>
-                                                    <td><?= $report['eservice_name'] ?></td>
-                                                    <td><?= $report['totalStudent'] ?></td>
-                                                    <td class="scrolling__element"><?= $report['amount'] ?></td>
-                                                </tr>
+                                            <td><?= $i; ?></td>
+                                            <?php if (empty($model->group_by_payment) && !empty($model->group_by_eservice)): ?>
+                                                <td><?= $report['eservice_id'] ?></td>
+                                            <?php endif; ?>
+                                            <?php if (!empty($model->regional_code)): ?>
+                                                <td><?= $report['regionalName'] ?></td>
+                                             <?php endif; ?>
+                                            <?php if (!empty($model->type) || !empty($model->group_by_payment)): ?>
+                                                <td><?= $report['payee_bank'] ?></td>
+                                            <?php endif; ?>
+                                            <?php if (empty($model->group_by_payment) && !empty($model->group_by_eservice)): ?>
+                                                <td><?= $report['eservice_name'] ?></td>
+                                            <?php endif; ?>
+                                            <td><?= $report['totalStudent'] ?></td>    
+                                            <td class="scrolling__element"><?= $report['amount'] ?></td>
+                                        </tr>
                                         <?php 
                                             $i++;
                                             $total = $total + $report['amount'];

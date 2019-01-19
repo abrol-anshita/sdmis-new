@@ -69,65 +69,35 @@ class AccountController extends \backend\controllers\AdminController
 
     public function actionEservice()
     {
-        $selectParams = [
-            'eservice.id As eservice_id', 'eservice.title As eservice_name',
-            new \yii\db\Expression("COUNT(se.student_id) totalStudent"),
-            new \yii\db\Expression("SUM(CASE WHEN sf.module = 'E_SERVICES' THEN sf.total_fee END) amount"),
-        ];
+        
+        $model = new \common\models\report\EserviceSearchForm;
+        $dataProvider = $model->search(Yii::$app->request->queryParams);
 
-        $report = \common\models\Eservice::find()
-                ->select($selectParams)
-                ->innerJoin('student_eservice se', 'se.eservice_id = eservice.id')
-                ->innerJoin('student_fee sf', 'se.student_fees_id = sf.id')
-                ->groupBy("eservice.id, eservice.title")
-                ->asArray()
-                ->all();
-
-        return $this->render('eservice', ['reports' => $report]);
+        return $this->render('eservice', [
+                    'model' => $model,
+                    'reports' => $dataProvider]);
     }
 
     public function actionRecheck()
     {
-        $selectParams = [
-            'student.stream_code', 'student.block_code',
-            new \yii\db\Expression("(CASE WHEN student_fee.module = 'RECHECK_FEE' THEN 'RECHECK_FEE' END) feeType"),
-            new \yii\db\Expression("COUNT(CASE WHEN student_fee.module = 'RECHECK_FEE' THEN student_id END) totalStudent"),
-            new \yii\db\Expression("SUM(CASE WHEN student_fee.module = 'RECHECK_FEE' THEN total_fee END) amount"),
-        ];
+        $model = new \common\models\report\RecheckSearchForm;
+        $dataProvider = $model->search(Yii::$app->request->queryParams);
 
-        $report = \common\models\Student::find()
-                ->select($selectParams)
-                ->innerJoin('student_fee', 'student.id = student_fee.student_id')
-                ->where('student.pay_status = :payStatus', [':payStatus' => \common\models\Student::PAY_STATUS_PAID])
-                ->andWhere(['IN', 'application_status', [\common\models\Student::APPLICATION_STATUS_APPROVED, \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]])
-                ->groupBy(['student.stream_code', 'student.block_code'])
-                ->asArray()
-                ->all();
-        
-        return $this->render('recheck', ['reports' => $report]);
+        return $this->render('recheck', [
+                    'model' => $model,
+                    'reports' => $dataProvider]);
         
     }
     
     public function actionTmaFee()
     {
-        $selectParams = [
-            'student.stream_code', 'student.block_code',
-            new \yii\db\Expression("(CASE WHEN student_fee.module = 'TMA_FEE' THEN 'TMA_FEE' END) feeType"),
-            new \yii\db\Expression("COUNT(CASE WHEN student_fee.module = 'TMA_FEE' THEN student_id END) totalStudent"),
-            new \yii\db\Expression("SUM(CASE WHEN student_fee.module = 'TMA_FEE' THEN total_fee END) amount"),
-        ];
-        
+        $model = new \common\models\report\TmaFeeSearchForm;
+        $dataProvider = $model->search(Yii::$app->request->queryParams);
 
-        $report = \common\models\Student::find()
-                ->select($selectParams)
-                ->innerJoin('student_fee', 'student.id = student_fee.student_id')
-                ->where('student.pay_status = :payStatus', [':payStatus' => \common\models\Student::PAY_STATUS_PAID])
-                ->andWhere(['IN', 'application_status', [\common\models\Student::APPLICATION_STATUS_APPROVED, \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]])
-                ->groupBy(['student.stream_code', 'student.block_code'])
-                ->asArray()
-                ->all();
+        return $this->render('tma-fee', [
+                    'model' => $model,
+                    'reports' => $dataProvider]);
         
-        return $this->render('tma-fee', ['reports' => $report]);
     }
 
 }
