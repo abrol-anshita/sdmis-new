@@ -201,4 +201,43 @@ class PublicExamController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
+    
+    public function actionTmaFeeReceipt($enrollmentNo)
+    {
+        $studentModel = \common\models\Student::findByKeys([
+                    'enrollmentNumber' => $enrollmentNo
+        ]);
+        $tmaSubjects = \common\models\StudentSubject::findByStudentId($studentModel['id'], [
+            'selectCols' => ['student_subject.*', 'subject.name as subjectName'],
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'joinWithSubject' => 'innerJoin',
+            'isTma' => \common\models\StudentSubject::IS_TMA_YES,
+            'orderBy' => ['subject.name' => SORT_ASC]
+        ]);
+        if(empty($tmaSubjects)){
+            throw new \components\exceptions\AppException("No TMA subjects found");
+        }
+        $tmaFeeStatusPaid = \common\models\StudentFee::checkStudentFeeStatus([
+            'studentId' => $studentModel['id'],
+            'module' => \common\models\StudentFee::MODULE_TMA_FEE
+        ]);
+        if(empty($tmaFeeStatusPaid)){
+            throw new \components\exceptions\AppException("No TMA fee not paid !!");
+        }
+        $studentTmaFee = \common\models\StudentFee::getStudentTmaFeeByStudentId($studentModel['id']);
+        if(empty($studentTmaFee)){
+            throw new \components\exceptions\AppException("No TMA fee not paid !!");
+        }
+        $transaction = \common\models\Transaction::findByStudentId($studentModel['id'], [
+            'studentFeeId' => $studentTmaFee['id'],
+            'payStatus' => \common\models\Transaction::TYPE_STATUS_PAID,
+        ]);
+
+        return $this->render('partials/_tma-fee-receipt.php', [
+            'studentModel' => $studentModel,
+            'studentTmaFee' => $studentTmaFee,
+            'tmaSubjects' => $tmaSubjects,
+            'transaction' => $transaction
+        ]);
+    }
 }

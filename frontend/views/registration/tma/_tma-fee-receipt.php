@@ -1,5 +1,5 @@
 <?php
-$this->title = 'Exam Fee Receipt';
+$this->title = 'TMA Fee Receipt';
 ?>
 <style>
     @media print {  

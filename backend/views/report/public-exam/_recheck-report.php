@@ -18,7 +18,7 @@ $this->title = 'Recheck Report';
                                 <div class="section-head">
                                     <div class="section-head--title">Recheck Report</div>
                                     <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search hide"></i>&nbsp;&nbsp; <i class="icon fa fa-angle-down"></i></div>
+                                        <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search hide"></i>Filters <i class="icon fa fa-search"></i></div>
                                     </div>
                                 </div>
                                 <?= $this->render('partials/_search-form.php', ['model' => $model]) ?>

@@ -76,7 +76,14 @@ class PublicExamSearch extends \yii\base\Model
             ]);
         $this->load($params);
         if(empty($this->sort)){
-            $query->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
+            $query->orderBy([
+                'student.regional_code' => SORT_ASC, 
+                'study_center.state_code' => SORT_ASC, 
+                'study_center.district_code' => SORT_ASC, 
+                'student.study_center_id' => SORT_ASC, 
+                'student.course_code' => SORT_ASC,
+                'totalCount' => SORT_ASC
+            ]);
         }else{
             $query->orderBy([$this->sort => $this->sort_type == 4 ? SORT_ASC : SORT_DESC]);
         }
@@ -113,7 +120,6 @@ class PublicExamSearch extends \yii\base\Model
         if($type == self::TYPE_TMA_FEE){
             $params['student_subject.subject_code'] = 'Subject';
             $params['sf.modified_on'] = 'Fee Date';
-            $params['sf.total_fee'] = 'Total Fee';
         }
         return $params;
     }
@@ -174,7 +180,12 @@ class PublicExamSearch extends \yii\base\Model
                 ->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
         $this->load($params);
         if(empty($this->sort)){
-            $query->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
+            $query->orderBy([
+                'student.regional_code' => SORT_ASC, 
+                'student.course_code' => SORT_ASC,
+                'student.enrollment_no' => SORT_ASC,
+                'student_subject.subject_code' => SORT_ASC
+            ]);
         }else{
             $query->orderBy([$this->sort => $this->sort_type == 4 ? SORT_ASC : SORT_DESC]);
         }

@@ -1,4 +1,6 @@
 <?php
+use yii\helpers\Html;
+
 $this->title = 'TMA Report';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
@@ -17,7 +19,7 @@ $this->title = 'TMA Report';
                                 <div class="section-head">
                                     <div class="section-head--title"><?= $this->title; ?></div>
                                     <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search hide"></i>&nbsp;&nbsp; <i class="icon fa fa-angle-down"></i></div>
+                                        <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search hide"></i>Filters <i class="icon fa fa-search"></i></div>
                                     </div>
                                 </div>
                                 <?= $this->render('partials/_search-form.php', ['model' => $model, 'isTmaFee' => true]) ?>
@@ -28,23 +30,23 @@ $this->title = 'TMA Report';
                                             <th>#</th>
                                             <th>Region</th>
                                             <th>Course Name</th>
-                                            <th>Subject Name</th>
                                             <th>Enrollment No</th>
+                                            <th>Subject Name</th>
                                             <th>Fee Date</th>
-                                            <th>Total Fee</th>
+                                            <th>Fee Receipt</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <?php if(!empty($reports)):?> 
                                         <?php $i = 1; $total = 0; foreach($reports as $report):?> 
-                                        <tr>
+                                                <tr>
                                                     <td><?= $i++; ?></td>
                                                     <td><?= $report['regional'] ?></td>
                                                     <td><?= $report['courseName'] ?></td>
-                                                    <td><?= $report['subjectName'] ?></td>
                                                     <td><?= $report['enrollmentNo'] ?></td>
+                                                    <td><?= $report['subjectName'] ?></td>
                                                     <td><?= date('d-m-Y', $report['feeDate']) ?></td>
-                                                    <td><?= $report['totalFee'] ?></td>
+                                                    <td><?= Html::a('<i class="icon fa fa-download"></i> Receipt', ['/report/public-exam/tma-fee-receipt', 'enrollmentNo' => $report['enrollmentNo']], ['target' => '_blank']) ?></td>
                                                 </tr>
                                         <?php endforeach; ?>
                                         <?php else:?>
