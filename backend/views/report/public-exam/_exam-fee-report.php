@@ -17,7 +17,7 @@ $this->title = 'Exam Fee Report';
                                 <div class="section-head">
                                     <div class="section-head--title"><?= $this->title; ?></div>
                                     <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search hide"></i>&nbsp;&nbsp; <i class="icon fa fa-angle-down"></i></div>
+                                        <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search hide"></i>Filters <i class="icon fa fa-search"></i></div>
                                     </div>
                                 </div>
                                 <?= $this->render('partials/_search-form.php', ['model' => $model, 'isExamFee' => true]) ?>
@@ -36,8 +36,11 @@ $this->title = 'Exam Fee Report';
                                     </thead>
                                     <tbody>
                                         <?php if(!empty($reports)):?> 
-                                        <?php $i = 1; $total = 0; foreach($reports as $report):?> 
-                                        <tr>
+                                            <?php 
+                                                $i = 1; $total = 0; foreach($reports as $report): 
+                                                $total+= $report['totalCount']
+                                            ?> 
+                                                <tr>
                                                     <td><?= $i++; ?></td>
                                                     <td><?= $report['regional'] ?></td>
                                                     <td><?= $report['stateName'] ?></td>
@@ -46,7 +49,15 @@ $this->title = 'Exam Fee Report';
                                                     <td><?= $report['courseName'] ?></td>
                                                     <td><?= $report['totalCount'] ?></td>
                                                 </tr>
-                                        <?php endforeach; ?>
+                                            <?php endforeach; ?>
+                                                <tr>
+                                                    <td colspan="6">
+                                                        Total Count
+                                                    </td>
+                                                    <td>
+                                                        <?= $total; ?>
+                                                    </td>
+                                                </tr>
                                         <?php else:?>
                                             <tr><td colspan="5"><p class="no-data text-center">No data found.</p></td></tr>
                                         <?php endif;?>
