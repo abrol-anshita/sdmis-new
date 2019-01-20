@@ -155,6 +155,10 @@ class Media extends BaseMedia
         if (isset($params['search']) && !empty($params['search'])) {
             $modelAQ->andFilterWhere(['LIKE', 'caption', $params['search']]);
         }
+        
+        if (isset($params['isResult'])) {
+            $modelAQ->andWhere('media.is_result =:isResult', [':isResult' => $params['isResult']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -170,4 +174,30 @@ class Media extends BaseMedia
         $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
         return $response = ['success' => 1, 'extension' => $extension, 'fileName' => $fileName, 'media' => $awsResponse];
     }
+    
+    public static function downloadRemoteMedia($mediaModel)
+    {
+        try {
+
+            $uploadDir = \Yii::$app->params['upload.dir'] . "/downloads";
+            $imgAbsoluteLocalPath = $uploadDir . "/" . $mediaModel['filename'];
+
+            //Download File Locally
+            \components\Helper::DownloadRemoteFile($mediaModel['cdn_path'], $imgAbsoluteLocalPath);
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        return true;
+    }
+    
+    public static function getMediaRelatedPath($mediaName)
+    {
+        return \Yii::getAlias('@webroot') . \Yii::$app->params['upload.baseHttpPath.relative'] . '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . $mediaName;
+    }
+    public static function getMediaUploadDirectory()
+    {
+        return \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
+    }
+
 }

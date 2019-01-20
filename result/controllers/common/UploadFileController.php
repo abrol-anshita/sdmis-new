@@ -2,6 +2,9 @@
 
 namespace result\controllers\common;
 
+use Yii;
+use common\models\Media;
+
 /**
  * Description of UploadFileController
  *
@@ -21,7 +24,13 @@ class UploadFileController extends \result\controllers\AdminController
             'ajax' => [
                 'class' => \components\filters\AjaxFilter::className(),
                 'only' => ['upload'],
-            ]
+            ],
+            'verbs' => [
+                'class' => \yii\filters\VerbFilter::className(),
+                'actions' => [
+                    'upload' => ['POST'],
+                ],
+            ],
         ];
 
         return \yii\helpers\ArrayHelper::merge($controllerBehaviors, parent::behaviors());
@@ -30,47 +39,43 @@ class UploadFileController extends \result\controllers\AdminController
     public function actionUpload()
     {
 
-        $response = [
-            'success' => 1,
-        ];
-        
-          return \components\Helper::outputJsonResponse($response);
+//        $response = [
+//            'success' => 1,
+//        ];
+//
+//        return \components\Helper::outputJsonResponse($response);
 
-        if (\Yii::$app->request->isPost) {
+        $examType = Yii::$app->request->post('exam_type', 0);
+        $file = \yii\web\UploadedFile::getInstanceByName('file');
 
-            $file = \yii\web\UploadedFile::getInstanceByName('file');
+        $uploadDir = Media::getMediaUploadDirectory();
+        $fileName = $file->name;
+        $filePath = $uploadDir . '/' . $fileName;
 
-            $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
-            $fileName = time() . '_' . $file->name;
-            $filePath = $uploadDir . '/' . $fileName;
-
-            //saving the file to temporary folder
-            if ($file->saveAs($filePath)) {
-
-                $options = [
-                    'ProcessLocalFile' => true,
-                    'RenameFile' => true,
-                    'isResult' => true
-                ];
-                
-                $filePath = \Yii::getAlias('@webroot') . \Yii::$app->params['upload.baseHttpPath.relative'] . '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . $fileName;
-
-                $model = new \common\models\Media;
-                $mediaResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
-
-                (new \common\models\ResultStats)->saveResult([
-                    'file_name' => $file->name,
-                    'media_id' => $mediaResponse["orig"]
-                ]);
-
-                $response = ['success' => 1];
-            }
-            else {
-                $response = ['success' => 0, 'error' => 'Unable to saving image or file.'];
-            }
+        if (!$file->saveAs($filePath)) {
+            return \components\Helper::outputJsonResponse(['success' => 0, 'error' => 'Unable to saving image or file.']);
         }
 
-        return \components\Helper::outputJsonResponse($response);
+        //Upload file on aws s3 bucket
+        $options = [
+            'ProcessLocalFile' => true,
+            'RenameFile' => true,
+            'isResult' => true
+        ];
+
+        $model = new Media;
+        $filePath = Media::getMediaRelatedPath($fileName);
+        $mediaResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
+
+        if (!empty($mediaResponse["orig"])) {
+            (new \common\models\ResultStats)->saveResult([
+                'file_name' => $file->name,
+                'media_id' => $mediaResponse["orig"],
+                'exam_type' => $examType
+            ]);
+        }
+        
+        return \components\Helper::outputJsonResponse(['success' => 1]);
     }
 
 }

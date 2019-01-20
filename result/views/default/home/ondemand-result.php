@@ -13,13 +13,13 @@ $this->registerJs('HomeController.uploadResult();');
                 <section class="widget__wrapper">
                     <div class="tabbable__custom">
                         <ul class="nav nav-tabs">
-                            <li><a href="<?= yii\helpers\Url::toRoute(['home/public-exam-result']) ?>">Public Exam Result</a></li>
-                            <li class="active"><a href="<?= yii\helpers\Url::toRoute(['home/on-demand-result']) ?>">On Demand Result</a></li>
+                            <li><a href="<?= yii\helpers\Url::toRoute(['home/public-exam-result']) ?>">PUBLIC EXAM</a></li>
+                            <li class="active"><a href="<?= yii\helpers\Url::toRoute(['home/on-demand-result']) ?>">ON DEMAND EXAM</a></li>
                         </ul>
                         <div class="tab-content">
                             <div id="onDemandResult" class="tab-pane fade in active">
                                 <form action="javascript:void(0);" id="onDemandPublicExam"  class="dropzone">
-                                    <input type="hidden" name="exam_type"  value="on_demand" />
+                                    <input type="hidden" name="exam_type"  value="<?= \common\models\ResultStats::EXAM_TYPE_ONDEMAND ?>" />
                                     <input type="hidden" name="_csrf" value="<?= \Yii::$app->request->getCsrfToken() ?>" />
                                 </form>
                             </div>

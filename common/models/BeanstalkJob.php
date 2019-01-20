@@ -22,6 +22,7 @@ class BeanstalkJob extends BaseBeanstalkJob
     const SERVICE_TYPE_AMAZONSQS = 'amazonsqs';
     const PAYMENT_SCHEDULER = 'payment-scheduler';
     const STUDENT_SCHEDULER = 'student-reference-scheduler';
+    const RESULT_SCHEDULER = 'result-scheduler';
 
     /**
      * @inheritdoc
@@ -42,7 +43,8 @@ class BeanstalkJob extends BaseBeanstalkJob
     {
         return [
             self::PAYMENT_SCHEDULER,
-            self::STUDENT_SCHEDULER
+            self::STUDENT_SCHEDULER,
+            self::RESULT_SCHEDULER
         ];
     }
 
@@ -152,6 +154,11 @@ class BeanstalkJob extends BaseBeanstalkJob
     public static function createSchedulerJob($data)
     {
         return self::_createJob(self::PAYMENT_SCHEDULER, $data);
+    }
+    
+    public static function createResultJob($data)
+    {
+        return self::_createJob(self::RESULT_SCHEDULER, $data);
     }
     
     public static function createStudentSchedulerJob($data)

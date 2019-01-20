@@ -13,6 +13,9 @@ use common\models\base\ResultStats as BaseResultStats;
 class ResultStats extends BaseResultStats
 {
 
+    const EXAM_TYPE_PUBLIC = 1;
+    const EXAM_TYPE_ONDEMAND = 2;
+
     /**
      * @inheritdoc
      */
@@ -60,7 +63,7 @@ class ResultStats extends BaseResultStats
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['mediaId' => $mediaId], $params));
     }
-    
+
     public function saveResult($data)
     {
         try {
