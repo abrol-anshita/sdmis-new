@@ -62,7 +62,7 @@ class RegistrationController extends AppController {
     public function beforeAction($action)
     {
         $parentAction = parent::beforeAction($action);
-        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 1 && !in_array($action->id, ['basic-detail', 'review', 'hall-ticket', 'id-card', 'document-upload', 'short-fee', 'home', 'locate-study-center',
+        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 1 && !in_array($action->id, ['review', 'hall-ticket', 'id-card', 'document-upload', 'short-fee', 'home', 'locate-study-center',
                     'check-admission-status', 'resolve', 'exam-dates', 'book-exam-date', 'get-state', 'get-district', 'get-district-for-calendar', 'get-exam-center', 'submit-subject-confirm-date', 'get-exam-center-calendar', 'exam-center-seats'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
