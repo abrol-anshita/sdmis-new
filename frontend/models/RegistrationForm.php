@@ -177,6 +177,7 @@ class RegistrationForm extends \yii\base\Model {
     public $not_stream_one;
     public $academic_year;
     public $study_center_id;
+    public $is_special_category;
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
@@ -452,7 +453,7 @@ class RegistrationForm extends \yii\base\Model {
     
     public function scenarios() {
         $scenarios = parent::scenarios();
-        $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'is_nepia', 'command_id', 'other_identity_name', 'is_jail'];
+        $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'is_nepia', 'command_id', 'other_identity_name', 'is_jail', 'is_special_category'];
 
         $scenarios[self::SCENARIO_SECOND_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
@@ -582,6 +583,7 @@ class RegistrationForm extends \yii\base\Model {
         $this->regional_code = $studentModel['regional_code'];
         $this->is_jail = $studentModel['is_jail'];
         $this->is_nepia = $studentModel['is_nepia'];
+        $this->is_special_category = $studentModel['is_special_category'];
         $this->command_id = $studentModel['command_id'];
         $this->is_army_ward = $studentModel['is_army_ward'];
         $this->other_identity_name = $studentModel['other_docname'];
@@ -846,6 +848,7 @@ class RegistrationForm extends \yii\base\Model {
         $student->regional_code = $this->regional_code;
         $student->is_jail = $this->is_jail;
         $student->is_nepia = $this->is_nepia;
+        $student->is_special_category = $this->is_special_category;
         $student->command_id = $this->command_id;
         $student->is_army_ward = $this->is_army_ward;
         $student->other_docname = $this->other_identity_name;
@@ -870,6 +873,9 @@ class RegistrationForm extends \yii\base\Model {
         }
         if(empty($student->is_jail)){
             $student->is_jail = 0;
+        }
+        if(empty($student->is_special_category)){
+            $student->is_special_category = 0;
         }
         
         if(empty($student->is_self_certificate)){
@@ -986,6 +992,9 @@ class RegistrationForm extends \yii\base\Model {
         }
         if(empty($student->is_jail)){
             $student->is_jail = 0;
+        }
+        if(empty($student->is_special_category)){
+            $student->is_special_category = 0;
         }
         
         if(empty($student->is_self_certificate)){

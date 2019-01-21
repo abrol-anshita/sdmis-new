@@ -122,6 +122,9 @@ class RegistrationController extends AppController {
         if(!empty(Yii::$app->request->get('is_jail'))){
             Yii::$app->session->set('is_jail', Yii::$app->request->get('is_jail'));
         }
+        if(!empty(Yii::$app->request->get('is_special_category'))){
+            Yii::$app->session->set('is_special_category', Yii::$app->request->get('is_special_category'));
+        }
         
         if (empty(Yii::$app->session->get('stream_code')) || empty(Yii::$app->session->get('block_code'))) {
             return $this->redirect(['home']);
@@ -138,6 +141,9 @@ class RegistrationController extends AppController {
         }
         if(Yii::$app->session->has('is_jail') && !empty(Yii::$app->session->get('is_jail'))){
             $model->is_jail = Yii::$app->session->get('is_jail');
+        }
+        if(Yii::$app->session->has('is_special_category') && !empty(Yii::$app->session->get('is_special_category'))){
+            $model->is_special_category = Yii::$app->session->get('is_special_category');
         }
         $model->block_code = Yii::$app->session->get('block_code');
         $model->scenario = RegistrationForm::SCENARIO_FIRST_STEP;
@@ -178,6 +184,7 @@ class RegistrationController extends AppController {
                 Yii::$app->session->set('filled_state', 1);
                 Yii::$app->session->set('is_jail', $model->is_jail);
                 Yii::$app->session->set('is_nepia', $model->is_nepia);
+                Yii::$app->session->set('is_special_category', $model->is_special_category);
                 Yii::$app->session->set('command_id', $model->command_id);
                 Yii::$app->session->set('other_identity_name', $model->other_identity_name);
                 return $this->redirect(['basic-detail']);
@@ -212,6 +219,7 @@ class RegistrationController extends AppController {
             $model->enrolment_no = Yii::$app->session->get('enrolment_no');
             $model->is_jail = Yii::$app->session->get('is_jail');
             $model->is_nepia = Yii::$app->session->get('is_nepia');
+            $model->is_special_category = Yii::$app->session->get('is_special_category');
             $model->command_id = Yii::$app->session->get('command_id');
             $model->other_identity_name = Yii::$app->session->get('other_identity_name');
             $model->academic_year = \common\models\AcademicYear::getActiveAcademicYearCode();

@@ -899,6 +899,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 identityType: $('#registrationform-identity_type').val(),
                 identityNo: $('#registrationform-identity_no').val(),
                 isNepia: $('#registrationform-is_nepia').val(),
+                isSpecialCategory: $('#registrationform-is_special_category').val(),
                 commandId: $('#registrationform-command_id').val(),
                 otherIdentityName: $('#registrationform-other_identity_name').val(),
                 stateCode: $('#registrationform-state_code').val(),
