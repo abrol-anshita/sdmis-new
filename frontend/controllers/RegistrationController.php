@@ -62,7 +62,13 @@ class RegistrationController extends AppController {
     public function beforeAction($action)
     {
         $parentAction = parent::beforeAction($action);
-        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 1 && !in_array($action->id, ['review', 'hall-ticket', 'id-card', 'document-upload', 'short-fee', 'home', 'locate-study-center',
+        if(!Yii::$app->student->isGuest 
+                && Yii::$app->student->identity->pay_status == Student::PAY_STATUS_PAID 
+                && $this->_studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES
+                && in_array($action->id, ['basic-detail'])){
+            return $this->redirect(['/registration/exam-dates']);
+        }
+        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == Student::PAY_STATUS_PAID && !in_array($action->id, ['review', 'hall-ticket', 'id-card', 'document-upload', 'short-fee', 'home', 'locate-study-center',
                     'check-admission-status', 'resolve', 'exam-dates', 'book-exam-date', 'get-state', 'get-district', 'get-district-for-calendar', 'get-exam-center', 'submit-subject-confirm-date', 'get-exam-center-calendar', 'exam-center-seats'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
@@ -188,9 +194,7 @@ class RegistrationController extends AppController {
         if (Yii::$app->student->isGuest && empty(Yii::$app->session->get('course_code')) || Yii::$app->student->isGuest && empty(Yii::$app->session->get('state_code'))) {
             return $this->redirect(['index']);
         }
-        if(!Yii::$app->student->isGuest && $this->_studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES){
-            return $this->redirect(['/registration/exam-dates']);
-        }
+        
         $model = new \frontend\models\RegistrationForm;
         if (!empty($this->_studentModel->guid)) {
             $model->loadBasicDetails();
