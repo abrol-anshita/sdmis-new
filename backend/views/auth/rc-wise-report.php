@@ -5,6 +5,7 @@
 use yii\helpers\Html;
 use common\models\Stream;
 use common\models\Course;
+use common\models\Student;
 
 $queryParam = Yii::$app->request->queryParams;
 ?>
@@ -189,6 +190,15 @@ $queryParam = Yii::$app->request->queryParams;
                                             <option value="<?= 'verified_percentage' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'verified_percentage') ? 'selected' : '' ?>>VERIFIED(%)</option>
                                             <option value="<?= 'pending' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'pending') ? 'selected' : '' ?>>PENDING</option>
                                             <option value="<?= 'rejected' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'rejected') ? 'selected' : '' ?>>REJECTED</option>
+                                        </select>                
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="form-group">
+                                        <select name="existingLearner" class="form-control">
+                                            <option value="">All Registration</option>
+                                            <option value="<?= Student::IS_EXISTING_LEARNER_YES ?>" <?= (isset($queryParam['existingLearner']) && $queryParam['existingLearner'] == Student::IS_EXISTING_LEARNER_YES) ? 'selected' : '' ?>>Old Registration</option>
+                                            <option value="2" <?= (isset($queryParam['existingLearner']) && $queryParam['existingLearner'] == 2) ? 'selected' : '' ?>>New Registration</option>
                                         </select>                
                                     </div>
                                 </li>

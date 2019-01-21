@@ -124,6 +124,10 @@ class AuthController extends AdminController
             $params['courseCode'] = $queryParams['course'];
         }
         
+        if(isset($queryParams['existingLearner']) && !empty($queryParams['existingLearner'])) {
+            $params['existingLearner'] = ($queryParams['existingLearner'] == 2) ? \common\models\Student::IS_EXISTING_LEARNER_NO : $queryParams['existingLearner'];
+        }
+        
         if(isset($queryParams['column']) && !empty($queryParams['column'])) {
             $params['orderBy'] = $queryParams['column'];
             $params['orderDirection'] = ($queryParams['order'] == 'SORT_ASC') ? SORT_ASC : SORT_DESC;
