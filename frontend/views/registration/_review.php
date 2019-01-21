@@ -55,6 +55,12 @@ $form = ActiveForm::begin([
                                     <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->guardian_name; ?></span>
                                 </li>
                             <?php } ?>
+                            <?php if(!empty(Yii::$app->student->identity->study_center_id)) { ?>
+                                <li>
+                                    <span class="is__review-section__list--field">Assigned Study Center</span>
+                                    <span class="is__review-section__list--detail"><?= common\models\StudyCenter::getName(Yii::$app->student->identity->study_center_id); ?></span>
+                                </li>
+                            <?php } ?>
                         </ul>  
                     </div>
                     <?php if (Yii::$app->student->identity->existing_learner != Student::IS_EXISTING_LEARNER_YES) { ?>

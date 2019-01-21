@@ -62,6 +62,10 @@ class RegistrationController extends AppController {
     public function beforeAction($action)
     {
         $parentAction = parent::beforeAction($action);
+        if (!Yii::$app->student->isGuest) {
+            $this->studentId = Yii::$app->student->identity->id;
+            $this->_studentModel = Yii::$app->student->identity;
+        }
         if(!Yii::$app->student->isGuest 
                 && Yii::$app->student->identity->pay_status == Student::PAY_STATUS_PAID 
                 && $this->_studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES
@@ -72,10 +76,7 @@ class RegistrationController extends AppController {
                     'check-admission-status', 'resolve', 'exam-dates', 'book-exam-date', 'get-state', 'get-district', 'get-district-for-calendar', 'get-exam-center', 'submit-subject-confirm-date', 'get-exam-center-calendar', 'exam-center-seats'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
-        if (!Yii::$app->student->isGuest) {
-            $this->studentId = Yii::$app->student->identity->id;
-            $this->_studentModel = Yii::$app->student->identity;
-        }
+        
 //        if($action->id !== 'home') {
 //            return $this->redirect(\yii\helpers\Url::toRoute(['registration/home']));
 //        }
