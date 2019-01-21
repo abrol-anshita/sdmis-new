@@ -45,7 +45,6 @@ class ExamFeeSearchForm extends \yii\base\Model
         ];
 
         $query = \common\models\Student::find()
-                ->select($selectParams)
                 ->innerJoin('student_fee', 'student_fee.student_id = student.id')
                 ->where('student.pay_status = :payStatus', [':payStatus' => \common\models\Student::PAY_STATUS_PAID])
                 ->andWhere(['IN', 'student.application_status', [\common\models\Student::APPLICATION_STATUS_APPROVED, \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
@@ -89,7 +88,6 @@ class ExamFeeSearchForm extends \yii\base\Model
         }
         
         $query->select($selectParams)->groupBy($groupBy);
-//echo $query->createCommand()->rawSql; die;
         return $query->asArray()
                         ->all();
     }

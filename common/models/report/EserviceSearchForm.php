@@ -1,0 +1,87 @@
+<?php
+
+namespace common\models\report;
+
+use Yii;
+/**
+ * Description of EserviceSearchForm
+ *
+ * @author Amit Handa
+ */
+class EserviceSearchForm extends \yii\base\Model
+{
+
+    public $regional_code;
+    public $type;
+    public $group_by_payment;
+    public $group_by_eservice;
+    /**
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [['type'], 'string'],
+            [['regional_code', 'group_by_payment', 'group_by_eservice'], 'integer'],
+        ];
+    }
+
+    /**
+     * Creates data provider instance with search query applied
+     *
+     * @param array $params
+     *
+     * @return ActiveDataProvider
+     */
+    public function search($params)
+    {
+        $selectParams = [
+            'eservice.id As eservice_id', 'eservice.title As eservice_name',
+            new \yii\db\Expression("COUNT(se.student_id) totalStudent"),
+            new \yii\db\Expression("SUM(CASE WHEN sf.module = 'E_SERVICES' THEN sf.total_fee END) amount"),
+        ];
+
+        $query = \common\models\Eservice::find()
+                ->innerJoin('student_eservice se', 'se.eservice_id = eservice.id')
+                ->innerJoin('student_fee sf', 'se.student_fees_id = sf.id')
+                ->innerJoin('student', 'se.student_id = student.id');
+
+        $this->load($params);
+
+        // grid filtering conditions
+        $query->andFilterWhere([
+            'transaction.type' => $this->type,
+            'student.regional_code' => $this->regional_code,
+        ]);        
+        
+        if (!empty($this->type) || !empty($this->group_by_payment)) {
+            $selectParams[] = 'transaction.type AS payee_bank';
+            $query->innerJoin('transaction', 'transaction.student_id = student.id');
+        }
+        
+        $groupBy = $orderBy = [];
+        if (!empty($this->regional_code) || !empty($this->group_by_regional)) {
+            $selectParams[] = 'regional.name AS regionalName';
+            $orderBy['student.regional_code'] = SORT_ASC;
+            $query->innerJoin('regional', 'regional.code = student.regional_code');
+        }
+        
+        if (!empty($this->group_by_payment)) {
+            $groupBy[] = 'transaction.type';
+        }
+        
+        if(!empty($this->group_by_eservice)) {
+            $groupBy = ['eservice.id', 'eservice.title'];
+        }
+        
+        if(!empty($orderBy)) {
+            $query->orderBy($orderBy);
+        }
+        
+        $query->select($selectParams)->groupBy($groupBy);
+//echo $query->createCommand()->rawSql; die;
+        return $query->asArray()
+                        ->all();
+    }
+
+}
