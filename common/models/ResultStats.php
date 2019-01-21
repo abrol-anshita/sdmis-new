@@ -31,6 +31,19 @@ class ResultStats extends BaseResultStats
             ]
         ];
     }
+    
+    public function afterSave($insert, $changedAttributes)
+    {
+        if ($insert) {
+            BeanstalkJob::createUploadResultJob([
+                'resultData' => [
+                    'id' => $this->id,
+                    'mediaId' => $this->media_id
+                ]
+            ]);
+        }
+        return parent::afterSave($insert, $changedAttributes);
+    }
 
     private static function findByParams($params = [])
     {

@@ -149,9 +149,46 @@ class ResultBasket extends BaseResultBasket
         return true;
     }
     
-    public function processResult($resultData)
+    public function processResultBasketToLive($resultData = [])
     {
-        
+      if(empty($resultData)) {
+          return false;
+      }  
+      
+      foreach($resultData as $result) {
+          
+          $resultBasket = ResultBasket::findByEnrollment($result);
+          if(empty($resultBasket)) {
+              //Failed Record
+              $this->updateRetryFailedResult($result, 'Record not found.');
+              continue;
+          }
+
+          
+          
+      }
+      
+      
+      
+    }
+    
+    public function updateProcessedResult($id)
+    {
+        self::updateAll(['IS_PROCESSED' => self::IS_PROCESSED], 'OLROLL=:OLROLL', [':OLROLL' => $id]);
+    }
+
+    public function updateFailedResult($id, $message = NULL)
+    {
+        self::updateAll([
+        'IS_PROCESSED' => self::IS_PROCESSED_FAILED
+        'PROS_ERROR' => $message], 'OLROLL=:OLROLL', [':OLROLL' => $id]);
+    }
+
+    public function updateRetryFailedResult($id, $message = NULL)
+    {
+        self::updateAll([
+        'IS_PROCESSED' => self::RETRY_IS_PROCESSED_FAILED
+        'PROS_ERROR' => $message], 'OLROLL=:OLROLL', [':OLROLL' => $id]);
     }
 
 }

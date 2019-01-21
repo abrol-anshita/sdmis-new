@@ -23,6 +23,7 @@ class BeanstalkJob extends BaseBeanstalkJob
     const PAYMENT_SCHEDULER = 'payment-scheduler';
     const STUDENT_SCHEDULER = 'student-reference-scheduler';
     const RESULT_SCHEDULER = 'result-scheduler';
+    const UPLOADED_RESULT_FILE_SCHEDULER = 'uploaded-result-file-scheduler';
 
     /**
      * @inheritdoc
@@ -44,7 +45,8 @@ class BeanstalkJob extends BaseBeanstalkJob
         return [
             self::PAYMENT_SCHEDULER,
             self::STUDENT_SCHEDULER,
-            self::RESULT_SCHEDULER
+            self::RESULT_SCHEDULER,
+            self::UPLOADED_RESULT_FILE_SCHEDULER
         ];
     }
 
@@ -149,6 +151,11 @@ class BeanstalkJob extends BaseBeanstalkJob
         $cols = (isset($beanstalkJobId) && !empty($beanstalkJobId)) ? 'id = :jobId' : 'job_id = :jobId';
 
         BeanstalkJob::updateAll(['logs' => new \yii\db\Expression("CONCAT_WS('\n', logs, " . \Yii::$app->db->quoteValue($log) . ")")], $cols, [':jobId' => $id]);
+    }
+    
+    public static function createUploadResultJob($data)
+    {
+        return self::_createJob(self::UPLOADED_RESULT_FILE_SCHEDULER, $data);
     }
 
     public static function createSchedulerJob($data)
