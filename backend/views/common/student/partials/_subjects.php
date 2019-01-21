@@ -6,17 +6,38 @@ $subjectParams = [
 ];
 $studentSubjects = \common\models\StudentSubject::findByStudentId($model->id, $subjectParams);
 ?>
-<div class="is__review-section--title"><span class="text">Registration Subjects</span></div> 
-<ul class="is__review-section__list">
-    <?php if (!empty($studentSubjects)): ?>
-        <?php foreach ($studentSubjects as $subject): ?>
-            <li class="fourth vertical">
-                <span class="is__review-section__list--field"><?= $subject->subjectCode->name ?>-<?= $subject->subject_code ?></span>
-            </li>
-        <?php endforeach; ?>
-    <?php else: ?> 
-        <li class="fourth vertical">
-            <span class="is__review-section__list--field">No subject(s) Found.</span>
-        </li>
-    <?php endif; ?>
-</ul>
+<div class="is__review-section">
+        <div class="is__review-section--title"><span class="text">Subject Details</span></div>
+        <div class="table__structure">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Subject</th>
+                            <th>Result Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if(!empty($studentSubjects)): ?>
+                            <?php foreach($studentSubjects as $key => $subject): ?>
+                                <tr>
+                                    <td><?= ++$key; ?></td>
+                                    <td><?= $subject->subjectCode->name ?>-<?= $subject->subject_code ?></td>
+                                    <td><?php
+                                        if($subject->result == \common\models\StudentSubject::IS_RESULT_PASS){
+                                           echo 'Passed';
+                                        }else{
+                                           echo '';      
+                                        }
+                                    ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?> 
+                                <tr>No subject(s) Found.</tr>   
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>   
+</div>
