@@ -349,6 +349,10 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['notExistingLearner'])) {
             $modelAQ->andWhere($tableName.'.existing_learner = :isExistingLearner', [':isExistingLearner' => self::IS_EXISTING_LEARNER_NO]);
         }
+        
+        if (isset($params['existingLearner'])) {
+            $modelAQ->andWhere($tableName.'.existing_learner = :existingLearner', [':existingLearner' => $params['existingLearner']]);
+        }
           
         if (isset($params['isNotNullStudyCenter'])) {
             $modelAQ->andWhere($tableName.'.study_center_id IS NOT NULL');
