@@ -53,7 +53,8 @@ class PublicExamSearch extends \yii\base\Model
             'state.name stateName', 'district.name districtName',
             new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional"),
             new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name) AS studyCenterName"),
-            new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
+            new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student.course_code = 2 THEN  student.`enrollment_no` END) secondary"),
+            new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student.course_code = 3 THEN  student.`enrollment_no` END) seniorSecondary"),
             new \yii\db\Expression("COUNT(DISTINCT student.`enrollment_no`) totalCount"),
         ];
 
@@ -71,7 +72,6 @@ class PublicExamSearch extends \yii\base\Model
             ->andWhere(['IN', 'application_status', [\common\models\Student::APPLICATION_STATUS_APPROVED, \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]])
             ->groupBy([
                 new \yii\db\Expression("CONCAT(regional.code,'-',regional.name)"),
-                new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END"),
                 'state.name', 'district.name', 'study_center.name'
             ]);
         $this->load($params);

@@ -30,7 +30,8 @@ $this->title = 'Exam Fee Report';
                                             <th>State</th>
                                             <th>District</th>
                                             <th>Study Center</th>
-                                            <th>Course Name</th>
+                                            <th>Secondary</th>
+                                            <th>Senior Secondary</th>
                                             <th>Total Count</th>
                                         </tr>
                                     </thead>
@@ -46,7 +47,8 @@ $this->title = 'Exam Fee Report';
                                                     <td><?= $report['stateName'] ?></td>
                                                     <td><?= $report['districtName'] ?></td>
                                                     <td><?= $report['studyCenterName'] ?></td>
-                                                    <td><?= $report['courseName'] ?></td>
+                                                    <td><?= $report['secondary'] ?></td>
+                                                    <td><?= $report['seniorSecondary'] ?></td>
                                                     <td><?= $report['totalCount'] ?></td>
                                                 </tr>
                                             <?php endforeach; ?>
