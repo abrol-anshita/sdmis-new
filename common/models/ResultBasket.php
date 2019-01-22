@@ -155,18 +155,41 @@ class ResultBasket extends BaseResultBasket
           return false;
       }  
       
-      foreach($resultData as $result) {
+      foreach($resultData as $resultId) {
           
-          $resultBasket = ResultBasket::findByEnrollment($result);
+          $resultBasket = ResultBasket::findByEnrollment($resultId);
           if(empty($resultBasket)) {
               //Failed Record
-              $this->updateRetryFailedResult($result, 'Record not found.');
+              $this->updateRetryFailedResult($resultId, 'Record not found.');
               continue;
           }
+          
+          $loadData = [
+                'enrollment_no' => $resultBasket['OLROLL'],
+                'student_name' => $resultBasket['student_name'],
+                'father_name' => $resultBasket['father_name'],
+                'mother_name' => $resultBasket['mother_name'],
+                'guardian_name' => $resultBasket['guardian_name'],
+                'date_of_birth' => $resultBasket['BDATE1'],
+                'regional_code' => $resultBasket['BDATE1'],
+                'exam_center_code' => $resultBasket['BDATE1'],
+                'study_center_code' => $resultBasket['BDATE1'],
+                'result' => $resultBasket['BDATE1'],
+                'exam_year' => $resultBasket['BDATE1'],
+                'exam_month' => $resultBasket['BDATE1'],
+                'penalty_tag' => $resultBasket['BDATE1'],
+                'is_improvement' => $resultBasket['BDATE1']
+            ];
 
-          
-          
-      }
+            //Pick Record & insert into result table
+            $model = new Result;
+            if ($model->load(['Result' => $loadData]) && $model->validate() && $model->save()) {
+                
+            }
+            else {
+                $this->updateFailedResult($resultId, "Insertion Failed.")
+            }
+        }
       
       
       
@@ -180,14 +203,14 @@ class ResultBasket extends BaseResultBasket
     public function updateFailedResult($id, $message = NULL)
     {
         self::updateAll([
-        'IS_PROCESSED' => self::IS_PROCESSED_FAILED
+        'IS_PROCESSED' => self::IS_PROCESSED_FAILED,
         'PROS_ERROR' => $message], 'OLROLL=:OLROLL', [':OLROLL' => $id]);
     }
 
     public function updateRetryFailedResult($id, $message = NULL)
     {
         self::updateAll([
-        'IS_PROCESSED' => self::RETRY_IS_PROCESSED_FAILED
+        'IS_PROCESSED' => self::RETRY_IS_PROCESSED_FAILED,
         'PROS_ERROR' => $message], 'OLROLL=:OLROLL', [':OLROLL' => $id]);
     }
 
