@@ -14,9 +14,11 @@ use Yii;
  * @property int $country_code
  * @property int $state_code
  * @property int $district_code
+ * @property int $is_nodal
+ * @property string $nodal_center_code
  * @property string $name
- * @property string $is_science
- * @property string $jail
+ * @property int $is_science
+ * @property int $jail
  * @property int $type
  * @property string $school
  * @property string $address1
@@ -27,7 +29,7 @@ use Yii;
  * @property string $mobile_no
  * @property string $std_code
  * @property string $email
- * @property string $gender_for
+ * @property int $gender_for
  * @property string $town_name
  * @property int $is_disabled
  * @property int $is_army
@@ -36,6 +38,8 @@ use Yii;
  * @property int $is_mobile_verified
  * @property int $is_active
  * @property int $is_deleted
+ * @property int $is_spqem
+ * @property int $study_center_type
  * @property int $created_by
  * @property int $modified_by
  * @property int $created_on
@@ -57,7 +61,6 @@ use Yii;
  */
 class StudyCenter extends \yii\db\ActiveRecord
 {
-    const SCENARIO_LOCATE_AI = 'locate-ai';
     /**
      * {@inheritdoc}
      */
@@ -72,42 +75,23 @@ class StudyCenter extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['code', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'name', 'is_science', 'jail', 
-                'gender_for','address1',  'pincode', 'type', 'phone_no', 'email'], 'required', 'on' => self::SCENARIO_DEFAULT],
-            ['command_id', 'required', 'when' => function($model){
-                    return $model->is_army == 1;
-                },
-                'whenClient' => "function (attribute, value) { 
-                    return $('#studycenter-is_army').val() == '1'; 
-                }"
-            ],
-            [['country_code', 'state_code', 'district_code', 'code'], 'safe', 'on' => self::SCENARIO_LOCATE_AI],
-            [['regional_center_code', 'country_code', 'state_code', 'district_code', 'type', 'is_disabled', 'is_army', 'command_id', 'is_email_verified', 'is_mobile_verified', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
-            [['is_science', 'jail'], 'string'],
-            [['code', 'pincode', 'std_code'], 'string', 'max' => 6],
-            [['code', 'pincode'], 'string', 'min' => 6],
-            [['guid', 'gender_for'], 'string', 'max' => 36],
-            [['name', 'town_name'], 'string', 'max' => 100],
+            [['code', 'guid', 'state_code', 'district_code'], 'required'],
+            [['regional_center_code', 'country_code', 'state_code', 'district_code', 'is_nodal', 'is_science', 'jail', 'type', 'gender_for', 'is_disabled', 'is_army', 'command_id', 'is_email_verified', 'is_mobile_verified', 'is_active', 'is_deleted', 'is_spqem', 'study_center_type', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
+            [['code', 'nodal_center_code', 'pincode'], 'string', 'max' => 6],
+            [['guid'], 'string', 'max' => 36],
+            [['name', 'town_name', 'temp'], 'string', 'max' => 100],
             [['school'], 'string', 'max' => 150],
             [['address1', 'address2', 'address3'], 'string', 'max' => 255],
             [['phone_no', 'std_code', 'email'], 'string', 'max' => 50],
             [['mobile_no'], 'string', 'max' => 10],
-            [['email'], 'email'],
-            //[['gender_for'], 'in','range' => array('BOTH','BOY','GIRL')],
             [['code'], 'unique'],
-            [['name'], 'unique','on'=>'updateuser'],
             [['guid'], 'unique'],
+            [['code', 'country_code', 'state_code', 'district_code'], 'unique', 'targetAttribute' => ['code', 'country_code', 'state_code', 'district_code']],
             [['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['country_code' => 'code']],
             [['district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['district_code' => 'code']],
             [['regional_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_center_code' => 'code']],
             [['state_code'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['state_code' => 'code']],
         ];
-    }
-    
-    public function scenarios() {
-        $scenarios = parent::scenarios();
-        $scenarios[self::SCENARIO_LOCATE_AI] = ['country_code', 'state_code', 'district_code', 'code'];
-        return $scenarios;
     }
 
     /**
@@ -123,6 +107,8 @@ class StudyCenter extends \yii\db\ActiveRecord
             'country_code' => Yii::t('app', 'Country Code'),
             'state_code' => Yii::t('app', 'State Code'),
             'district_code' => Yii::t('app', 'District Code'),
+            'is_nodal' => Yii::t('app', 'Is Nodal'),
+            'nodal_center_code' => Yii::t('app', 'Nodal Center Code'),
             'name' => Yii::t('app', 'Name'),
             'is_science' => Yii::t('app', 'Is Science'),
             'jail' => Yii::t('app', 'Jail'),
@@ -145,6 +131,8 @@ class StudyCenter extends \yii\db\ActiveRecord
             'is_mobile_verified' => Yii::t('app', 'Is Mobile Verified'),
             'is_active' => Yii::t('app', 'Is Active'),
             'is_deleted' => Yii::t('app', 'Is Deleted'),
+            'is_spqem' => Yii::t('app', 'Is Spqem'),
+            'study_center_type' => Yii::t('app', 'Study Center Type'),
             'created_by' => Yii::t('app', 'Created By'),
             'modified_by' => Yii::t('app', 'Modified By'),
             'created_on' => Yii::t('app', 'Created On'),
