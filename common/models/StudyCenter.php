@@ -124,6 +124,10 @@ class StudyCenter extends BaseStudyCenter {
             $modelAQ->andWhere(self::tableName() . '.jail =:isJail', [':isJail' => $params['isJail']]);
         }
         
+        if (isset($params['isSpqem'])) {
+            $modelAQ->andWhere(self::tableName() . '.is_spqem =:isSpqem', [':isSpqem' => $params['isSpqem']]);
+        }
+        
         if (isset($params['isArmy'])) {
             $modelAQ->andWhere(self::tableName() . '.is_army =:isArmy', [':isArmy' => $params['isArmy']]);
         }
@@ -540,7 +544,7 @@ class StudyCenter extends BaseStudyCenter {
         $studentParams['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
         $studentParams['selectCols'] = array('id', 'guid', 'course_code', 'stream_code', 'block_code', 'academic_year_code', 'medium_code',
             'is_jail', 'gender', 'is_nepia', 'disadvantage_group_id',
-            'disability_id', 'is_enrolled_in_science');
+            'disability_id', 'is_enrolled_in_science', 'is_special_category');
         $studentModel = Student::findByGuid($studentGuid, $studentParams);
         
         $params = [
@@ -550,6 +554,7 @@ class StudyCenter extends BaseStudyCenter {
             'joinWithStudyCenterMedium' => 'innerJoin',
             'isActive' => 1,
             'isJail' => 0,
+            'isSpqem' => 0,
             'isArmy' => $studentModel->is_nepia,
             'isDisabled' => 0,
             'course' => $studentModel->course_code,
@@ -568,6 +573,10 @@ class StudyCenter extends BaseStudyCenter {
         
         if($studentModel->is_jail == Student::IS_JAIL_YES){
             $params['isJail'] = 1;
+        }
+        
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_SPQEM){
+            $params['isSpqem'] = 1;
         }
         
         if($studentModel->gender == 'male'){
