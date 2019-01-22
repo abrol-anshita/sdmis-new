@@ -69,7 +69,8 @@ class PublicExamController extends \backend\controllers\AdminController
                     $output .= '"' . $student['stateName'] . '",';
                     $output .= '"' . $student['districtName'] . '",';
                     $output .= '"' . $student['studyCenterName'] . '",';
-                    $output .= '"' . $student['courseName'] . '",';
+                    $output .= '"' . $student['secondary'] . '",';
+                    $output .= '"' . $student['seniorSecondary'] . '",';
                     $output .= '"' . $student['totalCount'] . '",';
                     $output .= "\r\n";
                 }
