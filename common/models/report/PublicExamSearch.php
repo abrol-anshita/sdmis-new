@@ -132,7 +132,8 @@ class PublicExamSearch extends \yii\base\Model
                 1 => 'State',
                 2 => 'District',
                 3 => 'Study Center',
-                4 => 'Course Name',
+                4 => 'Secondary',
+                4 => 'Senior Secondary',
                 5 => 'Total Count',
             ];
         }
