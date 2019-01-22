@@ -92,7 +92,7 @@ use common\models\Student;
                                             </a>
                                             <ul class="sub-sub-menu">
                                                 <li>
-                                                    <a href="javascript:;"> 
+                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_SPQEM])?>"> 
                                                         SPQEM - (Oct. 2019)
                                                     </a>
                                                 </li> 

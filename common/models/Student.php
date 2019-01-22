@@ -56,6 +56,7 @@ class Student extends BaseStudent implements IdentityInterface
     const TMA_REGISRTATION = 3;
     
     const TMA_END_DATE = '2019-01-31';
+    const SPECIAL_CATEGORY_SPQEM = 1;
 
 
     public $jobError;
@@ -1734,6 +1735,7 @@ class Student extends BaseStudent implements IdentityInterface
         $studentModel->identity_type = $studentData['identityType'];
         $studentModel->identity_no = $studentData['identityNo'];
         $studentModel->is_nepia = !empty($studentData['isNepia']) ? $studentData['isNepia'] : 0;
+        $studentModel->is_special_category = !empty($studentData['isSpecialCategory']) ? $studentData['isSpecialCategory'] : 0;
         $studentModel->command_id = !empty($studentData['commandId']) ? $studentData['commandId'] : 0;
         $studentModel->other_docname = !empty($studentData['otherIdentityName']) ? $studentData['otherIdentityName'] : NULL;
         $studentModel->name = $studentData['name'];

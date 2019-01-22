@@ -22,17 +22,40 @@ class StudyCenter extends BaseStudyCenter {
     const GENDER_FOR_BOY = 1;
     const GENDER_FOR_GIRL = 2;
     const GENDER_FOR_BOTH = 3;
+    
+    const SCENARIO_LOCATE_AI = 'locate-ai';
+    
+    const TYPE_IS_JAIL = 1;
+    const TYPE_IS_ARMY = 2;
+    const TYPE_IS_SPQEM = 3;
 
     public function rules() {
         $baseRules = parent::rules();
         $myRules = [
+            [['code', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'name', 'is_science', 'jail', 
+                'gender_for','address1',  'pincode', 'type', 'phone_no', 'email'], 'required', 'on' => self::SCENARIO_DEFAULT],
+            ['command_id', 'required', 'when' => function($model){
+                    return $model->is_army == 1;
+                },
+                'whenClient' => "function (attribute, value) { 
+                    return $('#studycenter-is_army').val() == '1'; 
+                }"
+            ],
+            [['country_code', 'state_code', 'district_code', 'code'], 'required', 'on' => self::SCENARIO_LOCATE_AI],
             [['course_code','study_medium_code'], 'required'],
             [['seat'], 'integer'],
         ];
 
         return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
     }
-
+    
+    public function scenarios() 
+    {
+        $scenarios = parent::scenarios();
+        $scenarios[self::SCENARIO_LOCATE_AI] = ['country_code', 'state_code', 'district_code', 'code'];
+        return $scenarios;
+    }
+    
     /**
      * @inheritdoc
      */
@@ -122,6 +145,10 @@ class StudyCenter extends BaseStudyCenter {
         
         if (isset($params['isJail'])) {
             $modelAQ->andWhere(self::tableName() . '.jail =:isJail', [':isJail' => $params['isJail']]);
+        }
+        
+        if (isset($params['studyCenterType'])) {
+            $modelAQ->andWhere(self::tableName() . '.study_center_type =:studyCenterType', [':studyCenterType' => $params['studyCenterType']]);
         }
         
         if (isset($params['isArmy'])) {
@@ -332,7 +359,7 @@ class StudyCenter extends BaseStudyCenter {
             'joinWithStudyCenterSeat' => 'leftJoin',
 //            'isActive' => 1,
             'isJail' => 0,
-            'isArmy' => 1,
+            'studyCenterType' => self::TYPE_IS_ARMY,
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             'commandId' => $commandId,
             'streamCode' => Yii::$app->student->identity->stream_code,
@@ -540,7 +567,7 @@ class StudyCenter extends BaseStudyCenter {
         $studentParams['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
         $studentParams['selectCols'] = array('id', 'guid', 'course_code', 'stream_code', 'block_code', 'academic_year_code', 'medium_code',
             'is_jail', 'gender', 'is_nepia', 'disadvantage_group_id',
-            'disability_id', 'is_enrolled_in_science');
+            'disability_id', 'is_enrolled_in_science', 'is_special_category');
         $studentModel = Student::findByGuid($studentGuid, $studentParams);
         
         $params = [
@@ -550,6 +577,7 @@ class StudyCenter extends BaseStudyCenter {
             'joinWithStudyCenterMedium' => 'innerJoin',
             'isActive' => 1,
             'isJail' => 0,
+            'isSpqem' => 0,
             'isArmy' => $studentModel->is_nepia,
             'isDisabled' => 0,
             'course' => $studentModel->course_code,
@@ -567,7 +595,11 @@ class StudyCenter extends BaseStudyCenter {
         }
         
         if($studentModel->is_jail == Student::IS_JAIL_YES){
-            $params['isJail'] = 1;
+            $params['studyCenterType'] = self::TYPE_IS_JAIL;
+        }
+        
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_SPQEM){
+            $params['studyCenterType'] = self::TYPE_IS_SPQEM;
         }
         
         if($studentModel->gender == 'male'){
