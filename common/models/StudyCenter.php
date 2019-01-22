@@ -28,6 +28,10 @@ class StudyCenter extends BaseStudyCenter {
     const TYPE_IS_JAIL = 1;
     const TYPE_IS_ARMY = 2;
     const TYPE_IS_SPQEM = 3;
+    const TYPE_IS_DISABLED = 4;
+    
+    const IS_DISABLED_YES = 1;
+    const IS_DISABLED_NO = 0;
 
     public function rules() {
         $baseRules = parent::rules();
@@ -194,7 +198,7 @@ class StudyCenter extends BaseStudyCenter {
         if (isset($params['isNodalCenter'])) {
             $modelAQ->andWhere(self::tableName() . '.is_nodal =:isNodalCenter', [':isNodalCenter' => $params['isNodalCenter']]);
         }
-         //var_dump($modelAQ->createCommand()->getRawSql());die;
+//         var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -230,6 +234,12 @@ class StudyCenter extends BaseStudyCenter {
     {
         $params['forceCache'] = true;
         $params['status'] = 1;
+        if(!empty($params['studyCenterType'])){
+            if($params['studyCenterType'] == self::TYPE_IS_DISABLED){
+                $params['isDisabled'] = self::IS_DISABLED_YES;
+                unset($params['studyCenterType']);
+            }
+        }
         $data = self::findByParams($params);
         if (empty($data)) {
             return [];
@@ -632,6 +642,16 @@ class StudyCenter extends BaseStudyCenter {
             self::GENDER_FOR_BOTH => 'BOTH',
             self::GENDER_FOR_BOY => 'BOY',
             self::GENDER_FOR_GIRL => 'GIRL',
+        ];
+    }
+    
+    public static function getStudyCenterType()
+    {
+        return [
+            self::TYPE_IS_JAIL => 'JAIL',
+            self::TYPE_IS_SPQEM => 'Madarsa',
+            self::TYPE_IS_ARMY => 'NEPIA',
+            self::TYPE_IS_DISABLED => 'SPECIALLY ABLED',
         ];
     }
 }

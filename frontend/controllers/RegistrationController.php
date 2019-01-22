@@ -1163,6 +1163,9 @@ class RegistrationController extends AppController {
             if(!empty($model->district_code)){
                 $params['districtCode'] = $model->district_code;
             }
+            if(!empty($model->study_center_type)){
+                $params['studyCenterType'] = $model->study_center_type;
+            }
             if(!empty($model->code)){
                 $params['code'] = $model->code;
             }
