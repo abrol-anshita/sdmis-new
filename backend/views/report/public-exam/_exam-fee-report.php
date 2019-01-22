@@ -53,7 +53,7 @@ $this->title = 'Exam Fee Report';
                                                 </tr>
                                             <?php endforeach; ?>
                                                 <tr>
-                                                    <td colspan="6">
+                                                    <td colspan="7">
                                                         Total Count
                                                     </td>
                                                     <td>
