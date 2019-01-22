@@ -382,7 +382,7 @@ class ExamCenterController extends \backend\controllers\AdminController
         $queryParams['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
         $queryParams['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;;
         $queryParams['enrollmentIsNotNull'] = true;
-        $queryParams['groupBy'] = 'exam_on_demand.student_id';
+//        $queryParams['groupBy'] = 'exam_on_demand.student_id';
         
         return \common\models\ExamOnDemand::findByExamCenterCode($examCenterModel->code, $queryParams);
     }

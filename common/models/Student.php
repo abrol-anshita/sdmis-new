@@ -56,7 +56,7 @@ class Student extends BaseStudent implements IdentityInterface
     const TMA_REGISRTATION = 3;
     
     const TMA_END_DATE = '2019-01-31';
-    const SPECIAL_CATEGORY_SPQEM = 1;
+    const SPECIAL_CATEGORY_SPQEM = 3;
 
 
     public $jobError;

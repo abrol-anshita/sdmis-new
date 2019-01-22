@@ -164,16 +164,6 @@ use common\models\Student;
                                         <a href="<?= Url::toRoute(['/registration/locate-study-center']); ?>" target="_blank"> 
                                             Search
                                         </a> 
-                                    </li> 
-                                    <li class="">
-                                        <a href="<?= Url::toRoute(['/registration/locate-study-center']); ?>" target="_blank"> 
-                                            Study Centres for JAIL
-                                        </a> 
-                                    </li>
-                                    <li class="">
-                                        <a href="<?= Url::toRoute(['/registration/locate-study-center']); ?>" target="_blank"> 
-                                            Study Centres for SPQEM
-                                        </a> 
                                     </li>
                                 </ul>
                             </li>

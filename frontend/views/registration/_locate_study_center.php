@@ -88,6 +88,17 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                 <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>');
                                             ?>
                                         </div>
+                                        <div class="col-12 col-md-4">
+                                            <?=
+                                                    $form->field($model, 'study_center_type', [
+                                                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
+                                                        'options' => ['class' => 'form-group'],
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->dropDownList(common\models\StudyCenter::getStudyCenterType(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Type'])
+                                                    ->label('<span class="is__form__label--title">Type</span>');
+                                            ?>
+          
+                                        </div>
                                     </div>
                                     <div class="row">
                                         <div class="col-12"> 
