@@ -22,7 +22,7 @@ $this->title = 'Eservice Report';
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                                 <div class="section-head">
-                                    <div class="section-head--title">Exam Fee Report</div>
+                                    <div class="section-head--title"><?= $this->title ?></div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>
@@ -46,7 +46,7 @@ $this->title = 'Eservice Report';
                                             <?php if (!empty($model->type) || !empty($model->group_by_payment)): ?>
                                                 <th>Bank</th>
                                             <?php endif; ?>
-                                            <?php if (empty($model->group_by_payment) && !empty($model->group_by_eservice)): ?>
+                                            <?php if (!empty($model->group_by_eservice)): ?>
                                                 <th>Name</th>
                                             <?php endif; ?>
                                             <th>Total Students</th>
@@ -67,7 +67,7 @@ $this->title = 'Eservice Report';
                                             <?php if (!empty($model->type) || !empty($model->group_by_payment)): ?>
                                                 <td><?= $report['payee_bank'] ?></td>
                                             <?php endif; ?>
-                                            <?php if (empty($model->group_by_payment) && !empty($model->group_by_eservice)): ?>
+                                            <?php if (!empty($model->group_by_eservice)): ?>
                                                 <td><?= $report['eservice_name'] ?></td>
                                             <?php endif; ?>
                                             <td><?= $report['totalStudent'] ?></td>    

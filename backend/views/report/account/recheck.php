@@ -23,7 +23,7 @@ $blockList = \common\models\Block::getBlockDropdown();
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                                 <div class="section-head">
-                                    <div class="section-head--title">Exam Fee Report</div>
+                                    <div class="section-head--title"><?= $this->title  ?></div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>

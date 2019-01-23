@@ -71,7 +71,8 @@ class EserviceSearchForm extends \yii\base\Model
         }
         
         if(!empty($this->group_by_eservice)) {
-            $groupBy = ['eservice.id', 'eservice.title'];
+            $groupBy[] = 'eservice.id';
+            $groupBy[] = 'eservice.title';
         }
         
         if(!empty($orderBy)) {
@@ -79,7 +80,7 @@ class EserviceSearchForm extends \yii\base\Model
         }
         
         $query->select($selectParams)->groupBy($groupBy);
-//echo $query->createCommand()->rawSql; die;
+
         return $query->asArray()
                         ->all();
     }
