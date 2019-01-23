@@ -8,6 +8,7 @@ use yii\widgets\Pjax;
 $this->title = 'Study Center Manager';
 $this->params['breadcrumbs'][] = ['label' => $this->title];
 $genderList = \common\models\StudyCenter::getGenderForList();
+$studyCenterTypes = common\models\StudyCenter::getStudyCenterType();
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $this->registerJs('StudyCenterController.inactiveSC();');
 
@@ -116,13 +117,22 @@ $this->registerJs('StudyCenterController.inactiveSC();');
                                                     return isset($genderList[$model->gender_for]) ? $genderList[$model->gender_for] :'-';
                                                 },
                                             ],
+//                                            [
+//                                                'attribute' => 'jail',
+//                                                'format'=>'html',
+//                                                'filter' => false,
+//                                                'sortLinkOptions' => ['class' => 'sort'],
+//                                                'value' => function ($model) {
+//                                                    return ($model->jail== 1) ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
+//                                                },
+//                                            ],
                                             [
-                                                'attribute' => 'jail',
-                                                'format'=>'html',
+                                                'attribute' => 'study_center_type',
+                                                'label'=>'Study Center Type',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return ($model->jail== 1) ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
+                                                'value' => function ($model) use($studyCenterTypes) {
+                                                    return isset($studyCenterTypes[$model->study_center_type]) ? $studyCenterTypes[$model->study_center_type] :'-';
                                                 },
                                             ],
                                             [

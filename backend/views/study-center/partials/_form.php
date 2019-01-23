@@ -186,17 +186,7 @@ $form = ActiveForm::begin([
                 )->label('Is Science');
         ?>
     </div>
-
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-                $form->field($model, 'jail', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(
-                        [ 0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select']
-                )->label('Is Jail');
-        ?>
-    </div>
+    
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'type', [
@@ -210,12 +200,12 @@ $form = ActiveForm::begin([
 
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
-                $form->field($model, 'is_army', [
+                $form->field($model, 'study_center_type', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        [ 0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select']
-                )->label('Is Army');
+                common\models\StudyCenter::getStudyCenterType(), ['class' => 'chzn-select','prompt' => 'Please Select']
+                )->label('Study Center Type');
         ?>
     </div>
     <div class="col-md-6 col-sm-6 col-xs-12">

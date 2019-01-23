@@ -72,10 +72,10 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <li>
 
             <?=
-                $form->field($model, 'jail', [
+                $form->field($model, 'study_center_type', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList(['1' => 'Yes', '0' => 'No'], ['class' => 'chzn-select', 'prompt' => 'Select Jail']
+                ->dropDownList(common\models\StudyCenter::getStudyCenterType(), ['class' => 'chzn-select', 'prompt' => 'Select Study Center Type']
                 )->label(false)
             ?>
 

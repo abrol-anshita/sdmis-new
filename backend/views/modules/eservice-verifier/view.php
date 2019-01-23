@@ -1,6 +1,6 @@
 <?php
 $actionUrl = '';
- if(Yii::$app->user->hasMakerRole()){
+ if(Yii::$app->user->hasVerifierRole()){
      $actionUrl = 'modules/verifier/view-details';
  }
  if(Yii::$app->user->hasStudentEserviceVerifierRole()){
