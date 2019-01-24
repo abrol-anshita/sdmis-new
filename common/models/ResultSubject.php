@@ -19,6 +19,12 @@ use common\models\base\ResultSubject as BaseResultSubject;
  */
 class ResultSubject extends BaseResultSubject
 {
+    const PASS = 1; // PASSED
+    const ABSENT = 2;  //ABSENT
+    const SUBJECT_YET_TO_CLEAR = 3; // Subject Yet to Clear
+    const SUBJECT_YET_TO_CLEAR_THEORY = 4; //Subject Yet to Clear in Theory
+    const SUBJECT_YET_TO_CLEAR_PRACTICAL = 5; //Subject Yet to Clear in Practical
+
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -59,4 +65,18 @@ class ResultSubject extends BaseResultSubject
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['subjectCode' => $code], $params));
     }
+    
+    public static function constantMapping($key = null)
+    {
+        $list = [
+            'P' => self::PASS,
+            'AB' => self::ABSENT,
+            'SYC' => self::SUBJECT_YET_TO_CLEAR,
+            'SYCT' => self::SUBJECT_YET_TO_CLEAR_THEORY,
+            'SYCP' => self::SUBJECT_YET_TO_CLEAR_PRACTICAL
+        ];
+
+        return isset($list[$key]) ? $list[$key] : null;
+    }
+
 }

@@ -151,50 +151,76 @@ class ResultBasket extends BaseResultBasket
     
     public function processResultBasketToLive($resultData = [])
     {
-      if(empty($resultData)) {
-          return false;
-      }  
-      
-      foreach($resultData as $resultId) {
-          
-          $resultBasket = ResultBasket::findByEnrollment($resultId);
-          if(empty($resultBasket)) {
-              //Failed Record
-              $this->updateRetryFailedResult($resultId, 'Record not found.');
-              continue;
-          }
-          
-          $loadData = [
+        if (empty($resultData)) {
+            return false;
+        }
+
+        foreach ($resultData as $resultId) {
+
+            $resultBasket = ResultBasket::findByEnrollment($resultId);
+            if (empty($resultBasket)) {
+                //Failed Record
+                $this->updateRetryFailedResult($resultId, 'Record not found.');
+                continue;
+            }
+
+            $loadData = [
                 'enrollment_no' => $resultBasket['OLROLL'],
-                'student_name' => $resultBasket['student_name'],
-                'father_name' => $resultBasket['father_name'],
-                'mother_name' => $resultBasket['mother_name'],
-                'guardian_name' => $resultBasket['guardian_name'],
-                'date_of_birth' => $resultBasket['BDATE1'],
-                'regional_code' => $resultBasket['BDATE1'],
-                'exam_center_code' => $resultBasket['BDATE1'],
-                'study_center_code' => $resultBasket['BDATE1'],
+                'student_name' => $resultBasket['NAME'],
+                'father_name' => $resultBasket['FNAME'],
+                'mother_name' => $resultBasket['MNAME'],
+                'date_of_birth' => $resultBasket['BDATE'],
+                'regional_code' => $resultBasket['REGION'],
+                'exam_center_code' => $resultBasket['OLCENT'],
+                'study_center_code' => $resultBasket['OLAI_N'],
                 'result' => $resultBasket['BDATE1'],
-                'exam_year' => $resultBasket['BDATE1'],
-                'exam_month' => $resultBasket['BDATE1'],
-                'penalty_tag' => $resultBasket['BDATE1'],
-                'is_improvement' => $resultBasket['BDATE1']
+                'exam_year' => $resultBasket['EX_YR'],
+                'exam_month' => $resultBasket['ODE_MONTH'],
+                'penalty_tag' => Result::getPenalitytMapping($resultBasket['PTAG']),
+                'is_improvement' => $resultBasket['OLIND']
             ];
 
             //Pick Record & insert into result table
             $model = new Result;
             if ($model->load(['Result' => $loadData]) && $model->validate() && $model->save()) {
-                
+                $this->captureResultSubject($model->id, $resultBasket);
             }
             else {
-                $this->updateFailedResult($resultId, "Insertion Failed.")
+                $this->updateFailedResult($resultId, "Insertion Failed.");
             }
         }
-      
-      
-      
+
+        return true;
     }
-    
+
+    public function captureResultSubject($resultId, $resultBasket)
+    {
+        for ($i = 1; $i <= 7; $i++) {
+            try {
+                
+                $subjectCode = "OLSUB$i";
+                $model = ResultSubject::findBySubjectCode($subjectCode, [
+                            'resultId' => $resultId
+                ]);
+                if ($model == null) {
+                    $model = new ResultSubject;
+                    $model->isNewRecord = true;
+                }
+
+                $model->subject_code = $resultBasket[$subjectCode];
+                $model->theory_marks = $resultBasket["TH$i"];
+                $model->practical_marks = $resultBasket["PR$i"];
+                $model->tma_marks = $resultBasket["TMA$i"];
+                $model->total_marks = $resultBasket["OLTOT$i"];
+                $model->is_result = ResultSubject::constantMapping($resultBasket["OLRES$i"]);
+                $model->save(true);
+            }
+            catch (\Exception $ex) {
+               \Yii::error('Processed Result Subject Error - '. $ex->getMessage()); 
+            }
+        }
+    }
+
     public function updateProcessedResult($id)
     {
         self::updateAll(['IS_PROCESSED' => self::IS_PROCESSED], 'OLROLL=:OLROLL', [':OLROLL' => $id]);
