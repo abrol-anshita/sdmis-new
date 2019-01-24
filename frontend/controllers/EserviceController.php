@@ -711,6 +711,7 @@ class EserviceController extends AppController
     }
     
     public function actionChangeStudyCenter($guid){
+
         $enrollmentNo = Yii::$app->student->identity->enrollment_no;
         $streamCode = Yii::$app->student->identity->stream_code;
         
@@ -733,6 +734,9 @@ class EserviceController extends AppController
                     if(!isset($postParams['study_center_id'])){
                         throw new \components\exceptions\AppException('Need to choose one study center', 403);
                     }
+                    $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
+                    $media_id = Eservice::uploadFile($model);
+                    if($media_id > 0){
                     $eserviceId = $model->correction_type;
                     $noOfUnits = 1;
                     $params = [];
@@ -749,6 +753,7 @@ class EserviceController extends AppController
                     $temp['student_id'] = Yii::$app->student->identity->id;
                     $temp['previous_details'] = (string)Yii::$app->student->identity->study_center_id;
                     $temp['updated_details'] = $postParams['study_center_id'];
+                    $temp['media_id'] = $media_id;
                     $studentEservices[] = $temp;
                     
                     $feesData['otherDetails'] = json_encode($studentEservices);
@@ -759,7 +764,9 @@ class EserviceController extends AppController
                     $params['fees'] = $eserviceFees['totalFees'];
                     $this->setSession($params);
                     $this->redirect('/payment/payu-eservice-payment');
-                
+                 }else{
+                     $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+                }
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }

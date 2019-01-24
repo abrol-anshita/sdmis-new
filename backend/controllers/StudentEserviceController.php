@@ -349,6 +349,7 @@ class StudentEserviceController extends AdminController
 
         if ($model->eservice_id == \common\models\Eservice::STUDY_CENTER_CHANGE) {
             $this->_allocateStudyCenter($model, $studentModel);
+            $this->_updateDocument($model, $studentId);
         }
 
         if ($model->eservice_id == \common\models\Eservice::ADD_SUBJECT) {
@@ -407,7 +408,8 @@ class StudentEserviceController extends AdminController
                     \common\models\Eservice::DOB_CHANGE,
                     \common\models\Eservice::SOCIAL_CATEGORY_CHANGE,
                     \common\models\Eservice::DISABILITY_CHANGE,
-                    \common\models\Eservice::ADD_TOC))) {
+                    \common\models\Eservice::ADD_TOC,
+                    \common\models\Eservice::STUDY_CENTER_CHANGE))) {
             if ($model->eservice_id == \common\models\Eservice::PREV_QUALIFICATION_CHANGE) {
                 $type = \common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE;
             }
@@ -428,6 +430,9 @@ class StudentEserviceController extends AdminController
             }
             if ($model->eservice_id == \common\models\Eservice::ADD_TOC) {
                 $type = \common\models\StudentDocument::PREV_CERTIFICATE;
+            }
+            if ($model->eservice_id == \common\models\Eservice::STUDY_CENTER_CHANGE) {
+                $type = \common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE;
             }
             $queryParams = [
                 'type' => $type,
