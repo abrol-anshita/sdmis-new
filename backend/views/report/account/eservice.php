@@ -1,7 +1,7 @@
 <?php
 $this->title = 'Eservice Report';
 
-
+$this->registerJs("AccountController.summary();");
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">

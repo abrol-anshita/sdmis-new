@@ -9,6 +9,24 @@ $form = \yii\bootstrap\ActiveForm::begin([
 ?>
 <div class="filters-wrapper" <?= (isset($searchParams[$formName]) && !empty($searchParams[$formName])) ? "style='display:block;'" : "" ?>>
     <ul>
+        <li>
+            <?=
+            $form->field($model, 'from_date')->textInput([
+                'placeholder' => 'From Date',
+                'class' => 'from_date',
+                'autocomplete' => 'off'
+            ])->label(FALSE)
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'to_date')->textInput([
+                'placeholder' => 'To Date',
+                'class' => 'to_date',
+                'autocomplete' => 'off'
+            ])->label(FALSE)
+            ?>
+        </li>
         <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()):?>
             <li>
                 <?=

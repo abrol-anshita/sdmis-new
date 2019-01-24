@@ -15,13 +15,16 @@ class EserviceSearchForm extends \yii\base\Model
     public $type;
     public $group_by_payment;
     public $group_by_eservice;
+    public $from_date;
+    public $to_date;
+    
     /**
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['type'], 'string'],
+            [['from_date', 'to_date', 'type'], 'string'],
             [['regional_code', 'group_by_payment', 'group_by_eservice'], 'integer'],
         ];
     }
@@ -54,9 +57,17 @@ class EserviceSearchForm extends \yii\base\Model
             'student.regional_code' => $this->regional_code,
         ]);        
         
-        if (!empty($this->type) || !empty($this->group_by_payment)) {
+        if (!empty($this->type) || !empty($this->group_by_payment) || !empty($this->from_date) || !empty($this->to_date)) {
             $selectParams[] = 'transaction.type AS payee_bank';
             $query->innerJoin('transaction', 'transaction.student_id = student.id');
+        }
+        
+        if (!empty($this->from_date)) {
+            $query->andWhere('transaction.modified_on >= :fromTimestamp', [':fromTimestamp' => strtotime($this->from_date)]);
+        }
+
+        if (!empty($this->to_date)) {
+            $query->andWhere('transaction.modified_on <= :toTimestamp', [':toTimestamp' => strtotime($this->to_date)]);
         }
         
         $groupBy = $orderBy = [];
