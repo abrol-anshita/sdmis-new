@@ -139,7 +139,7 @@ class PublicExamController extends \backend\controllers\AdminController
                 ->innerJoin('regional', 'regional.code = student.regional_code')
                 ->innerJoin('student_recheck_subject', 'student_recheck_subject.student_id = student.id')
                 ->innerJoin("(SELECT student_fee.id fees_id, student_id FROM student_fee JOIN student_fee_detail  ON (student_fee.id = student_fee_detail.student_fees_id )
-                    WHERE `component_type` = 4 AND unit_rate = 800 AND module = 'RECHECK_FEE' AND `status` = 1) sf", 'sf.student_id = student.id'
+                    WHERE `component_type` = 4 AND module = 'RECHECK_FEE' AND `status` = 1) sf", 'sf.student_id = student.id'
                 )
                 ->innerJoin('subject', 'student_recheck_subject.subject_code = subject.code')
                 ->where('student_recheck_subject.type = :type', [':type' => \common\models\StudentRecheckSubject::TYPE_REVALUATE])
