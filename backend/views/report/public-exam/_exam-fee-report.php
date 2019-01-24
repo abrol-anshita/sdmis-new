@@ -38,8 +38,14 @@ $this->title = 'Exam Fee Report';
                                     <tbody>
                                         <?php if(!empty($reports)):?> 
                                             <?php 
-                                                $i = 1; $total = 0; foreach($reports as $report): 
-                                                $total+= $report['totalCount']
+                                                $i = 1; 
+                                                $total = 0;
+                                                $totalSecondary = 0;
+                                                $totalSeniorSecondary = 0; 
+                                                foreach($reports as $report): 
+                                                    $total += $report['totalCount'];
+                                                    $totalSecondary += $report['secondary'];
+                                                    $totalSeniorSecondary += $report['seniorSecondary'];
                                             ?> 
                                                 <tr>
                                                     <td><?= $i++; ?></td>
@@ -53,8 +59,14 @@ $this->title = 'Exam Fee Report';
                                                 </tr>
                                             <?php endforeach; ?>
                                                 <tr>
-                                                    <td colspan="7">
+                                                    <td colspan="5">
                                                         Total Count
+                                                    </td>
+                                                    <td>
+                                                        <?= $totalSecondary; ?>
+                                                    </td>
+                                                    <td>
+                                                        <?= $totalSeniorSecondary; ?>
                                                     </td>
                                                     <td>
                                                         <?= $total; ?>
