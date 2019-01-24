@@ -79,10 +79,12 @@ trait StudentExportTrait {
                 'economically_backward_class_id',
             ];
             $output = "";
-            unset($student_fields['id']);
+            unset($student_fields['student.id']);
             $headerFields = array_values($student_fields);
             if(isset($fields['subjects'])){
                 $headerFields = array_merge($headerFields, array('Subject 1', 'Subject 2', 'Subject 3', 'Subject 4', 'Subject 5', 'Additional Subject 1', 'Additional Subject 2'));
+                unset($fields['subjects']);
+                $fields['subjects'] = 'Subjects';
             }
             $dataFields = array_keys($fields);
             $output .= 'Sr No.,';
