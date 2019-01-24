@@ -313,6 +313,11 @@ class StudentEserviceController extends AdminController
             $studentModel->save();
             $this->_updateDocument($model, $studentId);
         }
+        if ($model->eservice_id == \common\models\Eservice::X_PASSING_YEAR_CHANGE) {
+            $studentModel->x_passing_year = $model->updated_details;
+            $studentModel->save();
+            $this->_updateDocument($model, $studentId);
+        }
         if ($model->eservice_id == \common\models\Eservice::PHOTOGRAPH_CHANGE) {
             $this->_updateDocument($model, $studentId);
         }
@@ -409,7 +414,8 @@ class StudentEserviceController extends AdminController
                     \common\models\Eservice::SOCIAL_CATEGORY_CHANGE,
                     \common\models\Eservice::DISABILITY_CHANGE,
                     \common\models\Eservice::ADD_TOC,
-                    \common\models\Eservice::STUDY_CENTER_CHANGE))) {
+                    \common\models\Eservice::STUDY_CENTER_CHANGE,
+                     \common\models\Eservice::X_PASSING_YEAR_CHANGE))) {
             if ($model->eservice_id == \common\models\Eservice::PREV_QUALIFICATION_CHANGE) {
                 $type = \common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE;
             }
@@ -433,6 +439,9 @@ class StudentEserviceController extends AdminController
             }
             if ($model->eservice_id == \common\models\Eservice::STUDY_CENTER_CHANGE) {
                 $type = \common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE;
+            }
+            if ($model->eservice_id == \common\models\Eservice::X_PASSING_YEAR_CHANGE) {
+                $type = \common\models\StudentDocument::X_CERTIFICATE;
             }
             $queryParams = [
                 'type' => $type,
