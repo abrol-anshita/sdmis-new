@@ -46,6 +46,7 @@ class Eservice extends BaseEservice {
     const ADD_TOC = 26;
     const CHANGE_PERMANENT_ADDRESS = 27;
     const CHANGE_CORRESPONDENCE_ADDRESS = 28;
+    const X_PASSING_YEAR_CHANGE = 29;
 
     /**
      * @inheritdoc
@@ -258,7 +259,8 @@ class Eservice extends BaseEservice {
             self::RELIGION_CHANGE,
             self::PREV_QUALIFICATION_CHANGE , 
             self::SOCIAL_CATEGORY_CHANGE,
-            self::DISABILITY_CHANGE
+            self::DISABILITY_CHANGE,
+            self::X_PASSING_YEAR_CHANGE
         ];
     }
     
@@ -325,6 +327,7 @@ class Eservice extends BaseEservice {
             self::PHOTOGRAPH_CHANGE => "/eservice/photograph-change?guid=",
             self::DOB_CORRECTION => "/eservice/update-dob?guid=",
             self::DOB_CHANGE => "/eservice/update-dob?guid=",
+            self::X_PASSING_YEAR_CHANGE => "/eservice/other-details-change?guid="
         ];
     }
 

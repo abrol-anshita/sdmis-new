@@ -42,7 +42,10 @@ $form = ActiveForm::begin([
                                                     $list = \common\models\CourseMedium::getMediumDropdown(Yii::$app->student->identity->course_code);
                                                 }elseif($type == common\models\Eservice::GENDER_CHANGE){
                                                     $list = \frontend\models\RegistrationForm::getGender(); 
-                                                }else{
+                                                }elseif($type == common\models\Eservice::X_PASSING_YEAR_CHANGE){
+                                                    $list = \frontend\models\RegistrationForm::getYear(); 
+                                                }
+                                                else{
                                                     $list = \common\models\ListType::getListTypeDropdown($type);
                                                 }
                                             ?>

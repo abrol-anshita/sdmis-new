@@ -436,12 +436,14 @@ class EserviceController extends AppController
     }
     
     public function actionOtherDetailsChange($guid){
+
         $eserviceModel = $this->_validateEservice($guid,[Eservice::RELIGION_CHANGE,
                                 Eservice::PREV_QUALIFICATION_CHANGE,
                                 Eservice::STUDY_MEDIUM_CHANGE,
                                 Eservice::SOCIAL_CATEGORY_CHANGE,
                                 Eservice::DISABILITY_CHANGE,
                                 Eservice::GENDER_CHANGE,
+                                Eservice::X_PASSING_YEAR_CHANGE
                             ] );
         //Fetching Previous Details
         $previous_detail = $this->fetchPreviousOtherDetails($eserviceModel['id']);
@@ -512,6 +514,10 @@ class EserviceController extends AppController
         if($eserviceModel['id'] == \common\models\Eservice::GENDER_CHANGE){
             $type = Eservice::GENDER_CHANGE;
         }
+        if($eserviceModel['id'] == \common\models\Eservice::X_PASSING_YEAR_CHANGE){
+            $type = Eservice::X_PASSING_YEAR_CHANGE;
+        }
+        
         return $this->render('other_details_correction', [
                     'model' => $model,
                     'guid' => $guid, 
@@ -573,6 +579,9 @@ class EserviceController extends AppController
         }
         if($eserviceId == \common\models\Eservice::GENDER_CHANGE){
            $previous_detail = Yii::$app->student->identity->gender;
+        }
+        if($eserviceId == \common\models\Eservice::X_PASSING_YEAR_CHANGE){
+           $previous_detail = Yii::$app->student->identity->x_passing_year;
         }
         return $previous_detail;
     }
@@ -1202,6 +1211,11 @@ class EserviceController extends AppController
         $payStatus = Yii::$app->student->identity->pay_status;
         if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+        
+        $courseCode = Yii::$app->student->identity->course_code;
+        if($courseCode == \common\models\Course::SECONDARY && $eserviceId == Eservice::X_PASSING_YEAR_CHANGE){
+            throw new \components\exceptions\AppException('You are not allowed to access this eservice ', 403);
         }
         
         $existingLearner = Yii::$app->student->identity->existing_learner;
