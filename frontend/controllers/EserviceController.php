@@ -349,6 +349,18 @@ class EserviceController extends AppController
                             Eservice::GUARDIAN_NAME_CHANGE,
                             Eservice::GUARDIAN_NAME_CORRECTION]);
         //Fetching Previous Details
+        $validUpto = $eserviceModel['valid_upto'];
+        $academicCode = Yii::$app->student->identity->academic_year_code;
+        $blockCode = Yii::$app->student->identity->block_code;
+        //print_r(Yii::$app->student->identity);exit;
+        if(!empty($validUpto)){
+            $isDurationValid = Eservice::checkDurationValidity($academicCode,$blockCode, $validUpto);
+            if($isDurationValid){
+            }else{
+            }
+        }
+        
+        $result = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
         $previous_name = $this->fetchPreviousDetails($eserviceModel['id']);
         
         $model = new \frontend\models\eservices\CorrectionForm;
