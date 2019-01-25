@@ -96,7 +96,7 @@ $(".datePicker").datepicker({
     format: "dd-mm-yyyy",
     autoclose: true,
     multidate: true,
-    startDate: new Date()   
+    startDate: "01-10-2018"
 });
 
 $(".timePicker").datetimepicker({
