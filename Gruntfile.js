@@ -112,6 +112,30 @@ module.exports = function (grunt) {
                         "frontend/web/static/dist/dev/js/common/jquery.pjax.js", 
                         "frontend/web/static/dist/dev/js/common/yii.validation.js", 
                         "frontend/web/static/dist/dev/js/common/yii.activeForm.js"
+                    ],
+                    'result/web/static/dist/deploy/app.min.js': [
+                        "result/web/static/dist/js/jquery.min.js",
+                        "result/web/static/dist/js/moment.js",
+                        "result/web/static/dist/js/prettify.js",
+                         "result/web/static/dist/vendors/bootstrap/js/bootstrap.min.js",
+                        "result/web/static/dist/vendors/bootstrap-modal.js",
+                        "result/web/static/dist/vendors/bootstrap-modalmanager.js",
+                        "result/web/static/dist/vendors/bootbox.min.js",
+                        "result/web/static/dist/vendors/handlebars-v4.0.5.js",
+                        "result/web/static/dist/vendors/toaster/toastr.min.js",
+                        "result/web/static/dist/vendors/initial/initial.js",
+                        "result/web/static/dist/vendors/dropzone/dropzone.min.js",
+                        "result/web/static/dist/vendors/highcharts/highcharts.js",
+                        "result/web/static/dist/js/app.js",
+                        "result/web/static/dev/js/common/app.js",
+                        "result/web/static/dev/js/common/home.js",
+                        "result/web/static/dev/js/common/uploadfile.js",
+                        "result/web/static/dev/js/common/result-analytics.js",
+                        "result/web/static/dev/js/common/yii.js", 
+                        "result/web/static/dev/js/common/yii.gridView.js", 
+                        "result/web/static/dev/js/common/jquery.pjax.js", 
+                        "result/web/static/dev/js/common/yii.validation.js", 
+                        "result/web/static/dev/js/common/yii.activeForm.js"
                     ] 
                 }
             }
@@ -138,6 +162,12 @@ module.exports = function (grunt) {
                     'frontend/web/static/dist/deploy/app.min.css': [
                         "frontend/web/static/dist/css/vendors.css",
                         "frontend/web/static/dist/css/default.css"
+                    ],
+                    'result/web/static/dist/deploy/app.min.css': [
+                        "result/web/static/dist/css/vendors.css",
+                        "result/web/static/dist/css/default.css",
+                        "result/web/static/dist/vendors/dropzone/css/dropzone.css",
+                        "result/web/static/dist/vendors/toaster/toastr.css"
                     ]
                 }
             }
