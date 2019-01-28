@@ -26,12 +26,13 @@ class StudyCenterSearch extends StudyCenter
     public $jail;
     public $is_science;
     public $search;
+    public $study_center_type;
 
     public function rules()
     {
         return [
-            [['country_code', 'state_code','district_code', 'regional_center_code','is_army'], 'integer'],
-            [['search', 'jail','code', 'is_science'], 'string'],
+            [['country_code', 'state_code','district_code', 'regional_center_code', 'study_center_type'], 'integer'],
+            [['search', 'code', 'is_science'], 'string'],
         ];
     }
 
@@ -61,7 +62,7 @@ class StudyCenterSearch extends StudyCenter
             ],
             'sort' => [
                 'attributes' => [
-                    'name', 'code','is_army', 'is_science','jail',
+                    'name', 'code','study_center_type', 
                     'regional_code' => [
                         'asc' => ['regional.name' => SORT_ASC],
                         'desc' => ['regional.name' => SORT_DESC],
@@ -78,8 +79,7 @@ class StudyCenterSearch extends StudyCenter
             'district_code' => $this->district_code,
             'regional_center_code' => $this->regional_center_code,
             'is_science' => $this->is_science,
-            'jail' => $this->jail,
-            'is_army' => $this->is_army,
+            'study_center_type' => $this->study_center_type
         ]);
         
         $query->andFilterWhere(['like', 'study_center.code', $this->code]);

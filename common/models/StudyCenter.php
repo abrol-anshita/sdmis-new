@@ -36,13 +36,13 @@ class StudyCenter extends BaseStudyCenter {
     public function rules() {
         $baseRules = parent::rules();
         $myRules = [
-            [['code', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'name', 'is_science', 'jail', 
+            [['code', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'name', 'is_science',  
                 'gender_for','address1',  'pincode', 'type', 'phone_no', 'email'], 'required', 'on' => self::SCENARIO_DEFAULT],
             ['command_id', 'required', 'when' => function($model){
-                    return $model->is_army == 1;
+                    return $model->study_center_type == self::TYPE_IS_ARMY;
                 },
                 'whenClient' => "function (attribute, value) { 
-                    return $('#studycenter-is_army').val() == '1'; 
+                    return $('#studycenter-study_center_type').val() == '2'; 
                 }"
             ],
             [['country_code', 'state_code', 'district_code', 'code'], 'required', 'on' => self::SCENARIO_LOCATE_AI],
@@ -586,9 +586,9 @@ class StudyCenter extends BaseStudyCenter {
             'joinWithStudyCenterCourse' => 'innerJoin',
             'joinWithStudyCenterMedium' => 'innerJoin',
             'isActive' => 1,
-            'isJail' => 0,
-            'isSpqem' => 0,
-            'isArmy' => $studentModel->is_nepia,
+//            'isJail' => 0,
+//            'isSpqem' => 0,
+//            'isArmy' => $studentModel->is_nepia,
             'isDisabled' => 0,
             'course' => $studentModel->course_code,
             'medium' => $studentModel->medium_code,
@@ -610,6 +610,10 @@ class StudyCenter extends BaseStudyCenter {
         
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_SPQEM){
             $params['studyCenterType'] = self::TYPE_IS_SPQEM;
+        }
+        
+        if($studentModel->is_nepia == Student::IS_NEPIA_YES){
+            $params['studyCenterType'] = self::TYPE_IS_ARMY;
         }
         
         if($studentModel->gender == 'male'){
@@ -651,7 +655,6 @@ class StudyCenter extends BaseStudyCenter {
             self::TYPE_IS_JAIL => 'JAIL',
             self::TYPE_IS_SPQEM => 'Madarsa',
             self::TYPE_IS_ARMY => 'NEPIA',
-            self::TYPE_IS_DISABLED => 'SPECIALLY ABLED',
         ];
     }
 }
