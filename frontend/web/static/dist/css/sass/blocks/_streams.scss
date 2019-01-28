@@ -366,6 +366,8 @@
     
     &-banner {
         @include margin(10 0);
+        max-height: 373px;
+        overflow: hidden;
         
         .slick-dots {
             bottom: 15px;

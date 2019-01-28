@@ -63,6 +63,16 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                             <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-3.jpg" class="img-fluid">
                         </figure>
                     </div>
+                    <div class="banner--item">
+                        <figure>
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-4.jpg" class="img-fluid">
+                        </figure>
+                    </div>
+                    <div class="banner--item">
+                        <figure>
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-eservices.jpg" class="img-fluid">
+                        </figure>
+                    </div>
 <!--                    <div class="banner--item">
                         <figure>
                             <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-eservices.jpg" class="img-fluid">

@@ -893,12 +893,19 @@
         }
         &--rightblock {
             max-width: 400px;
+            min-width: 400px;
             background: $grey none repeat scroll 0 0;
             @include padding(20);
             @include border-radius(2px);
             @include box-shadow (0px 0px 47px -8px rgba(0,0,0,0.05));
         }
     } 
+}
+
+.map__wrapper {
+    @include padding(20);
+    @include box-shadow (0px 0px 47px -8px rgba(0,0,0,0.09)); 
+    @include margin-top(30);
 }
 /* Center View Section End */
 .modal__wrapper-bootBox .modal-header .close {

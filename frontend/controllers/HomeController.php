@@ -202,6 +202,26 @@ class HomeController extends AppController
     {
         return $this->render('profile-list'); 
     }
+    public function actionHeadquarter()
+    {
+        return $this->render('headquarter'); 
+    }
+    public function actionQueryRelated()
+    {
+        return $this->render('query-related'); 
+    }
+    public function actionFeeRelatedQueries()
+    {
+        return $this->render('fee-related-queries'); 
+    }
+    public function actionTechnicalSupport()
+    {
+        return $this->render('technical-support'); 
+    }
+    public function actionFaqs()
+    {
+        return $this->render('faqs'); 
+    }
     public function actionProDetail()
     {
         return $this->render('pro-detail'); 
