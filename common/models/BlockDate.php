@@ -31,7 +31,43 @@ class BlockDate extends BaseBlockDate
     const MAX_MONTH = 12;
     const ON_DEMAND_CALENDAR_START_MONTH = 12;
     const ON_DEMAND_CALENDAR_START_YEAR = 2018;
-
+    
+    public static function primaryKey()
+    {
+        return ['stream_code', 'block_code', 'academic_year_code'];
+    }
+    
+    public function rules() 
+    {
+        $baseRules = parent::rules();
+        $myRules = [
+            ['start_date','validateDates'],
+            ['extension_date','validateExtensionDate'],
+            [['stream_code', 'block_code', 'academic_year_code'], 'unique', 'targetAttribute' => ['stream_code', 'block_code', 
+                'academic_year_code'], 'comboNotUnique' => 'The combination of Stream Code, Block Code and Academic Year Code has already been taken.'],
+        ];
+        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
+    }
+    
+    public function validateDates()
+    {
+        $startDate = new \DateTime($this->start_date);
+        $endDate = new \DateTime($this->end_date);
+        if($startDate > $endDate){
+            $this->addError('start_date','Please give correct Start and End dates');
+            $this->addError('end_date','Please give correct Start and End dates');
+        }
+    }
+    
+    public function validateExtensionDate()
+    {
+        $extensionDate = new \DateTime($this->extension_date);
+        $endDate = new \DateTime($this->end_date);
+        if($endDate > $extensionDate){
+            $this->addError('extension_date','Please give correct End and Extension dates');
+        }
+    }
+    
     /**
      * @inheritdoc
      */
@@ -47,7 +83,7 @@ class BlockDate extends BaseBlockDate
             ],
         ];
     }
-
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
