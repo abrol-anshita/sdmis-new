@@ -16,17 +16,11 @@ class HomeController extends AdminController
 
     public function actionIndex()
     {
-        $mediaId = 4385191;
-        $resultStatsId = 1;
-        
-        (new \common\models\ResultBasket)->downloadAndProcessResultFile($resultStatsId, $mediaId);
         return $this->render('index');
     }
 
     public function actionPublicExamResult()
     {
-
-        
         return $this->render('publicexam-result');
     }
 
