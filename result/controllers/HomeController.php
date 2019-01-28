@@ -25,6 +25,7 @@ class HomeController extends AdminController
 
     public function actionPublicExamResult()
     {
+
         
         return $this->render('publicexam-result');
     }

@@ -65,18 +65,4 @@ class ResultSubject extends BaseResultSubject
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['subjectCode' => $code], $params));
     }
-    
-    public static function constantMapping($key = null)
-    {
-        $list = [
-            'P' => self::PASS,
-            'AB' => self::ABSENT,
-            'SYC' => self::SUBJECT_YET_TO_CLEAR,
-            'SYCT' => self::SUBJECT_YET_TO_CLEAR_THEORY,
-            'SYCP' => self::SUBJECT_YET_TO_CLEAR_PRACTICAL
-        ];
-
-        return isset($list[$key]) ? $list[$key] : null;
-    }
-
 }

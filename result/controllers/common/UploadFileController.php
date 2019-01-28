@@ -38,13 +38,6 @@ class UploadFileController extends \result\controllers\AdminController
 
     public function actionUpload()
     {
-
-//        $response = [
-//            'success' => 1,
-//        ];
-//
-//        return \components\Helper::outputJsonResponse($response);
-
         $examType = Yii::$app->request->post('exam_type', 0);
         $file = \yii\web\UploadedFile::getInstanceByName('file');
 

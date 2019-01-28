@@ -12,17 +12,24 @@ use common\models\base\Result as BaseResult;
  */
 class Result extends BaseResult
 {
-
-    const RESULT_PASS = "PASS";
-    const RESULT_FAILED = 'FAIL';
-    const RESULT_UNFAIR = 'RW';
-    const PENALITY_FC = 1;
-    const PENALITY_MC = 2;
-    const PENALITY_FA = 3;
-    const PENALITY_IT = 4;
-    const PENALITY_CN = 5;
-    const PENALITY_OL = 6;
-    const PENALITY_AW = 7;
+    const EXAM_TYPE_PUBLIC = 1;
+    const EXAM_TYPE_ONDEMAND = 2;
+    
+    const RESULT_PASS = 1;
+    const RESULT_FAILED = 2;
+    const RESULT_UNFAIR = 3;
+    
+    const PENALITY_FC_MC_FA = 1;
+    const PENALITY_IT = 2;
+    const PENALITY_CN = 3;
+    const PENALITY_OL_AW = 4;
+    
+    const IS_IMPROVEMENT_YES = 1;
+    const IS_IMPROVEMENT_NO = 0;
+    
+    //JUN-18A
+   // const JAN15 = 101; 
+    //const JAN15 = 201; 
 
     /**
      * @inheritdoc
@@ -59,6 +66,10 @@ class Result extends BaseResult
         if (isset($params['guid'])) {
             $modelAQ->andWhere(self::tableName() . '.guid =:guid', [':guid' => $params['guid']]);
         }
+        
+        if (isset($params['enrollment'])) {
+            $modelAQ->andWhere(self::tableName() . '.enrollment_no =:enrollment', [':enrollment' => $params['enrollment']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -72,17 +83,22 @@ class Result extends BaseResult
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
+    
+    public static function findByEnrollment($enrollment, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['enrollment' => $enrollment], $params));
+    }
 
     public static function getPenalitytMapping($key = null)
     {
         $list = [
-            'FC' => self::PENALITY_FC,
-            'MC' => self::PENALITY_MC,
-            'FA' => self::PENALITY_FA,
+            'FC' => self::PENALITY_FC_MC_FA,
+            'MC' => self::PENALITY_FC_MC_FA,
+            'FA' => self::PENALITY_FC_MC_FA,
             'IT' => self::PENALITY_IT,
             'CN' => self::PENALITY_CN,
-            'OL' => self::PENALITY_OL,
-            'AW' => self::PENALITY_AW
+            'OL' => self::PENALITY_OL_AW,
+            'AW' => self::PENALITY_OL_AW
         ];
 
         return isset($list[$key]) ? $list[$key] : null;
@@ -91,16 +107,13 @@ class Result extends BaseResult
     public function getPenalityValues($key = null)
     {
         $list = [
-            self::PENALITY_FC => 'Result withheld due to involved in Mass Copying/Group copying in the subjects.',
-            self::PENALITY_MC => 'Result withheld due to involved in Mass Copying/Group copying in the subjects.',
-            self::PENALITY_FA => 'Result withheld due to involved in Mass Copying/Group copying in the subjects.',
+            self::PENALITY_FC_MC_FA => 'Result withheld due to involved in Mass Copying/Group copying in the subjects.',
             self::PENALITY_IT => 'Result withheld due to involved in Copying/use of unfairmeans',
             self::PENALITY_CN => 'Result withheld due to Admission cancelled',
-            self::PENALITY_OL => 'Result withheld',
-            self::PENALITY_AW => 'AW Result withheld'
+            self::PENALITY_OL_AW => 'Result withheld'
         ];
 
         return isset($list[$key]) ? $list[$key] : null;
     }
-
+    
 }

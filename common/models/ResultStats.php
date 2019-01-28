@@ -37,8 +37,7 @@ class ResultStats extends BaseResultStats
         if ($insert) {
             BeanstalkJob::createUploadResultJob([
                 'resultData' => [
-                    'id' => $this->id,
-                    'mediaId' => $this->media_id
+                    'id' => $this->id
                 ]
             ]);
         }
@@ -59,6 +58,11 @@ class ResultStats extends BaseResultStats
         if (isset($params['id'])) {
             $modelAQ->andWhere(self::tableName() . '.id =:id', [':id' => $params['id']]);
         }
+        
+        if (isset($params['examType'])) {
+            $modelAQ->andWhere(self::tableName() . '.exam_type =:examType', [':examType' => $params['examType']]);
+        }
+
 
         if (isset($params['mediaId'])) {
             $modelAQ->andWhere(self::tableName() . '.media_id =:mediaId', [':mediaId' => $params['mediaId']]);
@@ -89,6 +93,14 @@ class ResultStats extends BaseResultStats
             throw $ex;
         }
         return true;
+    }
+    
+    public static function getRecentlyUploadedStats($resultType)
+    {
+        return self::findByParams([
+                    'examType' => $resultType,
+                    'orderBy' => ['id' => SORT_DESC]
+        ]);
     }
 
 }
