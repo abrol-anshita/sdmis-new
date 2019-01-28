@@ -13,6 +13,9 @@ use common\models\base\ResultStats as BaseResultStats;
 class ResultStats extends BaseResultStats
 {
 
+    const EXAM_TYPE_PUBLIC = 1;
+    const EXAM_TYPE_ONDEMAND = 2;
+
     /**
      * @inheritdoc
      */
@@ -27,6 +30,18 @@ class ResultStats extends BaseResultStats
                 ],
             ]
         ];
+    }
+    
+    public function afterSave($insert, $changedAttributes)
+    {
+        if ($insert) {
+            BeanstalkJob::createUploadResultJob([
+                'resultData' => [
+                    'id' => $this->id
+                ]
+            ]);
+        }
+        return parent::afterSave($insert, $changedAttributes);
     }
 
     private static function findByParams($params = [])
@@ -43,6 +58,11 @@ class ResultStats extends BaseResultStats
         if (isset($params['id'])) {
             $modelAQ->andWhere(self::tableName() . '.id =:id', [':id' => $params['id']]);
         }
+        
+        if (isset($params['examType'])) {
+            $modelAQ->andWhere(self::tableName() . '.exam_type =:examType', [':examType' => $params['examType']]);
+        }
+
 
         if (isset($params['mediaId'])) {
             $modelAQ->andWhere(self::tableName() . '.media_id =:mediaId', [':mediaId' => $params['mediaId']]);
@@ -59,6 +79,28 @@ class ResultStats extends BaseResultStats
     public static function findByMediaId($mediaId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['mediaId' => $mediaId], $params));
+    }
+
+    public function saveResult($data)
+    {
+        try {
+            $model = new ResultStats;
+            $model->isNewRecord = TRUE;
+            $model->setAttributes($data);
+            $model->save();
+        }
+        catch (\Exception $ex) {
+            throw $ex;
+        }
+        return true;
+    }
+    
+    public static function getRecentlyUploadedStats($resultType)
+    {
+        return self::findByParams([
+                    'examType' => $resultType,
+                    'orderBy' => ['id' => SORT_DESC]
+        ]);
     }
 
 }

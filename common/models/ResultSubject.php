@@ -19,6 +19,12 @@ use common\models\base\ResultSubject as BaseResultSubject;
  */
 class ResultSubject extends BaseResultSubject
 {
+    const PASS = 1; // PASSED
+    const ABSENT = 2;  //ABSENT
+    const SUBJECT_YET_TO_CLEAR = 3; // Subject Yet to Clear
+    const SUBJECT_YET_TO_CLEAR_THEORY = 4; //Subject Yet to Clear in Theory
+    const SUBJECT_YET_TO_CLEAR_PRACTICAL = 5; //Subject Yet to Clear in Practical
+
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();

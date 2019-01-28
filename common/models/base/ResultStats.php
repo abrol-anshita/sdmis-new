@@ -9,10 +9,12 @@ use Yii;
  *
  * @property int $id
  * @property int $media_id
+ * @property int $exam_type 1 for ondemand, 2 for public exam
  * @property string $file_name
- * @property int $total_record
- * @property int $success_record
- * @property int $failed_record
+ * @property int $total
+ * @property int $success
+ * @property int $processed
+ * @property int $failed
  * @property int $modified_on
  * @property int $created_on
  *
@@ -34,7 +36,7 @@ class ResultStats extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['media_id', 'total_record', 'success_record', 'failed_record', 'modified_on', 'created_on'], 'integer'],
+            [['media_id', 'exam_type', 'total', 'success', 'processed', 'failed', 'modified_on', 'created_on'], 'integer'],
             [['file_name'], 'string', 'max' => 255],
             [['media_id'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['media_id' => 'id']],
         ];
@@ -46,14 +48,16 @@ class ResultStats extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'media_id' => 'Media ID',
-            'file_name' => 'File Name',
-            'total_record' => 'Total Record',
-            'success_record' => 'Success Record',
-            'failed_record' => 'Failed Record',
-            'modified_on' => 'Modified On',
-            'created_on' => 'Created On',
+            'id' => Yii::t('app', 'ID'),
+            'media_id' => Yii::t('app', 'Media ID'),
+            'exam_type' => Yii::t('app', 'Exam Type'),
+            'file_name' => Yii::t('app', 'File Name'),
+            'total' => Yii::t('app', 'Total'),
+            'success' => Yii::t('app', 'Success'),
+            'processed' => Yii::t('app', 'Processed'),
+            'failed' => Yii::t('app', 'Failed'),
+            'modified_on' => Yii::t('app', 'Modified On'),
+            'created_on' => Yii::t('app', 'Created On'),
         ];
     }
 

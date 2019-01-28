@@ -12,10 +12,10 @@ class AmazonS3 extends Component
     public $directory;
     public $dirName;
     
-    public $amazons3Key;
-    public $amazons3Secret;
-    public $amazons3Bucket;
-    public $amazons3Region;
+    public $key;
+    public $secret;
+    public $bucket;
+    public $region;
     
     public $s3BucketName;
     private $s3Client;
@@ -26,37 +26,29 @@ class AmazonS3 extends Component
         
     public function init()
     {
-        $this->amazons3Key = Yii::$app->params['amazons3.key'];
-        $this->amazons3Secret = Yii::$app->params['amazons3.secret'];
-        $this->amazons3Region = Yii::$app->params['amazons3.region'];
-        
-        $bucketName = Yii::$app->params['amazons3.bucket'];
+        $bucketName = $this->bucket;
         if ($this->directory && !empty($this->dirName)) {
-            $bucketName = Yii::$app->params['amazons3.bucket'] . '/' . $this->dirName;
+            $bucketName = $this->bucket . '/' . $this->dirName;
         }
-        
-        $this->amazons3Bucket = $bucketName;
+
+        $this->bucket = $bucketName;
         if ($this->existingStudentBucket) {
-            $this->amazons3Bucket = $this->existingStudentBucket;
+            $this->bucket = $this->existingStudentBucket;
         }
-        
+
         // Instantiate the S3 client with your AWS credentials
         $this->s3Client = new S3Client(array(
             'credentials' => array(
-                'key'    => $this->amazons3Key,
-                'secret' => $this->amazons3Secret
+                'key' => $this->key,
+                'secret' => $this->secret
             ),
-            'region' => $this->amazons3Region,
+            'region' => $this->region,
             'version' => 'latest'
         ));
-        
-        if (empty($this->s3BucketName)) {
-            $this->s3BucketName = $this->amazons3Bucket;
-        }
-        
+
         parent::init();
     }
-    
+
     public function uploadFile($bucketKeyPath, $absoluteSourceFilePath, $acl = 'public-read')
     {
         try {
@@ -64,7 +56,7 @@ class AmazonS3 extends Component
             $fileContent = file_get_contents($absoluteSourceFilePath);
             
             $this->result = $this->s3Client->putObject(array(
-                'Bucket' => $this->s3BucketName,
+                'Bucket' => $this->bucket,
                 'Key'    => $bucketKeyPath,
                 'Body'   => $fileContent,
                 'ACL'    => $acl,
@@ -85,7 +77,7 @@ class AmazonS3 extends Component
     {
         try {
             $this->result = $this->s3Client->deleteObject(array(
-                'Bucket' => $this->amazons3Bucket,
+                'Bucket' => $this->bucket,
                 'Key'    => $bucketKeyPath,
             ));
             
@@ -107,7 +99,7 @@ class AmazonS3 extends Component
     {
          try {
             $this->result = $this->s3Client->deleteObjects(array(
-                'Bucket' => $this->amazons3Bucket,
+                'Bucket' => $this->bucket,
                 'Delete' => [
                     'Objects' => $bucketKeyPathArr
                 ],
