@@ -175,7 +175,7 @@ class StudyCenterController extends AdminController
         ]);
 
         if ($model === NULL) {
-            throw new \yii\web\HttpException("Invalid Study Center!");
+            throw new  \components\exceptions\AppException("Invalid Study Center!");
         }
          
         $result1 = \common\models\StudyCenterSeat::checkStudyCenterDeleteEligibility($model->id, \common\models\Stream::STREAM_1CODE);
@@ -190,7 +190,7 @@ class StudyCenterController extends AdminController
               return $this->redirect(\yii\helpers\Url::toRoute(['study-center/index']));
             }
             catch (\Exception $ex) {
-                throw new \yii\web\HttpException($ex->getMessage());
+                throw new  \components\exceptions\AppException($ex->getMessage());
             }  
         }else{
             $this->setSuccessMessage("Study Center can't be deleted due to associated data.");
@@ -217,7 +217,7 @@ class StudyCenterController extends AdminController
             ]);
             
             if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid Study Center!");
+                throw new  \components\exceptions\AppException("Invalid Study Center!");
             }
             $result1 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_1CODE, $model->is_active);
             $result2 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_2CODE, $model->is_active);
@@ -236,7 +236,7 @@ class StudyCenterController extends AdminController
             return \components\Helper::outputJsonResponse(['success' => 0]);
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException("Invalid request.");
+            throw new  \components\exceptions\AppException("Invalid request.");
         }
     }
 
@@ -261,7 +261,7 @@ class StudyCenterController extends AdminController
             ]);
             
             if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid Study Center!");
+                throw new  \components\exceptions\AppException("Invalid Study Center!");
             }
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $activeBlock = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
@@ -285,12 +285,12 @@ class StudyCenterController extends AdminController
             
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException("Invalid request.");
+            throw new  \components\exceptions\AppException("Invalid request.");
         }
     }
     
     public function actionShiftStudents($studyCenter = null){
-        $searchModel = new \common\models\Search\StudyCenterShiftSearch;
+        $searchModel = new \common\models\search\StudyCenterShiftSearch;
         if(isset($studyCenter) && !empty($studyCenter)){
             $model = StudyCenter::findByGuid($studyCenter, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
