@@ -16,6 +16,7 @@ use Yii;
  * @property int $preference2
  * @property int $preference3
  * @property int $academic_year_code
+ * @property int $is_active
  *
  * @property AcademicYear $academicYearCode
  * @property StudyCenter $studyCenter
@@ -39,7 +40,7 @@ class StudyCenterSeat extends \yii\db\ActiveRecord
     {
         return [
             [['study_center_id', 'stream_code', 'block_code', 'academic_year_code'], 'required'],
-            [['study_center_id', 'stream_code', 'block_code', 'seats_available', 'seats_consumed', 'preference1', 'preference2', 'preference3', 'academic_year_code'], 'integer'],
+            [['study_center_id', 'stream_code', 'block_code', 'seats_available', 'seats_consumed', 'preference1', 'preference2', 'preference3', 'academic_year_code', 'is_active'], 'integer'],
             [['study_center_id', 'stream_code', 'block_code', 'academic_year_code'], 'unique', 'targetAttribute' => ['study_center_id', 'stream_code', 'block_code', 'academic_year_code']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
@@ -54,15 +55,16 @@ class StudyCenterSeat extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'study_center_id' => Yii::t('app', 'Study Center ID'),
-            'stream_code' => Yii::t('app', 'Stream Code'),
-            'block_code' => Yii::t('app', 'Block Code'),
-            'seats_available' => Yii::t('app', 'Seats Available'),
-            'seats_consumed' => Yii::t('app', 'Seats Consumed'),
-            'preference1' => Yii::t('app', 'Preference1'),
-            'preference2' => Yii::t('app', 'Preference2'),
-            'preference3' => Yii::t('app', 'Preference3'),
-            'academic_year_code' => Yii::t('app', 'Academic Year Code'),
+            'study_center_id' => 'Study Center ID',
+            'stream_code' => 'Stream Code',
+            'block_code' => 'Block Code',
+            'seats_available' => 'Seats Available',
+            'seats_consumed' => 'Seats Consumed',
+            'preference1' => 'Preference1',
+            'preference2' => 'Preference2',
+            'preference3' => 'Preference3',
+            'academic_year_code' => 'Academic Year Code',
+            'is_active' => 'Is Active',
         ];
     }
 
