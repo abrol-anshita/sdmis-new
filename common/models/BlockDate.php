@@ -120,4 +120,34 @@ class BlockDate extends BaseBlockDate
         return false;
     }
     
+    public static function checkExamDate($params = [])
+    {
+        if(empty($params)){
+            return false;
+        }
+        
+        $currentAcademicYear = AcademicYear::getActiveAcademicYearCode();
+        if(empty($params['streamCode']) || empty($params['blockCode'])){
+            return false;
+        }
+        
+        $blockDateModel = self::findByStreamCode($params['streamCode'], [
+            'blockCode' => $params['blockCode'],
+            'academicYearCode' => $currentAcademicYear
+        ]);
+        
+        if(empty($blockDateModel) || empty($blockDateModel['exam_end_date'])){
+            return false;
+        }
+        
+        $examLastDate = empty($blockDateModel['exam_extended_date'])?  $blockDateModel['exam_end_date'] : $blockDateModel['exam_extended_date'];
+        $currentDateTime = date('Y-m-d H:i:s');
+        $confirmDateTime = date('Y-m-d 24:00:00', strtotime($examLastDate));
+        if($currentDateTime > $confirmDateTime){
+            return true;
+        }
+        
+        return false;
+    }
+    
 }

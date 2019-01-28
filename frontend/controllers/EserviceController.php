@@ -348,19 +348,6 @@ class EserviceController extends AppController
                             Eservice::MOTHER_NAME_CHANGE,
                             Eservice::GUARDIAN_NAME_CHANGE,
                             Eservice::GUARDIAN_NAME_CORRECTION]);
-        //Fetching Previous Details
-        $validUpto = $eserviceModel['valid_upto'];
-        $academicCode = Yii::$app->student->identity->academic_year_code;
-        $blockCode = Yii::$app->student->identity->block_code;
-        //print_r(Yii::$app->student->identity);exit;
-        if(!empty($validUpto)){
-            $isDurationValid = Eservice::checkDurationValidity($academicCode,$blockCode, $validUpto);
-            if($isDurationValid){
-            }else{
-            }
-        }
-        
-        $result = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
         $previous_name = $this->fetchPreviousDetails($eserviceModel['id']);
         
         $model = new \frontend\models\eservices\CorrectionForm;
@@ -1231,9 +1218,20 @@ class EserviceController extends AppController
         }
         
         $existingLearner = Yii::$app->student->identity->existing_learner;
-        if ($existingLearner == \common\models\Student::IS_EXISTING_LEARNER_YES && !in_array($eserviceId, array(Eservice::ADD_SUBJECT, Eservice::CHANGE_SUBJECT))) {
-            throw new \components\exceptions\AppException('You are not allowed to access this eservice ', 403);
+        if ($existingLearner == \common\models\Student::IS_EXISTING_LEARNER_YES && !in_array($eserviceId, array(
+                                                                    Eservice::ADD_SUBJECT, Eservice::CHANGE_SUBJECT))) {
+           throw new \components\exceptions\AppException('You are not allowed to access this eservice ', 403);
         }
+        
+        $params['validUpto'] = $eserviceModel['valid_upto'];
+        $params['academicCode'] = Yii::$app->student->identity->academic_year_code;
+        $params['blockCode'] = Yii::$app->student->identity->block_code;
+        $params['streamCode'] = Yii::$app->student->identity->stream_code;
+        $params['result'] = Yii::$app->student->identity->is_result;
+        $params['validationType'] = $eserviceModel['validation_type'];
+        
+        Eservice::checkValidation($params);
+
         return $eserviceModel;
     }
     

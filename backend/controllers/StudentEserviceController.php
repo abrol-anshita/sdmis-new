@@ -280,6 +280,15 @@ class StudentEserviceController extends AdminController
         $studentModel = \common\models\Student::findById($studentId, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
+        $eserviceModel = Eservice::findById($model->eservice_id);
+        $params['validUpto'] = $eserviceModel['valid_upto'];
+        $params['academicCode'] = $studentModel->academic_year_code;
+        $params['blockCode'] = $studentModel->block_code;
+        $params['streamCode'] = $studentModel->stream_code;
+        $params['result'] = $studentModel->is_result;
+        $params['validationType'] = $eserviceModel['validation_type'];
+        \common\models\Eservice::checkValidation($params);
+
         if (in_array($model->eservice_id, array(\common\models\Eservice::NAME_CORRECTION,
                     \common\models\Eservice::NAME_CHANGE,
                 ))) {
@@ -386,7 +395,14 @@ class StudentEserviceController extends AdminController
             $streamCode = $studentModel->stream_code;
             $blockCode = $studentModel->block_code;
             $academicYear = $studentModel->academic_year_code;
-            StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, true);
+            $activeBlock = \common\models\Block::getActiveBlock($streamCode);
+            $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode();
+            
+            // Updates Study center seats if belong to current block and academic year
+            //if($activeAcademicYear == $academicYear && $activeBlock == $blockCode){
+                StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, true);
+            //}
+            
         }
         $params['selectCols'] = array('id', 'regional_center_code');
         $studyCenterModel = \common\models\StudyCenter::findById($model->updated_details, $params);

@@ -6,6 +6,7 @@ use yii\grid\GridView;
 $this->title = 'E-Service Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $typeArr = \common\models\Eservice::getTypeList();
+$validationList = \common\models\Eservice::getValidationType();
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -53,7 +54,16 @@ $typeArr = \common\models\Eservice::getTypeList();
                                         },
                                     ],
                                     ['attribute' => 'title'],
-                                   
+                                    ['attribute' => 'valid_upto'],  
+                                    [
+                                        'attribute' => 'validation_type',
+                                        'label'=>'Validation Type',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) use($validationList) {
+                                            return isset($validationList[$model->validation_type]) ? $validationList[$model->validation_type] :'-';
+                                        },
+                                    ],
                                     [
                                         'attribute' => 'is_active',
                                         'header' => 'Status',

@@ -11,6 +11,8 @@ use Yii;
  * @property string $guid
  * @property int $type
  * @property string $title
+ * @property int $valid_upto
+ * @property int $validation_type
  * @property int $is_active
  * @property int $is_deleted
  * @property int $created_on
@@ -20,6 +22,8 @@ use Yii;
  *
  * @property User $createdBy
  * @property User $modifiedBy
+ * @property EserviceDetail[] $eserviceDetails
+ * @property StudentEservice[] $studentEservices
  */
 class Eservice extends \yii\db\ActiveRecord
 {
@@ -38,7 +42,7 @@ class Eservice extends \yii\db\ActiveRecord
     {
         return [
             [['guid', 'type', 'title', 'created_by', 'modified_by'], 'required'],
-            [['type', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['type', 'valid_upto', 'validation_type', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['guid'], 'string', 'max' => 40],
             [['title'], 'string', 'max' => 2000],
             [['guid'], 'unique'],
@@ -57,6 +61,8 @@ class Eservice extends \yii\db\ActiveRecord
             'guid' => 'Guid',
             'type' => 'Type',
             'title' => 'Title',
+            'valid_upto' => 'Valid Upto',
+            'validation_type' => 'Validation Type',
             'is_active' => 'Is Active',
             'is_deleted' => 'Is Deleted',
             'created_on' => 'Created On',
@@ -80,5 +86,21 @@ class Eservice extends \yii\db\ActiveRecord
     public function getModifiedBy()
     {
         return $this->hasOne(User::className(), ['id' => 'modified_by']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getEserviceDetails()
+    {
+        return $this->hasMany(EserviceDetail::className(), ['eservice_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentEservices()
+    {
+        return $this->hasMany(StudentEservice::className(), ['eservice_id' => 'id']);
     }
 }
