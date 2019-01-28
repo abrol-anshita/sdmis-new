@@ -31,6 +31,11 @@ use common\models\Student;
                                                         Stream 1 (<?= $blockName;?>)
                                                     </a>
                                                 </li> 
+                                                <li>
+                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-1/block-1-nios-admission.pdf" target="_blank">
+                                                        Procedure of Admission
+                                                    </a>
+                                                </li>
                                             </ul>
                                         </li>
                                         <li class="dropdown">
@@ -47,7 +52,12 @@ use common\models\Student;
                                                     <a href="<?= Url::toRoute(['/registration/exam-center-seats'])?>"> 
                                                         Seat Availability (On-demand)
                                                     </a>
-                                                </li> 
+                                                </li>
+                                                <li>
+                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/on-demand/ProcessFlow_On-Demand_2018.pdf" target="_blank">
+                                                        Procedure of Admission
+                                                    </a>
+                                                </li>
                                             </ul>
                                         </li>
                                         <li class="dropdown">
@@ -102,73 +112,152 @@ use common\models\Student;
                                 </li>
                             <?php endif;?> 
                             <li class="dropdown">
-                                <a href="javascript:;">Result</a>
-                                <ul class="sub-menu"> 
-                                    <li class="">
-                                        <a href="https://results.nios.ac.in/" target="_blank"> 
-                                            Check Result (Oct-Nov 2018)
-                                        </a> 
+                                <a href="javascript:;">Exams &amp; Results</a>
+                                <ul class="sub-menu">  
+                                    <li class="dropdown">
+                                        <a href="javascript:;"> 
+                                            Examination
+                                        </a>
+                                        <ul class="sub-sub-menu"> 
+                                            <li class="">
+                                                <a href="#feeDetailDateProcess" data-toggle="modal"> 
+                                                    Fee Details/Dates/Process
+                                                </a> 
+                                            </li>
+                                            <?php if (Yii::$app->student->isGuest): ?>
+                                                <li class="">
+                                                    <a href="<?= Url::toRoute(['/registration/exam']); ?>"> 
+                                                        Pay Exam Fee Apr. 2019 
+                                                    </a> 
+                                                </li>
+                                                <li class="">
+                                                    <a href="<?= Url::toRoute(['/registration/exam-fee-receipt']); ?>"> 
+                                                        Download Receipt
+                                                    </a> 
+                                                </li>
+                                            <?php endif; ?>
+                                            <?php if (!Yii::$app->student->isGuest && StudentExamSubject::hasPaymentAccess(Yii::$app->student->identity->id)): ?>
+                                                <li class="">
+                                                    <a href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => Yii::$app->student->identity->guid]) ?>"> 
+                                                        Pay Exam Fee Apr. 2019 
+                                                    </a> 
+                                                </li>
+                                                <li class="">
+                                                    <a href="<?= Url::toRoute(['/home/payment-history']) ?>"> 
+                                                        Download Receipt
+                                                    </a> 
+                                                </li>
+                                            <?php endif; ?>
+                                        </ul>
                                     </li>
-                                    <?php if(Yii::$app->student->isGuest): ?>
-                                        <li class="">
-                                            <a href="<?= Url::toRoute(['/registration/tma']); ?>"> 
-                                                TMA Late Fee Submission
-                                            </a> 
-                                        </li>
-                                        <li class="">
-                                            <a href="<?= Url::toRoute(['/registration/tma-receipt']); ?>"> 
-                                                TMA Fee Recipt
-                                            </a> 
-                                        </li>
-                                    <?php endif; ?>
+                                    <li class="dropdown">
+                                        <a href="javascript:;"> 
+                                            Result
+                                        </a>
+                                        <ul class="sub-sub-menu"> 
+                                            <li class="">
+                                                <a href="https://results.nios.ac.in/" target="_blank"> 
+                                                    Check Result (Oct-Nov 2018)
+                                                </a> 
+                                            </li>
+                                            <?php if (Yii::$app->student->isGuest): ?>
+                                                <li class="">
+                                                    <a href="<?= Url::toRoute(['/registration/tma']); ?>"> 
+                                                        TMA Late Fee Submission
+                                                    </a> 
+                                                </li>
+                                                <li class="">
+                                                    <a href="<?= Url::toRoute(['/registration/tma-receipt']); ?>"> 
+                                                        TMA Fee Recipt
+                                                    </a> 
+                                                </li>
+                                            <?php endif; ?>
+                                        </ul>
+                                    </li>
                                 </ul>
+                            </li>  
+                            <li>
+                                <a href="<?= Url::toRoute(['/registration/existing-eservice-registration']); ?>">
+                                    E-Services
+                                </a>
                             </li>
                             <li class="dropdown">
-                                <a href="javascript:;">Exam fee - Mar./Apr. 2019</a>
+                                <a href="javascript:;">Contact Us</a>
                                 <ul class="sub-menu"> 
                                     <li class="">
-                                        <a href="#feeDetailDateProcess" data-toggle="modal"> 
-                                            Fee Details/Dates/Process
+                                        <a href="<?= Url::toRoute(['/home/headquarter']); ?>" target="_blank"> 
+                                            Headquarter
                                         </a> 
                                     </li>
-                                    <?php if(Yii::$app->student->isGuest): ?>
-                                        <li class="">
-                                            <a href="<?= Url::toRoute(['/registration/exam']); ?>"> 
-                                                Pay Exam Fee
-                                            </a> 
-                                        </li>
-                                        <li class="">
-                                            <a href="<?= Url::toRoute(['/registration/exam-fee-receipt']); ?>"> 
-                                                Download Receipt
-                                            </a> 
-                                        </li>
-                                    <?php endif; ?>
-                                    <?php if(!Yii::$app->student->isGuest && StudentExamSubject::hasPaymentAccess(Yii::$app->student->identity->id)): ?>
-                                        <li class="">
-                                            <a href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => Yii::$app->student->identity->guid])?>"> 
-                                                Pay Exam Fee
-                                            </a> 
-                                        </li>
-                                        <li class="">
-                                            <a href="<?= Url::toRoute(['/home/payment-history'])?>"> 
-                                                Download Receipt
-                                            </a> 
-                                        </li>
-                                    <?php endif; ?>
+                                    <li class="">
+                                        <a href="<?= Url::toRoute(['/home/regional-center']); ?>">Regional Centres</a> 
+                                    </li> 
+                                    <li class="dropdown">
+                                        <a href="javascript:;">Study Centres</a>
+                                        <ul class="sub-sub-menu"> 
+                                            <li class="">
+                                                <a href="<?= Url::toRoute(['/registration/locate-study-center']); ?>" target="_blank"> 
+                                                    Search
+                                                </a> 
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="">
+                                        <a href="<?= Url::toRoute(['/home/query-related']); ?>" target="_blank"> 
+                                            For Books / Study Material
+                                        </a> 
+                                    </li>
+                                    <li class="">
+                                        <a href="Javascript:;"> 
+                                            Learner Support Centre
+                                        </a> 
+                                    </li>
                                 </ul>
                             </li> 
                             <li class="dropdown">
-                                <a href="javascript:;">Study Centres</a>
-                                <ul class="sub-menu"> 
+                                <a href="javascript:;">Important Links</a>
+                                <ul class="sub-menu">  
+                                    <li class="dropdown">
+                                        <a href="javascript:;">Academic Prospectus</a>
+                                        <ul class="sub-sub-menu"> 
+                                            <li class="">
+                                                <a href="javascript:;"> 
+                                                   2018-19
+                                                </a> 
+                                            </li>
+                                            <li class="">
+                                                <a href="javascript:;"> 
+                                                   2017-18
+                                                </a> 
+                                            </li>
+                                            <li class="">
+                                                <a href="javascript:;"> 
+                                                   2016-17
+                                                </a> 
+                                            </li>
+                                        </ul>
+                                    </li>
                                     <li class="">
-                                        <a href="<?= Url::toRoute(['/registration/locate-study-center']); ?>" target="_blank"> 
-                                            Search
+                                        <a href="<?= Url::toRoute(['/home/fee-related-queries']); ?>" target="_blank"> 
+                                            Fee Related Queries
+                                        </a> 
+                                    </li>
+                                    <li class="">
+                                        <a href="Javascript:;"> 
+                                            Student Support Services
+                                        </a> 
+                                    </li> 
+                                    <li class="">
+                                        <a href="<?= Url::toRoute(['/home/technical-support']); ?>" target="_blank"> 
+                                            Technical Support
+                                        </a> 
+                                    </li>
+                                    <li class="">
+                                        <a href="<?= Url::toRoute(['/home/faqs']); ?>" target="_blank"> 
+                                            FAQ's
                                         </a> 
                                     </li>
                                 </ul>
-                            </li>
-                            <li class="">
-                                <a href="<?= Url::toRoute(['/home/regional-center']); ?>">Regional Centres</a> 
                             </li> 
                         </ul>
                     </div> 
