@@ -36,8 +36,29 @@ $form = ActiveForm::begin([
             ]);
         ?>
     </div>
+    
 </div>
 <div class="row">
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+            $form->field($model, 'valid_upto')->textInput([
+                'autofocus' => true,
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Valid Years'
+            ]);
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'validation_type', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                \common\models\Eservice::getValidationType(), ['class' => 'chzn-select', 'prompt' => 'Select Validation Type']
+                )->label('Select Validation Type');
+        ?>
+    </div>
+    
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'is_active', [

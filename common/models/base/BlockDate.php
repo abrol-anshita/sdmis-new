@@ -13,6 +13,10 @@ use Yii;
  * @property string $start_date
  * @property string $end_date
  * @property string $extension_date
+ * @property string $exam_start_date
+ * @property string $exam_end_date
+ * @property string $exam_extended_date
+ * @property string $last_confirm_date
  * @property int $is_active
  * @property int $is_deleted
  * @property int $created_on
@@ -22,16 +26,14 @@ use Yii;
  *
  * @property AcademicYear $academicYearCode
  * @property Block $blockCode
+ * @property User $createdBy
+ * @property User $modifiedBy
  * @property Stream $streamCode
  */
 class BlockDate extends \yii\db\ActiveRecord
 {
-    public static function primaryKey()
-    {
-        return ['stream_code', 'block_code', 'academic_year_code'];
-    }
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public static function tableName()
     {
@@ -39,41 +41,24 @@ class BlockDate extends \yii\db\ActiveRecord
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function rules()
     {
         return [
-            [['stream_code', 'block_code', 'academic_year_code', 'start_date', 'end_date'], 'required'],
-            [['block_code', 'academic_year_code', 'created_on', 'created_by', 'modified_on', 'modified_by', 'is_active', 'is_deleted'], 'integer'],
-            [['stream_code'], 'string', 'max' => 10],
-            [['start_date', 'end_date', 'extension_date', 'last_confirm_date'], 'string', 'max' => 20],
+            [['stream_code', 'block_code', 'academic_year_code', 'created_by', 'modified_by'], 'required'],
+            [['stream_code', 'block_code', 'academic_year_code', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['start_date', 'end_date', 'extension_date', 'exam_start_date', 'exam_end_date', 'exam_extended_date', 'last_confirm_date'], 'string', 'max' => 20],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['block_code' => 'code']],
+            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
+            [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
             [['stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Stream::className(), 'targetAttribute' => ['stream_code' => 'code']],
-            ['start_date','validateDates'],
-            ['extension_date','validateExtensionDate'],
-            [['stream_code', 'block_code', 'academic_year_code'], 'unique', 'targetAttribute' => ['stream_code', 'block_code', 'academic_year_code'], 'comboNotUnique' => 'The combination of Stream Code, Block Code and Academic Year Code has already been taken.'],
         ];
     }
-    
-    public function validateDates(){
-        $startDate = new \DateTime($this->start_date);
-        $endDate = new \DateTime($this->end_date);
-        if($startDate > $endDate){
-            $this->addError('start_date','Please give correct Start and End dates');
-            $this->addError('end_date','Please give correct Start and End dates');
-        }
-    }
-    public function validateExtensionDate(){
-        $extensionDate = new \DateTime($this->extension_date);
-        $endDate = new \DateTime($this->end_date);
-        if($endDate > $extensionDate){
-            $this->addError('extension_date','Please give correct End and Extension dates');
-        }
-    }
+
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function attributeLabels()
     {
@@ -84,7 +69,10 @@ class BlockDate extends \yii\db\ActiveRecord
             'start_date' => 'Start Date',
             'end_date' => 'End Date',
             'extension_date' => 'Extension Date',
-            'last_confirm_date' => 'Last Confirmation Date',
+            'exam_start_date' => 'Exam Start Date',
+            'exam_end_date' => 'Exam End Date',
+            'exam_extended_date' => 'Exam Extended Date',
+            'last_confirm_date' => 'Last Confirm Date',
             'is_active' => 'Is Active',
             'is_deleted' => 'Is Deleted',
             'created_on' => 'Created On',
@@ -108,6 +96,22 @@ class BlockDate extends \yii\db\ActiveRecord
     public function getBlockCode()
     {
         return $this->hasOne(Block::className(), ['code' => 'block_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCreatedBy()
+    {
+        return $this->hasOne(User::className(), ['id' => 'created_by']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getModifiedBy()
+    {
+        return $this->hasOne(User::className(), ['id' => 'modified_by']);
     }
 
     /**

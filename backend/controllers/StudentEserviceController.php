@@ -280,6 +280,15 @@ class StudentEserviceController extends AdminController
         $studentModel = \common\models\Student::findById($studentId, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
+        $eserviceModel = Eservice::findById($model->eservice_id);
+        $params['validUpto'] = $eserviceModel['valid_upto'];
+        $params['academicCode'] = $studentModel->academic_year_code;
+        $params['blockCode'] = $studentModel->block_code;
+        $params['streamCode'] = $studentModel->stream_code;
+        $params['result'] = $studentModel->is_result;
+        $params['validationType'] = $eserviceModel['validation_type'];
+        \common\models\Eservice::checkValidation($params);
+
         if (in_array($model->eservice_id, array(\common\models\Eservice::NAME_CORRECTION,
                     \common\models\Eservice::NAME_CHANGE,
                 ))) {
@@ -310,6 +319,11 @@ class StudentEserviceController extends AdminController
         }
         if ($model->eservice_id == \common\models\Eservice::PREV_QUALIFICATION_CHANGE) {
             $studentModel->previous_qualification_id = $model->updated_details;
+            $studentModel->save();
+            $this->_updateDocument($model, $studentId);
+        }
+        if ($model->eservice_id == \common\models\Eservice::X_PASSING_YEAR_CHANGE) {
+            $studentModel->x_passing_year = $model->updated_details;
             $studentModel->save();
             $this->_updateDocument($model, $studentId);
         }
@@ -349,6 +363,7 @@ class StudentEserviceController extends AdminController
 
         if ($model->eservice_id == \common\models\Eservice::STUDY_CENTER_CHANGE) {
             $this->_allocateStudyCenter($model, $studentModel);
+            $this->_updateDocument($model, $studentId);
         }
 
         if ($model->eservice_id == \common\models\Eservice::ADD_SUBJECT) {
@@ -380,7 +395,14 @@ class StudentEserviceController extends AdminController
             $streamCode = $studentModel->stream_code;
             $blockCode = $studentModel->block_code;
             $academicYear = $studentModel->academic_year_code;
-            StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, true);
+            $activeBlock = \common\models\Block::getActiveBlock($streamCode);
+            $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode();
+            
+            // Updates Study center seats if belong to current block and academic year
+            //if($activeAcademicYear == $academicYear && $activeBlock == $blockCode){
+                StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, true);
+            //}
+            
         }
         $params['selectCols'] = array('id', 'regional_center_code');
         $studyCenterModel = \common\models\StudyCenter::findById($model->updated_details, $params);
@@ -407,7 +429,9 @@ class StudentEserviceController extends AdminController
                     \common\models\Eservice::DOB_CHANGE,
                     \common\models\Eservice::SOCIAL_CATEGORY_CHANGE,
                     \common\models\Eservice::DISABILITY_CHANGE,
-                    \common\models\Eservice::ADD_TOC))) {
+                    \common\models\Eservice::ADD_TOC,
+                    \common\models\Eservice::STUDY_CENTER_CHANGE,
+                     \common\models\Eservice::X_PASSING_YEAR_CHANGE))) {
             if ($model->eservice_id == \common\models\Eservice::PREV_QUALIFICATION_CHANGE) {
                 $type = \common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE;
             }
@@ -428,6 +452,12 @@ class StudentEserviceController extends AdminController
             }
             if ($model->eservice_id == \common\models\Eservice::ADD_TOC) {
                 $type = \common\models\StudentDocument::PREV_CERTIFICATE;
+            }
+            if ($model->eservice_id == \common\models\Eservice::STUDY_CENTER_CHANGE) {
+                $type = \common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE;
+            }
+            if ($model->eservice_id == \common\models\Eservice::X_PASSING_YEAR_CHANGE) {
+                $type = \common\models\StudentDocument::X_CERTIFICATE;
             }
             $queryParams = [
                 'type' => $type,

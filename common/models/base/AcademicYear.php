@@ -47,17 +47,7 @@ class AcademicYear extends \yii\db\ActiveRecord
             [['name'], 'unique'],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
-            ['from_date','validateDates'],
         ];
-    }
-    
-    public function validateDates(){
-        $fromData = new \DateTime($this->from_date);
-        $toData = new \DateTime($this->to_date);
-        if($fromData > $toData){
-            $this->addError('from_date','Please give correct From and To dates');
-            $this->addError('to_date','Please give correct From and To dates');
-        }
     }
 
     /**

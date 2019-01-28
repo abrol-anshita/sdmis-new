@@ -46,6 +46,11 @@ class Eservice extends BaseEservice {
     const ADD_TOC = 26;
     const CHANGE_PERMANENT_ADDRESS = 27;
     const CHANGE_CORRESPONDENCE_ADDRESS = 28;
+    const X_PASSING_YEAR_CHANGE = 29;
+    
+    const VALIDATION_TYPE_DURATION = 1;
+    const VALIDATION_TYPE_CHANGE = 2;
+    const VALIDATION_TYPE_CORRECTION = 3;
 
     /**
      * @inheritdoc
@@ -258,7 +263,8 @@ class Eservice extends BaseEservice {
             self::RELIGION_CHANGE,
             self::PREV_QUALIFICATION_CHANGE , 
             self::SOCIAL_CATEGORY_CHANGE,
-            self::DISABILITY_CHANGE
+            self::DISABILITY_CHANGE,
+            self::X_PASSING_YEAR_CHANGE
         ];
     }
     
@@ -325,7 +331,118 @@ class Eservice extends BaseEservice {
             self::PHOTOGRAPH_CHANGE => "/eservice/photograph-change?guid=",
             self::DOB_CORRECTION => "/eservice/update-dob?guid=",
             self::DOB_CHANGE => "/eservice/update-dob?guid=",
+            self::X_PASSING_YEAR_CHANGE => "/eservice/other-details-change?guid="
         ];
     }
+    
+    public static function checkDurationValidity($academicCode, $blockCode, $validUpto){
+        $params['blockCode'] = $blockCode;
+        $block = BlockDate::findByAcademicYearCode($academicCode, $params);
+        if(empty($block)){
+            $currentAcademicYear = AcademicYear::getActiveAcademicYearCode();
+            $validAcademcYear = $academicCode + $validUpto;
+            if($validAcademcYear < $academicCode){
+                return false;
+            }
+        }
+        
+        $endDate = $block['end_date'];
+        if(empty($endDate)){
+            return false;
+        }
+        $validDate =  date('Y-m-d', strtotime($endDate .'+'.$validUpto.' years'));
+        
+        $currentDate = date('Y-m-d');
+        if(strtotime($currentDate) > strtotime($validDate)){
+            return false;
+        }
+        return true;
+    }
+    
+    public static function checkChangeValidity($streamCode, $blockCode, $result){
+        $params['streamCode'] = $streamCode;
+        $params['blockCode'] = $blockCode;
+        $examDateValid = BlockDate::checkExamDate($params);
+        if($result == Student::IS_RESULT_ATTEMPTED && $examDateValid){
+            return true;
+        }
 
+        if($result == Student::IS_RESULT_BLOCKED_NO || empty($result)){
+            return true;
+        }
+        return false;
+    }
+
+    public static function checkCorrectionValidity($streamCode, $blockCode, $result){
+        $params['streamCode'] = $streamCode;
+        $params['blockCode'] = $blockCode;
+        $examDateValid = BlockDate::checkExamDate($params);
+        
+        if($result == Student::IS_RESULT_ATTEMPTED && $examDateValid){
+            return true;
+        }
+        
+        if($result == Student::IS_RESULT_FAIL_ATTEMPTED && $examDateValid){
+            return true;
+        }
+        
+        if($result == Student::IS_RESULT_FAIL_ATTEMPTED && $examDateValid){
+            return true;
+        }
+        
+        if($result == Student::IS_RESULT_FAIL || $result == Student::IS_RESULT_PASS){
+            return true;
+        }
+        
+        if($result == Student::IS_RESULT_BLOCKED_NO || empty($result)){
+            return true;
+        }
+        return false;
+    }
+    
+    public static function getValidationType()
+    {
+        return [
+            self::VALIDATION_TYPE_DURATION => 'Duration Only',
+            self::VALIDATION_TYPE_CHANGE => 'Change',
+            self::VALIDATION_TYPE_CORRECTION => 'Correction',
+        ];
+    }
+    
+    public static function checkValidation($params){
+        if(empty($params)){
+            return false;
+        }
+        
+        $validUpto = $params['validUpto'];
+        $academicCode = $params['academicCode'];
+        $blockCode = $params['blockCode'];
+        $streamCode = $params['streamCode'];
+        $result = $params['result'];
+        if(!empty($validUpto)){
+            $isDurationValid = Eservice::checkDurationValidity($academicCode,$blockCode, $validUpto);
+            if(!$isDurationValid){
+                throw new \components\exceptions\AppException('Not Allowed, Duration Expired ', 403);
+            }
+        }
+        
+        $validationType = $params['validationType'];
+        
+        if(!empty($validationType) && $validationType == Eservice::VALIDATION_TYPE_CHANGE){
+            $isChangeValid = Eservice::checkChangeValidity($streamCode, $blockCode, $result);
+            if(!$isChangeValid){
+                throw new \components\exceptions\AppException('Not Allowed, Change is restricted ', 403);
+            }
+        }
+        
+        if(!empty($validationType) && $validationType == Eservice::VALIDATION_TYPE_CORRECTION){
+            $isCorrectionValid = Eservice::checkCorrectionValidity($streamCode, $blockCode, $result);
+            if(!$isCorrectionValid){
+                throw new \components\exceptions\AppException('Not Allowed, Correction is restricted', 403);
+            }
+        }
+        
+        return true;
+    }
+    
 }

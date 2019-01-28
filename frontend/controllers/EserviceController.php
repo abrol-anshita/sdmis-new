@@ -348,7 +348,6 @@ class EserviceController extends AppController
                             Eservice::MOTHER_NAME_CHANGE,
                             Eservice::GUARDIAN_NAME_CHANGE,
                             Eservice::GUARDIAN_NAME_CORRECTION]);
-        //Fetching Previous Details
         $previous_name = $this->fetchPreviousDetails($eserviceModel['id']);
         
         $model = new \frontend\models\eservices\CorrectionForm;
@@ -436,12 +435,14 @@ class EserviceController extends AppController
     }
     
     public function actionOtherDetailsChange($guid){
+
         $eserviceModel = $this->_validateEservice($guid,[Eservice::RELIGION_CHANGE,
                                 Eservice::PREV_QUALIFICATION_CHANGE,
                                 Eservice::STUDY_MEDIUM_CHANGE,
                                 Eservice::SOCIAL_CATEGORY_CHANGE,
                                 Eservice::DISABILITY_CHANGE,
                                 Eservice::GENDER_CHANGE,
+                                Eservice::X_PASSING_YEAR_CHANGE
                             ] );
         //Fetching Previous Details
         $previous_detail = $this->fetchPreviousOtherDetails($eserviceModel['id']);
@@ -512,6 +513,10 @@ class EserviceController extends AppController
         if($eserviceModel['id'] == \common\models\Eservice::GENDER_CHANGE){
             $type = Eservice::GENDER_CHANGE;
         }
+        if($eserviceModel['id'] == \common\models\Eservice::X_PASSING_YEAR_CHANGE){
+            $type = Eservice::X_PASSING_YEAR_CHANGE;
+        }
+        
         return $this->render('other_details_correction', [
                     'model' => $model,
                     'guid' => $guid, 
@@ -573,6 +578,9 @@ class EserviceController extends AppController
         }
         if($eserviceId == \common\models\Eservice::GENDER_CHANGE){
            $previous_detail = Yii::$app->student->identity->gender;
+        }
+        if($eserviceId == \common\models\Eservice::X_PASSING_YEAR_CHANGE){
+           $previous_detail = Yii::$app->student->identity->x_passing_year;
         }
         return $previous_detail;
     }
@@ -711,6 +719,7 @@ class EserviceController extends AppController
     }
     
     public function actionChangeStudyCenter($guid){
+
         $enrollmentNo = Yii::$app->student->identity->enrollment_no;
         $streamCode = Yii::$app->student->identity->stream_code;
         
@@ -733,6 +742,9 @@ class EserviceController extends AppController
                     if(!isset($postParams['study_center_id'])){
                         throw new \components\exceptions\AppException('Need to choose one study center', 403);
                     }
+                    $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
+                    $media_id = Eservice::uploadFile($model);
+                    if($media_id > 0){
                     $eserviceId = $model->correction_type;
                     $noOfUnits = 1;
                     $params = [];
@@ -749,6 +761,7 @@ class EserviceController extends AppController
                     $temp['student_id'] = Yii::$app->student->identity->id;
                     $temp['previous_details'] = (string)Yii::$app->student->identity->study_center_id;
                     $temp['updated_details'] = $postParams['study_center_id'];
+                    $temp['media_id'] = $media_id;
                     $studentEservices[] = $temp;
                     
                     $feesData['otherDetails'] = json_encode($studentEservices);
@@ -759,7 +772,9 @@ class EserviceController extends AppController
                     $params['fees'] = $eserviceFees['totalFees'];
                     $this->setSession($params);
                     $this->redirect('/payment/payu-eservice-payment');
-                
+                 }else{
+                     $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+                }
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
@@ -1197,10 +1212,26 @@ class EserviceController extends AppController
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         
-        $existingLearner = Yii::$app->student->identity->existing_learner;
-        if ($existingLearner == \common\models\Student::IS_EXISTING_LEARNER_YES && !in_array($eserviceId, array(Eservice::ADD_SUBJECT, Eservice::CHANGE_SUBJECT))) {
+        $courseCode = Yii::$app->student->identity->course_code;
+        if($courseCode == \common\models\Course::SECONDARY && $eserviceId == Eservice::X_PASSING_YEAR_CHANGE){
             throw new \components\exceptions\AppException('You are not allowed to access this eservice ', 403);
         }
+        
+        $existingLearner = Yii::$app->student->identity->existing_learner;
+        if ($existingLearner == \common\models\Student::IS_EXISTING_LEARNER_YES && !in_array($eserviceId, array(
+                                                                    Eservice::ADD_SUBJECT, Eservice::CHANGE_SUBJECT))) {
+           throw new \components\exceptions\AppException('You are not allowed to access this eservice ', 403);
+        }
+        
+        $params['validUpto'] = $eserviceModel['valid_upto'];
+        $params['academicCode'] = Yii::$app->student->identity->academic_year_code;
+        $params['blockCode'] = Yii::$app->student->identity->block_code;
+        $params['streamCode'] = Yii::$app->student->identity->stream_code;
+        $params['result'] = Yii::$app->student->identity->is_result;
+        $params['validationType'] = $eserviceModel['validation_type'];
+        
+        Eservice::checkValidation($params);
+
         return $eserviceModel;
     }
     

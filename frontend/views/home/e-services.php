@@ -62,6 +62,7 @@ $this->title = 'Student Eservices';
                                                                                     common\models\Eservice::SOCIAL_CATEGORY_CHANGE,
                                                                                     common\models\Eservice::DISABILITY_CHANGE,
                                                                                     common\models\Eservice::GENDER_CHANGE,
+                                                                                    common\models\Eservice::X_PASSING_YEAR_CHANGE
                                                                                 ])) {
                                                                             $url = "/eservice/other-details-change?guid=" . $eservice['guid'];
                                                                         }
