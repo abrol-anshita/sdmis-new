@@ -162,6 +162,11 @@ use common\models\Student;
                                             </li>
                                             <?php if (Yii::$app->student->isGuest): ?>
                                                 <li class="">
+                                                    <a href="<?= Url::toRoute(['/registration/recheck-reval']); ?>"> 
+                                                        Recheck/Re-evaluation (On Demand Only)
+                                                    </a> 
+                                                </li>
+                                                <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/tma']); ?>"> 
                                                         TMA Late Fee Submission
                                                     </a> 

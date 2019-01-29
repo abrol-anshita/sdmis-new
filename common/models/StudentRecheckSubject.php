@@ -97,12 +97,20 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['type' => $type], $params));
     }
 
-    public static function getResult($enrollmentNo, $checkAllresult = false)
+    public static function getResult($enrollmentNo, $publicExam = false, $ondemand = false)
     {
         $str = "?enrollmentNo={$enrollmentNo}";
-        if(!empty($checkAllresult)){
-            $str .= "&checkAllresult={$checkAllresult}";
+        if(!empty($publicExam)){
+            $str .= "&publicExam=1";
+        }else{
+            $str .= "&publicExam=0";
         }
+        if(!empty($ondemand)){
+            $str .= "&ondemand=1";
+        }else{
+            $str .= "&ondemand=0";
+        }
+        
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
