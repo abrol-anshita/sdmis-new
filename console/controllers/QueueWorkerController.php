@@ -226,7 +226,7 @@ class QueueWorkerController extends \yii\console\Controller
             return self::JOB_ERROR;
         }
 
-        if (!isset($data['resultData']) || empty($data['resultData'])) {
+        if (!isset($data['resultData']['id']) || empty($data['resultData']['id'])) {
             return self::JOB_ERROR;
         }
 
@@ -234,7 +234,7 @@ class QueueWorkerController extends \yii\console\Controller
         try {
 
             $resultModel = new \common\models\ResultBasket;
-            if (!$resultModel->processResult($data['resultData'])) {
+            if (!$resultModel->downloadAndProcessResultFile($data['resultData']['id'])) {
                 BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
                 BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $resultModel->schedulerJobError);
                 return self::JOB_ERROR;
