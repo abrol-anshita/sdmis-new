@@ -287,7 +287,8 @@ class StudentEserviceController extends AdminController
         $params['streamCode'] = $studentModel->stream_code;
         $params['result'] = $studentModel->is_result;
         $params['validationType'] = $eserviceModel['validation_type'];
-        \common\models\Eservice::checkValidation($params);
+        
+        \common\models\Eservice::checkValidation($params, $studentId);
 
         if (in_array($model->eservice_id, array(\common\models\Eservice::NAME_CORRECTION,
                     \common\models\Eservice::NAME_CHANGE,
@@ -395,13 +396,22 @@ class StudentEserviceController extends AdminController
             $streamCode = $studentModel->stream_code;
             $blockCode = $studentModel->block_code;
             $academicYear = $studentModel->academic_year_code;
-            $activeBlock = \common\models\Block::getActiveBlock($streamCode);
+            $activeBlock = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
             $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode();
-            
             // Updates Study center seats if belong to current block and academic year
-            //if($activeAcademicYear == $academicYear && $activeBlock == $blockCode){
-                StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, true);
-            //}
+            if($activeBlock == \common\models\Block::STREAM_1BLOCK_1_CODE){
+                if(($blockCode == \common\models\Block::STREAM_1BLOCK_1_CODE && $academicYear == $activeAcademicYear)
+                        || ($blockCode == \common\models\Block::STREAM_1BLOCK_2_CODE && $academicYear == ($activeAcademicYear - 1))){
+                    StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, true);
+                }
+            }
+            
+            if($activeBlock == \common\models\Block::STREAM_1BLOCK_2_CODE){
+                if(($blockCode == \common\models\Block::STREAM_1BLOCK_1_CODE && $academicYear == $activeAcademicYear)
+                        || ($blockCode == \common\models\Block::STREAM_1BLOCK_2_CODE && $academicYear == $activeAcademicYear)){
+                    StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, true);
+                }
+            }
             
         }
         $params['selectCols'] = array('id', 'regional_center_code');

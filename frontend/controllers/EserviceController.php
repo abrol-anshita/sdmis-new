@@ -1202,7 +1202,7 @@ class EserviceController extends AppController
         $title = $eserviceModel['title'];
         $eserviceId = $eserviceModel['id'];
         $status = $eserviceModel['is_active'];
-        
+        $studentId = Yii::$app->student->identity->id;
         if($status == false || !in_array($eserviceId, $eserviceIds)){
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
@@ -1219,7 +1219,8 @@ class EserviceController extends AppController
         
         $existingLearner = Yii::$app->student->identity->existing_learner;
         if ($existingLearner == \common\models\Student::IS_EXISTING_LEARNER_YES && !in_array($eserviceId, array(
-                                                                    Eservice::ADD_SUBJECT, Eservice::CHANGE_SUBJECT))) {
+                                                                    Eservice::ADD_SUBJECT, Eservice::CHANGE_SUBJECT,
+                                                                    Eservice::STUDY_CENTER_CHANGE))) {
            throw new \components\exceptions\AppException('You are not allowed to access this eservice ', 403);
         }
         
@@ -1230,7 +1231,7 @@ class EserviceController extends AppController
         $params['result'] = Yii::$app->student->identity->is_result;
         $params['validationType'] = $eserviceModel['validation_type'];
         
-        Eservice::checkValidation($params);
+        Eservice::checkValidation($params, $studentId);
 
         return $eserviceModel;
     }
