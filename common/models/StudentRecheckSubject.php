@@ -146,10 +146,24 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
             return false;
         }
         
+        $studentModel = Student::findById($studentId, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('No student found!!');
+        }
+        
+        $streamCode = \common\models\Stream::STREAM_1CODE;
+        if($studentModel->course_code == \common\models\Course::SECONDARY){
+            $streamCode = \common\models\Stream::STREAM_3CODE;
+        }else{
+            $streamCode = \common\models\Stream::STREAM_4CODE;
+        }
         $studentRecheckSubjects = self::findByStudentId($studentId, [
             'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(),
-            'blockCode' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
-            'examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM,
+            'blockCode' => \common\models\Block::getActiveBlock($streamCode),
+            'examType' => \common\models\StudentRecheckSubject::TYPE_ONDEMAND_EXAM,
             'resultCount' => ModelCache::RETURN_ALL,
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
@@ -163,9 +177,9 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
             $model = new StudentRecheckSubject;
             $model->student_id = $studentId;
             $model->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode();
-            $model->block_code = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
+            $model->block_code = \common\models\Block::getActiveBlock($streamCode);
             $model->subject_code = $subjectCode;
-            $model->exam_type = self::TYPE_PUBLIC_EXAM;
+            $model->exam_type = self::TYPE_ONDEMAND_EXAM;
             $model->type = $type;
             $model->save();
         }
