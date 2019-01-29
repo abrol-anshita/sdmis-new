@@ -447,7 +447,7 @@ class HomeController extends AppController
     
     public function actionViewRecheckFee($guid)
     {
-        throw new \components\exceptions\AppException('Recheck/Re-evaluation process is Now Closed');
+//        throw new \components\exceptions\AppException('Recheck/Re-evaluation process is Now Closed');
         $studentModel = Student::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -488,7 +488,7 @@ class HomeController extends AppController
     
     public function actionPayRecheckFee($guid)
     {
-        throw new \components\exceptions\AppException('Recheck/Re-evaluation process is Now Closed');
+//        throw new \components\exceptions\AppException('Recheck/Re-evaluation process is Now Closed');
         $studentModel = Student::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -498,9 +498,9 @@ class HomeController extends AppController
         }
         
         $studentId = $studentModel->id;
-        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no);
+        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, false, true);
         if(empty($result['data'])){
-            throw new \components\exceptions\AppException("No public exam result found with enrollment no {$studentModel->enrollment_no}!!");
+            throw new \components\exceptions\AppException("No exam result found with enrollment no {$studentModel->enrollment_no}!!");
         }
         $recheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
             'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(),
@@ -641,9 +641,9 @@ class HomeController extends AppController
         if(!Student::isTmaEligible($studentId)){
             throw new \components\exceptions\AppException("You are not allowed to pay TMA fee.");
         }
-        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, true);
+        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no);
         if(empty($result['data'])){
-            throw new \components\exceptions\AppException("No public exam result found with enrollment no {$studentModel->enrollment_no}!!");
+            throw new \components\exceptions\AppException("No exam result found with enrollment no {$studentModel->enrollment_no}!!");
         }
         
         $tmaFeeStatusPaid = StudentFee::checkStudentFeeStatus([
