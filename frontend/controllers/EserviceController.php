@@ -39,9 +39,9 @@ class EserviceController extends AppController
     public function actionAddSubject($guid)
     {
        $streamCode = Yii::$app->student->identity->stream_code;
-        if ($streamCode == \common\models\Stream::STREAM_2CODE) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
+//        if ($streamCode == \common\models\Stream::STREAM_2CODE) {
+//            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+//        }
         $eserviceModel = $this->_validateEservice($guid, [Eservice::ADD_SUBJECT]);
         
         $model = new \common\models\Eservice;
