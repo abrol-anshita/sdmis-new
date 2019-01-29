@@ -12,6 +12,10 @@ if ($type == Student::RECHECK_REGISRTATION) {
     $this->title = 'Re-check/Re-evaluate public exam result';
 }
 
+if(!empty($onDemand) && $onDemand == true){
+    $this->title = 'Re-check/Re-evaluate On-demand exam result';
+}
+
 if ($type == Student::TMA_REGISRTATION) {
     $this->title = !empty($receipt) ? 'Download TMA Receipt' : 'Apply for TMA';
 }
@@ -36,19 +40,7 @@ $form = ActiveForm::begin([
                             <div class="row">
                                 <div class="col-12">
                                     <div class="inner__wrapper__head text-center">
-                                        <?php
-                                        if ($type == Student::EXAM_REGISRTATION) {
-                                            $str = !empty($receipt) ? 'Download Receipt' : 'Registration';
-                                            echo $str . ' for March-April 2019 Examination';
-                                        }
-                                        if ($type == Student::RECHECK_REGISRTATION) {
-                                            echo 'Recheck/Re-evaluate public exam result';
-                                        }
-
-                                        if ($type == Student::TMA_REGISRTATION) {
-                                            echo $this->title;
-                                        }
-                                        ?>
+                                        <?= $this->title;?>
                                     </div>
                                     <?= $this->render('/layouts/partials/flash-message.php') ?>
                                     <div class="inner__wrapper__main">

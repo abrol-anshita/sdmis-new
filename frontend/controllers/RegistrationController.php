@@ -1725,7 +1725,8 @@ class RegistrationController extends AppController {
         }
         return $this->render('exam/_registration',[
             'model' => $model,
-            'type' => Student::RECHECK_REGISRTATION
+            'type' => Student::RECHECK_REGISRTATION,
+            'onDemand' => true
         ]);
     }
     
