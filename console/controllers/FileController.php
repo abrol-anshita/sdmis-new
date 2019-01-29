@@ -16,6 +16,10 @@ class FileController extends \yii\console\Controller
     public function actionIndex()
     {
         ini_set('memory_limit', '-1');
+        
+         $resultModel = new \common\models\ResultBasket;
+         $resultModel->downloadAndProcessResultFile(7);
+        
         // $this->__tenthTheory('XYZ.DBF');
         // $this->__twelfthTheory();
         // $this->__centers();

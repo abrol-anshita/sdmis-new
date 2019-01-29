@@ -132,13 +132,14 @@ class ResultBasket extends BaseResultBasket
         if (empty($media)) {
             return false;
         }
+        
+        $uploadDir = @Yii::getAlias('@result') . "/web/uploads";
+        $imgAbsoluteLocalPath = $uploadDir . "/" . $media['filename'];
 
-        if (!Media::downloadRemoteMedia($media)) {
-            return false;
-        }
+        //Download File Locally
+        \components\Helper::DownloadRemoteFile($media['cdn_path'], $imgAbsoluteLocalPath);
 
-        $path = \Yii::getAlias('@result') . '/web/uploads/downloads/' . $media['filename'];
-        $table = new \common\components\xbase\Table($path);
+        $table = new \common\components\xbase\Table($imgAbsoluteLocalPath);
 
         $columns = [];
         $resultBasketColumns = array_keys($this->attributes);
