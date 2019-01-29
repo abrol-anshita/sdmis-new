@@ -335,9 +335,20 @@ class Eservice extends BaseEservice {
         ];
     }
     
-    public static function checkDurationValidity($academicCode, $blockCode, $validUpto){
-        $params['blockCode'] = $blockCode;
-        $block = BlockDate::findByAcademicYearCode($academicCode, $params);
+    public static function checkDurationValidity($params){
+        if(empty($params)){
+            throw new \components\exceptions\AppException('Invalid Request!!', 403);
+        }
+        if(empty($params['academicCode']) || empty($params['validUpto']) || empty($params['streamCode']) || empty($params['blockCode'])){
+             throw new \components\exceptions\AppException('Invalid Request!!', 403);
+        }
+        $streamCode = $params['streamCode'];
+        $academicCode = $params['academicCode'];
+        $validUpto = $params['validUpto'];
+        $blockCode = $params['blockCode'];
+        $queryParams['blockCode'] = $blockCode;
+        $queryParams['streamCode'] = $streamCode;
+        $block = BlockDate::findByAcademicYearCode($academicCode, $queryParams);
         if(empty($block)){
             $currentAcademicYear = AcademicYear::getActiveAcademicYearCode();
             $validAcademcYear = $academicCode + $validUpto;
@@ -359,12 +370,25 @@ class Eservice extends BaseEservice {
         return true;
     }
     
-    public static function checkChangeValidity($streamCode, $blockCode, $result){
-        $params['streamCode'] = $streamCode;
-        $params['blockCode'] = $blockCode;
-        $examDateValid = BlockDate::checkExamDate($params);
-        if($result == Student::IS_RESULT_ATTEMPTED && $examDateValid){
-            return true;
+    public static function checkChangeValidity($params, $studentId){
+        if(empty($params)){
+            throw new \components\exceptions\AppException('Invalid Request!!', 403);
+        }
+        if(empty($params['academicCode']) || empty($params['streamCode']) || empty($params['blockCode'])){
+             throw new \components\exceptions\AppException('Invalid Request!!', 403);
+        }
+        
+        $result = $params['result'];
+        $streamCode = $params['streamCode'];
+        
+        if($result == Student::IS_RESULT_ATTEMPTED && ($streamCode == Stream::STREAM_1CODE || $streamCode == Stream::STREAM_2CODE)){
+            $isValid = BlockDate::checkExamDate();
+            return $isValid;
+        }
+        
+        if($result == Student::IS_RESULT_ATTEMPTED && ($streamCode == Stream::STREAM_3CODE || $streamCode == Stream::STREAM_4CODE)){
+            $isValid = ExamOnDemand::checkEserviceChangeValidity($studentId);
+            return $isValid;
         }
 
         if($result == Student::IS_RESULT_BLOCKED_NO || empty($result)){
@@ -373,21 +397,28 @@ class Eservice extends BaseEservice {
         return false;
     }
 
-    public static function checkCorrectionValidity($streamCode, $blockCode, $result){
-        $params['streamCode'] = $streamCode;
-        $params['blockCode'] = $blockCode;
-        $examDateValid = BlockDate::checkExamDate($params);
-        
-        if($result == Student::IS_RESULT_ATTEMPTED && $examDateValid){
-            return true;
+    public static function checkCorrectionValidity($params, $studentId){
+        if(empty($params)){
+            throw new \components\exceptions\AppException('Invalid Request!!', 403);
         }
         
-        if($result == Student::IS_RESULT_FAIL_ATTEMPTED && $examDateValid){
-            return true;
+        if(empty($params['academicCode']) || empty($params['streamCode']) || empty($params['blockCode'])){
+             throw new \components\exceptions\AppException('Invalid Request!!', 403);
         }
         
-        if($result == Student::IS_RESULT_FAIL_ATTEMPTED && $examDateValid){
-            return true;
+        $result = $params['result'];
+        $streamCode = $params['streamCode'];
+        
+        if(($result == Student::IS_RESULT_ATTEMPTED || $result == Student::IS_RESULT_PASS_ATTEMPTED || $result == Student::IS_RESULT_FAIL_ATTEMPTED )
+            && ($streamCode == Stream::STREAM_1CODE || $streamCode == Stream::STREAM_2CODE)){
+            $isValid = BlockDate::checkExamDate();
+            return $isValid;
+        }
+        
+        if(($result == Student::IS_RESULT_ATTEMPTED || $result == Student::IS_RESULT_PASS_ATTEMPTED || $result == Student::IS_RESULT_FAIL_ATTEMPTED )
+            && ($streamCode == Stream::STREAM_3CODE || $streamCode == Stream::STREAM_4CODE)){
+            $isValid = ExamOnDemand::checkEserviceCorrectionValidity($studentId, $params);
+            return $isValid;
         }
         
         if($result == Student::IS_RESULT_FAIL || $result == Student::IS_RESULT_PASS){
@@ -409,9 +440,9 @@ class Eservice extends BaseEservice {
         ];
     }
     
-    public static function checkValidation($params){
+    public static function checkValidation($params, $studentId){
         if(empty($params)){
-            return false;
+           throw new \components\exceptions\AppException('Invalid Request!! ', 403);
         }
         
         $validUpto = $params['validUpto'];
@@ -420,7 +451,7 @@ class Eservice extends BaseEservice {
         $streamCode = $params['streamCode'];
         $result = $params['result'];
         if(!empty($validUpto)){
-            $isDurationValid = Eservice::checkDurationValidity($academicCode,$blockCode, $validUpto);
+            $isDurationValid = Eservice::checkDurationValidity($params);
             if(!$isDurationValid){
                 throw new \components\exceptions\AppException('Not Allowed, Duration Expired ', 403);
             }
@@ -429,14 +460,14 @@ class Eservice extends BaseEservice {
         $validationType = $params['validationType'];
         
         if(!empty($validationType) && $validationType == Eservice::VALIDATION_TYPE_CHANGE){
-            $isChangeValid = Eservice::checkChangeValidity($streamCode, $blockCode, $result);
+            $isChangeValid = Eservice::checkChangeValidity($params, $studentId);
             if(!$isChangeValid){
                 throw new \components\exceptions\AppException('Not Allowed, Change is restricted ', 403);
             }
         }
         
         if(!empty($validationType) && $validationType == Eservice::VALIDATION_TYPE_CORRECTION){
-            $isCorrectionValid = Eservice::checkCorrectionValidity($streamCode, $blockCode, $result);
+            $isCorrectionValid = Eservice::checkCorrectionValidity($params, $studentId);
             if(!$isCorrectionValid){
                 throw new \components\exceptions\AppException('Not Allowed, Correction is restricted', 403);
             }

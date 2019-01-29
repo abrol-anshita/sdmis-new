@@ -527,4 +527,39 @@ class ExamOnDemand extends BaseExamOnDemand {
         }
         return false;
     }
+    
+    public static function checkEserviceChangeValidity($studentId){
+        $currentDate = date('Y-m-d');
+        $examDateModels = self::findByStudentId($studentId, [
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'confirmToDate' => $currentDate
+        ]);
+        if(empty($examDateModels)){
+            return true;
+        }
+        return false;
+    }
+    
+    public static function checkEserviceCorrectionValidity($studentId, $params){
+        $activeBlock = Block::getActiveBlock($params['streamCode']);
+        $currentAcademicYear = AcademicYear::getActiveAcademicYearCode();
+        $blockDateModel = BlockDate::findByStreamCode($params['streamCode'], [
+            'blockCode' => $activeBlock,
+            'academicYearCode' => $currentAcademicYear,
+            'selectCols' => array('id', 'start_date')
+        ]);
+        
+        $startDate = $blockDateModel['start_date'];
+        $currentDate = date('Y-m-d');
+        $examDateModels = self::findByStudentId($studentId, [
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'confirmToDate' => $currentDate,
+            'confirmFromDate' => $startDate
+        ]);
+        
+        if(empty($examDateModels)){
+            return true;
+        }
+        return false;
+    }
 }
