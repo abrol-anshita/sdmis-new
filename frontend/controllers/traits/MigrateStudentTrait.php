@@ -31,8 +31,15 @@ trait MigrateStudentTrait
         if (!empty($this->_studentModel->is_result)) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action');
         }
-        
-        
+        $transaction = Yii::$app->db->beginTransaction();
+        try{
+            
+            $transaction->commit();
+            
+        } catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
         print"<pre>";
         var_dump($this->_studentModel);
         die;
