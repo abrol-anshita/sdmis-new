@@ -9,6 +9,7 @@ use common\models\Block;
 use common\models\Student;
 use common\models\caching\ModelCache;
 use common\models\StudentAddress;
+use common\models\ExistingStudent;
 
 /**
  * Description of RegistrationForm
@@ -1021,6 +1022,23 @@ class RegistrationForm extends \yii\base\Model {
             $student->is_exserviceman = 0;
         }
         
+        if($student->existing_learner == Student::IS_EXISTING_LEARNER_YES){
+            $existingStudent = ExistingStudent::findByEnrollmentNo($this->enrolment_no);
+            if(!empty($existingStudent)){
+                if($existingStudent['TOT_RES'] == 'RW'){
+                    $student->is_result = Student::IS_RESULT_BLOCKED_YES;
+                }else if($existingStudent['TOT_RES'] == 'PS'){
+                    $student->is_result = Student::IS_RESULT_PASS;
+                }else if($existingStudent['TOT_RES'] == 'IM'){
+                    $student->is_result = Student::IS_RESULT_PASS;
+                }else if($existingStudent['TOT_RES'] == 'AD'){
+                    $student->is_result = Student::IS_RESULT_PASS;
+                }else{
+                    $student->is_result = Student::IS_RESULT_BLOCKED_NO;
+                }
+            }
+        }
+        
         if (empty($student->guid)) {
             $student->is_ftl = 1;
             $password = Yii::$app->security->generateRandomString(8);
@@ -1029,6 +1047,7 @@ class RegistrationForm extends \yii\base\Model {
         $result = $student->save();
         if ($result && Yii::$app->student->isGuest) {
             self::AddExamSubject($student);
+            self::AddTocSubject($student->enrollment_no);
             Yii::$app->email->sendRegistrationSuccessEmail($student->id, $password);
             return Yii::$app->student->login($student, 3600 * 60 * 60);
         }
@@ -1043,31 +1062,38 @@ class RegistrationForm extends \yii\base\Model {
         }
         $subjects = [];
         if(!empty($studentData['SUBJECT1'])){
-            $subjects[] = $studentData['SUBJECT1'];
+            $subjects[$studentData['SUBJECT1']] = $studentData['EXT_STAT_1'];
         }
         if(!empty($studentData['SUBJECT2'])){
-            $subjects[] = $studentData['SUBJECT2'];
+            $subjects[$studentData['SUBJECT2']] = $studentData['EXT_STAT_2'];
         }
         if(!empty($studentData['SUBJECT3'])){
-            $subjects[] = $studentData['SUBJECT3'];
+            $subjects[$studentData['SUBJECT3']] = $studentData['EXT_STAT_3'];
         }
         if(!empty($studentData['SUBJECT4'])){
-            $subjects[] = $studentData['SUBJECT4'];
+            $subjects[$studentData['SUBJECT4']] = $studentData['EXT_STAT_4'];
         }
         if(!empty($studentData['SUBJECT5'])){
-            $subjects[] = $studentData['SUBJECT5'];
+            $subjects[$studentData['SUBJECT5']] = $studentData['EXT_STAT_5'];
         }
         if(!empty($studentData['ADDSUB1'])){
-            $subjects[] = $studentData['ADDSUB1'];
+            $subjects[$studentData['ADDSUB1']] = $studentData['EXT_STAT_6'];
         }
         if(!empty($studentData['ADDSUB2'])){
-            $subjects[] = $studentData['ADDSUB2'];
+            $subjects[$studentData['ADDSUB2']] = $studentData['EXT_STAT_7'];
         }
         if(!empty($subjects)){
-            foreach($subjects as $subjectCode){
+            foreach($subjects as $subjectCode => $subjectResultStatus){
                 $studentSubjectModel = new \common\models\StudentSubject;
                 $studentSubjectModel->student_id = $studentModel->id;
                 $studentSubjectModel->subject_code = $subjectCode;
+                if($subjectResultStatus == 'P'){
+                    $studentSubjectModel->result = \common\models\StudentSubject::IS_RESULT_PASS;
+                }else if($subjectResultStatus == 'FT'){
+                    $studentSubjectModel->result = \common\models\StudentSubject::IS_FAILED;
+                }else{
+                    $studentSubjectModel->result = \common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE;
+                }
                 $studentSubjectModel->course_group_id = \common\models\CourseGroupSubject::getCode($subjectCode);
                 $studentSubjectModel->created_on = time();
                 $studentSubjectModel->modified_on = time();
@@ -1077,7 +1103,50 @@ class RegistrationForm extends \yii\base\Model {
             }
         }
     }
-
+    
+    public static function AddTocSubject($enrollmentNo)
+    {
+        $studentData = \common\models\ExistingStudent::findByEnrollmentNo($enrollmentNo);
+        $studentModel = Student::findByEnrollment($enrollmentNo);
+        if(empty($studentData) || empty($studentModel)){
+            return;
+        }
+        if(empty($studentData)){
+            throw new \components\exceptions\AppException('No existing learner recored found!!');
+        }
+        
+        $tocSubjects = [];
+        if(!empty($studentData['OLSUB1'])){
+            $tocSubjects[$studentData['OLSUB1']]['Theory'] = !empty($studentData['OLMR11']) ? (int)$studentData['OLMR11']: 0;
+            $tocSubjects[$studentData['OLSUB1']]['Practical'] = !empty($studentData['OLMR31']) ? (int)$studentData['OLMR31']: 0;
+        }
+        if(!empty($studentData['OLSUB2'])){
+            $tocSubjects[$studentData['OLSUB2']]['Theory'] = !empty($studentData['OLMR12']) ? (int)$studentData['OLMR12']: 0;
+            $tocSubjects[$studentData['OLSUB2']]['Practical'] = !empty($studentData['OLMR32']) ? (int)$studentData['OLMR32']: 0;
+        }
+        if(!empty($studentData['OLSUB3'])){
+            $tocSubjects[$studentData['OLSUB3']]['Theory'] = !empty($studentData['OLMR13']) ? (int)$studentData['OLMR13']: 0;
+            $tocSubjects[$studentData['OLSUB3']]['Practical'] = !empty($studentData['OLMR33']) ? (int)$studentData['OLMR33']: 0;
+        }
+        if(!empty($studentData['OLSUB4'])){
+            $tocSubjects[$studentData['OLSUB4']]['Theory'] = !empty($studentData['OLMR14']) ? (int)$studentData['OLMR14']: 0;
+            $tocSubjects[$studentData['OLSUB4']]['Practical'] = !empty($studentData['OLMR34']) ? (int)$studentData['OLMR34']: 0;
+        }
+        if(!empty($tocSubjects)){
+            foreach($tocSubjects as $subjectCode => $subject){
+                $studentPreviousSubjectModel = new \common\models\StudentPreviousSubject;
+                $studentPreviousSubjectModel->student_id = $studentModel['id'];
+                $studentPreviousSubjectModel->subject_code = $subjectCode;
+                $studentPreviousSubjectModel->subject_name = \common\models\Subject::getName($subjectCode);
+                $studentPreviousSubjectModel->is_transfer_of_credit = \common\models\StudentPreviousSubject::IS_TOC_YES;
+                $studentPreviousSubjectModel->transfer_of_credit_thory_mark = $subject['Theory'];
+                $studentPreviousSubjectModel->transfer_of_credit_practical_mark = $subject['Practical'];
+                $studentPreviousSubjectModel->modified_by = $studentModel['id'];
+                $studentPreviousSubjectModel->created_by = $studentModel['id'];
+                $studentPreviousSubjectModel->save(true);
+            }
+        }
+    }
 
     public function postAddressDetails($studentId)
     {

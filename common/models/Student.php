@@ -1543,6 +1543,11 @@ class Student extends BaseStudent implements IdentityInterface
             if($studentFeesModel->save(TRUE, ['status'])){
                 if($studentFeesModel->module == StudentFee::MODULE_EXAM_FEE){
                     StudentExamSubject::saveData(\yii\helpers\Json::decode($studentFeesModel->other_details));
+                    $studentModel = self::findById($studentFeesModel->student_id, [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                    ]);
+                    $studentModel->is_result = Student::IS_RESULT_ATTEMPTED;
+                    $studentModel->save(true, ['is_result']);
                 }
                 if($studentFeesModel->module == StudentFee::MODULE_TMA_FEE){
                     StudentSubject::updateTma($studentFeesModel->student_id, \yii\helpers\Json::decode($studentFeesModel->other_details));
@@ -1770,9 +1775,28 @@ class Student extends BaseStudent implements IdentityInterface
         $studentModel->device_type = \common\models\StudentActivity::getDeviceType();
         $studentModel->pay_status = $studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES ? self::PAY_STATUS_PAID : self::PAY_STATUS_UNPAID;
         $studentModel->application_status = $studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES ? self::APPLICATION_STATUS_APPROVED : self::APPLICATION_STATUS_PENDING;
+        
+        if($studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES){
+            $existingStudent = ExistingStudent::findByEnrollmentNo($studentModel->enrollment_no);
+            if(!empty($existingStudent)){
+                if($existingStudent['TOT_RES'] == 'RW'){
+                    $studentModel->is_result = self::IS_RESULT_BLOCKED_YES;
+                }else if($existingStudent['TOT_RES'] == 'PS'){
+                    $studentModel->is_result = self::IS_RESULT_PASS;
+                }else if($existingStudent['TOT_RES'] == 'IM'){
+                    $studentModel->is_result = self::IS_RESULT_PASS;
+                }else if($existingStudent['TOT_RES'] == 'AD'){
+                    $studentModel->is_result = self::IS_RESULT_PASS;
+                }else{
+                    $studentModel->is_result = self::IS_RESULT_BLOCKED_NO;
+                }
+            }
+        }
+        
         if($studentModel->save()){
             if($studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES){
                 \frontend\models\RegistrationForm::AddExamSubject($studentModel);
+                \frontend\models\RegistrationForm::AddTocSubject($studentModel->enrollment_no);
             }
             Yii::$app->email->sendRegistrationSuccessEmail($studentModel->id, $password);
             Yii::$app->student->login($studentModel, 3600 * 60 * 60);
