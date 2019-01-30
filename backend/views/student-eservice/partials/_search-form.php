@@ -40,19 +40,19 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
                     )->label(FALSE);
             ?>
         </li>
-       <li>
-            <?php
-            $requestYears = common\models\StudentEservice::getRequestYears()
-            ?>
-            <?=
-                    $form->field($model, 'request_year', [
+<?php if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+            <li>
+                 <?=
+                    $form->field($model, 'regional_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(
-                    $requestYears, ['class' => 'chzn-select', 'prompt' => 'Select Request Year']
+                    ->dropDownList(common\models\Regional::getRegionalCenterDropdown([
+                        'forceCache' => TRUE,
+                        'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY]), ['class' => 'chzn-select regionalCenter', 'prompt' => 'Select Regional Center']
                     )->label(FALSE);
-            ?>
-        </li>
+                ?>
+            </li>
+        <?php endif; ?>
         <li>
             <?=
             $form->field($model, 'from_date')->textInput([

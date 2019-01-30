@@ -37,7 +37,7 @@ class StudentEserviceSearch extends StudentEservice {
      */
     public function rules() {
         return [
-            [['eservice_id', 'status', 'delivery_mode', 'academic_year_code', 'stream_code', 'block_code', 'course_code', 'request_year'], 'integer'],
+            [['eservice_id', 'status', 'delivery_mode', 'academic_year_code', 'stream_code', 'block_code', 'course_code', 'request_year', 'regional_code'], 'integer'],
             [['created_on', 'request_id','from_date', 'to_date'], 'safe'],
             [['reference_no', 'enrollment_no', 'student_name'], 'string'],
         ];
@@ -65,6 +65,12 @@ class StudentEserviceSearch extends StudentEservice {
             'query' => $query,
             'pagination' => [
                 'pageSize' => Yii::$app->params['paginationLimit']
+            ],
+            'sort' => [
+            'attributes' => [
+                'status', 'request_id','name', 'academic_year_code', 'course_code', 'enrollment_no', 'eservice_id', 'reference_no','created_on',
+            ],
+            'defaultOrder' => [ 'created_on' => SORT_DESC ],
             ]
         ]);
 
@@ -115,6 +121,14 @@ class StudentEserviceSearch extends StudentEservice {
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE]]);
             $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
         }
+        
+        //Regional Center filter for Admin & SubAdmin
+        if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
+          if (!empty($this->regional_code)) {
+              $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
+          }
+        }
+        
     // print_r($query->createCommand()->getRawSql());exit;
         return $dataProvider;
     }

@@ -117,6 +117,9 @@ $this->registerJs('CommonStudentController.createUpdate();');
                         <li><a href="javascript:;"  class="rejectApprovedAdmission">Permanently  Reject Admission</a></li>
                         <li><a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>"  target="_blank">User Activity</a></li>
                     <?php endif; ?> 
+                    <?php if (\Yii::$app->user->hasAdminRole() ||  \Yii::$app->user->hasSubAdminRole()): ?>
+                        <li><a href="<?= \yii\helpers\Url::toRoute(['student-eservice/history', 'guid' => $model->guid]) ?>">Student Eservices</a></li>
+                    <?php endif; ?> 
                 </ul>
             </div>
             

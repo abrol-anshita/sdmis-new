@@ -61,7 +61,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                     $form->field($model, 'previous_details', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                        'labelOptions' => ['class' => 'is__form__label']])
                                                     ->dropDownList($list, ['class' => 'chzn-search chznSearchSingle',  'prompt' => 'Please Select', 'value' => $previous_detail, 'disabled'=>true])
                                                     ->label('<span class="is__form__label--title">Previous Details</span>');
                                             ?>

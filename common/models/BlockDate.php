@@ -174,7 +174,6 @@ class BlockDate extends BaseBlockDate
         $blockDateModel = self::findByStreamCode(Stream::STREAM_1CODE, [
             'blockCode' => $blockCode,
             'academicYearCode' => $academicCode,
-            'selectCols' => array('id', 'exam_end_date', 'exam_extended_date')
         ]);
         if(empty($blockDateModel) || empty($blockDateModel['exam_end_date'])){
             return false;

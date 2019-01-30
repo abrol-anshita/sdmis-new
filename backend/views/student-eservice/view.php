@@ -11,13 +11,13 @@ $deliveryTypeArr = \common\models\Eservice::getDeliveryType();
 $this->registerJs('StudentEserviceController.verifyEservice();');
 $this->registerJs('StudentEserviceController.rejectEservice();');
 $this->registerJs('StudentEserviceController.confirmEservice();');
-Yii::$app->session->set('viewUrl', Url::current([], TRUE));
+Yii::$app->session->set('backUrl', Url::current([], TRUE));
 ?>
 <section class="widget__wrapper">
     <div class="is__review-container">
         <div class="fullwidth">
-            <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?> 
-                <a class="button blue pull-left small" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
+            <?php if (!empty(\Yii::$app->session->has('summaryUrl'))): ?> 
+                <a class="button blue pull-left small" href="<?= \Yii::$app->session->get('summaryUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
             <?php endif; ?>
             <?= $this->render('partials/_action-btn.php', ['model' => $model, 'actionUrl' => $actionUrl, 'historyUrl' => $historyUrl]) ?>
         </div>    
