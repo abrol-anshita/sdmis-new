@@ -428,7 +428,14 @@ $form = ActiveForm::begin([
                                         <a href="javascript:;">
                                             <figure data-fancybox="gallery" href="<?= $value['cdn_path'] ?>">
                                                 <img src="<?= $value['cdn_path'] ?>" alt="image" />
-                                                <figcaption><?= \common\models\StudentDocument::getTypeName($value['type']); ?></figcaption>
+                                                <figcaption>
+                                                    <?= \common\models\StudentDocument::getTypeName($value['type']); ?>
+                                                    <br>
+                                                    <?php $date = !empty($value['modified_date']) ?  $value['modified_date'] :  $value['created_on']?>
+                                                    <small>
+                                                        <?= !empty($date) ? date('d-F-Y h:i:s', $date) : ''?>
+                                                    </small> 
+                                                </figcaption>
                                             </figure>
                                         </a>
                                     </li>
