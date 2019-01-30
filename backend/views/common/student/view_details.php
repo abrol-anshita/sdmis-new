@@ -3,7 +3,7 @@
 use common\models\Student;
 
 $docParams = [
-    'selectCols' => ['student_document.*', 'media.cdn_path'],
+    'selectCols' => ['student_document.*', 'media.cdn_path', 'media.created_on'],
     'joinMedia' => TRUE,
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
 ];
@@ -70,7 +70,13 @@ $this->registerJs('CommonStudentController.createUpdate();');
                                     <img src="<?= $doc['cdn_path'] ?>" alt="image">
                                 </figure>
                                 <div class="content-section">
-                                    <div class="content-section--title"><?= \common\models\StudentDocument::getTypeName($doc['type']) ?></div>
+                                    <?php $date = !empty($doc['modified_date']) ?  $doc['modified_date'] :  $doc['created_on']?>
+                                    <div class="content-section--title">
+                                        <?= \common\models\StudentDocument::getTypeName($doc['type']) ?>
+                                        <small>
+                                            <?= !empty($date) ? '('.date('d-F-Y h:i:s', $date). ')' : ''?>
+                                        </small>
+                                    </div>
                                     <?php if ($allowApproveDocument): ?>
                                         <?php if ($isVerifier || $isMaker): ?>
                                             <div class="content-section--action action--block" data-url="<?= $url ?>" <?php if (!$update): ?> data-guid="<?= $model->guid ?>" data-mid="<?= $doc['media_id'] ?>" <?php endif ?>>
