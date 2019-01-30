@@ -18,7 +18,11 @@ class FileController extends \yii\console\Controller
         ini_set('memory_limit', '-1');
         
          $resultModel = new \common\models\ResultBasket;
-         $resultModel->downloadAndProcessResultFile(7);
+         //$resultModel->downloadAndProcessResultFile(8);
+         
+         $resultModel->processResultBasketToLive([
+             '450086172005', '450086172005'
+         ]);
         
         // $this->__tenthTheory('XYZ.DBF');
         // $this->__twelfthTheory();

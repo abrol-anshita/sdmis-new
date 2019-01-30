@@ -96,12 +96,12 @@ class FileuploadBehavior extends Behavior
             FileHelper::createDirectory($this->dirPath);
         }
 
+        $renamePrefix = '';
         if (!isset($options['ProcessLocalFile'])) {
 
             $uniqueFileName = $this->generateRandomFileName($this->dirPath, $attribute->extension);
             $origLocalAbsFilePath = $this->dirPath . DIRECTORY_SEPARATOR . $uniqueFileName;
             $origFileName = $attribute->name;
-            $renamePrefix = '';
 
             //save file to local server
             if (!$attribute->saveAs($origLocalAbsFilePath)) {

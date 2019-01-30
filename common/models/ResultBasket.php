@@ -133,7 +133,7 @@ class ResultBasket extends BaseResultBasket
             return false;
         }
         
-        $uploadDir = @Yii::getAlias('@result') . "/web/uploads";
+        $uploadDir = @Yii::getAlias('@result') . "/web/uploads/temp";
         $imgAbsoluteLocalPath = $uploadDir . "/" . $media['filename'];
 
         //Download File Locally
@@ -147,17 +147,20 @@ class ResultBasket extends BaseResultBasket
         foreach (array_keys($tableColumns) as $column) {
             $columns[] = strtoupper($column);
         }
-
-
+               
         $i = 0;
         $list = [];
         while ($record = $table->nextRecord()) {
-            $j = 0;
+
+            //build prebuid array
+            foreach ($resultBasketColumns as $cols) {
+                $list[$i][$cols] = NULL;
+            }
+
             foreach ($columns as $column) {
                 //Avoid extra column in uploaded file
                 if (\yii\helpers\ArrayHelper::isIn($column, $resultBasketColumns)) {
-                    $list[$i][$j] = (string) $record->{strtolower($column)};
-                    $j++;
+                    $list[$i][$column] = (string) $record->{strtolower($column)};
                 }
             }
             $i++;
@@ -171,6 +174,7 @@ class ResultBasket extends BaseResultBasket
                     Yii::$app->db->createCommand()->batchInsert(self::tableName(), $resultBasketColumns, $record)->execute();
                 }
                 catch (\Exception $ex) {
+                    print_r($ex->getMessage());die;
                     Yii::error('RESULT BASKET ERROR - ' . $ex->getMessage());
                 }
             }
@@ -179,7 +183,7 @@ class ResultBasket extends BaseResultBasket
             $transaction->commit();
         }
         
-        @unlink($path); // remove file
+        @unlink($imgAbsoluteLocalPath); // remove file
 
         return true;
     }
@@ -211,12 +215,12 @@ class ResultBasket extends BaseResultBasket
             }
 
             if (!ArrayHelper::isIn($resultBasket['OLAI_N'], $studyCenterCodeList)) {
-                $this->updateRetryFailedResult($resultId, "Study center($studyCenterCodeList) not found.");
-                continue;
+               // $this->updateRetryFailedResult($resultId, "Study center({$resultBasket['OLAI_N']}) not found.");
+                //continue;
             }
             if (!ArrayHelper::isIn($resultBasket['OLCENT'], $examCenterCodeList)) {
-                $this->updateRetryFailedResult($resultId, "Exam center($examCenterCodeList) not found.");
-                continue;
+                //$this->updateRetryFailedResult($resultId, "Exam center({$resultBasket['OLCENT']}) not found.");
+               // continue;
             }
 
             $regionalCode = null;
@@ -224,8 +228,8 @@ class ResultBasket extends BaseResultBasket
                 $regional = substr($resultBasket['REGION'], 3);
                 $regionalCode = '1' . $regional;
 
-                if (!ArrayHelper::isIn($regional, $regionalCodeList)) {
-                    $this->updateRetryFailedResult($resultId, "Regional center($regional) not found.");
+                if (!ArrayHelper::isIn($regionalCode, $regionalCodeList)) {
+                    $this->updateRetryFailedResult($resultId, "Regional center($regionalCode) not found.");
                     continue;
                 }
             }
@@ -256,7 +260,7 @@ class ResultBasket extends BaseResultBasket
                 'penalty_tag' => Result::getPenalitytMapping($resultBasket['PTAG']),
                 'is_improvement' => ($resultBasket['OLIND'] === 'I') ? Result::IS_IMPROVEMENT_YES : Result::IS_IMPROVEMENT_NO
             ];
-
+            
             //Pick Record & insert into result table
             $model = new Result;
             if ($model->load(['Result' => $loadData]) && $model->validate() && $model->save()) {
@@ -266,7 +270,7 @@ class ResultBasket extends BaseResultBasket
                 $this->updateStudentResult($model->enrollment_no, $model->result);
             }
             else {
-                $this->updateFailedResult($resultId, "Insertion Failed.");
+                $this->updateFailedResult($resultId, \components\Helper::convertModelErrorsToString($model->errors));
             }
         }
 
@@ -307,7 +311,7 @@ class ResultBasket extends BaseResultBasket
         }
     }
 
-    public function processUpdateResultData($resultData)
+    public function processUpdateResultData($resultData = [])
     {
         if (empty($resultData)) {
             return false;
@@ -334,11 +338,11 @@ class ResultBasket extends BaseResultBasket
             }
 
             if (!ArrayHelper::isIn($resultBasket['OLAI_N'], $studyCenterCodeList)) {
-                $this->updateRetryFailedResult($resultId, "Study center($studyCenterCodeList) not found.");
+                $this->updateRetryFailedResult($resultId, "Study center({$resultBasket['OLAI_N']}) not found.");
                 continue;
             }
             if (!ArrayHelper::isIn($resultBasket['OLCENT'], $examCenterCodeList)) {
-                $this->updateRetryFailedResult($resultId, "Exam center($examCenterCodeList) not found.");
+                $this->updateRetryFailedResult($resultId, "Exam center({$resultBasket['OLCENT']}) not found.");
                 continue;
             }
 
@@ -347,8 +351,8 @@ class ResultBasket extends BaseResultBasket
                 $regional = substr($resultBasket['REGION'], 3);
                 $regionalCode = '1' . $regional;
 
-                if (!ArrayHelper::isIn($regional, $regionalCodeList)) {
-                    $this->updateRetryFailedResult($resultId, "Regional center($regional) not found.");
+                if (!ArrayHelper::isIn($regionalCode, $regionalCodeList)) {
+                    $this->updateRetryFailedResult($resultId, "Regional center($regionalCode) not found.");
                     continue;
                 }
             }
@@ -390,7 +394,7 @@ class ResultBasket extends BaseResultBasket
                 $this->updateStudentResult($model->enrollment_no, $model->result);
             }
             else {
-                $this->updateRetryFailedResult($resultId, "Updation Failed.");
+                $this->updateRetryFailedResult($resultId, \components\Helper::convertModelErrorsToString($model->errors));
             }
         }
         return true;
