@@ -1546,7 +1546,13 @@ class Student extends BaseStudent implements IdentityInterface
                     $studentModel = self::findById($studentFeesModel->student_id, [
                         'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
                     ]);
-                    $studentModel->is_result = Student::IS_RESULT_ATTEMPTED;
+                    if($studentModel->is_result == self::IS_RESULT_PASS){
+                        $studentModel->is_result = Student::IS_RESULT_PASS_ATTEMPTED;
+                    }else if($studentModel->is_result == self::IS_RESULT_FAIL){
+                        $studentModel->is_result = Student::IS_RESULT_FAIL_ATTEMPTED;
+                    }else{
+                        $studentModel->is_result = Student::IS_RESULT_ATTEMPTED;
+                    }
                     $studentModel->save(true, ['is_result']);
                 }
                 if($studentFeesModel->module == StudentFee::MODULE_TMA_FEE){
