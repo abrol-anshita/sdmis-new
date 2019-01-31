@@ -33,7 +33,6 @@ trait MigrateStudentTrait
         }
         if (!in_array($this->_studentModel->is_result, [
                     Student::IS_RESULT_PASS,
-                    Student::IS_RESULT_ATTEMPTED,
                     Student::IS_RESULT_PASS_ATTEMPTED,
                 ])) {
             throw new \components\exceptions\AppException('Your are not allowed to perform this action. Your result status is not passed.');
