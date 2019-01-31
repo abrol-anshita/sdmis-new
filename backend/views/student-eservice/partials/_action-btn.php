@@ -43,7 +43,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                 </li>
             <?php endif; ?>
             <?php //if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): 
-            if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_VERIFIED && $model->status != StudentEservice::STATUS_REJECTED):?>
+            if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED):?>
                 <li class="red">
                     <a href="javascript:;" class="rejectEservice">
                         <i class="fa fa fa-rocket"></i>&nbsp;&nbsp;Reject Request

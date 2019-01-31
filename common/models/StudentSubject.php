@@ -219,7 +219,7 @@ class StudentSubject extends BaseStudentSubject
                 ->select('student_subject.*, subject.name, student_id')
                 ->innerJoin('subject', 'subject.code = student_subject.subject_code')
                 ->where('student_subject.student_id=:studentId', [':studentId' => $studentId])
-                ->andWhere('student_subject.result IS NULL OR student_subject.result = :result', [':result' =>  StudentSubject::IS_ELIGIBLE_FOR_CHANGE])
+                ->andWhere('student_subject.result IS NULL OR student_subject.result = 0 OR student_subject.result = :result', [':result' =>  StudentSubject::IS_FAILED] )
                 ->asArray()
                 ->all();
         

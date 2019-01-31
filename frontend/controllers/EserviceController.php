@@ -435,7 +435,6 @@ class EserviceController extends AppController
     }
     
     public function actionOtherDetailsChange($guid){
-
         $eserviceModel = $this->_validateEservice($guid,[Eservice::RELIGION_CHANGE,
                                 Eservice::PREV_QUALIFICATION_CHANGE,
                                 Eservice::STUDY_MEDIUM_CHANGE,
@@ -1218,10 +1217,10 @@ class EserviceController extends AppController
         }
         
         $existingLearner = Yii::$app->student->identity->existing_learner;
-        if ($existingLearner == \common\models\Student::IS_EXISTING_LEARNER_YES && !in_array($eserviceId, array(
-                                                                    Eservice::ADD_SUBJECT, Eservice::CHANGE_SUBJECT,
-                                                                    Eservice::STUDY_CENTER_CHANGE))) {
-           throw new \components\exceptions\AppException('You are not allowed to access this eservice ', 403);
+        if ($existingLearner == \common\models\Student::IS_EXISTING_LEARNER_YES && in_array($eserviceId, array(
+                                                                    Eservice::ADD_TOC, Eservice::IDENTITY_CARD
+                                                                    ))) {
+            throw new \components\exceptions\AppException('You are not allowed to access this eservice ', 403);
         }
         
         $params['validUpto'] = $eserviceModel['valid_upto'];
