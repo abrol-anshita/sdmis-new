@@ -28,9 +28,13 @@ $this->title = 'Dashboard'
                                         <span class="stream-for">Stream <?= Yii::$app->student->identity->stream_code ?></span>
                                         <span class="course-for"><?= common\models\Course::getNameByCode(Yii::$app->student->identity->course_code) ?></span>
                                     </div>
-                                    <div class="page__head-details d-none">
-                                        <span class="ref-no">Ref No: 85695478568568</span>
-                                        <span class="enroll-no">Enroll No: 52456</span>
+                                    <div class="page__head-details">
+                                        <?php if(!empty(Yii::$app->student->identity->reference_no)): ?>
+                                            <span class="ref-no">Ref No: <?= Yii::$app->student->identity->reference_no ?></span>
+                                        <?php endif;?>
+                                        <?php if(!empty(Yii::$app->student->identity->enrollment_no)): ?>
+                                            <span class="enroll-no">Enroll No: <?= Yii::$app->student->identity->enrollment_no ?></span>
+                                        <?php endif;?>
                                     </div>
                                 </div>
                                 <div class="counters__wrapper__main">

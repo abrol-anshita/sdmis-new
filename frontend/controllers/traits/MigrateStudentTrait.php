@@ -24,20 +24,11 @@ trait MigrateStudentTrait
 
     public function actionMigrateStudent()
     {
-        if ($this->_studentModel->course_code != \common\models\Course::SECONDARY) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action. You are already registered in Senior Secondary');
+        $isEligibleForSrSecondary = \common\models\Student::isEligibleForSrSecondary($this->studentId);
+        if($isEligibleForSrSecondary['status'] == false){
+            throw new \components\exceptions\AppException($isEligibleForSrSecondary['message']);
         }
-        if (!in_array($this->_studentModel->application_status, [
-                    Student::APPLICATION_STATUS_APPROVED,
-                    Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action. Your application is not approved');
-        }
-        if (!in_array($this->_studentModel->is_result, [
-                    Student::IS_RESULT_PASS,
-                    Student::IS_RESULT_PASS_ATTEMPTED,
-                ])) {
-            throw new \components\exceptions\AppException('Your are not allowed to perform this action. Your result status is not passed.');
-        }
+        die;
         $transaction = Yii::$app->db->beginTransaction();
         try {
             $studentModel = new Student;
@@ -49,7 +40,11 @@ trait MigrateStudentTrait
             }
             $studentModel->save();
             $this->_copyAddressDetails($studentModel->id);
+            $this->_copyDocument($studentModel->id);
+            $this->_updateParent($studentModel->id);
             $transaction->commit();
+            $this->setSuccessMessage('Your details have been successfully copied for senior secondary. Please go to your dashboard and fill the other form details');
+            return $this->redirect(['/home/dashboard']);
         }
         catch (\Exception $ex) {
             $transaction->rollBack();
@@ -59,9 +54,6 @@ trait MigrateStudentTrait
 
     private function _copyBasicDetails($studentModel, $studentExistingData)
     {
-        print"<pre>";
-        var_dump($studentExistingData);
-        die;
         $studentModel->academic_year_code = AcademicYear::getActiveAcademicYearCode();
         $studentModel->stream_code = Stream::STREAM_1CODE;
         $studentModel->block_code = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);
@@ -79,8 +71,39 @@ trait MigrateStudentTrait
         $studentModel->gender = $studentExistingData->gender;
         $studentModel->aadhaar_number = $studentExistingData->aadhaar_number;
         $studentModel->email = Yii::$app->security->generateRandomString(6) . '@nios.ac.in';
-        $studentModel->mobile_no = Yii::$app->security->generateRandomString(10);
+        $studentModel->mobile_no = $studentExistingData->mobile_no;
         $studentModel->same_as_permanent_address = $studentExistingData->same_as_permanent_address;
+    }
+    
+    private function _copyAddressDetails($studentId)
+    {
+        $studentAddress = \common\models\StudentAddress::findByStudentId($this->studentId, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ]);
+        
+        if(empty($studentAddress)){
+            return;
+        }
+        foreach ($studentAddress as $key => $address) {
+            $addressModel = new \common\models\StudentAddress;
+            $addressModel->student_id = $studentId;
+            $addressModel->house_number = $address['house_number'];
+            $addressModel->street = $address['street'];
+            $addressModel->village = $address['village'];
+            $addressModel->district_code = $address['district_code'];
+            $addressModel->state_code = $address['state_code'];
+            $addressModel->country_code = $address['country_code'];
+            $addressModel->pincode = $address['pincode'];
+            $addressModel->modified_by = $address['modified_by'];
+            $addressModel->address_type = $address['address_type'];
+            $addressModel->std_code = $address['std_code'];
+            $addressModel->telephone = $address['telephone'];
+            if(!$addressModel->validate()){
+                throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($addressModel->getErrors()));
+            }
+            $addressModel->save(true);
+        }
+        return true;
     }
 
     private function _copyOtherDetails($studentModel, $studentExistingData)
@@ -109,9 +132,9 @@ trait MigrateStudentTrait
         $studentModel->application_for = $studentExistingData->application_for;
         $studentModel->is_toc = Student::IS_TOC_NO;
         $studentModel->previous_board = \common\models\Board::NIOS_BOARD_CODE;
-        $studentModel->previous_year_of_passing = $studentExistingData->academic_year_code;
+        $studentModel->previous_year_of_passing = (string)$studentExistingData->academic_year_code;
         $studentModel->previous_roll_number = $studentExistingData->enrollment_no;
-        $studentModel->x_passing_year = $studentExistingData->academic_year_code;
+        $studentModel->x_passing_year = (string)$studentExistingData->academic_year_code;
         $studentModel->x_roll_number = $studentExistingData->enrollment_no;
         $studentModel->x_board = \common\models\Board::NIOS_BOARD_CODE;
         $studentModel->is_enrolled_in_science = $studentExistingData->is_enrolled_in_science;
@@ -129,9 +152,58 @@ trait MigrateStudentTrait
         $studentModel->is_jail = 0;
         $studentModel->is_special_category = 0;
         $studentModel->parent_child_id = $studentExistingData->id;
+        $studentModel->alternate_email = $studentExistingData->email;
+        $studentModel->alternate_mobile = $studentExistingData->mobile_no;
         $studentModel->other_docname = $studentExistingData->other_docname;
         $studentModel->ip_address = \components\Helper::GetUserIp();
         $studentModel->device_type = \common\models\StudentActivity::getDeviceType();
+    }
+    
+    private function _copyDocument($studentId)
+    {
+        $documents = \common\models\StudentDocument::findByStudentId($this->studentId, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ]);
+        if(empty($documents)){
+            return;
+        }
+        foreach ($documents as $key => $value) {
+            $studentDocumentModel = new \common\models\StudentDocument;
+            $studentDocumentModel->setAttributes($value);
+            $studentDocumentModel->student_id = $studentId;
+            $studentDocumentModel->is_approved = \common\models\StudentDocument::IS_APPROVED_NO;
+            if(!$studentDocumentModel->validate()){
+                throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($studentDocumentModel->getErrors()));
+            }
+            $studentDocumentModel->save(true);
+        }
+    }
+
+    private function _updateParent($studentId)
+    {
+        $studentModel = Student::findById($this->studentId, [
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        if(!empty($studentModel->parent_child_id)){
+            throw new \components\exceptions\AppException('You have already registered in senior secondary.');
+        }
+        $studentModel->parent_child_id = $studentId;
+        if(!$studentModel->save(true, ['parent_child_id'])){
+            throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($studentModel->getErrors()));
+        }
+    }
+    
+    public function actionMigrateStudentLogin()
+    {
+        $studentModel = Student::findById($this->studentId);
+        $loginModel = Student::findById($studentModel['parent_child_id'], [
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        if(empty($loginModel)){
+            throw new \components\exceptions\AppException('Oops!! Something went wrong while loggin in');
+        }
+        Yii::$app->student->login($loginModel, 3600 * 60 * 60);
+        return $this->redirect(['/home/dashboard']);
     }
 
 }
