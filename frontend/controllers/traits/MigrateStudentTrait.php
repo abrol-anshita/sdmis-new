@@ -23,13 +23,15 @@ trait MigrateStudentTrait
 
     public function actionMigrateStudent()
     {
+        if($this->_studentModel->course_code != \common\models\Course::SECONDARY){
+            throw new \components\exceptions\AppException('You are not allowed to perform this action. You are already registered in Senior Secondary');
+        }
         if (!in_array($this->_studentModel->application_status, [
                     Student::APPLICATION_STATUS_APPROVED,
                     Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action. Your application is not approved');
         }
         if (!in_array($this->_studentModel->is_result, [
-                    Student::IS_RESULT_BLOCKED_NO,
                     Student::IS_RESULT_PASS,
                     Student::IS_RESULT_ATTEMPTED,
                     Student::IS_RESULT_PASS_ATTEMPTED,
