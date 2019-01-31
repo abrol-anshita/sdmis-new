@@ -14,9 +14,9 @@ $deliveryTypeArr = \common\models\Eservice::getDeliveryType();
     <div class="page-main-content">
        
     <section class="container" >
-         <?php if (!empty(\Yii::$app->session->has('viewUrl'))): ?> 
+         <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?> 
          <div class="fullwidth">
-                <a class="button blue pull-right small" href="<?= \Yii::$app->session->get('viewUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
+                <a class="button blue pull-right small" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
          </div> 
         <?php endif; ?>
        
