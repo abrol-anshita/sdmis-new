@@ -26,23 +26,25 @@ trait MigrateStudentTrait
         if (!in_array($this->_studentModel->application_status, [
                     Student::APPLICATION_STATUS_APPROVED,
                     Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action');
+            throw new \components\exceptions\AppException('You are not allowed to perform this action. Your application is not approved');
         }
-        if (!empty($this->_studentModel->is_result)) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action');
+        if (!in_array($this->_studentModel->is_result, [
+                    Student::IS_RESULT_BLOCKED_NO,
+                    Student::IS_RESULT_PASS,
+                    Student::IS_RESULT_ATTEMPTED,
+                    Student::IS_RESULT_PASS_ATTEMPTED,
+                ])) {
+            throw new \components\exceptions\AppException('Your are not allowed to perform this action. Your result status is not passed.');
         }
         $transaction = Yii::$app->db->beginTransaction();
-        try{
-            
+        try {
+
             $transaction->commit();
-            
-        } catch (\Exception $ex) {
+        }
+        catch (\Exception $ex) {
             $transaction->rollBack();
             throw new \components\exceptions\AppException($ex->getMessage());
         }
-        print"<pre>";
-        var_dump($this->_studentModel);
-        die;
     }
 
 }
