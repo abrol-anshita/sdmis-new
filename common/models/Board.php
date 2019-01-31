@@ -12,7 +12,7 @@ use common\models\base\Board as BaseBoard;
  */
 class Board extends BaseBoard
 {
-
+    const NIOS_BOARD_CODE = 9901;
     const ALLOW_FILTER_YES = 1;
     const ALLOW_FILTER_NO = 0;
     
