@@ -28,7 +28,7 @@ trait MigrateStudentTrait
         if($isEligibleForSrSecondary['status'] == false){
             throw new \components\exceptions\AppException($isEligibleForSrSecondary['message']);
         }
-        die;
+
         $transaction = Yii::$app->db->beginTransaction();
         try {
             $studentModel = new Student;

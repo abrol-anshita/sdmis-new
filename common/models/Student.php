@@ -254,6 +254,10 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['courseCode'])) {
             $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
         }
+        
+        if (isset($params['parentChildId'])) {
+            $modelAQ->andWhere($tableName . '.parent_child_id =:parentChildId', [':parentChildId' => $params['parentChildId']]);
+        }
 
         if (isset($params['joinStudyCenter'])) {
             $modelAQ->{$params['joinStudyCenter']}('study_center', 'study_center.id = student.study_center_id');
@@ -405,6 +409,11 @@ class Student extends BaseStudent implements IdentityInterface
     public static function findById($id, $params = [])
     {
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+    
+    public static function findByParentChildId($parentChildId, $params = [])
+    {
+        return Student::findByParams(\yii\helpers\ArrayHelper::merge(['parentChildId' => $parentChildId], $params));
     }
 
     public static function findByGuid($guid, $params = [])
@@ -2098,6 +2107,10 @@ class Student extends BaseStudent implements IdentityInterface
         }
         if (!empty($studentModel['parent_child_id'])) {
             $data['message'] = 'You have already registered in senior secondary.';
+        }
+        $childStudent = self::findByParentChildId($studentId);
+        if(!empty($childStudent)){
+            $data['message'] = 'You have already registered in senior secondary. with student email -'.$childStudent['email'];
         }
         if (!in_array($studentModel['application_status'], [
                     Student::APPLICATION_STATUS_APPROVED,
