@@ -28,7 +28,8 @@ class ResultStats extends BaseResultStats
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
-            ]
+            ],
+            \components\behaviors\GuidBehavior::className()
         ];
     }
     
@@ -59,6 +60,10 @@ class ResultStats extends BaseResultStats
             $modelAQ->andWhere(self::tableName() . '.id =:id', [':id' => $params['id']]);
         }
         
+        if (isset($params['guid'])) {
+            $modelAQ->andWhere(self::tableName() . '.guid =:guid', [':guid' => $params['guid']]);
+        }
+        
         if (isset($params['examType'])) {
             $modelAQ->andWhere(self::tableName() . '.exam_type =:examType', [':examType' => $params['examType']]);
         }
@@ -74,6 +79,11 @@ class ResultStats extends BaseResultStats
     public static function findById($id, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+    
+    public static function findByGuid($guid, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
 
     public static function findByMediaId($mediaId, $params = [])
