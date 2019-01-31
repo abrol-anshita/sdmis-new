@@ -43,6 +43,12 @@ trait MigrateStudentTrait
             $studentModel = new Student;
             $this->_copyBasicDetails($studentModel, $this->_studentModel);
             $this->_copyOtherDetails($studentModel, $this->_studentModel);
+            if(!$studentModel->validate()){
+                throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($studentModel->getErrors()));
+                $transaction->rollBack();
+            }
+            $studentModel->save();
+            $this->_copyAddressDetails($studentModel->id);
             $transaction->commit();
         }
         catch (\Exception $ex) {
@@ -111,7 +117,21 @@ trait MigrateStudentTrait
         $studentModel->is_enrolled_in_science = $studentExistingData->is_enrolled_in_science;
         $studentModel->is_email_verified = $studentExistingData->is_email_verified;
         $studentModel->is_mobile_verified = $studentExistingData->is_mobile_verified;
-        $studentModel->form_step = 2;
+        $studentModel->is_books_sent = 0;
+        $studentModel->form_step = 1;
+        $studentModel->application_status = Student::APPLICATION_STATUS_PENDING;
+        $studentModel->pay_status = Student::PAY_STATUS_UNPAID;
+        $studentModel->is_nepia = Student::IS_NEPIA_NO;
+        $studentModel->command_id = 0;
+        $studentModel->is_army_ward = 0;
+        $studentModel->is_ftl = 1;
+        $studentModel->is_result = 0;
+        $studentModel->is_jail = 0;
+        $studentModel->is_special_category = 0;
+        $studentModel->parent_child_id = $studentExistingData->id;
+        $studentModel->other_docname = $studentExistingData->other_docname;
+        $studentModel->ip_address = \components\Helper::GetUserIp();
+        $studentModel->device_type = \common\models\StudentActivity::getDeviceType();
     }
 
 }
