@@ -36,6 +36,33 @@ $this->title = 'Dashboard'
                                             <span class="enroll-no">Enroll No: <?= Yii::$app->student->identity->enrollment_no ?></span>
                                         <?php endif;?>
                                     </div>
+                                    <div class="page__head-action">
+                                        <a href="javascript:;" class="btn btn-danger white--color btn-sm" data-toggle="modal" data-target="#myDetail">My Details</a>
+                                    </div>
+                                    <div class="modal__wrapper">
+                                        <!-- The Modal -->
+                                        <div class="modal" id="myDetail">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content"> 
+                                                    <button type="button" class="close" data-dismiss="modal">&times;</button> 
+
+                                                    <!-- Modal body -->
+                                                    <div class="modal-body">
+                                                        <div class="centre__content"> 
+                                                            <h2 class="title">My Details</h2> 
+                                                            <p><strong>Reference No:</strong> N0217301281</p>
+                                                            <p><strong>Enrollment No:</strong> N0217301281</p> 
+                                                            <p><strong>Study Centre:</strong> Study Center Full Address</p> 
+                                                             
+
+
+                                                        </div>
+
+                                                    </div> 
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="counters__wrapper__main">
                                     <div class="counters__wrapper__main--tile clr1"> 
