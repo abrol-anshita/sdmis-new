@@ -35,6 +35,7 @@ class Role extends BaseRole
     const ROLE_EDP_VIEW = 19;
     const ROLE_STUDENT_ESERVICE_MAKER = 21;
     const ROLE_STUDENT_ESERVICE_VERIFIER = 22;
+    const ROLE_TOC_MANAGER = 23;
     
     
     const RESERVED_ROLE = [
@@ -155,7 +156,8 @@ class Role extends BaseRole
             self::ROLE_EDP_VIEW => 'EDP View',
             self::ROLE_STUDY_CENTER_ACCREDIATION => 'Study Center Accrediation',
             self::ROLE_STUDENT_ESERVICE_MAKER => 'Student Eservice Maker',
-            self::ROLE_STUDENT_ESERVICE_VERIFIER => 'Student Eservice Verifier'
+            self::ROLE_STUDENT_ESERVICE_VERIFIER => 'Student Eservice Verifier',
+            self::ROLE_TOC_MANAGER => 'TOC Manager'
         ];
     }
     
