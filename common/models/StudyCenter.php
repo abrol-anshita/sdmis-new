@@ -626,6 +626,38 @@ class StudyCenter extends BaseStudyCenter {
         if(\common\models\StudentSubject::checkScienceSubject($studentModel->id)){
             $params['isScience'] = 1;
         }
+        
+        $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
+        $activeAcademicYear = AcademicYear::getActiveAcademicYearCode();
+          
+        if($studentModel->academic_year_code == ($activeAcademicYear - 1))
+        {
+            if($activeBlock == Block::STREAM_1BLOCK_2_CODE){
+                unset($params['academicYearCode']);
+                unset($params['streamCode']);
+                unset($params['blockCode']);
+                unset($params['joinWithStudyCenterSeat']);
+                $params['selectCols']= array('study_center.*');
+           
+                       
+            }
+            else if($activeBlock == $studentModel->block_code){
+                unset($params['academicYearCode']);
+                unset($params['streamCode']);
+                unset($params['blockCode']);
+                unset($params['joinWithStudyCenterSeat']);
+                $params['selectCols']= array('study_center.*');
+            }
+        }
+        if($studentModel->academic_year_code < $activeAcademicYear - 1)
+        {
+            unset($params['academicYearCode']);
+            unset($params['streamCode']);
+            unset($params['blockCode']);
+            unset($params['joinWithStudyCenterSeat']);
+            $params['selectCols']= array('study_center.*');
+        }
+            
         $data = self::findByParams($params);
         foreach ($data as $key => $value) {
             $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId($studentModel->id, [

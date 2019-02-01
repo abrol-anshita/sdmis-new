@@ -356,17 +356,18 @@ class Eservice extends BaseEservice {
                 return false;
             }
         }
-        
-        $endDate = $block['end_date'];
-        if(empty($endDate)){
-            return false;
+        else{
+            $endDate = $block['end_date'];
+            if(empty($endDate)){
+                return false;
+            }
+            $validDate =  date('Y-m-d', strtotime($endDate .'+'.$validUpto.' years'));
+            $currentDate = date('Y-m-d');
+            if(strtotime($currentDate) > strtotime($validDate)){
+                return false;
+            }
         }
-        $validDate =  date('Y-m-d', strtotime($endDate .'+'.$validUpto.' years'));
         
-        $currentDate = date('Y-m-d');
-        if(strtotime($currentDate) > strtotime($validDate)){
-            return false;
-        }
         return true;
     }
     
