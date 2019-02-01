@@ -22,7 +22,8 @@ class HomeController extends AppController
 
     private $studentId = 0;
     private $_studentModel = NULL;
-
+    use \frontend\controllers\traits\MigrateStudentTrait;
+    
     /**
      * {@inheritdoc}
      */
