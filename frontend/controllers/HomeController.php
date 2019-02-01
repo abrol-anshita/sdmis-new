@@ -41,7 +41,7 @@ class HomeController extends AppController
                             ],
                             [
                                 'actions' => ['dashboard', 'print-form', 'payment-receipt', 'fees', 'notification'
-                                    , 'view-exam-fee', 'pay-exam-fee'],
+                                    , 'view-exam-fee', 'pay-exam-fee', 'generate-reference-no'],
                                 'allow' => true,
                                 'roles' => ['@'],
                             ],
@@ -127,6 +127,16 @@ class HomeController extends AppController
         return $this->render('regional-center', [
                     'regionalCenters' => $regionalCenters
         ]);
+    }
+    
+    public function actionGenerateReferencNo()
+    {
+        if(!empty($this->_studentModel->reference_no)){
+            return false;
+        }
+        Student::generateReferenceNumber($this->studentId);
+        $this->setSuccessMessage('Reference No has been generated successfully.');
+        return $this->redirect(['dashboard']);
     }
 
     public function actionFirst()

@@ -529,6 +529,14 @@ $form = ActiveForm::begin([
                         </div>
                     <?php endif; ?>
                     <?php } ?>
+                    <div class="is__review-section">
+                        <?php if(empty(Yii::$app->student->identity->reference_no) 
+                            && (Yii::$app->student->identity->is_jail == Student::IS_JAIL_YES 
+                            || Yii::$app->student->identity->is_nepia == Student::IS_NEPIA_YES
+                            || Yii::$app->student->identity->is_special_category == Student::SPECIAL_CATEGORY_SPQEM)):?>
+                            <?= Html::a('Final Submit', ['/home/generate-referenc-no'], ['class' => 'button button--right-res-full button--small button--radius blue pull-right']) ?>
+                        <?php endif;?>
+                    </div>
                 </div>
             </div>
         </div>
