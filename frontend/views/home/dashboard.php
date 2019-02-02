@@ -50,14 +50,10 @@ $this->title = 'Dashboard'
                                                     <div class="modal-body">
                                                         <div class="centre__content"> 
                                                             <h2 class="title">My Details</h2> 
-                                                            <p><strong>Reference No:</strong> N0217301281</p>
-                                                            <p><strong>Enrollment No:</strong> N0217301281</p> 
-                                                            <p><strong>Study Centre:</strong> Study Center Full Address</p> 
-                                                             
-
-
+                                                            <p><strong>Reference No:</strong> <?= Yii::$app->student->identity->reference_no ?></p>
+                                                            <p><strong>Enrollment No:</strong> <?= Yii::$app->student->identity->enrollment_no ?></p> 
+                                                            <p><strong>Study Centre:</strong> <?= !empty(Yii::$app->student->identity->study_center_id) ? \common\models\StudyCenter::getName(Yii::$app->student->identity->study_center_id) : 'Not Allocated'?></p>
                                                         </div>
-
                                                     </div> 
                                                 </div>
                                             </div>
