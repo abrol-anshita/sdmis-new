@@ -739,5 +739,14 @@ class HomeController extends AppController
                     'result' => $result['data']
         ]);
     }
-
+    
+    public function actionViewPcpDetail()
+    {
+        //$model = \common\models\PcpBatchStudent::findByStudentId($this->studentId);
+        $model = \common\models\PcpBatchStudent::findByStudentId(41923, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        
+        return $this->render('pcp-detail', [
+            'pcpModel' => $model,
+        ]);
+    }
 }

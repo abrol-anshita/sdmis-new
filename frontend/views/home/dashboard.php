@@ -217,7 +217,9 @@ $this->title = 'Dashboard'
                                             Personal Contract Programme (PCP) Schedule
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
-                                              
+                                            <ul>
+                                                <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="<?= yii\helpers\Url::toRoute(['/home/view-pcp-detail'])?>"><span class="fa fa-eye"></span>View</a></li> 
+                                            </ul> 
                                         </div>
                                     </div>
                                     <div class="counters__wrapper__main--tile clr10"> 
