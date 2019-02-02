@@ -14,6 +14,9 @@ class StudentPreviousSubject extends BaseStudentPreviousSubject
     
     const IS_TOC_YES = 1;
     const IS_TOC_NO =0;
+    const TOC_STATUS_APPLIED = 0; // 1
+    const TOC_STATUS_APPROVED = 1; // 2
+    const TOC_STATUS_REJECTED = 2; // 3
     
     /**
      * @inheritdoc
@@ -87,11 +90,20 @@ class StudentPreviousSubject extends BaseStudentPreviousSubject
     }
     
     
-      public static function findStudentPreviousSubjects($studentId, $params = [])
+    public static function findStudentPreviousSubjects($studentId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId, 'isToc' => StudentPreviousSubject::IS_TOC_YES],[
                     'resultCount' => 'all',
         ]));
+    }
+    
+    public static function getTocStatusDropdown()
+    {
+        return [
+            self::TOC_STATUS_APPLIED => 'Applied',
+            self::TOC_STATUS_APPROVED => 'Approved',
+            self::TOC_STATUS_REJECTED => 'Rejected',
+        ];
     }
 
 }

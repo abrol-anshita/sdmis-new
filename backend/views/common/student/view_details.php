@@ -112,22 +112,22 @@ $this->registerJs('CommonStudentController.createUpdate();');
             <?php if($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_PERMANENTLY_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED):?>
                 <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
             <?php endif;?>
-            
+            <?php if (!\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasTocManagerRole()): ?>
             <div class="btn-group">
                 <button type="button" class="btn btn-primary">Action</button>
                 <button type="button" class="btn btn-primary blue dropdown-toggle" data-toggle="dropdown">
                     <span class="caret"></span>
                 </button>
                 <ul class="dropdown-menu" role="menu" data-guid="<?= $model->guid ?>">
-                    <?php if (!\Yii::$app->user->hasStudyCenterRole()): ?>
                         <li><a href="javascript:;"  class="rejectApprovedAdmission">Permanently  Reject Admission</a></li>
                         <li><a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>"  target="_blank">User Activity</a></li>
-                    <?php endif; ?> 
                     <?php if (\Yii::$app->user->hasAdminRole() ||  \Yii::$app->user->hasSubAdminRole()): ?>
                         <li><a href="<?= \yii\helpers\Url::toRoute(['student-eservice/history', 'guid' => $model->guid]) ?>">Student Eservices</a></li>
                     <?php endif; ?> 
                 </ul>
+                
             </div>
+                 <?php endif; ?> 
             
             <div class="clearfix"></div>
             <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span>
@@ -243,14 +243,15 @@ $this->registerJs('CommonStudentController.createUpdate();');
             <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() 
                     || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole() || \Yii::$app->user->hasStudyCenterRole()): ?>
                 <?= $this->render('partials/_optional-details', ['model' => $model]) ?>
-                <?php if(!\Yii::$app->user->hasStudyCenterRole()): ?>
+                <?php if(!\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasTocManagerRole()): ?>
                 <?= $this->render('partials/_parmanent_address.php', ['model' => $model]) ?>
                 <?= $this->render('partials/_cross_address.php', ['model' => $model]) ?>
                 <?php endif; ?>
             <?php endif; ?>
             
             
-            <?php if(yii\helpers\ArrayHelper::isIn($model->stream_code, [common\models\Stream::STREAM_1CODE, common\models\Stream::STREAM_2CODE]) && !\Yii::$app->user->hasStudyCenterRole()):?>
+            <?php if(yii\helpers\ArrayHelper::isIn($model->stream_code, [common\models\Stream::STREAM_1CODE, common\models\Stream::STREAM_2CODE]) 
+                    && !\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasTocManagerRole()):?>
                 <?= $this->render('partials/_study_center_details.php', ['model' => $model]) ?>
             <?php endif;?>
             <?= $this->render('partials/_previous_qualification.php', ['model' => $model]) ?>
