@@ -269,5 +269,37 @@ class AuthController extends AdminController
         echo "{$successCount} public exam center users added";
         exit();
     }
-
+    
+    /**
+     * student count for pcp screen
+     * @return type
+     */
+    public function actionPcpBatch()
+    {
+        $this->layout = 'public-report';
+        
+        $queryParams = Yii::$app->request->queryParams;
+        
+        $params = $records = [];
+        foreach ($queryParams as $key => $value) {
+            if(!empty($queryParams[$key])) {
+               $params[$key] =  $value;
+            }
+        }        
+        
+        if(isset($params) && !empty($params)) {
+            if(isset($params['regionalCenterCode'])) {
+                $params['joinStudyCenter'] = 'innerJoin';
+            }
+            if(isset($params['blockCode'])) {
+                $params['joinWithStudent'] = 'innerJoin';
+            }
+            
+            $records = \common\models\PcpBatch::getStudentsCountForPcpBatch($params);
+        }
+        
+        return $this->render('pcp-batch', [
+            'records' => $records
+        ]);
+    }
 }
