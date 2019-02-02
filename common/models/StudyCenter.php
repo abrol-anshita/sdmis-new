@@ -116,7 +116,18 @@ class StudyCenter extends BaseStudyCenter {
         if (isset($params['joinWithStudyCenterMedium']) && in_array($params['joinWithStudyCenterMedium'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
             $modelAQ->{$params['joinWithStudyCenterMedium']}('study_center_medium', 'study_center.id = study_center_medium.study_center_id');
         }
-
+        
+        if (isset($params['joinWithPcpBatch']) && in_array($params['joinWithPcpBatch'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithPcpBatch']}('pcp_batch', 'study_center.id = pcp_batch.study_center_id');
+            
+            if (isset($params['joinWithPcpBatchStudent']) && in_array($params['joinWithPcpBatchStudent'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+                $modelAQ->{$params['joinWithPcpBatchStudent']}('pcp_batch_student', 'pcp_batch.id = pcp_batch_student.pcp_batch_id');
+            }
+            
+            if (isset($params['joinWithPcpCalender']) && in_array($params['joinWithPcpCalender'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+                $modelAQ->{$params['joinWithPcpCalender']}('pcp_calendar', 'pcp_batch.id = pcp_calendar.pcp_batch_id');
+            }
+        }
         
         if (isset($params['medium'])) {
             $modelAQ->andWhere('study_center_medium' . '.study_medium_code =:medium', [':medium' => $params['medium']]);
