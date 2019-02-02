@@ -31,7 +31,8 @@ class HomeController extends AdminController
         $params = [];
         if (Yii::$app->user->hasRegionalCenterRole() ||
                 Yii::$app->user->hasMakerRole() ||
-                Yii::$app->user->hasVerifierRole()) {
+                Yii::$app->user->hasVerifierRole() || 
+                Yii::$app->user->hasRcExaminationRole()) {
 
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {

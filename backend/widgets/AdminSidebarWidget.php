@@ -75,7 +75,59 @@ class AdminSidebarWidget extends Widget
         }
         elseif (Yii::$app->user->hasStudentEserviceVerifierRole()) {
             $this->studentEserviceVerifierMenu();
+        }elseif(Yii::$app->user->hasRcExaminationRole()){
+            $this->rcExaminationMenu();
         }
+    }
+    
+    private function rcExaminationMenu()
+    {
+        return $this->menu = [
+             'home' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/home/index']),
+                'name' => 'Dashboard'
+            ],
+            'student' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Student Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/maker']),
+                        'name' => 'Paid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/maker/approved']),
+                        'name' => 'Approved',
+                    ],
+                ]
+            ],
+            'report' => [
+                'icon' => 'fa fa-bar-chart',
+                'url' => 'javascript:void()',
+                'name' => 'Reports',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/recheck-report']),
+                        'name' => 'Recheck/Re-eval Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/tma']),
+                        'name' => 'TMA Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/exam-fee-report']),
+                        'name' => 'Exam Fee Report',
+                    ]
+                ]
+            ],
+        ];
     }
     
     public function publicExamCenterMenu()

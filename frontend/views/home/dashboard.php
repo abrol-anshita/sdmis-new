@@ -36,6 +36,29 @@ $this->title = 'Dashboard'
                                             <span class="enroll-no">Enroll No: <?= Yii::$app->student->identity->enrollment_no ?></span>
                                         <?php endif;?>
                                     </div>
+                                    <div class="page__head-action">
+                                        <a href="javascript:;" class="btn btn-danger white--color btn-sm" data-toggle="modal" data-target="#myDetail">My Details</a>
+                                    </div>
+                                    <div class="modal__wrapper">
+                                        <!-- The Modal -->
+                                        <div class="modal" id="myDetail">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content"> 
+                                                    <button type="button" class="close" data-dismiss="modal">&times;</button> 
+
+                                                    <!-- Modal body -->
+                                                    <div class="modal-body">
+                                                        <div class="centre__content"> 
+                                                            <h2 class="title">My Details</h2> 
+                                                            <p><strong>Reference No:</strong> <?= Yii::$app->student->identity->reference_no ?></p>
+                                                            <p><strong>Enrollment No:</strong> <?= Yii::$app->student->identity->enrollment_no ?></p> 
+                                                            <p><strong>Study Centre:</strong> <?= !empty(Yii::$app->student->identity->study_center_id) ? \common\models\StudyCenter::getName(Yii::$app->student->identity->study_center_id) : 'Not Allocated'?></p>
+                                                        </div>
+                                                    </div> 
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="counters__wrapper__main">
                                     <div class="counters__wrapper__main--tile clr1"> 

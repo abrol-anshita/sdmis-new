@@ -13,7 +13,7 @@ class MakerController extends StudentController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasMakerRole()) {
+        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasRcExaminationRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
