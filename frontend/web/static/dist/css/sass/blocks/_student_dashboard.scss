@@ -247,6 +247,7 @@
             @include box-shadow (0px 0px 47px -8px rgba(0,0,0,0.10)); 
             @include flexbox(); 
             @include justify-content(space-between);
+            @include align-items(center);
             @include padding(15);
             
             @media #{$media-ipadSmall} {
@@ -269,6 +270,7 @@
                 }
             }
             &-applied {
+                flex-grow: 2;
                 span {
                     color: $black2;
                     @include padding-right(12);
