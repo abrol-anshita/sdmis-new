@@ -158,7 +158,7 @@ class BlockDate extends BaseBlockDate
     
     public static function checkExamDate()
     {
-        $currentAcademicYear = AcademicYear::getActiveAcademicYearCode();
+       /* $currentAcademicYear = AcademicYear::getActiveAcademicYearCode();
         
         $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
         
@@ -186,7 +186,8 @@ class BlockDate extends BaseBlockDate
             return true;
         }
         
-        return false;
+        return false;*/
+        return true;
     }
     
 }
