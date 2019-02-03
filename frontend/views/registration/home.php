@@ -10,15 +10,15 @@ use common\models\StudentExamSubject;
 $this->registerJs('RegistrationController.createUpdate();');
 $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
 ?>
-<!--<div class="onload__wrapper">
+<div class="onload__wrapper">
     <div class="onload__wrapper--content text-center">
         <span class="fa fa-close close"></span>
         <figure> 
-            <img src="<?php //echo \Yii::$app->params['staticHttpPath'] ?>/dist/images/PopUpLateFee700_updatedV5.jpg" class="img-fluid"> 
+            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/late_fee_Popup.jpg" class="img-fluid"> 
         </figure>
         <button type="submit" class="button blue button--small continue2home button--radius">Continue to home</button>
     </div>
-</div>-->
+</div>
 <div class="streams__wrapper">
     <div class="container">
         <div class="row">
@@ -47,12 +47,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                 <!-- End Navigation section --> 
                 <!-- Main Menu end -->
                 
-                <div class="streams__wrapper-banner">
-                    <div class="banner--item">
-                        <figure>
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-1V3.jpg" class="img-fluid">
-                        </figure>
-                    </div>
+                <div class="streams__wrapper-banner"> 
                     <div class="banner--item">
                         <figure>
                             <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-2.jpg" class="img-fluid">
@@ -65,39 +60,14 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                     </div>
                     <div class="banner--item">
                         <figure>
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-4.jpg" class="img-fluid">
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-4V2.jpg" class="img-fluid">
                         </figure>
                     </div>
                     <div class="banner--item">
                         <figure>
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-eservices.jpg" class="img-fluid">
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-eservicesV2.jpg" class="img-fluid">
                         </figure>
-                    </div>
-<!--                    <div class="banner--item">
-                        <figure>
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-eservices.jpg" class="img-fluid">
-                        </figure>
-                    </div>
-                    <div class="banner--item">
-                        <figure>
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-ondemand-exam.jpg" class="img-fluid">
-                        </figure>
-                    </div>
-                    <div class="banner--item">
-                        <figure>
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-online-admission.jpg" class="img-fluid">
-                        </figure>
-                    </div>
-                    <div class="banner--item">
-                        <figure>
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-our-priority.jpg" class="img-fluid">
-                        </figure>
-                    </div>
-                    <div class="banner--item">
-                        <figure>
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-yoga-teacher.jpg" class="img-fluid">
-                        </figure>
-                    </div>-->
+                    </div> 
                     
                 </div> 
                 <?php $blockCode = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);?>
@@ -1506,7 +1476,7 @@ Country.</td>
 <!-- End Floating section --> 
 <div id="container-floating"> 
     <div class="nd4 nds" data-toggle="tooltip" data-placement="top" data-original-title="e-Services">
-        <a href="/auth" class="letter">e-Services</a>
+        <a href="/registration/existing-eservice-registration" class="letter">e-Services</a>
     </div>
     <div class="nd3 nds" data-toggle="tooltip" data-placement="top" data-original-title="Results">
         <a href="https://results.nios.ac.in/" target="_blank" class="letter">Results</a>
