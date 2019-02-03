@@ -72,43 +72,37 @@ if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCe
                                 <th>COURSE</th>
                                 <th>SUBJECT</th>
                                 <th>BATCH ID</th>
-                                <th>DATE</th>
-                                <th>TIME</th>
                                 <th>LAST UPDATE</th>
-                                <th>TUTOR NAME</th>
                                 <th>TOTAL STUDENT</th>
                             </tr>
                         </thead>
                         <tbody>
 
                             <?php
-                            if (!empty($records)):
+                            if (!empty($pcpBatchModel)):
                                 $count = 1;
                                 $grandTotal = [];
-                                foreach ($records as $key => $record):
-                                    $grandTotal['Totalstudents'] = (isset($grandTotal['Totalstudents'])) ? $grandTotal['Totalstudents'] + $record['Totalstudents'] : $record['Totalstudents'];
+                                foreach ($pcpBatchModel as $key => $record): 
+                                    $grandTotal['totalstudents'] = (isset($grandTotal['totalstudents'])) ? $grandTotal['totalstudents'] + $record->totalstudents : $record->totalstudents;
                                     ?>
                                     <tr>
                                         <td align="right"><?= $count++; ?></td>
-                                        <td><?= $record['course']; ?></td>
-                                        <td><?= $record['subject_code'] . '-' . $record['subject']; ?></td>
-                                        <td><?= $record['batch_name']; ?></td>
-                                        <td><?= date('d-m-Y', strtotime($record['date'])); ?></td>
-                                        <td><?= $record['start_time'] . '-' . $record['end_time']; ?></td>
-                                        <td><?= date('d-m-Y h:i', $record['modified_on']); ?></td>
-                                        <td><?= $record['tutor_name']; ?></td>
-                                        <td align="right"><?= $record['Totalstudents']; ?></td>
+                                        <td><?= $record->courseCode->name; ?></td>
+                                        <td><?= $record->subject_code . '-' . $record->subjectCode->name; ?></td>
+                                        <td><?= $record->name; ?></td>
+                                        <td><?= date('d-m-Y h:i', $record->modified_on); ?></td>
+                                        <td align="right"><?= $record->totalstudents; ?></td>
                                     </tr>
                                     <?php
                                 endforeach;
                                 ?>
                                 <tr>
-                                    <td colspan="8" align="center" class="total-highlight"><strong>TOTAL</strong></td>
-                                    <td align="right" class="total-highlight"><?= $grandTotal['Totalstudents'] ?></td>
+                                    <td colspan="5" align="center" class="total-highlight"><strong>TOTAL</strong></td>
+                                    <td align="right" class="total-highlight"><?= $grandTotal['totalstudents'] ?></td>
                                 </tr>
                             <?php else: ?>
                                 <tr>
-                                    <td colspan="9" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
+                                    <td colspan="6" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
                                 </tr>
                             <?php endif; ?>
                         </tbody>

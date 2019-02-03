@@ -295,11 +295,11 @@ class AuthController extends AdminController
                 $params['joinWithStudent'] = 'innerJoin';
             }
             
-            $records = \common\models\PcpBatch::getStudentsCountForPcpBatch($params);
+            $pcpBatchModel = \common\models\PcpBatch::getStudentsCountForPcpBatch($params);
         }
         
         return $this->render('pcp-batch', [
-            'records' => $records
+            'pcpBatchModel' => $pcpBatchModel
         ]);
     }
 }
