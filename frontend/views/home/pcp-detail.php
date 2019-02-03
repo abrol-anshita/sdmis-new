@@ -36,9 +36,11 @@ use \yii\helpers\Url;
                                                     </thead>
                                                     <tbody>
                                                         <?php
+                                                        if(!empty($pcpModel)):
                                                         $i = 1;
                                                         foreach ($pcpModel as $pcp): 
-                                                            ?>
+                                                            if (isset($pcp->pcpBatch->pcpCalendars) && !empty($pcp->pcpBatch->pcpCalendars)):
+                                                        ?>
                                                             <tr class="header" title="CLICK FOR CALENDAR">
                                                                 <td><?= $i++; ?></td>
                                                                 <td><?= $pcp->pcpBatch->courseCode->name ?></td>
@@ -46,7 +48,7 @@ use \yii\helpers\Url;
                                                                 <td><?= $pcp->pcpBatch->name ?></td>
                                                                 <td><span class="fa fa-plus"></span></td>
                                                             </tr>
-                                                            <?php if (isset($pcp->pcpBatch->pcpCalendars)): ?>
+                                                            
                                                                 <tr class="child-table">
                                                                     <th>DATE</th>
                                                                     <th>TIME</th>
@@ -60,7 +62,11 @@ use \yii\helpers\Url;
                                                                     </tr>
                                                                 <?php endforeach; ?>
                                                             <?php endif; ?>
-                                                        <?php endforeach; ?>
+                                                        <?php endforeach; 
+                                                            else: 
+                                                                echo '<tr class="header"><td colspan="5">No Record Found!</td></tr>';
+                                                            endif;
+                                                        ?>
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -81,14 +87,15 @@ use \yii\helpers\Url;
 $this->registerJs('$(document).ready(function() {
     
   //Fixing jQuery Click Events for the iPad
-  var ua = navigator.userAgent,
+    var ua = navigator.userAgent,
     event = (ua.match(/iPad/i)) ? "touchstart" : "click";
-  if ($(".table").length > 0) {
-    $(".table .header").on(event, function() {
-      $(this).toggleClass("active", "").nextUntil(".header").css("display", function(i, v) {
-        return this.style.display === "table-row" ? "none" : "table-row";
-      });
-    });
-  }
+    if ($(".table").length > 0) {
+        $(".table .header").on(event, function() {
+            $(this).find("span.fa").toggleClass("fa-minus", "fa-plus");
+            $(this).toggleClass("active", "").nextUntil(".header").css("display", function(i, v) {
+                return this.style.display === "table-row" ? "none" : "table-row";
+            });
+        });
+    }
 })');
 ?>

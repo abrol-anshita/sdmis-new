@@ -742,8 +742,8 @@ class HomeController extends AppController
     
     public function actionViewPcpDetail()
     {
-        //$model = \common\models\PcpBatchStudent::findByStudentId($this->studentId);
-        $model = \common\models\PcpBatchStudent::findByStudentId(41923, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        //$model = \common\models\PcpBatchStudent::findByStudentId(565601, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        $model = \common\models\PcpBatchStudent::findByStudentId($this->studentId, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
         
         return $this->render('pcp-detail', [
             'pcpModel' => $model,
