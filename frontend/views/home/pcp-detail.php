@@ -68,7 +68,7 @@ use \yii\helpers\Url;
                                                             <?php endif; ?>
                                                         <?php endforeach; 
                                                             else: 
-                                                                echo '<tr class="header"><td colspan="5" align="center" class="total-highlight"><strong>No Record Found!</strong></td></tr>';
+                                                                echo '<tr class="header"><td colspan="6" align="center" class="total-highlight"><strong>No Record Found!</strong></td></tr>';
                                                             endif;
                                                         ?>
                                                     </tbody>
