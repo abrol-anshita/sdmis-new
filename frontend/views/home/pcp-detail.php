@@ -31,6 +31,7 @@ use \yii\helpers\Url;
                                                             <th>COURSE</th>
                                                             <th>SUBJECT</th>
                                                             <th>BATCH ID</th>
+                                                            <th>LAST UPDATE</th>
                                                             <th>Calendar</th>
                                                         </tr>
                                                     </thead>
@@ -46,6 +47,7 @@ use \yii\helpers\Url;
                                                                 <td><?= $pcp->pcpBatch->courseCode->name ?></td>
                                                                 <td><?= $pcp->pcpBatch->subjectCode->code . '-' . $pcp->pcpBatch->subjectCode->name ?></td>
                                                                 <td><?= $pcp->pcpBatch->name ?></td>
+                                                                <td><?= date('d-m-Y h:i', $pcp->pcpBatch->modified_on) ?></td>
                                                                 <td><span class="fa fa-plus"></span></td>
                                                             </tr>
                                                             
@@ -53,18 +55,20 @@ use \yii\helpers\Url;
                                                                     <th>DATE</th>
                                                                     <th>TIME</th>
                                                                     <th>TUTOR NAME</th>
+                                                                    <th>LAST UPDATE</th>
                                                                 </tr>
                                                             <?php foreach ($pcp->pcpBatch->pcpCalendars as $calendar): ?>
                                                                     <tr class="child-table">
                                                                         <td><?= $calendar->date ?></td>
                                                                         <td><?= $calendar->start_time.'-'.$calendar->end_time ?></td>
                                                                         <td><?= $calendar->tutor_name ?></td>
+                                                                        <td><?= date('d-m-Y h:i', $calendar->modified_on) ?></td>
                                                                     </tr>
                                                                 <?php endforeach; ?>
                                                             <?php endif; ?>
                                                         <?php endforeach; 
                                                             else: 
-                                                                echo '<tr class="header"><td colspan="5">No Record Found!</td></tr>';
+                                                                echo '<tr class="header"><td colspan="5" align="center" class="total-highlight"><strong>No Record Found!</strong></td></tr>';
                                                             endif;
                                                         ?>
                                                     </tbody>
