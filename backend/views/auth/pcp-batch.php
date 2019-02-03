@@ -12,7 +12,11 @@ if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCe
     $scList = common\models\StudyCenter::getStudyCenterDropdown(['regionalCenterCode' => $queryParams['regionalCenterCode'], 'joinWithPcpBatch' => 'innerJoin', 'joinWithPcpBatchStudent' => 'innerJoin', 'joinWithPcpCalender' => 'innerJoin']);
 }
 ?>
-
+<style type="text/css">
+    .table tr:not(.header) {
+        display: none;
+    }
+</style>
 <div class="container">
     <div class="row">
         <div class="col-12">
@@ -67,13 +71,14 @@ if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCe
                 <div class="table-responsive">
                     <table class="table-customized table-bordered table table-striped">
                         <thead>
-                            <tr>
+                            <tr class="header">
                                 <th>SR NO.</th>
                                 <th>COURSE</th>
                                 <th>SUBJECT</th>
                                 <th>BATCH ID</th>
                                 <th>LAST UPDATE</th>
                                 <th>TOTAL STUDENT</th>
+                                <th>CALENDAR</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -85,23 +90,38 @@ if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCe
                                 foreach ($pcpBatchModel as $key => $record): 
                                     $grandTotal['totalstudents'] = (isset($grandTotal['totalstudents'])) ? $grandTotal['totalstudents'] + $record->totalstudents : $record->totalstudents;
                                     ?>
-                                    <tr>
+                                    <tr class="header" title="CLICK FOR CALENDAR">
                                         <td align="right"><?= $count++; ?></td>
                                         <td><?= $record->courseCode->name; ?></td>
                                         <td><?= $record->subject_code . '-' . $record->subjectCode->name; ?></td>
                                         <td><?= $record->name; ?></td>
                                         <td><?= date('d-m-Y h:i', $record->modified_on); ?></td>
                                         <td align="right"><?= $record->totalstudents; ?></td>
+                                        <td><span class="fa fa-plus"></span></td>
                                     </tr>
+                                    <tr class="child-table">
+                                        <th>DATE</th>
+                                        <th>TIME</th>
+                                        <th>TUTOR NAME</th>
+                                        <th>LAST UPDATE</th>
+                                    </tr>
+                                    <?php foreach ($record->pcpCalendars as $calendar): ?>
+                                        <tr class="child-table">
+                                            <td><?= $calendar->date ?></td>
+                                            <td><?= $calendar->start_time.'-'.$calendar->end_time ?></td>
+                                            <td><?= $calendar->tutor_name ?></td>
+                                            <td><?= date('d-m-Y h:i', $calendar->modified_on) ?></td>
+                                        </tr>
+                                    <?php endforeach; ?>
                                     <?php
                                 endforeach;
                                 ?>
-                                <tr>
+                                <tr class="header">
                                     <td colspan="5" align="center" class="total-highlight"><strong>TOTAL</strong></td>
-                                    <td align="right" class="total-highlight"><?= $grandTotal['totalstudents'] ?></td>
+                                    <td align="right" class="total-highlight"><?= (isset($grandTotal['totalstudents'])) ? $grandTotal['totalstudents'] : 0 ?></td>
                                 </tr>
                             <?php else: ?>
-                                <tr>
+                                <tr class="header">
                                     <td colspan="6" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
                                 </tr>
                             <?php endif; ?>
@@ -117,5 +137,17 @@ $this->registerJs('$(document).ready(function () {
     $("select").on("change", "", function (e) {
         $("#pcp-batch-report").submit();
     });
+    
+    //Fixing jQuery Click Events for the iPad
+    var ua = navigator.userAgent,
+    event = (ua.match(/iPad/i)) ? "touchstart" : "click";
+    if ($(".table").length > 0) {
+        $(".table .header").on(event, function() {
+            $(this).find("span.fa").toggleClass("fa-minus", "fa-plus");
+            $(this).toggleClass("active", "").nextUntil(".header").css("display", function(i, v) {
+                return this.style.display === "table-row" ? "none" : "table-row";
+            });
+        });
+    }
 });');
 ?>

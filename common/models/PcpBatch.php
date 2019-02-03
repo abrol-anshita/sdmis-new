@@ -119,7 +119,7 @@ class PcpBatch extends BasePcpBatch
     public static function getStudentsCountForPcpBatch($params = [])
     {
         $queryParams = [
-            'selectCols' => [new \yii\db\Expression("pcp_batch.course_code, pcp_batch.subject_code, pcp_batch.name, pcp_batch.modified_on, COUNT(pcp_batch_student.student_id) totalstudents ")],
+            'selectCols' => [new \yii\db\Expression("pcp_batch.id, pcp_batch.course_code, pcp_batch.subject_code, pcp_batch.name, pcp_batch.modified_on, COUNT(pcp_batch_student.student_id) totalstudents ")],
             'joinPcpCalendar' => 'innerJoin',
             'joinPcpBatchStudent' => 'innerJoin',
             'joinSubject' => 'innerJoin',
@@ -129,7 +129,7 @@ class PcpBatch extends BasePcpBatch
             'orderBy' => [
                 'pcp_batch.course_code' => SORT_ASC,
                 'pcp_batch.subject_code' => SORT_ASC,
-                'pcp_calendar.date' => SORT_ASC
+                'pcp_batch.modified_on' => SORT_ASC
             ],
         ];
 
