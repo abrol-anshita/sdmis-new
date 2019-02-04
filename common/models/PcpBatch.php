@@ -14,7 +14,8 @@ use common\models\Course;
  */
 class PcpBatch extends BasePcpBatch
 {
-
+    public $totalstudents;
+    
     /**
      * @inheritdoc
      */
@@ -118,16 +119,17 @@ class PcpBatch extends BasePcpBatch
     public static function getStudentsCountForPcpBatch($params = [])
     {
         $queryParams = [
-            'selectCols' => [new \yii\db\Expression("pcp_batch.course_code, pcp_batch.subject_code, pcp_batch.name batch_name, pcp_calendar.date, pcp_calendar.start_time, pcp_calendar.end_time, pcp_calendar.tutor_name, (CASE WHEN pcp_batch.course_code = ".Course::SECONDARY." THEN 'Secondary' WHEN pcp_batch.course_code = ".Course::SENIOR_SECONDARY." THEN 'Sr Secondary' END) course, subject.name as subject, pcp_batch.modified_on, COUNT(pcp_batch_student.student_id) Totalstudents ")],
+            'selectCols' => [new \yii\db\Expression("pcp_batch.id, pcp_batch.course_code, pcp_batch.subject_code, pcp_batch.name, pcp_batch.modified_on, COUNT(pcp_batch_student.student_id) totalstudents ")],
             'joinPcpCalendar' => 'innerJoin',
             'joinPcpBatchStudent' => 'innerJoin',
             'joinSubject' => 'innerJoin',
             'groupBy' => "pcp_batch.id",
             'resultCount' => caching\ModelCache::RETURN_ALL,
+            'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
             'orderBy' => [
                 'pcp_batch.course_code' => SORT_ASC,
                 'pcp_batch.subject_code' => SORT_ASC,
-                'pcp_calendar.date' => SORT_ASC
+                'pcp_batch.modified_on' => SORT_ASC
             ],
         ];
 
