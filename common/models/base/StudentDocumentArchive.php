@@ -5,7 +5,7 @@ namespace common\models\base;
 use Yii;
 
 /**
- * This is the model class for table "student_document_archieve".
+ * This is the model class for table "student_document_archive".
  *
  * @property int $id
  * @property int $student_id
@@ -22,14 +22,14 @@ use Yii;
  * @property Media $media
  * @property Student $student
  */
-class StudentDocumentArchieve extends \yii\db\ActiveRecord
+class StudentDocumentArchive extends \yii\db\ActiveRecord
 {
     /**
      * {@inheritdoc}
      */
     public static function tableName()
     {
-        return 'student_document_archieve';
+        return 'student_document_archive';
     }
 
     /**
