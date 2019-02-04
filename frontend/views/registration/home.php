@@ -14,7 +14,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
     <div class="onload__wrapper--content text-center">
         <span class="fa fa-close close"></span>
         <figure> 
-            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/late_fee_Popup_v1.jpg" class="img-fluid"> 
+            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/late_fee_Popup.jpg" class="img-fluid"> 
         </figure>
         <button type="submit" class="button blue button--small continue2home button--radius">Continue to home</button>
     </div>
