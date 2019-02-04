@@ -1350,5 +1350,23 @@ class StudentController extends \backend\controllers\AdminController
 
         return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);
     }
+    
+    public function actionDocumentArchive($guid)
+    {
+        if (!\Yii::$app->user->hasAdminRole() 
+                && !\Yii::$app->user->hasSubAdminRole() && !\Yii::$app->user->hasOnDemandMakerRole()
+                && !\Yii::$app->user->hasMakerRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        $studentModel = $this->findByModel($guid);
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('invalid guid');
+        }
+        
+        return $this->render('document-archive', [
+            'model' => $studentModel
+        ]);
+    }
 
 }

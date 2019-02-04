@@ -62,10 +62,10 @@ class StudentDocumentArchive extends BaseStudentDocumentArchive
         }
         
         if (isset($params['joinMedia'])) {
-            $modelAQ->innerJoin('media', 'media.id = student_document.media_id');
+            $modelAQ->innerJoin('media', 'media.id = student_document_archive.media_id');
         }
         if (isset($params['leftJoinMedia'])) {
-            $modelAQ->leftJoin('media', 'media.id = student_document.media_id');
+            $modelAQ->leftJoin('media', 'media.id = student_document_archive.media_id');
         }
 
         if (isset($params['modifiedBy'])) {
