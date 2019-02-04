@@ -55,7 +55,12 @@ $this->registerJs('CommonStudentController.createUpdate();');
         <?php endif;?>
         <div class="is__review-section has-margin-top-20">
             <?php if(!Yii::$app->user->hasStudyCenterRole()): ?>
-            <div class="is__review-section--title"><span class="text">DOCUMENTS</span></div>
+            <div class="is__review-section--title"><span class="text">DOCUMENTS</span>
+                <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
+                    <a class="icon" href="<?= \yii\helpers\Url::toRoute(['document-archive', 'guid' => $model->guid]) ?>">Document Archive <span class="fa fa-archive"></span></a>
+                <?php endif; ?>
+            </div>
+                
                 <?php if (!empty($studentDocuments)): ?>
                     <ul class="is__review-section__img-wrap">
                         <?php foreach ($studentDocuments as $doc): ?>
