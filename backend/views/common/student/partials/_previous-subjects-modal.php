@@ -1,0 +1,83 @@
+<?php
+use yii\helpers\Html;
+$prevSubjectParams = [
+    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+    'isToc' => common\models\StudentPreviousSubject::IS_TOC_YES
+        
+];
+$studentPrevSubjects = \common\models\StudentPreviousSubject::findByStudentId($model->id, $prevSubjectParams);
+$tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
+?>
+
+<?php if(!empty($studentPrevSubjects)):?>
+<div id="prevSubjectsModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel">
+    <div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Mark TOC </h4>
+        </div>
+        <div class="modal-body">
+           <div class="is__review-section--title"><span class="text">Previous Subjects</span></div> 
+            <div class="table__structure">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th> <?php  echo Html::checkBox('id_all', false, [
+                                        'class' => 'select-on-check-all',
+                                        'label' => '<span></span>',
+                                        'labelOptions' => ['class' => 'custom-checkbox']
+                                ]); ?> </th>
+                    <th>Subject</th>
+                    <th>TOC</th>
+                     <th>TOC Status</th>
+                    <th class="text-right">Theory Marks</th>
+                    <th class="text-right">Practical Marks</th>
+                    <th class="text-right">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php if (!empty($studentPrevSubjects)): ?>
+                    <?php
+                    $i = 1;
+                    foreach ($studentPrevSubjects as $subject):
+                        ?>
+                        <tr>
+                            <td><?php  echo Html::checkBox('id_all', false, [
+                                        'class' => 'select-on-check-all',
+                                        'label' => '<span></span>',
+                                        'labelOptions' => ['class' => 'custom-checkbox']
+                                ]); ?> </td>
+                            <td><?= isset($subject->subjectCode->name) ? $subject->subjectCode->name : $subject->subject_name ?>-<?= $subject->subject_code ?></td>
+                            <td><?= $subject->is_transfer_of_credit ? 'YES' : 'NO' ?></td>
+                            <td><?= $tocStatusList[$subject->transfer_of_credit_status]; ?></td>
+                            <td class="text-right"><?= $subject->transfer_of_credit_thory_mark ?></td>
+                            <td class="text-right"><?= $subject->transfer_of_credit_practical_mark ?></td>
+                            <td class="text-right"><?= $subject->transfer_of_credit_practical_mark +  $subject->transfer_of_credit_thory_mark?></td>
+                        </tr>
+                        <?php
+                        $i++;
+                    endforeach;
+                    ?>
+                <?php else: ?> 
+                    <tr>
+                        <td colspan="4">No previous subject(s) found.</td>
+                    </tr>
+                <?php endif; ?>
+
+            </tbody>
+        </table>
+    </div>
+</div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-primary markSelectedToc">Mark</button>
+        </div>
+    </div>
+</div>
+</div>
+
+<?php endif;?>

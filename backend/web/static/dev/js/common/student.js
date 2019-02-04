@@ -414,6 +414,74 @@ var CommonStudentController = (function ($) {
                 });
             });
         },
+        markToc: function () {
+            $('.markTOC').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var guid = $(elem).data('guid');
+                if (typeof guid === 'undefined' || guid === '') {
+                    return;
+                }
+                var url = $(elem).closest('.action-btn').data('url');
+                if (typeof url === 'undefined' || url === '') {
+                    return;
+                }
+                $('#prevSubjectsModal').modal('show');
+                $(".chzn-select").chosen({width: '100%'});
+
+                var init = 0;
+                $('.reason').val('');
+                $('.markSelectedToc').on('click', function () {
+                    var elem = $(this);
+                    if (elem.val()) {
+                        var message = '';
+                        if (init > 0) {
+                            message += '\n';
+                        }
+                        message += $(".document--reason option:selected").text();
+                        $('.reason').val(function (i, text) {
+                            return text + message;
+                        });
+                        if (init <= 0) {
+                            init = 1;
+                        }
+                    }
+                    elem.val('').trigger('chosen:updated');
+                });
+
+                $('.markSelectedToc').off().on('click', function () {
+                    var message = $('.reason').val();
+                    if (message === "undefined" || message === "") {
+                        $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
+                                '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
+                                '<p>Oops! Reason can not be empty.</p>' +
+                                '</div>');
+                        return;
+                    }
+
+                    $.ajax({
+                        type: 'POST',
+                        url: baseHttpPath + '/' + url + '/reject-application',
+                        dataType: 'json',
+                        data: {studentGuid: guid, reason: message, _csrf: yii.getCsrfToken()},
+                        success: function (data, textStatus, jqXHR) {
+                            if (data.success == "1") {
+                                window.location = window.location;
+                            }
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        },
+                        beforeSend: function (jqXHR, settings) {
+                            $().showScreenLoader();
+                        },
+                        complete: function (jqXHR, textStatus) {
+                            $().hideScreenLoader();
+                        }
+                    });
+                });
+            });
+        },
         bulkConfirmAdmission: function (students, type, isMakerRole) {
             bootbox.confirm({
                 title: "Confirm",

@@ -45,6 +45,7 @@ $allowApproveDocument = FALSE;
 $this->registerJs('CommonStudentController.docRequiredAdmission();');
 $this->registerJs('CommonStudentController.rejectAdmission();');
 $this->registerJs('CommonStudentController.createUpdate();');
+$this->registerJs('CommonStudentController.markToc();');
 ?>
 <section class="widget__wrapper">
     <div class="is__review-container">
@@ -112,6 +113,11 @@ $this->registerJs('CommonStudentController.createUpdate();');
             <?php if($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_PERMANENTLY_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED):?>
                 <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
             <?php endif;?>
+            <?php if(Yii::$app->user->hasTocManagerRole()):?> 
+            <div class="action-btn" data-url="modules/toc-manager">
+                <a href="javascript:void(0);" class="button yellow small pull-right markTOC" data-guid='<?= $model->guid ?>'> Mark TOC</a>
+            </div>
+            <?php endif; ?>
             <?php if (!\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasTocManagerRole()): ?>
             <div class="btn-group">
                 <button type="button" class="btn btn-primary">Action</button>
@@ -274,4 +280,7 @@ $this->registerJs('CommonStudentController.createUpdate();');
         </div>
     </div>
 </section>
+ <?= $this->render('partials/_previous-subjects-modal.php', [
+                    'model' => $model
+        ]) ?>
 

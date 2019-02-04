@@ -130,6 +130,21 @@ $streamCodes = [
         <?php endif; ?>
     </div>
 <?php endif; ?>
+<?php if(Yii::$app->user->hasTocManagerRole()):?> 
+    <div class="action-btn" data-url="modules/toc-manager">
+        <?php if ($model->application_status == Student::APPLICATION_STATUS_VERIFIED): ?>
+            <a href="javascript:void(0);" class="button blue small pull-right">Admission Verified</a>
+        <?php elseif ($model->application_status == Student::APPLICATION_STATUS_APPROVED): ?>
+            <a href="javascript:void(0);" class="button blue small pull-right">Admission Confirmed</a>
+        <?php elseif ($model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED): ?>
+            <a href="javascript:void(0);" class="button blue small pull-right">Provisional Admission Confirmed</a>
+        <?php elseif ($model->application_status == Student::APPLICATION_STATUS_REJECTED): ?>
+            <a href="javascript:void(0);" class="button red small pull-right has-margin-right-10">Admission Rejected</a>
+        <?php elseif ($model->application_status == Student::APPLICATION_STATUS_PENDING): ?>
+        <a href="javascript:void(0);" class="button blue small pull-right has-margin-right-10">Admission Pending</a>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>
 <?php if (Yii::$app->user->hasAdminRole() ||  Yii::$app->user->hasSubAdminRole()): ?>
     <div class="action-btn" data-url="student">
         <?php if ($model->application_status == Student::APPLICATION_STATUS_APPROVED): ?>
@@ -151,4 +166,6 @@ $streamCodes = [
         <?php endif; ?>
     </div>
 <?php endif; ?>
+
+
 
