@@ -310,7 +310,7 @@ class ExistingStudent extends BaseExistingStudent
             ];
         }
         $year = $student['YEAR'];
-        $validYear = $year + 8;
+        $validYear = $year + 5;
 
         if ($validYear >= date('Y')) {
             return [

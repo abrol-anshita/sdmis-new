@@ -56,6 +56,7 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                             <td class="text-right"><?= $subject->transfer_of_credit_thory_mark ?></td>
                             <td class="text-right"><?= $subject->transfer_of_credit_practical_mark ?></td>
                             <td class="text-right"><?= $subject->transfer_of_credit_practical_mark +  $subject->transfer_of_credit_thory_mark?></td>
+                            <td><?= Html::dropDownList('toc_marked', $subject->transfer_of_credit_status, [common\models\StudentPreviousSubject::TOC_STATUS_APPROVED => 'Approve', common\models\StudentPreviousSubject::TOC_STATUS_REJECTED => 'Reject'], ['class' => 'isConsumed', 'data-id' => $subject->student_id]);  ?></td>
                         </tr>
                         <?php
                         $i++;
