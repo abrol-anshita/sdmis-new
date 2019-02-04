@@ -81,6 +81,10 @@ class AcademicYear extends BaseAcademicYear
             $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
         }
 
+        if (isset($params['currentCode'])) {
+            $modelAQ->andWhere($tableName . '.code <=:currentCode', [':currentCode' => $params['currentCode']]);
+        }
+        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -125,6 +129,22 @@ class AcademicYear extends BaseAcademicYear
     public static function findByCode($code, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
+    }
+    
+    public static function getAllAcademicYears($params = [])
+    {
+        $params['currentCode'] = AcademicYear::getActiveAcademicYearCode();
+        $academicYearModel = self::findByParams(\yii\helpers\ArrayHelper::merge([
+                            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+                            'resultCount' => caching\ModelCache::RETURN_ALL
+                                ], $params));
+
+        $academicYearArr = [];
+        foreach ($academicYearModel as $academicYear) {
+            $academicYearArr[$academicYear['code']] = $academicYear['name'];
+        }
+
+        return $academicYearArr;
     }
 
 }

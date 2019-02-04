@@ -54,7 +54,6 @@ trait EserviceTrait {
         $model->loadExistingExamData($enrollmentNo, 'eservice');
         $model->scenario = RegistrationForm::SCENARIO_EXISTING_LEARNER;
         $model->existing_learner = Student::IS_EXISTING_LEARNER_YES;
-        $model->is_eservice_registration = Student::IS_ESERVICE_REGISTRATION_YES;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             $result1 = substr($model->enrolment_no, 0,2);
