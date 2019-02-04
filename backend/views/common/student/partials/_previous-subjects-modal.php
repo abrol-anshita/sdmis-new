@@ -1,4 +1,9 @@
 <?php
+$form = \yii\bootstrap\ActiveForm::begin([
+    'id' => 'StudentEserviceSearchForm',
+    'action' => (isset($url) && !empty($url)) ? yii\helpers\Url::toRoute([$url]) : '',
+    'method' => 'GET',
+]);
 use yii\helpers\Html;
 $prevSubjectParams = [
     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
@@ -56,7 +61,13 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                             <td class="text-right"><?= $subject->transfer_of_credit_thory_mark ?></td>
                             <td class="text-right"><?= $subject->transfer_of_credit_practical_mark ?></td>
                             <td class="text-right"><?= $subject->transfer_of_credit_practical_mark +  $subject->transfer_of_credit_thory_mark?></td>
-                            <td><?= Html::dropDownList('toc_marked', $subject->transfer_of_credit_status, [common\models\StudentPreviousSubject::TOC_STATUS_APPROVED => 'Approve', common\models\StudentPreviousSubject::TOC_STATUS_REJECTED => 'Reject'], ['class' => 'isConsumed', 'data-id' => $subject->student_id]);  ?></td>
+                            <td> <?=
+                                    $form->field($model, 'academic_year_code', [
+                                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                                    ])
+                                    ->dropDownList([common\models\StudentPreviousSubject::TOC_STATUS_APPROVED => 'Approve', common\models\StudentPreviousSubject::TOC_STATUS_REJECTED => 'Reject'], ['class' => 'chzn-select', 'prompt' => 'Mark TOC']
+                                    )->label(FALSE);
+                            ?></td>
                         </tr>
                         <?php
                         $i++;
@@ -82,3 +93,4 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
 </div>
 
 <?php endif;?>
+<?php \yii\bootstrap\ActiveForm::end(); ?>
