@@ -105,5 +105,12 @@ class StudentPreviousSubject extends BaseStudentPreviousSubject
             self::TOC_STATUS_REJECTED => 'Rejected',
         ];
     }
+    
+    public static function primaryKey()
+    {
+        return [
+            'student_id', 'subject_code'
+        ];
+    }
 
 }

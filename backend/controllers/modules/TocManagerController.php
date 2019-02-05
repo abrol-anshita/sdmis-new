@@ -56,16 +56,17 @@ class TocManagerController extends StudentController
                             'isToc' => \common\models\StudentPreviousSubject::IS_TOC_YES
                         ];
                     $studentSubject = \common\models\StudentSubject::findByStudentId($studentId, $params);
+                  
                     if($tocStatus == \common\models\StudentPreviousSubject::TOC_STATUS_REJECTED && !empty($studentSubject)){
                         $studentSubject->delete();
                     }elseif(!empty($studentSubject)){
-                        $studentSubject->toc_status = isset($tocStatus) && !empty($tocStatus)? $tocStatus : $studentPreviousSubject->toc_status;
+                        $studentSubject->transfer_of_credit_status = isset($tocStatus) && !empty($tocStatus)? $tocStatus : $studentPreviousSubject->transfer_of_credit_status;
                         $studentSubject->modified_by = Yii::$app->user->id;
                         $studentSubject->save();
                     }   
                     $studentPreviousSubject = \common\models\StudentPreviousSubject::findByStudentId($studentId, $params);
                     if(!empty($studentPreviousSubject)){
-                        $studentPreviousSubject->transfer_of_credit_status = isset($tocStatus) && !empty($tocStatus)? $tocStatus : $studentPreviousSubject->toc_status;
+                        $studentPreviousSubject->transfer_of_credit_status = isset($tocStatus) && !empty($tocStatus)? $tocStatus : $studentPreviousSubject->transfer_of_credit_status;
                         $studentPreviousSubject->modified_by = Yii::$app->user->id;
                         $studentPreviousSubject->save();
                     }

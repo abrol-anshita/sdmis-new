@@ -80,6 +80,10 @@ class StudentSubject extends BaseStudentSubject
                 $modelAQ->andWhere('subject.is_practical =:isPractical', [':isPractical' => $params['isPractical']]);
             }
         }
+        
+        if (isset($params['isToc'])) {
+            $modelAQ->andWhere($tableName . '.is_transfer_of_credit =:isToc', [':isToc' => $params['isToc']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
