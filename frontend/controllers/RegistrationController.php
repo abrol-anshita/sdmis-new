@@ -1093,6 +1093,17 @@ class RegistrationController extends AppController {
         $option['type'] = \common\models\StudentDocument::SIGNATURE;
         $document['signature'] = \common\models\StudentDocument::getStudentPhotoForAttendance($this->studentId, $option);
         
+        if (!empty($this->_studentModel->existing_learner)) {
+            $studentEserviceModel = \common\models\StudentEservice::findByStudentId($this->studentId, [
+                'requestStatus' => \common\models\StudentEservice::STATUS_APPROVED,
+                'eserviceId' => \common\models\Eservice::IDENTITY_CARD
+            ]);
+            
+            if(empty($studentEserviceModel) || ($document['photo'] == \Yii::$app->params['student.default.photo'])) {
+                throw new \components\exceptions\AppException('Sorry, Selected student is existing learner.');
+            }
+        }
+        
         $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         ksort($subjects);        
         
