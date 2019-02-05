@@ -427,43 +427,30 @@ var CommonStudentController = (function ($) {
                     return;
                 }
                 $('#prevSubjectsModal').modal('show');
-                $(".chzn-select").chosen({width: '100%'});
-
-                var init = 0;
-                $('.reason').val('');
-                $('.markSelectedToc').on('click', function () {
-                    var elem = $(this);
-                    if (elem.val()) {
-                        var message = '';
-                        if (init > 0) {
-                            message += '\n';
-                        }
-                        message += $(".document--reason option:selected").text();
-                        $('.reason').val(function (i, text) {
-                            return text + message;
-                        });
-                        if (init <= 0) {
-                            init = 1;
-                        }
-                    }
-                    elem.val('').trigger('chosen:updated');
-                });
 
                 $('.markSelectedToc').off().on('click', function () {
-                    var message = $('.reason').val();
-                    if (message === "undefined" || message === "") {
+                    var toc_subjects = new Array();
+                    $("input:checked").each(function () {
+                        var subjects = new Array();
+                        var id = $(this).attr("id");
+                        var toc_status = $(this).closest('tr').find('select').val();
+                        subjects.push(id,toc_status);
+                        toc_subjects.push(subjects);
+                    });
+                    
+                    if (toc_subjects.length == 0) {
                         $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
                                 '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
-                                '<p>Oops! Reason can not be empty.</p>' +
+                                '<p>Oops! Please Choose Subhects</p>' +
                                 '</div>');
                         return;
                     }
 
                     $.ajax({
                         type: 'POST',
-                        url: baseHttpPath + '/' + url + '/reject-application',
+                        url: baseHttpPath + '/' + url + '/mark-toc',
                         dataType: 'json',
-                        data: {studentGuid: guid, reason: message, _csrf: yii.getCsrfToken()},
+                        data: {studentGuid: guid, subjects: toc_subjects, _csrf: yii.getCsrfToken()},
                         success: function (data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;

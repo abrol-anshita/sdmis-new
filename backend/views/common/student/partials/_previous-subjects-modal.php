@@ -24,65 +24,59 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
             <h4 class="modal-title">Mark TOC </h4>
         </div>
         <div class="modal-body">
-           <div class="is__review-section--title"><span class="text">Previous Subjects</span></div> 
+            <div class="is__review-section--title"><span class="text">Previous Subjects</span></div> 
             <div class="table__structure">
-    <div class="table-responsive">
-        <table class="table">
-            <thead>
-                <tr>
-                    <th> <?php  echo Html::checkBox('id_all', false, [
-                                        'class' => 'select-on-check-all',
-                                        'label' => '<span></span>',
-                                        'labelOptions' => ['class' => 'custom-checkbox']
-                                ]); ?> </th>
-                    <th>Subject</th>
-                    <th>TOC</th>
-                     <th>TOC Status</th>
-                    <th class="text-right">Theory Marks</th>
-                    <th class="text-right">Practical Marks</th>
-                    <th class="text-right">Total</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php if (!empty($studentPrevSubjects)): ?>
-                    <?php
-                    $i = 1;
-                    foreach ($studentPrevSubjects as $subject):
-                        ?>
-                        <tr>
-                            <td><?php  echo Html::checkBox('id_all', false, [
-                                        'class' => 'select-on-check-all',
-                                        'label' => '<span></span>',
-                                        'labelOptions' => ['class' => 'custom-checkbox']
-                                ]); ?> </td>
-                            <td><?= isset($subject->subjectCode->name) ? $subject->subjectCode->name : $subject->subject_name ?>-<?= $subject->subject_code ?></td>
-                            <td><?= $subject->is_transfer_of_credit ? 'YES' : 'NO' ?></td>
-                            <td><?= $tocStatusList[$subject->transfer_of_credit_status]; ?></td>
-                            <td class="text-right"><?= $subject->transfer_of_credit_thory_mark ?></td>
-                            <td class="text-right"><?= $subject->transfer_of_credit_practical_mark ?></td>
-                            <td class="text-right"><?= $subject->transfer_of_credit_practical_mark +  $subject->transfer_of_credit_thory_mark?></td>
-                            <td> <?=
-                                    $form->field($model, 'academic_year_code', [
-                                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                                    ])
-                                    ->dropDownList([common\models\StudentPreviousSubject::TOC_STATUS_APPROVED => 'Approve', common\models\StudentPreviousSubject::TOC_STATUS_REJECTED => 'Reject'], ['class' => 'chzn-select', 'prompt' => 'Mark TOC']
-                                    )->label(FALSE);
-                            ?></td>
-                        </tr>
-                        <?php
-                        $i++;
-                    endforeach;
-                    ?>
-                <?php else: ?> 
-                    <tr>
-                        <td colspan="4">No previous subject(s) found.</td>
-                    </tr>
-                <?php endif; ?>
+                <div class="">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th> <?php  echo Html::checkBox('id_all', false, [
+                                                    'class' => 'select-on-check-all',
+                                                    'label' => '<span></span>',
+                                                    'labelOptions' => ['class' => 'custom-checkbox']
+                                            ]); ?> </th>
+                                <th>Subject</th>
+                                <th>TOC Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php if (!empty($studentPrevSubjects)): ?>
+                                <?php
+                                $i = 1;
+                                foreach ($studentPrevSubjects as $subject):
+                                    ?>
+                                    <tr>
+                                        <td><?php  echo Html::checkBox("subject{$i}", false, [
+                                                    'class' => 'toc-subject',
+                                                    'label' => '<span></span>',
+                                                    'labelOptions' => ['class' => 'custom-checkbox'],
+                                                    'id' =>  $subject->subject_code 
+                                            ]); ?> </td>
+                                        <td><?= isset($subject->subjectCode->name) ? $subject->subjectCode->name : $subject->subject_name ?>-<?= $subject->subject_code ?></td>
+                                        <td><?= $tocStatusList[$subject->transfer_of_credit_status]; ?></td>
+                                        <td> <?=
+                                                $form->field($model, 'guid', [
+                                                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                                                ])
+                                                ->dropDownList([common\models\StudentPreviousSubject::TOC_STATUS_APPROVED => 'Approve', common\models\StudentPreviousSubject::TOC_STATUS_REJECTED => 'Reject'], ['class' => 'chzn-select', 'prompt' => 'Mark TOC']
+                                                )->label(FALSE);
+                                        ?></td>
+                                    </tr>
+                                    <?php
+                                    $i++;
+                                endforeach;
+                                ?>
+                            <?php else: ?> 
+                                <tr>
+                                    <td colspan="4">No previous subject(s) found.</td>
+                                </tr>
+                            <?php endif; ?>
 
-            </tbody>
-        </table>
-    </div>
-</div>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
         <div class="modal-footer">
             <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>

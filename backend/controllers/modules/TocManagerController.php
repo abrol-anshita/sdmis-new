@@ -4,6 +4,7 @@ namespace backend\controllers\modules;
 
 use Yii;
 use backend\controllers\common\StudentController;
+use common\models\caching\ModelCache;
 /**
  * Description of MakerController
  *
@@ -24,5 +25,59 @@ class TocManagerController extends StudentController
     {
         $this->approved = TRUE;
         return parent::actionIndex();
+    }
+    
+    public function actionMarkToc(){
+        
+        if (!Yii::$app->user->hasTocManagerRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }        
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            $studentGuid = $postData['studentGuid'];
+            $studentParams['selectCols'] = array('id', 'application_status', 'pay_status');
+            $student = \common\models\Student::findByGuid($studentGuid, $studentParams);
+            $studentId = $student['id'];
+            $subjects = $postData['subjects'];
+            if(empty($subjects)){
+                 throw new \components\exceptions\AppException(Yii::t('app', 'Invalid Request'));
+            }
+
+            $transaction = \Yii::$app->db->beginTransaction();
+
+            try {
+                foreach($subjects as $subject){
+                    $subjectCode = $subject[0];
+                    $tocStatus = $subject[1];
+                    $params = [
+                            'resultCount' => ModelCache::RETURN_ONE,
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                            'subjectCode' => $subjectCode,
+                            'isToc' => \common\models\StudentPreviousSubject::IS_TOC_YES
+                        ];
+                    $studentSubject = \common\models\StudentSubject::findByStudentId($studentId, $params);
+                    if($tocStatus == \common\models\StudentPreviousSubject::TOC_STATUS_REJECTED && !empty($studentSubject)){
+                        $studentSubject->delete();
+                    }elseif(!empty($studentSubject)){
+                        $studentSubject->toc_status = isset($tocStatus) && !empty($tocStatus)? $tocStatus : $studentPreviousSubject->toc_status;
+                        $studentSubject->modified_by = Yii::$app->user->id;
+                        $studentSubject->save();
+                    }   
+                    $studentPreviousSubject = \common\models\StudentPreviousSubject::findByStudentId($studentId, $params);
+                    if(!empty($studentPreviousSubject)){
+                        $studentPreviousSubject->transfer_of_credit_status = isset($tocStatus) && !empty($tocStatus)? $tocStatus : $studentPreviousSubject->toc_status;
+                        $studentPreviousSubject->modified_by = Yii::$app->user->id;
+                        $studentPreviousSubject->save();
+                    }
+
+                }
+                $transaction->commit();
+            }
+            catch (\Exception $ex) {
+                $transaction->rollBack();
+                throw new \components\exceptions\AppException($ex->getMessage());
+            }
+            return \components\Helper::outputJsonResponse(['success' => 1]);
+        }
     }
 }
