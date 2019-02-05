@@ -1080,6 +1080,10 @@ class EserviceController extends AppController
                         return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-toc?guid='.$guid]));
                     }
 
+                    if (empty($previousSubjectCode) || $previousSubjectCode == '') {
+                        $this->setErrorMessage('Please choose TOC Subject');
+                        return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-toc?guid='.$guid]));
+                    }
                     $registeredSubjectCodes = array_keys($alreadyRegisteredSubjects);
                     $tocSubjectCodes = ArrayHelper::getColumn($previousSubjects, 'subject_code');
 
@@ -1218,7 +1222,7 @@ class EserviceController extends AppController
         
         $existingLearner = Yii::$app->student->identity->existing_learner;
         if ($existingLearner == \common\models\Student::IS_EXISTING_LEARNER_YES && in_array($eserviceId, array(
-                                                                    Eservice::ADD_TOC, Eservice::IDENTITY_CARD
+                                                                    Eservice::ADD_TOC
                                                                     ))) {
             throw new \components\exceptions\AppException('You are not allowed to access this eservice ', 403);
         }
