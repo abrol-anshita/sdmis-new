@@ -1145,6 +1145,12 @@ class EserviceController extends AppController
     public function actionDuplicateIdCard($guid)
     {
         $serviceModel = $this->_validateEservice($guid,[Eservice::IDENTITY_CARD]);
+        
+        $applicationStatus = Yii::$app->student->identity->application_status;
+        if ($applicationStatus != \common\models\Student::APPLICATION_STATUS_APPROVED) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+        
         $model = new \frontend\models\eservices\DuplicateIdCardForm;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
