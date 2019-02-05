@@ -287,6 +287,7 @@ class AuthController extends AdminController
             }
         }        
         
+        $pcpBatchModel = [];
         if(isset($params) && !empty($params)) {
             if(isset($params['regionalCenterCode'])) {
                 $params['joinStudyCenter'] = 'innerJoin';
