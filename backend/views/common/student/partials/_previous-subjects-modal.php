@@ -1,6 +1,6 @@
 <?php
 $form = \yii\bootstrap\ActiveForm::begin([
-    'id' => 'StudentEserviceSearchForm',
+    'id' => 'StudentPerviousSubjectForm',
     'action' => (isset($url) && !empty($url)) ? yii\helpers\Url::toRoute([$url]) : '',
     'method' => 'GET',
 ]);
