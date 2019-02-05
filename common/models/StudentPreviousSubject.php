@@ -14,9 +14,9 @@ class StudentPreviousSubject extends BaseStudentPreviousSubject
     
     const IS_TOC_YES = 1;
     const IS_TOC_NO =0;
-    const TOC_STATUS_APPLIED = 0; // 1
-    const TOC_STATUS_APPROVED = 1; // 2
-    const TOC_STATUS_REJECTED = 2; // 3
+    const TOC_STATUS_APPLIED = 0; 
+    const TOC_STATUS_APPROVED = 1; 
+    const TOC_STATUS_REJECTED = 2; 
     
     /**
      * @inheritdoc
