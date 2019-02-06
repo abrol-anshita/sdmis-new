@@ -160,7 +160,15 @@ $this->registerJs('CommonStudentController.createUpdate();');
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Stream</span>
-                    <span class="is__review-section__list--detail"><?= $model->streamCode->name. ' - ' .$model->blockCode->name ?></span>
+                    <span class="is__review-section__list--detail">
+                        <?= $model->streamCode->name. ' - ' .$model->blockCode->name ?>
+                        <?php if ($model->pay_status == Student::PAY_STATUS_UNPAID
+                                && $model->stream_code == \common\models\Stream::STREAM_1CODE
+                                && $model->block_code == \common\models\Block::BLOCK_1CODE
+                                && (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole())): ?>
+                            <button data-guid="<?= $model->guid;?>" class="changeBlock btn btn-primary">Change Block <span class="fa fa-exchange"></span></button>
+                        <?php endif;?>
+                    </span>
                 </li>
                 <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
                     <li>
