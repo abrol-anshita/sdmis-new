@@ -1375,5 +1375,36 @@ class StudentController extends \backend\controllers\AdminController
             'model' => $studentModel
         ]);
     }
+    
+    public function actionChangeBlock()
+    {
+        if (!\Yii::$app->user->hasAdminRole() 
+                && !\Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        $postData = Yii::$app->request->post();
+        
+        if (empty($postData['guid'])) {
+            throw new \components\exceptions\AppException('guid can not be empty');
+        }
+        $studentModel = $this->findByModel($postData['guid']);
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('No student found with the guid-'. $postData['guid']);
+        }
+        if($studentModel->stream_code != Stream::STREAM_1CODE){
+            throw new \components\exceptions\AppException('Block change is applicable for stream 1 block 1 unpaid student.');
+        }
+        if($studentModel->block_code != \common\models\Block::BLOCK_1CODE){
+            throw new \components\exceptions\AppException('Block change is applicable for stream 1 block 1 unpaid student.');
+        }
+        if($studentModel->pay_status != Student::PAY_STATUS_UNPAID){
+            throw new \components\exceptions\AppException('Block change is applicable for stream 1 block 1 unpaid student.');
+        }
+        $studentModel->block_code = \common\models\Block::BLOCK_2CODE;
+        if($studentModel->save(true, ['block_code'])){
+            return \components\Helper::outputJsonResponse(['success' => 1]);
+        }
+        return \components\Helper::outputJsonResponse(['success' => 0, 'message' => 'Something went wrong while changing the block  code']);
+    }
 
 }
