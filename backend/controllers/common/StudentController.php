@@ -978,16 +978,23 @@ class StudentController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException('Sorry, Student admission not comfirmed yet.');
         }
 
-        if (!empty($model->existing_learner)) {
-            throw new \components\exceptions\AppException('Sorry, Selected student is existing learner.');
-        }
-
         $document = [];
         $option['type'] = \common\models\StudentDocument::PHOTO;
         $document['photo'] = \common\models\StudentDocument::getStudentPhotoForAttendance($model->id, $option);
 
         $option['type'] = \common\models\StudentDocument::SIGNATURE;
         $document['signature'] = \common\models\StudentDocument::getStudentPhotoForAttendance($model->id, $option);
+        
+        if (!empty($model->existing_learner)) {
+            $studentEserviceModel = \common\models\StudentEservice::findByStudentId($model->id, [
+                'requestStatus' => \common\models\StudentEservice::STATUS_APPROVED,
+                'eserviceId' => \common\models\Eservice::IDENTITY_CARD
+            ]);
+            
+            if(empty($studentEserviceModel) || ($document['photo'] == \Yii::$app->params['student.default.photo'])) {
+                throw new \components\exceptions\AppException('Sorry, Selected student is existing learner.');
+            }
+        }
 
         $subjects = \common\models\StudentSubject::getStudentSubject($model->id);
         ksort($subjects);

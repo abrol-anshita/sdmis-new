@@ -5,6 +5,23 @@ use common\models\StudentExamSubject;
 use yii\helpers\Url;
 use common\models\ExamOnDemand;
 
+$icardFlag = true;
+
+if(!empty(Yii::$app->student->identity->existing_learner)) {
+    $studentEserviceModel = \common\models\StudentEservice::findByStudentId(Yii::$app->student->identity->id, [
+        'requestStatus' => \common\models\StudentEservice::STATUS_APPROVED,
+        'eserviceId' => \common\models\Eservice::IDENTITY_CARD
+    ]);
+    
+    $document = [];
+    $option['type'] = \common\models\StudentDocument::PHOTO;
+    $document['photo'] = \common\models\StudentDocument::getStudentPhotoForAttendance(Yii::$app->student->identity->id, $option);
+    
+    if(empty($studentEserviceModel) || ($document['photo'] == \Yii::$app->params['student.default.photo'])) {
+        $icardFlag = false;
+    }
+}
+
 $this->title = 'Dashboard'
 ?>
 
@@ -112,7 +129,7 @@ $this->title = 'Dashboard'
                                                 <?php if(Yii::$app->student->identity->pay_status === \common\models\Student::PAY_STATUS_PAID && Yii::$app->student->identity->application_status === \common\models\Student::APPLICATION_STATUS_APPROVED && \common\models\StudentPreviousSubject::checkTocSubject()): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/print-form'])?>" target="_blank">Admission Form</a></li>
                                                 <?php endif;  ?>
-                                                <?php if(in_array(Yii::$app->student->identity->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) && Yii::$app->student->identity->existing_learner == Student::IS_EXISTING_LEARNER_NO  && \common\models\Student::checkUnpaidShortFee(Yii::$app->student->identity->id)): ?>
+                                                <?php if(in_array(Yii::$app->student->identity->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) && \common\models\Student::checkUnpaidShortFee(Yii::$app->student->identity->id) && !empty($icardFlag)): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/id-card'])?>" target="_blank">I Card</a></li>
                                                 <?php endif;  ?>
                                                 <?php if(Student::isHallTicketEligible(Yii::$app->student->identity->id)): ?>

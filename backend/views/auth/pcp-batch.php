@@ -63,7 +63,7 @@ if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCe
                                     </select>                
                                 </div>
                             </li>
-                            <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute(['auth/study-center-wise-report']) ?>" class="btn button blue">Reset</a></li>
+                            <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute(['auth/pcp-batch']) ?>" class="btn button blue">Reset</a></li>
                             <li><p><?= date('d-M-Y H:i:s') ?></p></li>
                         </ul>
                     </form>

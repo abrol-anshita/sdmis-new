@@ -98,6 +98,11 @@ class StudentEservice extends BaseStudentEservice
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentFeeId' => $studentFeeId], $params));
     }
+    
+    public static function findByStudentId($studentId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
+    }
 
     /**
      * called after successful payment of eservice
