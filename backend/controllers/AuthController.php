@@ -69,6 +69,9 @@ class AuthController extends AdminController
             if (Yii::$app->user->hasExamCenterRole()) {
                 return $this->redirect(\yii\helpers\Url::toRoute(['modules/exam-center/index']));
             }
+            if (Yii::$app->user->hasCSCWalletMisRole()) {
+                return $this->redirect(\yii\helpers\Url::toRoute(['modules/csc-wallet/index']));
+            }
             return $this->redirect(\Yii::$app->homeUrl);
         }
 

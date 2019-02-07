@@ -1878,9 +1878,11 @@ RegistrationController.CreateUpdate = (function ($) {
         $(".is__review-section__payment-mode input[name='paymentMethod']").click(function(){
             if($('input:radio[name=paymentMethod]:checked').val() == "CSC"){
                 $('#ReviewDetailForm').attr('action', '/payment/csc-connect');
+                $('.info-csc-wallet').removeClass('hide');
             }
             else {
                 $('#ReviewDetailForm').attr('action', '/payment/payu-payment');
+                $('.info-csc-wallet').addClass('hide');
             }
         });
     };

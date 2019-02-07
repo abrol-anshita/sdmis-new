@@ -15,6 +15,7 @@ class Transaction extends BaseTransaction
 {
     const TYPE_PAYU = 'PAYU';
     const TYPE_ICICI = 'ICICI';
+    const TYPE_CSC = 'CSC';
     
     const TYPE_STATUS_PAID = 'PAID';
     const TYPE_STATUS_FAILED = 'FAILED';
@@ -147,11 +148,11 @@ class Transaction extends BaseTransaction
         }
 
         if (isset($params['fromDate'])) {
-            $modelAQ->andWhere(['>=', $tableName.'.created_on', strtotime($params['fromDate'])]);
+            $modelAQ->andWhere(['>=', $tableName.'.created_on', strtotime(date('Y-m-d H:i:s', strtotime($params['fromDate'])))]);
         }
 
         if (isset($params['toDate'])) {
-            $modelAQ->andWhere(['<=', $tableName.'.created_on', strtotime($params['toDate'])]);
+            $modelAQ->andWhere(['<=', $tableName.'.created_on', strtotime(date('Y-m-d 23:59:59', strtotime($params['toDate'])))]);
         }
         
         if (isset($params['lessCreatedOn'])) {
