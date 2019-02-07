@@ -32,7 +32,11 @@ class StudyCenter extends BaseStudyCenter {
     
     const IS_DISABLED_YES = 1;
     const IS_DISABLED_NO = 0;
-
+    
+    const TYPE_1 = '1';
+    const TYPE_2 = '2';
+    const TYPE_3 = '3';
+    
     public function rules() {
         $baseRules = parent::rules();
         $myRules = [
@@ -435,10 +439,8 @@ class StudyCenter extends BaseStudyCenter {
                 $studyCenterMedium->save();
             }
         }
-        if(!empty($this->seat)){
-            $studyCenterSeatModel = new \common\models\StudyCenterSeat;
-            $studyCenterSeatModel->saveStudyCenterSeat($this->id, $this->seat);
-        }
+        $studyCenterSeatModel = new \common\models\StudyCenterSeat;
+        $studyCenterSeatModel->saveStudyCenterSeat($this->id, $this->type, $this->seat);
         
         parent::afterSave($insert, $changedAttributes);
     }
@@ -600,6 +602,7 @@ class StudyCenter extends BaseStudyCenter {
 //            'isJail' => 0,
 //            'isSpqem' => 0,
 //            'isArmy' => $studentModel->is_nepia,
+            'studyCenterType' => 0,
             'isDisabled' => 0,
             'course' => $studentModel->course_code,
             'medium' => $studentModel->medium_code,
@@ -698,6 +701,15 @@ class StudyCenter extends BaseStudyCenter {
             self::TYPE_IS_JAIL => 'JAIL',
             self::TYPE_IS_SPQEM => 'Madarsa',
             self::TYPE_IS_ARMY => 'NEPIA',
+        ];
+    }
+    
+    public static function getStudyCenterSeatTypes()
+    {
+        return [
+            self::TYPE_1 => 'Type A',
+            self::TYPE_2 => 'Type B',
+            self::TYPE_3 => 'Type C',
         ];
     }
 }

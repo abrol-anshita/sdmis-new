@@ -115,7 +115,7 @@ class HomeController extends AppController
 
     public function actionNotification()
     {
-        $comments = \common\models\Notification::getStudentOtherComments(Yii::$app->student->identity->id);
+        $comments = \common\models\Notification::getStudentAllOtherComments(Yii::$app->student->identity->id);
         return $this->render('notification', [
                     'comments' => $comments
         ]);

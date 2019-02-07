@@ -201,5 +201,24 @@ class Notification extends BaseNotification
         }
         return $modelData;
     }
+    
+    public static function getStudentAllOtherComments($studentId = NULL, $params = [])
+    {
+        $data = [];
+        if(empty($studentId)){
+            return $data;
+        }
+        
+        $postParams = [
+            'studentId' => $studentId,
+            'orderBy' => ['id' => SORT_DESC],
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ];
+        $modelData = self::findByParams($postParams);
+        if(empty($modelData)){
+            return $data;
+        }
+        return $modelData;
+    }
 
 }

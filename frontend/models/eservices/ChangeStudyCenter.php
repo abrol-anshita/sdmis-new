@@ -15,7 +15,7 @@ class ChangeStudyCenter extends Model
     public $study_center_district;
     public $study_center_id;
     public $correction_type;
-    public $supporting_document;
+   // public $supporting_document;
 
 
     /**
@@ -25,8 +25,8 @@ class ChangeStudyCenter extends Model
     {
         return [
             [['study_center_country', 'study_center_state', 'study_center_district', 'study_center_id', 'correction_type'], 'integer'],
-            [['supporting_document'],
-                'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024]
+//            [['supporting_document'],
+//                'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024]
             
         ];
     }

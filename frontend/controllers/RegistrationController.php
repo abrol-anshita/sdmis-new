@@ -1228,7 +1228,7 @@ class RegistrationController extends AppController {
             $studentData['applicationStatus'] = \common\models\Student::getApplicationStatusNameById($studentModel);
             $studentData['applicationRcComment'] = $studentModel['application_status'] == 0 ? 'Verification is in process' : '';
             $studentData['documentComments'] = \common\models\StudentDocument::getStudentDocumentComment($studentModel['id']);
-            $studentData['comments'] = \common\models\Notification::getStudentOtherComments($studentModel['id']);
+            $studentData['comments'] = \common\models\Notification::getStudentAllOtherComments($studentModel['id']);
             $subjects = \common\models\StudentSubject::getStudentSubject($studentModel['id']);
             $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($studentModel['id']);
             $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($studentModel['id']);

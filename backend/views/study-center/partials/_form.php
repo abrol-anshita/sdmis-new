@@ -193,7 +193,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        [ '1' => 'Type 1', '2' => 'Type 2', '3' => 'Type 3'], ['class' => 'chzn-select']
+                        \common\models\StudyCenter::getStudyCenterSeatTypes(), ['class' => 'chzn-select']
                 )->label('Type');
         ?>
     </div>

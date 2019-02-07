@@ -5,6 +5,7 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
 $this->title = 'Admission Status';
+$eserviceList = \common\models\Eservice::getList();
 ?>
 <div class="container">
     <div class="row">
@@ -58,6 +59,7 @@ $this->title = 'Admission Status';
                                             </tr>
                                         </thead>
                                         <tbody>
+                                            <?php //print_r($studentData['comments']) ; exit;?>
                                             <?php $i = 0; foreach($studentData['comments'] as $key => $value): ?>
                                                 <?php
                                                     $class = '';
@@ -72,10 +74,14 @@ $this->title = 'Admission Status';
                                                     }elseif($value['type'] == 'SHORT_FEE'){
                                                         $class = 'bg__orange';
                                                     }
+                                                    $eservice = '';
+                                                    if(!empty($value['student_eservice_id'])){
+                                                        $eservice = common\models\StudentEservice::findById($value['student_eservice_id']);
+                                                    }
                                                 ?>
                                                 <tr>
                                                     <td class="<?= $class ?>"><?= ++$key; ?></td>
-                                                    <td class="<?= $class ?>"><?= !empty($value['message']) ? $value['message']: $value['type'] ; ?></td>
+                                                    <td class="<?= $class ?>"><?= !empty($eservice) ? $eserviceList[$eservice['eservice_id']]. "-":'' ; ?> <?= !empty($value['message']) ? $value['message']: $value['type'] ; ?></td>
                                                     <td class="<?= $class ?>"><?= date('d-m-Y', $value['created_on']); ?></td>
                                                 </tr>
                                             <?php endforeach; ?>
