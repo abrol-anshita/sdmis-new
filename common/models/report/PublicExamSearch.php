@@ -64,12 +64,12 @@ class PublicExamSearch extends \yii\base\Model
             ->leftJoin('study_center', 'study_center.id = student.study_center_id')
             ->leftJoin('state', 'state.code = study_center.state_code')
             ->leftJoin('district', 'district.code = study_center.district_code')
-            ->innerJoin('student_exam_subject', 'student_exam_subject.student_id = student.id')
-            ->innerJoin("(SELECT student_fee.id fees_id, student_id FROM student_fee JOIN student_fee_detail  ON (student_fee.id = student_fee_detail.student_fees_id )
-                WHERE `component_type` = 29 AND module = 'EXAM_FEE' AND `status` = 1) sf", 'sf.student_id = student.id'
-            )
-            ->where('student.pay_status = :payStatus', [':payStatus' => \common\models\Student::PAY_STATUS_PAID])
-            ->andWhere(['IN', 'application_status', [\common\models\Student::APPLICATION_STATUS_APPROVED, \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]])
+//            ->innerJoin('student_exam_subject', 'student_exam_subject.student_id = student.id')
+            ->innerJoin('student_fee', 'student_fee.student_id = student.id')
+//            ->where('student.pay_status = :payStatus', [':payStatus' => \common\models\Student::PAY_STATUS_PAID])
+//            ->andWhere(['IN', 'application_status', [\common\models\Student::APPLICATION_STATUS_APPROVED, \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]])
+            ->where('student_fee.module = :module', [':module' => \common\models\StudentFee::MODULE_EXAM_FEE])
+            ->andWhere('student_fee.status = :payStatus', [':payStatus' => \common\models\StudentFee::STATUS_PAID])
             ->groupBy([
                 new \yii\db\Expression("CONCAT(regional.code,'-',regional.name)"),
                 'state.name', 'district.name', 'study_center.name'
