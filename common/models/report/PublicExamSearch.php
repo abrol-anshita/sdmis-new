@@ -53,9 +53,9 @@ class PublicExamSearch extends \yii\base\Model
             'state.name stateName', 'district.name districtName',
             new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional"),
             new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name) AS studyCenterName"),
-            new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student.course_code = 2 THEN  student.`enrollment_no` END) secondary"),
-            new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student.course_code = 3 THEN  student.`enrollment_no` END) seniorSecondary"),
-            new \yii\db\Expression("COUNT(DISTINCT student.`enrollment_no`) totalCount"),
+            new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student.course_code = 2 THEN  student.`id` END) secondary"),
+            new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student.course_code = 3 THEN  student.`id` END) seniorSecondary"),
+            new \yii\db\Expression("COUNT(DISTINCT student.`id`) totalCount"),
         ];
 
         $query = \common\models\Student::find()

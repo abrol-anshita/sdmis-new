@@ -1187,7 +1187,7 @@ class Student extends BaseStudent implements IdentityInterface
     public static function getStudentFeeGroupByRegion($params = [])
     {
         $queryParams = [
-            'selectCols' => [new \yii\db\Expression("concat(regional.code,'-',regional.name) as regional, SUM(CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_YES . " THEN 1 ELSE 0 END) as old_student, SUM(CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_NO . " THEN 1 ELSE 0 END) as new_student,  count(student_fee.id) as total, SUM(student_fee.total_fee) as total_fee")],
+            'selectCols' => [new \yii\db\Expression("concat(regional.code,'-',regional.name) as regional, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_YES . " THEN student.`id` END) as old_student, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_NO . " THEN student.`id` END) as new_student,  COUNT(DISTINCT student.`id`) as total, SUM(student_fee.total_fee) as total_fee")],
             'joinRegional' => 'innerJoin',
             'joinStudentFee' => 'innerJoin',
             'groupBy' => 'regional_code',
