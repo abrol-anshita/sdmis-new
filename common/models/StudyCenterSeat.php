@@ -16,6 +16,9 @@ use common\models\caching\ModelCache;
  */
 class StudyCenterSeat extends BaseStudyCenterSeat
 {
+    const TYPE_A_SEATS = 500;
+    const TYPE_B_SEATS = 300;
+    const TYPE_C_SEATS = 150;
 //    public function afterSave($insert, $changedAttributes)
 //    {
 //        Yii::$app->cache->removeModelCache(self::className());
@@ -76,9 +79,8 @@ class StudyCenterSeat extends BaseStudyCenterSeat
      * @return boolean
      * @throws \Exception
      */
-    public function saveStudyCenterSeat($studyCenterId, $seats)
+    public function saveStudyCenterSeat($studyCenterId, $type, $seats)
     {
-        
         try {
             $studyCenterseatExist = \common\models\StudyCenterSeat::findByStudyCenterId($studyCenterId, [
                 'academicYearCode' => AcademicYear::getActiveAcademicYearCode(),
@@ -86,6 +88,10 @@ class StudyCenterSeat extends BaseStudyCenterSeat
             ]);
             if(!empty($studyCenterseatExist)){
                 return false;
+            }
+            
+            if(empty($seats)){
+                $seats = self::getStudyCenterSeats($type);
             }
             
             $seatArr = self::getSeatsArray($seats);
@@ -299,6 +305,20 @@ class StudyCenterSeat extends BaseStudyCenterSeat
             } 
        }
         return true;
+    }
+    
+    public function getStudyCenterSeats($type){
+        $seats = 0;
+        if($type == StudyCenter::TYPE_1){
+            $seats = self::TYPE_A_SEATS;
+        }
+        if($type == StudyCenter::TYPE_2){
+            $seats = self::TYPE_B_SEATS;
+        }
+        if($type == StudyCenter::TYPE_3){
+            $seats = self::TYPE_C_SEATS;
+        }
+        return $seats;
     }
 
 }

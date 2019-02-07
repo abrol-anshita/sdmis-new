@@ -51,7 +51,7 @@ $studentData = Yii::$app->student->identity;
             <a href="javascript:;"><span class="fa fa-bars"></span> Menu</a>
         </li>
         <li class="dropdown notify">
-            <?php $comments = \common\models\Notification::getStudentOtherComments(Yii::$app->student->id) ?>
+            <?php $comments = \common\models\Notification::getStudentAllOtherComments(Yii::$app->student->id) ?>
             <a class="dropdown-toggle" data-toggle="dropdown">
                 <div class="icon">
                     <span class="fa fa-bell"></span>

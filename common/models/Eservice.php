@@ -317,7 +317,7 @@ class Eservice extends BaseEservice {
             self::MOTHER_NAME_CORRECTION => "/eservice/update-details?guid=",
             self::GUARDIAN_NAME_CHANGE => "/eservice/update-details?guid=",
             self::GUARDIAN_NAME_CORRECTION => "/eservice/update-details?guid=",
-            self::RELIGION_CHANGE => "/eservice/other-details-change?guid=",
+            self::RELIGION_CHANGE => "/eservice/other-details?guid=",
             self::PREV_QUALIFICATION_CHANGE => "/eservice/other-details-change?guid=",
             self::SOCIAL_CATEGORY_CHANGE => "/eservice/other-details-change?guid=",
             self::DISABILITY_CHANGE => "/eservice/other-details-change?guid=",
@@ -325,7 +325,7 @@ class Eservice extends BaseEservice {
             self::CHANGE_PERMANENT_ADDRESS => "/eservice/change-address?guid=",
             self:: GENDER_CHANGE => "/eservice/other-details-change?guid=",
             self:: STUDY_CENTER_CHANGE => "/eservice/change-study-center?guid=",
-            self::STUDY_MEDIUM_CHANGE=> "/eservice/other-details-change?guid=",
+            self::STUDY_MEDIUM_CHANGE=> "/eservice/other-details?guid=",
             self:: CHANGE_SUBJECT => "/eservice/change-subject?guid=",
             self:: ADD_TOC => "/eservice/add-toc?guid=",
             self::PHOTOGRAPH_CHANGE => "/eservice/photograph-change?guid=",
@@ -394,6 +394,10 @@ class Eservice extends BaseEservice {
 
         if($result == Student::IS_RESULT_BLOCKED_NO || empty($result)){
             return true;
+        }
+        
+        if(($result == Student::IS_RESULT_PASS ||  $result == Student::IS_RESULT_FAIL) && $params['eserviceId'] == Eservice::CHANGE_SUBJECT){
+           return true;
         }
         return false;
     }

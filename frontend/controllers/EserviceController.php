@@ -348,8 +348,15 @@ class EserviceController extends AppController
                             Eservice::MOTHER_NAME_CHANGE,
                             Eservice::GUARDIAN_NAME_CHANGE,
                             Eservice::GUARDIAN_NAME_CORRECTION]);
-        $previous_name = $this->fetchPreviousDetails($eserviceModel['id']);
         
+        
+        $previous_name = $this->fetchPreviousDetails($eserviceModel['id']);
+        $label = "DOB Cerificate / School TC / Any Other Valid Govt ID proof";
+        if(Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY 
+                && $eserviceModel['id'] != Eservice::GUARDIAN_NAME_CHANGE 
+                && $eserviceModel['id'] != Eservice::GUARDIAN_NAME_CORRECTION ){
+            $label = "10th Certificate";
+        }
         $model = new \frontend\models\eservices\CorrectionForm;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() && $model->validateCorrection()) {
             $postParams = Yii::$app->request->post();
@@ -397,10 +404,10 @@ class EserviceController extends AppController
                     'model' => $model,
                     'guid' => $guid, 
                     'title' => $eserviceModel['title'],
-                    'previous_name' => $previous_name
+                    'previous_name' => $previous_name,
+                    'documentLabel' => $label
         ]);
     }
-    
     
     private function fetchPreviousDetails($eserviceId){
         
@@ -435,9 +442,8 @@ class EserviceController extends AppController
     }
     
     public function actionOtherDetailsChange($guid){
-        $eserviceModel = $this->_validateEservice($guid,[Eservice::RELIGION_CHANGE,
+        $eserviceModel = $this->_validateEservice($guid,[
                                 Eservice::PREV_QUALIFICATION_CHANGE,
-                                Eservice::STUDY_MEDIUM_CHANGE,
                                 Eservice::SOCIAL_CATEGORY_CHANGE,
                                 Eservice::DISABILITY_CHANGE,
                                 Eservice::GENDER_CHANGE,
@@ -517,6 +523,72 @@ class EserviceController extends AppController
         }
         
         return $this->render('other_details_correction', [
+                    'model' => $model,
+                    'guid' => $guid, 
+                    'title' => $eserviceModel['title'],
+                    'previous_detail' => $previous_detail,
+                    'type' => $type
+        ]);
+    }
+    
+    
+    public function actionOtherDetails($guid){
+        $eserviceModel = $this->_validateEservice($guid,[Eservice::RELIGION_CHANGE,
+                                Eservice::STUDY_MEDIUM_CHANGE,
+                            ] );
+        //Fetching Previous Details
+        $previous_detail = $this->fetchPreviousOtherDetails($eserviceModel['id']);
+        
+        $model = new \frontend\models\eservices\OtherDetailsForm;
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
+            $postParams = Yii::$app->request->post();
+            $model->load(Yii::$app->request->post());
+            if ($model->validate()) {
+                    $eserviceId = $model->correction_type;
+                    $noOfUnits = 1;
+                    $params = [];
+                    $studentData = [];
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceModel['id'], $noOfUnits);
+                    
+//                    if(in_array($eserviceModel['id'], array(Eservice::DISABILITY_CHANGE, Eservice::GENDER_CHANGE))){
+//                       $this->_getChangeFees($eserviceId, $eserviceFees,$postParams['OtherDetailsForm']['new_details'] ) ;
+//                    }
+                    // Save Student Fee & Student Fee Detail
+                    $feesData = array();
+                    $feesData = $eserviceFees;
+                    $feesData[\common\models\FeeDetail::CHANGE_FEE] = $eserviceFees['eservice_fee'];
+                    unset($feesData['eservice_fee']);
+                    
+                    $temp = array();
+                    $temp['eservice_id'] = $eserviceModel['id'];
+                    $temp['student_id'] = Yii::$app->student->identity->id;
+                    $temp['previous_details'] = $postParams['OtherDetailsForm']['previous_details'];
+                    $temp['updated_details'] = $postParams['OtherDetailsForm']['new_details'];
+                    $studentEservices[] = $temp;
+                    $feesData['otherDetails'] = json_encode($studentEservices);
+                    $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                    $params['student_fee_id'] = $studentFeeId;
+                    $params['no_of_units'] = $noOfUnits;
+                    $params['payment_method'] = $postParams['paymentMethod'];
+                    $params['fees'] = $eserviceFees['totalFees'];
+                    $this->setSession($params);
+                    $this->redirect('/payment/payu-eservice-payment');
+                }else{
+                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+                }
+                
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        
+        if($eserviceModel['id'] == \common\models\Eservice::RELIGION_CHANGE){
+           $type = \common\models\ListType::RELIGION;
+        }
+      
+        if($eserviceModel['id'] == \common\models\Eservice::STUDY_MEDIUM_CHANGE){
+            $type = Eservice::STUDY_MEDIUM_CHANGE;
+        }
+        
+        return $this->render('other_details', [
                     'model' => $model,
                     'guid' => $guid, 
                     'title' => $eserviceModel['title'],
@@ -664,6 +736,11 @@ class EserviceController extends AppController
             $title = "DOB Change";
         }
         
+        $label = "DOB Cerificate / School TC / Any Other Valid Govt ID proof";
+        if(Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY){
+            $label = "10th Certificate";
+        }
+        
         $model = new \frontend\models\eservices\DobCorrectionForm;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() && $model->validateCorrection()) {
             $postParams = Yii::$app->request->post();
@@ -713,7 +790,8 @@ class EserviceController extends AppController
                     'title' => $title,
                     'previous_dob' => $previous_dob,
                     'startDate' => $startDate,
-                    'endDate' => $endDate
+                    'endDate' => $endDate,
+                    'documentLabel' => $label
         ]);
     }
     
@@ -741,9 +819,9 @@ class EserviceController extends AppController
                     if(!isset($postParams['study_center_id'])){
                         throw new \components\exceptions\AppException('Need to choose one study center', 403);
                     }
-                    $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
-                    $media_id = Eservice::uploadFile($model);
-                    if($media_id > 0){
+                    //$model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
+                    //$media_id = Eservice::uploadFile($model);
+                    //if($media_id > 0){
                     $eserviceId = $model->correction_type;
                     $noOfUnits = 1;
                     $params = [];
@@ -760,7 +838,7 @@ class EserviceController extends AppController
                     $temp['student_id'] = Yii::$app->student->identity->id;
                     $temp['previous_details'] = (string)Yii::$app->student->identity->study_center_id;
                     $temp['updated_details'] = $postParams['study_center_id'];
-                    $temp['media_id'] = $media_id;
+                    //$temp['media_id'] = $media_id;
                     $studentEservices[] = $temp;
                     
                     $feesData['otherDetails'] = json_encode($studentEservices);
@@ -774,7 +852,7 @@ class EserviceController extends AppController
                  }else{
                      $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                 }
-            }
+            //}
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
         return $this->render('change_study_center', [
@@ -1239,7 +1317,7 @@ class EserviceController extends AppController
         $params['streamCode'] = Yii::$app->student->identity->stream_code;
         $params['result'] = Yii::$app->student->identity->is_result;
         $params['validationType'] = $eserviceModel['validation_type'];
-        
+        $params['eserviceId'] = $eserviceId;
         Eservice::checkValidation($params, $studentId);
 
         return $eserviceModel;

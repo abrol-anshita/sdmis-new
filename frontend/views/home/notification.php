@@ -2,7 +2,7 @@
 
 use yii\helpers\Html;
 use yii\helpers\Url;
-
+$eserviceList = \common\models\Eservice::getList();
 ?>
 <div class="student-dashboard">
     <div class="container">
@@ -20,9 +20,15 @@ use yii\helpers\Url;
                                 <div class="inner__wrapper__main">
                                     <ul class="list__view">
                                         <?php if(!empty($comments)): ?>
-                                            <?php foreach ($comments as $key => $comment) { ?>
+                                            <?php foreach ($comments as $key => $comment) { 
+                                                 $eservice = '';
+                                                if(!empty($comment['student_eservice_id'])){
+                                                    $eservice = common\models\StudentEservice::findById($comment['student_eservice_id']);
+                                                }
+                                                ?>
                                                 <li class="list__view__card">
                                                     <div class="list__view__card--content">
+                                                        <?= !empty($eservice) ? $eserviceList[$eservice['eservice_id']]. "-":'' ; ?> 
                                                         <?= !empty($comment['message']) ? $comment['message']: $comment['type'] ; ?> 
                                                         <span class="meta--info"><?= date('D M d Y H:i:s', $comment['created_on']);?></span>
                                                     </div>
