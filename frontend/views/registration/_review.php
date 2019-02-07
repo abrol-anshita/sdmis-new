@@ -473,19 +473,16 @@ $form = ActiveForm::begin([
                                         </label>
                                     </div>
                                 </li>
-                                
-                                <?php if(Yii::$app->student->identity->id == '588408'): ?>
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
                                             <input name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET ?>" type="radio">
-                                            <span for="exampleRadios2">CSC WALLET</span>
+                                            <span for="exampleRadios4">CSC WALLET</span>
                                         </label>
                                     </div>
                                 </li>
-                                <?php endif; ?>
                             </ul>
-
+                            <p class="info-csc-wallet hide">NOTE: Rs. 55 would be paid by citizen as facilitation charge to VLE.</p>
                             <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
 
                         </div>

@@ -48,6 +48,7 @@ class CscWalletController extends \backend\controllers\AdminController
             $params = [];
             $params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
             $params['resultCount'] = ModelCache::RETURN_ALL;
+            $params['payStatus'] = \common\models\Transaction::TYPE_STATUS_PAID;
             if(!empty($start)) {
                 $params['fromDate'] = $start;
             }
@@ -55,7 +56,7 @@ class CscWalletController extends \backend\controllers\AdminController
                 $params['toDate'] = $end;
             }
             
-            $records = \common\models\Transaction::findByType('ICICI', $params);
+            $records = \common\models\Transaction::findByType(\common\models\Transaction::TYPE_CSC, $params);
 
             $output = "";
             $headerFields = ['csctrxn','merchant_txn','date','amount','merchantid','productid','cscid'];
