@@ -1789,7 +1789,7 @@ class PaymentController extends HomeController
         $transactionModel = new Transaction;
         $orderId = $this->cscObj->createTransactionId();
 
-        $fees = ($this->_studentModel->id == '588408') ? (int)1 : $studentFees['totalFees'];
+        $fees = ($this->_studentModel->id == '588408') ? (int)2 : $studentFees['totalFees'];
         $studentFeesId = $studentFees['id'];
         if (empty($fees)) {
             throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
