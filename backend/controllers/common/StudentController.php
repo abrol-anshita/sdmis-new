@@ -953,7 +953,8 @@ class StudentController extends \backend\controllers\AdminController
         $queryParams['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $queryParams['enrollmentIsNotNull'] = TRUE;
         $queryParams['orderBy'] = ['exam_on_demand.proposed_date' => SORT_ASC];
-        $queryParams['proposedFromDate'] = date('Y-m-d');
+        //$queryParams['proposedFromDate'] = date('Y-m-d');
+        $queryParams['blockCode'] = ($model->course_code == \common\models\Course::SECONDARY) ? \common\models\Block::STREAM_3BLOCK_2_CODE : \common\models\Block::STREAM_4BLOCK_2_CODE;
 
         $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($model->id, $queryParams);
 
