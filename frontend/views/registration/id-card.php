@@ -92,15 +92,14 @@ size:portrait;
                         <td style="width: 70%;" valign="middle" height="53" align="left"><div style="color:#32327f; font-size:10pt; text-align:center; font-weight:bold;">National Institute of Open Schooling</div>
                             <div style="color:#d92600; font-size:8.5pt; text-align:center; font-weight:bold;">
                                 Academic Year <?= (isset($academicYearList[$model->academic_year_code])) ? $academicYearList[$model->academic_year_code] : '' ?>
-                                (<?= "stream " ?> 
                                 <?php 
                                     if(ArrayHelper::isIn($model->stream_code, [Stream::STREAM_3CODE,Stream::STREAM_4CODE])) {
-                                        echo 'On-Demand';
+                                        echo '(On-Demand)';
                                     } 
                                     else {
-                                        echo isset($blockList[$model->block_code]) ? $blockList[$model->block_code] : '';
+                                        echo isset($blockList[$model->block_code]) ? '('.$blockList[$model->block_code].')' : '';
                                     }
-                                ?>)
+                                ?>
                             </div>
                           <div style="color:#000000; font-size:8.5pt; text-align:center; font-weight:bold; padding-top:0.5pt; text-transform:uppercase">Student Identity Card <?= ($icardFlag) ? '(Dupicate)' : '' ?></div></td>
                         <td style="width: 15%; font-size:22pt; background:#e7e5e5; font-weight:bold; font-family:Arial, Helvetica, sans-serif; color:#000;" valign="middle" height="53" align="center">
