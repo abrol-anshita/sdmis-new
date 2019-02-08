@@ -62,6 +62,10 @@ class ExamOnDemand extends BaseExamOnDemand {
         if (isset($params['subjectCode'])) {
             $modelAQ->andWhere($tableName . '.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
         }
+        
+        if (isset($params['blockCode'])) {
+            $modelAQ->andWhere($tableName . '.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
+        }
 
         if (isset($params['confirmDate'])) {
             $modelAQ->andWhere($tableName . '.confirm_date =:confirmDate', [':confirmDate' => $params['confirmDate']]);
