@@ -23,6 +23,13 @@ $params = serialize($params);
 $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $params);
 $params = $encrypt->getData();
 $studentAddress = common\models\StudentAddress::getStudentAddress($model->id);
+$academicYearList = common\models\AcademicYear::getAllAcademicYears();
+$blockList = \common\models\Block::getBlockStreamDropdown();
+
+$icardFlag = false;
+if(!empty($model->existing_learner)) {
+    $icardFlag = true;
+}
 ?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -83,10 +90,21 @@ size:portrait;
                       <tr>
                         <td style="width: 15%;" valign="middle" height="53" align="center"><img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/nios-logo.png" /></td>
                         <td style="width: 70%;" valign="middle" height="53" align="left"><div style="color:#32327f; font-size:10pt; text-align:center; font-weight:bold;">National Institute of Open Schooling</div>
-                            <div style="color:#d92600; font-size:8.5pt; text-align:center; font-weight:bold;">Academic Year 2018-19 (<?= "stream " ?> <?= (ArrayHelper::isIn($model->stream_code, [Stream::STREAM_3CODE,Stream::STREAM_4CODE])) ? 'On-Demand' : $model->stream_code; ?>)</div>
-                          <div style="color:#000000; font-size:8.5pt; text-align:center; font-weight:bold; padding-top:0.5pt; text-transform:uppercase">Student Identity Card</div></td>
+                            <div style="color:#d92600; font-size:8.5pt; text-align:center; font-weight:bold;">
+                                Academic Year <?= (isset($academicYearList[$model->academic_year_code])) ? $academicYearList[$model->academic_year_code] : '' ?>
+                                (<?= "stream " ?> 
+                                <?php 
+                                    if(ArrayHelper::isIn($model->stream_code, [Stream::STREAM_3CODE,Stream::STREAM_4CODE])) {
+                                        echo 'On-Demand';
+                                    } 
+                                    else {
+                                        echo isset($blockList[$model->block_code]) ? $blockList[$model->block_code] : '';
+                                    }
+                                ?>)
+                            </div>
+                          <div style="color:#000000; font-size:8.5pt; text-align:center; font-weight:bold; padding-top:0.5pt; text-transform:uppercase">Student Identity Card <?= ($icardFlag) ? '(Dupicate)' : '' ?></div></td>
                         <td style="width: 15%; font-size:22pt; background:#e7e5e5; font-weight:bold; font-family:Arial, Helvetica, sans-serif; color:#000;" valign="middle" height="53" align="center">
-                          <?= ($model->disability_id == 33) ? 'G' : 'D' ?>
+                          <?= (!empty($model->disability_id) && $model->disability_id != 33) ? 'D' : 'G' ?>
                         </td>
                       </tr>
                     </table></td>
@@ -142,7 +160,7 @@ size:portrait;
                                 <td valign="top" align="left"><div style="width:100px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= date('d-m-Y', strtotime($model->date_of_birth)) ?></strong></div></td>
                                 <td valign="top" align="left"><div style="width:41px; font-size: 8.5pt; color:#000000;">Medium</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" align="left"><div style="width:80px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= (isset($model->mediumCode->name))? $model->mediumCode->name : '' ?></strong></div></td>
+                                <td valign="top" align="left"><div style="width:80px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= (isset($model->mediumCode->name))? $model->mediumCode->name : 'Hindi' ?></strong></div></td>
                               </tr>
                               <tr>
                                 <td valign="top" colspan="6"><div style="height:1mm"></div></td>
@@ -178,7 +196,11 @@ size:portrait;
                               <tr>
                                 <td valign="top" align="left"><div style="width:49px; font-size: 8.5pt; color:#000000;">Address</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" colspan="4" align="left"><div style="width:200px; height:46px; overflow: hidden; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= $studentAddress['correspondenceAddress']['house_number'] . $studentAddress['correspondenceAddress']['street']. ', ' . $studentAddress['correspondenceAddress']['village']. ', ' . $studentAddress['correspondenceAddress']['pincode']; ?></strong></div></td>
+                                <td valign="top" colspan="4" align="left"><div style="width:200px; height:46px; overflow: hidden; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;">
+                                            <?php if(isset($studentAddress['correspondenceAddress'])): ?>
+                                                <?= $studentAddress['correspondenceAddress']['house_number'] . $studentAddress['correspondenceAddress']['street']. ', ' . $studentAddress['correspondenceAddress']['village']. ', ' . $studentAddress['correspondenceAddress']['pincode']; ?>
+                                            <?php endif; ?>
+                                </strong></div></td>
                               </tr>
                             </table>
                           </div></td>

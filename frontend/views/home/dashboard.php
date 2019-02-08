@@ -6,7 +6,6 @@ use yii\helpers\Url;
 use common\models\ExamOnDemand;
 
 $icardFlag = true;
-
 if(!empty(Yii::$app->student->identity->existing_learner)) {
     $studentEserviceModel = \common\models\StudentEservice::findByStudentId(Yii::$app->student->identity->id, [
         'requestStatus' => \common\models\StudentEservice::STATUS_APPROVED,
