@@ -47,6 +47,20 @@ class PublicExamController extends \backend\controllers\AdminController
         ]);
     }
     
+    public function actionExamFeeSubjectWise()
+    {
+        $model = new PublicExamSearch;
+        if(!empty($this->regionalCode)){
+            $model->regional_code = $this->regionalCode;
+        }
+        $dataProvider = $model->searchExamFeeSubjectWise(Yii::$app->request->queryParams);
+        
+        return $this->render('_exam-fee-report-subject', [
+                    'model' => $model,
+                    'reports' => $dataProvider
+        ]);
+    }
+    
     public function actionExamFeeExport()
     {
         try{
