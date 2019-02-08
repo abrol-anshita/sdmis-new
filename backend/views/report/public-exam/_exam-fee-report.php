@@ -1,5 +1,5 @@
 <?php
-$this->title = 'Exam Fee Report';
+$this->title = 'Exam Fee Report Course Wise';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -9,7 +9,8 @@ $this->title = 'Exam Fee Report';
                 <div class="col-md-12 col-sm-12 col-xs-12 flash_message-ajax">
                     <?= $this->render('/layouts/partials/flash-message.php') ?>
                    <ul class="nav nav-tabs" style="background: #ddd;">
-                        <li><a href="<?= \yii\helpers\Url::toRoute(['report/public-exam/exam-fee-report']) ?>"><?= $this->title; ?></a></li>
+                        <li class="active"><a href="<?= \yii\helpers\Url::toRoute(['report/public-exam/exam-fee-report']) ?>"><?= $this->title; ?></a></li>
+                        <li><a href="<?= \yii\helpers\Url::toRoute(['report/public-exam/exam-fee-subject-wise']) ?>"><?= 'Exam Fee Report Subject Wise'; ?></a></li>
                     </ul>
                     <section class="widget__wrapper">
                         <div class="table__structure table__structure-scrollable">

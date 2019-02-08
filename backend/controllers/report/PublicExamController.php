@@ -17,16 +17,15 @@ class PublicExamController extends \backend\controllers\AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRcExaminationRole()) {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRcExaminationRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
-        if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole()) {
+        if (Yii::$app->user->hasRcExaminationRole()) {
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-
             $this->regionalCode = $userConnectionModel['regional_code'];
         }
 
@@ -35,6 +34,8 @@ class PublicExamController extends \backend\controllers\AdminController
     
     public function actionExamFeeReport()
     {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
         $model = new PublicExamSearch;
         if(!empty($this->regionalCode)){
             $model->regional_code = $this->regionalCode;
@@ -49,6 +50,8 @@ class PublicExamController extends \backend\controllers\AdminController
     
     public function actionExamFeeSubjectWise()
     {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
         $model = new PublicExamSearch;
         if(!empty($this->regionalCode)){
             $model->regional_code = $this->regionalCode;
@@ -61,7 +64,7 @@ class PublicExamController extends \backend\controllers\AdminController
         ]);
     }
     
-    public function actionExamFeeExport()
+        public function actionExamFeeExport()
     {
         try{
             $model = new PublicExamSearch;

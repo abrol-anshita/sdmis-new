@@ -66,6 +66,18 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     )->label(FALSE);
                 ?>
             </li>
+            <?php if(!empty($isPractical)): ?>
+                <li>
+                    <?=
+                        $form->field($model, 'is_practical', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList([1 => 'Yes']
+                                , ['class' => 'chzn-select', 'prompt' => 'Is Practical']
+                        )->label(FALSE);
+                    ?>
+                </li>
+            <?php endif; ?>
         <?php endif; ?>
         <?php if(!empty($isTmaFee)): ?>
             <li>
