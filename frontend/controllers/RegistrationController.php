@@ -1165,6 +1165,9 @@ class RegistrationController extends AppController {
             $params = [
                 'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             ];
+            if($model->category){
+                $params['studyCenterCategory'] = $model->category;
+            }
             if($model->country_code){
                 $params['countryCode'] = $model->country_code;
             }

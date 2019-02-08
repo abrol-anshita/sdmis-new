@@ -37,6 +37,10 @@ class StudyCenter extends BaseStudyCenter {
     const TYPE_2 = '2';
     const TYPE_3 = '3';
     
+    const CATEGORY_ACADEMIC = 1;
+    const CATEGORY_OBE = 2;
+    const CATEGORUY_VOCATIONAL = 3;
+    
     public function rules() {
         $baseRules = parent::rules();
         $myRules = [
@@ -212,6 +216,10 @@ class StudyCenter extends BaseStudyCenter {
 
         if (isset($params['isNodalCenter'])) {
             $modelAQ->andWhere(self::tableName() . '.is_nodal =:isNodalCenter', [':isNodalCenter' => $params['isNodalCenter']]);
+        }
+        
+        if (isset($params['studyCenterCategory'])) {
+            $modelAQ->andWhere(self::tableName() . '.category =:studyCenterCategory', [':studyCenterCategory' => $params['studyCenterCategory']]);
         }
 //         var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
@@ -604,6 +612,7 @@ class StudyCenter extends BaseStudyCenter {
 //            'isArmy' => $studentModel->is_nepia,
             'studyCenterType' => 0,
             'isDisabled' => 0,
+            'studyCenterCategory' => self::CATEGORY_ACADEMIC,
             'course' => $studentModel->course_code,
             'medium' => $studentModel->medium_code,
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
@@ -710,6 +719,15 @@ class StudyCenter extends BaseStudyCenter {
             self::TYPE_1 => 'Type A',
             self::TYPE_2 => 'Type B',
             self::TYPE_3 => 'Type C',
+        ];
+    }
+    
+    public static function getStudyCenterCategories()
+    {
+        return [
+            self::CATEGORY_ACADEMIC => 'Academic',
+            self::CATEGORY_OBE => 'OBE',
+            self::CATEGORUY_VOCATIONAL => 'Vocational',
         ];
     }
 }
