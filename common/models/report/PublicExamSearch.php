@@ -304,8 +304,15 @@ class PublicExamSearch extends \yii\base\Model
     private function __buildData($data, $type, $params = [])
     {
         $list = [];
+        $queryParams = [];
+        $courseCode = !empty($params['courseCode']) ? $params['courseCode'] : NULL;
+        $queryParams = !empty($params['isPractical']) ? ['isPractical' => \common\models\Subject::IS_PRACTICAL_YES] : [];
+        $subjects = \common\models\Subject::getSubjectDropdown($courseCode, $queryParams);
         if (empty($data)) {
-            return $list;
+            return [
+                'subjectHeader' => $subjects,
+                'data' => $list
+            ];
         }
         if ($type == self::TYPE_EXAM_FEE) {
             foreach ($data as $key => $value) {
@@ -315,10 +322,6 @@ class PublicExamSearch extends \yii\base\Model
                 $list[$value['regionalCode'] . $value['stateCode'] . $value['districtCode'] . $value['studyCenterCode']]['studyCenterName'] = $value['studyCenterName'];
                 $list[$value['regionalCode'] . $value['stateCode'] . $value['districtCode'] . $value['studyCenterCode']]['subject'][$value['subjectCode']] = $value['total'];
             }
-            $queryParams = [];
-            $courseCode = !empty($params['courseCode']) ? $params['courseCode']: NULL;
-            $queryParams = !empty($params['isPractical']) ? ['isPractical' => \common\models\Subject::IS_PRACTICAL_YES ] : [];
-            $subjects = \common\models\Subject::getSubjectDropdown($courseCode, $queryParams);
             if (!empty($list)) {
                 foreach ($list as $keyMap => $listVal) {
                     foreach ($subjects as $subjectCode => $subject) {
